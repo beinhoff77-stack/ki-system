@@ -229,7 +229,7 @@
   "formen_anzahl": 4,
   "art": "",
   "text": "",
-  "regel": "Verben flektiert man ebenfalls. Wenn du die Personalformen im Singular und Plural bildest, konjugierst du. Auch hier arbeitet man mit Bausteinen: Stamm und Personalendung (clāma- + -t). Die Endung gibt Person und Numerus an; auf Deutsch muss dafür noch ein Personalpronomen dazukommen. Die Endung -t bedeutet 3. Person Singular (clāma-t „er/sie/es ruft“), die Endung -nt 3. Person Plural (clāma-nt „sie rufen“). Hinweis: Weil die Person im Lateinischen schon in der Endung steckt (clāma-nt = „sie rufen“), ergänzt du beim Übersetzen das Pronomen. Bei sedēre ist das ē des Stammes vor -t und -nt kurz: sedet, sedent (in den Tabellen als sede-t und sede-nt).",
+  "regel": "Verben flektiert man ebenfalls. Wenn du die Personalformen im Singular und Plural bildest, konjugierst du. Auch hier arbeitet man mit Bausteinen: Stamm und Personalendung (clāma- + -t). Die Endung gibt Person und Numerus an; auf Deutsch muss dafür noch ein Personalpronomen dazukommen. Die Endung -t bedeutet 3. Person Singular (clāma-t „er/sie/es ruft“), die Endung -nt 3. Person Plural (clāma-nt „sie rufen“). Hinweis: Weil die Person im Lateinischen schon in der Endung steckt (clāma-nt = „sie rufen“), ergänzt du beim Übersetzen das Pronomen. Bei sedēre ist das ē des Stammes vor -t und -nt kurz: sedet, sedent (in den Formen als sede-t und sede-nt geschrieben).",
   "formen": [
    {
     "titel": "a-Konj.: clāmāre – 'rufen'",
@@ -318,9 +318,9 @@
   "unsicher": "",
   "doppelte_kennung": true,
   "regel_alt": "Verben flektieren: bildet man Personalformen im Singular und Plural, nennt man das konjugieren. Auch die Personalformen bestehen aus Bausteinen: Stamm + Personalendung (clāma- + -t). Die Personalendung zeigt Person und Numerus an; im Deutschen wird zusätzlich das Personalpronomen verwendet. -t = 3. P. Singular (clāma-t 'er/sie/es ruft'); -nt = 3. P. Plural (clāma-nt 'sie rufen'). Randhinweis (!): clāma-nt = 'sie rufen': im Lateinischen steckt die Person in der Endung, im Deutschen muss das Personalpronomen ergänzt werden. Bei sedēre: sede-t, sede-nt (der Stammvokal ē erscheint in den Tabellen kurz als sede-).",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
-  "regel_abstand_wert": 38,
+  "regel_abstand_wert": 35,
   "regel_offen": []
  },
  {
@@ -1108,7 +1108,7 @@
   "formen_anzahl": 0,
   "art": "",
   "text": "",
-  "regel": "Zu einem Satz aus Subjekt und Prädikat („Scintilla ruft.“) kann ein weiteres Satzglied hinzukommen („den Freund“). Dazu zählt etwa ein Objekt im Akkusativ, das zum Prädikat gehört. Im Lateinischen steht das Prädikat oft hinten, und die übrigen Satzglieder haben – anders als im Deutschen – keine feste Reihenfolge. Du ordnest die Wörter daher beim Übersetzen nach deutschem Satzbau. Merke: Nicht die Stellung im Satz, sondern die Endung verrät dir den Kasus (L3 Ü7). Statt eines Artikels passt oft ein Possessivpronomen: Scintilla amīcum vocat – „Scintilla ruft ihren Freund.“ In einer lateinischen Aufzählung fehlt das Bindewort (Mārcus Rūfum, Quīntum, Scintillam audit); auf Deutsch steht „und“ vor dem letzten Glied („Markus hört Rufus, Quintus und Scintilla“).",
+  "regel": "Zu einem Satz aus Subjekt und Prädikat („Scintilla ruft.“) kann ein weiteres Satzglied hinzukommen („den Freund“). Dazu zählt etwa ein Objekt im Akkusativ, das zum Prädikat gehört. Im Lateinischen steht das Prädikat oft hinten, und die übrigen Satzglieder haben – anders als im Deutschen – keine feste Reihenfolge. Du ordnest die Wörter daher beim Übersetzen nach deutschem Satzbau. Die Endung hilft dir, den Kasus zu bestimmen. Passen mehrere Fälle, entscheidet der Zusammenhang. Statt eines Artikels passt oft ein Possessivpronomen: Scintilla amīcum vocat – „Scintilla ruft ihren Freund.“ In einer lateinischen Aufzählung fehlt das Bindewort (Mārcus Rūfum, Quīntum, Scintillam audit); auf Deutsch steht „und“ vor dem letzten Glied („Markus hört Rufus, Quintus und Scintilla“).",
   "formen": [],
   "buchbeispiele": [
    {
@@ -1133,9 +1133,9 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Ein Satz aus Subjekt und Prädikat ('Scintilla ruft.') kann durch ein weiteres Satzglied ergänzt werden ('den Freund'). Zu einem Prädikat kann z. B. ein Objekt im Akkusativ hinzutreten. Im Lateinischen steht das Prädikat oft am Ende; die Reihenfolge der übrigen Satzglieder ist – im Gegensatz zum Deutschen – nicht festgelegt. Bei der Übersetzung musst du die Wörter dem deutschen Satzbau anpassen. Randhinweise: !: Auf die Endung kommt es an – den Kasus erkennst du nicht an der Stellung des Wortes im Satz, sondern an der Endung (L3 Ü7). Ü: Scintilla amīcum vocat – statt eines bestimmten/unbestimmten Artikels kannst du oft auch ein Possessivpronomen ergänzen ('ihren Freund'). Ü: Mārcus Rūfum, Quīntum, Scintillam audit – lateinische Aufzählung ohne Bindewort, deutsche Aufzählung mit Bindewort vor dem letzten Wort ('Markus hört Rufus, Quintus und Scintilla').",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
-  "regel_abstand": "mittel",
-  "regel_abstand_wert": 41,
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
+  "regel_abstand": "eigenstaendig",
+  "regel_abstand_wert": 39,
   "regel_offen": []
  },
  {
@@ -1424,7 +1424,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "Bei der konsonantischen Deklination gilt dasselbe Bauprinzip wie bei a- und o-Deklination (L1 G2 F): Ein Basisteil, hier Stamm genannt, bekommt eine Endung (mercātōr- + -em = Akk. Sg.). Der Nom. Sg. hat keine eigene Endung; die übrigen Kasus haben eine (bei Neutra ist der Akkusativ allerdings gleich dem Nominativ). Bei mercātor erkennst du den Akkusativ Singular an -em: mercātōr-em „den/einen Händler“. Substantive aller drei Genera gehören dazu, deshalb lernst du das Genus mit. Vorsicht bei mercātōr-ēs: Die Form ist doppeldeutig, denn sie steht für Wer?-Fall (Nom. Pl.) oder Wen?-Fall (Akk. Pl.), beide „die Händler“; den Kasus liefert der Zusammenhang (L3 G2 F). Merke: Auf -(o)r endende Substantive wie clāmor und fūr sind meist Maskulina.",
+  "regel": "Bei der konsonantischen Deklination gilt dasselbe Bauprinzip wie bei a- und o-Deklination: Ein Basisteil, hier Stamm genannt, bekommt eine Endung (mercātōr- + -em = Akk. Sg.). Der Nom. Sg. hat keine eigene Endung; die übrigen Kasus haben eine (bei Neutra ist der Akkusativ allerdings gleich dem Nominativ). Bei mercātor erkennst du den Akkusativ Singular an -em: mercātōr-em „den/einen Händler“. Substantive aller drei Genera gehören dazu, deshalb lernst du das Genus mit. Vorsicht bei mercātōr-ēs: Die Form ist doppeldeutig, denn sie steht für Wer?-Fall (Nom. Pl.) oder Wen?-Fall (Akk. Pl.), beide „die Händler“; den Kasus liefert der Zusammenhang. Merke: Auf -(o)r endende Substantive wie clāmor und fūr sind meist Maskulina.",
   "formen": [
    {
     "titel": "Kons. Deklination: Nom. und Akk.",
@@ -1466,10 +1466,14 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Die Substantive der konsonantischen Deklination sind – wie die der a- und o-Deklination (L1 G2 F) – nach dem Bausteinprinzip aufgebaut: Basisteil (Stamm) + Endung (mercātōr- + -em = Akk. Sg.). In der kons. Deklination heißt der Basisteil Stamm. Anders als in der a-/o-Deklination gibt es keine eigene Endung für den Nom. Sg.; alle anderen Kasus werden aber mit einer eigenen Endung gebildet: mercātōr-em 'den/einen Händler'. Zur kons. Deklination gehören Substantive aller drei Genera, sodass das Genus mitgelernt werden muss. Randhinweise: !: mercātōr-ēs ist mehrdeutig: Nom. Pl. 'die Händler' (Wer?) oder Akk. Pl. 'die Händler' (Wen?); es hilft der Textzusammenhang (L3 G2 F). Lerntipp: clāmor, fūr – Substantive auf -(o)r sind in der Regel maskulin.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
-  "regel_abstand_wert": 30,
-  "regel_offen": []
+  "regel_abstand_wert": 26,
+  "regel_offen": [],
+  "verweist_auf": [
+   "G-B1-L01-G2F",
+   "G-B1-L03-G2F"
+  ]
  },
  {
   "typ": "schritt",
@@ -1487,7 +1491,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "esse bedeutet „sein“ und ist wie das deutsche Wort unregelmäßig. Bis auf die 1. P. Sg. haben seine Formen dieselben Personalendungen wie die Verben der anderen Konjugationen (merke: -s, -t, -mus, -tis, -nt). Der Imperativ lautet es! „sei!“ im Singular und es-te! „seid!“ im Plural (L5 Üb7b). Zu den „Komposita“: esse ist ein einfaches Verb (Verbum simplex). ab-esse dagegen ist zusammengesetzt, ein Kompositum, aus Präfix (Vorsilbe) und Verbum simplex (ab- + -esse). Kennst du das einfache Verb, kannst du die Bedeutung vieler Komposita mithilfe des Präfixes erschließen: ab- heißt „von, weg“, also bedeutet ab-esse wörtlich „weg sein“. Dazu kommt oft eine übertragene Bedeutung: abesse – „fehlen“. Meist werden die Formen des Kompositums genauso gebildet wie die des Verbum simplex: ab-sum – „ich bin weg, fehle“.",
+  "regel": "esse bedeutet „sein“ und ist wie das deutsche Wort unregelmäßig. Bis auf die 1. P. Sg. haben seine Formen dieselben Personalendungen wie die Verben der anderen Konjugationen (merke: -s, -t, -mus, -tis, -nt). Der Imperativ lautet es! „sei!“ im Singular und es-te! „seid!“ im Plural. Zu den „Komposita“: esse ist ein einfaches Verb (Verbum simplex). ab-esse dagegen ist zusammengesetzt, ein Kompositum, aus Präfix (Vorsilbe) und Verbum simplex (ab- + -esse). Kennst du das einfache Verb, kannst du die Bedeutung vieler Komposita mithilfe des Präfixes erschließen: ab- heißt „von, weg“, also bedeutet ab-esse wörtlich „weg sein“. Dazu kommt oft eine übertragene Bedeutung: abesse – „fehlen“. Meist werden die Formen des Kompositums genauso gebildet wie die des Verbum simplex: ab-sum – „ich bin weg, fehle“.",
   "formen": [
    {
     "titel": "esse – 'sein'",
@@ -1567,9 +1571,9 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "esse heißt 'sein'. Wie das deutsche 'sein' bildet auch esse seine Personalformen unregelmäßig. Außer in der 1. P. Sg. haben die Formen von esse die gleichen Personalendungen wie die Verben der anderen Konjugationen (Lerntipp: -s, -t, -mus, -tis, -nt). Imperativ: Imp. Sg. es! 'sei!', Imp. Pl. es-te! 'seid!' (L5 Üb7b). Unter der Überschrift 'Komposita': esse ist ein einfaches, d. h. nicht zusammengesetztes Verb, ein Verbum simplex; ab-esse ist ein zusammengesetztes Verb, ein Kompositum. Ein Kompositum besteht aus einem Präfix (Vorsilbe) und einem Verbum simplex (ab- + -esse). Mithilfe der Präfixe kann man die Bedeutung vieler Komposita erschließen, wenn man das Verbum simplex kennt: Das Präfix ab- bedeutet 'von, weg', ab-esse also wörtlich 'weg sein'. Daneben kann das Kompositum weitere, übertragene Bedeutungen haben: abesse – 'fehlen'. In der Regel bildet das Kompositum alle Formen wie das Verbum simplex: ab-sum – 'ich bin weg, fehle'.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
-  "regel_abstand_wert": 43,
+  "regel_abstand_wert": 42,
   "regel_offen": []
  },
  {
@@ -1830,7 +1834,7 @@
   "formen_anzahl": 0,
   "art": "",
   "text": "",
-  "regel": "Das Prädikat kann ein Dativobjekt bei sich haben: Servus dominō pāret. – „Der Sklave gehorcht dem Herrn.“ (Schema: Subjekt Servus – Prädikat pāret – Dativobjekt dominō). Manche Verben, z. B. nārrāre, verbinden sich mit einem Akkusativ- und einem Dativobjekt: Sevērus amīcīs fābulam nārrat – „Severus erzählt den Freunden eine Geschichte.“ Da lateinische Sätze die Wörter freier anordnen als deutsche, kommt es auf die Endungen an (L6 Ü4). Zum Übersetzen empfiehlt sich diese Reihenfolge: erst das Prädikat bestimmen und übersetzen, danach das Subjekt (S.193 oben).",
+  "regel": "Das Prädikat kann ein Dativobjekt bei sich haben: Servus dominō pāret. – „Der Sklave gehorcht dem Herrn.“ (Schema: Subjekt Servus – Prädikat pāret – Dativobjekt dominō). Manche Verben, z. B. nārrāre, verbinden sich mit einem Akkusativ- und einem Dativobjekt: Sevērus amīcīs fābulam nārrat – „Severus erzählt den Freunden eine Geschichte.“ Da lateinische Sätze die Wörter freier anordnen als deutsche, kommt es auf die Endungen an. Zum Übersetzen empfiehlt sich diese Reihenfolge: erst das Prädikat bestimmen und übersetzen, danach das Subjekt.",
   "formen": [],
   "buchbeispiele": [
    {
@@ -1855,9 +1859,9 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Zu einem Prädikat kann ein Objekt im Dativ hinzutreten (Servus dominō pāret. – 'Der Sklave gehorcht dem Herrn.'; Schema: Subjekt Servus – Prädikat pāret – Objekt (Dat.) dominō). Einige Verben können sowohl ein Objekt im Akkusativ als auch im Dativ bei sich haben, z. B. nārrāre: Sevērus amīcīs fābulam nārrat – 'Severus erzählt den Freunden eine Geschichte.' Randhinweis (!): Die Satzstellung ist im Lateinischen freier als im Deutschen – daher muss man genau auf die Endung achten (L6 Ü4). Weil die Wortstellung im Lateinischen frei(er) ist, ist es beim Übersetzen hilfreich, zunächst das Prädikat und dann das Subjekt zu bestimmen und zu übersetzen (S.193 oben).",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
-  "regel_abstand_wert": 44,
+  "regel_abstand_wert": 40,
   "regel_offen": []
  },
  {
@@ -1875,7 +1879,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "posse („können“) entstand aus pot- („fähig“) und esse („sein“), die zu pot-esse → posse verschmolzen. Man konjugiert es, indem man die Formen von esse (L5 G2 F) an pot- anfügt: pot-es – „du kannst“. Fängt die esse-Form mit s- an, wird aus dem -t- von pot- ein -s-, also pot-sum → pos-sum „ich kann“.",
+  "regel": "posse („können“) entstand aus pot- („fähig“) und esse („sein“), die zu pot-esse → posse verschmolzen. Für das Präsens von posse setzt du pot- vor die Formen von esse, etwa pot-es „du kannst“. Vor s wird pot- zu pos-. Fängt die esse-Form mit s- an, wird aus dem -t- von pot- ein -s-, also pot-sum → pos-sum „ich kann“.",
   "formen": [
    {
     "titel": "posse – 'können'",
@@ -1933,10 +1937,13 @@
   "unsicher": "Ende Lektion 6 auf S.193; Rest der Seite leer.",
   "doppelte_kennung": false,
   "regel_alt": "posse heißt 'können'. Es ist aus der Verschmelzung von pot- ('fähig') und esse ('sein') entstanden: pot-esse -> posse. Die flektierten Formen werden gebildet, indem an das Präfix pot- die Formen von esse (L5 G2 F) angefügt werden: pot-es – 'du kannst'. Wenn die Form von esse mit s- beginnt, wird das -t- von pot- zu -s-: pot-sum -> pos-sum 'ich kann'.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
-  "regel_abstand": "mittel",
-  "regel_abstand_wert": 43,
-  "regel_offen": []
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
+  "regel_abstand": "eigenstaendig",
+  "regel_abstand_wert": 35,
+  "regel_offen": [],
+  "verweist_auf": [
+   "G-B1-L05-G2F"
+  ]
  },
  {
   "typ": "schritt",
@@ -2560,7 +2567,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "Als Adverbiale hat der Ablativ mehrere mögliche Aufgaben. Der Ablativ als Adverbiale kann drei Dinge ausdrücken. (1) Das Mittel (Ablativus instrumenti), gefragt wird „Womit?/Wodurch?“: armīs heißt „mit Waffen“ oder „durch Waffen“; Gladiātor armīs vincit bedeutet „Der Gladiator siegt mit Hilfe von Waffen“. (2) Den Grund (Ablativus causae), gefragt wird „Aus welchem Grund?“: lūdīs heißt „wegen der Spiele“ oder „über die Spiele“; Amīcī lūdīs gaudent bedeutet „Die Freunde freuen sich wegen der Spiele/über die Spiele“. (3) Die Trennung (Ablativus separativus), gefragt wird „Wovon?“: gaudiō heißt „von Freude“; Rūfus gaudiō caret bedeutet „Rufus hat keine Freude/ist frei von Freude“. Für die Übersetzung steckt die Präposition meist schon im Fragewort: mit, durch, aufgrund, von. Geschafft!: Merke dir die Zuordnung Mittel – Womit?/Wodurch?, Grund – Aus welchem Grund?, Trennung – Wovon? Der zweite Geschafft!-Kasten (S.199) zählt alle sechs Kasus des Lateinischen auf: Nominativ („Wer/Was?“), Genitiv („Wessen?“), Dativ („Wem?“), Akkusativ („Wen/Was?“), Ablativ („Womit/Wodurch/Wovon?“), Vokativ (Anrede).",
+  "regel": "Als Adverbiale hat der Ablativ mehrere mögliche Aufgaben. Der Ablativ als Adverbiale kann drei Dinge ausdrücken. (1) Das Mittel (Ablativus instrumenti), gefragt wird „Womit?/Wodurch?“: armīs heißt „mit Waffen“ oder „durch Waffen“; Gladiātor armīs vincit bedeutet „Der Gladiator siegt mit Hilfe von Waffen“. (2) Den Grund (Ablativus causae), gefragt wird „Aus welchem Grund?“: lūdīs heißt „wegen der Spiele“ oder „über die Spiele“; Amīcī lūdīs gaudent bedeutet „Die Freunde freuen sich wegen der Spiele/über die Spiele“. (3) Die Trennung (Ablativus separativus), gefragt wird „Wovon?“: gaudiō heißt „von Freude“; Rūfus gaudiō caret bedeutet „Rufus hat keine Freude/ist frei von Freude“. Für die Übersetzung steckt die Präposition meist schon im Fragewort: mit, durch, aufgrund, von. Geschafft!: Merke dir die Zuordnung Mittel – Womit?/Wodurch?, Grund – Aus welchem Grund?, Trennung – Wovon? Die sechs Kasus des Lateinischen im Überblick: Nominativ („Wer/Was?“), Genitiv („Wessen?“), Dativ („Wem?“), Akkusativ („Wen/Was?“), Ablativ („Womit/Wodurch/Wovon?“), Vokativ (Anrede).",
   "formen": [
    {
     "titel": "Funktionen des Ablativs",
@@ -2644,9 +2651,9 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Der Ablativ kann in einem Satz als Adverbiale unterschiedliche Funktionen übernehmen. Ablativ des Mittels (Ablativus instrumenti): antwortet auf die Frage 'Womit?/Wodurch?': armīs -> 'mit Waffen/durch Waffen' (Gladiātor armīs vincit. – 'Der Gladiator siegt mit Waffen.'). Ablativ des Grundes (Ablativus causae): antwortet auf die Frage 'Aus welchem Grund?': lūdīs -> 'aufgrund der Spiele/über die Spiele' (Amīcī lūdīs gaudent. – 'Die Freunde freuen sich aufgrund der Spiele/über die Spiele.'). Ablativ der Trennung (Ablativus separativus): antwortet auf die Frage 'Wovon?': gaudiō -> 'von Freude' (Rūfus gaudiō caret. – 'Rufus ist frei von Freude/hat keine Freude.'). Randhinweis (Ü): Womit? -> mit; Wodurch? -> durch; Aus welchem Grund? -> aufgrund; Wovon? -> von. Im Fragewort steckt meist die Präposition, die man für die Übersetzung benötigt. Kasten Geschafft!: drei Funktionen des Ablativs: Womit?/Wodurch? -> Ablativ des Mittels; Aus welchem Grund? -> Ablativ des Grundes; Wovon? -> Ablativ der Trennung. Zweiter Kasten Geschafft! (S.199): alle sechs lateinischen Kasus: Nominativ ('Wer/Was?'), Genitiv ('Wessen?'), Dativ ('Wem?'), Akkusativ ('Wen/Was?'), Ablativ ('Womit/Wodurch/Wovon?'), Vokativ (Anrede).",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
-  "regel_abstand_wert": 26,
+  "regel_abstand_wert": 21,
   "regel_offen": []
  },
  {
@@ -2738,7 +2745,7 @@
   "formen_anzahl": 0,
   "art": "",
   "text": "",
-  "regel": "Präpositionen sind Wörter, die sich nie verändern. Zusammen mit einem Nomen ergeben sie einen Präpositionalausdruck, der meist als Adverbiale Genaueres zum Geschehen sagt, beispielsweise zu Zeit oder Ort („nach der Arbeit“, „vor der Tür“). Genau wie im Deutschen fordert im Lateinischen jede Präposition einen festen Kasus für das Nomen, das zu ihr gehört. Die meisten stehen mit dem Akkusativ (ad, per, super) oder mit dem Ablativ (ē/ex, dē, sine). Im Deutschen kann dabei ein anderer Kasus vorkommen: post templum (Akkusativ) ↔ „hinter dem Tempel“ (Dativ) (L9 Üb1). Merke: Präposition, Bedeutung und verlangter Kasus gehören zusammen, z. B. ad m. Akk. – „zu (... hin); bei, an“.",
+  "regel": "Präpositionen sind Wörter, die sich nie verändern. Zusammen mit einem Nomen ergeben sie einen Präpositionalausdruck, der meist als Adverbiale Genaueres zum Geschehen sagt, beispielsweise zu Zeit oder Ort („nach der Arbeit“, „vor der Tür“). Genau wie im Deutschen fordert im Lateinischen jede Präposition einen festen Kasus für das Nomen, das zu ihr gehört. Die meisten stehen mit dem Akkusativ (ad, per, super) oder mit dem Ablativ (ē/ex, dē, sine). Im Deutschen kann dabei ein anderer Kasus vorkommen: post templum (Akkusativ) ↔ „hinter dem Tempel“ (Dativ). Merke: Präposition, Bedeutung und verlangter Kasus gehören zusammen, z. B. ad m. Akk. – „zu (... hin); bei, an“.",
   "formen": [],
   "buchbeispiele": [
    {
@@ -2767,9 +2774,9 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Präpositionen sind unveränderliche Wörter. Sie verbinden sich mit einem Nomen zu einem Präpositionalausdruck. Dieser beschreibt meist als Adverbiale die Umstände des Satzes näher, indem er z. B. die Zeit oder den Ort des Geschehens angibt ('nach der Arbeit', 'vor der Tür'). Im Lateinischen verlangen Präpositionen – wie im Deutschen – vom zugehörigen Nomen immer einen bestimmten Kasus. Im Lateinischen stehen die meisten Präpositionen entweder mit dem Akkusativ (ad, per, super) oder mit dem Ablativ (ē/ex, dē, sine); oft steht im Deutschen ein anderer Kasus als im Lateinischen: post templum: Akk. ↔ 'hinter dem Tempel': Dat. (L9 Üb1). Lerntipp: ad m. Akk. – 'zu (... hin); bei, an': Man lernt neben der Bedeutung auch den verlangten Kasus mit.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
-  "regel_abstand_wert": 45,
+  "regel_abstand_wert": 43,
   "regel_offen": []
  },
  {
@@ -2897,7 +2904,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "Nur die 1. und die 2. Person haben im Lateinischen eigene Personalpronomina. Als Nominativ ist das Pronomen eigentlich überflüssig, weil die Endung des Prädikats es enthält (Dominus sum. bedeutet „Ich bin der Herr.“). Wer es dazusetzt, hebt das Subjekt hervor: Ego dominus sum, tū servus es. heißt „Ich bin der Herr, und du bist der Sklave.“ Der Genitiv ist sehr selten und steht deshalb nicht in der Tabelle. Beim Ablativ steht cum – „mit“ nicht vor dem Pronomen, sondern hinten angehängt: mē-cum – „mit mir“.",
+  "regel": "Nur die 1. und die 2. Person haben im Lateinischen eigene Personalpronomina. Als Nominativ ist das Pronomen eigentlich überflüssig, weil die Endung des Prädikats es enthält (Dominus sum. bedeutet „Ich bin der Herr.“). Wer es dazusetzt, hebt das Subjekt hervor: Ego dominus sum, tū servus es. heißt „Ich bin der Herr, und du bist der Sklave.“ Der Genitiv der Personalpronomina der 1. und 2. Person ist selten und fehlt deshalb hier unter „Formen“. Beim Ablativ steht cum – „mit“ nicht vor dem Pronomen, sondern hinten angehängt: mē-cum – „mit mir“.",
   "formen": [
    {
     "titel": "Personalpronomina 1. und 2. Person",
@@ -2963,9 +2970,9 @@
   "unsicher": "tibi in der Tabelle ohne Längenzeichen gedruckt.",
   "doppelte_kennung": false,
   "regel_alt": "Im Lateinischen gibt es nur für die 1. und 2. Person eigene Personalpronomina. Das Personalpronomen im Nominativ ist im Lateinischen in der Personalendung des Prädikats enthalten (Dominus sum. -> 'Ich bin der Herr.'). Wird zusätzlich das Personalpronomen verwendet, wird das Subjekt besonders betont (Ego dominus sum, tū servus es. – 'Ich bin der Herr, du bist der Sklave.'). Der Genitiv kommt sehr selten vor (in der Tabelle nicht aufgeführt). Im Ablativ wird die Präposition cum – 'mit' den Pronomina nicht vorangestellt, sondern an diese angefügt: mē-cum – 'mit mir'.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
-  "regel_abstand_wert": 47,
+  "regel_abstand_wert": 44,
   "regel_offen": []
  },
  {
@@ -3106,7 +3113,7 @@
   "formen_anzahl": 0,
   "art": "",
   "text": "",
-  "regel": "Man kann is, ea, id auf drei Weisen verwenden, und je nachdem übersetzt man es verschieden. (1) Als Demonstrativpronomen hat es meistens ein Bezugswort und gleicht sich ihm in KNG an (KNG-Kongruenz); es heißt „dieser, diese, dieses“: ea domina – „diese Herrin“. (2) Als Personalpronomen der 3. Person: Ein eigenes gibt es nicht, darum springt is, ea, id außer im Nominativ ein und wird mit der richtigen Form von „er, sie, es“ übersetzt. (3) Als Possessivpronomen der 3. Person: Sein Genitiv nennt den Besitzer und bedeutet „sein, ihr/dessen, deren“ (eius bei einem Besitzer, eōrum bei mehreren). Drei Fälle (L10 Ü6): ea serva ergibt „diese Sklavin“, cum eā „mit ihr“ und serva eius „seine/ihre Sklavin“.",
+  "regel": "Man kann is, ea, id auf drei Weisen verwenden, und je nachdem übersetzt man es verschieden. (1) Als Demonstrativpronomen hat es meistens ein Bezugswort und gleicht sich ihm in KNG an (KNG-Kongruenz); es heißt „dieser, diese, dieses“: ea domina – „diese Herrin“. (2) Als Personalpronomen der 3. Person: Ein eigenes gibt es nicht, darum springt is, ea, id außer im Nominativ ein und wird mit der richtigen Form von „er, sie, es“ übersetzt. (3) Als Possessivpronomen der 3. Person: Sein Genitiv nennt den Besitzer und bedeutet „sein, ihr/dessen, deren“ (eius bei einem Besitzer, eōrum bei mehreren). Drei Beispiele: ea serva ergibt „diese Sklavin“, cum eā „mit ihr“ und serva eius „seine/ihre Sklavin“.",
   "formen": [],
   "buchbeispiele": [
    {
@@ -3134,9 +3141,9 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "is, ea, id wird im Lateinischen auf drei unterschiedliche Weisen verwendet; die Übersetzung hängt von der Verwendungsweise ab. (1) Demonstrativpronomen: steht meist bei einem Bezugswort und stimmt mit diesem in Kasus, Numerus und Genus überein (KNG-Kongruenz); Übersetzung 'dieser, diese, dieses': ea domina – 'diese Herrin'. (2) Personalpronomen der 3. Person: Im Lateinischen gibt es kein eigenes Personalpronomen für die 3. Person; daher wird is, ea, id in allen Kasus außer dem Nominativ auch in der Funktion des Personalpronomens der 3. Person verwendet und mit den entsprechenden Formen von 'er, sie, es' übersetzt. (3) Possessivpronomen der 3. Person: Der Genitiv von is, ea, id wird auch in der Funktion des Possessivpronomens verwendet und gibt dann den Besitzer einer Sache an; er wird mit 'sein, ihr/dessen, deren' übersetzt (eius = Besitzer Sg., eōrum = Besitzer Pl.). Randhinweis (!): is, ea, id kann unterschiedlich verwendet werden (L10 Ü6): ea serva -> 'diese Sklavin'; cum eā -> 'mit ihr'; serva eius -> 'seine/ihre Sklavin'.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
-  "regel_abstand_wert": 36,
+  "regel_abstand_wert": 35,
   "regel_offen": []
  },
  {
@@ -3154,7 +3161,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "Ein Adjektiv bezeichnet eine Eigenschaft eines anderen Wortes, z. B. ōrātor bonus – „ein guter Redner“. Für Adjektive der a- und o-Deklination gelten die Substantivendungen: bon-us, -a, -um – „gut“ (männlich wie dominus, weiblich wie domina, sächlich wie verbum). Es richtet sich nach seinem Bezugswort in allen drei Merkmalen Kasus, Numerus, Genus (KNG-Kongruenz) und steht meist dahinter: gladiātōr-ēs bon-ī – „gute Gladiatoren“, templ-um parv-um – „ein kleiner Tempel“. Gehören beide Wörter zu verschiedenen Deklinationen, bleiben die Endungen trotz KNG-Kongruenz verschieden (gladiātōr-ēs bon-ī; L11 Ü2, Ü3). Bei manchen Adjektiven schiebt sich eine Präposition gern zwischen Adjektiv und Bezugswort: māgnō cum gaudiō – „mit großer Freude“ (L11 Ü4c). Merke: Du benutzt die Endungen der Substantive der a- und o-Deklination.",
+  "regel": "Ein Adjektiv bezeichnet eine Eigenschaft eines anderen Wortes, z. B. ōrātor bonus – „ein guter Redner“. Für Adjektive der a- und o-Deklination gelten die Substantivendungen: bon-us, -a, -um – „gut“ (männlich wie dominus, weiblich wie domina, sächlich wie verbum). Es richtet sich nach seinem Bezugswort in allen drei Merkmalen Kasus, Numerus, Genus (KNG-Kongruenz) und steht meist dahinter: gladiātōr-ēs bon-ī – „gute Gladiatoren“, templ-um parv-um – „ein kleiner Tempel“. Bei verschiedenen Deklinationen können die Endungen trotz KNG-Kongruenz verschieden sein (gladiātōr-ēs bon-ī). Bei manchen Adjektiven schiebt sich eine Präposition gern zwischen Adjektiv und Bezugswort: māgnō cum gaudiō – „mit großer Freude“. Merke: Du benutzt die Endungen der Substantive der a- und o-Deklination.",
   "formen": [
    {
     "titel": "bonus, -a, -um – Singular",
@@ -3265,9 +3272,9 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Ein Adjektiv gibt eine Eigenschaft an und beschreibt so ein anderes Wort näher: ōrātor bonus – 'ein guter Redner'. Die Adjektive der a- und o-Deklination werden dekliniert wie Substantive dieser Deklinationen: bon-us, -a, -um – 'gut' (m wie dominus, f wie domina, n wie verbum). Das Adjektiv passt sich in Kasus, Numerus und Genus immer an sein Bezugswort an (KNG-Kongruenz) und steht meist hinter diesem: gladiātōr-ēs bon-ī – 'gute Gladiatoren', templ-um parv-um – 'ein kleiner Tempel'. Randhinweise: !: gladiātōr-ēs bon-ī: Wenn Substantiv und Adjektiv zu unterschiedlichen Deklinationen gehören, sind die Endungen trotz KNG-Kongruenz unterschiedlich (L11 Ü2, Ü3). !: māgnō cum gaudiō – 'mit großer Freude': Die Präposition steht bei manchen Adjektiven oft zwischen Adjektiv und Bezugswort (L11 Ü4c). Lerntipp: Die Endungen sind die gleichen wie bei den Substantiven der a-/o-Deklination.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
-  "regel_abstand_wert": 45,
+  "regel_abstand_wert": 42,
   "regel_offen": []
  },
  {
@@ -3286,7 +3293,7 @@
   "formen_anzahl": 0,
   "art": "",
   "text": "",
-  "regel": "Genau wie ein Substantiv (L5 G2 S Geschafft!) kann ein Adjektiv Attribut oder Prädikatsnomen sein. Ist es Attribut, bildet es mit seinem Nomen zusammen ein Satzglied und beschreibt es (Gladiātor māgnus vincit: „Ein großer Gladiator siegt.“). Ist es Prädikatsnomen, steht es stets mit einer Form von esse und zählt zum Prädikat (Gladiātor māgnus est: „Der Gladiator ist groß.“). Gehört ein Adjektiv zu mehreren Personen verschiedenen Geschlechts, nimmt man in der Regel die maskuline Form: Dominus et domina bonī sunt – „Herr und Herrin sind gut.“ (Adjektiv im Plural, maskulin).",
+  "regel": "Genau wie ein Substantiv kann ein Adjektiv Attribut oder Prädikatsnomen sein. Ist es Attribut, bildet es mit seinem Nomen zusammen ein Satzglied und beschreibt es (Gladiātor māgnus vincit: „Ein großer Gladiator siegt.“). Ist es Prädikatsnomen, steht es stets mit einer Form von esse und zählt zum Prädikat (Gladiātor māgnus est: „Der Gladiator ist groß.“). Gehört ein Adjektiv zu mehreren Personen verschiedenen Geschlechts, nimmt man in der Regel die maskuline Form: Dominus et domina bonī sunt – „Herr und Herrin sind gut.“ (Adjektiv im Plural, maskulin).",
   "formen": [],
   "buchbeispiele": [
    {
@@ -3315,10 +3322,13 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Ein Substantiv kann als Attribut oder als Prädikatsnomen verwendet werden (L5 G2 S Geschafft!). Auch ein Adjektiv kann als Attribut oder als Prädikatsnomen verwendet werden. Als Attribut bildet das Adjektiv zusammen mit einem Nomen ein Satzglied und beschreibt dieses näher (Gladiātor māgnus vincit. – 'Der große Gladiator siegt.'). Als Prädikatsnomen tritt es immer in Verbindung mit einer Form von esse auf und ist Teil des Prädikats (Gladiātor māgnus est. – 'Der Gladiator ist groß.'). Wenn sich ein Adjektiv auf mehrere Personen mit unterschiedlichem Genus bezieht, wird in der Regel die maskuline Form verwendet: Dominus et domina bonī sunt. – 'Der Herr und die Herrin sind gut.' (Adjektiv Pl. m).",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
-  "regel_abstand_wert": 47,
-  "regel_offen": []
+  "regel_abstand_wert": 44,
+  "regel_offen": [],
+  "verweist_auf": [
+   "G-B1-L05-G2S"
+  ]
  },
  {
   "typ": "schritt",
@@ -3335,7 +3345,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "Ein Adjektiv kann auch die Rolle eines Substantivs übernehmen; das heißt Substantivierung des Adjektivs (L11 Üb5).",
+  "regel": "Ein Adjektiv kann als Substantiv gebraucht werden. Das nennt man Substantivierung. So kann bonum „das Gute“ bedeuten.",
   "formen": [
    {
     "titel": "Substantivierung",
@@ -3393,9 +3403,9 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Ein Adjektiv kann auch wie ein Substantiv verwendet werden. Man spricht dann von einer Substantivierung des Adjektivs (L11 Üb5).",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
-  "regel_abstand": "mittel",
-  "regel_abstand_wert": 51,
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
+  "regel_abstand": "eigenstaendig",
+  "regel_abstand_wert": 33,
   "regel_offen": []
  },
  {
@@ -3745,7 +3755,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "Auch das Relativpronomen dekliniert man nach Kasus, Numerus und Genus. Wichtig: Die Formen cuius (Gen.) und cui (Dat.) sind im Singular für alle Genera (m/f/n) gleich. Merke: Steht das Relativpronomen im Ablativ, behandelst du es beim Übersetzen wie ein Substantiv im Ablativ (L8 G1 F, G2 S); mögliche Wiedergaben sind „mit dem“, „durch den“ oder „von dem“, und der Zusammenhang zeigt, welche passt.",
+  "regel": "Auch das Relativpronomen dekliniert man nach Kasus, Numerus und Genus. Wichtig: Die Formen cuius (Gen.) und cui (Dat.) sind im Singular für alle Genera (m/f/n) gleich. Merke: Steht das Relativpronomen im Ablativ, behandelst du es beim Übersetzen wie ein Substantiv im Ablativ; mögliche Wiedergaben sind „mit dem“, „durch den“ oder „von dem“, und der Zusammenhang zeigt, welche passt.",
   "formen": [
    {
     "titel": "quī, quae, quod – Singular",
@@ -3816,10 +3826,14 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Auch das Relativpronomen wird in Kasus, Numerus und Genus dekliniert. Randhinweise: !: cuius: Gen. m/f/n; cui: Dat. m/f/n – die Formen von Gen. und Dat. Sg. sind in allen Genera gleich. Lerntipp: Das Relativpronomen im Ablativ kann auf die gleiche Weise übersetzt werden wie ein Substantiv (L8 G1 F, G2 S): 'durch den/von dem/mit dem'; die passende Bedeutung wählt man auch hier mithilfe des Textzusammenhangs.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
-  "regel_abstand_wert": 34,
-  "regel_offen": []
+  "regel_abstand_wert": 29,
+  "regel_offen": [],
+  "verweist_auf": [
+   "G-B1-L08-G1F",
+   "G-B1-L08-G2S"
+  ]
  },
  {
   "typ": "schritt",
@@ -3837,7 +3851,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "Im Nominativ Plural heißen die Formen quī, quae, quae, im Akkusativ quōs, quās, quae. Achtung, mehrdeutig (L12 Ü7): quae ist Nominativ im Femininum (Singular und Plural) und im Neutrum Plural Nominativ oder Akkusativ. Geschafft!: Drei Sorten von Attributen kennst du jetzt. Erstens den Genitiv: fīlius Cicerōnis heißt „Ciceros Sohn“ oder „der Sohn des Cicero“. Zweitens Adjektiv oder Substantiv (Apposition): amīca bona ist „eine gute Freundin“, Scintilla amīca ist „Scintilla, die Freundin“. Drittens den Relativsatz: Scintilla, quae in Subūrā habitat bedeutet „Scintilla, die in der Subura lebt“.",
+  "regel": "Im Nominativ Plural heißen die Formen quī, quae, quae, im Akkusativ quōs, quās, quae. Achtung, mehrdeutig: quae ist Nominativ im Femininum (Singular und Plural) und im Neutrum Plural Nominativ oder Akkusativ. Geschafft!: Drei Sorten von Attributen kennst du jetzt. Erstens den Genitiv: fīlius Cicerōnis heißt „Ciceros Sohn“ oder „der Sohn des Cicero“. Zweitens Adjektiv oder Substantiv (Apposition): amīca bona ist „eine gute Freundin“, Scintilla amīca ist „Scintilla, die Freundin“. Drittens den Relativsatz: Scintilla, quae in Subūrā habitat bedeutet „Scintilla, die in der Subura lebt“.",
   "formen": [
    {
     "titel": "quī, quae, quae – Plural",
@@ -3925,7 +3939,7 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Das Relativpronomen im Plural (Tabelle). Randhinweis (!): quae ist mehrdeutig (L12 Ü7): Sg./Pl. f: Nom.; Pl. n: Nom./Akk. Kasten Geschafft!: Du kennst nun drei verschiedene Arten des Attributs: Genitiv (fīlius Cicerōnis – 'Ciceros Sohn/der Sohn des Cicero'); Adjektiv, Substantiv (Apposition) (amīca bona – 'eine gute Freundin', Scintilla amīca – 'die Freundin Scintilla'); Relativsatz (Scintilla, quae in Subūrā habitat – 'Scintilla, die in der Subura wohnt').",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
   "regel_abstand_wert": 30,
   "regel_offen": []
@@ -3946,7 +3960,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "Adjektive und Pronomina stehen im Lateinischen auch im Neutrum Plural als Substantiv (siehe L11 G+ F): Videō ea. – „Ich sehe dies.“ Auf Deutsch gibst du es im Singular wieder oder fügst das Wort „Dinge“ ein, so ist multa „vieles“ oder „viele Dinge“. Häufig folgt ein Relativsatz: multa, quae bedeutet „vieles, was“ oder „viele Dinge, die“, ea, quae „das, was“ (L12 Ü7).",
+  "regel": "Adjektive und Pronomina können im Neutrum Plural für Dinge stehen. Videō ea. bedeutet dann „Ich sehe diese Dinge.“ – „Ich sehe dies.“ Auf Deutsch gibst du es im Singular wieder oder fügst das Wort „Dinge“ ein, so ist multa „vieles“ oder „viele Dinge“. Häufig folgt ein Relativsatz: multa, quae bedeutet „vieles, was“ oder „viele Dinge, die“, ea, quae „das, was“.",
   "formen": [
    {
     "titel": "Beispiele",
@@ -3993,10 +4007,13 @@
   "unsicher": "Ende Lektion 12 auf S.207; Lektion 13 beginnt S.208.",
   "doppelte_kennung": false,
   "regel_alt": "Im Lateinischen kann das Neutrum von Adjektiven und Pronomina im Plural substantiviert (L11 G+ F) verwendet werden: Videō ea. – 'Ich sehe dies.' Diese Ausdrücke können im Deutschen entweder mit dem Singular übersetzt werden oder es muss zusätzlich das Wort 'Dinge' eingefügt werden: multa – 'vieles/viele Dinge'. Oft tritt das substantivierte Neutrum Plural zusammen mit einem Relativpronomen auf: multa, quae – 'viele Dinge, die/vieles, was'; ea, quae – 'das, was' (L12 Ü7).",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
-  "regel_abstand_wert": 33,
-  "regel_offen": []
+  "regel_abstand_wert": 29,
+  "regel_offen": [],
+  "verweist_auf": [
+   "G-B1-L11-G+F"
+  ]
  },
  {
   "typ": "schritt",
@@ -4341,7 +4358,7 @@
   "formen_anzahl": 3,
   "art": "",
   "text": "",
-  "regel": "Das Verb velle („wollen“) ist unregelmäßig, bekommt aber die üblichen Personalendungen. nōlle und mālle gehen auf velle zurück: ne (älter für nōn, „nicht“) + velle wird zu nōlle – „nicht wollen“; magis („mehr“) + velle wird zu mālle – „lieber wollen“. Darum beugt man beide ähnlich wie velle (siehe Tabellen).",
+  "regel": "Das Verb velle („wollen“) ist unregelmäßig, bekommt aber die üblichen Personalendungen. nōlle und mālle gehen auf velle zurück: ne (älter für nōn, „nicht“) + velle wird zu nōlle – „nicht wollen“; magis („mehr“) + velle wird zu mālle – „lieber wollen“. nōlle und mālle beugst du ähnlich wie velle (siehe Formen).",
   "formen": [
    {
     "titel": "velle – „wollen“",
@@ -4438,7 +4455,7 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "velle bedeutet „wollen“. Das Verb ist unregelmäßig; die flektierten Formen haben jedoch die üblichen Personalendungen. Die Verben nōlle und mālle sind Ableitungen von velle: ne („nicht“; ältere Form von nōn) + velle ergibt nōlle – „nicht wollen“; magis („mehr“) + velle ergibt mālle – „lieber wollen“. Deshalb werden sie ähnlich wie velle konjugiert (Tabellen unten).",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
   "regel_abstand_wert": 51,
   "regel_offen": []
@@ -4459,7 +4476,7 @@
   "formen_anzahl": 0,
   "art": "",
   "text": "",
-  "regel": "Von velle und mālle gibt es keinen Imperativ, wohl aber von nōlle: nōlī (Singular), nōlīte (Plural). Mit einem Infinitiv verbunden verneint er den Befehl, es entsteht ein Verbot (L14 Ü5).",
+  "regel": "Von velle und mālle gibt es keinen Imperativ, wohl aber von nōlle: nōlī (Singular), nōlīte (Plural). Mit nōlī oder nōlīte und einem Infinitiv drückst du ein Verbot aus.",
   "formen": [],
   "buchbeispiele": [
    {
@@ -4484,9 +4501,9 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Von velle und mālle werden keine Imperative verwendet. Der Imperativ von nōlle lautet nōlī (Singular) / nōlīte (Plural). Zusammen mit einem Infinitiv drückt er einen verneinten Befehl oder ein Verbot aus. Verweis auf L14 Ü5.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
-  "regel_abstand_wert": 43,
+  "regel_abstand_wert": 44,
   "regel_offen": []
  },
  {
@@ -4562,7 +4579,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "Zusätzlich zum v- und u-Perfekt (L13 G1 F, G2 F) gibt es vier weitere Arten der Perfektbildung; die Personalendungen bleiben immer dieselben. Das Reduplikationsperfekt verdoppelt die erste Silbe des Stammes: curr- wird zu cucurr- (cucurrī „ich bin gelaufen“). Dabei ändert sich manchmal auch der Stammvokal: parcō → pepercī „ich habe geschont“. Beim s-Perfekt endet der Stamm auf -s-: rīdē- → rīs- (rīsī „ich habe gelacht“). Für den Stammauslaut gelten zwei Regeln: -d- und -t- fallen vor -s- aus (rīdē- → rīs-), und -c- oder -g- verschmelzen mit dem s zu x, das wie „ks“ klingt: dīc- → dīx-. Selten verändert sich der Stamm noch auf andere Weise, etwa sūmō → sūmpsī „ich habe genommen“.",
+  "regel": "Zusätzlich zum v- und u-Perfekt gibt es vier weitere Arten der Perfektbildung; die Personalendungen bleiben immer dieselben. Das Reduplikationsperfekt verdoppelt die erste Silbe des Stammes: curr- wird zu cucurr- (cucurrī „ich bin gelaufen“). Dabei ändert sich manchmal auch der Stammvokal: parcō → pepercī „ich habe geschont“. Beim s-Perfekt endet der Stamm auf -s-: rīdē- → rīs- (rīsī „ich habe gelacht“). Für den Stammauslaut gelten zwei Regeln: -d- und -t- fallen vor -s- aus (rīdē- → rīs-), und -c- oder -g- verschmelzen mit dem s zu x, das wie „ks“ klingt: dīc- → dīx-. Selten verändert sich der Stamm noch auf andere Weise, etwa sūmō → sūmpsī „ich habe genommen“.",
   "formen": [
    {
     "titel": "Reduplikationsperfekt: Präsensstamm → Perfektstamm",
@@ -4618,10 +4635,14 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Neben dem u- und dem v-Perfekt (Verweis L13 G1 F, G2 F) gibt es vier weitere Arten, den Perfektstamm zu bilden; die Personalendungen bleiben dabei gleich. Reduplikationsperfekt: Die Anfangssilbe wird verdoppelt, z. B. curr- → cucurr- (cucurrī „ich bin gelaufen“); zusätzlich können sich auch die Vokale des Stamms ändern: parcō → pepercī „ich habe geschont“. s-Perfekt: Der Perfektstamm endet auf -s-: rīdē- → rīs- (rīsī „ich habe gelacht“). Regeln dabei: -d-/-t- vor -s- fällt weg (rīdē- → rīs-); -c-/-g- vor -s- wird zu x (= k-Laut + s → „ks“): dīc- → dīx-. Der Stamm kann sich selten auch auf andere Weise verändern: sūmō → sūmpsī „ich habe genommen“.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
-  "regel_abstand_wert": 48,
-  "regel_offen": []
+  "regel_abstand_wert": 46,
+  "regel_offen": [],
+  "verweist_auf": [
+   "G-B1-L13-G1F",
+   "G-B1-L13-G2F"
+  ]
  },
  {
   "typ": "schritt",
@@ -4771,7 +4792,7 @@
   "formen_anzahl": 5,
   "art": "",
   "text": "",
-  "regel": "Das Perfekt als Vergangenheitsform kennst du bereits (siehe L13 und L15, jeweils G1 und G2). Eine zweite Vergangenheitsform ist das Imperfekt. Ins Deutsche überträgst du es durch das Präteritum: „sie riefen“, „sie hörten“. Es wird auf dem Präsensstamm aufgebaut. Damit es sich vom Präsens abhebt, steht zwischen Stamm und Endung ein zusätzlicher Baustein, das Tempuszeichen. Es lautet -bā- bei a- und e-Konjugation (monē-ba-nt, „sie ermahnten“) und -ēbā- bei i- und kons. Konjugation (cupi-ēba-nt, „sie wünschten“). Als Formel: Stamm (vocā-) + -ba- + -nt in der a-/e-Konjugation, Stamm (audi-) + -ēba- + -nt in der i- und kons. Konjugation. An Endungen gelten die des Präsens; allein die 1. P. Sg. nimmt -m: ag-ēba-m – „ich tat“. Merke: Siehst du -bā- oder -ēbā-, liegt ein Imperfekt vor.",
+  "regel": "Das Perfekt als Vergangenheitsform kennst du bereits. Eine zweite Vergangenheitsform ist das Imperfekt. Ins Deutsche überträgst du es durch das Präteritum: „sie riefen“, „sie hörten“. Es wird auf dem Präsensstamm aufgebaut. Damit es sich vom Präsens abhebt, steht zwischen Stamm und Endung ein zusätzlicher Baustein, das Tempuszeichen. Es lautet -bā- bei a- und e-Konjugation (monē-ba-nt, „sie ermahnten“) und -ēbā- bei i- und kons. Konjugation (cupi-ēba-nt, „sie wünschten“). Als Formel: Stamm (vocā-) + -ba- + -nt in der a-/e-Konjugation, Stamm (audi-) + -ēba- + -nt in der i- und kons. Konjugation. An Endungen gelten die des Präsens; allein die 1. P. Sg. nimmt -m: ag-ēba-m – „ich tat“. Merke: Siehst du -bā- oder -ēbā-, liegt ein Imperfekt vor.",
   "formen": [
    {
     "titel": "a-Konj.: vocāre – „rufen“",
@@ -4892,10 +4913,16 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Man kennt schon das Perfekt als Vergangenheitstempus (Verweis L13 G1, G2; L15 G1, G2). Das lateinische Imperfekt ist ebenfalls ein Vergangenheitstempus. Im Deutschen wird es mit dem Präteritum wiedergegeben: „sie riefen“, „sie hörten“. Die Formen des Imperfekts werden mit dem Präsensstamm gebildet. Damit man sie von den Präsensformen unterscheiden kann, wird zwischen Stamm und Endung ein neuer Baustein eingefügt, das Tempuszeichen. Tempuszeichen für das Imperfekt: -bā- in der a- und e-Konjugation (monē-ba-nt – „sie ermahnten“); -ēbā- in der i- und kons. Konjugation (cupi-ēba-nt – „sie wünschten“). Schema a-/e-Konj.: Stamm (vocā-) + Tempuszeichen (-ba-) + Personalendung (-nt); i-/kons. Konj.: Stamm (audi-) + Tempuszeichen (-ēba-) + Personalendung (-nt). Die Personalendungen sind mit Ausnahme der 1. P. Sg. die gleichen wie im Präsens; in der 1. P. Sg. lautet die Personalendung -m: ag-ēba-m – „ich tat“. Lerntipp: -bā-/-ēbā- ist das Signal für das Imperfekt.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
-  "regel_abstand_wert": 31,
-  "regel_offen": []
+  "regel_abstand_wert": 30,
+  "regel_offen": [],
+  "verweist_auf": [
+   "G-B1-L13-G1F",
+   "G-B1-L13-G2F",
+   "G-B1-L15-G1F",
+   "G-B1-L15-G2F"
+  ]
  },
  {
   "typ": "schritt",
@@ -4914,7 +4941,7 @@
   "formen_anzahl": 0,
   "art": "",
   "text": "",
-  "regel": "Das Imperfekt benutzt man für Handlungen und Vorgänge, die länger dauern oder sich wiederholen, und es beschreibt eine Situation (Hintergrundtempus). Im Erzähltext passt im Deutschen meist das Präteritum. Geschieht währenddessen etwas Einmaliges (Punktuelles), steht dafür im Lateinischen das Perfekt, das man meist ebenfalls mit dem Präteritum übersetzt (L16 Ü7b). Zeitstrahl: Das Imperfekt steht für Situation, Dauer und Wiederholung; das Perfekt für eine einmalige, punktuelle Handlung, wie ein Punkt auf dem Pfeil des Imperfekts.",
+  "regel": "Das Imperfekt benutzt man für Handlungen und Vorgänge, die länger dauern oder sich wiederholen, und es beschreibt eine Situation (Hintergrundtempus). Im Erzähltext passt im Deutschen meist das Präteritum. Ein einzelnes, abgeschlossenes Ereignis vor diesem Hintergrund steht meist im Perfekt. Im Deutschen passt in Erzählungen meist ebenfalls das Präteritum. Zeitstrahl: Das Imperfekt steht für Situation, Dauer und Wiederholung; das Perfekt für eine einmalige, punktuelle Handlung, wie ein Punkt auf dem Pfeil des Imperfekts.",
   "formen": [],
   "buchbeispiele": [
    {
@@ -4940,9 +4967,9 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Das Imperfekt wird für Vorgänge und Handlungen verwendet, die länger dauern oder wiederholt ablaufen, und beschreibt eine Situation (Hintergrundtempus). Es wird im Deutschen immer mit dem Präteritum übersetzt. Tritt während dieser Handlung ein einmaliges (punktuelles) Ereignis ein, wird dafür im Lateinischen das Perfekt verwendet. Im Deutschen wird es meist ebenfalls mit dem Präteritum übersetzt (Verweis L16 Ü7b). Randkasten (Zeitstrahl): Imperfekt → Situation, Dauer, Wiederholung; Perfekt → einmalige/punktuelle Handlung (Perfekt als Punkt auf dem Pfeil des Imperfekts).",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
-  "regel_abstand": "mittel",
-  "regel_abstand_wert": 48,
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
+  "regel_abstand": "eigenstaendig",
+  "regel_abstand_wert": 34,
   "regel_offen": []
  },
  {
@@ -5207,7 +5234,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "Deutsch heißt der Infinitiv Perfekt zum Beispiel „gerufen (zu) haben“ oder „gekommen (zu) sein“, also Partizip II und ein Hilfsverb im Infinitiv. Lateinisch wird -isse an den Perfektstamm gehängt (zu den Perfektstämmen siehe L15 G1 F, G2 F; L14 G2 F; L13 G1 F, G2 F): vocāv-isse, vēn-isse. Formel: Perfektstamm (vocāv-) + -isse = „gerufen (zu) haben“. Merke: Wer -isse sieht, erkennt den Infinitiv Perfekt.",
+  "regel": "Deutsch heißt der Infinitiv Perfekt zum Beispiel „gerufen (zu) haben“ oder „gekommen (zu) sein“, also Partizip II und ein Hilfsverb im Infinitiv. Lateinisch wird -isse an den Perfektstamm gehängt (den Perfektstamm kennst du aus den bisherigen Perfektbildungen): vocāv-isse, vēn-isse. Formel: Perfektstamm (vocāv-) + -isse = „gerufen (zu) haben“. Merke: Wer -isse sieht, erkennt den Infinitiv Perfekt.",
   "formen": [
    {
     "titel": "Infinitiv Perfekt (Schema)",
@@ -5249,10 +5276,17 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Im Deutschen wird der Infinitiv Perfekt mit dem Partizip II und dem Infinitiv von „haben“ oder „sein“ gebildet: „gerufen (zu) haben“, „gekommen (zu) sein“. Der lateinische Infinitiv Perfekt wird gebildet, indem an den Perfektstamm (Verweis L13 G1 F, G2 F; L14 G2 F; L15 G1 F, G2 F) die Endung -isse angefügt wird: vocāv-isse, vēn-isse. Schema: Perfektstamm (vocāv-) + Endung -isse = „gerufen (zu) haben“. Lerntipp: Die Endung -isse ist das Signal für den Infinitiv Perfekt.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
-  "regel_abstand": "mittel",
-  "regel_abstand_wert": 48,
-  "regel_offen": []
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
+  "regel_abstand": "eigenstaendig",
+  "regel_abstand_wert": 36,
+  "regel_offen": [],
+  "verweist_auf": [
+   "G-B1-L15-G1F",
+   "G-B1-L15-G2F",
+   "G-B1-L14-G2F",
+   "G-B1-L13-G1F",
+   "G-B1-L13-G2F"
+  ]
  },
  {
   "typ": "schritt",
@@ -5271,7 +5305,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "Geschafft! (S.219): Du kennst nun zwei Infinitive (L18 Ü4). Der Infinitiv Präsens nennt ein Geschehen, das im selben Moment abläuft wie die übergeordnete Handlung: Gleichzeitigkeit (Infinitiv der Gleichzeitigkeit). Der Infinitiv Perfekt dagegen steht für ein Geschehen, das vorher stattfand: Vorzeitigkeit (Infinitiv der Vorzeitigkeit). Merke: Inf. Präs. → Gleichzeitigkeit; Inf. Perf. → Vorzeitigkeit. Für die Übersetzung gilt beim Infinitiv Perfekt: Er sagt immer, dass etwas der übergeordneten Handlung vorausging. Im deutschen dass-Satz setzt du deshalb ein Tempus ein, das früher liegt als das Tempus des übergeordneten Satzes: übergeordnetes Präsens → Perfekt; Vergangenheitstempus → Plusquamperfekt.",
+  "regel": "Geschafft! Du kennst jetzt den Infinitiv Präsens und den Infinitiv Perfekt im Aktiv. Der Infinitiv Präsens nennt ein Geschehen, das im selben Moment abläuft wie die übergeordnete Handlung: Gleichzeitigkeit (Infinitiv der Gleichzeitigkeit). Der Infinitiv Perfekt dagegen steht für ein Geschehen, das vorher stattfand: Vorzeitigkeit (Infinitiv der Vorzeitigkeit). Merke: Inf. Präs. → Gleichzeitigkeit; Inf. Perf. → Vorzeitigkeit. Für die Übersetzung gilt beim Infinitiv Perfekt: Er sagt immer, dass etwas der übergeordneten Handlung vorausging. Im deutschen dass-Satz setzt du deshalb ein Tempus ein, das früher liegt als das Tempus des übergeordneten Satzes: übergeordnetes Präsens → Perfekt; Vergangenheitstempus → Plusquamperfekt.",
   "formen": [
    {
     "titel": "Übersetzung des Inf. Perf. im dt. dass-Satz (lat. AcI)",
@@ -5345,7 +5379,7 @@
   "unsicher": "Der Kasten 'Geschafft!' steht auf S.219 ohne eigene G-Kennung; dem G1 S zugeordnet.",
   "doppelte_kennung": false,
   "regel_alt": "Der Infinitiv Perfekt bezeichnet immer eine Handlung, die vor der übergeordneten Handlung stattgefunden hat. Das Zeitverhältnis heißt Vorzeitigkeit; der Infinitiv Perfekt heißt daher Infinitiv der Vorzeitigkeit. Bei der Übersetzung ins Deutsche muss im dass-Satz ein Tempus stehen, das vorzeitig zum Tempus der übergeordneten Handlung ist: übergeordnetes Präsens → Perfekt; Vergangenheitstempus → Plusquamperfekt. Kasten „Geschafft!“ (S.219): Du kennst zwei Infinitive (Verweis L18 Ü4). Der Infinitiv Präsens gibt ein Geschehen an, das im selben Moment wie die übergeordnete Handlung stattfindet, also gleichzeitig ist (Infinitiv der Gleichzeitigkeit). Der Infinitiv Perfekt gibt ein Geschehen an, das vor der übergeordneten Handlung stattgefunden hat, also vorzeitig ist (Infinitiv der Vorzeitigkeit). Lerntipp: Inf. Präs. → Inf. der Gleichzeitigkeit; Inf. Perf. → Inf. der Vorzeitigkeit.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
   "regel_abstand_wert": 20,
   "regel_offen": []
@@ -5789,7 +5823,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "Kardinalzahlen (Grundzahlen) nennen die Menge an Personen oder Sachen und antworten auf „Wie viele?“, etwa „ein Held“ oder „zwei Schlangen“. Von den Grundzahlen bis 100 beugst du ūnus („ein“), duo („zwei“) und trēs („drei“); die übrigen haben nur eine Form. Auch Hunderter ab 200 werden gebeugt. Ordinalzahlen (Ordnungszahlen) geben die Reihenfolge an und antworten auf „Der Wievielte?“, etwa „das erste Ungeheuer“ oder „die zweite Heldentat“. Sie werden wie Adjektive der a- und o-Deklination gebeugt und müssen mit dem Bezugswort immer in KNG übereinstimmen (KNG-Kongruenz): prīmum mōnstrum heißt „das erste Ungeheuer“. Anschließend zeigt eine Tabelle die Zahlen 1 bis 12 als Ziffer, Kardinal- und Ordinalzahl.",
+  "regel": "Kardinalzahlen (Grundzahlen) nennen die Menge an Personen oder Sachen und antworten auf „Wie viele?“, etwa „ein Held“ oder „zwei Schlangen“. Von den Grundzahlen bis 100 beugst du ūnus („ein“), duo („zwei“) und trēs („drei“); die übrigen haben nur eine Form. Auch Hunderter ab 200 werden gebeugt. Ordinalzahlen (Ordnungszahlen) geben die Reihenfolge an und antworten auf „Der Wievielte?“, etwa „das erste Ungeheuer“ oder „die zweite Heldentat“. Sie werden wie Adjektive der a- und o-Deklination gebeugt und müssen mit dem Bezugswort immer in KNG übereinstimmen (KNG-Kongruenz): prīmum mōnstrum heißt „das erste Ungeheuer“. Die Formen zeigen die Zahlen 1 bis 12 als Ziffer, Kardinal- und Ordinalzahl.",
   "formen": [
    {
     "titel": "Deklination von ūnus, duo, trēs",
@@ -5971,9 +6005,9 @@
   "unsicher": "Langzeichen bei duōrum/duārum und in quārtus/quīntus/octāvus/nōnus aus Bildschirmschrift gelesen; sonst gut lesbar.",
   "doppelte_kennung": false,
   "regel_alt": "Die Kardinalzahlen (Grundzahlen) geben die Anzahl von Personen oder Sachen an und antworten auf die Frage „Wie viele?“ – „ein Held“, „zwei Schlangen“. Von den Kardinalzahlen werden ūnus – „ein“, duo – „zwei“ und trēs – „drei“ dekliniert; die anderen haben nur eine Form. Die Ordinalzahlen (Ordnungszahlen) antworten auf die Frage „Der Wievielte?“ – „das erste Ungeheuer“, „die zweite Heldentat“. Die Ordinalzahlen werden wie die Adjektive der a- und o-Deklination dekliniert und stimmen mit ihrem Bezugswort immer in Kasus, Numerus und Genus überein (KNG-Kongruenz): prīmum mōnstrum – „das erste Ungeheuer“. Es folgt eine Tabelle mit Zahlzeichen, Kardinal- und Ordinalzahlen von 1 bis 12.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
-  "regel_abstand_wert": 37,
+  "regel_abstand_wert": 35,
   "regel_offen": []
  },
  {
@@ -6188,7 +6222,7 @@
   "formen_anzahl": 0,
   "art": "",
   "text": "",
-  "regel": "Bezieht sich ein Pronomen auf das Subjekt seines Satzes zurück, steht das reflexive Personalpronomen. Fehlt dieser Rückbezug (nicht-reflexiv), nimmst du die passende Form von is, ea, id (L10 G2 S; S.225). Merke dir diese Gruppe gemeinsam („Spiegelpronomina“): suus, sua, suum; sibi, sē, sēcum. sē, sibi und suus verweisen in diesen Beispielen auf das Subjekt.",
+  "regel": "Bezieht sich ein Pronomen auf das Subjekt seines Satzes zurück, steht das reflexive Personalpronomen. Ohne Rückbezug auf das Subjekt verwendest du hier die passende Form von is, ea, id. Merke dir diese Gruppe gemeinsam („Spiegelpronomina“): suus, sua, suum; sibi, sē, sēcum. sē, sibi und suus verweisen in diesen Beispielen auf das Subjekt.",
   "formen": [],
   "buchbeispiele": [
    {
@@ -6213,10 +6247,13 @@
   "unsicher": "Absatz 4 steht auf S.225 und gehört zu G2 S.",
   "doppelte_kennung": false,
   "regel_alt": "Das reflexive Personalpronomen wird verwendet, wenn sich das Pronomen auf das Subjekt bezieht. Ist das Personalpronomen nicht-reflexiv verwendet, setzt man die entsprechende Form von is, ea, id (Verweis L10 G2 S) (S.225). Lerntipp „Spiegelpronomina“: suus, sua, suum; sibi, sē, sēcum – die Pronomina, die mit „s“ beginnen, beziehen sich auf das Subjekt, sind also reflexiv.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
-  "regel_abstand_wert": 37,
-  "regel_offen": []
+  "regel_abstand_wert": 34,
+  "regel_offen": [],
+  "verweist_auf": [
+   "G-B1-L10-G2S"
+  ]
  },
  {
   "typ": "schritt",
@@ -6234,7 +6271,7 @@
   "formen_anzahl": 0,
   "art": "",
   "text": "",
-  "regel": "Auch im AcI (L17 G1 S) wird unterschieden, ob ein Pronomen der 3. Person als Subjekt reflexiv ist oder nicht (L20 Ü6, 7). Ist es reflexiv, setzt man das reflexive Personalpronomen; ist es nicht reflexiv, eine Form von is, ea, id.",
+  "regel": "Auch im AcI wird unterschieden, ob ein Pronomen der 3. Person als Subjekt reflexiv ist oder nicht. Ist es reflexiv, setzt man das reflexive Personalpronomen; ist es nicht reflexiv, eine Form von is, ea, id.",
   "formen": [],
   "buchbeispiele": [
    {
@@ -6259,10 +6296,13 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Wenn das Subjekt im AcI (Verweis L17 G1 S) ein Pronomen der 3. Person ist, unterscheidet das Lateinische ebenfalls zwischen reflexiver und nicht-reflexiver Verwendung (Verweis L20 Ü6, 7). Bei reflexiver Verwendung steht im AcI eine Form des reflexiven Personalpronomens. Bei nicht-reflexiver Verwendung steht im AcI eine Form von is, ea, id.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
-  "regel_abstand_wert": 37,
-  "regel_offen": []
+  "regel_abstand_wert": 33,
+  "regel_offen": [],
+  "verweist_auf": [
+   "G-B1-L17-G1S"
+  ]
  },
  {
   "typ": "schritt",
@@ -6364,7 +6404,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "īre hat den Perfektstamm i-, und die Tempora dazu bildet man regelmäßig. Folgt auf den Stamm die Silbe -is-, fließen das i- des Stammes und das -i- der Endung ineinander. Der Inf. Perf. heißt īsse. Mehrdeutig sind eo, is, ii (im Buch ohne Längenzeichen gedruckt): Sie können von īre kommen oder vom Demonstrativpronomen is, ea, id (L21 Ü3).",
+  "regel": "īre hat den Perfektstamm i-, und die Tempora dazu bildet man regelmäßig. Folgt auf den Stamm die Silbe -is-, fließen das i- des Stammes und das -i- der Endung ineinander. Der Inf. Perf. heißt īsse. Ohne Längenzeichen sind eo, is und ii mehrdeutig. Sie können zu īre oder zu is, ea, id gehören. Zum Beispiel heißt īs „du gehst“, is dagegen „der“ oder „er“.",
   "formen": [
    {
     "titel": "īre – Perfekt",
@@ -6418,10 +6458,15 @@
   "unsicher": "Randkasten klein gedruckt: 'eo, is, ii' gelesen als eō, is, iī. [Runde 8 (12.12.2026, Druckbild S.226, zwei Lesungen, hoch): Grammatikteil S.226 druckt īstī / īstis (Tabelle īre - Perfekt, 2. P.); der Anhang S.249 (9.2.3 īre) druckt ebenso īstī / īstis: Grammatikteil und Anhang drucken gleich, keine Abweichung. Der frühere Vermerk (Runde 5), S.226 habe istī / istis, beruhte auf einer Lesung ohne Bildbeleg und ist berichtigt. Randkasten 'eo, is, ii': Runde 8 las ihn als Zusatzfund ohne Längenzeichen (eo, is, ii); Datei-Regel führt weiter eō, is, iī, da keine Zwei-Lesungen-Entscheidung vorliegt (Restliste).]",
   "doppelte_kennung": false,
   "regel_alt": "Der Perfektstamm von īre ist i-. Die Tempora mit dem Perfektstamm werden regelmäßig gebildet. Nur in den Formen, in denen ein -is- auf den Stamm folgt, verschmilzt das i- des Stammes mit dem -i- der Personalendung. Inf. Perf.: īsse. Randkasten (!): eo, is, ii (im Buch ohne Längenzeichen gedruckt) – diese Formen sind mehrdeutig: Sie können entweder von īre oder von dem Demonstrativpronomen is, ea, id kommen (Verweis L21 Ü3).",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
-  "regel_abstand": "mittel",
-  "regel_abstand_wert": 48,
-  "regel_offen": []
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
+  "regel_abstand": "eigenstaendig",
+  "regel_abstand_wert": 36,
+  "regel_offen": [
+   "am_druck_pruefen"
+  ],
+  "regel_offen_hinweis": {
+   "am_druck_pruefen": "Formulierung „im Buch ohne Längenzeichen gedruckt“ ist ersetzt (ChatGPT 1795: „Ohne Längenzeichen sind eo, is und ii mehrdeutig …“); am Druck prüfen, ob eo, is, ii wirklich ohne Längenzeichen stehen und īs (2. Sg. von īre) gedruckt ist."
+  }
  },
  {
   "typ": "schritt",
@@ -6691,7 +6736,7 @@
   "formen_anzahl": 0,
   "art": "",
   "text": "",
-  "regel": "Das Plusquamperfekt zeigt Vorzeitigkeit in der Vergangenheit an: Eine vergangene Handlung liegt noch weiter zurück als ein anderes vergangenes Geschehen (L22 Ü3). Beispiel: Aenēās ex urbe Trōiā, quam Graecī anteā incenderant, fūgit. – „Aeneas floh aus der Stadt Troja, die die Griechen vorher in Brand gesetzt hatten.“ Das Plusquamperfekt incenderant („hatten in Brand gesetzt“) steht im Nebensatz, das Perfekt fūgit („floh“) im Hauptsatz; incenderant geschah vor fūgit.",
+  "regel": "Das Plusquamperfekt zeigt Vorzeitigkeit in der Vergangenheit an: Eine vergangene Handlung liegt noch weiter zurück als ein anderes vergangenes Geschehen. Beispiel: Aenēās ex urbe Trōiā, quam Graecī anteā incenderant, fūgit. – „Aeneas floh aus der Stadt Troja, die die Griechen vorher in Brand gesetzt hatten.“ Das Plusquamperfekt incenderant („hatten in Brand gesetzt“) steht im Nebensatz, das Perfekt fūgit („floh“) im Hauptsatz; incenderant geschah vor fūgit.",
   "formen": [],
   "buchbeispiele": [
    {
@@ -6712,7 +6757,7 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Das Plusquamperfekt drückt eine Vorzeitigkeit in der Vergangenheit aus, beschreibt also eine vergangene Handlung, die vor einem anderen Geschehen in der Vergangenheit stattgefunden hat (Verweis L22 Ü3). Im Beispiel steht das Plusquamperfekt (incenderant) im Nebensatz, das Perfekt (fūgit) im Hauptsatz.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
   "regel_abstand_wert": 32,
   "regel_offen": []
@@ -7381,7 +7426,7 @@
   "formen_anzahl": 3,
   "art": "",
   "text": "",
-  "regel": "Das Futur II ist im Lateinischen eine zweite Form der Zukunft. Deutsch: „werden“ + Infinitiv Perfekt („er wird gerufen haben“). Lateinisch: Zusammengesetzt aus Perfektstamm (vocāv-), Tempuszeichen -eri- und Personalendung (-t); bloß die 1. P. Sg. bekommt stattdessen -er-: vocāv-er-ō. Merke: Wer -eri- sieht, erkennt das Futur II. Verwechslungsgefahr: vocāv-era-t ↔ vocāv-eri-t; -era- bedeutet Plusquamperfekt, -eri- Futur II. Es wird bei allen Perfektarten gleich gebildet (siehe Tabelle) und gilt auch für esse, posse und īre: esse: fuerō, fueris, fuerit, fuerimus, fueritis, fuerint (fuerō bedeutet „ich werde gewesen sein“). posse: potuerō, potueris, potuerit, potuerimus, potueritis, potuerint (potuerō bedeutet „ich werde gekonnt haben“). īre: ierō, ieris, ierit, ierimus, ieritis, ierint (ierō bedeutet „ich werde gegangen sein“). Merkformel: Perfektstamm + Futur I von esse ergibt das Futur II, in der 3. P. Pl. mit -erint (fu-erō, audīv-erit, fēc-erint).",
+  "regel": "Das Futur II ist im Lateinischen eine zweite Form der Zukunft. Deutsch: „werden“ + Infinitiv Perfekt („er wird gerufen haben“). Lateinisch: Zusammengesetzt aus Perfektstamm (vocāv-), Tempuszeichen -eri- und Personalendung (-t); bloß die 1. P. Sg. bekommt stattdessen -er-: vocāv-er-ō. Merke: Wer -eri- sieht, erkennt das Futur II. Verwechslungsgefahr: vocāv-era-t ↔ vocāv-eri-t; -era- bedeutet Plusquamperfekt, -eri- Futur II. Das Futur II wird bei allen Perfektarten gleich gebildet (siehe Formen) und gilt auch für esse, posse und īre: esse: fuerō, fueris, fuerit, fuerimus, fueritis, fuerint (fuerō bedeutet „ich werde gewesen sein“). posse: potuerō, potueris, potuerit, potuerimus, potueritis, potuerint (potuerō bedeutet „ich werde gekonnt haben“). īre: ierō, ieris, ierit, ierimus, ieritis, ierint (ierō bedeutet „ich werde gegangen sein“). Merkformel: Perfektstamm + Futur I von esse ergibt das Futur II, in der 3. P. Pl. mit -erint (fu-erō, audīv-erit, fēc-erint).",
   "formen": [
    {
     "titel": "v-Perfekt: vocāre (Futur II)",
@@ -7484,9 +7529,9 @@
   "unsicher": "Tabellenzeile 3. P. Pl. 'vocāv-eri-nt'; 3. P. Pl. 'fuerint' u. a. aus Kleindruck.",
   "doppelte_kennung": false,
   "regel_alt": "Das lateinische Futur II ist ein weiteres Tempus der Zukunft. Im Deutschen wird das Futur II mit einer Form von „werden“ und dem Infinitiv Perfekt gebildet: „er wird gerufen haben“. Das Futur II wird gebildet, indem an den Perfektstamm das Tempuszeichen -eri- und die Personalendungen angefügt werden. Eine Ausnahme ist die 1. P. Sg.; hier wird -er- eingefügt: vocāv-er-ō. Schema: Perfektstamm (vocāv-) + Tempuszeichen (-eri-) + Personalendung (-t). Lerntipp: Das Tempuszeichen -eri- ist das Signal für das Futur II. Randkasten (!): vocāv-era-t ↔ vocāv-eri-t – die Tempuszeichen sind sehr ähnlich: -era- → Plqupf.; -eri- → Fut. II. Die Bildung des Futur II ist immer gleich (Tabelle für alle Perfektarten). Auch das Futur II von esse, posse und īre wird so gebildet: fuerō („ich werde gewesen sein“), fueris, fuerit, fuerimus, fueritis, fuerint; potuerō („ich werde gekonnt haben“), potueris, potuerit, potuerimus, potueritis, potuerint; ierō („ich werde gegangen sein“), ieris, ierit, ierimus, ieritis, ierint. Lerntipp: fu-erō, audīv-erit, fēc-erint; Futur II = Perfektstamm + Fut. I von esse/-erint (3. P. Pl.).",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
-  "regel_abstand_wert": 35,
+  "regel_abstand_wert": 24,
   "regel_offen": []
  },
  {
@@ -7843,7 +7888,7 @@
   "formen_anzahl": 6,
   "art": "",
   "text": "",
-  "regel": "Das deutsche Präsens Passiv bildest du mit „werden“ und dem Partizip II („ich werde ermahnt“). Im Lateinischen hat das Passiv eigene Personalendungen, die an den Präsensstamm treten: -or (oder -r), -ris, -tur, -mur, -minī, -ntur, also von der ersten Person Singular bis zur dritten Person Plural. Diese Endungen gelten in allen Konjugationen. In der konsonantischen Konjugation erscheinen dieselben Bindevokale wie im Aktiv (ag- + -i- + -tur); nur die zweite Person Singular weicht ab (ageris, caperis). Für den deutschen Infinitiv Passiv verbindest du das Partizip II mit „werden“, etwa „gerufen (zu) werden“, „ermahnt (zu) werden“; im Lateinischen ist das der Infinitiv Präsens Passiv. Bei a-, e- und i-Konjugation hängst du -rī an den Präsensstamm (vocā-rī, monē-rī, audī-rī); die konsonantischen Verben enden auf -ī (agī, capī). Achtung: -ī ist mehrdeutig, es kann die erste Person Singular Perfekt Aktiv sein (ēgī) oder der Infinitiv Präsens Passiv (agī). Die Tabellen stehen unter Formen.",
+  "regel": "Das deutsche Präsens Passiv bildest du mit „werden“ und dem Partizip II („ich werde ermahnt“). Im Lateinischen hat das Passiv eigene Personalendungen, die an den Präsensstamm treten: -or (oder -r), -ris, -tur, -mur, -minī, -ntur, also von der ersten Person Singular bis zur dritten Person Plural. Diese Endungen gelten in allen Konjugationen. In der konsonantischen Konjugation erscheinen dieselben Bindevokale wie im Aktiv (ag- + -i- + -tur); nur die zweite Person Singular weicht ab (ageris, caperis). Für den deutschen Infinitiv Passiv verbindest du das Partizip II mit „werden“, etwa „gerufen (zu) werden“, „ermahnt (zu) werden“; im Lateinischen ist das der Infinitiv Präsens Passiv. Bei a-, e- und i-Konjugation hängst du -rī an den Präsensstamm (vocā-rī, monē-rī, audī-rī); die konsonantischen Verben enden auf -ī (agī, capī). Achtung: -ī ist mehrdeutig, es kann die erste Person Singular Perfekt Aktiv sein (ēgī) oder der Infinitiv Präsens Passiv (agī). Siehe Formen.",
   "formen": [
    {
     "titel": "e-Konj.: monēre, Präsens Passiv",
@@ -7958,7 +8003,7 @@
   "quelle_zweitfassung": "band2_grammatik_GPT.json",
   "voraussetzungen_zweitfassung": "Präsensstamm und Konjugationsklassen",
   "regel_alt": "Deutsch: Präsens Passiv mit 'werden' im Präsens + Partizip II ('ich werde ermahnt'). Latein: nach dem Bausteinprinzip; das Passiv hat eigene Personalendungen, die direkt an den Präsensstamm treten: -or (bzw. -r), -ris, -tur, -mur, -minī, -ntur (1. P. Sg. bis 3. P. Pl.). Lerntipp: -(o)r, -ris, -tur, -mur, -minī, -ntur – die Personalendungen im Passiv sind immer gleich. Bei der kons. Konjugation werden dieselben Bindevokale wie im Aktiv eingefügt (Stamm ag- + Bindevokal -i- + -tur); nur die 2. P. Sg. unterscheidet sich (ageris, caperis). Infinitiv Präsens Passiv: deutsch Partizip II + Infinitiv von 'werden' ('gerufen (zu) werden', 'ermahnt (zu) werden'). Bei a-, e-, i-Konjugation Endung -rī an den Präsensstamm (vocā-rī, monē-rī, audī-rī); bei der kons. Konjugation endet er auf -ī (agī, capī). Randhinweis (!): die Endung -ī ist mehrdeutig – Personalendung 1. P. Sg. Perf. (ēgī) oder Endung Inf. Präs. Pass. (agī).",
-  "regel_stand": "F8 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
   "regel_abstand_wert": 40,
   "regel_offen": [
@@ -8246,7 +8291,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "hic, haec, hoc heißt „dieser“ und ist ein Demonstrativpronomen (Zeigewort). Es richtet sich nach seinem Bezugswort in Kasus, Numerus und Genus (KNG-Kongruenz). Aufgepasst bei hoc und hōc: kurzes o bedeutet Nominativ oder Akkusativ Singular sächlich, langes ō Ablativ Singular männlich oder sächlich. Im Plural helfen dir die Formen der a- und o-Deklination. Auch haec ist mehrdeutig: Nominativ Singular weiblich, Nominativ Plural sächlich oder Akkusativ Plural sächlich; Zusammenhang und Zahl des Prädikats entscheiden. Die Tabellen stehen unter Formen.",
+  "regel": "hic, haec, hoc heißt „dieser“ und ist ein Demonstrativpronomen (Zeigewort). Es richtet sich nach seinem Bezugswort in Kasus, Numerus und Genus (KNG-Kongruenz). Aufgepasst bei hoc und hōc: kurzes o bedeutet Nominativ oder Akkusativ Singular sächlich, langes ō Ablativ Singular männlich oder sächlich. Im Plural helfen dir die Formen der a- und o-Deklination. Auch haec ist mehrdeutig: Nominativ Singular weiblich, Nominativ Plural sächlich oder Akkusativ Plural sächlich; Zusammenhang und Zahl des Prädikats entscheiden. Siehe Formen.",
   "formen": [
    {
     "titel": "hic, haec, hoc – Singular",
@@ -8348,9 +8393,9 @@
   "quelle_zweitfassung": "band2_grammatik_GPT.json",
   "voraussetzungen_zweitfassung": "Kasus, Numerus und Genus",
   "regel_alt": "hic – 'dieser' ist ein Demonstrativpronomen. Es stimmt mit seinem Bezugswort immer in Kasus, Numerus und Genus überein (KNG-Kongruenz). Randhinweise: (!) hoc ↔ hōc: kurzes o = Nom./Akk. Sg. n; langes ō = Abl. Sg. m/n. Lerntipp: Im Plural helfen die Formen der a-/o-Deklination. (!) haec ist mehrdeutig: Nom. Sg. f, Nom. Pl. n, Akk. Pl. n; Textzusammenhang und Numerus des Prädikats helfen.",
-  "regel_stand": "F8 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
-  "regel_abstand_wert": 41,
+  "regel_abstand_wert": 42,
   "regel_offen": []
  },
  {
@@ -9115,7 +9160,7 @@
   "formen_anzahl": 3,
   "art": "",
   "text": "",
-  "regel": "Perfekt, Plusquamperfekt und Futur II Passiv bildest du in allen Konjugationen aus dem PPP und einer Form von esse. Welche Zeit entsteht, hängt von der Zeit von esse ab: Perfekt (Präsens von esse), Plusquamperfekt (Imperfekt von esse), Futur II (Futur I von esse). Das PPP richtet sich nach dem Subjekt. Auf Deutsch gibt es dafür: Perfekt – „sein“ im Präsens + Partizip II + „worden“; Plusquamperfekt – „sein“ im Präteritum + Partizip II + „worden“; Futur II – „werden“ im Präsens + Partizip II + „worden sein“. Vergleiche: vocātus est ist Perfekt, vocātus erat Plusquamperfekt, vocātus erit Futur II. Die Beispieltabellen stehen unter Formen.",
+  "regel": "Perfekt, Plusquamperfekt und Futur II Passiv bildest du in allen Konjugationen aus dem PPP und einer Form von esse. Welche Zeit entsteht, hängt von der Zeit von esse ab: Perfekt (Präsens von esse), Plusquamperfekt (Imperfekt von esse), Futur II (Futur I von esse). Das PPP richtet sich nach dem Subjekt. Auf Deutsch gibt es dafür: Perfekt – „sein“ im Präsens + Partizip II + „worden“; Plusquamperfekt – „sein“ im Präteritum + Partizip II + „worden“; Futur II – „werden“ im Präsens + Partizip II + „worden sein“. Vergleiche: vocātus est ist Perfekt, vocātus erat Plusquamperfekt, vocātus erit Futur II. Beispiele siehe Formen.",
   "formen": [
    {
     "titel": "a-Konj.: vocāre, Perfekt Passiv",
@@ -9234,7 +9279,7 @@
   "quelle_zweitfassung": "band2_grammatik_GPT.json",
   "voraussetzungen_zweitfassung": "PPP und Präsens, Imperfekt, Futur I von esse",
   "regel_alt": "Perfekt Passiv: wird in allen Konjugationen mit dem PPP und einer Form von esse im Präsens gebildet. Lerntipp: lat. PPP + Präsens von esse; dt. Präsens von 'sein' + Partizip II + 'worden'. Plusquamperfekt Passiv (S.199): in allen Konjugationen mit dem PPP und einer Form von esse im Imperfekt. Lerntipp: lat. PPP + Imperfekt von esse; dt. Präteritum von 'sein' + Partizip II + 'worden'. Futur II Passiv: in allen Konjugationen mit dem PPP und einer Form von esse im Futur I. Lerntipp: lat. PPP + Fut. I von esse; dt. Präsens von 'werden' + Partizip II + 'worden sein'. Randhinweis (!): vocātus est: Perf.; vocātus erat: Plqupf.; vocātus erit: Fut. II – das Tempus von esse entscheidet.",
-  "regel_stand": "F8 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
   "regel_abstand_wert": 31,
   "regel_offen": []
@@ -9853,7 +9898,7 @@
   "formen_anzahl": 3,
   "art": "",
   "text": "",
-  "regel": "Dem deutschen Partizip I („rufend, hörend“) entspricht im Lateinischen das Partizip Präsens Aktiv (PPA). Im Nominativ Singular erkennst du das PPA an -ns, in den meisten übrigen Formen an -nt-. An den Präsensstamm kommt dieses Signal, dann folgen dieselben Endungen wie bei einendigen Adjektiven der konsonantischen Deklination mit -ī, -ia, -ium, zum Beispiel ingēns, Genitiv ingentis (voca-/mone- + -nt- + -is im Genitiv Singular). Als Partizip hat es im Ablativ Singular normalerweise -e (voca-nt-e). Wie jedes Adjektiv stimmt das PPA mit dem Bezugswort in Kasus, Numerus und Genus überein (KNG-Kongruenz). In der i- und konsonantischen Konjugation steht zwischen Stamm und -ns/-nt- der Bindevokal -e-: audi-ē-ns, audi-e-nt-is; ag-ē-ns, ag-e-nt-is; capi-ē-ns, capi-e-nt-is. Sonderformen: i-ē-ns, e-u-nt-is; vol-ē-ns, vol-e-nt-is; nōl-ē-ns, nōl-e-nt-is. Beachte cum ōrātōre vocante: Im Ablativ Singular endet das PPA auf -e. Merke an dominī vocantēs „rufende Herren“: lateinisch zeigt -nt- das PPA an, deutsch ist „-nd-“ das Zeichen des Partizips I. Die Tabellen stehen unter Formen.",
+  "regel": "Dem deutschen Partizip I („rufend, hörend“) entspricht im Lateinischen das Partizip Präsens Aktiv (PPA). Im Nominativ Singular erkennst du das PPA an -ns, in den meisten übrigen Formen an -nt-. An den Präsensstamm kommt dieses Signal, dann folgen dieselben Endungen wie bei einendigen Adjektiven der konsonantischen Deklination mit -ī, -ia, -ium, zum Beispiel ingēns, Genitiv ingentis (voca-/mone- + -nt- + -is im Genitiv Singular). Als Partizip hat es im Ablativ Singular normalerweise -e (voca-nt-e). Wie jedes Adjektiv stimmt das PPA mit dem Bezugswort in Kasus, Numerus und Genus überein (KNG-Kongruenz). In der i- und konsonantischen Konjugation steht zwischen Stamm und -ns/-nt- der Bindevokal -e-: audi-ē-ns, audi-e-nt-is; ag-ē-ns, ag-e-nt-is; capi-ē-ns, capi-e-nt-is. Sonderformen: i-ē-ns, e-u-nt-is; vol-ē-ns, vol-e-nt-is; nōl-ē-ns, nōl-e-nt-is. Beachte cum ōrātōre vocante: Im Ablativ Singular endet das PPA auf -e. Merke an dominī vocantēs „rufende Herren“: lateinisch zeigt -nt- das PPA an, deutsch ist „-nd-“ das Zeichen des Partizips I. Siehe Formen.",
   "formen": [
    {
     "titel": "PPA vocāns – Singular",
@@ -9998,7 +10043,7 @@
   "quelle_zweitfassung": "band2_grammatik_GPT.json",
   "voraussetzungen_zweitfassung": "Präsensstamm und einendige Adjektive",
   "regel_alt": "Das lateinische Partizip Präsens Aktiv (PPA) entspricht dem deutschen Partizip I ('rufend, hörend'). Die Formen des PPA werden gebildet, indem an den Präsensstamm das Signal -nt- und die gleichen Endungen wie bei den einendigen Adjektiven der kons. Deklination auf -ī, -ia, -ium (z. B. ingēns; Gen. ingentis) angefügt werden (Stamm voca-/mone- + Signal -nt- + Endung -is im Gen. Sg.). Eine Ausnahme bildet der Abl. Sg. (voca-nt-e). Das PPA steht in KNG-Kongruenz zu seinem Bezugswort. In der i- und kons. Konjugation wird zwischen Stamm und -ns bzw. -nt- zusätzlich der Bindevokal -e- eingefügt (audi-ē-ns, audi-e-nt-is; ag-ē-ns, ag-e-nt-is; capi-ē-ns, capi-e-nt-is). Die Sonderkonjugationen bilden das PPA so: i-ē-ns, e-u-nt-is; vol-ē-ns, vol-e-nt-is; nōl-ē-ns, nōl-e-nt-is. Randhinweis (!): cum ōrātōre vocante – im Abl. Sg. endet das PPA auf -e. Lerntipp: dominī vocantēs – 'rufende Herren': -nt- → Signal für lat. PPA; '-nd-' → Signal für dt. Partizip I.",
-  "regel_stand": "F8 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
   "regel_abstand_wert": 39,
   "regel_offen": []
@@ -11697,7 +11742,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "Die Formen von ipse, ipsa, ipsum entsprechen denen von ille, illa, illud. Anders ist nur der Nominativ und Akkusativ Singular sächlich: Er lautet ipsum. Außerdem heißt es im Nominativ Singular männlich ipse, nicht ipsus. Die Tabellen stehen unter Formen.",
+  "regel": "Die Formen von ipse, ipsa, ipsum entsprechen denen von ille, illa, illud. Anders ist nur der Nominativ und Akkusativ Singular sächlich: Er lautet ipsum. Außerdem heißt es im Nominativ Singular männlich ipse, nicht ipsus. Siehe Formen.",
   "formen": [
    {
     "titel": "ipse – Singular",
@@ -11798,9 +11843,9 @@
   "quelle_zweitfassung": "band2_grammatik_GPT.json",
   "voraussetzungen_zweitfassung": "Deklination von ille kennen, Kasus, Numerus und Genus bestimmen, neutrale Formen in Nominativ und Akkusativ erkennen.",
   "regel_alt": "ipse, ipsa, ipsum wird genauso dekliniert wie ille, illa, illud. Nur Nom. und Akk. Sg. n lauten ipsum (im Druck fett hervorgehoben). Hinweis: Im Nom. Sg. m steht ipse (nicht ipsus).",
-  "regel_stand": "F8 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
-  "regel_abstand_wert": 26,
+  "regel_abstand_wert": 27,
   "regel_offen": []
  },
  {
@@ -11895,7 +11940,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "īdem, eadem, idem heißt „derselbe“ und ist ein Demonstrativpronomen: vir īdem – „derselbe Mann“ (und kein anderer). Du bildest es, indem du an die Formen von is, ea, id die Silbe -dem hängst; in einigen Formen gibt es Abweichungen. Als Eselsbrücke: is, ea, id plus -dem ergibt īdem. Beachte eundem, eandem, eōrundem, eārundem: Aus -m + -dem wird -ndem. īdem ac bedeutet „derselbe wie“. Steht ein Gegensatz im Satz, kannst du īdem mit „aber auch, trotzdem“ übersetzen: Mēdēa Iāsonem māgnō cum amōre adiūvit. Eadem frātrī īnsidiās crūdēlēs parāvit. – „Medea half Jason mit großer Liebe. Sie bereitete aber auch ihrem Bruder einen grausamen Hinterhalt.“ Die Tabellen stehen unter Formen.",
+  "regel": "īdem, eadem, idem heißt „derselbe“ und ist ein Demonstrativpronomen: vir īdem – „derselbe Mann“ (und kein anderer). Du bildest es, indem du an die Formen von is, ea, id die Silbe -dem hängst; in einigen Formen gibt es Abweichungen. Als Eselsbrücke: is, ea, id plus -dem ergibt īdem. Beachte eundem, eandem, eōrundem, eārundem: Aus -m + -dem wird -ndem. īdem ac bedeutet „derselbe wie“. Steht ein Gegensatz im Satz, kannst du īdem mit „aber auch, trotzdem“ übersetzen: Mēdēa Iāsonem māgnō cum amōre adiūvit. Eadem frātrī īnsidiās crūdēlēs parāvit. – „Medea half Jason mit großer Liebe. Sie bereitete aber auch ihrem Bruder einen grausamen Hinterhalt.“ Siehe Formen.",
   "formen": [
    {
     "titel": "īdem – Singular",
@@ -12005,7 +12050,7 @@
   "quelle_zweitfassung": "band2_grammatik_GPT.json",
   "voraussetzungen_zweitfassung": "Formen von is, ea, id und ihre Funktion als Pronomen kennen, Kasus, Numerus und Genus erkennen.",
   "regel_alt": "1. īdem – „derselbe“ ist ein Demonstrativpronomen; es bezeichnet etwas Identisches: vir īdem = „derselbe Mann“ (und kein anderer). 2. Die Formen von īdem werden gebildet, indem -dem an die Formen von is, ea, id angefügt wird; in einigen Formen gibt es Ausnahmen. Lerntipp: īdem = is, ea, id + -dem. Randhinweis (Ausrufezeichen): eundem, eandem, eōrundem, eārundem – aus -m + -dem wird -ndem (m vor -dem wird zu n). 3. īdem ac heißt „derselbe wie“. 4. Bei einem ausgedrückten Gegensatz kann īdem, eadem, idem mit „aber auch, trotzdem“ übersetzt werden (Verweis L41 Ü4b); im Beispiel: Eadem = „Sie ... aber auch“.",
-  "regel_stand": "F8 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
   "regel_abstand_wert": 40,
   "regel_offen": []
@@ -12423,7 +12468,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "Das Partizip Präsens Aktiv (PPA) und das Partizip Perfekt Passiv (PPP) können als verbundenes Partizip (Participium coniunctum, PC) die Umstände einer Handlung erklären. Du übersetzt es dann auf eine von drei Arten: als Adverbialsatz (Nebensatz mit Subjunktion), als Beiordnung (Hauptsatz, angeschlossen mit „und“ und einem Adverb) oder als Präpositionalausdruck (Substantiv mit Präposition).\nSo gehst du vor: (1) Bestimme Partizip und Bezugswort und prüfe Fall, Zahl und Geschlecht (KNG). (2) Übersetze den Partizipausdruck samt zugehörigen Wörtern (geschlossene Wortstellung) zuerst als Aussagesatz. (3) Übersetze den Rest des Satzes. (4) Wähle eine passende Übersetzung und Sinnrichtung und füge das PC ein.\nDie Tabelle unter Formen ordnet jeder Sinnrichtung (temporal, kausal, konzessiv, modal) Subjunktionen, Adverbien und Präpositionen zu. Beim temporalen PC unterscheidet sie PPA (Gleichzeitigkeit) und PPP (Vorzeitigkeit). Beispiel: Lāius verba ōrāculī timēns fīlium abdūcere iūssit. – „Weil Laius die Worte des Orakels fürchtete, ließ er seinen Sohn wegbringen.“ Oder: „Laius fürchtete die Worte des Orakels und deshalb ...“ Oder: „Aus Furcht vor den Worten des Orakels ...“",
+  "regel": "Das Partizip Präsens Aktiv (PPA) und das Partizip Perfekt Passiv (PPP) können als verbundenes Partizip (Participium coniunctum, PC) die Umstände einer Handlung erklären. Du übersetzt es dann auf eine von drei Arten: als Adverbialsatz (Nebensatz mit Subjunktion), als Beiordnung (Hauptsatz, angeschlossen mit „und“ und einem Adverb) oder als Präpositionalausdruck (Substantiv mit Präposition).\nSo gehst du vor: (1) Bestimme Partizip und Bezugswort und prüfe Fall, Zahl und Geschlecht (KNG). (2) Übersetze den Partizipausdruck samt zugehörigen Wörtern (geschlossene Wortstellung) zuerst als Aussagesatz. (3) Übersetze den Rest des Satzes. (4) Wähle eine passende Übersetzung und Sinnrichtung und füge das PC ein.\nDie Formen ordnen jeder Sinnrichtung (temporal, kausal, konzessiv, modal) Subjunktionen, Adverbien und Präpositionen zu. Beim temporalen PC unterscheidet sie PPA (Gleichzeitigkeit) und PPP (Vorzeitigkeit). Beispiel: Lāius verba ōrāculī timēns fīlium abdūcere iūssit. – „Weil Laius die Worte des Orakels fürchtete, ließ er seinen Sohn wegbringen.“ Oder: „Laius fürchtete die Worte des Orakels und deshalb ...“ Oder: „Aus Furcht vor den Worten des Orakels ...“",
   "formen": [
    {
     "titel": "Übersetzungsmöglichkeiten des PC nach Sinnrichtung",
@@ -12483,9 +12528,9 @@
   "quelle_zweitfassung": "band2_grammatik_GPT.json",
   "voraussetzungen_zweitfassung": "PPA und PPP in Zeitverhältnis und Genus verbi unterscheiden, Bezugswort über Kongruenz finden und adverbiale Sinnrichtung bestimmen.",
   "regel_alt": "2. PPA und PPP können als Participium coniunctum (PC) die Funktion eines Adverbiales übernehmen und mit drei Übersetzungsmöglichkeiten wiedergegeben werden: als Adverbialsatz (Nebensatz mit Subjunktion), als Beiordnung (Hauptsatz, Anschluss mit „und“ + Adverb) oder als Präpositionalausdruck (Substantivierung mit Präposition). 3. Vorgehen beim Übersetzen eines PC (Verweis L43 Ü2a): (a) Partizip sowie Bezugswort bestimmen (KNG); (b) den Partizipialausdruck samt zugehörigen Wörtern (geschlossene Wortstellung) zunächst als Aussagesatz übersetzen; (c) den übrigen Satz übersetzen; (d) eine passende Übersetzungsmöglichkeit und eine geeignete Sinnrichtung wählen und das PC in den übrigen Satz einfügen. Die Tabelle ordnet jeder Sinnrichtung (temporal, kausal, konzessiv, modal) passende Subjunktionen, Adverbien und Präpositionen zu; beim temporalen PC wird zwischen PPA (Gleichzeitigkeit) und PPP (Vorzeitigkeit) unterschieden.",
-  "regel_stand": "F8 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
-  "regel_abstand_wert": 42,
+  "regel_abstand_wert": 41,
   "regel_offen": []
  },
  {
@@ -12702,7 +12747,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "Hier die zwei Partizipialkonstruktionen im Vergleich. Das PC kann Attribut sein (Lāius verba ab ōrāculō ēdita timuit – „Laios fürchtete die vom Orakel geäußerten Worte“) oder Adverbiale (Lāius verba ōrāculī timēns fīlium ā servīs abdūcere iūssit). Der Ablativus absolutus ist ein Adverbiale (Lāiō iubente servī fīlium abdūxērunt – „Da Laios es befahl, brachten die Sklaven seinen Sohn weg“). Das PC kann in allen Kasus stehen, der Abl. abs. nur im Ablativ. Das attributive PC übersetzt du wörtlich oder mit einem Relativsatz; das adverbiale PC und der Abl. abs. mit Adverbialsatz, Beiordnung oder Präpositionalausdruck. Die Tabelle steht unter Formen.",
+  "regel": "Hier die zwei Partizipialkonstruktionen im Vergleich. Das PC kann Attribut sein (Lāius verba ab ōrāculō ēdita timuit – „Laios fürchtete die vom Orakel geäußerten Worte“) oder Adverbiale (Lāius verba ōrāculī timēns fīlium ā servīs abdūcere iūssit). Der Ablativus absolutus ist ein Adverbiale (Lāiō iubente servī fīlium abdūxērunt – „Da Laios es befahl, brachten die Sklaven seinen Sohn weg“). Das PC kann in allen Kasus stehen, der Abl. abs. nur im Ablativ. Das attributive PC übersetzt du wörtlich oder mit einem Relativsatz; das adverbiale PC und der Abl. abs. mit Adverbialsatz, Beiordnung oder Präpositionalausdruck. Siehe Formen.",
   "formen": [
    {
     "titel": "PC und Abl. abs. – Kasus und Übersetzungsmöglichkeiten",
@@ -12756,9 +12801,9 @@
   "unsicher": "Die Beiordnungs-Übersetzung des Abl. abs. im Druck: „Laios befahl es und deshalb brachten die Sklaven seinen Sohn weg.“ (wie gedruckt, Kommasetzung fehlt).",
   "doppelte_kennung": false,
   "regel_alt": "Zusammenfassung der beiden Partizipialkonstruktionen: Participium coniunctum (PC) als Attribut (Lāius verba ab ōrāculō ēdita timuit) und als Adverbiale (Lāius verba ōrāculī timēns fīlium ā servīs abdūcere iūssit); Ablativus absolutus (Lāiō iubente servī fīlium abdūxērunt). Die Tabelle nennt Kasus und Übersetzungsmöglichkeiten: PC als Attribut in allen Kasus, wörtlich oder als Relativsatz; PC als Adverbiale in allen Kasus, als Adverbialsatz, Beiordnung oder Präpositionalausdruck; Abl. abs. nur im Ablativ, als Adverbialsatz, Beiordnung oder Präpositionalausdruck.",
-  "regel_stand": "F8 eigen, ChatGPT geprüft",
-  "regel_abstand": "eigenstaendig",
-  "regel_abstand_wert": 39,
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
+  "regel_abstand": "mittel",
+  "regel_abstand_wert": 40,
   "regel_offen": []
  },
  {
@@ -13341,7 +13386,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "Dies ist die Übersicht aller Zeiten im Konjunktiv, Aktiv und Passiv. Aus dem Präsensstamm bildest du Präsens und Imperfekt (aktiv und passiv). Aus dem Perfektstamm (aktiv) oder dem PPP (passiv) bildest du Perfekt und Plusquamperfekt. Zusätzlich kannst du jetzt jede gebeugte Verbform vollständig bestimmen, nämlich nach Person (1., 2., 3.), Zahl (Singular oder Plural), Modus (Indikativ, Konjunktiv oder Imperativ), Zeit (Präsens, Imperfekt, Futur I, Perfekt, Plusquamperfekt oder Futur II) und Genus Verbi (Aktiv oder Passiv). Beispiel: vocātus esset ist die dritte Person Singular Konjunktiv Plusquamperfekt Passiv. Die Tabellen stehen unter Formen.",
+  "regel": "Dies ist die Übersicht aller Zeiten im Konjunktiv, Aktiv und Passiv. Aus dem Präsensstamm bildest du Präsens und Imperfekt (aktiv und passiv). Aus dem Perfektstamm (aktiv) oder dem PPP (passiv) bildest du Perfekt und Plusquamperfekt. Zusätzlich kannst du jetzt jede gebeugte Verbform vollständig bestimmen, nämlich nach Person (1., 2., 3.), Zahl (Singular oder Plural), Modus (Indikativ, Konjunktiv oder Imperativ), Zeit (Präsens, Imperfekt, Futur I, Perfekt, Plusquamperfekt oder Futur II) und Genus Verbi (Aktiv oder Passiv). Beispiel: vocātus esset ist die dritte Person Singular Konjunktiv Plusquamperfekt Passiv. Siehe Formen.",
   "formen": [
    {
     "titel": "Tempora mit dem Präsensstamm",
@@ -13403,9 +13448,9 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Übersicht aller Tempora im Konjunktiv: Tempora mit dem Präsensstamm (Präsens, Imperfekt, Aktiv/Passiv) und Tempora mit dem Perfektstamm (Aktiv) bzw. dem PPP (Passiv) (Perfekt, Plusquamperfekt). Zusatz: Eine flektierte Verbform wird vollständig bestimmt nach Person (1., 2., 3.), Numerus (Sg., Pl.), Modus (Indikativ, Konjunktiv, Imperativ), Tempus (Präs., Imperf., Fut. I, Perf., Plqupf., Fut. II) und Genus Verbi (Aktiv, Passiv). Beispiel: vocātus esset: 3. P. Sg. Konj. Plqupf. Pass.",
-  "regel_stand": "F8 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
-  "regel_abstand_wert": 38,
+  "regel_abstand_wert": 39,
   "regel_offen": []
  },
  {
@@ -14608,7 +14653,7 @@
   "seite_bis": 137,
   "art": "",
   "text": "",
-  "regel": "Die Komparation, also das Steigern, kennt drei Stufen, wie im Deutschen. Der Positiv ist die Grundstufe („der lange Weg“). Der Komparativ ist die erste Steigerung („der längere Weg“). Der Superlativ ist die zweite („der längste Weg“). Komparativ: Man setzt an den Basisteil das Stück -ior (maskulin und feminin) bzw. -ius (Neutrum). Die Beugung ähnelt der von ōrātor (Gen. -ōris) bzw. corpus (Gen. -oris); der Komparativ gehört also immer zur konsonantischen Deklination, egal zu welcher Deklination das Adjektiv sonst zählt (longus → longior). Viele Adjektive der konsonantischen Deklination haben im Positiv im Ablativ Singular -ī. Im Komparativ steht dort -e. Superlativ: Meist hängst du -issim- an den Basisteil und deklinierst wie bei der a- und o-Deklination (-issim-us, -a, -um). Jedes Adjektiv, ob a-/o-Deklination oder kons. Deklination, folgt im Superlativ der a-/o-Deklination (ingēns → ingentissimus, -a, -um). Sonderregel: Adjektive, deren Nom. Sg. maskulin auf -er lautet, bilden den Superlativ so: Man fügt dem Nom. Sg. maskulin einfach -rim-us, -a, -um an: ācer-rim-us „der heftigste“, miser-rim-us „der ärmste“. Randmerksatz: Der Komparativ gehört zur kons. Deklination, der Superlativ zur a-/o-Deklination.",
+  "regel": "Die Komparation, also das Steigern, kennt drei Stufen, wie im Deutschen. Der Positiv ist die Grundstufe („der lange Weg“). Der Komparativ ist die erste Steigerung („der längere Weg“). Der Superlativ ist die zweite („der längste Weg“). Komparativ: Man setzt an den Basisteil das Stück -ior (maskulin und feminin) bzw. -ius (Neutrum). Die Beugung ähnelt der von ōrātor (Gen. -ōris) bzw. corpus (Gen. -oris); der Komparativ gehört also immer zur konsonantischen Deklination, egal zu welcher Deklination das Adjektiv sonst zählt (longus → longior). Viele Adjektive der konsonantischen Deklination haben im Positiv im Ablativ Singular -ī. Im Komparativ steht dort -e. Superlativ: Meist hängst du -issim- an den Basisteil und deklinierst wie bei der a- und o-Deklination (-issim-us, -a, -um). Jedes Adjektiv, ob a-/o-Deklination oder kons. Deklination, folgt im Superlativ der a-/o-Deklination (ingēns → ingentissimus, -a, -um). Sonderregel: Adjektive, deren Nom. Sg. maskulin auf -er lautet, bilden den Superlativ so: Man fügt dem Nom. Sg. maskulin einfach -rim-us, -a, -um an: ācer-rim-us „der heftigste“, miser-rim-us „der ärmste“. Merke: Der Komparativ gehört zur kons. Deklination, der Superlativ zur a-/o-Deklination.",
   "formen": [
    {
     "titel": "Komparativ Singular",
@@ -14802,7 +14847,7 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Adjektive können gesteigert werden (Komparation). Wie im Deutschen gibt es drei Steigerungsstufen: Positiv (Grundstufe, 'der lange Weg'), Komparativ (erste Steigerungsstufe, 'der längere Weg'), Superlativ (zweite Steigerungsstufe, 'der längste Weg'). KOMPARATIV: Man hängt an den Basisteil den Baustein -ior für Maskulinum und Femininum und -ius für das Neutrum. Die Komparativformen werden dekliniert wie die Substantive auf -or, -ōris (ōrātor) bzw. -us, -oris (corpus), also nach der konsonantischen Deklination. Kasten: Die Adjektive aller Deklinationen gehören im Komparativ zur kons. Deklination (longus -> longior). Kasten: Der Positiv der Adjektive der kons. Deklination hat im Abl. Sg. -ī, der Komparativ aller Adjektive hat im Abl. Sg. -e. SUPERLATIV: Man hängt an den Basisteil den Baustein -issim- an. Die Formen werden dekliniert wie die Substantive der a- und o-Deklination: -issim-us, -a, -um. Kasten: Die Adjektive aller Deklinationen gehören im Superlativ zur a-/o-Deklination (ingēns -> ingentissimus, -a, -um). Ausnahme: Bei allen Adjektiven, die im Nom. Sg. m auf -er enden, weicht die Bildung des Superlativs ab: An die Form des Nom. Sg. m wird -rim-us, -a, -um angefügt: ācer-rim-us 'der heftigste', miser-rim-us 'der ärmste'. Merkkasten am Rand: Komparativ: kons. Dekl.; Superlativ: a-/o-Dekl.",
-  "regel_stand": "F8 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
   "regel_abstand_wert": 28,
   "regel_offen": [
@@ -14827,11 +14872,11 @@
    {
     "nr": 3,
     "titel": "Superlativ",
-    "text": "Meist hängst du -issim- an den Basisteil und deklinierst wie bei der a- und o-Deklination (-issim-us, -a, -um). Jedes Adjektiv, ob a-/o-Deklination oder kons. Deklination, folgt im Superlativ der a-/o-Deklination (ingēns → ingentissimus, -a, -um). Sonderregel: Adjektive, deren Nom. Sg. maskulin auf -er lautet, bilden den Superlativ so: Man fügt dem Nom. Sg. maskulin einfach -rim-us, -a, -um an: ācer-rim-us „der heftigste“, miser-rim-us „der ärmste“. Randmerksatz: Der Komparativ gehört zur kons. Deklination, der Superlativ zur a-/o-Deklination.",
+    "text": "Meist hängst du -issim- an den Basisteil und deklinierst wie bei der a- und o-Deklination (-issim-us, -a, -um). Jedes Adjektiv, ob a-/o-Deklination oder kons. Deklination, folgt im Superlativ der a-/o-Deklination (ingēns → ingentissimus, -a, -um). Sonderregel: Adjektive, deren Nom. Sg. maskulin auf -er lautet, bilden den Superlativ so: Man fügt dem Nom. Sg. maskulin einfach -rim-us, -a, -um an: ācer-rim-us „der heftigste“, miser-rim-us „der ärmste“. Merke: Der Komparativ gehört zur kons. Deklination, der Superlativ zur a-/o-Deklination.",
     "darstellung": "tabelle"
    }
   ],
-  "teilkarten_stand": "F8, ChatGPT geprüft",
+  "teilkarten_stand": "F9, ChatGPT geprüft",
   "teilkarten_hinweis": "Karte 3: Vergleichstabelle mit -ior/-ius, -issimus und -rimus (1786); nicht erfunden, App-Aufgabe."
  },
  {
@@ -15030,7 +15075,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "Bei einigen Adjektiven und ihren Adverbien weichen Komparativ und Superlativ von der Regel ab (siehe Tabellen). Diese Sonderformen deklinierst du trotzdem wie gewohnt: Komparativ nach der kons. Deklination, Superlativ nach der a-/o-Deklination. multus hat im Plural als Komparativ plūrēs, plūra (Gen. plūrium) und als Superlativ plūrimī, -ae, -a = „die meisten“. Die mit Sternchen markierten Wörter (māgnopere, valdē, paulum) sind noch nicht dran gewesen. Diese unregelmäßigen Steigerungsformen kannst du auch freier wiedergeben (vgl. L51 G1 S), z. B. plūrima = „sehr viele“ oder optimē = „sehr gut“.",
+  "regel": "Bei einigen Adjektiven und ihren Adverbien weichen Komparativ und Superlativ von der Regel ab (siehe Formen). Diese Sonderformen deklinierst du trotzdem wie gewohnt: Komparativ nach der kons. Deklination, Superlativ nach der a-/o-Deklination. multus hat im Plural als Komparativ plūrēs, plūra (Gen. plūrium) und als Superlativ plūrimī, -ae, -a = „die meisten“. Die mit Sternchen markierten Wörter (māgnopere, valdē, paulum) sind noch nicht dran gewesen. Diese unregelmäßigen Steigerungsformen kannst du auch freier wiedergeben, z. B. plūrima = „sehr viele“ oder optimē = „sehr gut“.",
   "formen": [
    {
     "titel": "Adjektiv",
@@ -15161,15 +15206,18 @@
   "unsicher": "Im Buch ist Spalte 'Bedeutung' ohne Überschrift; Zeile 'plūrēs, plūra Gen. plūrium' wie gedruckt. Überschriften der Bedeutungsspalten leer.",
   "doppelte_kennung": false,
   "regel_alt": "Einige Adjektive und die dazugehörigen Adverbien bilden Komparativ und Superlativ unregelmäßig (Tabellen). Die unregelmäßigen Formen werden ebenso wie die regelmäßigen dekliniert (Komparativ kons. Dekl., Superlativ a-/o-Dekl.). Beim Adjektiv multus lautet der Komparativ im Plural plūrēs, plūra (Gen. plūrium), der Superlativ plūrimī, -ae, -a = 'die meisten'. Die Wörter mit Sternchen (māgnopere, valdē, paulum) hast du noch nicht gelernt. Die unregelmäßigen Komparativ- und Superlativformen kann man auch anders übersetzen (Verweis auf L51 G1 S): z. B. plūrima = 'sehr viele', optimē = 'sehr gut'.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
-  "regel_abstand_wert": 44,
+  "regel_abstand_wert": 42,
   "regel_offen": [
    "braucht_tabelle_oder_beispiel"
   ],
   "regel_offen_hinweis": {
    "braucht_tabelle_oder_beispiel": "1758/1768: Sternchenwörter (māgnopere, valdē, paulum) verweisen auf die Buchtabelle; eigene beschriftete Steigerungstabelle einbetten und die drei Adverbien ihren Grundformen zuordnen, sonst Sternchenhinweis entfernen"
-  }
+  },
+  "verweist_auf": [
+   "G-B3-L51-G1S"
+  ]
  },
  {
   "typ": "schritt",
@@ -15188,7 +15236,7 @@
   "seite_bis": 140,
   "art": "",
   "text": "",
-  "regel": "Wer zwei Dinge vergleicht, hat zwei Möglichkeiten: den Komparativ mit quam (a) oder den Ablativ ohne quam (b). Den Ablativ aus Variante (b) nennt man Ablativ des Vergleichs. Im Deutschen ergänzt man dabei ein „als“. Geschafft! (S.140): Die Rubrik fasst die Aufgaben des Ablativs zusammen (Mittel, Grund, Trennung, Ort, Ausgangspunkt, Zeit, Vergleich), jeweils ohne oder mit Präposition.",
+  "regel": "Wer zwei Dinge vergleicht, hat zwei Möglichkeiten: den Komparativ mit quam (a) oder den Ablativ ohne quam (b). Den Ablativ aus Variante (b) nennt man Ablativ des Vergleichs. Im Deutschen ergänzt man dabei ein „als“. Unter „Formen“ siehst du, wie der Ablativ Mittel, Grund, Trennung, Ort, Ausgangspunkt, Zeit oder Vergleich ausdrückt und wann eine Präposition steht.",
   "formen": [
    {
     "titel": "Funktionen des Ablativs (Geschafft!)",
@@ -15255,9 +15303,9 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Ein Vergleich kann mit Komparativ und quam (a) oder mit Ablativ ohne quam (b) ausgedrückt werden. Diesen Ablativ nennt man Ablativ des Vergleichs. Bei der Übersetzung des Ablativs des Vergleichs muss im Deutschen 'als' eingefügt werden. Rubrik 'Geschafft!' (S.140): Übersicht über die Funktionen des Ablativs (Mittel, Grund, Trennung, Ort, Ausgangspunkt, Zeit, Vergleich) mit Verwendung ohne bzw. mit Präposition.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
-  "regel_abstand": "mittel",
-  "regel_abstand_wert": 42,
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
+  "regel_abstand": "eigenstaendig",
+  "regel_abstand_wert": 33,
   "regel_offen": []
  },
  {
@@ -15571,7 +15619,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "Steht im AcI der Infinitiv Futur, liegt das Geschehen immer nach der Handlung des übergeordneten Verbs; das Zeitverhältnis heißt Nachzeitigkeit. Ins Deutsche überträgst du den Infinitiv Futur mit dem Futur I, wenn das übergeordnete Prädikat im Präsens steht, oder mit „würde“ plus Infinitiv, wenn es ein Vergangenheitstempus ist. Geschafft!: Eine Tabelle stellt alle Infinitive des Lateinischen mit ihren Zeitverhältnissen im AcI zusammen (L54 Ü3). Merke: Inf. Präs. → Gleichzeitigkeit; Inf. Perf. → Vorzeitigkeit; Inf. Fut. → Nachzeitigkeit.",
+  "regel": "Steht im AcI der Infinitiv Futur, liegt das Geschehen immer nach der Handlung des übergeordneten Verbs; das Zeitverhältnis heißt Nachzeitigkeit. Ins Deutsche überträgst du den Infinitiv Futur mit dem Futur I, wenn das übergeordnete Prädikat im Präsens steht, oder mit „würde“ plus Infinitiv, wenn es ein Vergangenheitstempus ist. Unter „Formen“ findest du die bisher behandelten Infinitive und ihre Zeitverhältnisse im AcI. Merke: Inf. Präs. → Gleichzeitigkeit; Inf. Perf. → Vorzeitigkeit; Inf. Fut. → Nachzeitigkeit.",
   "formen": [
    {
     "titel": "Infinitive und Zeitverhältnis im AcI (Geschafft!)",
@@ -15626,9 +15674,9 @@
   "unsicher": "Beispielsatz 2 im Buch Cōnstābat Augustum ... (Lesart 'Cōnstābat'); Cōnstat/Cōnstābat wie gedruckt gelesen.",
   "doppelte_kennung": false,
   "regel_alt": "Der Infinitiv Futur bezeichnet im AcI immer eine Handlung, die nach der übergeordneten Handlung stattfindet. Das Zeitverhältnis nennt man daher Nachzeitigkeit. Im Deutschen kann der Infinitiv Futur im AcI mit dem Futur I wiedergegeben werden, wenn das übergeordnete Prädikat im Präsens steht, oder mit 'würde' + Infinitiv, wenn das übergeordnete Prädikat in einer Vergangenheitsform steht. Rubrik 'Geschafft!': Übersicht über die Infinitive des Lateinischen und ihre Zeitverhältnisse im AcI (Verweis L54 Ü3). Lerntipp: Inf. Präs. -> Inf. der Gleichzeitigkeit; Inf. Perf. -> Inf. der Vorzeitigkeit; Inf. Fut. -> Inf. der Nachzeitigkeit.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
-  "regel_abstand_wert": 48,
+  "regel_abstand_wert": 49,
   "regel_offen": []
  },
  {
@@ -15694,7 +15742,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "Entscheide zuerst, ob die Handlung im Nebensatz später stattfindet. Dafür kann das PFA mit einer Form von esse im Konjunktiv stehen. Vor allem im indirekten Fragesatz kommt das vor (L54 Ü6). Geschafft!: In der Tabelle siehst du, welches Zeitverhältnis der Konjunktiv im Nebensatz gegenüber dem übergeordneten Satz ausdrückt (Zeitfolge – Consecutio temporum).",
+  "regel": "Entscheide zuerst, ob die Handlung im Nebensatz später stattfindet. Dafür kann das PFA mit einer Form von esse im Konjunktiv stehen. Besonders in indirekten Fragen drückt das PFA mit esse im Konjunktiv Nachzeitigkeit aus. Geschafft!: In den Formen siehst du, welches Zeitverhältnis der Konjunktiv im Nebensatz gegenüber dem übergeordneten Satz ausdrückt (Zeitfolge – Consecutio temporum).",
   "formen": [
    {
     "titel": "Consecutio temporum (Geschafft!)",
@@ -15761,9 +15809,9 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "In lateinischen Nebensätzen kann Nachzeitigkeit in einigen Fällen mit dem PFA und einer Personalform von esse im Konjunktiv ausgedrückt werden. Diese Verbindung kommt vor allem im indirekten Fragesatz vor (Verweis L54 Ü6). Rubrik 'Geschafft!': Zeitverhältnisse, die der Konjunktiv im Nebensatz zum übergeordneten Satz ausdrückt (Zeitfolge – Consecutio temporum): siehe Tabelle.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
-  "regel_abstand": "mittel",
-  "regel_abstand_wert": 47,
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
+  "regel_abstand": "eigenstaendig",
+  "regel_abstand_wert": 34,
   "regel_offen": [
    "braucht_tabelle_oder_beispiel"
   ],
@@ -15964,7 +16012,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "Ein Gerundium kann ein Objekt (a) und/oder ein Adverb (b) bei sich haben, so wie ein Verb. Der substantivierte Infinitiv im Deutschen wird dagegen wie ein Substantiv ergänzt, nämlich durch Genitivattribute (a) und/oder Adjektive (b). Bei ars bene dicendī beschreibt bene das Sprechen; du übersetzt „die Kunst, gut zu reden“. Im Lateinischen bleibt der Kasus des Verbs erhalten, von dem das Gerundium stammt (hier exercēre mit Akkusativ). Frei formulierte Übersetzungen sind auch beim erweiterten Gerundium oft besser (L55 Ü5, Ü6).",
+  "regel": "Ein Gerundium kann ein Objekt (a) und/oder ein Adverb (b) bei sich haben, so wie ein Verb. Der substantivierte Infinitiv im Deutschen wird dagegen wie ein Substantiv ergänzt, nämlich durch Genitivattribute (a) und/oder Adjektive (b). Bei ars bene dicendī beschreibt bene das Sprechen; du übersetzt „die Kunst, gut zu reden“. Im Lateinischen bleibt der Kasus des Verbs erhalten, von dem das Gerundium stammt (hier exercēre mit Akkusativ). Frei formulierte Übersetzungen sind auch beim erweiterten Gerundium oft besser.",
   "formen": [
    {
     "titel": "Erweitertes Gerundium",
@@ -16019,9 +16067,9 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Das Gerundium wird wie ein Verb durch Objekte (a) und/oder Adverbien (b) erweitert. Der deutsche substantivierte Infinitiv dagegen wird wie ein Substantiv durch Genitivattribute (a) und/oder Adjektive (b) näher bestimmt. Im Lateinischen wird immer der Kasus des zugrundeliegenden Verbs (hier: exercēre m. Akk.) beibehalten. Oft bieten sich auch beim erweiterten Gerundium freiere Übersetzungen an (Verweis L55 Ü5, Ü6).",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
-  "regel_abstand": "mittel",
-  "regel_abstand_wert": 41,
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
+  "regel_abstand": "eigenstaendig",
+  "regel_abstand_wert": 39,
   "regel_offen": []
  },
  {
@@ -16140,7 +16188,7 @@
   "seite_bis": 150,
   "art": "",
   "text": "",
-  "regel": "Im Hauptsatz drückt der Konjunktiv auch Aufforderungen und Verbote aus; verneint wird wieder mit nē. HORTATIV: Ein Konjunktiv Präsens, der sich an die 1. P. Pl. wendet, heißt Hortativ. Übersetze ihn oft mit „Lass(t) uns ...!“ oder mit der 1. P. Pl., wobei das Verb am Anfang steht. JUSSIV: Wendet sich ein Konjunktiv Präsens an die 3. Person, heißt er Jussiv (iubēre – „befehlen“) und wird meist mit „sollen“ übersetzt. PROHIBITIV: Konjunktiv Perfekt mit nē bedeutet eine verneinte Aufforderung, also ein Verbot, und heißt Prohibitiv (prohibēre – „verhindern“). Er ist dem verneinten Imperativ gleichwertig (Nōlī dubitāre!, Nōlīte dubitāre!) und wird genauso übersetzt (L57 Ü4b). Merke: Adeāmus! – „Lasst uns anfangen! Packen wir's an! Los geht's!“ Der Hortativ richtet sich an die 1. P. Pl. Geschafft! (S.150): Eine Übersicht stellt die Funktionen des Konjunktivs im Hauptsatz zusammen.",
+  "regel": "Im Hauptsatz drückt der Konjunktiv auch Aufforderungen und Verbote aus; verneint wird wieder mit nē. HORTATIV: Ein Konjunktiv Präsens, der sich an die 1. P. Pl. wendet, heißt Hortativ. Übersetze ihn oft mit „Lass(t) uns ...!“ oder mit der 1. P. Pl., wobei das Verb am Anfang steht. JUSSIV: Wendet sich ein Konjunktiv Präsens an die 3. Person, heißt er Jussiv (iubēre – „befehlen“) und wird meist mit „sollen“ übersetzt. PROHIBITIV: Konjunktiv Perfekt mit nē bedeutet eine verneinte Aufforderung, also ein Verbot, und heißt Prohibitiv (prohibēre – „verhindern“). Den Prohibitiv übersetzt du wie ein Verbot mit nōlī oder nōlīte und Infinitiv (Nōlī dubitāre! „Zögere nicht!“, Nōlīte dubitāre! „Zögert nicht!“). Merke: Adeāmus! – „Lasst uns anfangen! Packen wir's an! Los geht's!“ Der Hortativ richtet sich an die 1. P. Pl. Geschafft!: Eine Übersicht stellt die Funktionen des Konjunktivs im Hauptsatz zusammen.",
   "formen": [
    {
     "titel": "Funktionen des Konjunktivs im Hauptsatz (Geschafft!)",
@@ -16228,9 +16276,9 @@
   "unsicher": "Die Geschafft!-Übersicht steht auf S.150 oben, hier dem Schritt zugeordnet. Das Beispiel '(Utinam) Omnia bene ēveniant!' wie gedruckt (Tabelle zeigt auf S.150 für Irrealis 'adiūvissem' mit Längenzeichen, 'adiuvārem' mit ā).",
   "doppelte_kennung": false,
   "regel_alt": "Der Konjunktiv im Hauptsatz kann auch eine Aufforderung oder ein Verbot ausdrücken. Für die Verneinung wird auch hier nē verwendet. HORTATIV: Wenn der Konjunktiv Präsens eine Aufforderung an die 1. P. Pl. ausdrückt, spricht man von einem Hortativ. Er wird oft mit 'Lass(t) uns ...!' oder der 1. P. Pl. mit Anfangsstellung des Verbs übersetzt. JUSSIV: Wenn der Konjunktiv Präsens eine Aufforderung an die 3. Person ausdrückt, spricht man von einem Jussiv (iubēre – 'befehlen'). Man übersetzt ihn meist mit 'sollen'. PROHIBITIV: Zusammen mit nē drückt der Konjunktiv Perfekt eine verneinte Aufforderung, ein Verbot, aus; man spricht hier von einem Prohibitiv (prohibēre – 'verhindern'). Er entspricht dem verneinten Imperativ (Nōlī dubitāre!, Nōlīte dubitāre!) und wird wie dieser übersetzt (Verweis L57 Ü4b). Lerntipp: Adeāmus! – 'Lasst uns anfangen! Packen wir's an! Los geht's!' Hortativ = Aufforderung an die 1. P. Pl. Rubrik 'Geschafft!' (S.150): Übersicht der Funktionen des Konjunktivs im Hauptsatz.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
-  "regel_abstand_wert": 50,
+  "regel_abstand_wert": 42,
   "regel_offen": []
  },
  {
@@ -16295,7 +16343,7 @@
   "formen_anzahl": 3,
   "art": "",
   "text": "",
-  "regel": "ADJEKTIVISCH: Man setzt ali- vor die Formen des adjektivischen Interrogativpronomens (T3.4), die mit dem Relativpronomen quī übereinstimmen (ali- + -quī). Nur im Nom. Sg. f und im Nom. und Akk. Pl. n heißt es -qua statt -quae (ali-qua). Beispiel: ali-quī – „irgend-einer“; adjektivisches Indefinitpronomen = ali- + adjektivisches Interrogativpronomen bzw. Relativpronomen. SUBSTANTIVISCH: Hier steht ali- vor dem substantivischen Interrogativpronomen quis (ali- + -quis; T3.5); diese Formen gibt es nur im Singular. Beispiel: ali-quis – „irgend-wer“; substantivisches Indefinitpronomen = ali- + substantivisches Interrogativpronomen. Nach sī, nē, nisī und num kann ali- entfallen (L57 Ü7d). Merke: sī, nē, nisī, num → ali fällt aus.",
+  "regel": "ADJEKTIVISCH: Man setzt ali- vor die Formen des adjektivischen Interrogativpronomens, die mit dem Relativpronomen quī übereinstimmen (ali- + -quī). Nur im Nom. Sg. f und im Nom. und Akk. Pl. n heißt es -qua statt -quae (ali-qua). Beispiel: ali-quī – „irgend-einer“; adjektivisches Indefinitpronomen = ali- + adjektivisches Interrogativpronomen bzw. Relativpronomen. SUBSTANTIVISCH setzt du ali- vor die Formen von quis, quid. Hier lernst du den Singular aliquis „irgendjemand“ und aliquid „irgendetwas“. Beispiel: ali-quis – „irgend-wer“; substantivisches Indefinitpronomen = ali- + substantivisches Interrogativpronomen. Nach sī, nē, nisī und num kann ali- entfallen. Merke: sī, nē, nisī, num → ali fällt aus.",
   "formen": [
    {
     "titel": "Substantivisches Indefinitpronomen (nur Singular)",
@@ -16434,10 +16482,15 @@
   "unsicher": "Verweise T3.4/T3.5 sind Querverweise ins Buch (Tabellenteil). Das Beispiel 'sī quid rogāveris' zeigt Wegfall von ali-.",
   "doppelte_kennung": false,
   "regel_alt": "SUBSTANTIVISCH: Die Formen bestehen aus der Vorsilbe ali- und dem substantivischen Interrogativpronomen quis (ali- + -quis; Verweis T3.5). Sie kommen nur im Singular vor. Lerntipp: ali-quis – 'irgend-wer'; Subst. Indefinitpronomen = ali- + Subst. Interrogativpronomen. ADJEKTIVISCH: Die Formen bestehen aus der Vorsilbe ali- und den Formen des adjektivischen Interrogativpronomens (Verweis T3.4)/Relativpronomens quī (ali- + -quī). Eine Ausnahme gibt es nur im Nom. Sg. f und im Nom. und Akk. Pl. n: Statt -quae wird -qua angefügt (ali-qua). Lerntipp: ali-quī – 'irgend-einer'; Adj. Indefinitpronomen = ali- + Adj. Interrogativpronomen/Relativpronomen. Nach sī, nē, nisī und num kann ali- wegfallen (Verweis L57 Ü7d). Lerntipp: Nach sī, nē, nisī, num fällt ali um.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
-  "regel_abstand": "mittel",
-  "regel_abstand_wert": 41,
-  "regel_offen": []
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
+  "regel_abstand": "eigenstaendig",
+  "regel_abstand_wert": 39,
+  "regel_offen": [
+   "am_druck_pruefen"
+  ],
+  "regel_offen_hinweis": {
+   "am_druck_pruefen": "ChatGPT 1796: „nisī“ im Regeltext unverändert als Abschrift belassen; übliche Schulform „nisi“ (ohne Längenzeichen) am Druck prüfen. Stelle: „Nach sī, nē, nisī und num kann ali- entfallen.“"
+  }
  },
  {
   "typ": "schritt",
@@ -16652,7 +16705,7 @@
   "formen_anzahl": 0,
   "art": "",
   "text": "",
-  "regel": "Zu den Deponentien der a- und e-Konjugation (arbitrārī, verērī) kommen nun die der i- und der kons. Konjugation. Auch sie konjugierst du wie die regulären Verben im Passiv: loquī, loquor, locūtus sum – „sprechen“. An den Stammformen erkennst du Konjugation und PPP, deshalb lernst du sie mit (L59 Ü3b): loquī, loquor, locūtus sum → kons. Konj.",
+  "regel": "Zu den Deponentien der a- und e-Konjugation (arbitrārī, verērī) kommen nun die der i- und der kons. Konjugation. Auch sie konjugierst du wie die regulären Verben im Passiv: loquī, loquor, locūtus sum – „sprechen“. An den Stammformen erkennst du Konjugation und PPP, deshalb lernst du sie mit: loquī, loquor, locūtus sum → kons. Konj.",
   "formen": [],
   "buchbeispiele": [
    {
@@ -16673,9 +16726,9 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Man kennt bereits die Deponentien der a- und e-Konjugation: arbitrārī, verērī. Auch in der i- und kons. Konjugation gibt es Deponentien. Sie werden ebenso wie die regulären Verben im Passiv konjugiert: loquī, loquor, locūtus sum – 'sprechen'. Man lernt die Stammformen mit, um die Konjugation und das PPP zu kennen (Verweis L59 Ü3b): loquī, loquor, locūtus sum -> kons. Konj.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
-  "regel_abstand_wert": 50,
+  "regel_abstand_wert": 49,
   "regel_offen": []
  },
  {
@@ -16878,7 +16931,7 @@
   "formen_anzahl": 0,
   "art": "",
   "text": "",
-  "regel": "quīdam heißt „ein gewisser“ und gehört zu den Indefinitpronomina. Du brauchst es, wenn jemand nicht genauer bestimmt werden kann oder soll. Weitere Bedeutungen sind „eine Art von“ (abschwächend) und „geradezu“ (verstärkend), im Plural „einige, manche“. (Mehr Beispiele stehen auf Seite 156, siehe G2 F.)",
+  "regel": "quīdam heißt „ein gewisser“ und gehört zu den Indefinitpronomina. Du brauchst es, wenn jemand nicht genauer bestimmt werden kann oder soll. Weitere Bedeutungen sind „eine Art von“ (abschwächend) und „geradezu“ (verstärkend), im Plural „einige, manche“. Quīdam vir sē Chrīstiānum esse cōnfitētur. – Ein gewisser Mann bekennt, dass er Christ ist.",
   "formen": [],
   "buchbeispiele": [
    {
@@ -16896,10 +16949,13 @@
   "unsicher": "Verweis '→ L60 Ü5a' gelesen.",
   "doppelte_kennung": false,
   "regel_alt": "quīdam heißt 'ein gewisser' und ist ein Indefinitpronomen. Es wird verwendet, wenn eine Person nicht näher bezeichnet werden kann oder soll. Außerdem kann quīdam die Bedeutungen 'eine Art von' (abschwächend) sowie 'geradezu' (verstärkend) haben, im Plural 'einige, manche'. (Seite 156 zeigt dazu weitere Beispiele, siehe G2 F.)",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
-  "regel_abstand_wert": 37,
-  "regel_offen": []
+  "regel_abstand_wert": 29,
+  "regel_offen": [],
+  "verweist_auf": [
+   "G-B3-L60-G2F"
+  ]
  },
  {
   "typ": "schritt",
@@ -16916,7 +16972,7 @@
   "formen_anzahl": 2,
   "art": "",
   "text": "",
-  "regel": "quīdam wird gebildet, indem man an das Relativpronomen (T3.4) die Silbe -dam hängt. Ausnahmen: Aus -m wird vor -dam ein -n- (quendam, quandam, quōrundam, quārundam). Im Neutrum (Nom./Akk.) existieren zwei Formen: quiddam steht substantivisch, quoddam adjektivisch. Merke: quīdam = Relativpronomen + -dam; aus -m + -dam wird -ndam.",
+  "regel": "quīdam wird gebildet, indem man an das Relativpronomen die Silbe -dam hängt. Ausnahmen: Aus -m wird vor -dam ein -n- (quendam, quandam, quōrundam, quārundam). Im Neutrum (Nom./Akk.) existieren zwei Formen: quiddam steht substantivisch, quoddam adjektivisch. Merke: quīdam = Relativpronomen + -dam; aus -m + -dam wird -ndam.",
   "formen": [
    {
     "titel": "quīdam, quaedam, quoddam – Singular",
@@ -17027,7 +17083,7 @@
   "unsicher": "Nom. Pl. n. 'quaedam' und m. 'quīdam' wie gedruckt; Längenzeichen in Kleinschrift im Zoom gelesen, 'quīdam' im Nom. m. könnte als 'quidam' (ohne Strich) gedruckt sein.",
   "doppelte_kennung": false,
   "regel_alt": "Die Formen von quīdam entstehen, indem -dam an die Formen des Relativpronomens (Verweis T3.4) angehängt wird. In einigen Formen gibt es Ausnahmen: -m wird vor -dam zu -n- (quendam, quandam, quōrundam, quārundam), und im Nom./Akk. Neutrum gibt es zwei Formen: quiddam (substantivisch) und quoddam (adjektivisch). Lerntipp: quīdam = Relativpronomen + -dam; -m + -dam = -ndam.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
   "regel_abstand_wert": 50,
   "regel_offen": []
@@ -17159,7 +17215,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "Eine Person oder Sache kann man durch Genitiv oder Ablativ näher beschreiben, indem man ihre Eigenschaft nennt, meist mit Substantiv + Adjektiv im selben Kasus. Wörtlich übersetzt du stets mit „von“ + Eigenschaft („ein Mann von großer Tugend“). Meist klingt es besser, freier zu übersetzen („ein sehr tugendhafter Mann“): Aus dem Substantiv wird dann ein Adjektiv („Tugend“ → „tugendhaft“), aus dem Adjektiv ein Adverb („groß“ → „sehr“; L61 Ü5a). Steht der Genitiv oder Ablativ der Eigenschaft bei einer Form von esse, ist er Prädikatsnomen.",
+  "regel": "Eine Person oder Sache kann man durch Genitiv oder Ablativ näher beschreiben, indem man ihre Eigenschaft nennt, meist mit Substantiv + Adjektiv im selben Kasus. Wörtlich übersetzt du stets mit „von“ + Eigenschaft („ein Mann von großer Tugend“). Meist klingt es besser, freier zu übersetzen („ein sehr tugendhafter Mann“): Aus dem Substantiv wird dann ein Adjektiv („Tugend“ → „tugendhaft“), aus dem Adjektiv ein Adverb („groß“ → „sehr“). Steht der Genitiv oder Ablativ der Eigenschaft bei einer Form von esse, ist er Prädikatsnomen.",
   "formen": [
    {
     "titel": "Bildung",
@@ -17204,9 +17260,9 @@
   "unsicher": "",
   "doppelte_kennung": false,
   "regel_alt": "Genitiv und Ablativ können die Eigenschaft einer Person oder Sache bezeichnen. Die Eigenschaft wird meist durch eine Verbindung aus Substantiv und Adjektiv im Genitiv oder Ablativ ausgedrückt. Im Deutschen immer mit 'von' + Eigenschaft wiedergeben ('ein Mann von großer Tugend'). Oft ist eine angemessenere Übersetzung besser ('ein sehr tugendhafter Mann'): Dabei wird aus dem Substantiv ein Adjektiv ('Tugend' → 'tugendhaft') und aus dem Adjektiv ein Adverb ('groß' → 'sehr'; Verweis L61 Ü5a). Der Genitiv und Ablativ der Eigenschaft können auch mit einer Form von esse verbunden werden (Prädikatsnomen).",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "mittel",
-  "regel_abstand_wert": 44,
+  "regel_abstand_wert": 42,
   "regel_offen": []
  },
  {
@@ -17326,7 +17382,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "Übersetzungsmöglichkeiten für das Gerundium sind der substantivierte Infinitiv, der Infinitiv mit „zu“ oder ein Substantiv. Mit Objekt und/oder Adverb passt häufig eine freiere Wiedergabe. Die Tabelle zeigt für jeden Kasus ein Beispiel mit Übersetzung. Genitiv: „die Möglichkeit, den Feind zu besiegen“. Genitiv mit causā: „um zu besiegen“. ad mit Akkusativ: „zum Kämpfen“, „zu kämpfen“ oder „für den Kampf“. Ablativ: „Durch den Sieg ...“ oder „Dadurch, dass ich den Feind besiege, ...“. in mit Ablativ: „Beim Siegen (beim Sieg) denke ich an den Ruhm“.",
+  "regel": "Übersetzungsmöglichkeiten für das Gerundium sind der substantivierte Infinitiv, der Infinitiv mit „zu“ oder ein Substantiv. Mit Objekt und/oder Adverb passt häufig eine freiere Wiedergabe. Unter „Formen“ findest du übersetzte Beispiele für das Gerundium im Genitiv, im Akkusativ mit ad und im Ablativ. Genitiv: „die Möglichkeit, den Feind zu besiegen“. Genitiv mit causā: „um zu besiegen“. ad mit Akkusativ: „zum Kämpfen“, „zu kämpfen“ oder „für den Kampf“. Ablativ: „Durch den Sieg ...“ oder „Dadurch, dass ich den Feind besiege, ...“. in mit Ablativ: „Beim Siegen (beim Sieg) denke ich an den Ruhm“.",
   "formen": [
    {
     "titel": "Verwendung des Gerundiums",
@@ -17382,9 +17438,9 @@
   "unsicher": "Satz 'Fortiter hostēs arcendō urbem dēfendō' stammt aus dem Schema im Kasten; Übersetzung sinngemäß wie gedruckt.",
   "doppelte_kennung": false,
   "regel_alt": "Das Gerundium kann mit einem substantivierten Infinitiv, einem Infinitiv mit 'zu' oder als Substantiv übersetzt werden. Ist das Gerundium durch ein Objekt und/oder Adverb erweitert, bieten sich oft freiere Übersetzungen an. Die Tabelle zeigt Kasus, Beispiel und Übersetzung: Genitiv ('die Gelegenheit, den Feind zu besiegen'), Genitiv + causā ('um zu besiegen'), ad + Akkusativ ('zum Kämpfen / zu kämpfen / für den Kampf'), Ablativ ('Durch den Sieg ...' / 'Indem/Dadurch, dass ich den Feind besiege, ...'), in + Ablativ ('Beim Siegen/Sieg denke ich an den Ruhm').",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
-  "regel_abstand": "mittel",
-  "regel_abstand_wert": 40,
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
+  "regel_abstand": "eigenstaendig",
+  "regel_abstand_wert": 35,
   "regel_offen": []
  },
  {
@@ -18082,7 +18138,7 @@
   "formen_anzahl": 1,
   "art": "",
   "text": "",
-  "regel": "Zu den verallgemeinernden Relativpronomina zählen quisquis, quidquid (deutsch: „wer/was auch immer“, „jeder, der“, „alles, was“) sowie quīcumque (deutsch: „welcher/welche/welches auch immer“, „jeder, der“). Bei quisquis wird das substantivische Interrogativpronomen quis, quid verdoppelt; es wird meist substantivisch gebraucht. quīcumque entsteht, indem -cumque an das Relativpronomen (T3.4) tritt, und steht in der Regel adjektivisch. Im Lateinischen darf das Bezugswort auch im Relativsatz selbst stehen. Geschafft!: Alle drei Relativpronomina auf einen Blick. quī, quae, quod: „welcher, welche, welches“ oder „der, die, das“. quīcumque, quaecumque, quodcumque: „welcher/welche/welches auch immer“ oder „jeder, der“. quisquis, quidquid: „wer/was auch immer“, „jeder, der“ oder „alles, was“. Merke: quis-quis ist zweimal das substantivische Interrogativpronomen; quī-cumque ist Relativpronomen + -cumque.",
+  "regel": "Zu den verallgemeinernden Relativpronomina zählen quisquis, quidquid (deutsch: „wer/was auch immer“, „jeder, der“, „alles, was“) sowie quīcumque (deutsch: „welcher/welche/welches auch immer“, „jeder, der“). Bei quisquis wird das substantivische Interrogativpronomen quis, quid verdoppelt; es wird meist substantivisch gebraucht. quīcumque entsteht, indem -cumque an das Relativpronomen tritt, und steht in der Regel adjektivisch. Im Lateinischen darf das Bezugswort auch im Relativsatz selbst stehen. Geschafft!: Alle drei Relativpronomina auf einen Blick. quī, quae, quod: „welcher, welche, welches“ oder „der, die, das“. quīcumque, quaecumque, quodcumque: „welcher/welche/welches auch immer“ oder „jeder, der“. quisquis, quidquid: „wer/was auch immer“, „jeder, der“ oder „alles, was“. Merke: quis-quis ist zweimal das substantivische Interrogativpronomen; quī-cumque ist Relativpronomen + -cumque.",
   "formen": [
    {
     "titel": "Bildung",
@@ -18120,7 +18176,7 @@
   "unsicher": "Bei quisquis lautet die gedruckte Zeile 'quis-quis, quis-quis, quid-quid'; Verweise T3.4/T3.5 und 'L66 Ü4a' gelesen.",
   "doppelte_kennung": false,
   "regel_alt": "quisquis, quidquid ('jeder, der; wer/was auch immer; alles, was') und quīcumque ('jeder, der; welcher/welche/welches auch immer') sind verallgemeinernde Relativpronomina. Die Formen von quisquis werden gebildet, indem das substantivische Interrogativpronomen quis, quid verdoppelt wird; es wird in der Regel substantivisch verwendet. Die Formen von quīcumque werden gebildet, indem -cumque an die Formen des Relativpronomens (T3.4) angefügt wird; es wird in der Regel adjektivisch verwendet. Das Bezugswort kann im Lateinischen auch im Relativsatz stehen. Kasten 'Geschafft!': Du kennst nun die lateinischen Relativpronomina: quī, quae, quod – 'der, die, das; welcher, welche, welches'; quīcumque, quaecumque, quodcumque – 'jeder, der; welcher/welche/welches auch immer'; quisquis, quidquid – 'jeder, der; wer/was auch immer; alles, was'. Lerntipps: quis-quis = 2x subst. Interrogativpronomen; quī-cumque = Relativpronomen + -cumque.",
-  "regel_stand": "F7 eigen, ChatGPT geprüft",
+  "regel_stand": "F9 eigen, ChatGPT geprüft",
   "regel_abstand": "eigenstaendig",
   "regel_abstand_wert": 31,
   "regel_offen": []

@@ -61,3 +61,13 @@ Quelle: ChatGPT-Zweitprüfung 1780-1788; Einzelheiten in feinarbeit10_protokoll.
 - **Karten über 90 Wörter:** B1 L19-G1F #2 (92), B2 L34-G2S #1 (100), B3 L68-G2S #2 (97).
 - **Restverweise** (S.<n>, Ü<n>, Üb, T<n>, Kasten, „(Tabelle)“, „L<n> G“) in unbearbeiteten Schritten von Band 1 und 3: Liste in feinarbeit10_protokoll.md Abschnitt E; nicht geändert, solange ChatGPT keinen Ersatz genannt hat.
 - **Hatschek-Zeichen ě:** nur noch in `regel_alt` von G-B2-L48-WH2F (agěris); Band 1/3 ohne Fund.
+
+## Feinarbeit 11 (Fassung 9, 13.12.2026)
+
+Quelle: ChatGPT-Zweitprüfung 1795/1796 (Buchverweise), 1798 (Zusatzziele); Einzelheiten in feinarbeit11_protokoll.md.
+
+- **Buchverweise erledigt:** 62 Einträge in 52 Schritten ersetzt (20 nach ChatGPTs eigenem Satz); Restverweise (S.<n>, Seite <n>, Ü<n>, Üb, T<n>, Kasten, Tabelle, L<n> G, siehe G<n>, Rubrik, Randhinweis, „im Buch“): 0 außer Formen-Verweisen („unter/siehe Formen“, Formen-Feld jeweils gefüllt).
+- **Am Druck zu prüfen:** druckpruefliste_f9.md / .json, 24 Stellen (Band 1: 5, Band 2: 17, Band 3: 2). Neu: G-B3-L57-G2F (nisī; ChatGPT: übliche Schulform nisi; Regeltext unverändert gelassen). Aktualisiert: G-B1-L21-G2F (Satz „im Buch ohne Längenzeichen gedruckt“ ersetzt; neue Form īs „du gehst“ von ChatGPT, nicht in den Formen des Schritts).
+- **Nicht geklärt:** G-B1-L12-G+S („Videō ea. bedeutet dann „Ich sehe diese Dinge.“ – „Ich sehe dies.““: Dopplung), G-B1-L16-G1S (zwei Sätze zum Präteritum nebeneinander), G-B3-L60-G2S (Übersetzung von ChatGPT weicht von buchbeispiele ab; Feld buchbeispiele nicht geändert). T-Nummern T3.4/T3.5 und Drucklängen hat ChatGPT nicht am Original geprüft; die vier Kennungen sind aus den Regeltexten gestrichen (kein Ersatzlink).
+- **Zusatzziele:** zusatzziele.json/.md (nicht in lernziele.json). Entscheidungen des Projektleiters offen: Sinnrichtungen (SR; ChatGPT: fehlt in der Entscheidung, Querverweis ab L15), Startlektion der Wendungen (ChatGPT ab L8, Vorschlag L15), Kennung für den Transfer der Wortbildung ab L51, Ziel-Art „anwenden“ und Ziel-Typ für Sachwissen/Textverständnis, Quelle für den lateinischen Wortlaut der Lesetexte.
+- **Außerhalb von bestand/:** muster_schulaufgabe_v2 (Teil 2; Liste des Unklaren in dessen protokoll.md, Abschnitt 0b) und versuch_varianten/saetze_v2.json mit aenderungen_v2.md (Teil 3; Abschnitt 4).

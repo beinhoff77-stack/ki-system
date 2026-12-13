@@ -1,0 +1,218 @@
+{
+ "stand": "2026-12-13",
+ "hinweis": "Fuer kein Modell direkter Beleg zu Latein-Bewerten; Aussagen sind Indizien oder Einschaetzung.",
+ "modelle": [
+  {
+   "id": "anthropic/claude-haiku-5.5",
+   "preis": [
+    0.1,
+    0.5
+   ],
+   "release": "2026-10-07",
+   "denken": "adaptiv, Default AN, abschaltbar",
+   "json": "nicht angegeben",
+   "tempo": "bis 210 tok/s, 0.59-1.59 s",
+   "quelle": "https://openrouter.ai/anthropic/claude-haiku-5.5",
+   "beleg_latein": "kein Beleg",
+   "kosten_240": 0.0348
+  },
+  {
+   "id": "openai/gpt-6-luna",
+   "preis": [
+    0.1,
+    0.5
+   ],
+   "release": "2026-09-22",
+   "denken": "Effort-Stufen wohl vorhanden, nicht als Parameter bestaetigt",
+   "json": "nicht angegeben",
+   "tempo": "69-141 tok/s, 1.3-2.0 s",
+   "quelle": "https://openrouter.ai/openai/gpt-6-luna",
+   "beleg_latein": "kein Beleg",
+   "kosten_240": 0.0348
+  },
+  {
+   "id": "mistralai/mistral-small-2603",
+   "preis": [
+    0.15,
+    0.6
+   ],
+   "release": "2026-03-16",
+   "denken": "reasoning_effort none..high",
+   "json": "nicht angegeben",
+   "tempo": "bis 194 tok/s, 0.24-0.32 s",
+   "quelle": "https://openrouter.ai/mistralai/mistral-small-2603",
+   "beleg_latein": "kein Beleg (M-GATE Deutsch)",
+   "kosten_240": 0.0468
+  },
+  {
+   "id": "google/gemini-3.1-flash-lite",
+   "preis": [
+    0.25,
+    1.5
+   ],
+   "release": "2026-05-07",
+   "denken": "minimal/low/medium/high",
+   "json": "nicht angegeben",
+   "tempo": "bis 328 tok/s, ~0.4 s",
+   "quelle": "https://openrouter.ai/google/gemini-3.1-flash-lite",
+   "beleg_latein": "kein Beleg",
+   "kosten_240": 0.096
+  },
+  {
+   "id": "google/gemini-3.5-flash-lite",
+   "preis": [
+    0.3,
+    2.5
+   ],
+   "release": "2026-07-21",
+   "denken": "Effort-Filter, nicht erklaert",
+   "json": "nicht angegeben",
+   "tempo": "126-157 tok/s, 0.5-0.7 s",
+   "quelle": "https://openrouter.ai/google/gemini-3.5-flash-lite",
+   "beleg_latein": "kein Beleg",
+   "kosten_240": 0.1404
+  },
+  {
+   "id": "z-ai/glm-5.3",
+   "preis": [
+    0.0697,
+    1.4
+   ],
+   "release": "2026-08-18",
+   "denken": "immer an, nicht abschaltbar, Default max",
+   "json": "ja (JSON-Schema)",
+   "tempo": "115-360 tok/s, 0.22-0.32 s (ohne Denkzeit)",
+   "quelle": "https://openrouter.ai/z-ai/glm-5.3",
+   "beleg_latein": "kein Beleg",
+   "kosten_240": 0.0622,
+   "kosten_240_mit_1000_denktokens": 0.348
+  },
+  {
+   "id": "mistralai/mistral-nemo",
+   "preis": [
+    0.03,
+    0.03
+   ],
+   "release": "2024-07-19",
+   "denken": "nein",
+   "json": "nicht bestaetigt",
+   "tempo": "bis 53 tok/s, 0.43 s",
+   "quelle": "https://openrouter.ai/mistralai/mistral-nemo",
+   "beleg_latein": "kein Beleg",
+   "kosten_240": 0.0061
+  },
+  {
+   "id": "mistralai/ministral-8b-2512",
+   "preis": [
+    0.15,
+    0.15
+   ],
+   "release": "2025-12-02",
+   "denken": "nicht angegeben",
+   "json": "nicht angegeben",
+   "tempo": "100-107 tok/s, 0.24-0.27 s",
+   "quelle": "https://openrouter.ai/mistralai/ministral-8b-2512",
+   "beleg_latein": "kein Beleg",
+   "kosten_240": 0.0306
+  },
+  {
+   "id": "mistralai/mistral-large-4-0",
+   "preis": [
+    0.7,
+    2.1
+   ],
+   "release": "2026-10-06",
+   "denken": "Effort-Varianten, nicht erklaert",
+   "json": "ja",
+   "tempo": "79-96 tok/s, 0.93-1.25 s",
+   "quelle": "https://openrouter.ai/mistralai/mistral-large-4-0",
+   "beleg_latein": "kein Beleg",
+   "kosten_240": 0.1932
+  },
+  {
+   "id": "google/gemini-3.8-flash",
+   "preis": [
+    0.83,
+    4.13
+   ],
+   "preis_seite": [
+    0.75,
+    3.75
+   ],
+   "release": "2026-09-02",
+   "denken": "Effort-Filter",
+   "json": "nicht angegeben",
+   "tempo": "73-100 tok/s, 2.1-2.3 s",
+   "quelle": "https://openrouter.ai/google/gemini-3.8-flash",
+   "beleg_latein": "kein Beleg",
+   "kosten_240": 0.2881
+  },
+  {
+   "id": "openai/gpt-6.1-terra",
+   "preis": [
+    1,
+    5
+   ],
+   "release": "2026-10-26",
+   "denken": "Low bis Max",
+   "json": "nicht angegeben",
+   "tempo": "48-68 tok/s, 1.8-2.9 s",
+   "quelle": "https://openrouter.ai/openai/gpt-6.1-terra",
+   "beleg_latein": "kein Beleg",
+   "kosten_240": 0.348
+  },
+  {
+   "id": "anthropic/claude-sonnet-5.5",
+   "preis": [
+    2,
+    10
+   ],
+   "rolle": "Bezug",
+   "kosten_240": 0.696
+  },
+  {
+   "id": "openai/gpt-6.1-sol",
+   "preis": [
+    2,
+    10
+   ],
+   "rolle": "Bezug",
+   "kosten_240": 0.696
+  }
+ ],
+ "empfehlung": {
+  "annahme": "240 Anfragen, 700 ein / 150 aus Tokens; Budget 1 USD vorsichtig",
+  "lauf1_denken_aus_temp0_json_maxtokens400": {
+   "haiku-5.5": 0.0348,
+   "gpt-6-luna": 0.0348,
+   "mistral-small-2603": 0.0468,
+   "gemini-3.1-flash-lite": 0.096,
+   "gemini-3.5-flash-lite": 0.1404,
+   "mistral-large-4-0": 0.1932,
+   "mistral-nemo": 0.0061,
+   "summe": 0.552
+  },
+  "lauf2_denken_an_haiku_luna_annahme_1000_tokens": {
+   "je": 0.1368,
+   "summe": 0.274
+  },
+  "bezug_sonnet_5.5_auf_40_strittigen": 0.116,
+  "gesamt_usd": 0.94,
+  "nicht_im_hauptlauf": [
+   "glm-5.3 (Denken nicht abschaltbar)",
+   "ministral-8b",
+   "gemini-3.8-flash",
+   "gpt-6.1-terra"
+  ]
+ },
+ "belege": {
+  "RespondeoQA": "https://arxiv.org/html/2604.20738",
+  "M-GATE": "https://arxiv.org/pdf/2608.03803",
+  "SLMJury": "https://arxiv.org/pdf/2606.07810",
+  "MOOC-Grading": "https://arxiv.org/pdf/2406.11102",
+  "Kurowsky": "https://journals.ub.uni-heidelberg.de/index.php/dco/article/view/111062/106648",
+  "Mistral Small 4": "https://mistral.ai/news/mistral-small-4/",
+  "Denken vs nicht": "https://arxiv.org/html/2509.13332v1",
+  "CompactQE": "https://arxiv.org/html/2605.15763v1"
+ }
+}

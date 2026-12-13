@@ -1,5 +1,14 @@
 # BERICHT Bestand Adeamus (Band 1-3), Fassung 6 (12.12.2026)
 
+## Fassung 9 (13.12.2026, Feinarbeit 11)
+
+Fassung 8 liegt unverändert in bestand/alt_v8/ (lernziele, lemmata, woerter); lemmata.json und woerter.json sind byte-gleich. Skripte: /home/claude/skripte/feinarbeit11/f9/. Protokoll: feinarbeit11_protokoll.md, offene Punkte: korrekturen_offen.md (Abschnitt „Feinarbeit 11“), Druckprüfliste: druckpruefliste_f9.md/.json (24 Stellen), Zusatzziele: zusatzziele.json/.md (nicht in lernziele.json). Summen unverändert: 768 Einträge, 205 Grammatikschritte, 496 Kann-Ziele, 67 Wortschatz-Ziele.
+
+- **Buchverweise:** 62 Einträge der Feinarbeit 11 in 52 Schritten ersetzt (davon 20 mit ChatGPTs eigenem Satz aus 1795/1796); `regel_stand` = „F9 eigen, ChatGPT geprüft“, Abstand neu berechnet (kein Schritt ab 55; eigenständig 122, mittel 83), Feld `verweist_auf` bei 12 Schritten. Restverweise: 0 außer „unter/siehe Formen“.
+- **Längenzeichen:** keine Form verloren; neue Form īs (G-B1-L21-G2F, von ChatGPT) und „nisī“ (G-B3-L57-G2F, ChatGPT will nisi) sind am Druck zu prüfen, der Regeltext behält nisī.
+- **Zusatzziele:** fünf aufgenommen (Fremdwörter, Wortarten, Wortbildung, Wendungen aus dem Wortschatz, römische Zahlzeichen), Kultur/Textverständnis ins Aufbau-Gespräch, später: Aussprache, Inschriften/Abkürzungen, Sentenzen; nicht aufgenommen: dum + Konjunktiv, Relativsatz ohne Bezugswort, Sinnrichtungen (Entscheidung offen).
+- Alle Prüfungen bestanden (Summen, Kennungen, Byte-Gleichheit, Feld-Diff, Längenzeichen, Abstand, Restverweise, Teilkarten-Formen).
+
 ## Fassung 8 (13.12.2026, Feinarbeit 10)
 
 Fassung 7 liegt unverändert in bestand/alt_v7/ (lernziele, lemmata, woerter); lemmata.json und woerter.json sind byte-gleich. Skripte: /home/claude/skripte/feinarbeit10/f8/. Protokoll: feinarbeit10_protokoll.md, offene Punkte: korrekturen_offen.md (Abschnitt „Feinarbeit 10“), Druckprüfliste: druckpruefliste_f8.md/.json (23 Stellen). Summen unverändert: 768 Einträge, 205 Grammatikschritte, 496 Kann-Ziele, 67 Wortschatz-Ziele.

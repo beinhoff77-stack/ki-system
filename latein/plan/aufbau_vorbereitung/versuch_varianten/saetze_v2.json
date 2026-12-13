@@ -1,0 +1,7231 @@
+[
+ {
+  "id": "S1-01",
+  "stufe": 1,
+  "lektion_stand": 10,
+  "latein": "Domina servō vīnum dat.",
+  "woerter_latein": 4,
+  "analyse": "Subjekt: domina (Nom. Sg. f.); Prädikat: dat (3. Sg. Präs. von dare); Dativobjekt: servō (Dat. Sg.); Akkusativobjekt: vīnum (Akk. Sg. n.). Aussagesatz, SPO-Satz mit zwei Objekten.",
+  "musterloesung": "Die Herrin gibt dem Sklaven Wein.",
+  "vorlage": {
+   "bausteine": {
+    "S": [
+     "die Herrin",
+     "eine Herrin",
+     "die Hausherrin",
+     "eine Hausherrin"
+    ],
+    "V": [
+     "gibt"
+    ],
+    "D": [
+     "dem Sklaven",
+     "einem Sklaven",
+     "dem Diener",
+     "einem Diener"
+    ],
+    "O": [
+     "Wein",
+     "den Wein",
+     "einen Wein"
+    ]
+   },
+   "muster": [
+    "{S} {V} {D} {O}",
+    "{S} {V} {O} {D}",
+    "{D} {V} {S} {O}",
+    "{O} {V} {S} {D}"
+   ]
+  },
+  "sperrliste": [
+   [
+    "dem",
+    "den",
+    "der",
+    "des"
+   ],
+   [
+    "gibt",
+    "geben",
+    "gebt"
+   ],
+   [
+    "herrin",
+    "herren",
+    "herrn"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Domina",
+    "lemma": "domina",
+    "wortart": "substantiv",
+    "lemma_id": "L-domina",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "die Herrin; die Hausherrin",
+    "bestimmung": "Nom. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "servō",
+    "lemma": "servus",
+    "wortart": "substantiv",
+    "lemma_id": "L-servus",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "der Diener, der Sklave",
+    "bestimmung": "Dat. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "vīnum",
+    "lemma": "vīnum",
+    "wortart": "substantiv",
+    "lemma_id": "L-vinum",
+    "lektion": 2,
+    "band": 1,
+    "buchbedeutung": "der Wein",
+    "bestimmung": "Akk. Sg. n.",
+    "im_stand": true
+   },
+   {
+    "form": "dat",
+    "lemma": "dare",
+    "wortart": "verb",
+    "lemma_id": "L-dare",
+    "lektion": 6,
+    "band": 1,
+    "buchbedeutung": "geben",
+    "bestimmung": "3. Sg. Präs. Akt.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 1,
+    "schritt": "G3 F",
+    "id": "G-B1-L01-G3Fa",
+    "titel": "Verb: 3. Person (a-/e-Konjugation) | Verb: 3. Person (esse)",
+    "im_stand": true
+   },
+   {
+    "lektion": 3,
+    "schritt": "G2 F",
+    "id": "G-B1-L03-G2F",
+    "titel": "Substantiv: Akkusativ (a-/o-Deklination)",
+    "im_stand": true
+   },
+   {
+    "lektion": 6,
+    "schritt": "G1 F",
+    "id": "G-B1-L06-G1F",
+    "titel": "Substantiv: Dativ (a-/o-/kons. Deklination)",
+    "im_stand": true
+   },
+   {
+    "lektion": 6,
+    "schritt": "G1 S",
+    "id": "G-B1-L06-G1S",
+    "titel": "Dativ als Objekt",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 192,
+  "aufwand": {
+   "bausteine": 4,
+   "alternativen": 12,
+   "makrozeilen": 0,
+   "musterzeilen": 4,
+   "handzeilen": 16,
+   "schaetzung_minuten": 9.4,
+   "obergrenze_ohne_entdoppelung": 192,
+   "flache_folgen_intern": 4
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Die Herrin gibt dem Sklaven etwas Wein.",
+   "Die Herrin reicht dem Sklaven Wein."
+  ],
+  "chatgpt_hinweise": [
+   "1803: Muster richtig; unbestimmte Menge („etwas Wein“) und „reicht“ fehlten."
+  ]
+ },
+ {
+  "id": "S1-02",
+  "stufe": 1,
+  "lektion_stand": 10,
+  "latein": "Parentēs līberōs libenter laudant.",
+  "woerter_latein": 4,
+  "analyse": "Subjekt: parentēs (Nom. Pl.); Prädikat: laudant (3. Pl. Präs.); Akkusativobjekt: līberōs (Akk. Pl. m.); Adverb: libenter. Nom. und Akk. Pl. sind im Deutschen gleich (die Eltern / die Kinder): Satzgliedstellung S-O im Deutschen nicht vertauschen.",
+  "musterloesung": "Die Eltern loben die Kinder gern.",
+  "vorlage": {
+   "bausteine": {
+    "S": [
+     "die Eltern",
+     "Eltern"
+    ],
+    "V": [
+     "loben"
+    ],
+    "O": [
+     "die Kinder",
+     "Kinder",
+     "ihre Kinder"
+    ],
+    "ADV": [
+     "gern",
+     "gerne"
+    ]
+   },
+   "muster": [
+    "{S} {V} {O} {ADV}",
+    "{S} {V} {ADV} {O}",
+    "{ADV} {V} {S} {O}"
+   ]
+  },
+  "sperrliste": [
+   [
+    "loben",
+    "lobt",
+    "lobte"
+   ],
+   [
+    "kinder",
+    "kind"
+   ],
+   [
+    "eltern",
+    "elter"
+   ],
+   [
+    "gern",
+    "gerne",
+    "gerner"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Parentēs",
+    "lemma": "parentēs",
+    "wortart": "substantiv",
+    "lemma_id": "L-parentes",
+    "lektion": 10,
+    "band": 1,
+    "buchbedeutung": "die Eltern",
+    "bestimmung": "Nom. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "līberōs",
+    "lemma": "līberī",
+    "wortart": "substantiv",
+    "lemma_id": "L-liberi",
+    "lektion": 5,
+    "band": 1,
+    "buchbedeutung": "die Kinder",
+    "bestimmung": "Akk. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "libenter",
+    "lemma": "libenter",
+    "wortart": "adverb",
+    "lemma_id": "L-libenter",
+    "lektion": 10,
+    "band": 1,
+    "buchbedeutung": "gern",
+    "bestimmung": "Adverb",
+    "im_stand": true
+   },
+   {
+    "form": "laudant",
+    "lemma": "laudāre",
+    "wortart": "verb",
+    "lemma_id": "L-laudare",
+    "lektion": 3,
+    "band": 1,
+    "buchbedeutung": "loben",
+    "bestimmung": "3. Pl. Präs. Akt.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 1,
+    "schritt": "G3 F",
+    "id": "G-B1-L01-G3Fa",
+    "titel": "Verb: 3. Person (a-/e-Konjugation) | Verb: 3. Person (esse)",
+    "im_stand": true
+   },
+   {
+    "lektion": 1,
+    "schritt": "G4 F",
+    "id": "G-B1-L01-G4F",
+    "titel": "Substantiv: Nominativ Plural (a-/o-Deklination)",
+    "im_stand": true
+   },
+   {
+    "lektion": 3,
+    "schritt": "G2 F",
+    "id": "G-B1-L03-G2F",
+    "titel": "Substantiv: Akkusativ (a-/o-Deklination)",
+    "im_stand": true
+   },
+   {
+    "lektion": 5,
+    "schritt": "G1 F",
+    "id": "G-B1-L05-G1F",
+    "titel": "Substantiv: Nominativ und Akkusativ (konsonantische Deklination)",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 36,
+  "aufwand": {
+   "bausteine": 4,
+   "alternativen": 8,
+   "makrozeilen": 0,
+   "musterzeilen": 3,
+   "handzeilen": 11,
+   "schaetzung_minuten": 7.8,
+   "obergrenze_ohne_entdoppelung": 36,
+   "flache_folgen_intern": 3
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Die Eltern loben ihre Kinder mit Freude."
+  ],
+  "chatgpt_hinweise": [
+   "1803: Muster richtig. ChatGPT nennt außerdem „Ihre Kinder loben die Eltern gerne.“ nur als Beispiel für die deutsche Kasusgleichheit (Nominativ = Akkusativ): nicht als zusätzliche richtige Lösung übernommen (die Rollen wären vertauscht, in der Vorlage ausdrücklich ausgeschlossen); Kontext nicht als verlässlichen Rollentest verwenden."
+  ]
+ },
+ {
+  "id": "S1-03",
+  "stufe": 1,
+  "lektion_stand": 10,
+  "latein": "Cūr senātor in forō nōn adest?",
+  "woerter_latein": 6,
+  "analyse": "Fragesatz mit cūr (warum?). Subjekt: senātor (Nom. Sg. m.); Prädikat: adest (3. Sg. Präs. von adesse = da sein / helfen); Ortsangabe: in forō (in + Abl., wo?); Verneinung nōn. Zwei Bedeutungen von adesse sind buchgemäß. Die Hilfe-Lesart (adesse = helfen) ohne erkennbaren Empfänger ist nicht als Standardübersetzung zu werten.",
+  "musterloesung": "Warum ist der Senator nicht auf dem Forum?",
+  "vorlage": {
+   "bausteine": {
+    "Q": [
+     "warum",
+     "weshalb",
+     "wieso"
+    ],
+    "S": [
+     "der Senator",
+     "ein Senator"
+    ],
+    "ORT": [
+     "auf dem Forum",
+     "auf dem Marktplatz",
+     "auf dem Platz",
+     "im Stadtzentrum",
+     "im Forum"
+    ],
+    "DA": [
+     "da",
+     "anwesend"
+    ]
+   },
+   "muster": [
+    "{Q} ist {S} nicht {ORT} {DA?}",
+    "{Q} ist {S} {ORT} nicht {DA?}",
+    "{Q} ist {S} nicht {DA} {ORT}",
+    "{Q} hilft {S} nicht {ORT}",
+    "{Q} hilft {S} {ORT} nicht"
+   ]
+  },
+  "sperrliste": [
+   [
+    "ist",
+    "sind",
+    "bist"
+   ],
+   [
+    "hilft",
+    "helfen",
+    "helft"
+   ],
+   [
+    "senator",
+    "senatoren"
+   ],
+   [
+    "warum",
+    "darum"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Cūr",
+    "lemma": "cūr",
+    "wortart": "adverb",
+    "lemma_id": "L-cur",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "warum?",
+    "bestimmung": "Fragewort",
+    "im_stand": true
+   },
+   {
+    "form": "senātor",
+    "lemma": "senātor",
+    "wortart": "substantiv",
+    "lemma_id": "L-senator",
+    "lektion": 5,
+    "band": 1,
+    "buchbedeutung": "der Senator",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "in",
+    "lemma": "in",
+    "wortart": "praeposition",
+    "lemma_id": "L-in",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "(m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (wo?)",
+    "bestimmung": "Präp. + Abl. (wo?)",
+    "im_stand": true
+   },
+   {
+    "form": "forō",
+    "lemma": "forum",
+    "wortart": "substantiv",
+    "lemma_id": "L-forum",
+    "lektion": 6,
+    "band": 1,
+    "buchbedeutung": "das Forum, der (Markt-)Platz, das Stadtzentrum",
+    "bestimmung": "Abl. Sg. n.",
+    "im_stand": true
+   },
+   {
+    "form": "nōn",
+    "lemma": "nōn",
+    "wortart": "partikel",
+    "lemma_id": "L-non",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "nicht",
+    "bestimmung": "Verneinung",
+    "im_stand": true
+   },
+   {
+    "form": "adest",
+    "lemma": "adesse",
+    "wortart": "verb",
+    "lemma_id": "L-adesse",
+    "lektion": 5,
+    "band": 1,
+    "buchbedeutung": "da sein; helfen",
+    "bestimmung": "3. Sg. Präs.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 1,
+    "schritt": "G3 F",
+    "id": "G-B1-L01-G3Fa",
+    "titel": "Verb: 3. Person (a-/e-Konjugation) | Verb: 3. Person (esse)",
+    "im_stand": true
+   },
+   {
+    "lektion": 9,
+    "schritt": "G2 S",
+    "id": "G-B1-L09-G2S",
+    "titel": "Präposition: in und sub",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 300,
+  "aufwand": {
+   "bausteine": 4,
+   "alternativen": 12,
+   "makrozeilen": 0,
+   "musterzeilen": 5,
+   "handzeilen": 17,
+   "schaetzung_minuten": 10.0,
+   "obergrenze_ohne_entdoppelung": 300,
+   "flache_folgen_intern": 5
+  },
+  "aenderung_v2": [
+   "Musterlösung: „da“ gestrichen (jetzt „Warum ist der Senator nicht auf dem Forum?“)",
+   "Analyse: Hilfe-Lesart ergänzt"
+  ],
+  "zusatz_richtig": [
+   "Warum ist der Senator nicht auf dem Forum?",
+   "Wieso fehlt der Senator auf dem Marktplatz?"
+  ],
+  "chatgpt_hinweise": [
+   "1803: Muster „auf dem Forum da“ unnötig doppelt: Musterlösung ohne „da“. Hilfe-Lesart von adesse ohne erkennbaren Empfänger nicht als Standard werten. 1806: „ohne da akzeptieren“ ist damit durch zusatz_richtig gedeckt; „Marktplatz“ ist eine Wiedergabe von forum, die die Vorlage bisher nicht führt."
+  ]
+ },
+ {
+  "id": "S1-04",
+  "stufe": 1,
+  "lektion_stand": 10,
+  "latein": "Servī cum dominō ad forum properant.",
+  "woerter_latein": 6,
+  "analyse": "Subjekt: servī (Nom. Pl. m.); Prädikat: properant (3. Pl. Präs.); Adverbiale: cum dominō (cum + Abl., Begleitung), ad forum (ad + Akk., Richtung).",
+  "musterloesung": "Die Sklaven eilen mit dem Herrn zum Forum.",
+  "vorlage": {
+   "bausteine": {
+    "S": [
+     "die Sklaven",
+     "die Diener",
+     "Sklaven",
+     "Diener"
+    ],
+    "V": [
+     "eilen"
+    ],
+    "CUM": [
+     "mit dem Herrn",
+     "mit dem Hausherrn",
+     "mit einem Herrn",
+     "mit einem Hausherrn",
+     "mit ihrem Herrn",
+     "mit ihrem Hausherrn"
+    ],
+    "AD": [
+     "zum Forum",
+     "zum Marktplatz",
+     "zum Platz",
+     "zum Stadtzentrum",
+     "ins Stadtzentrum",
+     "zu dem Forum"
+    ]
+   },
+   "muster": [
+    "{S} {V} {CUM} {AD}",
+    "{S} {V} {AD} {CUM}",
+    "{CUM} {V} {S} {AD}",
+    "{AD} {V} {S} {CUM}"
+   ]
+  },
+  "sperrliste": [
+   [
+    "eilen",
+    "eilt"
+   ],
+   [
+    "herrn",
+    "herr",
+    "herren"
+   ],
+   [
+    "hausherrn",
+    "hausherr"
+   ],
+   [
+    "sklaven",
+    "sklave"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Servī",
+    "lemma": "servus",
+    "wortart": "substantiv",
+    "lemma_id": "L-servus",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "der Diener, der Sklave",
+    "bestimmung": "Nom. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "cum",
+    "lemma": "cum",
+    "wortart": "praeposition",
+    "lemma_id": "L-cum-1",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "(zusammen) mit",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "dominō",
+    "lemma": "dominus",
+    "wortart": "substantiv",
+    "lemma_id": "L-dominus",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "der Herr; der Hausherr",
+    "bestimmung": "Abl. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "ad",
+    "lemma": "ad",
+    "wortart": "praeposition",
+    "lemma_id": "L-ad",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "zu (… hin); bei, an",
+    "bestimmung": "Präp. + Akk.",
+    "im_stand": true
+   },
+   {
+    "form": "forum",
+    "lemma": "forum",
+    "wortart": "substantiv",
+    "lemma_id": "L-forum",
+    "lektion": 6,
+    "band": 1,
+    "buchbedeutung": "das Forum, der (Markt-)Platz, das Stadtzentrum",
+    "bestimmung": "Akk. Sg. n.",
+    "im_stand": true
+   },
+   {
+    "form": "properant",
+    "lemma": "properāre",
+    "wortart": "verb",
+    "lemma_id": "L-properare",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "eilen, sich beeilen",
+    "bestimmung": "3. Pl. Präs.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 1,
+    "schritt": "G3 F",
+    "id": "G-B1-L01-G3Fa",
+    "titel": "Verb: 3. Person (a-/e-Konjugation) | Verb: 3. Person (esse)",
+    "im_stand": true
+   },
+   {
+    "lektion": 1,
+    "schritt": "G4 F",
+    "id": "G-B1-L01-G4F",
+    "titel": "Substantiv: Nominativ Plural (a-/o-Deklination)",
+    "im_stand": true
+   },
+   {
+    "lektion": 8,
+    "schritt": "G1 S",
+    "id": "G-B1-L08-G1S",
+    "titel": "Ablativ als Adverbiale",
+    "im_stand": true
+   },
+   {
+    "lektion": 9,
+    "schritt": "G1 S",
+    "id": "G-B1-L09-G1S",
+    "titel": "Präpositionen mit Akkusativ und Ablativ",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 576,
+  "aufwand": {
+   "bausteine": 4,
+   "alternativen": 17,
+   "makrozeilen": 0,
+   "musterzeilen": 4,
+   "handzeilen": 21,
+   "schaetzung_minuten": 10.7,
+   "obergrenze_ohne_entdoppelung": 576,
+   "flache_folgen_intern": 4
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Die Sklaven beeilen sich, mit ihrem Herrn zum Forum zu kommen.",
+   "Die Diener eilen zusammen mit dem Herrn zum Forum."
+  ],
+  "chatgpt_hinweise": [
+   "1803: Muster richtig."
+  ]
+ },
+ {
+  "id": "S1-05",
+  "stufe": 1,
+  "lektion_stand": 10,
+  "latein": "Fūr per portam in tabernam currit.",
+  "woerter_latein": 6,
+  "analyse": "Subjekt: fūr (Nom. Sg. m./f.); Prädikat: currit (3. Sg. Präs., kons. Konjugation); Adverbiale: per portam (per + Akk.), in tabernam (in + Akk., wohin?).",
+  "musterloesung": "Der Dieb rennt durch die Tür in den Laden.",
+  "vorlage": {
+   "bausteine": {
+    "S": [
+     "der Dieb",
+     "ein Dieb",
+     "die Diebin",
+     "eine Diebin"
+    ],
+    "V": [
+     "rennt",
+     "läuft"
+    ],
+    "PORT": [
+     "durch die Tür",
+     "durch das Tor",
+     "durch den Eingang",
+     "durch eine Tür",
+     "durch ein Tor"
+    ],
+    "TAB": [
+     "in den Laden",
+     "in einen Laden",
+     "ins Wirtshaus",
+     "in das Wirtshaus",
+     "in ein Wirtshaus",
+     "in die Taberne"
+    ],
+    "HIN": [
+     "hinein"
+    ]
+   },
+   "muster": [
+    "{S} {V} {PORT} {TAB} {HIN?}",
+    "{PORT} {V} {S} {TAB}",
+    "{TAB} {V} {S} {PORT}"
+   ]
+  },
+  "sperrliste": [
+   [
+    "rennt",
+    "rennen"
+   ],
+   [
+    "läuft",
+    "laufen",
+    "lauft"
+   ],
+   [
+    "dieb",
+    "diebin"
+   ],
+   [
+    "laden",
+    "laden"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Fūr",
+    "lemma": "fūr",
+    "wortart": "substantiv",
+    "lemma_id": "L-fur",
+    "lektion": 5,
+    "band": 1,
+    "buchbedeutung": "der Dieb / die Diebin",
+    "bestimmung": "Nom. Sg.",
+    "im_stand": true
+   },
+   {
+    "form": "per",
+    "lemma": "per",
+    "wortart": "praeposition",
+    "lemma_id": "L-per",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "durch (… hindurch)",
+    "bestimmung": "Präp. + Akk.",
+    "im_stand": true
+   },
+   {
+    "form": "portam",
+    "lemma": "porta",
+    "wortart": "substantiv",
+    "lemma_id": "L-porta",
+    "lektion": 5,
+    "band": 1,
+    "buchbedeutung": "die Tür, das Tor, der Eingang",
+    "bestimmung": "Akk. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "in",
+    "lemma": "in",
+    "wortart": "praeposition",
+    "lemma_id": "L-in",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "(m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (wo?)",
+    "bestimmung": "Präp. + Akk. (wohin?)",
+    "im_stand": true
+   },
+   {
+    "form": "tabernam",
+    "lemma": "taberna",
+    "wortart": "substantiv",
+    "lemma_id": "L-taberna",
+    "lektion": 7,
+    "band": 1,
+    "buchbedeutung": "der Laden; das Wirtshaus",
+    "bestimmung": "Akk. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "currit",
+    "lemma": "currere",
+    "wortart": "verb",
+    "lemma_id": "L-currere",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "laufen, rennen",
+    "bestimmung": "3. Sg. Präs.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 3,
+    "schritt": "G2 F",
+    "id": "G-B1-L03-G2F",
+    "titel": "Substantiv: Akkusativ (a-/o-Deklination)",
+    "im_stand": true
+   },
+   {
+    "lektion": 4,
+    "schritt": "G1 F",
+    "id": "G-B1-L04-G1F",
+    "titel": "Verb: Konsonantische Konjugation",
+    "im_stand": true
+   },
+   {
+    "lektion": 9,
+    "schritt": "G1 S",
+    "id": "G-B1-L09-G1S",
+    "titel": "Präpositionen mit Akkusativ und Ablativ",
+    "im_stand": true
+   },
+   {
+    "lektion": 9,
+    "schritt": "G2 S",
+    "id": "G-B1-L09-G2S",
+    "titel": "Präposition: in und sub",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 960,
+  "aufwand": {
+   "bausteine": 5,
+   "alternativen": 18,
+   "makrozeilen": 0,
+   "musterzeilen": 3,
+   "handzeilen": 21,
+   "schaetzung_minuten": 11.3,
+   "obergrenze_ohne_entdoppelung": 960,
+   "flache_folgen_intern": 3
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Der Dieb läuft durch die Tür ins Geschäft."
+  ],
+  "chatgpt_hinweise": [
+   "1803: beide Richtungsangaben richtig; porta und taberna im Bestand passend."
+  ]
+ },
+ {
+  "id": "S1-06",
+  "stufe": 1,
+  "lektion_stand": 10,
+  "latein": "Servō in forō dormīre nōn licet.",
+  "woerter_latein": 6,
+  "analyse": "Unpersönliches licet (es ist erlaubt/möglich) mit Dativ der Person (servō) und Infinitiv als Subjekt (dormīre); Ortsangabe in forō; Verneinung nōn.",
+  "musterloesung": "Dem Sklaven ist es nicht erlaubt, auf dem Forum zu schlafen.",
+  "vorlage": {
+   "bausteine": {
+    "D": [
+     "dem Sklaven",
+     "einem Sklaven",
+     "dem Diener",
+     "einem Diener"
+    ],
+    "N": [
+     "der Sklave",
+     "ein Sklave",
+     "der Diener",
+     "ein Diener"
+    ],
+    "ERL": [
+     "erlaubt",
+     "möglich"
+    ],
+    "ORT": [
+     "auf dem Forum",
+     "auf dem Marktplatz",
+     "auf dem Platz",
+     "im Stadtzentrum",
+     "im Forum"
+    ]
+   },
+   "muster": [
+    "{D} ist es nicht {ERL} {ORT} zu schlafen",
+    "es ist {D} nicht {ERL} {ORT} zu schlafen",
+    "{N} darf {ORT} nicht schlafen",
+    "{N} darf nicht {ORT} schlafen",
+    "{ORT} darf {N} nicht schlafen"
+   ]
+  },
+  "sperrliste": [
+   [
+    "darf",
+    "darfst",
+    "dürfen"
+   ],
+   [
+    "schlafen",
+    "schlafe",
+    "schläft"
+   ],
+   [
+    "sklaven",
+    "sklave"
+   ],
+   [
+    "erlaubt",
+    "erlaubnis"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Servō",
+    "lemma": "servus",
+    "wortart": "substantiv",
+    "lemma_id": "L-servus",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "der Diener, der Sklave",
+    "bestimmung": "Dat. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "in",
+    "lemma": "in",
+    "wortart": "praeposition",
+    "lemma_id": "L-in",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "(m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (wo?)",
+    "bestimmung": "Präp. + Abl. (wo?)",
+    "im_stand": true
+   },
+   {
+    "form": "forō",
+    "lemma": "forum",
+    "wortart": "substantiv",
+    "lemma_id": "L-forum",
+    "lektion": 6,
+    "band": 1,
+    "buchbedeutung": "das Forum, der (Markt-)Platz, das Stadtzentrum",
+    "bestimmung": "Abl. Sg. n.",
+    "im_stand": true
+   },
+   {
+    "form": "dormīre",
+    "lemma": "dormīre",
+    "wortart": "verb",
+    "lemma_id": "L-dormire",
+    "lektion": 2,
+    "band": 1,
+    "buchbedeutung": "schlafen",
+    "bestimmung": "Infinitiv Präs.",
+    "im_stand": true
+   },
+   {
+    "form": "nōn",
+    "lemma": "nōn",
+    "wortart": "partikel",
+    "lemma_id": "L-non",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "nicht",
+    "bestimmung": "Verneinung",
+    "im_stand": true
+   },
+   {
+    "form": "licet",
+    "lemma": "licet",
+    "wortart": "verb (unpersoenlich)",
+    "lemma_id": "L-licet",
+    "lektion": 8,
+    "band": 1,
+    "buchbedeutung": "es ist (jemandem) möglich (, zu tun); es ist (jemandem) erlaubt (, zu tun)",
+    "bestimmung": "unpers., 3. Sg. Präs.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 6,
+    "schritt": "G1 S",
+    "id": "G-B1-L06-G1S",
+    "titel": "Dativ als Objekt",
+    "im_stand": true
+   },
+   {
+    "lektion": 9,
+    "schritt": "G2 S",
+    "id": "G-B1-L09-G2S",
+    "titel": "Präposition: in und sub",
+    "im_stand": true
+   },
+   {
+    "lektion": 2,
+    "schritt": "G3 F",
+    "id": "G-B1-L02-G3F",
+    "titel": "Verb: 3. Person, Infinitiv, Imperativ (i-Konjugation)",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 140,
+  "aufwand": {
+   "bausteine": 4,
+   "alternativen": 15,
+   "makrozeilen": 0,
+   "musterzeilen": 5,
+   "handzeilen": 20,
+   "schaetzung_minuten": 10.8,
+   "obergrenze_ohne_entdoppelung": 140,
+   "flache_folgen_intern": 5
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Auf dem Forum zu schlafen ist dem Sklaven nicht erlaubt.",
+   "Der Sklave hat keine Erlaubnis, auf dem Forum zu schlafen."
+  ],
+  "chatgpt_hinweise": [
+   "1803: „Möglichkeit“ als Buchbedeutung von licet vorhanden, „Erlaubnis“ naheliegender."
+  ]
+ },
+ {
+  "id": "S1-07",
+  "stufe": 1,
+  "lektion_stand": 10,
+  "latein": "Amīce, venī ad mē et aperī portam!",
+  "woerter_latein": 7,
+  "analyse": "Vokativ amīce (Anrede); zwei Imperative Sg.: venī (zu venīre) und aperī (zu aperīre), verbunden mit et; ad mē (ad + Akk. von ego); portam Akk.-Objekt.",
+  "musterloesung": "Freund, komm zu mir und öffne die Tür!",
+  "vorlage": {
+   "bausteine": {
+    "VOC": [
+     "Freund",
+     "mein Freund"
+    ],
+    "K": [
+     "komm",
+     "komme"
+    ],
+    "ZU": [
+     "zu mir",
+     "zu mir her",
+     "her zu mir"
+    ],
+    "OE": [
+     "öffne die Tür",
+     "öffne das Tor",
+     "öffne den Eingang",
+     "mach die Tür auf",
+     "mach das Tor auf",
+     "mach den Eingang auf",
+     "mache die Tür auf",
+     "mache das Tor auf",
+     "mache den Eingang auf"
+    ]
+   },
+   "muster": [
+    "{VOC} {K} {ZU} und {OE}",
+    "{K} {ZU} und {OE} {VOC}"
+   ]
+  },
+  "sperrliste": [
+   [
+    "komm",
+    "kommt",
+    "kommen"
+   ],
+   [
+    "öffne",
+    "öffnet",
+    "öffnen"
+   ],
+   [
+    "mir",
+    "mich",
+    "dir",
+    "dich"
+   ],
+   [
+    "freund",
+    "freunde",
+    "freundin"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Amīce",
+    "lemma": "amīcus",
+    "wortart": "substantiv",
+    "lemma_id": "L-amicus",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "der Freund",
+    "bestimmung": "Vok. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "venī",
+    "lemma": "venīre",
+    "wortart": "verb",
+    "lemma_id": "L-venire",
+    "lektion": 2,
+    "band": 1,
+    "buchbedeutung": "kommen",
+    "bestimmung": "Imperativ Sg.",
+    "im_stand": true
+   },
+   {
+    "form": "ad",
+    "lemma": "ad",
+    "wortart": "praeposition",
+    "lemma_id": "L-ad",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "zu (… hin); bei, an",
+    "bestimmung": "Präp. + Akk.",
+    "im_stand": true
+   },
+   {
+    "form": "mē",
+    "lemma": "ego",
+    "wortart": "pronomen",
+    "lemma_id": "L-ego",
+    "lektion": 3,
+    "band": 1,
+    "buchbedeutung": "ich / mich",
+    "bestimmung": "Akk. Sg.",
+    "im_stand": true
+   },
+   {
+    "form": "et",
+    "lemma": "et",
+    "wortart": "konjunktion",
+    "lemma_id": "L-et",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "und; auch",
+    "bestimmung": "Konjunktion",
+    "im_stand": true
+   },
+   {
+    "form": "aperī",
+    "lemma": "aperīre",
+    "wortart": "verb",
+    "lemma_id": "L-aperire",
+    "lektion": 2,
+    "band": 1,
+    "buchbedeutung": "öffnen; aufmachen",
+    "bestimmung": "Imperativ Sg.",
+    "im_stand": true
+   },
+   {
+    "form": "portam",
+    "lemma": "porta",
+    "wortart": "substantiv",
+    "lemma_id": "L-porta",
+    "lektion": 5,
+    "band": 1,
+    "buchbedeutung": "die Tür, das Tor, der Eingang",
+    "bestimmung": "Akk. Sg. f.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 2,
+    "schritt": "G1 F",
+    "id": "G-B1-L02-G1F",
+    "titel": "Substantiv: Vokativ (a-/o-Deklination)",
+    "im_stand": true
+   },
+   {
+    "lektion": 2,
+    "schritt": "G2 F",
+    "id": "G-B1-L02-G2F",
+    "titel": "Verb: Imperativ (a-/e-Konjugation)",
+    "im_stand": true
+   },
+   {
+    "lektion": 2,
+    "schritt": "G3 F",
+    "id": "G-B1-L02-G3F",
+    "titel": "Verb: 3. Person, Infinitiv, Imperativ (i-Konjugation)",
+    "im_stand": true
+   },
+   {
+    "lektion": 3,
+    "schritt": "G2 F",
+    "id": "G-B1-L03-G2F",
+    "titel": "Substantiv: Akkusativ (a-/o-Deklination)",
+    "im_stand": true
+   },
+   {
+    "lektion": 10,
+    "schritt": "G1 F",
+    "id": "G-B1-L10-G1F",
+    "titel": "Pronomen: Personalpronomina der 1. und 2. Person",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 216,
+  "aufwand": {
+   "bausteine": 4,
+   "alternativen": 16,
+   "makrozeilen": 0,
+   "musterzeilen": 2,
+   "handzeilen": 18,
+   "schaetzung_minuten": 9.2,
+   "obergrenze_ohne_entdoppelung": 216,
+   "flache_folgen_intern": 2
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Komm zu mir, mein Freund, und öffne die Tür!"
+  ],
+  "chatgpt_hinweise": [
+   "1803: Vokativ und beide Imperative richtig."
+  ]
+ },
+ {
+  "id": "S1-08",
+  "stufe": 1,
+  "lektion_stand": 10,
+  "latein": "Fīlius senātōris in theātrō cum amīcīs sedet.",
+  "woerter_latein": 7,
+  "analyse": "Subjekt: fīlius (Nom. Sg.) mit Genitivattribut senātōris; Prädikat: sedet (3. Sg. Präs., e-Konj.); Ortsangabe in theātrō (in + Abl.); Begleitung cum amīcīs (cum + Abl. Pl.; amīcīs kann zu amīcus oder amīca gehören).",
+  "musterloesung": "Der Sohn des Senators sitzt im Theater mit Freunden.",
+  "vorlage": {
+   "bausteine": {
+    "S": [
+     "der Sohn des Senators",
+     "der Sohn eines Senators",
+     "ein Sohn des Senators",
+     "ein Sohn eines Senators",
+     "der Senatorensohn",
+     "ein Senatorensohn"
+    ],
+    "V": [
+     "sitzt"
+    ],
+    "ORT": [
+     "im Theater",
+     "in dem Theater",
+     "in einem Theater"
+    ],
+    "CUM": [
+     "mit Freunden",
+     "mit seinen Freunden",
+     "mit den Freunden",
+     "mit Freundinnen",
+     "mit seinen Freundinnen",
+     "mit den Freundinnen"
+    ]
+   },
+   "muster": [
+    "{S} {V} {ORT} {CUM}",
+    "{S} {V} {CUM} {ORT}",
+    "{ORT} {V} {S} {CUM}",
+    "{CUM} {V} {S} {ORT}"
+   ]
+  },
+  "sperrliste": [
+   [
+    "sitzt",
+    "sitzen",
+    "sitze"
+   ],
+   [
+    "senators",
+    "senator",
+    "senatoren"
+   ],
+   [
+    "freunden",
+    "freunde",
+    "freundin"
+   ],
+   [
+    "sohn",
+    "sohne"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Fīlius",
+    "lemma": "fīlius",
+    "wortart": "substantiv",
+    "lemma_id": "L-filius",
+    "lektion": 5,
+    "band": 1,
+    "buchbedeutung": "der Sohn",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "senātōris",
+    "lemma": "senātor",
+    "wortart": "substantiv",
+    "lemma_id": "L-senator",
+    "lektion": 5,
+    "band": 1,
+    "buchbedeutung": "der Senator",
+    "bestimmung": "Gen. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "in",
+    "lemma": "in",
+    "wortart": "praeposition",
+    "lemma_id": "L-in",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "(m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (wo?)",
+    "bestimmung": "Präp. + Abl. (wo?)",
+    "im_stand": true
+   },
+   {
+    "form": "theātrō",
+    "lemma": "theātrum",
+    "wortart": "substantiv",
+    "lemma_id": "L-theatrum",
+    "lektion": 5,
+    "band": 1,
+    "buchbedeutung": "das Theater",
+    "bestimmung": "Abl. Sg. n.",
+    "im_stand": true
+   },
+   {
+    "form": "cum",
+    "lemma": "cum",
+    "wortart": "praeposition",
+    "lemma_id": "L-cum-1",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "(zusammen) mit",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "amīcīs",
+    "lemma": "amīcus",
+    "wortart": "substantiv",
+    "lemma_id": "L-amicus",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "der Freund",
+    "bestimmung": "Abl. Pl. (auch amīca)",
+    "im_stand": true
+   },
+   {
+    "form": "sedet",
+    "lemma": "sedēre",
+    "wortart": "verb",
+    "lemma_id": "L-sedere",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "sitzen, dasitzen",
+    "bestimmung": "3. Sg. Präs.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 7,
+    "schritt": "G1 F",
+    "id": "G-B1-L07-G1F",
+    "titel": "Substantiv: Genitiv (a-/o-/kons. Deklination)",
+    "im_stand": true
+   },
+   {
+    "lektion": 7,
+    "schritt": "G1 S",
+    "id": "G-B1-L07-G1S",
+    "titel": "Genitiv als Attribut",
+    "im_stand": true
+   },
+   {
+    "lektion": 8,
+    "schritt": "G1 F",
+    "id": "G-B1-L08-G1F",
+    "titel": "Substantiv: Ablativ (a-/o-/kons. Deklination)",
+    "im_stand": true
+   },
+   {
+    "lektion": 9,
+    "schritt": "G1 S",
+    "id": "G-B1-L09-G1S",
+    "titel": "Präpositionen mit Akkusativ und Ablativ",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 432,
+  "aufwand": {
+   "bausteine": 4,
+   "alternativen": 16,
+   "makrozeilen": 0,
+   "musterzeilen": 4,
+   "handzeilen": 20,
+   "schaetzung_minuten": 10.4,
+   "obergrenze_ohne_entdoppelung": 432,
+   "flache_folgen_intern": 4
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Der Sohn des Senators sitzt gemeinsam mit seinen Freunden im Theater."
+  ],
+  "chatgpt_hinweise": [
+   "1803: amīcīs isoliert auch feminin möglich (so schon aufgenommen)."
+  ]
+ },
+ {
+  "id": "S1-09",
+  "stufe": 1,
+  "lektion_stand": 10,
+  "latein": "Nōs tē audīmus, sed vōs tacētis.",
+  "woerter_latein": 6,
+  "analyse": "Zwei Hauptsätze mit sed (aber). Satz 1: Subjekt nōs (Nom. Pl., betont), Akk.-Objekt tē, Prädikat audīmus (1. Pl.). Satz 2: Subjekt vōs, Prädikat tacētis (2. Pl.). Betonte Personalpronomen im Nominativ.",
+  "musterloesung": "Wir hören dich, aber ihr schweigt.",
+  "vorlage": {
+   "bausteine": {
+    "B1": [
+     "wir hören dich",
+     "wir hören dich an"
+    ],
+    "K": [
+     "aber",
+     "jedoch"
+    ],
+    "B2": [
+     "ihr schweigt",
+     "ihr seid still"
+    ],
+    "B2N": [
+     "ihr aber schweigt",
+     "ihr aber seid still",
+     "ihr jedoch schweigt",
+     "ihr jedoch seid still"
+    ]
+   },
+   "muster": [
+    "{B1} {K} {B2}",
+    "{B1} {B2N}"
+   ]
+  },
+  "sperrliste": [
+   [
+    "dich",
+    "dir",
+    "du",
+    "euch"
+   ],
+   [
+    "ihr",
+    "euch",
+    "euer"
+   ],
+   [
+    "hören",
+    "hört",
+    "höre"
+   ],
+   [
+    "schweigt",
+    "schweigen",
+    "schweige"
+   ],
+   [
+    "seid",
+    "sind",
+    "seit"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Nōs",
+    "lemma": "nōs",
+    "wortart": "pronomen",
+    "lemma_id": "L-nos",
+    "lektion": 10,
+    "band": 1,
+    "buchbedeutung": "Nom. wir; Akk. uns",
+    "bestimmung": "Nom. Pl.",
+    "im_stand": true
+   },
+   {
+    "form": "tē",
+    "lemma": "tū",
+    "wortart": "pronomen",
+    "lemma_id": "L-tu",
+    "lektion": 3,
+    "band": 1,
+    "buchbedeutung": "du",
+    "bestimmung": "Akk. Sg.",
+    "im_stand": true
+   },
+   {
+    "form": "audīmus",
+    "lemma": "audīre",
+    "wortart": "verb",
+    "lemma_id": "L-audire",
+    "lektion": 2,
+    "band": 1,
+    "buchbedeutung": "hören, anhören",
+    "bestimmung": "1. Pl. Präs.",
+    "im_stand": true
+   },
+   {
+    "form": "sed",
+    "lemma": "sed",
+    "wortart": "konjunktion",
+    "lemma_id": "L-sed",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "aber; sondern",
+    "bestimmung": "Konjunktion",
+    "im_stand": true
+   },
+   {
+    "form": "vōs",
+    "lemma": "vōs",
+    "wortart": "pronomen",
+    "lemma_id": "L-vos",
+    "lektion": 10,
+    "band": 1,
+    "buchbedeutung": "Nom. ihr; Akk. euch",
+    "bestimmung": "Nom. Pl.",
+    "im_stand": true
+   },
+   {
+    "form": "tacētis",
+    "lemma": "tacēre",
+    "wortart": "verb",
+    "lemma_id": "L-tacere",
+    "lektion": 3,
+    "band": 1,
+    "buchbedeutung": "still sein, schweigen; verschweigen",
+    "bestimmung": "2. Pl. Präs.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 3,
+    "schritt": "G1 F",
+    "id": "G-B1-L03-G1F",
+    "titel": "Verb: 1. und 2. Person (a-/e-/i-Konjugation)",
+    "im_stand": true
+   },
+   {
+    "lektion": 10,
+    "schritt": "G1 F",
+    "id": "G-B1-L10-G1F",
+    "titel": "Pronomen: Personalpronomina der 1. und 2. Person",
+    "im_stand": true
+   },
+   {
+    "lektion": 3,
+    "schritt": "G2 F",
+    "id": "G-B1-L03-G2F",
+    "titel": "Substantiv: Akkusativ (a-/o-Deklination)",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 16,
+  "aufwand": {
+   "bausteine": 4,
+   "alternativen": 10,
+   "makrozeilen": 0,
+   "musterzeilen": 2,
+   "handzeilen": 12,
+   "schaetzung_minuten": 7.7,
+   "obergrenze_ohne_entdoppelung": 16,
+   "flache_folgen_intern": 2
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Wir hören dich, doch ihr schweigt.",
+   "Wir hören dich, aber ihr sagt nichts."
+  ],
+  "chatgpt_hinweise": [
+   "1803: Personenwechsel richtig."
+  ]
+ },
+ {
+  "id": "S1-10",
+  "stufe": 1,
+  "lektion_stand": 10,
+  "latein": "Eam in vīcō nōndum vidēmus.",
+  "woerter_latein": 5,
+  "analyse": "Akkusativobjekt eam (Akk. Sg. f. von is, ea, id = sie), vorangestellt; Ortsangabe in vīcō (in + Abl.); Adverb nōndum (noch nicht); Prädikat vidēmus (1. Pl. Präs.), Subjekt 'wir' in der Endung.",
+  "musterloesung": "Wir sehen sie in der Gasse noch nicht.",
+  "vorlage": {
+   "bausteine": {
+    "EAM": [
+     "sie",
+     "diese",
+     "diejenige"
+    ],
+    "ORT": [
+     "in der Gasse",
+     "in einer Gasse",
+     "im Dorf",
+     "in dem Dorf",
+     "in einem Dorf"
+    ]
+   },
+   "muster": [
+    "wir sehen {EAM} {ORT} noch nicht",
+    "wir sehen {EAM} noch nicht {ORT}",
+    "{ORT} sehen wir {EAM} noch nicht",
+    "{EAM} sehen wir {ORT} noch nicht"
+   ]
+  },
+  "sperrliste": [
+   [
+    "sehen",
+    "sieht",
+    "sehe",
+    "seht"
+   ],
+   [
+    "sie",
+    "ihn",
+    "ihr",
+    "es"
+   ],
+   [
+    "diese",
+    "dieser",
+    "dieses",
+    "diesen"
+   ],
+   [
+    "gasse",
+    "gassen"
+   ],
+   [
+    "dorf",
+    "dorfe"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Eam",
+    "lemma": "is",
+    "wortart": "pronomen",
+    "lemma_id": "L-is",
+    "lektion": 10,
+    "band": 1,
+    "buchbedeutung": "dieser; der(jenige); er",
+    "bestimmung": "Akk. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "in",
+    "lemma": "in",
+    "wortart": "praeposition",
+    "lemma_id": "L-in",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "(m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (wo?)",
+    "bestimmung": "Präp. + Abl. (wo?)",
+    "im_stand": true
+   },
+   {
+    "form": "vīcō",
+    "lemma": "vīcus",
+    "wortart": "substantiv",
+    "lemma_id": "L-vicus",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "die Gasse; das Dorf",
+    "bestimmung": "Abl. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "nōndum",
+    "lemma": "nōndum",
+    "wortart": "adverb",
+    "lemma_id": "L-nondum",
+    "lektion": 6,
+    "band": 1,
+    "buchbedeutung": "noch nicht",
+    "bestimmung": "Adverb",
+    "im_stand": true
+   },
+   {
+    "form": "vidēmus",
+    "lemma": "vidēre",
+    "wortart": "verb",
+    "lemma_id": "L-videre",
+    "lektion": 5,
+    "band": 1,
+    "buchbedeutung": "sehen",
+    "bestimmung": "1. Pl. Präs.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 10,
+    "schritt": "G2 F",
+    "id": "G-B1-L10-G2F",
+    "titel": "Pronomen: Demonstrativpronomen is, ea, id",
+    "im_stand": true
+   },
+   {
+    "lektion": 10,
+    "schritt": "G2 S",
+    "id": "G-B1-L10-G2S",
+    "titel": "Verwendung von is, ea, id",
+    "im_stand": true
+   },
+   {
+    "lektion": 8,
+    "schritt": "G1 F",
+    "id": "G-B1-L08-G1F",
+    "titel": "Substantiv: Ablativ (a-/o-/kons. Deklination)",
+    "im_stand": true
+   },
+   {
+    "lektion": 9,
+    "schritt": "G2 S",
+    "id": "G-B1-L09-G2S",
+    "titel": "Präposition: in und sub",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 60,
+  "aufwand": {
+   "bausteine": 2,
+   "alternativen": 8,
+   "makrozeilen": 0,
+   "musterzeilen": 4,
+   "handzeilen": 12,
+   "schaetzung_minuten": 6.4,
+   "obergrenze_ohne_entdoppelung": 60,
+   "flache_folgen_intern": 4
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Noch sehen wir sie in der Gasse nicht.",
+   "Bis jetzt sehen wir sie im Dorf nicht."
+  ],
+  "chatgpt_hinweise": [
+   "1803: eam Akk. Sg. f., nōndum korrekt; ohne Kontext muss keine bestimmte Person ergänzt werden. Stufe 1 gesamt: bereits bei vier Wörtern entstehen Lücken; als Positivliste brauchbar, bei Nichttreffer keine automatische Fehlermeldung."
+  ]
+ },
+ {
+  "id": "S2-01",
+  "stufe": 2,
+  "lektion_stand": 35,
+  "latein": "Ōrātiō cōnsulis ā multīs cīvibus in forō libenter audītur.",
+  "woerter_latein": 9,
+  "analyse": "Präsens Passiv: Subjekt ōrātiō (Nom. Sg.) mit Genitivattribut cōnsulis; Prädikat audītur (3. Sg. Präs. Pass.); Urheber ā multīs cīvibus (ā + Abl. bei Personen); Ort in forō; Adverb libenter. Aktivische Übersetzung (viele Bürger hören ...) ist möglich.",
+  "musterloesung": "Die Rede des Konsuls wird von vielen Bürgern auf dem Forum gern gehört.",
+  "vorlage": {
+   "bausteine": {
+    "RED": [
+     "die Rede des Konsuls",
+     "die Rede eines Konsuls",
+     "eine Rede des Konsuls"
+    ],
+    "VON": [
+     "von vielen Bürgern",
+     "von vielen Bürgerinnen und Bürgern"
+    ],
+    "ORT": [
+     "auf dem Forum",
+     "auf dem Marktplatz",
+     "auf dem Platz",
+     "im Stadtzentrum",
+     "im Forum"
+    ],
+    "ADV": [
+     "gern",
+     "gerne"
+    ],
+    "PART": [
+     "gehört",
+     "angehört"
+    ],
+    "AK": [
+     "viele Bürger",
+     "viele Bürgerinnen und Bürger"
+    ]
+   },
+   "muster": [
+    "{RED} wird <{VON} {ORT} {ADV}> {PART}",
+    "{ORT} wird {RED} <{VON} {ADV}> {PART}",
+    "{AK} hören {RED} <{ORT} {ADV}>",
+    "{AK} hören {RED} <{ORT} {ADV}> an",
+    "{ORT} hören {AK} {RED} {ADV}"
+   ]
+  },
+  "sperrliste": [
+   [
+    "wird",
+    "werden",
+    "wurde"
+   ],
+   [
+    "gehört",
+    "gehören",
+    "hörte"
+   ],
+   [
+    "bürgern",
+    "bürger",
+    "burgern"
+   ],
+   [
+    "konsuls",
+    "konsul",
+    "konsulat"
+   ],
+   [
+    "gern",
+    "gerne",
+    "gerner"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Ōrātiō",
+    "lemma": "ōrātiō",
+    "wortart": "substantiv",
+    "lemma_id": "L-oratio",
+    "lektion": 13,
+    "band": 1,
+    "buchbedeutung": "die Rede",
+    "bestimmung": "Nom. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "cōnsulis",
+    "lemma": "cōnsul",
+    "wortart": "substantiv",
+    "lemma_id": "L-consul",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "der Konsul",
+    "bestimmung": "Gen. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "ā",
+    "lemma": "ā/ab",
+    "wortart": "praeposition",
+    "lemma_id": "L-a-ab",
+    "lektion": 10,
+    "band": 1,
+    "buchbedeutung": "von, von … her, von … weg",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "multīs",
+    "lemma": "multī",
+    "wortart": "adjektiv",
+    "lemma_id": "L-multi",
+    "lektion": 11,
+    "band": 1,
+    "buchbedeutung": "viele",
+    "bestimmung": "Abl. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "cīvibus",
+    "lemma": "cīvis",
+    "wortart": "substantiv",
+    "lemma_id": "L-civis",
+    "lektion": 27,
+    "band": 2,
+    "buchbedeutung": "der Bürger/die Bürgerin",
+    "bestimmung": "Abl. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "in",
+    "lemma": "in",
+    "wortart": "praeposition",
+    "lemma_id": "L-in",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "(m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (wo?)",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "forō",
+    "lemma": "forum",
+    "wortart": "substantiv",
+    "lemma_id": "L-forum",
+    "lektion": 6,
+    "band": 1,
+    "buchbedeutung": "das Forum, der (Markt-)Platz, das Stadtzentrum",
+    "bestimmung": "Abl. Sg. n.",
+    "im_stand": true
+   },
+   {
+    "form": "libenter",
+    "lemma": "libenter",
+    "wortart": "adverb",
+    "lemma_id": "L-libenter",
+    "lektion": 10,
+    "band": 1,
+    "buchbedeutung": "gern",
+    "bestimmung": "Adverb",
+    "im_stand": true
+   },
+   {
+    "form": "audītur",
+    "lemma": "audīre",
+    "wortart": "verb",
+    "lemma_id": "L-audire",
+    "lektion": 2,
+    "band": 1,
+    "buchbedeutung": "hören, anhören",
+    "bestimmung": "3. Sg. Präs. Pass.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 27,
+    "schritt": "G1 F",
+    "id": "G-B2-L27-G1F",
+    "titel": "Verb: Präsens Passiv (Personalformen des Präsens Passiv; Infinitiv Präsens Passiv)",
+    "im_stand": true
+   },
+   {
+    "lektion": 27,
+    "schritt": "G1 S",
+    "id": "G-B2-L27-G1Sa",
+    "titel": "Verb: Passiv | Angabe des Urhebers",
+    "im_stand": true
+   },
+   {
+    "lektion": 7,
+    "schritt": "G1 S",
+    "id": "G-B1-L07-G1S",
+    "titel": "Genitiv als Attribut",
+    "im_stand": true
+   },
+   {
+    "lektion": 9,
+    "schritt": "G1 S",
+    "id": "G-B1-L09-G1S",
+    "titel": "Präpositionen mit Akkusativ und Ablativ",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 1260,
+  "aufwand": {
+   "bausteine": 6,
+   "alternativen": 16,
+   "makrozeilen": 0,
+   "musterzeilen": 5,
+   "handzeilen": 21,
+   "schaetzung_minuten": 13.0,
+   "obergrenze_ohne_entdoppelung": 1260,
+   "flache_folgen_intern": 13
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Viele Bürger hören sich auf dem Forum gern die Rede des Konsuls an."
+  ],
+  "chatgpt_hinweise": [
+   "1804: korrekt, audītur kongruiert mit ōrātiō."
+  ]
+ },
+ {
+  "id": "S2-02",
+  "stufe": 2,
+  "lektion_stand": 35,
+  "latein": "Nūntius clāmāvit hostēs iam ad portās urbis appropinquāre.",
+  "woerter_latein": 8,
+  "analyse": "AcI nach Verb des Sagens: Subjekt nūntius, Prädikat clāmāvit (3. Sg. Perf., v-Perfekt). AcI: Subjektsakkusativ hostēs, Infinitiv Präsens appropinquāre (Gleichzeitigkeit); Adverb iam; ad portās (ad + Akk.); Attribut urbis (Gen.).",
+  "musterloesung": "Der Bote rief, dass die Feinde sich schon den Toren der Stadt näherten.",
+  "vorlage": {
+   "bausteine": {
+    "NUN": [
+     "der Bote",
+     "ein Bote"
+    ],
+    "RUFPR": [
+     "rief",
+     "schrie",
+     "rief laut",
+     "schrie laut"
+    ],
+    "RUFPP": [
+     "gerufen",
+     "geschrien",
+     "laut gerufen",
+     "laut geschrien"
+    ],
+    "F": [
+     "die Feinde",
+     "Feinde"
+    ],
+    "ISCH": [
+     "schon",
+     "bereits"
+    ],
+    "TOR": [
+     "den Toren der Stadt",
+     "den Stadttoren",
+     "den Toren der Hauptstadt",
+     "den Toren der Großstadt"
+    ],
+    "VN": [
+     "näherten",
+     "nähern"
+    ],
+    "VKK": [
+     "näher kamen",
+     "näher kämen",
+     "näher kommen"
+    ],
+    "VKH": [
+     "kamen",
+     "kämen",
+     "kommen"
+    ]
+   },
+   "makros": {
+    "DASS": [
+     "dass {F} sich <{ISCH} {TOR}> {VN}",
+     "dass sich {F} <{ISCH} {TOR}> {VN}",
+     "dass {F} <{ISCH} {TOR}> {VKK}"
+    ],
+    "HAUPT": [
+     "{F} {VN} sich <{ISCH} {TOR}>",
+     "{F} {VKH} <{ISCH} {TOR}> näher"
+    ]
+   },
+   "muster": [
+    "{NUN} {RUFPR} @DASS",
+    "{NUN} {RUFPR} @HAUPT",
+    "{NUN} hat {RUFPP} @DASS",
+    "{NUN} hat {RUFPP} @HAUPT",
+    "@HAUPT {RUFPR} {NUN}",
+    "@HAUPT hat {NUN} {RUFPP}"
+   ]
+  },
+  "sperrliste": [
+   [
+    "näherten",
+    "nähern",
+    "nähert"
+   ],
+   [
+    "kamen",
+    "kämen",
+    "kommen"
+   ],
+   [
+    "rief",
+    "rufe",
+    "riefe"
+   ],
+   [
+    "toren",
+    "toten",
+    "tore",
+    "tor"
+   ],
+   [
+    "feinde",
+    "freunde",
+    "feinden"
+   ],
+   [
+    "bote",
+    "boten"
+   ],
+   [
+    "schrie",
+    "schrien"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Nūntius",
+    "lemma": "nūntius",
+    "wortart": "substantiv",
+    "lemma_id": "L-nuntius",
+    "lektion": 33,
+    "band": 2,
+    "buchbedeutung": "der Bote; die Nachricht",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "clāmāvit",
+    "lemma": "clāmāre",
+    "wortart": "verb",
+    "lemma_id": "L-clamare",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "(laut) rufen, schreien",
+    "bestimmung": "3. Sg. Perf. Akt.",
+    "im_stand": true
+   },
+   {
+    "form": "hostēs",
+    "lemma": "hostis",
+    "wortart": "substantiv",
+    "lemma_id": "L-hostis",
+    "lektion": 26,
+    "band": 2,
+    "buchbedeutung": "der (Landes-)Feind, die (Landes-)Feindin",
+    "bestimmung": "Akk. Pl. m. (Subjektsakk. im AcI)",
+    "im_stand": true
+   },
+   {
+    "form": "iam",
+    "lemma": "iam",
+    "wortart": "adverb",
+    "lemma_id": "L-iam",
+    "lektion": 2,
+    "band": 1,
+    "buchbedeutung": "schon, bereits",
+    "bestimmung": "Adverb",
+    "im_stand": true
+   },
+   {
+    "form": "ad",
+    "lemma": "ad",
+    "wortart": "praeposition",
+    "lemma_id": "L-ad",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "zu (… hin); bei, an",
+    "bestimmung": "Präp. + Akk.",
+    "im_stand": true
+   },
+   {
+    "form": "portās",
+    "lemma": "porta",
+    "wortart": "substantiv",
+    "lemma_id": "L-porta",
+    "lektion": 5,
+    "band": 1,
+    "buchbedeutung": "die Tür, das Tor, der Eingang",
+    "bestimmung": "Akk. Pl. f.",
+    "im_stand": true
+   },
+   {
+    "form": "urbis",
+    "lemma": "urbs",
+    "wortart": "substantiv",
+    "lemma_id": "L-urbs",
+    "lektion": 13,
+    "band": 1,
+    "buchbedeutung": "die Stadt, die Großstadt; die Hauptstadt",
+    "bestimmung": "Gen. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "appropinquāre",
+    "lemma": "appropinquāre",
+    "wortart": "verb",
+    "lemma_id": "L-appropinquare",
+    "lektion": 6,
+    "band": 1,
+    "buchbedeutung": "sich nähern, näher kommen",
+    "bestimmung": "Inf. Präs. Akt.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 17,
+    "schritt": "G1 S",
+    "id": "G-B1-L17-G1S",
+    "titel": "Accusativus cum Infinitivo (AcI) mit Zeitverhältnis im AcI: Gleichzeitigkeit",
+    "im_stand": true
+   },
+   {
+    "lektion": 13,
+    "schritt": "G1 F",
+    "id": "G-B1-L13-G1F",
+    "titel": "Verb: v- und u-Perfekt (a-/e-/i-Konjugation)",
+    "im_stand": true
+   },
+   {
+    "lektion": 9,
+    "schritt": "G1 S",
+    "id": "G-B1-L09-G1S",
+    "titel": "Präpositionen mit Akkusativ und Ablativ",
+    "im_stand": true
+   },
+   {
+    "lektion": 7,
+    "schritt": "G1 S",
+    "id": "G-B1-L07-G1S",
+    "titel": "Genitiv als Attribut",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "appropinquāre ad portās: Buch kennt auch Dativ; ad + Akk. ist klassisch belegt.",
+  "varianten_zahl": 8704,
+  "aufwand": {
+   "bausteine": 9,
+   "alternativen": 26,
+   "makrozeilen": 5,
+   "musterzeilen": 6,
+   "handzeilen": 37,
+   "schaetzung_minuten": 22.1,
+   "obergrenze_ohne_entdoppelung": 8704,
+   "flache_folgen_intern": 28
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Der Bote rief, dass die Feinde den Stadttoren bereits näherkommen.",
+   "Der Bote rief, die Feinde rückten schon an die Stadttore heran."
+  ],
+  "chatgpt_hinweise": [
+   "1804: appropinquāre mit ad + Akk. möglich, auch portīs urbis als Dativ. Zusammenschreibung („näherkommen“) zusätzlich prüfen. ChatGPTs Fassung „… seien schon auf dem Weg zu den Stadttoren und kämen ihnen näher“ wäre unnötig erweitert und ist nicht aufgenommen."
+  ]
+ },
+ {
+  "id": "S2-03",
+  "stufe": 2,
+  "lektion_stand": 35,
+  "latein": "Magister putat puerōs fābulam dē bellō nōn intellēxisse.",
+  "woerter_latein": 8,
+  "analyse": "AcI nach Verb des Meinens: Subjekt magister, Prädikat putat (3. Sg. Präs.). AcI: Subjektsakkusativ puerōs, Objekt fābulam (Akk.) mit dē bellō (dē + Abl.), Verneinung nōn, Infinitiv Perfekt intellēxisse (Vorzeitigkeit).",
+  "musterloesung": "Der Lehrer glaubt, dass die Jungen die Geschichte über den Krieg nicht verstanden haben.",
+  "vorlage": {
+   "bausteine": {
+    "M": [
+     "der Lehrer",
+     "ein Lehrer"
+    ],
+    "PUT": [
+     "glaubt",
+     "meint"
+    ],
+    "P": [
+     "die Jungen",
+     "die Buben",
+     "Jungen",
+     "Buben"
+    ],
+    "FAB": [
+     "die Geschichte",
+     "eine Geschichte",
+     "die Erzählung",
+     "eine Erzählung",
+     "das Theaterstück",
+     "ein Theaterstück"
+    ],
+    "DB": [
+     "über den Krieg",
+     "vom Krieg",
+     "von dem Krieg"
+    ],
+    "VP": [
+     "verstanden haben",
+     "erkannt haben",
+     "verstanden hätten",
+     "erkannt hätten",
+     "verstanden",
+     "erkannten"
+    ],
+    "HAB": [
+     "haben",
+     "hätten"
+    ],
+    "PART": [
+     "verstanden",
+     "erkannt"
+    ]
+   },
+   "muster": [
+    "{M} {PUT} dass {P} {FAB} {DB} nicht {VP}",
+    "{M} {PUT} {P} {HAB} {FAB} {DB} nicht {PART}"
+   ]
+  },
+  "sperrliste": [
+   [
+    "haben",
+    "hatten",
+    "hätten",
+    "habe"
+   ],
+   [
+    "glaubt",
+    "glauben",
+    "glaubte"
+   ],
+   [
+    "verstanden",
+    "verstehen",
+    "verstand"
+   ],
+   [
+    "jungen",
+    "jungs",
+    "junge"
+   ],
+   [
+    "krieg",
+    "kriege",
+    "kriegen"
+   ],
+   [
+    "meint",
+    "meinte",
+    "meinen"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Magister",
+    "lemma": "magister",
+    "wortart": "substantiv",
+    "lemma_id": "L-magister",
+    "lektion": 11,
+    "band": 1,
+    "buchbedeutung": "der Lehrer",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "putat",
+    "lemma": "putāre",
+    "wortart": "verb",
+    "lemma_id": "L-putare",
+    "lektion": 17,
+    "band": 1,
+    "buchbedeutung": "glauben, meinen",
+    "bestimmung": "3. Sg. Präs.",
+    "im_stand": true
+   },
+   {
+    "form": "puerōs",
+    "lemma": "puer",
+    "wortart": "substantiv",
+    "lemma_id": "L-puer",
+    "lektion": 11,
+    "band": 1,
+    "buchbedeutung": "der Junge, der Bub",
+    "bestimmung": "Akk. Pl. m. (Subjektsakk.)",
+    "im_stand": true
+   },
+   {
+    "form": "fābulam",
+    "lemma": "fābula",
+    "wortart": "substantiv",
+    "lemma_id": "L-fabula",
+    "lektion": 3,
+    "band": 1,
+    "buchbedeutung": "die Geschichte, die Erzählung; das Theaterstück",
+    "bestimmung": "Akk. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "dē",
+    "lemma": "dē",
+    "wortart": "praeposition",
+    "lemma_id": "L-de",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "von … herab; von, über; um/wegen",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "bellō",
+    "lemma": "bellum",
+    "wortart": "substantiv",
+    "lemma_id": "L-bellum",
+    "lektion": 16,
+    "band": 1,
+    "buchbedeutung": "der Krieg",
+    "bestimmung": "Abl. Sg. n.",
+    "im_stand": true
+   },
+   {
+    "form": "nōn",
+    "lemma": "nōn",
+    "wortart": "partikel",
+    "lemma_id": "L-non",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "nicht",
+    "bestimmung": "Verneinung",
+    "im_stand": true
+   },
+   {
+    "form": "intellēxisse",
+    "lemma": "intellegere",
+    "wortart": "verb",
+    "lemma_id": "L-intellegere",
+    "lektion": 7,
+    "band": 1,
+    "buchbedeutung": "erkennen, verstehen",
+    "bestimmung": "Inf. Perf. Akt.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 18,
+    "schritt": "G1 F",
+    "id": "G-B1-L18-G1F",
+    "titel": "Verb: Infinitiv Perfekt",
+    "im_stand": true
+   },
+   {
+    "lektion": 18,
+    "schritt": "G1 S",
+    "id": "G-B1-L18-G1S",
+    "titel": "Zeitverhältnis im AcI: Vorzeitigkeit",
+    "im_stand": true
+   },
+   {
+    "lektion": 17,
+    "schritt": "G1 S",
+    "id": "G-B1-L17-G1S",
+    "titel": "Accusativus cum Infinitivo (AcI) mit Zeitverhältnis im AcI: Gleichzeitigkeit",
+    "im_stand": true
+   },
+   {
+    "lektion": 13,
+    "schritt": "G1 S",
+    "id": "G-B1-L13-G1S",
+    "titel": "Verwendung des Perfekts",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 2880,
+  "aufwand": {
+   "bausteine": 8,
+   "alternativen": 27,
+   "makrozeilen": 0,
+   "musterzeilen": 2,
+   "handzeilen": 29,
+   "schaetzung_minuten": 15.9,
+   "obergrenze_ohne_entdoppelung": 2880,
+   "flache_folgen_intern": 2
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Der Lehrer denkt, dass die Jungen die Geschichte vom Krieg nicht begriffen haben."
+  ],
+  "chatgpt_hinweise": [
+   "1804: intellēxisse vorzeitig. Nicht jede Buchbedeutung passt: „die Geschichte erkannt“ nicht generell freigeben (Vorlage prüfen, nicht geändert)."
+  ]
+ },
+ {
+  "id": "S2-04",
+  "stufe": 2,
+  "lektion_stand": 35,
+  "latein": "Servus ā dominō vocātus statim ad forum cucurrit.",
+  "woerter_latein": 8,
+  "analyse": "Participium coniunctum (PPP, vorzeitig, Bezugswort servus): vocātus mit Urheber ā dominō; Prädikat cucurrit (3. Sg. Perf., Reduplikationsperfekt von currere); statim; ad forum. PC als Adverbiale (temporal/kausal) oder Attribut; Übersetzung: Partizipialphrase, Nebensatz, Beiordnung, Präpositionalausdruck.",
+  "musterloesung": "Der Sklave, vom Herrn gerufen, rannte sofort zum Forum.",
+  "vorlage": {
+   "bausteine": {
+    "SKL": [
+     "der Sklave",
+     "ein Sklave",
+     "der Diener",
+     "ein Diener"
+    ],
+    "HERR": [
+     "vom Herrn",
+     "von dem Herrn",
+     "vom Hausherrn",
+     "von seinem Herrn",
+     "von einem Herrn",
+     "von seinem Hausherrn"
+    ],
+    "VPR": [
+     "lief",
+     "rannte"
+    ],
+    "VPP": [
+     "gelaufen",
+     "gerannt"
+    ],
+    "SOF": [
+     "sofort",
+     "sogleich",
+     "auf der Stelle"
+    ],
+    "FOR": [
+     "zum Forum",
+     "zum Marktplatz",
+     "zum Platz",
+     "zum Stadtzentrum",
+     "ins Stadtzentrum",
+     "zu dem Forum"
+    ],
+    "ER": [
+     "er",
+     "der Sklave",
+     "der Diener"
+    ],
+    "GEN": [
+     "des Herrn",
+     "seines Herrn",
+     "des Hausherrn",
+     "seines Hausherrn"
+    ],
+    "HIN": [
+     "hin"
+    ]
+   },
+   "makros": {
+    "NS": [
+     "nachdem {SKL} {HERR} gerufen worden war",
+     "als {SKL} {HERR} gerufen wurde",
+     "als {SKL} {HERR} gerufen worden war",
+     "weil {SKL} {HERR} gerufen wurde",
+     "weil {SKL} {HERR} gerufen worden war",
+     "da {SKL} {HERR} gerufen wurde",
+     "da {SKL} {HERR} gerufen worden war",
+     "sobald {SKL} {HERR} gerufen wurde",
+     "sobald {SKL} {HERR} gerufen worden war"
+    ],
+    "HSI": [
+     "{VPR} {ER} <{SOF} {FOR}>",
+     "ist {ER} <{SOF} {FOR}> {VPP}"
+    ]
+   },
+   "muster": [
+    "{HERR} gerufen {VPR} {SKL} <{SOF} {FOR}>",
+    "{HERR} gerufen ist {SKL} <{SOF} {FOR}> {VPP}",
+    "{SKL} {HERR} gerufen {VPR} <{SOF} {FOR}>",
+    "{SKL} {HERR} gerufen ist <{SOF} {FOR}> {VPP}",
+    "@NS @HSI",
+    "{SKL} wurde {HERR} gerufen und {VPR} <{SOF} {FOR}>",
+    "{SKL} wurde {HERR} gerufen und ist <{SOF} {FOR}> {VPP}",
+    "{SKL} ist {HERR} gerufen worden und {VPR} <{SOF} {FOR}>",
+    "{SKL} ist {HERR} gerufen worden und ist <{SOF} {FOR}> {VPP}",
+    "auf den Ruf {GEN} {HIN?} {VPR} {SKL} <{SOF} {FOR}>",
+    "auf den Ruf {GEN} {HIN?} ist {SKL} <{SOF} {FOR}> {VPP}"
+   ]
+  },
+  "sperrliste": [
+   [
+    "lief",
+    "lieb",
+    "ließ"
+   ],
+   [
+    "rannte",
+    "rannten"
+   ],
+   [
+    "wurde",
+    "wurden",
+    "wird"
+   ],
+   [
+    "worden",
+    "wurden"
+   ],
+   [
+    "war",
+    "waren",
+    "wäre"
+   ],
+   [
+    "gerufen",
+    "gerufene",
+    "rufen"
+   ],
+   [
+    "vom",
+    "von",
+    "vor"
+   ],
+   [
+    "herrn",
+    "herr",
+    "herren"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Servus",
+    "lemma": "servus",
+    "wortart": "substantiv",
+    "lemma_id": "L-servus",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "der Diener, der Sklave",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "ā",
+    "lemma": "ā/ab",
+    "wortart": "praeposition",
+    "lemma_id": "L-a-ab",
+    "lektion": 10,
+    "band": 1,
+    "buchbedeutung": "von, von … her, von … weg",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "dominō",
+    "lemma": "dominus",
+    "wortart": "substantiv",
+    "lemma_id": "L-dominus",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "der Herr; der Hausherr",
+    "bestimmung": "Abl. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "vocātus",
+    "lemma": "vocāre",
+    "wortart": "verb",
+    "lemma_id": "L-vocare",
+    "lektion": 2,
+    "band": 1,
+    "buchbedeutung": "rufen",
+    "bestimmung": "PPP Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "statim",
+    "lemma": "statim",
+    "wortart": "adverb",
+    "lemma_id": "L-statim",
+    "lektion": 6,
+    "band": 1,
+    "buchbedeutung": "sofort, auf der Stelle",
+    "bestimmung": "Adverb",
+    "im_stand": true
+   },
+   {
+    "form": "ad",
+    "lemma": "ad",
+    "wortart": "praeposition",
+    "lemma_id": "L-ad",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "zu (… hin); bei, an",
+    "bestimmung": "Präp. + Akk.",
+    "im_stand": true
+   },
+   {
+    "form": "forum",
+    "lemma": "forum",
+    "wortart": "substantiv",
+    "lemma_id": "L-forum",
+    "lektion": 6,
+    "band": 1,
+    "buchbedeutung": "das Forum, der (Markt-)Platz, das Stadtzentrum",
+    "bestimmung": "Akk. Sg. n.",
+    "im_stand": true
+   },
+   {
+    "form": "cucurrit",
+    "lemma": "currere",
+    "wortart": "verb",
+    "lemma_id": "L-currere",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "laufen, rennen",
+    "bestimmung": "3. Sg. Perf. Akt.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 30,
+    "schritt": "G1 F",
+    "id": "G-B2-L30-G1F",
+    "titel": "Partizip Perfekt Passiv (Partizip der Vorzeitigkeit)",
+    "im_stand": true
+   },
+   {
+    "lektion": 32,
+    "schritt": "G1 S",
+    "id": "G-B2-L32-G1S",
+    "titel": "Verwendung des PPP als Participium coniunctum (PC): Attribut",
+    "im_stand": true
+   },
+   {
+    "lektion": 32,
+    "schritt": "G2 S",
+    "id": "G-B2-L32-G2S",
+    "titel": "Verwendung des PPP als Participium coniunctum (PC): Adverbiale (Sinnrichtungen; PC ohne direktes Bezugswort)",
+    "im_stand": true
+   },
+   {
+    "lektion": 34,
+    "schritt": "G2 S",
+    "id": "G-B2-L34-G2S",
+    "titel": "Verwendung des PC als Adverbiale: Übersetzungsmöglichkeiten (Beiordnung; Präpositionalausdruck)",
+    "im_stand": true
+   },
+   {
+    "lektion": 27,
+    "schritt": "G1 S",
+    "id": "G-B2-L27-G1Sa",
+    "titel": "Verb: Passiv | Angabe des Urhebers",
+    "im_stand": true
+   },
+   {
+    "lektion": 15,
+    "schritt": "G1 F",
+    "id": "G-B1-L15-G1F",
+    "titel": "Verb: Weitere Arten der Perfektbildung (Reduplikationsperfekt, s-Perfekt)",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 111744,
+  "aufwand": {
+   "bausteine": 9,
+   "alternativen": 31,
+   "makrozeilen": 11,
+   "musterzeilen": 11,
+   "handzeilen": 53,
+   "schaetzung_minuten": 29.9,
+   "obergrenze_ohne_entdoppelung": 111744,
+   "flache_folgen_intern": 56
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Nachdem sein Herr ihn gerufen hatte, lief der Sklave sofort zum Forum."
+  ],
+  "chatgpt_hinweise": [
+   "1804: aktive Auflösung im Nebensatz fehlte. Annahme: eine sinngleiche aktive Umformung zählt, außer die Aufgabenstellung verlangt Passiv. S2-04/05/07 brauchen Alternativen für den Satzbau."
+  ]
+ },
+ {
+  "id": "S2-05",
+  "stufe": 2,
+  "lektion_stand": 35,
+  "latein": "Māter fīlium in lectō dormientem diū spectābat.",
+  "woerter_latein": 7,
+  "analyse": "Subjekt māter, Prädikat spectābat (3. Sg. Impf.), Akk.-Objekt fīlium mit PPA dormientem (Akk. Sg., gleichzeitig, Attribut/Prädikativ, Participium coniunctum); in lectō (in + Abl.); diū (Adverb). Übersetzung: Partizip als Attribut, Relativsatz, Temporalsatz (wie/während).",
+  "musterloesung": "Die Mutter betrachtete lange ihren im Bett schlafenden Sohn.",
+  "vorlage": {
+   "bausteine": {
+    "MUT": [
+     "die Mutter",
+     "eine Mutter"
+    ],
+    "ART": [
+     "den",
+     "ihren",
+     "einen"
+    ],
+    "ORT": [
+     "im Bett",
+     "in dem Bett",
+     "in seinem Bett",
+     "auf dem Bett",
+     "auf der Liege"
+    ],
+    "SEP": [
+     "schaute",
+     "sah"
+    ],
+    "LANGE": [
+     "lange",
+     "lange Zeit"
+    ],
+    "SOH": [
+     "der Sohn",
+     "ihr Sohn"
+    ],
+    "WAE": [
+     "während",
+     "als"
+    ]
+   },
+   "makros": {
+    "ATT": [
+     "{ART} {ORT} schlafenden Sohn"
+    ],
+    "REL": [
+     "{ART} Sohn , der {ORT} schlief",
+     "{ART} Sohn , wie er {ORT} schlief",
+     "{ART} Sohn , während er {ORT} schlief"
+    ]
+   },
+   "muster": [
+    "{MUT} betrachtete {LANGE} @ATT",
+    "{MUT} betrachtete @ATT {LANGE}",
+    "{MUT} betrachtete {LANGE} @REL",
+    "{MUT} betrachtete @REL , {LANGE}",
+    "{MUT} {SEP} {LANGE} @ATT an",
+    "{MUT} {SEP} @ATT {LANGE} an",
+    "{MUT} {SEP} {ART} Sohn {LANGE} an , der {ORT} schlief",
+    "{MUT} {SEP} {ART} Sohn , der {ORT} schlief , {LANGE} an",
+    "{WAE} {SOH} {ORT} schlief , betrachtete {MUT} ihn {LANGE}",
+    "{WAE} {SOH} {ORT} schlief , betrachtete ihn {MUT} {LANGE}",
+    "{WAE} {SOH} {ORT} schlief , {SEP} {MUT} ihn {LANGE} an",
+    "{WAE} {SOH} {ORT} schlief , {SEP} ihn {MUT} {LANGE} an"
+   ]
+  },
+  "sperrliste": [
+   [
+    "ihren",
+    "ihnen",
+    "ihrem",
+    "ihre"
+   ],
+   [
+    "schlief",
+    "schliefen",
+    "schlafe"
+   ],
+   [
+    "schlafenden",
+    "schlafender",
+    "schlafende"
+   ],
+   [
+    "betrachtete",
+    "betrachteten"
+   ],
+   [
+    "schaute",
+    "schauten"
+   ],
+   [
+    "lange",
+    "länge",
+    "langer"
+   ],
+   [
+    "sohn",
+    "söhne"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Māter",
+    "lemma": "māter",
+    "wortart": "substantiv",
+    "lemma_id": "L-mater",
+    "lektion": 14,
+    "band": 1,
+    "buchbedeutung": "die Mutter",
+    "bestimmung": "Nom. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "fīlium",
+    "lemma": "fīlius",
+    "wortart": "substantiv",
+    "lemma_id": "L-filius",
+    "lektion": 5,
+    "band": 1,
+    "buchbedeutung": "der Sohn",
+    "bestimmung": "Akk. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "in",
+    "lemma": "in",
+    "wortart": "praeposition",
+    "lemma_id": "L-in",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "(m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (wo?)",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "lectō",
+    "lemma": "lectus",
+    "wortart": "substantiv",
+    "lemma_id": "L-lectus",
+    "lektion": 2,
+    "band": 1,
+    "buchbedeutung": "das Bett, die Liege",
+    "bestimmung": "Abl. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "dormientem",
+    "lemma": "dormīre",
+    "wortart": "verb",
+    "lemma_id": "L-dormire",
+    "lektion": 2,
+    "band": 1,
+    "buchbedeutung": "schlafen",
+    "bestimmung": "PPA Akk. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "diū",
+    "lemma": "diū",
+    "wortart": "adverb",
+    "lemma_id": "L-diu",
+    "lektion": 13,
+    "band": 1,
+    "buchbedeutung": "lange (Zeit)",
+    "bestimmung": "Adverb",
+    "im_stand": true
+   },
+   {
+    "form": "spectābat",
+    "lemma": "spectāre",
+    "wortart": "verb",
+    "lemma_id": "L-spectare",
+    "lektion": 3,
+    "band": 1,
+    "buchbedeutung": "(an)schauen, betrachten",
+    "bestimmung": "3. Sg. Impf.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 33,
+    "schritt": "G1 F",
+    "id": "G-B2-L33-G1F",
+    "titel": "Partizip Präsens Aktiv (Partizip der Gleichzeitigkeit)",
+    "im_stand": true
+   },
+   {
+    "lektion": 33,
+    "schritt": "G1 S",
+    "id": "G-B2-L33-G1S",
+    "titel": "Verwendung des PPA als PC: Attribut",
+    "im_stand": true
+   },
+   {
+    "lektion": 33,
+    "schritt": "G2 S",
+    "id": "G-B2-L33-G2S",
+    "titel": "Verwendung des PPA als PC: Adverbiale (Sinnrichtungen)",
+    "im_stand": true
+   },
+   {
+    "lektion": 16,
+    "schritt": "G1 F",
+    "id": "G-B1-L16-G1F",
+    "titel": "Verb: Imperfekt (a-/e-/i-/kons. Konjugation)",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "Imperfekt wird nur mit Präteritum akzeptiert (Entscheidung, siehe Protokoll).",
+  "varianten_zahl": 1440,
+  "aufwand": {
+   "bausteine": 7,
+   "alternativen": 18,
+   "makrozeilen": 4,
+   "musterzeilen": 12,
+   "handzeilen": 34,
+   "schaetzung_minuten": 21.1,
+   "obergrenze_ohne_entdoppelung": 1440,
+   "flache_folgen_intern": 16
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Die Mutter beobachtete ihren Sohn lange, während er im Bett schlief."
+  ],
+  "chatgpt_hinweise": [
+   "1804: PPA gleichzeitig zu spectābat; Muster richtig."
+  ]
+ },
+ {
+  "id": "S2-06",
+  "stufe": 2,
+  "lektion_stand": 35,
+  "latein": "Urbs ab hostibus oppressa est, sed cīvēs nōn dēspērāvērunt.",
+  "woerter_latein": 9,
+  "analyse": "Zwei Hauptsätze mit sed. Satz 1: Subjekt urbs; Prädikat oppressa est (3. Sg. Perf. Pass., PPP + esse); Urheber ab hostibus. Satz 2: Subjekt cīvēs; Prädikat dēspērāvērunt (3. Pl. Perf. Akt.); Verneinung nōn.",
+  "musterloesung": "Die Stadt wurde von den Feinden überwältigt, aber die Bürger verzweifelten nicht.",
+  "vorlage": {
+   "bausteine": {
+    "STADT": [
+     "die Stadt",
+     "eine Stadt",
+     "die Hauptstadt",
+     "die Großstadt"
+    ],
+    "VON": [
+     "von den Feinden",
+     "von Feinden"
+    ],
+    "PP": [
+     "überfallen",
+     "überwältigt",
+     "unterdrückt"
+    ],
+    "CIV": [
+     "die Bürger",
+     "die Bürgerinnen und Bürger"
+    ],
+    "CONJ": [
+     "aber",
+     "jedoch",
+     "doch"
+    ],
+    "CONJ2": [
+     "aber",
+     "jedoch"
+    ]
+   },
+   "makros": {
+    "K1": [
+     "{STADT} wurde {VON} {PP}",
+     "{STADT} ist {VON} {PP} worden",
+     "{VON} wurde {STADT} {PP}",
+     "{VON} ist {STADT} {PP} worden"
+    ],
+    "K2": [
+     "{CIV} verzweifelten nicht",
+     "{CIV} haben nicht verzweifelt",
+     "{CIV} gaben die Hoffnung nicht auf",
+     "{CIV} haben die Hoffnung nicht aufgegeben"
+    ],
+    "K2A": [
+     "{CIV} {CONJ2} verzweifelten nicht",
+     "{CIV} {CONJ2} gaben die Hoffnung nicht auf"
+    ]
+   },
+   "muster": [
+    "@K1 , {CONJ} @K2",
+    "@K1 , @K2A"
+   ]
+  },
+  "sperrliste": [
+   [
+    "wurde",
+    "wurden",
+    "wird"
+   ],
+   [
+    "verzweifelten",
+    "verzweifelt",
+    "verzweifeln"
+   ],
+   [
+    "feinden",
+    "feinde",
+    "freunden"
+   ],
+   [
+    "bürger",
+    "bürgern",
+    "burger"
+   ],
+   [
+    "überfallen",
+    "überfall"
+   ],
+   [
+    "überwältigt",
+    "überwältigen"
+   ],
+   [
+    "worden",
+    "wurden"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Urbs",
+    "lemma": "urbs",
+    "wortart": "substantiv",
+    "lemma_id": "L-urbs",
+    "lektion": 13,
+    "band": 1,
+    "buchbedeutung": "die Stadt, die Großstadt; die Hauptstadt",
+    "bestimmung": "Nom. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "ab",
+    "lemma": "ā/ab",
+    "wortart": "praeposition",
+    "lemma_id": "L-a-ab",
+    "lektion": 10,
+    "band": 1,
+    "buchbedeutung": "von, von … her, von … weg",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "hostibus",
+    "lemma": "hostis",
+    "wortart": "substantiv",
+    "lemma_id": "L-hostis",
+    "lektion": 26,
+    "band": 2,
+    "buchbedeutung": "der (Landes-)Feind, die (Landes-)Feindin",
+    "bestimmung": "Abl. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "oppressa est",
+    "lemma": "opprimere",
+    "wortart": "verb",
+    "lemma_id": "L-opprimere",
+    "lektion": 27,
+    "band": 2,
+    "buchbedeutung": "überfallen; überwältigen; unterdrücken",
+    "bestimmung": "3. Sg. Perf. Pass.",
+    "im_stand": true
+   },
+   {
+    "form": "sed",
+    "lemma": "sed",
+    "wortart": "konjunktion",
+    "lemma_id": "L-sed",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "aber; sondern",
+    "bestimmung": "Konjunktion",
+    "im_stand": true
+   },
+   {
+    "form": "cīvēs",
+    "lemma": "cīvis",
+    "wortart": "substantiv",
+    "lemma_id": "L-civis",
+    "lektion": 27,
+    "band": 2,
+    "buchbedeutung": "der Bürger/die Bürgerin",
+    "bestimmung": "Nom. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "nōn",
+    "lemma": "nōn",
+    "wortart": "partikel",
+    "lemma_id": "L-non",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "nicht",
+    "bestimmung": "Verneinung",
+    "im_stand": true
+   },
+   {
+    "form": "dēspērāvērunt",
+    "lemma": "dēspērāre",
+    "wortart": "verb",
+    "lemma_id": "L-desperare",
+    "lektion": 2,
+    "band": 1,
+    "buchbedeutung": "verzweifeln, die Hoffnung aufgeben",
+    "bestimmung": "3. Pl. Perf. Akt.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 30,
+    "schritt": "G2 F",
+    "id": "G-B2-L30-G2F",
+    "titel": "Verb: Perfekt, Plusquamperfekt, Futur II Passiv (Perfekt Passiv; Plusquamperfekt Passiv; Futur II Passiv)",
+    "im_stand": true
+   },
+   {
+    "lektion": 27,
+    "schritt": "G1 S",
+    "id": "G-B2-L27-G1Sa",
+    "titel": "Verb: Passiv | Angabe des Urhebers",
+    "im_stand": true
+   },
+   {
+    "lektion": 13,
+    "schritt": "G1 F",
+    "id": "G-B1-L13-G1F",
+    "titel": "Verb: v- und u-Perfekt (a-/e-/i-Konjugation)",
+    "im_stand": true
+   },
+   {
+    "lektion": 13,
+    "schritt": "G1 S",
+    "id": "G-B1-L13-G1S",
+    "titel": "Verwendung des Perfekts",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "opprimere hat im Buch u. a. die Bedeutung 'überfallen/überwältigen/unterdrücken'; 'unterdrückt' bei urbs ist sprachlich holprig, bleibt als Buchbedeutung drin.",
+  "varianten_zahl": 3072,
+  "aufwand": {
+   "bausteine": 6,
+   "alternativen": 16,
+   "makrozeilen": 10,
+   "musterzeilen": 2,
+   "handzeilen": 28,
+   "schaetzung_minuten": 17.2,
+   "obergrenze_ohne_entdoppelung": 3072,
+   "flache_folgen_intern": 24
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Die Feinde überwältigten die Stadt, doch die Bürger verloren nicht die Hoffnung."
+  ],
+  "chatgpt_hinweise": [
+   "1804: oppressa est und dēspērāvērunt korrekt; Aktivform zählt (Annahme siehe S2-04)."
+  ]
+ },
+ {
+  "id": "S2-07",
+  "stufe": 2,
+  "lektion_stand": 35,
+  "latein": "Dux putābat hanc urbem ā paucīs mīlitibus nōn posse dēfendī.",
+  "woerter_latein": 10,
+  "analyse": "AcI nach putābat (3. Sg. Impf.): Subjektsakkusativ hanc urbem; Infinitiv posse (Präs.) mit Infinitiv Passiv dēfendī (Gleichzeitigkeit); Urheber ā paucīs mīlitibus; Verneinung nōn.",
+  "musterloesung": "Der Anführer glaubte, dass diese Stadt von wenigen Soldaten nicht verteidigt werden könne.",
+  "vorlage": {
+   "bausteine": {
+    "DUX": [
+     "der Anführer",
+     "die Anführerin",
+     "ein Anführer",
+     "eine Anführerin"
+    ],
+    "PUT": [
+     "glaubte",
+     "meinte"
+    ],
+    "ST": [
+     "diese Stadt",
+     "diese Hauptstadt",
+     "diese Großstadt"
+    ],
+    "VON": [
+     "von wenigen Soldaten"
+    ],
+    "KO": [
+     "könne",
+     "könnte",
+     "kann",
+     "konnte"
+    ]
+   },
+   "makros": {
+    "NS": [
+     "dass {ST} {VON} nicht verteidigt werden {KO}",
+     "dass {ST} nicht {VON} verteidigt werden {KO}"
+    ],
+    "HV2": [
+     "{ST} {KO} {VON} nicht verteidigt werden",
+     "{ST} {KO} nicht {VON} verteidigt werden"
+    ]
+   },
+   "muster": [
+    "{DUX} {PUT} @NS",
+    "{DUX} {PUT} @HV2"
+   ]
+  },
+  "sperrliste": [
+   [
+    "könne",
+    "könnte",
+    "können",
+    "konnte",
+    "kann",
+    "kenne",
+    "könnten"
+   ],
+   [
+    "verteidigt",
+    "verteidigen",
+    "verteidigte"
+   ],
+   [
+    "wenigen",
+    "wenigem",
+    "weniger"
+   ],
+   [
+    "soldaten",
+    "soldat"
+   ],
+   [
+    "glaubte",
+    "glaubt",
+    "glaubten"
+   ],
+   [
+    "meinte",
+    "meint",
+    "meinten"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Dux",
+    "lemma": "dux",
+    "wortart": "substantiv",
+    "lemma_id": "L-dux",
+    "lektion": 28,
+    "band": 2,
+    "buchbedeutung": "der Anführer/die Anführerin",
+    "bestimmung": "Nom. Sg. m./f.",
+    "im_stand": true
+   },
+   {
+    "form": "putābat",
+    "lemma": "putāre",
+    "wortart": "verb",
+    "lemma_id": "L-putare",
+    "lektion": 17,
+    "band": 1,
+    "buchbedeutung": "glauben, meinen",
+    "bestimmung": "3. Sg. Impf.",
+    "im_stand": true
+   },
+   {
+    "form": "hanc",
+    "lemma": "hic",
+    "wortart": "pronomen",
+    "lemma_id": "L-hic-2",
+    "lektion": 28,
+    "band": 2,
+    "buchbedeutung": "dieser (hier), diese (hier), dieses (hier)",
+    "bestimmung": "Akk. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "urbem",
+    "lemma": "urbs",
+    "wortart": "substantiv",
+    "lemma_id": "L-urbs",
+    "lektion": 13,
+    "band": 1,
+    "buchbedeutung": "die Stadt, die Großstadt; die Hauptstadt",
+    "bestimmung": "Akk. Sg. f. (Subjektsakk.)",
+    "im_stand": true
+   },
+   {
+    "form": "ā",
+    "lemma": "ā/ab",
+    "wortart": "praeposition",
+    "lemma_id": "L-a-ab",
+    "lektion": 10,
+    "band": 1,
+    "buchbedeutung": "von, von … her, von … weg",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "paucīs",
+    "lemma": "paucī",
+    "wortart": "adjektiv",
+    "lemma_id": "L-pauci",
+    "lektion": 18,
+    "band": 1,
+    "buchbedeutung": "wenige",
+    "bestimmung": "Abl. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "mīlitibus",
+    "lemma": "mīles",
+    "wortart": "substantiv",
+    "lemma_id": "L-miles",
+    "lektion": 26,
+    "band": 2,
+    "buchbedeutung": "der Soldat",
+    "bestimmung": "Abl. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "nōn",
+    "lemma": "nōn",
+    "wortart": "partikel",
+    "lemma_id": "L-non",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "nicht",
+    "bestimmung": "Verneinung",
+    "im_stand": true
+   },
+   {
+    "form": "posse",
+    "lemma": "posse",
+    "wortart": "verb",
+    "lemma_id": "L-posse",
+    "lektion": 6,
+    "band": 1,
+    "buchbedeutung": "können; vermögen",
+    "bestimmung": "Inf. Präs.",
+    "im_stand": true
+   },
+   {
+    "form": "dēfendī",
+    "lemma": "dēfendere",
+    "wortart": "verb",
+    "lemma_id": "L-defendere",
+    "lektion": 20,
+    "band": 1,
+    "buchbedeutung": "verteidigen (gegen)",
+    "bestimmung": "Inf. Präs. Pass.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 17,
+    "schritt": "G1 S",
+    "id": "G-B1-L17-G1S",
+    "titel": "Accusativus cum Infinitivo (AcI) mit Zeitverhältnis im AcI: Gleichzeitigkeit",
+    "im_stand": true
+   },
+   {
+    "lektion": 27,
+    "schritt": "G1 F",
+    "id": "G-B2-L27-G1F",
+    "titel": "Verb: Präsens Passiv (Personalformen des Präsens Passiv; Infinitiv Präsens Passiv)",
+    "im_stand": true
+   },
+   {
+    "lektion": 28,
+    "schritt": "G2 S",
+    "id": "G-B2-L28-G2S",
+    "titel": "Verwendung von hic, haec, hoc und ille, illa, illud",
+    "im_stand": true
+   },
+   {
+    "lektion": 6,
+    "schritt": "G2 F",
+    "id": "G-B1-L06-G2F",
+    "titel": "Verb: Sonderkonjugation des Verbs posse",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "Wortstellung 'nōn posse dēfendī' (Negation vor posse, Passivinfinitiv nachgestellt) ist klassisch möglich, aber nicht die häufigste Folge.",
+  "varianten_zahl": 384,
+  "aufwand": {
+   "bausteine": 5,
+   "alternativen": 14,
+   "makrozeilen": 4,
+   "musterzeilen": 2,
+   "handzeilen": 20,
+   "schaetzung_minuten": 12.1,
+   "obergrenze_ohne_entdoppelung": 384,
+   "flache_folgen_intern": 4
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Der Anführer dachte, dass so wenige Soldaten diese Stadt nicht verteidigen könnten."
+  ],
+  "chatgpt_hinweise": [
+   "1804: nōn verneint die Möglichkeit, nicht primär die Personengruppe; „nicht von wenigen“ nicht pauschal mit „von wenigen nicht“ gleichsetzen. Die Wiedergabe enthält „so“, das im Latein nicht steht; von ChatGPT so genannt, unverändert übernommen."
+  ]
+ },
+ {
+  "id": "S2-08",
+  "stufe": 2,
+  "lektion_stand": 35,
+  "latein": "Postquam nūntius dē victōriā nārrāvit, cīvēs laetī ad templum cucurrērunt.",
+  "woerter_latein": 10,
+  "analyse": "Temporalsatz mit postquam (+ Perfekt, im Deutschen Plusquamperfekt): Subjekt nūntius, Prädikat nārrāvit, dē victōriā. Hauptsatz: Subjekt cīvēs mit Prädikativum laetī (Nom. Pl.), ad templum (ad + Akk.), Prädikat cucurrērunt (3. Pl. Perf.).",
+  "musterloesung": "Nachdem der Bote vom Sieg erzählt hatte, rannten die Bürger froh zum Tempel.",
+  "vorlage": {
+   "bausteine": {
+    "KONJ": [
+     "nachdem",
+     "als"
+    ],
+    "NUN": [
+     "der Bote",
+     "ein Bote"
+    ],
+    "DEV": [
+     "vom Sieg",
+     "von dem Sieg",
+     "über den Sieg"
+    ],
+    "NARR": [
+     "erzählt hatte",
+     "berichtet hatte"
+    ],
+    "NARRP": [
+     "erzählt hat",
+     "berichtet hat"
+    ],
+    "CIV": [
+     "die Bürger",
+     "Bürger",
+     "die Bürgerinnen und Bürger"
+    ],
+    "FROH": [
+     "froh",
+     "fröhlich"
+    ],
+    "ZUM": [
+     "zum Tempel",
+     "zu dem Tempel"
+    ],
+    "VPR": [
+     "rannten",
+     "liefen"
+    ],
+    "VPP": [
+     "gerannt",
+     "gelaufen"
+    ]
+   },
+   "makros": {
+    "NS1": [
+     "{KONJ} {NUN} {DEV} {NARR}"
+    ],
+    "NS2": [
+     "nachdem {NUN} {DEV} {NARRP}"
+    ],
+    "MI": [
+     "{VPR} {CIV} <{FROH} {ZUM}>"
+    ],
+    "MP": [
+     "sind {CIV} <{FROH} {ZUM}> {VPP}"
+    ]
+   },
+   "muster": [
+    "@NS1 , @MI",
+    "@NS1 , @MP",
+    "@NS2 , @MP",
+    "{CIV} {VPR} <{FROH} {ZUM}> , @NS1",
+    "{CIV} sind <{FROH} {ZUM}> {VPP} , @NS1",
+    "{CIV} sind <{FROH} {ZUM}> {VPP} , @NS2"
+   ]
+  },
+  "sperrliste": [
+   [
+    "rannten",
+    "rannte"
+   ],
+   [
+    "liefen",
+    "lief"
+   ],
+   [
+    "erzählt",
+    "erzählte",
+    "erzählen"
+   ],
+   [
+    "hatte",
+    "hatten",
+    "hätte",
+    "hätten"
+   ],
+   [
+    "sieg",
+    "sieger",
+    "siege"
+   ],
+   [
+    "bürger",
+    "bürgern"
+   ],
+   [
+    "tempel",
+    "tempeln"
+   ],
+   [
+    "sind",
+    "sing",
+    "sinn"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Postquam",
+    "lemma": "postquam",
+    "wortart": "subjunktion",
+    "lemma_id": "L-postquam",
+    "lektion": 24,
+    "band": 1,
+    "buchbedeutung": "nachdem",
+    "bestimmung": "Subjunktion",
+    "im_stand": true
+   },
+   {
+    "form": "nūntius",
+    "lemma": "nūntius",
+    "wortart": "substantiv",
+    "lemma_id": "L-nuntius",
+    "lektion": 33,
+    "band": 2,
+    "buchbedeutung": "der Bote; die Nachricht",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "dē",
+    "lemma": "dē",
+    "wortart": "praeposition",
+    "lemma_id": "L-de",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "von … herab; von, über; um/wegen",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "victōriā",
+    "lemma": "victōria",
+    "wortart": "substantiv",
+    "lemma_id": "L-victoria",
+    "lektion": 33,
+    "band": 2,
+    "buchbedeutung": "der Sieg",
+    "bestimmung": "Abl. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "nārrāvit",
+    "lemma": "nārrāre",
+    "wortart": "verb",
+    "lemma_id": "L-narrare",
+    "lektion": 3,
+    "band": 1,
+    "buchbedeutung": "erzählen, berichten",
+    "bestimmung": "3. Sg. Perf. Akt.",
+    "im_stand": true
+   },
+   {
+    "form": "cīvēs",
+    "lemma": "cīvis",
+    "wortart": "substantiv",
+    "lemma_id": "L-civis",
+    "lektion": 27,
+    "band": 2,
+    "buchbedeutung": "der Bürger/die Bürgerin",
+    "bestimmung": "Nom. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "laetī",
+    "lemma": "laetus",
+    "wortart": "adjektiv",
+    "lemma_id": "L-laetus",
+    "lektion": 29,
+    "band": 2,
+    "buchbedeutung": "froh, fröhlich",
+    "bestimmung": "Nom. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "ad",
+    "lemma": "ad",
+    "wortart": "praeposition",
+    "lemma_id": "L-ad",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "zu (… hin); bei, an",
+    "bestimmung": "Präp. + Akk.",
+    "im_stand": true
+   },
+   {
+    "form": "templum",
+    "lemma": "templum",
+    "wortart": "substantiv",
+    "lemma_id": "L-templum",
+    "lektion": 4,
+    "band": 1,
+    "buchbedeutung": "der Tempel",
+    "bestimmung": "Akk. Sg. n.",
+    "im_stand": true
+   },
+   {
+    "form": "cucurrērunt",
+    "lemma": "currere",
+    "wortart": "verb",
+    "lemma_id": "L-currere",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "laufen, rennen",
+    "bestimmung": "3. Pl. Perf. Akt.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 24,
+    "schritt": "G1 S",
+    "id": "G-B1-L24-G1S",
+    "titel": "Adverbialsätze (kausal, konditional, konzessiv, temporal)",
+    "im_stand": true
+   },
+   {
+    "lektion": 13,
+    "schritt": "G1 F",
+    "id": "G-B1-L13-G1F",
+    "titel": "Verb: v- und u-Perfekt (a-/e-/i-Konjugation)",
+    "im_stand": true
+   },
+   {
+    "lektion": 15,
+    "schritt": "G1 F",
+    "id": "G-B1-L15-G1F",
+    "titel": "Verb: Weitere Arten der Perfektbildung (Reduplikationsperfekt, s-Perfekt)",
+    "im_stand": true
+   },
+   {
+    "lektion": 11,
+    "schritt": "G1 F",
+    "id": "G-B1-L11-G1F",
+    "titel": "Adjektiv (a-/o-Deklination)",
+    "im_stand": true
+   },
+   {
+    "lektion": 29,
+    "schritt": "G1 S",
+    "id": "G-B2-L29-G1S",
+    "titel": "Prädikativum (Substantiv als Prädikativum; Adjektiv als Prädikativum)",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 5760,
+  "aufwand": {
+   "bausteine": 10,
+   "alternativen": 22,
+   "makrozeilen": 4,
+   "musterzeilen": 6,
+   "handzeilen": 32,
+   "schaetzung_minuten": 21.5,
+   "obergrenze_ohne_entdoppelung": 5760,
+   "flache_folgen_intern": 12
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Nachdem der Bote vom Sieg berichtet hatte, liefen die Bürger voller Freude zum Tempel."
+  ],
+  "chatgpt_hinweise": [
+   "1804: postquam + Perfekt, laetī kongruent."
+  ]
+ },
+ {
+  "id": "S2-09",
+  "stufe": 2,
+  "lektion_stand": 35,
+  "latein": "Librōs, quōs pater tibi dōnāvit, hodiē legere dēbēs.",
+  "woerter_latein": 8,
+  "analyse": "Hauptsatz: Prädikat dēbēs legere (2. Sg. + Infinitiv), Akk.-Objekt librōs (vorangestellt), hodiē. Eingeschobener Relativsatz: quōs (Relativpronomen Akk. Pl. m., Bezugswort librōs), Subjekt pater, Dativobjekt tibi, Prädikat dōnāvit (3. Sg. Perf.).",
+  "musterloesung": "Die Bücher, die dir der Vater geschenkt hat, musst du heute lesen.",
+  "vorlage": {
+   "bausteine": {
+    "B": [
+     "die Bücher",
+     "Bücher"
+    ],
+    "DV": [
+     "dir der Vater",
+     "der Vater dir",
+     "dir dein Vater",
+     "dein Vater dir"
+    ],
+    "PERF": [
+     "geschenkt hat",
+     "schenkte"
+    ],
+    "REL": [
+     "die {DV} {PERF}"
+    ]
+   },
+   "muster": [
+    "{B} , {REL} , musst du heute lesen",
+    "du musst {B} , {REL} , heute lesen",
+    "du musst heute {B} , {REL} , lesen",
+    "heute musst du {B} , {REL} , lesen"
+   ]
+  },
+  "sperrliste": [
+   [
+    "musst",
+    "musste",
+    "müsst",
+    "müsste"
+   ],
+   [
+    "lesen",
+    "lese",
+    "liest",
+    "lesen"
+   ],
+   [
+    "bücher",
+    "buch"
+   ],
+   [
+    "geschenkt",
+    "geschenke"
+   ],
+   [
+    "dir",
+    "dich",
+    "mir",
+    "mich"
+   ],
+   [
+    "heute",
+    "heut"
+   ],
+   [
+    "vater",
+    "vaters"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Librōs",
+    "lemma": "liber",
+    "wortart": "substantiv",
+    "lemma_id": "L-liber-1",
+    "lektion": 31,
+    "band": 2,
+    "buchbedeutung": "das Buch",
+    "bestimmung": "Akk. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "quōs",
+    "lemma": "quī",
+    "wortart": "pronomen",
+    "lemma_id": "L-qui",
+    "lektion": 12,
+    "band": 1,
+    "buchbedeutung": "der, die, das; welcher, welche, welches",
+    "bestimmung": "Relativpron. Akk. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "pater",
+    "lemma": "pater",
+    "wortart": "substantiv",
+    "lemma_id": "L-pater",
+    "lektion": 13,
+    "band": 1,
+    "buchbedeutung": "der Vater",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "tibi",
+    "lemma": "tū",
+    "wortart": "pronomen",
+    "lemma_id": "L-tu",
+    "lektion": 3,
+    "band": 1,
+    "buchbedeutung": "du",
+    "bestimmung": "Dat. Sg.",
+    "im_stand": true
+   },
+   {
+    "form": "dōnāvit",
+    "lemma": "dōnāre",
+    "wortart": "verb",
+    "lemma_id": "L-donare",
+    "lektion": 31,
+    "band": 2,
+    "buchbedeutung": "schenken; beschenken",
+    "bestimmung": "3. Sg. Perf. Akt.",
+    "im_stand": true
+   },
+   {
+    "form": "hodiē",
+    "lemma": "hodiē",
+    "wortart": "adverb",
+    "lemma_id": "L-hodie",
+    "lektion": 11,
+    "band": 1,
+    "buchbedeutung": "heute",
+    "bestimmung": "Adverb",
+    "im_stand": true
+   },
+   {
+    "form": "legere",
+    "lemma": "legere",
+    "wortart": "verb",
+    "lemma_id": "L-legere",
+    "lektion": 31,
+    "band": 2,
+    "buchbedeutung": "lesen",
+    "bestimmung": "Inf. Präs.",
+    "im_stand": true
+   },
+   {
+    "form": "dēbēs",
+    "lemma": "dēbēre",
+    "wortart": "verb",
+    "lemma_id": "L-debere",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "müssen; schulden",
+    "bestimmung": "2. Sg. Präs.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 12,
+    "schritt": "G1 S",
+    "id": "G-B1-L12-G1S",
+    "titel": "Relativsätze",
+    "im_stand": true
+   },
+   {
+    "lektion": 12,
+    "schritt": "G2 F",
+    "id": "G-B1-L12-G2F",
+    "titel": "Pronomen: Relativpronomen quī, quae, quae (Plural)",
+    "im_stand": true
+   },
+   {
+    "lektion": 13,
+    "schritt": "G1 F",
+    "id": "G-B1-L13-G1F",
+    "titel": "Verb: v- und u-Perfekt (a-/e-/i-Konjugation)",
+    "im_stand": true
+   },
+   {
+    "lektion": 6,
+    "schritt": "G1 S",
+    "id": "G-B1-L06-G1S",
+    "titel": "Dativ als Objekt",
+    "im_stand": true
+   },
+   {
+    "lektion": 1,
+    "schritt": "G1 F",
+    "id": "G-B1-L01-G1F",
+    "titel": "Verb: Infinitiv (a-/e-Konjugation)",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 64,
+  "aufwand": {
+   "bausteine": 4,
+   "alternativen": 9,
+   "makrozeilen": 0,
+   "musterzeilen": 4,
+   "handzeilen": 13,
+   "schaetzung_minuten": 8.7,
+   "obergrenze_ohne_entdoppelung": 64,
+   "flache_folgen_intern": 4
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Heute sollst du die Bücher lesen, die dein Vater dir geschenkt hat.",
+   "Du musst heute die Bücher lesen, die dir dein Vater schenkte."
+  ],
+  "chatgpt_hinweise": [
+   "1804: quōs Akk. Pl.; dēbēre als Verpflichtung. 1806: der Relativsatz muss auch im Nachfeld akzeptiert werden (einziger verschachtelter Baustein, Regressionstest vorsehen)."
+  ]
+ },
+ {
+  "id": "S2-10",
+  "stufe": 2,
+  "lektion_stand": 35,
+  "latein": "Sī ad oppidum vēneris, amīcōs meōs in forō inveniēs.",
+  "woerter_latein": 9,
+  "analyse": "Konditionalsatz mit sī und Futur II vēneris (2. Sg.): im Deutschen Präsens oder Perfekt. Hauptsatz: Prädikat inveniēs (2. Sg. Futur I, e-Futur der i-Konjugation), Akk.-Objekt amīcōs mit Possessiv meōs, in forō (in + Abl.).",
+  "musterloesung": "Wenn du in die Stadt gekommen bist, wirst du meine Freunde auf dem Forum finden.",
+  "vorlage": {
+   "bausteine": {
+    "SI": [
+     "wenn",
+     "falls"
+    ],
+    "AD": [
+     "zur Stadt",
+     "zu der Stadt",
+     "in die Stadt",
+     "zur Befestigung"
+    ],
+    "NSV": [
+     "kommst",
+     "gekommen bist",
+     "gekommen sein wirst",
+     "kommen wirst"
+    ],
+    "FR": [
+     "meine Freunde"
+    ],
+    "ORT": [
+     "auf dem Forum",
+     "auf dem Marktplatz",
+     "auf dem Platz",
+     "im Stadtzentrum",
+     "im Forum"
+    ]
+   },
+   "makros": {
+    "HV2": [
+     "wirst du <{FR} {ORT}> finden",
+     "findest du <{FR} {ORT}>"
+    ],
+    "HV1": [
+     "du wirst <{FR} {ORT}> finden",
+     "du findest <{FR} {ORT}>"
+    ]
+   },
+   "muster": [
+    "{SI} du {AD} {NSV} , @HV2",
+    "@HV1 , {SI} du {AD} {NSV}"
+   ]
+  },
+  "sperrliste": [
+   [
+    "wirst",
+    "wirt",
+    "wurdest"
+   ],
+   [
+    "findest",
+    "finden",
+    "findet"
+   ],
+   [
+    "kommst",
+    "kommt",
+    "kommen"
+   ],
+   [
+    "freunde",
+    "freundin",
+    "feinde"
+   ],
+   [
+    "gekommen",
+    "gekomm"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Sī",
+    "lemma": "sī",
+    "wortart": "subjunktion",
+    "lemma_id": "L-si",
+    "lektion": 4,
+    "band": 1,
+    "buchbedeutung": "wenn, falls",
+    "bestimmung": "Subjunktion",
+    "im_stand": true
+   },
+   {
+    "form": "ad",
+    "lemma": "ad",
+    "wortart": "praeposition",
+    "lemma_id": "L-ad",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "zu (… hin); bei, an",
+    "bestimmung": "Präp. + Akk.",
+    "im_stand": true
+   },
+   {
+    "form": "oppidum",
+    "lemma": "oppidum",
+    "wortart": "substantiv",
+    "lemma_id": "L-oppidum",
+    "lektion": 31,
+    "band": 2,
+    "buchbedeutung": "die Stadt; die Befestigung",
+    "bestimmung": "Akk. Sg. n.",
+    "im_stand": true
+   },
+   {
+    "form": "vēneris",
+    "lemma": "venīre",
+    "wortart": "verb",
+    "lemma_id": "L-venire",
+    "lektion": 2,
+    "band": 1,
+    "buchbedeutung": "kommen",
+    "bestimmung": "2. Sg. Futur II",
+    "im_stand": true
+   },
+   {
+    "form": "amīcōs",
+    "lemma": "amīcus",
+    "wortart": "substantiv",
+    "lemma_id": "L-amicus",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "der Freund",
+    "bestimmung": "Akk. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "meōs",
+    "lemma": "meus",
+    "wortart": "pronomen",
+    "lemma_id": "L-meus",
+    "lektion": 20,
+    "band": 1,
+    "buchbedeutung": "mein",
+    "bestimmung": "Akk. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "in",
+    "lemma": "in",
+    "wortart": "praeposition",
+    "lemma_id": "L-in",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "(m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (wo?)",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "forō",
+    "lemma": "forum",
+    "wortart": "substantiv",
+    "lemma_id": "L-forum",
+    "lektion": 6,
+    "band": 1,
+    "buchbedeutung": "das Forum, der (Markt-)Platz, das Stadtzentrum",
+    "bestimmung": "Abl. Sg. n.",
+    "im_stand": true
+   },
+   {
+    "form": "inveniēs",
+    "lemma": "invenīre",
+    "wortart": "verb",
+    "lemma_id": "L-invenire",
+    "lektion": 12,
+    "band": 1,
+    "buchbedeutung": "finden, auffinden; erfinden",
+    "bestimmung": "2. Sg. Futur I",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 24,
+    "schritt": "G2 F",
+    "id": "G-B1-L24-G2F",
+    "titel": "Verb: Futur II",
+    "im_stand": true
+   },
+   {
+    "lektion": 24,
+    "schritt": "G2 S",
+    "id": "G-B1-L24-G2S",
+    "titel": "Verwendung des Futur II",
+    "im_stand": true
+   },
+   {
+    "lektion": 23,
+    "schritt": "G1 F",
+    "id": "G-B1-L23-G1F",
+    "titel": "Verb: Futur I (i-/kons./Sonderkonjugationen)",
+    "im_stand": true
+   },
+   {
+    "lektion": 24,
+    "schritt": "G1 S",
+    "id": "G-B1-L24-G1S",
+    "titel": "Adverbialsätze (kausal, konditional, konzessiv, temporal)",
+    "im_stand": true
+   },
+   {
+    "lektion": 20,
+    "schritt": "G1 F",
+    "id": "G-B1-L20-G1F",
+    "titel": "Pronomen: Possessivpronomen",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "vēneris (Futur II, kurzes i wie fueris in F8 L24; die übliche Schulmarkierung vēnerīs gehört zum Konjunktiv Perfekt, historische Quantitätsschwankungen sind kein Lernziel). Ohne Längenzeichen formgleich mit Konjunktiv Perfekt (erst L45); im sī-Satz auf Stand L35 eindeutig Futur II. ad oppidum nennt zunächst das Ziel, nicht zwingend den Eintritt.",
+  "varianten_zahl": 1280,
+  "aufwand": {
+   "bausteine": 5,
+   "alternativen": 16,
+   "makrozeilen": 4,
+   "musterzeilen": 2,
+   "handzeilen": 22,
+   "schaetzung_minuten": 12.6,
+   "obergrenze_ohne_entdoppelung": 1280,
+   "flache_folgen_intern": 8
+  },
+  "aenderung_v2": [
+   "Latein, Analyse, Wortnachweis und Zweifel: vēnerīs → vēneris (4 Stellen)",
+   "Zweifel neu gefasst"
+  ],
+  "zusatz_richtig": [
+   "Wenn du bei der Stadt angekommen bist, wirst du meine Freunde auf dem Forum finden."
+  ],
+  "chatgpt_hinweise": [
+   "1804: Latein geändert zu vēneris (Futur II mit kurzem i wie fueris in F8 L24; vēnerīs ist die übliche Schulmarkierung des Konjunktiv Perfekt; historische Quantitätsschwankungen sind kein Lernziel). ad bezeichnet zunächst das Ziel, nicht zwingend den Eintritt: die Musterlösung „in die Stadt gekommen“ bleibt sinngemäß möglich."
+  ]
+ },
+ {
+  "id": "S3-01",
+  "stufe": 3,
+  "lektion_stand": 60,
+  "latein": "Hostibus victīs imperātor cum mīlitibus ad urbem rediit, ut praemium ā senātū peteret.",
+  "woerter_latein": 13,
+  "analyse": "Ablativus absolutus hostibus victīs (Subjekt hostibus, PPP victīs; vorzeitig). Hauptsatz: Subjekt imperātor, Prädikat rediit (3. Sg. Perf. von redīre), cum mīlitibus, ad urbem. Finalsatz ut ... peteret (Konjunktiv Imperfekt, Zweck; Nebentempus nach historischem Perfekt, angestrebtes Ziel) mit Objekt praemium und ā senātū.",
+  "musterloesung": "Nachdem die Feinde besiegt worden waren, kehrte der Feldherr mit den Soldaten zur Stadt zurück, um vom Senat eine Belohnung zu fordern.",
+  "vorlage": {
+   "bausteine": {
+    "IMP": [
+     "der Feldherr",
+     "der Kaiser",
+     "ein Feldherr"
+    ],
+    "CUM": [
+     "mit den Soldaten",
+     "mit seinen Soldaten",
+     "mit Soldaten"
+    ],
+    "AD": [
+     "in die Stadt",
+     "zur Stadt",
+     "in die Hauptstadt",
+     "zur Hauptstadt",
+     "in die Großstadt"
+    ],
+    "PRP": [
+     "nach dem Sieg über die Feinde",
+     "nach der Niederlage der Feinde",
+     "nach der Besiegung der Feinde"
+    ],
+    "BEI": [
+     "die Feinde wurden besiegt",
+     "die Feinde waren besiegt"
+    ],
+    "SEN": [
+     "vom Senat",
+     "von dem Senat"
+    ],
+    "PRA": [
+     "eine Belohnung",
+     "die Belohnung",
+     "einen Lohn",
+     "den Lohn"
+    ],
+    "PET": [
+     "fordern",
+     "verlangen",
+     "erbitten"
+    ],
+    "PETK": [
+     "fordere",
+     "forderte",
+     "verlange",
+     "verlangte",
+     "erbitte",
+     "erbat",
+     "fordern würde",
+     "verlangen würde",
+     "erbitten würde"
+    ]
+   },
+   "makros": {
+    "NS": [
+     "nachdem die Feinde besiegt worden waren",
+     "nachdem die Feinde besiegt waren",
+     "als die Feinde besiegt wurden",
+     "als die Feinde besiegt worden waren",
+     "als die Feinde besiegt waren",
+     "sobald die Feinde besiegt wurden",
+     "sobald die Feinde besiegt worden waren",
+     "weil die Feinde besiegt worden waren",
+     "weil die Feinde besiegt wurden",
+     "da die Feinde besiegt worden waren",
+     "da die Feinde besiegt wurden"
+    ],
+    "V1": [
+     "kehrte {IMP} <{CUM} {AD}> zurück",
+     "ging {IMP} <{CUM} {AD}> zurück",
+     "ist {IMP} <{CUM} {AD}> zurückgekehrt",
+     "ist {IMP} <{CUM} {AD}> zurückgegangen"
+    ],
+    "V2": [
+     "{IMP} kehrte <{CUM} {AD}> zurück",
+     "{IMP} ging <{CUM} {AD}> zurück",
+     "{IMP} ist <{CUM} {AD}> zurückgekehrt",
+     "{IMP} ist <{CUM} {AD}> zurückgegangen"
+    ],
+    "ZW": [
+     "um <{SEN} {PRA}> zu {PET}",
+     "damit er <{SEN} {PRA}> {PETK}"
+    ]
+   },
+   "muster": [
+    "@NS , @V1 , @ZW",
+    "{PRP} @V1 , @ZW",
+    "{BEI} und @V2 , @ZW"
+   ]
+  },
+  "sperrliste": [
+   [
+    "kehrte",
+    "kehrten",
+    "kehre"
+   ],
+   [
+    "fordern",
+    "fordert",
+    "fordere",
+    "forderten"
+   ],
+   [
+    "erbitten",
+    "erbeten"
+   ],
+   [
+    "besiegt",
+    "besiegen",
+    "besieger"
+   ],
+   [
+    "worden",
+    "wurden"
+   ],
+   [
+    "wurden",
+    "würden",
+    "wurde"
+   ],
+   [
+    "waren",
+    "wären",
+    "ware"
+   ],
+   [
+    "soldaten",
+    "soldat"
+   ],
+   [
+    "feldherr",
+    "feldherrn"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Hostibus",
+    "lemma": "hostis",
+    "wortart": "substantiv",
+    "lemma_id": "L-hostis",
+    "lektion": 26,
+    "band": 2,
+    "buchbedeutung": "der (Landes-)Feind, die (Landes-)Feindin",
+    "bestimmung": "Abl. Pl. m. (Abl. abs.)",
+    "im_stand": true
+   },
+   {
+    "form": "victīs",
+    "lemma": "vincere",
+    "wortart": "verb",
+    "lemma_id": "L-vincere",
+    "lektion": 7,
+    "band": 1,
+    "buchbedeutung": "siegen, besiegen",
+    "bestimmung": "PPP Abl. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "imperātor",
+    "lemma": "imperātor",
+    "wortart": "substantiv",
+    "lemma_id": "L-imperator",
+    "lektion": 30,
+    "band": 2,
+    "buchbedeutung": "der Feldherr; der Kaiser",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "cum",
+    "lemma": "cum",
+    "wortart": "praeposition",
+    "lemma_id": "L-cum-1",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "(zusammen) mit",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "mīlitibus",
+    "lemma": "mīles",
+    "wortart": "substantiv",
+    "lemma_id": "L-miles",
+    "lektion": 26,
+    "band": 2,
+    "buchbedeutung": "der Soldat",
+    "bestimmung": "Abl. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "ad",
+    "lemma": "ad",
+    "wortart": "praeposition",
+    "lemma_id": "L-ad",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "zu (… hin); bei, an",
+    "bestimmung": "Präp. + Akk.",
+    "im_stand": true
+   },
+   {
+    "form": "urbem",
+    "lemma": "urbs",
+    "wortart": "substantiv",
+    "lemma_id": "L-urbs",
+    "lektion": 13,
+    "band": 1,
+    "buchbedeutung": "die Stadt, die Großstadt; die Hauptstadt",
+    "bestimmung": "Akk. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "rediit",
+    "lemma": "redīre",
+    "wortart": "verb",
+    "lemma_id": "L-redire",
+    "lektion": 21,
+    "band": 1,
+    "buchbedeutung": "zurückgehen, zurückkehren / zurückgehen",
+    "bestimmung": "3. Sg. Perf.",
+    "im_stand": true
+   },
+   {
+    "form": "ut",
+    "lemma": "ut",
+    "wortart": "subjunktion",
+    "lemma_id": "L-ut-2",
+    "lektion": 38,
+    "band": 2,
+    "buchbedeutung": "dass; sodass; damit, um ... zu",
+    "bestimmung": "Subjunktion (final) + Konj.",
+    "im_stand": true
+   },
+   {
+    "form": "praemium",
+    "lemma": "praemium",
+    "wortart": "substantiv",
+    "lemma_id": "L-praemium",
+    "lektion": 7,
+    "band": 1,
+    "buchbedeutung": "die Belohnung, der Lohn; der Preis",
+    "bestimmung": "Akk. Sg. n.",
+    "im_stand": true
+   },
+   {
+    "form": "ā",
+    "lemma": "ā/ab",
+    "wortart": "praeposition",
+    "lemma_id": "L-a-ab",
+    "lektion": 10,
+    "band": 1,
+    "buchbedeutung": "von, von … her, von … weg",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "senātū",
+    "lemma": "senātus",
+    "wortart": "substantiv",
+    "lemma_id": "L-senatus",
+    "lektion": 32,
+    "band": 2,
+    "buchbedeutung": "der Senat",
+    "bestimmung": "Abl. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "peteret",
+    "lemma": "petere",
+    "wortart": "verb",
+    "lemma_id": "L-petere",
+    "lektion": 7,
+    "band": 1,
+    "buchbedeutung": "(er)bitten; verlangen, streben nach, erreichen wollen; aufsuchen; angreifen",
+    "bestimmung": "3. Sg. Konj. Impf.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 43,
+    "schritt": "G S",
+    "id": "G-B2-L43-GS",
+    "titel": "Ablativus absolutus (Abl. abs.)",
+    "im_stand": true
+   },
+   {
+    "lektion": 44,
+    "schritt": "G1 S",
+    "id": "G-B2-L44-G1S",
+    "titel": "Ablativus absolutus (Abl. abs.): Übersetzung mit Präpositionalausdruck",
+    "im_stand": true
+   },
+   {
+    "lektion": 38,
+    "schritt": "G1 S",
+    "id": "G-B2-L38-G1S",
+    "titel": "Konjunktiv im Nebensatz: Nebensätze mit ut/nē",
+    "im_stand": true
+   },
+   {
+    "lektion": 36,
+    "schritt": "G1 F",
+    "id": "G-B2-L36-G1F",
+    "titel": "Verb: Konjunktiv Imperfekt",
+    "im_stand": true
+   },
+   {
+    "lektion": 30,
+    "schritt": "G1 F",
+    "id": "G-B2-L30-G1F",
+    "titel": "Partizip Perfekt Passiv (Partizip der Vorzeitigkeit)",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "Perfekt rediit: Buch führt redīre (L21) ohne eigene Perfektangabe im Lemma; Form rediit (auch redīvit) klassisch korrekt.",
+  "varianten_zahl": 1105920,
+  "aufwand": {
+   "bausteine": 9,
+   "alternativen": 34,
+   "makrozeilen": 21,
+   "musterzeilen": 3,
+   "handzeilen": 58,
+   "schaetzung_minuten": 31.9,
+   "obergrenze_ohne_entdoppelung": 1105920,
+   "flache_folgen_intern": 416
+  },
+  "aenderung_v2": [
+   "Analyse: „Nebenzeitigkeit nach Perfekt“ → „Nebentempus nach historischem Perfekt, angestrebtes Ziel“",
+   "Musterlösung: „in die Stadt“ → „zur Stadt“"
+  ],
+  "zusatz_richtig": [
+   "Nach dem Sieg über die Feinde kehrte der Feldherr mit seinen Soldaten zur Stadt zurück, um den Senat um eine Belohnung zu bitten."
+  ],
+  "chatgpt_hinweise": [
+   "1805: Analyse „Nebenzeitigkeit“ ersetzt durch „Nebentempus nach historischem Perfekt, angestrebtes Ziel“; Muster „zur Stadt“ genauer als „in die Stadt“."
+  ]
+ },
+ {
+  "id": "S3-02",
+  "stufe": 3,
+  "lektion_stand": 60,
+  "latein": "Cum cōnsul in forō ōrātiōnem habēret, subitō māgnus clāmor audītus est.",
+  "woerter_latein": 11,
+  "analyse": "cum-Satz mit Konjunktiv Imperfekt habēret (cum narrativum / zeitlich-umstandsangebend, gleichzeitig zur Vergangenheit): Subjekt cōnsul, Objekt ōrātiōnem, in forō. Hauptsatz: Subjekt māgnus clāmor, Prädikat audītus est (3. Sg. Perf. Pass.), Adverb subitō.",
+  "musterloesung": "Als der Konsul auf dem Forum eine Rede hielt, wurde plötzlich ein großer Lärm gehört.",
+  "vorlage": {
+   "bausteine": {
+    "ALS": [
+     "als",
+     "während"
+    ],
+    "CONS": [
+     "der Konsul",
+     "ein Konsul"
+    ],
+    "ORT": [
+     "auf dem Forum",
+     "auf dem Marktplatz",
+     "auf dem Platz",
+     "im Stadtzentrum",
+     "im Forum"
+    ],
+    "RED": [
+     "eine Rede",
+     "die Rede"
+    ],
+    "SUB": [
+     "plötzlich",
+     "auf einmal"
+    ],
+    "GRN": [
+     "ein großer Lärm",
+     "großer Lärm",
+     "ein großes Geschrei",
+     "großes Geschrei",
+     "ein großer Schrei",
+     "großer Schrei"
+    ],
+    "GRA": [
+     "einen großen Lärm",
+     "großen Lärm",
+     "ein großes Geschrei",
+     "großes Geschrei",
+     "einen großen Schrei"
+    ]
+   },
+   "makros": {
+    "NS": [
+     "{ALS} {CONS} <{ORT} {RED}> hielt"
+    ],
+    "H1": [
+     "wurde <{SUB} {GRN}> gehört",
+     "ist <{SUB} {GRN}> gehört worden",
+     "hörte man <{SUB} {GRA}>",
+     "hat man <{SUB} {GRA}> gehört"
+    ],
+    "H2": [
+     "{SUB} wurde {GRN} gehört",
+     "{GRN} wurde {SUB} gehört",
+     "{SUB} ist {GRN} gehört worden",
+     "{GRN} ist {SUB} gehört worden",
+     "{SUB} hörte man {GRA}",
+     "{GRA} hörte man {SUB}",
+     "man hörte <{SUB} {GRA}>",
+     "{SUB} hat man {GRA} gehört",
+     "man hat <{SUB} {GRA}> gehört"
+    ]
+   },
+   "muster": [
+    "@NS , @H1",
+    "@H2 , @NS"
+   ]
+  },
+  "sperrliste": [
+   [
+    "hielt",
+    "hielten",
+    "halte"
+   ],
+   [
+    "gehört",
+    "gehören",
+    "hörte"
+   ],
+   [
+    "lärm",
+    "lärme"
+   ],
+   [
+    "großer",
+    "großen",
+    "großes",
+    "große"
+   ],
+   [
+    "worden",
+    "wurden"
+   ],
+   [
+    "wurde",
+    "wurden",
+    "würde"
+   ],
+   [
+    "während",
+    "währen"
+   ],
+   [
+    "plötzlich",
+    "plötzlicher"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Cum",
+    "lemma": "cum",
+    "wortart": "subjunktion",
+    "lemma_id": "L-cum-2",
+    "lektion": 37,
+    "band": 2,
+    "buchbedeutung": "(damals,) als/(dann,) wenn; (immer) wenn; als (plötzlich); sobald / sobald / als, nachdem; da, weil; obwohl; während (dagegen)",
+    "bestimmung": "Subjunktion + Konj. Impf.",
+    "im_stand": true
+   },
+   {
+    "form": "cōnsul",
+    "lemma": "cōnsul",
+    "wortart": "substantiv",
+    "lemma_id": "L-consul",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "der Konsul",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "in",
+    "lemma": "in",
+    "wortart": "praeposition",
+    "lemma_id": "L-in",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "(m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (wo?)",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "forō",
+    "lemma": "forum",
+    "wortart": "substantiv",
+    "lemma_id": "L-forum",
+    "lektion": 6,
+    "band": 1,
+    "buchbedeutung": "das Forum, der (Markt-)Platz, das Stadtzentrum",
+    "bestimmung": "Abl. Sg. n.",
+    "im_stand": true
+   },
+   {
+    "form": "ōrātiōnem",
+    "lemma": "ōrātiō",
+    "wortart": "substantiv",
+    "lemma_id": "L-oratio",
+    "lektion": 13,
+    "band": 1,
+    "buchbedeutung": "die Rede",
+    "bestimmung": "Akk. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "habēret",
+    "lemma": "habēre",
+    "wortart": "verb",
+    "lemma_id": "L-habere",
+    "lektion": 4,
+    "band": 1,
+    "buchbedeutung": "haben; halten",
+    "bestimmung": "3. Sg. Konj. Impf.",
+    "im_stand": true
+   },
+   {
+    "form": "subitō",
+    "lemma": "subitō",
+    "wortart": "adverb",
+    "lemma_id": "L-subito",
+    "lektion": 2,
+    "band": 1,
+    "buchbedeutung": "plötzlich",
+    "bestimmung": "Adverb",
+    "im_stand": true
+   },
+   {
+    "form": "māgnus",
+    "lemma": "māgnus",
+    "wortart": "adjektiv",
+    "lemma_id": "L-magnus",
+    "lektion": 11,
+    "band": 1,
+    "buchbedeutung": "groß; wichtig",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "clāmor",
+    "lemma": "clāmor",
+    "wortart": "substantiv",
+    "lemma_id": "L-clamor",
+    "lektion": 5,
+    "band": 1,
+    "buchbedeutung": "der Schrei; das Geschrei; der Lärm",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "audītus est",
+    "lemma": "audīre",
+    "wortart": "verb",
+    "lemma_id": "L-audire",
+    "lektion": 2,
+    "band": 1,
+    "buchbedeutung": "hören, anhören",
+    "bestimmung": "3. Sg. Perf. Pass.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 39,
+    "schritt": "G1 S",
+    "id": "G-B2-L39-G1S",
+    "titel": "Konjunktiv im Nebensatz: Adverbialsätze mit cum",
+    "im_stand": true
+   },
+   {
+    "lektion": 37,
+    "schritt": "G1 S",
+    "id": "G-B2-L37-G1S",
+    "titel": "Adverbialsätze (temporal): cum",
+    "im_stand": true
+   },
+   {
+    "lektion": 36,
+    "schritt": "G1 F",
+    "id": "G-B2-L36-G1F",
+    "titel": "Verb: Konjunktiv Imperfekt",
+    "im_stand": true
+   },
+   {
+    "lektion": 30,
+    "schritt": "G2 F",
+    "id": "G-B2-L30-G2F",
+    "titel": "Verb: Perfekt, Plusquamperfekt, Futur II Passiv (Perfekt Passiv; Plusquamperfekt Passiv; Futur II Passiv)",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 16480,
+  "aufwand": {
+   "bausteine": 7,
+   "alternativen": 24,
+   "makrozeilen": 14,
+   "musterzeilen": 2,
+   "handzeilen": 40,
+   "schaetzung_minuten": 22.6,
+   "obergrenze_ohne_entdoppelung": 16480,
+   "flache_folgen_intern": 38
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Während der Konsul auf dem Forum eine Rede hielt, war plötzlich lautes Geschrei zu hören."
+  ],
+  "chatgpt_hinweise": [
+   "1805: cum narrativum, audītus est kongruent; Muster verständlich, die Zusatzfassung ist natürlicher."
+  ]
+ },
+ {
+  "id": "S3-03",
+  "stufe": 3,
+  "lektion_stand": 60,
+  "latein": "Sī nūntius nōn tam sērō ad portās urbis pervēnisset, cīvēs patriam suam servāre potuissent.",
+  "woerter_latein": 14,
+  "analyse": "Irrealis der Vergangenheit: Nebensatz sī ... pervēnisset (Konjunktiv Plusquamperfekt), Hauptsatz cīvēs ... potuissent (Konj. Plusquamperfekt von posse) mit Infinitiv servāre; Objekt patriam suam (reflexives Possessivpronomen, bezieht sich auf das Subjekt cīvēs). Übersetzung: 'wäre ... gekommen', 'hätten ... können'.",
+  "musterloesung": "Wenn der Bote nicht so spät zu den Toren der Stadt gekommen wäre, hätten die Bürger ihre Heimat retten können.",
+  "vorlage": {
+   "bausteine": {
+    "WENN": [
+     "wenn",
+     "falls"
+    ],
+    "BOTE": [
+     "der Bote",
+     "ein Bote"
+    ],
+    "SP": [
+     "nicht so spät",
+     "nicht zu spät"
+    ],
+    "TOR": [
+     "zu den Toren der Stadt",
+     "zu den Stadttoren",
+     "an die Tore der Stadt",
+     "an die Stadttore",
+     "zu den Toren der Hauptstadt"
+    ],
+    "GEK": [
+     "gekommen",
+     "gelangt",
+     "angekommen"
+    ],
+    "CIV": [
+     "die Bürger"
+    ],
+    "PAT": [
+     "ihre Heimat",
+     "ihr Vaterland",
+     "die Heimat",
+     "das Vaterland"
+    ],
+    "SERV": [
+     "retten",
+     "bewahren",
+     "beschützen"
+    ],
+    "DANN": [
+     "dann",
+     "so"
+    ]
+   },
+   "makros": {
+    "NS": [
+     "{WENN} {BOTE} <{SP} {TOR}> {GEK} wäre"
+    ]
+   },
+   "muster": [
+    "@NS , {DANN?} hätten {CIV} {PAT} {SERV} können",
+    "{CIV} hätten {PAT} {SERV} können , @NS"
+   ]
+  },
+  "sperrliste": [
+   [
+    "wäre",
+    "wären",
+    "ware",
+    "waren"
+   ],
+   [
+    "hätten",
+    "hatten",
+    "hätte"
+   ],
+   [
+    "können",
+    "konnten",
+    "könnten"
+   ],
+   [
+    "bote",
+    "boten"
+   ],
+   [
+    "toren",
+    "toten",
+    "tore"
+   ],
+   [
+    "retten",
+    "retteten",
+    "rettet"
+   ],
+   [
+    "gekommen",
+    "gekomme"
+   ],
+   [
+    "spät",
+    "spät"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Sī",
+    "lemma": "sī",
+    "wortart": "subjunktion",
+    "lemma_id": "L-si",
+    "lektion": 4,
+    "band": 1,
+    "buchbedeutung": "wenn, falls",
+    "bestimmung": "Subjunktion",
+    "im_stand": true
+   },
+   {
+    "form": "nūntius",
+    "lemma": "nūntius",
+    "wortart": "substantiv",
+    "lemma_id": "L-nuntius",
+    "lektion": 33,
+    "band": 2,
+    "buchbedeutung": "der Bote; die Nachricht",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "nōn",
+    "lemma": "nōn",
+    "wortart": "partikel",
+    "lemma_id": "L-non",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "nicht",
+    "bestimmung": "Verneinung",
+    "im_stand": true
+   },
+   {
+    "form": "tam",
+    "lemma": "tam",
+    "wortart": "adverb",
+    "lemma_id": "L-tam",
+    "lektion": 14,
+    "band": 1,
+    "buchbedeutung": "so",
+    "bestimmung": "Adverb",
+    "im_stand": true
+   },
+   {
+    "form": "sērō",
+    "lemma": "sērō",
+    "wortart": "adverb",
+    "lemma_id": "L-sero",
+    "lektion": 53,
+    "band": 3,
+    "buchbedeutung": "spät, zu spät",
+    "bestimmung": "Adverb",
+    "im_stand": true
+   },
+   {
+    "form": "ad",
+    "lemma": "ad",
+    "wortart": "praeposition",
+    "lemma_id": "L-ad",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "zu (… hin); bei, an",
+    "bestimmung": "Präp. + Akk.",
+    "im_stand": true
+   },
+   {
+    "form": "portās",
+    "lemma": "porta",
+    "wortart": "substantiv",
+    "lemma_id": "L-porta",
+    "lektion": 5,
+    "band": 1,
+    "buchbedeutung": "die Tür, das Tor, der Eingang",
+    "bestimmung": "Akk. Pl. f.",
+    "im_stand": true
+   },
+   {
+    "form": "urbis",
+    "lemma": "urbs",
+    "wortart": "substantiv",
+    "lemma_id": "L-urbs",
+    "lektion": 13,
+    "band": 1,
+    "buchbedeutung": "die Stadt, die Großstadt; die Hauptstadt",
+    "bestimmung": "Gen. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "pervēnisset",
+    "lemma": "pervenīre",
+    "wortart": "verb",
+    "lemma_id": "L-pervenire",
+    "lektion": 29,
+    "band": 2,
+    "buchbedeutung": "kommen zu/nach, gelangen",
+    "bestimmung": "3. Sg. Konj. Plqpf.",
+    "im_stand": true
+   },
+   {
+    "form": "cīvēs",
+    "lemma": "cīvis",
+    "wortart": "substantiv",
+    "lemma_id": "L-civis",
+    "lektion": 27,
+    "band": 2,
+    "buchbedeutung": "der Bürger/die Bürgerin",
+    "bestimmung": "Nom. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "patriam",
+    "lemma": "patria",
+    "wortart": "substantiv",
+    "lemma_id": "L-patria",
+    "lektion": 22,
+    "band": 1,
+    "buchbedeutung": "das Vaterland, die Heimat",
+    "bestimmung": "Akk. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "suam",
+    "lemma": "suus",
+    "wortart": "pronomen",
+    "lemma_id": "L-suus",
+    "lektion": 20,
+    "band": 1,
+    "buchbedeutung": "sein, ihr",
+    "bestimmung": "Akk. Sg. f. (reflexiv)",
+    "im_stand": true
+   },
+   {
+    "form": "servāre",
+    "lemma": "servāre",
+    "wortart": "verb",
+    "lemma_id": "L-servare",
+    "lektion": 7,
+    "band": 1,
+    "buchbedeutung": "retten (vor); bewahren, beschützen",
+    "bestimmung": "Inf. Präs.",
+    "im_stand": true
+   },
+   {
+    "form": "potuissent",
+    "lemma": "posse",
+    "wortart": "verb",
+    "lemma_id": "L-posse",
+    "lektion": 6,
+    "band": 1,
+    "buchbedeutung": "können; vermögen",
+    "bestimmung": "3. Pl. Konj. Plqpf.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 36,
+    "schritt": "G2 S",
+    "id": "G-B2-L36-G2S",
+    "titel": "Irrealis der Vergangenheit",
+    "im_stand": true
+   },
+   {
+    "lektion": 36,
+    "schritt": "G2 F",
+    "id": "G-B2-L36-G2F",
+    "titel": "Verb: Konjunktiv Plusquamperfekt (Aktiv; Sonderkonjugationen; Passiv)",
+    "im_stand": true
+   },
+   {
+    "lektion": 20,
+    "schritt": "G1 S",
+    "id": "G-B1-L20-G1S",
+    "titel": "Verwendung des Possessivpronomens (mit Reflexivität)",
+    "im_stand": true
+   },
+   {
+    "lektion": 6,
+    "schritt": "G2 F",
+    "id": "G-B1-L06-G2F",
+    "titel": "Verb: Sonderkonjugation des Verbs posse",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 11520,
+  "aufwand": {
+   "bausteine": 9,
+   "alternativen": 24,
+   "makrozeilen": 1,
+   "musterzeilen": 2,
+   "handzeilen": 27,
+   "schaetzung_minuten": 16.8,
+   "obergrenze_ohne_entdoppelung": 11520,
+   "flache_folgen_intern": 4
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Wäre der Bote nicht so spät an den Stadttoren angekommen, hätten die Bürger ihre Heimat retten können."
+  ],
+  "chatgpt_hinweise": [
+   "1805: Irrealis im Muster bewahrt. „nicht zu spät“ nicht automatisch für nōn tam sērō werten. 1806: „zu den Stadttoren angekommen“ wird durch freie Kombination erzeugbar, richtig sind „an den Stadttoren angekommen“ oder „zu den Stadttoren gekommen“; Ort und Verb koppeln (Vorlage nicht geändert)."
+  ]
+ },
+ {
+  "id": "S3-04",
+  "stufe": 3,
+  "lektion_stand": 60,
+  "latein": "Magister puerōs rogāvit, quid in libellō scrīptum esset, sed nēmō respondēre audēbat.",
+  "woerter_latein": 12,
+  "analyse": "Satz 1: Subjekt magister, Prädikat rogāvit (3. Sg. Perf.), Akk.-Objekt puerōs; indirekter Fragesatz quid ... scrīptum esset (Konjunktiv Plusquamperfekt Passiv, vorzeitig nach Nebentempus; Subjekt quid, in libellō). Satz 2 (sed): Subjekt nēmō, Prädikat audēbat (3. Sg. Impf., aktiv; audēre IST Semideponens: audeō, audēre, ausus sum, nur das Perfekt ist deponential) mit Infinitiv respondēre.",
+  "musterloesung": "Der Lehrer fragte die Jungen, was in dem Büchlein geschrieben worden war, aber niemand wagte zu antworten.",
+  "vorlage": {
+   "bausteine": {
+    "L": [
+     "der Lehrer",
+     "ein Lehrer"
+    ],
+    "J": [
+     "die Jungen",
+     "die Buben",
+     "Jungen",
+     "Buben"
+    ],
+    "ORT": [
+     "im Büchlein",
+     "in dem Büchlein",
+     "in einem Büchlein",
+     "im kleinen Buch",
+     "in dem kleinen Buch"
+    ],
+    "VB": [
+     "geschrieben stand",
+     "geschrieben stehe",
+     "geschrieben steht",
+     "geschrieben worden war",
+     "geschrieben worden sei",
+     "geschrieben sei",
+     "geschrieben war",
+     "geschrieben ist",
+     "stand",
+     "stehe",
+     "steht"
+    ],
+    "ABER": [
+     "aber",
+     "doch",
+     "jedoch"
+    ],
+    "NEM": [
+     "niemand",
+     "keiner"
+    ],
+    "ZUA": [
+     "zu antworten",
+     "es zu antworten"
+    ]
+   },
+   "muster": [
+    "{L} fragte {J} , was {ORT} {VB} , {ABER} {NEM} wagte {ZUA}",
+    "{L} hat {J} gefragt , was {ORT} {VB} , {ABER} {NEM} wagte {ZUA}"
+   ]
+  },
+  "sperrliste": [
+   [
+    "fragte",
+    "fragten",
+    "fragt"
+   ],
+   [
+    "wagte",
+    "wagten",
+    "wagt"
+   ],
+   [
+    "stand",
+    "stünde",
+    "standen"
+   ],
+   [
+    "stehe",
+    "stehen",
+    "steht"
+   ],
+   [
+    "jungen",
+    "jungs",
+    "junge"
+   ],
+   [
+    "niemand",
+    "niemanden",
+    "niemandem"
+   ],
+   [
+    "sei",
+    "seid",
+    "sein"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Magister",
+    "lemma": "magister",
+    "wortart": "substantiv",
+    "lemma_id": "L-magister",
+    "lektion": 11,
+    "band": 1,
+    "buchbedeutung": "der Lehrer",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "puerōs",
+    "lemma": "puer",
+    "wortart": "substantiv",
+    "lemma_id": "L-puer",
+    "lektion": 11,
+    "band": 1,
+    "buchbedeutung": "der Junge, der Bub",
+    "bestimmung": "Akk. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "rogāvit",
+    "lemma": "rogāre",
+    "wortart": "verb",
+    "lemma_id": "L-rogare",
+    "lektion": 3,
+    "band": 1,
+    "buchbedeutung": "fragen; bitten (um)",
+    "bestimmung": "3. Sg. Perf. Akt.",
+    "im_stand": true
+   },
+   {
+    "form": "quid",
+    "lemma": "quis, quid",
+    "wortart": "pronomen",
+    "lemma_id": "L-quis",
+    "lektion": 2,
+    "band": 1,
+    "buchbedeutung": "was? / wer? / welcher, welche, welches?",
+    "bestimmung": "Interrogativpron. Nom. Sg. n.",
+    "im_stand": true
+   },
+   {
+    "form": "in",
+    "lemma": "in",
+    "wortart": "praeposition",
+    "lemma_id": "L-in",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "(m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (wo?)",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "libellō",
+    "lemma": "libellus",
+    "wortart": "substantiv",
+    "lemma_id": "L-libellus",
+    "lektion": 60,
+    "band": 3,
+    "buchbedeutung": "das Büchlein",
+    "bestimmung": "Abl. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "scrīptum esset",
+    "lemma": "scrībere",
+    "wortart": "verb",
+    "lemma_id": "L-scribere",
+    "lektion": 31,
+    "band": 2,
+    "buchbedeutung": "schreiben",
+    "bestimmung": "3. Sg. Konj. Plqpf. Pass.",
+    "im_stand": true
+   },
+   {
+    "form": "sed",
+    "lemma": "sed",
+    "wortart": "konjunktion",
+    "lemma_id": "L-sed",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "aber; sondern",
+    "bestimmung": "Konjunktion",
+    "im_stand": true
+   },
+   {
+    "form": "nēmō",
+    "lemma": "nēmō",
+    "wortart": "pronomen",
+    "lemma_id": "L-nemo",
+    "lektion": 21,
+    "band": 1,
+    "buchbedeutung": "niemand",
+    "bestimmung": "Nom. Sg.",
+    "im_stand": true
+   },
+   {
+    "form": "respondēre",
+    "lemma": "respondēre",
+    "wortart": "verb",
+    "lemma_id": "L-respondere",
+    "lektion": 3,
+    "band": 1,
+    "buchbedeutung": "antworten",
+    "bestimmung": "Inf. Präs.",
+    "im_stand": true
+   },
+   {
+    "form": "audēbat",
+    "lemma": "audēre",
+    "wortart": "verb",
+    "lemma_id": "L-audere",
+    "lektion": 60,
+    "band": 3,
+    "buchbedeutung": "wagen",
+    "bestimmung": "3. Sg. Impf. (Semideponens)",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 47,
+    "schritt": "G2 S",
+    "id": "G-B2-L47-G2S",
+    "titel": "Konjunktiv im Nebensatz: Indirekte Fragesätze",
+    "im_stand": true
+   },
+   {
+    "lektion": 47,
+    "schritt": "G1 S",
+    "id": "G-B2-L47-G1S",
+    "titel": "Pronomen: Interrogativpronomina",
+    "im_stand": true
+   },
+   {
+    "lektion": 45,
+    "schritt": "G2 S",
+    "id": "G-B2-L45-G2Sa",
+    "titel": "Verb: Konjunktiv Perfekt",
+    "im_stand": true
+   },
+   {
+    "lektion": 36,
+    "schritt": "G2 F",
+    "id": "G-B2-L36-G2F",
+    "titel": "Verb: Konjunktiv Plusquamperfekt (Aktiv; Sonderkonjugationen; Passiv)",
+    "im_stand": true
+   },
+   {
+    "lektion": 60,
+    "schritt": "G1 F",
+    "id": "G-B3-L60-G1F",
+    "titel": "Verb: Semideponentien",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "Semideponens audēre: Impf. audēbat ist regulär aktiv (nur das Perfekt ist deponential, ausus sum); im Buch L60 eingeführt. 'scrīptum esset' ist formal auch Konj. Plqpf. Pass. von scrībere (Bedeutung 'geschrieben worden war'); die Varianten 'stand/steht' sind sinngemäß.",
+  "varianten_zahl": 10560,
+  "aufwand": {
+   "bausteine": 7,
+   "alternativen": 29,
+   "makrozeilen": 0,
+   "musterzeilen": 2,
+   "handzeilen": 31,
+   "schaetzung_minuten": 15.4,
+   "obergrenze_ohne_entdoppelung": 10560,
+   "flache_folgen_intern": 2
+  },
+  "aenderung_v2": [
+   "Analyse: Semideponens korrigiert",
+   "Musterlösung: „geschrieben stehe“ → „geschrieben worden war“ (Vorzeitigkeit; ChatGPT-Leitlösung)"
+  ],
+  "zusatz_richtig": [
+   "Der Lehrer fragte die Jungen, was in dem kleinen Buch stand, aber keiner traute sich zu antworten."
+  ],
+  "chatgpt_hinweise": [
+   "1805: audēre IST Semideponens, audēbat ist aktives Imperfekt (Analyse korrigiert). „geschrieben stehe“ als Zustand möglich, zeigt Vorzeitigkeit nicht sicher; Leitlösung „… was in das Büchlein geschrieben worden war …“ (Musterlösung entsprechend, mit „in dem“, siehe aenderungen_v2.md)."
+  ]
+ },
+ {
+  "id": "S3-05",
+  "stufe": 3,
+  "lektion_stand": 60,
+  "latein": "Iuvenēs legendō librōs antīquōs multa dē vītā māiōrum discere possunt.",
+  "woerter_latein": 10,
+  "analyse": "Subjekt iuvenēs; Prädikat possunt (3. Pl. Präs.) mit Infinitiv discere; Objekt multa (Akk. Pl. n.) dē vītā māiōrum (dē + Abl., Gen. Pl. 'der Vorfahren'). Erweitertes Gerundium legendō (Abl. Sg., instrumental, Präsensstamm leg- von legere, nicht Perfektstamm lēg-) mit Akk.-Objekt librōs antīquōs: 'durch das Lesen alter Bücher'; māiōrum = Gen. Pl. 'der Vorfahren' (L30).",
+  "musterloesung": "Junge Männer können durch das Lesen alter Bücher viel über das Leben der Vorfahren lernen.",
+  "vorlage": {
+   "bausteine": {
+    "JM": [
+     "die jungen Männer",
+     "junge Männer"
+    ],
+    "G1": [
+     "durch das Lesen alter Bücher",
+     "durch das Lesen von alten Büchern",
+     "durch Lesen alter Bücher",
+     "beim Lesen alter Bücher",
+     "beim Lesen von alten Büchern"
+    ],
+    "VIEL": [
+     "viel über das Leben der Vorfahren",
+     "vieles über das Leben der Vorfahren",
+     "viel vom Leben der Vorfahren",
+     "viel über das Leben ihrer Vorfahren",
+     "viele Dinge über das Leben der Vorfahren"
+    ],
+    "NS": [
+     "indem sie alte Bücher lesen",
+     "dadurch dass sie alte Bücher lesen",
+     "wenn sie alte Bücher lesen"
+    ]
+   },
+   "muster": [
+    "{JM} können {G1} {VIEL} lernen",
+    "{JM} können {VIEL} {G1} lernen",
+    "{G1} können {JM} {VIEL} lernen",
+    "{VIEL} können {JM} {G1} lernen",
+    "{JM} können {VIEL} lernen , {NS}",
+    "{NS} , können {JM} {VIEL} lernen"
+   ]
+  },
+  "sperrliste": [
+   [
+    "können",
+    "konnten",
+    "könnten",
+    "kennen"
+   ],
+   [
+    "lernen",
+    "lehren",
+    "lernt"
+   ],
+   [
+    "lesen",
+    "lösen",
+    "liesen"
+   ],
+   [
+    "vorfahren",
+    "vorfahr"
+   ],
+   [
+    "männer",
+    "mann",
+    "manner"
+   ],
+   [
+    "alter",
+    "alte",
+    "alten",
+    "altes"
+   ],
+   [
+    "büchern",
+    "bücher",
+    "buchern"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Iuvenēs",
+    "lemma": "iuvenis",
+    "wortart": "substantiv",
+    "lemma_id": "L-iuvenis",
+    "lektion": 17,
+    "band": 1,
+    "buchbedeutung": "der junge Mann",
+    "bestimmung": "Nom. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "legendō",
+    "lemma": "legere",
+    "wortart": "verb",
+    "lemma_id": "L-legere",
+    "lektion": 31,
+    "band": 2,
+    "buchbedeutung": "lesen",
+    "bestimmung": "Gerundium Abl. Sg.",
+    "im_stand": true
+   },
+   {
+    "form": "librōs",
+    "lemma": "liber",
+    "wortart": "substantiv",
+    "lemma_id": "L-liber-1",
+    "lektion": 31,
+    "band": 2,
+    "buchbedeutung": "das Buch",
+    "bestimmung": "Akk. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "antīquōs",
+    "lemma": "antīquus",
+    "wortart": "adjektiv",
+    "lemma_id": "L-antiquus",
+    "lektion": 33,
+    "band": 2,
+    "buchbedeutung": "alt",
+    "bestimmung": "Akk. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "multa",
+    "lemma": "multī",
+    "wortart": "adjektiv",
+    "lemma_id": "L-multi",
+    "lektion": 11,
+    "band": 1,
+    "buchbedeutung": "viele",
+    "bestimmung": "Akk. Pl. n.",
+    "im_stand": true
+   },
+   {
+    "form": "dē",
+    "lemma": "dē",
+    "wortart": "praeposition",
+    "lemma_id": "L-de",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "von … herab; von, über; um/wegen",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "vītā",
+    "lemma": "vīta",
+    "wortart": "substantiv",
+    "lemma_id": "L-vita",
+    "lektion": 5,
+    "band": 1,
+    "buchbedeutung": "das Leben, die Lebensweise",
+    "bestimmung": "Abl. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "māiōrum",
+    "lemma": "māiōrēs",
+    "wortart": "substantiv",
+    "lemma_id": "L-maiores",
+    "lektion": 30,
+    "band": 2,
+    "buchbedeutung": "die Vorfahren",
+    "bestimmung": "Gen. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "discere",
+    "lemma": "discere",
+    "wortart": "verb",
+    "lemma_id": "L-discere",
+    "lektion": 31,
+    "band": 2,
+    "buchbedeutung": "lernen",
+    "bestimmung": "Inf. Präs.",
+    "im_stand": true
+   },
+   {
+    "form": "possunt",
+    "lemma": "posse",
+    "wortart": "verb",
+    "lemma_id": "L-posse",
+    "lektion": 6,
+    "band": 1,
+    "buchbedeutung": "können; vermögen",
+    "bestimmung": "3. Pl. Präs.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 55,
+    "schritt": "G1 F",
+    "id": "G-B3-L55-G1F",
+    "titel": "nd-Form: Gerundium",
+    "im_stand": true
+   },
+   {
+    "lektion": 55,
+    "schritt": "G1 S",
+    "id": "G-B3-L55-G1S",
+    "titel": "Verwendung des Gerundiums",
+    "im_stand": true
+   },
+   {
+    "lektion": 55,
+    "schritt": "G2 S",
+    "id": "G-B3-L55-G2S",
+    "titel": "nd-Form: Erweitertes Gerundium",
+    "im_stand": true
+   },
+   {
+    "lektion": 8,
+    "schritt": "G1 S",
+    "id": "G-B1-L08-G1S",
+    "titel": "Ablativ als Adverbiale",
+    "im_stand": true
+   },
+   {
+    "lektion": 6,
+    "schritt": "G2 F",
+    "id": "G-B1-L06-G2F",
+    "titel": "Verb: Sonderkonjugation des Verbs posse",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "Klassisch würde bei Abl. Gerundium + Objekt das Gerundivum bevorzugt (legendīs librīs antīquīs, erst L62); der Satz folgt der im Buch gelehrten 'erweiterten Gerundium'-Form (L55 G2). Grammatisch richtig, stilistisch weniger klassisch.",
+  "varianten_zahl": 260,
+  "aufwand": {
+   "bausteine": 4,
+   "alternativen": 15,
+   "makrozeilen": 0,
+   "musterzeilen": 6,
+   "handzeilen": 21,
+   "schaetzung_minuten": 11.3,
+   "obergrenze_ohne_entdoppelung": 260,
+   "flache_folgen_intern": 6
+  },
+  "aenderung_v2": [
+   "Latein, Analyse, Wortnachweis, Zweifel: lēgendō → legendō (3 Stellen), lēgendīs → legendīs (1)",
+   "Analyse: Präsensstamm leg-, māiōrum (L30) ergänzt"
+  ],
+  "zusatz_richtig": [
+   "Indem die jungen Männer alte Bücher lesen, können sie viel über das Leben ihrer Vorfahren lernen."
+  ],
+  "chatgpt_hinweise": [
+   "1805: zwingend lēgendō → legendō (Präsensstamm leg-, nicht Perfektstamm lēg-); instrumentaler Ablativ des Gerundiums darf librōs antīquōs als Akkusativobjekt haben; Gerundivum librīs antīquīs legendīs möglich, aber erst L62; māiōrum gemäß L30. Vgl. Bennett New Latin Grammar §338–339 und F8 L55 G2 S (Quellen von ChatGPT genannt)."
+  ]
+ },
+ {
+  "id": "S3-06",
+  "stufe": 3,
+  "lektion_stand": 60,
+  "latein": "Utinam fīlius meus nunc domī esset, nam eum semper dēsīderō.",
+  "woerter_latein": 10,
+  "analyse": "Unerfüllbarer Wunsch der Gegenwart (Optativ): utinam + Konjunktiv Imperfekt esset; Subjekt fīlius meus, nunc, domī (Lokativ). Begründung nam ...: Subjekt (ich) in dēsīderō (1. Sg. Präs.), Akk.-Objekt eum, semper.",
+  "musterloesung": "Wäre mein Sohn doch jetzt zu Hause! Ich vermisse ihn nämlich immer.",
+  "vorlage": {
+   "bausteine": {
+    "ACH": [
+     "ach"
+    ],
+    "PART": [
+     "doch",
+     "nur",
+     "doch nur",
+     "bloß",
+     "doch bloß"
+    ],
+    "FIL": [
+     "mein Sohn"
+    ],
+    "JETZT": [
+     "jetzt",
+     "nun"
+    ],
+    "DAHEIM": [
+     "zu Hause",
+     "daheim"
+    ],
+    "SEM": [
+     "immer",
+     "stets"
+    ]
+   },
+   "makros": {
+    "WISH": [
+     "{ACH?} wenn {FIL} {PART} <{JETZT} {DAHEIM}> wäre",
+     "{ACH?} wenn {PART} {FIL} <{JETZT} {DAHEIM}> wäre",
+     "{ACH?} wäre {FIL} {PART} <{JETZT} {DAHEIM}>"
+    ],
+    "CAUSE": [
+     "denn ich vermisse ihn {SEM}",
+     "denn ich sehne mich {SEM} nach ihm",
+     "denn {SEM} vermisse ich ihn",
+     "ich vermisse ihn nämlich {SEM}",
+     "ich sehne mich nämlich {SEM} nach ihm",
+     "denn {SEM} sehne ich mich nach ihm"
+    ]
+   },
+   "muster": [
+    "@WISH , @CAUSE"
+   ]
+  },
+  "sperrliste": [
+   [
+    "wäre",
+    "wären",
+    "ware",
+    "waren",
+    "wär"
+   ],
+   [
+    "ihn",
+    "ihm",
+    "ihnen"
+   ],
+   [
+    "vermisse",
+    "vermisst",
+    "vermissen"
+   ],
+   [
+    "sehne",
+    "sehnen",
+    "sehnt"
+   ],
+   [
+    "sohn",
+    "söhne"
+   ],
+   [
+    "immer",
+    "immer"
+   ],
+   [
+    "nämlich",
+    "nämlichen"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Utinam",
+    "lemma": "utinam",
+    "wortart": "partikel",
+    "lemma_id": "L-utinam",
+    "lektion": 56,
+    "band": 3,
+    "buchbedeutung": "(erfüllbar) hoffentlich, doch bitte;\n(unerfüllbar) wenn doch",
+    "bestimmung": "Wunschpartikel + Konj.",
+    "im_stand": true
+   },
+   {
+    "form": "fīlius",
+    "lemma": "fīlius",
+    "wortart": "substantiv",
+    "lemma_id": "L-filius",
+    "lektion": 5,
+    "band": 1,
+    "buchbedeutung": "der Sohn",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "meus",
+    "lemma": "meus",
+    "wortart": "pronomen",
+    "lemma_id": "L-meus",
+    "lektion": 20,
+    "band": 1,
+    "buchbedeutung": "mein",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "nunc",
+    "lemma": "nunc",
+    "wortart": "adverb",
+    "lemma_id": "L-nunc",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "nun, jetzt",
+    "bestimmung": "Adverb",
+    "im_stand": true
+   },
+   {
+    "form": "domī",
+    "lemma": "domī",
+    "wortart": "adverb",
+    "lemma_id": "L-domi",
+    "lektion": 10,
+    "band": 1,
+    "buchbedeutung": "daheim, zu Hause",
+    "bestimmung": "Lokativ",
+    "im_stand": true
+   },
+   {
+    "form": "esset",
+    "lemma": "esse",
+    "wortart": "verb",
+    "lemma_id": "L-esse",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "er/sie/es ist; es gibt/findet statt / sie sind; es gibt/findet statt / sein",
+    "bestimmung": "3. Sg. Konj. Impf.",
+    "im_stand": true
+   },
+   {
+    "form": "nam",
+    "lemma": "nam",
+    "wortart": "konjunktion",
+    "lemma_id": "L-nam",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "denn, nämlich",
+    "bestimmung": "Konjunktion",
+    "im_stand": true
+   },
+   {
+    "form": "eum",
+    "lemma": "is",
+    "wortart": "pronomen",
+    "lemma_id": "L-is",
+    "lektion": 10,
+    "band": 1,
+    "buchbedeutung": "dieser; der(jenige); er",
+    "bestimmung": "Akk. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "semper",
+    "lemma": "semper",
+    "wortart": "adverb",
+    "lemma_id": "L-semper",
+    "lektion": 3,
+    "band": 1,
+    "buchbedeutung": "immer",
+    "bestimmung": "Adverb",
+    "im_stand": true
+   },
+   {
+    "form": "dēsīderō",
+    "lemma": "dēsīderāre",
+    "wortart": "verb",
+    "lemma_id": "L-desiderare",
+    "lektion": 38,
+    "band": 2,
+    "buchbedeutung": "sich sehnen nach, vermissen; (m. Inf.) ersehnen (zu tun)",
+    "bestimmung": "1. Sg. Präs.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 56,
+    "schritt": "G1 S",
+    "id": "G-B3-L56-G1S",
+    "titel": "Konjunktiv im Hauptsatz: Unerfüllbarer Wunsch (Optativ)",
+    "im_stand": true
+   },
+   {
+    "lektion": 36,
+    "schritt": "G1 F",
+    "id": "G-B2-L36-G1F",
+    "titel": "Verb: Konjunktiv Imperfekt",
+    "im_stand": true
+   },
+   {
+    "lektion": 10,
+    "schritt": "G2 F",
+    "id": "G-B1-L10-G2F",
+    "titel": "Pronomen: Demonstrativpronomen is, ea, id",
+    "im_stand": true
+   },
+   {
+    "lektion": 20,
+    "schritt": "G1 F",
+    "id": "G-B1-L20-G1F",
+    "titel": "Pronomen: Possessivpronomen",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "Optativ der Gegenwart (utinam + Impf.) korrekt; 'domī' (Lokativ) laut Buch L10 eingeführt.",
+  "varianten_zahl": 2880,
+  "aufwand": {
+   "bausteine": 6,
+   "alternativen": 13,
+   "makrozeilen": 9,
+   "musterzeilen": 1,
+   "handzeilen": 23,
+   "schaetzung_minuten": 15.2,
+   "obergrenze_ohne_entdoppelung": 2880,
+   "flache_folgen_intern": 36
+  },
+  "aenderung_v2": [
+   "Musterlösung in zwei Sätze geteilt"
+  ],
+  "zusatz_richtig": [
+   "Ich wünschte, mein Sohn wäre jetzt hier zu Hause! Ich vermisse ihn nämlich ständig."
+  ],
+  "chatgpt_hinweise": [
+   "1805: Muster besser in zwei Sätzen (Musterlösung geteilt); utinam + Impf., domī Lokativ korrekt. Die Zusatzfassung enthält „hier“, das nicht im Latein steht; von ChatGPT so genannt."
+  ]
+ },
+ {
+  "id": "S3-07",
+  "stufe": 3,
+  "lektion_stand": 60,
+  "latein": "Senex quīdam, quī multōs annōs in vīcō habitābat, sē ā fīliō relictum esse querēbātur.",
+  "woerter_latein": 14,
+  "analyse": "Subjekt senex quīdam; eingeschobener Relativsatz quī ... habitābat (Subjekt quī, Akk. der Zeitdauer multōs annōs, in vīcō). Prädikat querēbātur (3. Sg. Impf., Deponens). AcI: sē (Subjektsakk., reflexiv) ... relictum esse (Inf. Perfekt Passiv, vorzeitig), Urheber ā fīliō.",
+  "musterloesung": "Ein gewisser alter Mann, der viele Jahre in der Gasse wohnte, beklagte sich, dass er von seinem Sohn verlassen worden sei.",
+  "vorlage": {
+   "bausteine": {
+    "SEN": [
+     "ein gewisser alter Mann",
+     "ein gewisser Greis",
+     "ein alter Mann",
+     "ein Greis",
+     "ein bestimmter alter Mann",
+     "ein bestimmter Greis"
+    ],
+    "JA": [
+     "viele Jahre",
+     "viele Jahre lang"
+    ],
+    "ORT": [
+     "in der Gasse",
+     "in einer Gasse",
+     "im Dorf",
+     "in einem Dorf",
+     "in dem Dorf"
+    ],
+    "KLAG": [
+     "beklagte sich",
+     "beklagte sich darüber",
+     "klagte",
+     "klagte darüber"
+    ],
+    "VON": [
+     "von seinem Sohn",
+     "vom Sohn",
+     "von dem Sohn"
+    ],
+    "PPW": [
+     "verlassen worden sei",
+     "verlassen worden wäre",
+     "verlassen worden ist",
+     "verlassen worden war",
+     "verlassen wurde",
+     "zurückgelassen worden sei",
+     "zurückgelassen worden wäre",
+     "zurückgelassen worden war",
+     "zurückgelassen wurde"
+    ],
+    "AUX": [
+     "sei",
+     "wäre",
+     "ist",
+     "war"
+    ],
+    "PPP": [
+     "verlassen worden",
+     "zurückgelassen worden"
+    ]
+   },
+   "muster": [
+    "{SEN} , der <{JA} {ORT}> wohnte , {KLAG} , dass er {VON} {PPW}",
+    "{SEN} , der <{JA} {ORT}> wohnte , {KLAG} , er {AUX} {VON} {PPP}"
+   ]
+  },
+  "sperrliste": [
+   [
+    "wohnte",
+    "wohnten",
+    "wohnt"
+   ],
+   [
+    "klagte",
+    "klagten",
+    "klagt"
+   ],
+   [
+    "verlassen",
+    "verlassene"
+   ],
+   [
+    "worden",
+    "wurden"
+   ],
+   [
+    "wurde",
+    "wurden",
+    "würde"
+   ],
+   [
+    "sei",
+    "seid",
+    "sein"
+   ],
+   [
+    "wäre",
+    "wären",
+    "ware",
+    "waren"
+   ],
+   [
+    "greis",
+    "greise",
+    "greisen"
+   ],
+   [
+    "zurückgelassen",
+    "zurückgelassene"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Senex",
+    "lemma": "senex",
+    "wortart": "substantiv",
+    "lemma_id": "L-senex",
+    "lektion": 7,
+    "band": 1,
+    "buchbedeutung": "der alte Mann, der Greis",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "quīdam",
+    "lemma": "quīdam",
+    "wortart": "pronomen",
+    "lemma_id": "L-quidam",
+    "lektion": 60,
+    "band": 3,
+    "buchbedeutung": "ein gewisser, Pl. einige; (abschwächend) eine Art von, (verstärkend) geradezu",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "quī",
+    "lemma": "quī",
+    "wortart": "pronomen",
+    "lemma_id": "L-qui",
+    "lektion": 12,
+    "band": 1,
+    "buchbedeutung": "der, die, das; welcher, welche, welches",
+    "bestimmung": "Relativpron. Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "multōs",
+    "lemma": "multī",
+    "wortart": "adjektiv",
+    "lemma_id": "L-multi",
+    "lektion": 11,
+    "band": 1,
+    "buchbedeutung": "viele",
+    "bestimmung": "Akk. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "annōs",
+    "lemma": "annus",
+    "wortart": "substantiv",
+    "lemma_id": "L-annus",
+    "lektion": 19,
+    "band": 1,
+    "buchbedeutung": "das Jahr",
+    "bestimmung": "Akk. Pl. m. (zeitl. Ausdehnung)",
+    "im_stand": true
+   },
+   {
+    "form": "in",
+    "lemma": "in",
+    "wortart": "praeposition",
+    "lemma_id": "L-in",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "(m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (wo?)",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "vīcō",
+    "lemma": "vīcus",
+    "wortart": "substantiv",
+    "lemma_id": "L-vicus",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "die Gasse; das Dorf",
+    "bestimmung": "Abl. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "habitābat",
+    "lemma": "habitāre",
+    "wortart": "verb",
+    "lemma_id": "L-habitare",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "wohnen, bewohnen",
+    "bestimmung": "3. Sg. Impf.",
+    "im_stand": true
+   },
+   {
+    "form": "sē",
+    "lemma": "sē",
+    "wortart": "pronomen",
+    "lemma_id": "L-se",
+    "lektion": 8,
+    "band": 1,
+    "buchbedeutung": "sich (Akk.)",
+    "bestimmung": "Akk. (reflexiv, Subjektsakk. im AcI)",
+    "im_stand": true
+   },
+   {
+    "form": "ā",
+    "lemma": "ā/ab",
+    "wortart": "praeposition",
+    "lemma_id": "L-a-ab",
+    "lektion": 10,
+    "band": 1,
+    "buchbedeutung": "von, von … her, von … weg",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "fīliō",
+    "lemma": "fīlius",
+    "wortart": "substantiv",
+    "lemma_id": "L-filius",
+    "lektion": 5,
+    "band": 1,
+    "buchbedeutung": "der Sohn",
+    "bestimmung": "Abl. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "relictum esse",
+    "lemma": "relinquere",
+    "wortart": "verb",
+    "lemma_id": "L-relinquere",
+    "lektion": 6,
+    "band": 1,
+    "buchbedeutung": "verlassen, zurücklassen",
+    "bestimmung": "Inf. Perf. Pass.",
+    "im_stand": true
+   },
+   {
+    "form": "querēbātur",
+    "lemma": "querī",
+    "wortart": "verb",
+    "lemma_id": "L-queri",
+    "lektion": 59,
+    "band": 3,
+    "buchbedeutung": "klagen (über), sich beklagen",
+    "bestimmung": "3. Sg. Impf. (Deponens)",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 60,
+    "schritt": "G2 S",
+    "id": "G-B3-L60-G2S",
+    "titel": "Pronomen: Indefinitpronomen quīdam, quaedam, quoddam",
+    "im_stand": true
+   },
+   {
+    "lektion": 58,
+    "schritt": "G1 F",
+    "id": "G-B3-L58-G1F",
+    "titel": "Verb: Deponentien der a-/e-Konjugation (Tempora mit dem Präsensstamm)",
+    "im_stand": true
+   },
+   {
+    "lektion": 12,
+    "schritt": "G1 S",
+    "id": "G-B1-L12-G1S",
+    "titel": "Relativsätze",
+    "im_stand": true
+   },
+   {
+    "lektion": 18,
+    "schritt": "G2 S",
+    "id": "G-B1-L18-G2S",
+    "titel": "Akkusativ der zeitlichen Ausdehnung",
+    "im_stand": true
+   },
+   {
+    "lektion": 31,
+    "schritt": "G1 S",
+    "id": "G-B2-L31-G1S",
+    "titel": "Der Infinitiv Passiv im AcI",
+    "im_stand": true
+   },
+   {
+    "lektion": 20,
+    "schritt": "G3 S",
+    "id": "G-B1-L20-G3S",
+    "titel": "Reflexivität im AcI",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "Wortstellung: quīdam hinter senex und eingeschobener Relativsatz vor dem AcI sind klassisch möglich, aber komplex; querī + AcI ist belegt.",
+  "varianten_zahl": 24480,
+  "aufwand": {
+   "bausteine": 8,
+   "alternativen": 35,
+   "makrozeilen": 0,
+   "musterzeilen": 2,
+   "handzeilen": 37,
+   "schaetzung_minuten": 17.9,
+   "obergrenze_ohne_entdoppelung": 24480,
+   "flache_folgen_intern": 4
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Ein gewisser alter Mann, der schon viele Jahre im Dorf lebte, klagte, sein Sohn habe ihn verlassen."
+  ],
+  "chatgpt_hinweise": [
+   "1805: Zeitdauer Akk., querēbātur Deponens, sē verweist auf senex. 1806: Aktivlösung mit Sohn als Handelndem akzeptieren, vertauschte Rollen zurückweisen."
+  ]
+ },
+ {
+  "id": "S3-08",
+  "stufe": 3,
+  "lektion_stand": 60,
+  "latein": "Cōnsul timēbat, nē hostēs urbem ante lūcem expūgnārent, itaque mīlitēs mūrōs custōdīre iūssit.",
+  "woerter_latein": 13,
+  "analyse": "Satz 1: Subjekt cōnsul, Prädikat timēbat (Impf.); Objektsatz nē ... expūgnārent (nē nach Verb des Fürchtens = 'dass'; Konjunktiv Impf., gleichzeitig/nachzeitig im Nebentempus), Subjekt hostēs, Objekt urbem, ante lūcem. Satz 2: itaque (daher); iūssit (3. Sg. Perf.) mit AcI mīlitēs ... custōdīre (Subjektsakk. mīlitēs, Objekt mūrōs).",
+  "musterloesung": "Der Konsul fürchtete, dass die Feinde die Stadt vor Tagesanbruch erobern würden, und befahl daher den Soldaten, die Mauern zu bewachen.",
+  "vorlage": {
+   "bausteine": {
+    "CONS": [
+     "der Konsul",
+     "ein Konsul"
+    ],
+    "FUE": [
+     "fürchtete",
+     "fürchtete sich davor",
+     "hatte Angst"
+    ],
+    "FEI": [
+     "die Feinde",
+     "Feinde"
+    ],
+    "ST": [
+     "die Stadt",
+     "die Hauptstadt",
+     "die Großstadt"
+    ],
+    "TAG": [
+     "vor Tagesanbruch",
+     "vor Anbruch des Tages",
+     "vor dem Tageslicht",
+     "vor Tageslicht",
+     "vor dem Morgengrauen",
+     "vor Morgengrauen"
+    ],
+    "KON": [
+     "erobern würden",
+     "erobern könnten",
+     "eroberten"
+    ],
+    "ITA": [
+     "daher",
+     "deshalb",
+     "deswegen",
+     "darum"
+    ],
+    "ER": [
+     "er",
+     "der Konsul"
+    ],
+    "SOLD": [
+     "den Soldaten",
+     "seinen Soldaten"
+    ],
+    "SOLN": [
+     "die Soldaten",
+     "seine Soldaten"
+    ],
+    "MAU": [
+     "die Mauern",
+     "die Stadtmauern"
+    ],
+    "BEW": [
+     "zu bewachen",
+     "zu behüten"
+    ],
+    "BEWK": [
+     "bewachen sollten",
+     "bewachen sollen",
+     "behüten sollten"
+    ]
+   },
+   "makros": {
+    "A": [
+     "{CONS} {FUE} , dass {FEI} <{ST} {TAG}> {KON}"
+    ],
+    "B1": [
+     "{ITA} befahl {ER} {SOLD} , {MAU} {BEW}",
+     "{ER} befahl {ITA} {SOLD} , {MAU} {BEW}",
+     "{ER} befahl {SOLD} {ITA} , {MAU} {BEW}",
+     "{ITA} hat {ER} {SOLD} befohlen , {MAU} {BEW}",
+     "{ER} hat {ITA} {SOLD} befohlen , {MAU} {BEW}",
+     "{ER} hat {SOLD} {ITA} befohlen , {MAU} {BEW}"
+    ],
+    "B2": [
+     "{ITA} befahl {ER} , dass {SOLN} {MAU} {BEWK}",
+     "{ER} befahl {ITA} , dass {SOLN} {MAU} {BEWK}",
+     "{ITA} hat {ER} befohlen , dass {SOLN} {MAU} {BEWK}",
+     "{ER} hat {ITA} befohlen , dass {SOLN} {MAU} {BEWK}"
+    ],
+    "B3": [
+     "und befahl {ITA} {SOLD} , {MAU} {BEW}",
+     "und befahl {SOLD} {ITA} , {MAU} {BEW}",
+     "und hat {ITA} {SOLD} befohlen , {MAU} {BEW}",
+     "und hat {SOLD} {ITA} befohlen , {MAU} {BEW}"
+    ]
+   },
+   "muster": [
+    "@A , @B1",
+    "@A , @B2",
+    "@A , @B3"
+   ]
+  },
+  "sperrliste": [
+   [
+    "fürchtete",
+    "fürchteten",
+    "fürchte"
+   ],
+   [
+    "erobern",
+    "erobert",
+    "erobere"
+   ],
+   [
+    "würden",
+    "wurden",
+    "wurde",
+    "würde"
+   ],
+   [
+    "könnten",
+    "konnten",
+    "können"
+   ],
+   [
+    "eroberten",
+    "erobert",
+    "eroberte"
+   ],
+   [
+    "befahl",
+    "befohlen",
+    "befehle",
+    "befahlen"
+   ],
+   [
+    "soldaten",
+    "soldat"
+   ],
+   [
+    "mauern",
+    "mauer",
+    "mauren"
+   ],
+   [
+    "bewachen",
+    "bewacht",
+    "bewachte"
+   ],
+   [
+    "sollten",
+    "sollen",
+    "sollte"
+   ],
+   [
+    "behüten",
+    "behütet"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Cōnsul",
+    "lemma": "cōnsul",
+    "wortart": "substantiv",
+    "lemma_id": "L-consul",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "der Konsul",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "timēbat",
+    "lemma": "timēre",
+    "wortart": "verb",
+    "lemma_id": "L-timere",
+    "lektion": 4,
+    "band": 1,
+    "buchbedeutung": "fürchten, sich fürchten; Angst haben",
+    "bestimmung": "3. Sg. Impf.",
+    "im_stand": true
+   },
+   {
+    "form": "nē",
+    "lemma": "nē",
+    "wortart": "subjunktion",
+    "lemma_id": "L-ne-2",
+    "lektion": 38,
+    "band": 2,
+    "buchbedeutung": "dass nicht; damit nicht, um nicht ... zu; (nach Ausdrücken des Fürchtens und Hinderns) dass",
+    "bestimmung": "Subjunktion (Fürchten) + Konj.",
+    "im_stand": true
+   },
+   {
+    "form": "hostēs",
+    "lemma": "hostis",
+    "wortart": "substantiv",
+    "lemma_id": "L-hostis",
+    "lektion": 26,
+    "band": 2,
+    "buchbedeutung": "der (Landes-)Feind, die (Landes-)Feindin",
+    "bestimmung": "Nom. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "urbem",
+    "lemma": "urbs",
+    "wortart": "substantiv",
+    "lemma_id": "L-urbs",
+    "lektion": 13,
+    "band": 1,
+    "buchbedeutung": "die Stadt, die Großstadt; die Hauptstadt",
+    "bestimmung": "Akk. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "ante",
+    "lemma": "ante",
+    "wortart": "praeposition",
+    "lemma_id": "L-ante",
+    "lektion": 22,
+    "band": 1,
+    "buchbedeutung": "vor",
+    "bestimmung": "Präp. + Akk.",
+    "im_stand": true
+   },
+   {
+    "form": "lūcem",
+    "lemma": "lūx",
+    "wortart": "substantiv",
+    "lemma_id": "L-lux",
+    "lektion": 19,
+    "band": 1,
+    "buchbedeutung": "das Licht, das Tageslicht",
+    "bestimmung": "Akk. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "expūgnārent",
+    "lemma": "expūgnāre",
+    "wortart": "verb",
+    "lemma_id": "L-expugnare",
+    "lektion": 59,
+    "band": 3,
+    "buchbedeutung": "erobern",
+    "bestimmung": "3. Pl. Konj. Impf.",
+    "im_stand": true
+   },
+   {
+    "form": "itaque",
+    "lemma": "itaque",
+    "wortart": "adverb",
+    "lemma_id": "L-itaque",
+    "lektion": 10,
+    "band": 1,
+    "buchbedeutung": "daher, deshalb",
+    "bestimmung": "Adverb",
+    "im_stand": true
+   },
+   {
+    "form": "mīlitēs",
+    "lemma": "mīles",
+    "wortart": "substantiv",
+    "lemma_id": "L-miles",
+    "lektion": 26,
+    "band": 2,
+    "buchbedeutung": "der Soldat",
+    "bestimmung": "Akk. Pl. m. (Subjektsakk.)",
+    "im_stand": true
+   },
+   {
+    "form": "mūrōs",
+    "lemma": "mūrus",
+    "wortart": "substantiv",
+    "lemma_id": "L-murus",
+    "lektion": 24,
+    "band": 1,
+    "buchbedeutung": "die Mauer",
+    "bestimmung": "Akk. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "custōdīre",
+    "lemma": "custōdīre",
+    "wortart": "verb",
+    "lemma_id": "L-custodire",
+    "lektion": 18,
+    "band": 1,
+    "buchbedeutung": "bewachen, behüten",
+    "bestimmung": "Inf. Präs.",
+    "im_stand": true
+   },
+   {
+    "form": "iūssit",
+    "lemma": "iubēre",
+    "wortart": "verb",
+    "lemma_id": "L-iubere",
+    "lektion": 17,
+    "band": 1,
+    "buchbedeutung": "befehlen, anordnen",
+    "bestimmung": "3. Sg. Perf. Akt.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 38,
+    "schritt": "G2 S",
+    "id": "G-B2-L38-G2S",
+    "titel": "Konjunktiv im Nebensatz: Nebensätze mit nē nach Ausdrücken des Fürchtens und Hinderns",
+    "im_stand": true
+   },
+   {
+    "lektion": 36,
+    "schritt": "G1 F",
+    "id": "G-B2-L36-G1F",
+    "titel": "Verb: Konjunktiv Imperfekt",
+    "im_stand": true
+   },
+   {
+    "lektion": 17,
+    "schritt": "G1 S",
+    "id": "G-B1-L17-G1S",
+    "titel": "Accusativus cum Infinitivo (AcI) mit Zeitverhältnis im AcI: Gleichzeitigkeit",
+    "im_stand": true
+   },
+   {
+    "lektion": 16,
+    "schritt": "G1 F",
+    "id": "G-B1-L16-G1F",
+    "titel": "Verb: Imperfekt (a-/e-/i-/kons. Konjugation)",
+    "im_stand": true
+   },
+   {
+    "lektion": 45,
+    "schritt": "G2 S",
+    "id": "G-B2-L45-G2Sa",
+    "titel": "Verb: Konjunktiv Perfekt",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "Nach Verben des Fürchtens ist nē = 'dass' (positiver Inhalt gefürchtet). Alles Übrige sicher.",
+  "varianten_zahl": 1161216,
+  "aufwand": {
+   "bausteine": 13,
+   "alternativen": 36,
+   "makrozeilen": 15,
+   "musterzeilen": 3,
+   "handzeilen": 54,
+   "schaetzung_minuten": 32.8,
+   "obergrenze_ohne_entdoppelung": 1161216,
+   "flache_folgen_intern": 28
+  },
+  "aenderung_v2": [
+   "Latein, Analyse, Wortnachweis: iussit → iūssit (3 Stellen); Bestand W-B1-L17-12 „iubēre, iubeō, iūssī“ schreibt iūssī, W-B2-L34-04 „iūssī, iussum“"
+  ],
+  "zusatz_richtig": [
+   "Der Konsul befürchtete, die Feinde könnten die Stadt vor Tagesanbruch erobern. Deshalb gab er den Soldaten den Befehl, die Mauern zu bewachen."
+  ],
+  "chatgpt_hinweise": [
+   "1805: iussit → iūssit nach Bestand (iūssī in W-B1-L17-12; ChatGPT nennt W-B1-L17-18, das ist iuvenis). nē hier positiv; 1806: ein zusätzliches „nicht“ muss auffallen."
+  ]
+ },
+ {
+  "id": "S3-09",
+  "stufe": 3,
+  "lektion_stand": 60,
+  "latein": "Dux sciēbat hostēs mox ad castra ventūrōs esse, itaque quiēscere nōlēbat.",
+  "woerter_latein": 11,
+  "analyse": "Satz 1: Subjekt dux, Prädikat sciēbat (Impf.); AcI: Subjektsakkusativ hostēs, Infinitiv Futur Aktiv ventūrōs esse (Nachzeitigkeit), mox, ad castra. Satz 2: itaque (daher), Prädikat nōlēbat (Impf. von nōlle) mit Infinitiv quiēscere; Subjekt dux (nicht wiederholt).",
+  "musterloesung": "Der Anführer wusste, dass die Feinde bald zum Lager kommen würden, und wollte daher nicht ruhen.",
+  "vorlage": {
+   "bausteine": {
+    "DUX": [
+     "der Anführer",
+     "ein Anführer",
+     "die Anführerin",
+     "eine Anführerin"
+    ],
+    "ER": [
+     "er",
+     "er",
+     "sie",
+     "sie"
+    ],
+    "FEI": [
+     "die Feinde",
+     "Feinde"
+    ],
+    "MOX": [
+     "bald"
+    ],
+    "ZUM": [
+     "zum Lager",
+     "zu dem Lager",
+     "ins Lager",
+     "in das Lager",
+     "zum Kriegslager",
+     "ins Kriegslager"
+    ],
+    "KOM": [
+     "kommen würden",
+     "kommen werden",
+     "kämen"
+    ],
+    "ITA": [
+     "daher",
+     "deshalb",
+     "deswegen",
+     "darum"
+    ],
+    "NRUH": [
+     "nicht ruhen",
+     "nicht ausruhen",
+     "sich nicht ausruhen"
+    ]
+   },
+   "kopplung": {
+    "G": [
+     "DUX",
+     "ER"
+    ]
+   },
+   "makros": {
+    "PRE": [
+     "{DUX} wusste , dass {FEI} <{MOX} {ZUM}> {KOM}",
+     "{DUX} wusste , {FEI} würden <{MOX} {ZUM}> kommen",
+     "{DUX} wusste , {FEI} werden <{MOX} {ZUM}> kommen",
+     "{DUX} wusste , {FEI} kämen <{MOX} {ZUM}>"
+    ]
+   },
+   "muster": [
+    "@PRE , {ITA} wollte {ER} {NRUH}",
+    "@PRE , {ER} wollte {ITA} {NRUH}",
+    "@PRE , und wollte {ITA} {NRUH}"
+   ]
+  },
+  "sperrliste": [
+   [
+    "wusste",
+    "wussten",
+    "wüsste"
+   ],
+   [
+    "kommen",
+    "kamen",
+    "kämen",
+    "kommt"
+   ],
+   [
+    "würden",
+    "wurden",
+    "werden",
+    "wurde"
+   ],
+   [
+    "kämen",
+    "kamen"
+   ],
+   [
+    "lager",
+    "lagen",
+    "lagern"
+   ],
+   [
+    "ruhen",
+    "ruhe",
+    "ruht"
+   ],
+   [
+    "ausruhen",
+    "ausruhe"
+   ],
+   [
+    "wollte",
+    "wollten",
+    "wolle"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Dux",
+    "lemma": "dux",
+    "wortart": "substantiv",
+    "lemma_id": "L-dux",
+    "lektion": 28,
+    "band": 2,
+    "buchbedeutung": "der Anführer/die Anführerin",
+    "bestimmung": "Nom. Sg. m./f.",
+    "im_stand": true
+   },
+   {
+    "form": "sciēbat",
+    "lemma": "scīre",
+    "wortart": "verb",
+    "lemma_id": "L-scire",
+    "lektion": 12,
+    "band": 1,
+    "buchbedeutung": "wissen, kennen",
+    "bestimmung": "3. Sg. Impf.",
+    "im_stand": true
+   },
+   {
+    "form": "hostēs",
+    "lemma": "hostis",
+    "wortart": "substantiv",
+    "lemma_id": "L-hostis",
+    "lektion": 26,
+    "band": 2,
+    "buchbedeutung": "der (Landes-)Feind, die (Landes-)Feindin",
+    "bestimmung": "Akk. Pl. m. (Subjektsakk.)",
+    "im_stand": true
+   },
+   {
+    "form": "mox",
+    "lemma": "mox",
+    "wortart": "adverb",
+    "lemma_id": "L-mox",
+    "lektion": 23,
+    "band": 1,
+    "buchbedeutung": "bald; dann",
+    "bestimmung": "Adverb",
+    "im_stand": true
+   },
+   {
+    "form": "ad",
+    "lemma": "ad",
+    "wortart": "praeposition",
+    "lemma_id": "L-ad",
+    "lektion": 9,
+    "band": 1,
+    "buchbedeutung": "zu (… hin); bei, an",
+    "bestimmung": "Präp. + Akk.",
+    "im_stand": true
+   },
+   {
+    "form": "castra",
+    "lemma": "castra",
+    "wortart": "substantiv",
+    "lemma_id": "L-castra",
+    "lektion": 28,
+    "band": 2,
+    "buchbedeutung": "das Lager, das Kriegslager",
+    "bestimmung": "Akk. Pl. n.",
+    "im_stand": true
+   },
+   {
+    "form": "ventūrōs esse",
+    "lemma": "venīre",
+    "wortart": "verb",
+    "lemma_id": "L-venire",
+    "lektion": 2,
+    "band": 1,
+    "buchbedeutung": "kommen",
+    "bestimmung": "Inf. Futur Akt. (PFA + esse)",
+    "im_stand": true
+   },
+   {
+    "form": "itaque",
+    "lemma": "itaque",
+    "wortart": "adverb",
+    "lemma_id": "L-itaque",
+    "lektion": 10,
+    "band": 1,
+    "buchbedeutung": "daher, deshalb",
+    "bestimmung": "Adverb",
+    "im_stand": true
+   },
+   {
+    "form": "quiēscere",
+    "lemma": "quiēscere",
+    "wortart": "verb",
+    "lemma_id": "L-quiescere",
+    "lektion": 37,
+    "band": 2,
+    "buchbedeutung": "ruhen, sich ausruhen",
+    "bestimmung": "Inf. Präs.",
+    "im_stand": true
+   },
+   {
+    "form": "nōlēbat",
+    "lemma": "nōlle",
+    "wortart": "verb",
+    "lemma_id": "L-nolle",
+    "lektion": 14,
+    "band": 1,
+    "buchbedeutung": "nicht wollen",
+    "bestimmung": "3. Sg. Impf.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 54,
+    "schritt": "G1 F",
+    "id": "G-B3-L54-G1F",
+    "titel": "Verb: Infinitiv Futur Aktiv",
+    "im_stand": true
+   },
+   {
+    "lektion": 54,
+    "schritt": "G1 S",
+    "id": "G-B3-L54-G1S",
+    "titel": "Zeitverhältnis im AcI: Nachzeitigkeit",
+    "im_stand": true
+   },
+   {
+    "lektion": 53,
+    "schritt": "G S/F",
+    "id": "G-B3-L53-GS-F",
+    "titel": "Partizip Futur Aktiv (Partizip der Nachzeitigkeit) / Bildung des PFA",
+    "im_stand": true
+   },
+   {
+    "lektion": 16,
+    "schritt": "G2 F",
+    "id": "G-B1-L16-G2F",
+    "titel": "Verb: Sonderkonjugation der Verben esse, posse, velle, nōlle und mālle (Imperfekt)",
+    "im_stand": true
+   },
+   {
+    "lektion": 17,
+    "schritt": "G1 S",
+    "id": "G-B1-L17-G1S",
+    "titel": "Accusativus cum Infinitivo (AcI) mit Zeitverhältnis im AcI: Gleichzeitigkeit",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "",
+  "varianten_zahl": 20736,
+  "aufwand": {
+   "bausteine": 8,
+   "alternativen": 27,
+   "makrozeilen": 4,
+   "musterzeilen": 3,
+   "handzeilen": 34,
+   "schaetzung_minuten": 18.9,
+   "obergrenze_ohne_entdoppelung": 20736,
+   "flache_folgen_intern": 24
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Der Heerführer wusste, dass die Feinde bald beim Lager eintreffen würden. Darum wollte er sich nicht ausruhen."
+  ],
+  "chatgpt_hinweise": [
+   "1805: ventūrōs bezieht sich auf hostēs; ad castra nicht zwingend „ins Lager“. 1806: DUX/ER wie vorgesehen koppeln, bei „Anführerin … er“ prüfen."
+  ]
+ },
+ {
+  "id": "S3-10",
+  "stufe": 3,
+  "lektion_stand": 60,
+  "latein": "Rēgīnā prō captīvīs ōrante rēx, quamquam īrātus erat, eōs līberāre dēcrēvit.",
+  "woerter_latein": 11,
+  "analyse": "Ablativus absolutus Rēgīnā ... ōrante (Subjekt rēgīnā, PPA ōrante; gleichzeitig) mit prō captīvīs. Hauptsatz: Subjekt rēx, Prädikat dēcrēvit (3. Sg. Perf., Infinitiv-Objekt eōs līberāre); eingeschobener Konzessivsatz quamquam īrātus erat (Indikativ); eōs Akk.-Objekt des Infinitivs.",
+  "musterloesung": "Während die Königin für die Gefangenen bat, beschloss der König, obwohl er zornig war, sie zu befreien.",
+  "vorlage": {
+   "bausteine": {
+    "KOE": [
+     "der König",
+     "ein König"
+    ],
+    "WA": [
+     "während",
+     "als",
+     "weil",
+     "da"
+    ],
+    "BAT": [
+     "bat",
+     "betete"
+    ],
+    "GEF": [
+     "für die Gefangenen"
+    ],
+    "BS": [
+     "beschloss",
+     "entschied"
+    ],
+    "BSP": [
+     "beschlossen",
+     "entschieden"
+    ],
+    "FREI": [
+     "sie zu befreien",
+     "sie freizulassen"
+    ],
+    "OBW": [
+     "obwohl",
+     "obgleich",
+     "obschon"
+    ],
+    "ZORN": [
+     "zornig",
+     "erzürnt"
+    ],
+    "PRP": [
+     "auf die Bitte der Königin für die Gefangenen",
+     "auf die Bitten der Königin für die Gefangenen",
+     "auf Bitten der Königin für die Gefangenen"
+    ],
+    "HIN": [
+     "hin"
+    ]
+   },
+   "makros": {
+    "NS": [
+     "{WA} die Königin {GEF} {BAT}"
+    ],
+    "CONC": [
+     "{OBW} er {ZORN} war"
+    ],
+    "MV1": [
+     "{BS} {KOE} , @CONC , {FREI}",
+     "{BS} {KOE} {FREI} , @CONC",
+     "hat {KOE} , @CONC , {BSP} , {FREI}",
+     "hat {KOE} {BSP} , {FREI} , @CONC"
+    ],
+    "MV2": [
+     "{KOE} {BS} , @CONC , {FREI}",
+     "{KOE} {BS} {FREI} , @CONC",
+     "{KOE} hat , @CONC , {BSP} , {FREI}",
+     "{KOE} hat {BSP} , {FREI} , @CONC"
+    ]
+   },
+   "muster": [
+    "@NS , @MV1",
+    "{PRP} {HIN?} @MV1",
+    "die Königin {BAT} {GEF} und @MV2",
+    "@MV2 , @NS"
+   ]
+  },
+  "sperrliste": [
+   [
+    "bat",
+    "bitte",
+    "bitten",
+    "bot"
+   ],
+   [
+    "betete",
+    "beteten"
+   ],
+   [
+    "beschloss",
+    "beschlossen",
+    "beschließen"
+   ],
+   [
+    "entschied",
+    "entschieden"
+   ],
+   [
+    "sie",
+    "ihr",
+    "ihn",
+    "es"
+   ],
+   [
+    "zornig",
+    "zornige"
+   ],
+   [
+    "erzürnt",
+    "erzürnte"
+   ],
+   [
+    "befreien",
+    "befreit",
+    "befreiten"
+   ],
+   [
+    "königin",
+    "könig",
+    "königen"
+   ],
+   [
+    "gefangenen",
+    "gefangene",
+    "gefangener"
+   ],
+   [
+    "freizulassen",
+    "freizulassen"
+   ]
+  ],
+  "wortnachweis": [
+   {
+    "form": "Rēgīnā",
+    "lemma": "rēgīna",
+    "wortart": "substantiv",
+    "lemma_id": "L-regina",
+    "lektion": 43,
+    "band": 2,
+    "buchbedeutung": "die Königin",
+    "bestimmung": "Abl. Sg. f. (Abl. abs.)",
+    "im_stand": true
+   },
+   {
+    "form": "prō",
+    "lemma": "prō",
+    "wortart": "praeposition",
+    "lemma_id": "L-pro",
+    "lektion": 32,
+    "band": 2,
+    "buchbedeutung": "vor; für; statt, an Stelle von",
+    "bestimmung": "Präp. + Abl.",
+    "im_stand": true
+   },
+   {
+    "form": "captīvīs",
+    "lemma": "captīvus",
+    "wortart": "substantiv",
+    "lemma_id": "L-captivus",
+    "lektion": 59,
+    "band": 3,
+    "buchbedeutung": "gefangen; Subst. der/die Gefangene",
+    "bestimmung": "Abl. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "ōrante",
+    "lemma": "ōrāre",
+    "wortart": "verb",
+    "lemma_id": "L-orare",
+    "lektion": 26,
+    "band": 2,
+    "buchbedeutung": "beten (zu), bitten",
+    "bestimmung": "PPA Abl. Sg. f.",
+    "im_stand": true
+   },
+   {
+    "form": "rēx",
+    "lemma": "rēx",
+    "wortart": "substantiv",
+    "lemma_id": "L-rex",
+    "lektion": 17,
+    "band": 1,
+    "buchbedeutung": "der König",
+    "bestimmung": "Nom. Sg. m.",
+    "im_stand": true
+   },
+   {
+    "form": "quamquam",
+    "lemma": "quamquam",
+    "wortart": "subjunktion",
+    "lemma_id": "L-quamquam",
+    "lektion": 24,
+    "band": 1,
+    "buchbedeutung": "obwohl",
+    "bestimmung": "Subjunktion (konzessiv, Ind.)",
+    "im_stand": true
+   },
+   {
+    "form": "īrātus",
+    "lemma": "īrātus",
+    "wortart": "adjektiv",
+    "lemma_id": "L-iratus",
+    "lektion": 36,
+    "band": 2,
+    "buchbedeutung": "zornig, erzürnt",
+    "bestimmung": "Nom. Sg. m. (Prädikatsnomen)",
+    "im_stand": true
+   },
+   {
+    "form": "erat",
+    "lemma": "esse",
+    "wortart": "verb",
+    "lemma_id": "L-esse",
+    "lektion": 1,
+    "band": 1,
+    "buchbedeutung": "er/sie/es ist; es gibt/findet statt / sie sind; es gibt/findet statt / sein",
+    "bestimmung": "3. Sg. Impf.",
+    "im_stand": true
+   },
+   {
+    "form": "eōs",
+    "lemma": "is",
+    "wortart": "pronomen",
+    "lemma_id": "L-is",
+    "lektion": 10,
+    "band": 1,
+    "buchbedeutung": "dieser; der(jenige); er",
+    "bestimmung": "Akk. Pl. m.",
+    "im_stand": true
+   },
+   {
+    "form": "līberāre",
+    "lemma": "līberāre",
+    "wortart": "verb",
+    "lemma_id": "L-liberare",
+    "lektion": 8,
+    "band": 1,
+    "buchbedeutung": "befreien",
+    "bestimmung": "Inf. Präs.",
+    "im_stand": true
+   },
+   {
+    "form": "dēcrēvit",
+    "lemma": "dēcernere",
+    "wortart": "verb",
+    "lemma_id": "L-decernere",
+    "lektion": 38,
+    "band": 2,
+    "buchbedeutung": "beschließen, entscheiden",
+    "bestimmung": "3. Sg. Perf. Akt.",
+    "im_stand": true
+   }
+  ],
+  "grammatik": [
+   {
+    "lektion": 43,
+    "schritt": "G S",
+    "id": "G-B2-L43-GS",
+    "titel": "Ablativus absolutus (Abl. abs.)",
+    "im_stand": true
+   },
+   {
+    "lektion": 44,
+    "schritt": "G1 S",
+    "id": "G-B2-L44-G1S",
+    "titel": "Ablativus absolutus (Abl. abs.): Übersetzung mit Präpositionalausdruck",
+    "im_stand": true
+   },
+   {
+    "lektion": 33,
+    "schritt": "G1 F",
+    "id": "G-B2-L33-G1F",
+    "titel": "Partizip Präsens Aktiv (Partizip der Gleichzeitigkeit)",
+    "im_stand": true
+   },
+   {
+    "lektion": 24,
+    "schritt": "G1 S",
+    "id": "G-B1-L24-G1S",
+    "titel": "Adverbialsätze (kausal, konditional, konzessiv, temporal)",
+    "im_stand": true
+   },
+   {
+    "lektion": 10,
+    "schritt": "G2 F",
+    "id": "G-B1-L10-G2F",
+    "titel": "Pronomen: Demonstrativpronomen is, ea, id",
+    "im_stand": true
+   }
+  ],
+  "eigennamen": [],
+  "zweifel": "Sinn des Abl. abs. 'für die Gefangenen bitten' (prō + ōrāre) ist dem Buchwortschatz (ōrāre = beten, bitten) gerade noch entnommen; ōrāre prō aliquō ist klassisch belegt.",
+  "varianten_zahl": 4608,
+  "aufwand": {
+   "bausteine": 11,
+   "alternativen": 24,
+   "makrozeilen": 10,
+   "musterzeilen": 4,
+   "handzeilen": 38,
+   "schaetzung_minuten": 25.4,
+   "obergrenze_ohne_entdoppelung": 4608,
+   "flache_folgen_intern": 16
+  },
+  "aenderung_v2": [],
+  "zusatz_richtig": [
+   "Während sich die Königin für die Gefangenen einsetzte, beschloss der König trotz seines Zorns, sie freizulassen."
+  ],
+  "chatgpt_hinweise": [
+   "1805: ōrāre prō aliquō belegt (Lewis & Short s. v. oro, Quelle von ChatGPT); Muster „für die Gefangenen bat“ wenig natürlich (Musterlösung unverändert gelassen); auch „Fürbitte“ möglich; Beten und Kausalität nur bei passender Kontextlesart, nicht erzwingen."
+  ]
+ }
+]

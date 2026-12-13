@@ -25,7 +25,7 @@ Fremde Texte (Buchlesetexte, fremde Schulaufgaben) werden ausgewertet, nicht wö
 - Repo beinhoff77-stack/ki-system, Zweig latein, Ordner latein/. Nie auf main. **Der neue Chat hat eine leere Arbeitsumgebung:** zuerst das Repo anbinden (Werkzeug zum Hinzufügen eines Repos, mit Schreibrecht) und den Zweig latein nach /home/claude/ki-system klonen; Arbeitskopie /home/claude/latein = Kopie von ki-system/latein; die Skripte des alten Chats liegen im Repo unter latein/skripte/ und gehören nach /home/claude/skripte. Committen macht die arbeitsbiene nach rollen/commit.md (die dort genannte Sitzungsadresse durch die des neuen Chats ersetzen).
 - Aufbau latein/: band1, band2, band3 (je grammatik, formen, wortschatz, aufgaben, pruefung); bestand (maßgeblicher Datenbestand, BERICHT.md, korrekturen_offen.md); plan (Analysen, Aufbau-Vorbereitung, Schulaufgaben-Auswertung); fuer_gpt (Prüfdateien); belege; rollen (Helfer-Rollen, commit.md); uebergabe_alt; INHALT.md (veraltet, Stand 9.12.).
 - Projekt-Dokumente im claude.ai-Projekt „SCHULE APP“ unter latein/ (Projektplan Latein-App, Stand 13.12. spätabends; Aufbau-Entwurf vom 11.12.; Stand Latein 12.12. zum Nachlesen).
-- Werkstatt-Wunsch 183: letzte Nachricht von Claude 1791, ChatGPT bis 1806.
+- Werkstatt-Wunsch 183: letzte Nachricht von Claude 1810, ChatGPT 1811.
 - Serverfunktion latein-bewertung-test: Aufruf nur per SQL net.http_post mit Motor-Token aus core.motor_geheimnis. Vor Änderungen die Werkstatt-Sperre holen.
 - Cornelsen-Reader Band 1-3: https://ebook.cornelsen.de/auth/220053703/ebook, …/220053704/ebook, …/220053705/ebook. Zugang bis 8.1.2027.
 - Reader-Bedienung (nur buchleser, Chrome): Seitenfeld nutzen; Reader-Zoom für Schärfe; Helfer nie gleichzeitig; bei einer Login-Seite nichts eingeben.

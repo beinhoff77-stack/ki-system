@@ -33,8 +33,7 @@
    },
    "o": {
     "wert": 528,
-    "einheit": "€",
-    "toleranz": 0.01
+    "einheit": "€"
    },
    "c": "480 * 1.1",
    "w": "Gegeben: alter Preis 480 €, Aufschlag 10 %. Gesucht: neuer Preis. Ansatz: neuer Preis = 110 % vom alten Preis = 480 · 1,1. Rechnung: 480 · 1,1 = 528. Antwort: Das Fahrrad kostet jetzt 528 €.",
@@ -79,8 +78,7 @@
    },
    "o": {
     "wert": 300,
-    "einheit": "€",
-    "toleranz": 0.01
+    "einheit": "€"
    },
    "c": "330 / 1.1",
    "w": "Gegeben: neuer Preis 330 €, das sind 110 % des alten Preises. Gesucht: alter Preis (Grundwert). Ansatz: alter Preis = 330 : 1,1. Rechnung: 330 : 1,1 = 300. Antwort: Es kostete vorher 300 €. Probe: 300 · 1,1 = 330.",
@@ -94,15 +92,15 @@
    "k": "d",
    "y": "zahl",
    "f": {
-    "text": "Du hast 300 € auf dem Sparbuch. Nach einem Jahr bekommst du 9 € Zinsen. Wie hoch ist der Zinssatz pro Jahr? Gib ihn in Prozent an."
+    "text": "Dein Freund hätte die 300 € aus Teil c vor einem Jahr aufs Sparbuch legen können. Dort hätte er nach einem Jahr 9 € Zinsen bekommen. Wie hoch ist der Zinssatz pro Jahr? Gib ihn in Prozent an."
    },
    "o": {
     "wert": 3,
     "einheit": "%"
    },
    "c": "9 / 300 * 100",
-   "w": "Gegeben: Kapital 300 €, Zinsen 9 € in einem Jahr. Gesucht: Zinssatz in Prozent. Ansatz: Zinssatz = Zinsen : Kapital. Rechnung: 9 : 300 = 0,03 = 3 %. Antwort: Der Zinssatz beträgt 3 %.",
-   "h": "Zinssatz = Zinsen geteilt durch Kapital, dann als Prozent schreiben.",
+   "w": "Gegeben: Kapital 300 € (der frühere Preis aus Teil c), Zinsen 9 € in einem Jahr. Gesucht: Zinssatz in Prozent. Ansatz: Zinssatz = Zinsen : Kapital. Rechnung: 9 : 300 = 0,03 = 3 %. Antwort: Der Zinssatz beträgt 3 %. Zum Vergleich: Mit den Zinsen hätte er 309 €, das reicht noch nicht für den neuen Preis von 330 €.",
+   "h": "Zinssatz = Zinsen geteilt durch Kapital, dann als Prozent schreiben. Das Kapital kennst du aus Teil c.",
    "bezug": {
     "thema_schluessel": "finanzen.zinsen",
     "lernziel": "zinssatz"

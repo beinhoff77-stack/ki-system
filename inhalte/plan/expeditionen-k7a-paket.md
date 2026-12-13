@@ -20,10 +20,31 @@ Nachrechnen mit einem zweiten, unabhängigen Rechner: `python3 -I -B tools/tests
 - Fingerabdruck aller Tabellen des Schemas vor und nach (Zeilenzahl und Summe der Zeilen-Hashes; Löschungen und Änderungen zeigen sich), Schreibprüfung über xmin: erlaubt sind nur
   `expedition` und `aufgabe` (Einspielen) bzw. `expedition` (Freigabe).
 
+## Stand nach Gegenprüfung (Nachbesserung)
+- Fingerabdrücke: je Vorgang sind nur die tatsächlich erlaubten Änderungen ausgenommen (Einspielen: eigene Expedition und eigene Teile; Rücknahme: genau 1 Expedition und n Teile gelöscht,
+  Angebote nur von Testkindern; Freigabe: nur der Kopf-Status der betroffenen Expeditionen). Alles andere (Geschwister-Expeditionen, Teile, Angebote) wird vollständig verglichen.
+  Negativtests: Teil, Kopf oder Angebot einer anderen Expedition gelöscht oder geändert -> Abbruch.
+- Import-Ergebnis: `teile_geaendert`, `teile_gesperrt`, `status` mit IS DISTINCT FROM verglichen (fehlender Schlüssel = Abbruch).
+- Funktionsbindung zur Laufzeit: md5 von `expedition_importieren`, `expedition_sichtbar`, `expedition_voraussetzungen_ok`, `expedition_zustand` wird im Block berechnet und gegen den
+  eingebetteten Wert verglichen. Ändert der Staffelungs-Helfer eine dieser Funktionen, müssen die Konstanten `REAL_FUNKTION` in `tools/expedition_paket.py` neu gelesen und die Pakete neu erzeugt werden.
+  Fremd-Hash: vollständige Zeilen (21 andere Expeditionen, 90 andere Teile).
+- Zeitanker: Eine Staffelung zählt ab der letzten Angebotszeile. Löscht eine Rücknahme Angebotszeilen eines echten Kindes, verschiebt sich dessen Anker still. Deshalb brechen beide Rücknahmen
+  ab, sobald eine Angebotszeile eines Kindes ohne Test an der Expedition hängt; Angebote von Testkindern werden gelöscht und gemeldet.
+- Prüfer: unbekannter Teil (`_teil999`), fehlender oder defekter Plan, leere Zuordnung = FEHLER (kein Rückfall auf alle Lernziele).
+- Fachlich: Sollwerte unverändert, Teile überarbeitet (siehe Bericht), Centbeträge ohne Toleranz (die Bewertung akzeptiert sonst +-0,01).
+
 ## Stationen (Antarktis-Karte)
-- Ohne Station fällt die App auf den Titel zurück (Sammlung: `lernen.js` um Zeile 1200). Die Bildschirme "Expedition freigeschaltet" und "Expedition geschafft" zeigen dann aber
-  "ANTARKTIS · STATION ? VON 24", der Stempel "STATION ?", und der Satz "… an der <Station>." entfällt. Die Zahl 24 kommt vom Server (`expedition_stand.stationen_gesamt` zählt sichtbare
-  Expeditionen), die Stationsliste der App hat 21. Das sieht unfertig aus; es bricht nichts.
-- Auf der Antarktis-Karte erscheinen nur Stationen aus `karte.antarktis.stationen`.
-- Neue Station: Eintrag in `inhalte/reise/aufbau-vorschlag.json` (`expeditionen[]`), `python3 tools/ex_stationen.py` schreibt `LERN_EX_STATIONEN` in `lernen.js`; die Tests in `tests/lernen.test.cjs`
-  rechnen fest mit 21 Stationen (Zeilen um 1740, 1768, 4676, 4709, 4738); Änderung an `lernen.js` heißt Versions- und Cache-Nummer erhöhen. Das ist ein eigener App-Auftrag mit Release.
+- Einträge 22 bis 24 (Concordia, Kunlun, Dome Fuji) in `aufbau-vorschlag.json`, `aufbau_daten.py`, `.md`; `python3 -I -B tools/ex_stationen.py` schreibt sie nach `LERN_EX_STATIONEN` in `lernen.js`.
+  Koordinaten gerundete Bekanntwerte, nicht gegen die COMNAP-Tabelle geprüft.
+- `lernExStationenFuer(d)`: Stationen 1 bis 21 immer; 22 bis 24 nur, wenn die Expedition in der Kindliste steht oder der Server 24 zählt. So bleibt die App ohne die drei in der Datenbank bei "von 21".
+  Test: "EX-App: Stationen 22 bis 24" (ohne und mit, hell und dunkel, 360 px).
+- Kartenstecknadeln: kommen aus `schule.reise_station` und `reise_station_expedition` (je 21 Zeilen). Für die drei fehlen diese Zeilen; ein Datenbankpaket dafuer ist NICHT gebaut (offen). Ohne sie:
+  Station im Stempelbuch ja, Nadel auf der Karte nein. Die Zuordnung (FK) blockiert zugleich die Rücknahme der Expedition.
+- Eine Änderung an `lernen.js` braucht beim Release Versions- und Cache-Nummer; hier nicht geändert.
+
+## Durchspielen als Entwurf mit dem Testkind (nur Beschreibung)
+1. Pakete einspielen (Entwurf). Nur Testkinder sehen Entwürfe, und nur bei erfüllten Voraussetzungen: das Testkind braucht die Etappen (je 4, bei Pflasterplatz die der Bezugs-Einheiten) im Stand "gelandet".
+2. Die fehlenden Etappen des Testkinds legt man über die Testkind-Funktionen an (Landung als Testkind), nie bei den echten Kindern.
+3. Als Testkind anmelden, Expedition öffnen, Teile a bis e lösen; ein Durchlauf fehlerfrei (300), ein zweiter mit einem Fehler (200).
+4. Aufräumen: Zeilen des Testkinds in versuch, sterne, karte_stand, expedition_angebot (und die erzeugten Stände) entfernen; erst dann lassen sich Rücknahme-Pakete ausführen
+   (sie brechen vorher bewusst ab). Daten der echten Kinder bleiben unberührt.

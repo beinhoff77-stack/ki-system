@@ -31,7 +31,7 @@ schreibe({
              a, '480 * 1.1',
              'Gegeben: alter Preis 480 €, Aufschlag 10 %. Gesucht: neuer Preis. Ansatz: neuer Preis = 110 % vom alten Preis = 480 · 1,1. Rechnung: 480 · 1,1 = 528. '
              'Antwort: Das Fahrrad kostet jetzt 528 €.',
-             '10 % mehr bedeutet: 110 % des alten Preises, also mal 1,1.', RA, einheit='€', toleranz=0.01),
+             '10 % mehr bedeutet: 110 % des alten Preises, also mal 1,1.', RA, einheit='€'),
         luecken('b', 'Im Sommer gibt es auf den Preis von 528 € einen Rabatt von 20 %. Wie viel Prozent des Preises von 480 € zahlst du dann insgesamt? Rechne in zwei Schritten: '
                      'Der Preis im Frühjahr ist ein Anteil des alten Preises, der Preis im Sommer ein Anteil des Frühjahrspreises.',
                 'Frühjahr: □ % des alten Preises. Sommer: □ % des Frühjahrspreises. Zusammen: □ % von 480 €.',
@@ -44,12 +44,12 @@ schreibe({
              c_alt, '330 / 1.1',
              'Gegeben: neuer Preis 330 €, das sind 110 % des alten Preises. Gesucht: alter Preis (Grundwert). Ansatz: alter Preis = 330 : 1,1. Rechnung: 330 : 1,1 = 300. '
              'Antwort: Es kostete vorher 300 €. Probe: 300 · 1,1 = 330.',
-             'Die 330 € sind 110 %, nicht 100 %. Du suchst die 100 %.', ZU, einheit='€', toleranz=0.01),
-        zahl('d', 'Du hast 300 € auf dem Sparbuch. Nach einem Jahr bekommst du 9 € Zinsen. Wie hoch ist der Zinssatz pro Jahr? Gib ihn in Prozent an.',
+             'Die 330 € sind 110 %, nicht 100 %. Du suchst die 100 %.', ZU, einheit='€'),
+        zahl('d', 'Dein Freund hätte die 300 € aus Teil c vor einem Jahr aufs Sparbuch legen können. Dort hätte er nach einem Jahr 9 € Zinsen bekommen. Wie hoch ist der Zinssatz pro Jahr? Gib ihn in Prozent an.',
              d, '9 / 300 * 100',
-             'Gegeben: Kapital 300 €, Zinsen 9 € in einem Jahr. Gesucht: Zinssatz in Prozent. Ansatz: Zinssatz = Zinsen : Kapital. Rechnung: 9 : 300 = 0,03 = 3 %. '
-             'Antwort: Der Zinssatz beträgt 3 %.',
-             'Zinssatz = Zinsen geteilt durch Kapital, dann als Prozent schreiben.', ZI, einheit='%'),
+             'Gegeben: Kapital 300 € (der frühere Preis aus Teil c), Zinsen 9 € in einem Jahr. Gesucht: Zinssatz in Prozent. Ansatz: Zinssatz = Zinsen : Kapital. Rechnung: 9 : 300 = 0,03 = 3 %. '
+             'Antwort: Der Zinssatz beträgt 3 %. Zum Vergleich: Mit den Zinsen hätte er 309 €, das reicht noch nicht für den neuen Preis von 330 €.',
+             'Zinssatz = Zinsen geteilt durch Kapital, dann als Prozent schreiben. Das Kapital kennst du aus Teil c.', ZI, einheit='%'),
         auswahl('e', 'Ein Laden wirbt: „Erst 10 % teurer, dann 10 % Rabatt – am Ende kostet es wieder so viel wie am Anfang!“ Stimmt das?',
                 'Nein, du zahlst 1 % weniger als am Anfang, denn 1,1 · 0,9 = 0,99.',
                 ['Ja, +10 % und −10 % heben sich auf.', 'Nein, du zahlst 1 % mehr als am Anfang, denn 1,1 · 0,9 = 1,01.', 'Nein, du zahlst 10 % weniger als am Anfang, denn nur der Rabatt zählt.'],

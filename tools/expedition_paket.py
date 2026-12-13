@@ -20,11 +20,17 @@ WURZEL = Path(__file__).resolve().parent.parent
 AUS = WURZEL / 'tools' / 'tests' / 'aus'
 
 # ---- ECHTE Werte der Datenbank (nur gelesen, SELECT; Stand 13.12.) ------------------------------------------------------------------------
-REAL_FREMD_EXPEDITION = (21, '96d91d4fb3c904acaca10e159aeb714a')   # count und md5(string_agg(schluessel:version:status, ',' order by schluessel)) ohne die drei Schlüssel
-REAL_FREMD_AUFGABE = (90, 'a8c2fd10170d6fff70181e4afe8c6664')       # count und md5(string_agg(id:expedition_id:teil:freigegeben, ',' order by id)) der Teile anderer Expeditionen
+REAL_FREMD_EXPEDITION = (21, '0d448da52001514e04ee2c8e8875e4c0')   # count und md5(string_agg(md5(zeile::text), ',' order by id)): VOLLSTÄNDIGE Zeilen der Expeditionen ohne die drei Schlüssel
+REAL_FREMD_AUFGABE = (90, 'e6f522b20895f4f4786e80a2c0a1c845')       # dasselbe für die vollständigen Zeilen der Teile (pool expedition) anderer Expeditionen
 REAL_BEZUG = {   # thema_schluessel -> (thema_id, einheit_id): best passende Einheit (nicht ersetzt, freigegeben/geprüft zuerst, höchste Version)
     'terme.umformen': (29, 3), 'terme.umformen_teil2': (277, 305), 'messen.flaechen_vielecke': (99, 93), 'bruch.prozent_grundwert': (94, 55),
     'bruch.prozent': (24, 11), 'finanzen.zinsen': (71, 2), 'geometrie.winkelsaetze': (98, 92)}
+REAL_FUNKTION = {   # md5(pg_get_functiondef) der echten Datenbank (SELECT 13.12.), im Paket vor der Ausführung gebunden
+    'schule.expedition_importieren(jsonb, text)': 'b0f7bee5497d43a77b6755a2ba2f5a78', 'schule.expedition_sichtbar(bigint, schule.expedition)': '0b18870ac9f50d3fe2e512c5c2ed02db',
+    'schule.expedition_voraussetzungen_ok(bigint, schule.expedition)': 'fa925b82cd798e1121d98bde982a39a4', 'schule.expedition_zustand(bigint, schule.expedition)': '9411b5b3b625d1e475fd192a78d9f5b9'}
+BINDUNG = {'einspielen': ['schule.expedition_importieren(jsonb, text)', 'schule.expedition_sichtbar(bigint, schule.expedition)', 'schule.expedition_voraussetzungen_ok(bigint, schule.expedition)'],
+           'ruecknahme': ['schule.expedition_sichtbar(bigint, schule.expedition)'],
+           'freigabe': ['schule.expedition_sichtbar(bigint, schule.expedition)', 'schule.expedition_zustand(bigint, schule.expedition)', 'schule.expedition_voraussetzungen_ok(bigint, schule.expedition)']}
 DREI = ['7-spielplatz', '7-preisentwicklung', '7-pflasterplatz']
 LIMIT = 20000
 
@@ -74,14 +80,12 @@ def soll(key):
 # ---- gemeinsame SQL-Bausteine -----------------------------------------------------------------------------------------------------------------
 KOPF = """-- Expedition Klasse 7, Paket K7: @@WAS@@. Erzeugt von tools/expedition_paket.py. Probelauf (v_probe = true, rollt ALLES zurück) oder Einspielen (v_probe = false).
 -- NICHT ohne den ausdrücklichen Satz des Nutzers einspielen. Ein do-Block, eine Transaktion, kein BEGIN/COMMIT. Probe und Einspielen sind byte-gleich bis auf die Zeile v_probe.
--- Bindung: Ausgangszustand an md5 (Datei, Bezugs-Ids, Bestand der übrigen Expeditionen); Fingerabdruck aller Tabellen vor/nach; Schreibprüfung über xmin. Zweiter Lauf: schreibt nichts.
+-- Bindung: Ausgangszustand an md5 (Datei, Bezugs-Ids, vollständige Zeilen der übrigen Expeditionen, Funktionsstand); Fingerabdruck ALLER Tabellen vor/nach, nur die Änderung dieser Operation ist ausgenommen.
 """
 
-# Fingerabdruck: je Tabelle count|Summe der Zeilen-Hashes (reihenfolgeunabhängig, Löschungen und Änderungen zeigen sich); expedition, aufgabe, expedition_angebot nur ohne die drei Expeditionen
-FP = """  v_w_exp := format('where t.schluessel <> all(%L)', v_drei);
-  v_w_auf := format('where not exists (select 1 from schule.expedition x where x.id = t.expedition_id and x.schluessel = any(%L))', v_drei);
-  v_w_ang := format('where not exists (select 1 from schule.expedition x where x.id = t.expedition_id and x.schluessel = any(%L))', v_drei);
-  v_sql_fp := format($q$select jsonb_object_agg(c.relname, (xpath('/row/c/text()', query_to_xml(format('select count(*)||%%L||coalesce(sum(hashtextextended(t::text, 0)::numeric), 0) as c from schule.%%I t %%s',
+# Fingerabdruck: je Tabelle count|Summe der Zeilen-Hashes (reihenfolgeunabhängig; Löschungen und Änderungen zeigen sich). Ausgenommen sind NUR die Zeilen, die diese Operation
+# ändern darf (v_w_exp, v_w_auf, v_w_ang je Paket gesetzt); alles andere, auch die Geschwister-Expeditionen und alle Angebote, wird vollständig verglichen.
+FP = """  v_sql_fp := format($q$select jsonb_object_agg(c.relname, (xpath('/row/c/text()', query_to_xml(format('select count(*)||%%L||coalesce(sum(hashtextextended(t::text, 0)::numeric), 0) as c from schule.%%I t %%s',
       '|', c.relname, case c.relname when 'expedition' then %L when 'aufgabe' then %L when 'expedition_angebot' then %L else '' end), false, true, '')))[1]::text)
       from pg_class c where c.relnamespace = 'schule'::regnamespace and c.relkind = 'r'$q$, v_w_exp, v_w_auf, v_w_ang);
 """
@@ -89,9 +93,14 @@ FP_VOR = "  execute v_sql_fp into v_fp_vor;\n"
 FP_NACH = """  execute v_sql_fp into v_fp_nach;
   if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert: %s', (select string_agg(k, ', ') from (select k from jsonb_object_keys(v_fp_vor) k where v_fp_vor->k is distinct from v_fp_nach->k) q)); end if;
 """
-FREMD = """  select count(*), md5(coalesce(string_agg(schluessel || ':' || version || ':' || status, ',' order by schluessel), '')) into cnt, v_h from schule.expedition where schluessel <> all(v_drei);
+BIND = """  for z in select b.sig, b.m, md5(pg_get_functiondef(to_regprocedure(b.sig))) ist from jsonb_to_recordset('@@BINDS@@'::jsonb) b(sig text, m text) loop
+    if z.ist is distinct from z.m then v_f := v_f || format('Funktion %s: Paket erwartet md5 %s, Datenbank liefert %s', z.sig, z.m, z.ist); end if;
+  end loop;
+"""
+# übrige Expeditionen und ihre Teile (alle außer den dreien): VOLLSTÄNDIGE Zeilen
+FREMD = """  select count(*), md5(coalesce(string_agg(md5(x::text), ',' order by x.id), '')) into cnt, v_h from schule.expedition x where x.schluessel <> all(v_drei);
   if cnt::text || '|' || v_h is distinct from v_fremd_x then v_f := v_f || format('übrige Expeditionen: Paket erwartet %s, Datenbank liefert %s', v_fremd_x, cnt::text || '|' || v_h); end if;
-  select count(*), md5(coalesce(string_agg(a.id || ':' || a.expedition_id || ':' || a.teil || ':' || a.freigegeben, ',' order by a.id), '')) into cnt, v_h
+  select count(*), md5(coalesce(string_agg(md5(a::text), ',' order by a.id), '')) into cnt, v_h
     from schule.aufgabe a where a.pool = 'expedition' and not exists (select 1 from schule.expedition x where x.id = a.expedition_id and x.schluessel = any(v_drei));
   if cnt::text || '|' || v_h is distinct from v_fremd_a then v_f := v_f || format('übrige Expedition-Teile: Paket erwartet %s, Datenbank liefert %s', v_fremd_a, cnt::text || '|' || v_h); end if;
 """
@@ -103,25 +112,23 @@ AUDIT = """  for tab in select cl.relname from pg_class cl where cl.relnamespace
     if cnt > 0 then v_audit := v_audit || jsonb_build_object(tab, cnt); end if;
   end loop;
 """
-# Verweise von außen auf die Expedition oder ihre Teile (aus pg_constraint, daher auch künftige Tabellen): jeder Treffer bricht die Rücknahme ab
-# (nur expedition_angebot wird mitgelöscht: abgeleitete Angebotszeile, kein Lernstand)
+# Verweise von außen auf die Expedition oder ihre Teile (aus pg_constraint, daher auch künftige Tabellen): jeder Treffer bricht die Rücknahme ab.
+# Angebote (expedition_angebot) sind der Zeitanker der Staffelung (Abstand zählt ab dem letzten Angebot): Zeilen ECHTER Kinder brechen ab (nichts wird verschoben),
+# Zeilen von Testkindern werden mitgelöscht und im Bericht gezählt.
 KINDER = """    select array_agg(a.id) into v_aids from schule.aufgabe a where a.expedition_id = v_id;
-    for z in select quote_ident(n.nspname) || '.' || quote_ident(cl.relname) tab, quote_ident(at.attname) col, c.confrelid = 'schule.aufgabe'::regclass ist_aufgabe, cl.relname rel
+    for r in select quote_ident(n.nspname) || '.' || quote_ident(cl.relname) tab, quote_ident(at.attname) col, c.confrelid = 'schule.aufgabe'::regclass ist_aufgabe, cl.relname rel
                from pg_constraint c join pg_class cl on cl.oid = c.conrelid join pg_namespace n on n.oid = cl.relnamespace join pg_attribute at on at.attrelid = c.conrelid and at.attnum = c.conkey[1]
               where c.contype = 'f' and c.confrelid in ('schule.aufgabe'::regclass, 'schule.expedition'::regclass) and c.conrelid <> 'schule.aufgabe'::regclass and cl.relname <> 'expedition_angebot' loop
-      execute format('select count(*) from %s t where t.%s = any($1)', z.tab, z.col) into cnt using case when z.ist_aufgabe then v_aids else array[v_id] end;
-      if cnt > 0 then v_f := v_f || format('%s.%s: %s Verweise (Kind hat die Expedition begonnen oder Zeilen hängen dran)', z.rel, z.col, cnt); end if;
+      execute format('select count(*) from %s t where t.%s = any($1)', r.tab, r.col) into cnt using case when r.ist_aufgabe then v_aids else array[v_id] end;
+      if cnt > 0 then v_f := v_f || format('%s.%s: %s Verweise (Kind hat die Expedition begonnen oder Zeilen hängen dran)', r.rel, r.col, cnt); end if;
     end loop;
     select count(*) into cnt from schule.sterne where grund = 'expedition' and bezug = 'expedition:' || v_id;
     if cnt > 0 then v_f := v_f || format('sterne: %s Buchungen für diese Expedition', cnt); end if;
+    select count(*) filter (where not l.ist_test), count(*) filter (where l.ist_test) into cnt, v_n from schule.expedition_angebot a join schule.lernender l on l.id = a.lernender_id where a.expedition_id = v_id;
+    if cnt > 0 then v_f := v_f || format('expedition_angebot: %s Angebotszeilen echter Kinder (Zeitanker einer Staffelung), die Rücknahme würde sie verschieben: nichts gelöscht', cnt); end if;
+    v_at := v_at + coalesce(v_n, 0);
 """
-
-
-def ersetze(t, **kw):
-    for k, v in kw.items():
-        t = t.replace('@@' + k + '@@', str(v))
-    assert '@@' not in t, re.findall('@@[A-Z_]+@@', t)
-    return t
+ANG_TEST = "where not exists (select 1 from schule.expedition x join schule.lernender l on l.id = t.lernender_id where x.id = t.expedition_id and x.schluessel = any(%L) and l.ist_test)"
 
 
 # ---- Paket: Einspielen ------------------------------------------------------------------------------------------------------------------------
@@ -140,8 +147,12 @@ declare
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   v_xid := pg_current_xact_id()::xid;
-  lock table schule.expedition, schule.aufgabe in share row exclusive mode;
-""" + FP + SQL_X + SQL_A + """  -- 1. Datei: Bindung, Bezüge, Soll-Hashes
+  lock table schule.expedition, schule.aufgabe, schule.expedition_angebot in share row exclusive mode;
+  -- erlaubt ist nur: diese Expedition und ihre Teile (neu anlegen). Alles andere, auch die zwei Geschwister und alle Angebote, muss gleich bleiben.
+  v_w_exp := format('where t.schluessel <> %L', v_key);
+  v_w_auf := format('where not exists (select 1 from schule.expedition x where x.id = t.expedition_id and x.schluessel = %L)', v_key);
+  v_w_ang := '';
+""" + FP + SQL_X + SQL_A + BIND + """  -- 1. Datei: Bindung, Bezüge, Soll-Hashes
   if md5(v_json::text) is distinct from v_m_json then v_f := v_f || format('Datei: Paket erwartet md5 %s, eingebettete Datei liefert %s', v_m_json, md5(v_json::text)); end if;
   if v_json->>'schluessel' is distinct from v_key or v_json->'klasse' is distinct from '{"gym_by": 7}'::jsonb then v_f := v_f || 'Datei: Schlüssel oder Klasse stimmen nicht'; end if;
   for z in select b.sch, b.thema_id e_th, b.einheit_id e_ei, th.id i_th, ei.id i_ei, ei.status i_st,
@@ -159,7 +170,7 @@ begin
            o::text, 'true', 'expedition', '1', b.thema_id::text, b.einheit_id::text)), ',' order by tt->>'k')) into v_sa
     from jsonb_array_elements(v_json->'teile') with ordinality q(tt, o) join jsonb_to_recordset(v_bez) b(sch text, thema_id bigint, einheit_id bigint) on b.sch = tt->'bezug'->>'thema_schluessel';
   if v_sx is distinct from v_e_sx or v_sa is distinct from v_e_sa then v_f := v_f || format('Soll-Hash: Paket erwartet %s/%s, Rechnung aus der Datei liefert %s/%s', v_e_sx, v_e_sa, v_sx, v_sa); end if;
-  -- 2. übrige Expeditionen und Teile genau wie erwartet
+  -- 2. übrige Expeditionen und Teile (vollständige Zeilen) genau wie erwartet
 """ + FREMD + """  -- 3. Ist-Zustand dieser Expedition: nicht vorhanden (neu) oder genau der Soll-Zustand (schon eingespielt, auch nach Freigabe); alles andere: Abbruch
   select id into v_id from schule.expedition where schluessel = v_key;
   if v_id is null then v_zu := 'neu';
@@ -174,7 +185,7 @@ begin
     v_res := schule.expedition_importieren(v_json, 'entwurf');
     v_id := (v_res->>'expedition_id')::bigint;
     execute v_sql_x into v_x using v_id; execute v_sql_a into v_a using v_id;
-    if v_res->>'teile_neu' is distinct from jsonb_array_length(v_json->'teile')::text or v_res->>'teile_geaendert' <> '0' or v_res->>'teile_gesperrt' <> '0' or v_res->>'status' <> 'entwurf' then
+    if v_res->>'teile_neu' is distinct from jsonb_array_length(v_json->'teile')::text or v_res->>'teile_geaendert' is distinct from '0' or v_res->>'teile_gesperrt' is distinct from '0' or v_res->>'status' is distinct from 'entwurf' then
       v_f := v_f || format('Funktionsergebnis unerwartet: %s', v_res); end if;
     if v_x is distinct from v_sx || ':1' then v_f := v_f || format('Endzustand Kopf: %s, erwartet %s:1', v_x, v_sx); end if;
     if v_a is distinct from v_sa then v_f := v_f || format('Endzustand Teile: %s, erwartet %s', v_a, v_sa); end if;
@@ -200,13 +211,17 @@ declare
   v_drei constant text[] := array['7-spielplatz', '7-preisentwicklung', '7-pflasterplatz'];
   v_sx constant text := '@@SXE@@'; v_sa constant text := '@@SA@@'; v_teile constant int := @@N@@;
   v_fremd_x constant text := '@@FX@@'; v_fremd_a constant text := '@@FA@@';
-  v_f text[] := '{}'; v_xid xid; v_id bigint; v_aids bigint[]; z record; tab text; cnt bigint; v_h text; v_x text; v_a text; v_zu text; v_n bigint; v_angebote bigint := 0;
-  v_fp_vor jsonb; v_fp_nach jsonb; v_sql_fp text; v_sql_x text; v_sql_a text; v_w_exp text; v_w_auf text; v_w_ang text; v_bericht jsonb;
+  v_f text[] := '{}'; v_xid xid; v_id bigint; v_aids bigint[]; z record; r record; tab text; cnt bigint; v_h text; v_x text; v_a text; v_zu text; v_n bigint; v_at bigint := 0;
+  v_ev bigint; v_av bigint; v_fp_vor jsonb; v_fp_nach jsonb; v_sql_fp text; v_sql_x text; v_sql_a text; v_w_exp text; v_w_auf text; v_w_ang text; v_bericht jsonb;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   v_xid := pg_current_xact_id()::xid;
   lock table schule.expedition, schule.aufgabe, schule.expedition_angebot in share row exclusive mode;
-""" + FP + SQL_X + SQL_A + FREMD + """  select id into v_id from schule.expedition where schluessel = v_key;
+  -- erlaubt ist nur: diese Expedition, ihre Teile und die Angebote von Testkindern dazu (gelöscht). Alles andere muss gleich bleiben.
+  v_w_exp := format('where t.schluessel <> %L', v_key);
+  v_w_auf := format('where not exists (select 1 from schule.expedition x where x.id = t.expedition_id and x.schluessel = %L)', v_key);
+  v_w_ang := format('@@ANGTEST@@', array[v_key]);
+""" + FP + SQL_X + SQL_A + BIND + FREMD + """  select id into v_id from schule.expedition where schluessel = v_key;
   if v_id is null then v_zu := 'schon_zurueck';
   else
     v_zu := 'da';
@@ -215,17 +230,21 @@ begin
       v_f := v_f || format('Zustand: %s (id %s) ist nicht der eingespielte Entwurf (Kopf %s, Teile %s; erwartet %s:1, %s). Freigabe zuerst zurücknehmen oder Inhalt wurde geändert', v_key, v_id, v_x, v_a, v_sx, v_sa); end if;
 """ + KINDER + """  end if;
   if array_length(v_f, 1) > 0 then raise exception 'K7 RÜCKNAHME ABBRUCH, nichts geändert (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
-""" + FP_VOR + """  if v_zu = 'da' then
+""" + FP_VOR + """  select count(*) into v_ev from schule.expedition; select count(*) into v_av from schule.aufgabe;
+  if v_zu = 'da' then
     delete from schule.expedition_angebot where expedition_id = v_id;
-    get diagnostics v_angebote = row_count;
+    get diagnostics v_n = row_count;
+    if v_n is distinct from v_at then v_f := v_f || format('%s Angebotszeilen gelöscht, erwartet %s', v_n, v_at); end if;
     delete from schule.aufgabe where expedition_id = v_id;
     get diagnostics v_n = row_count;
-    if v_n <> v_teile then v_f := v_f || format('%s Teile gelöscht, erwartet %s', v_n, v_teile); end if;
+    if v_n is distinct from v_teile then v_f := v_f || format('%s Teile gelöscht, erwartet %s', v_n, v_teile); end if;
     delete from schule.expedition where id = v_id;
   end if;
   if exists (select 1 from schule.expedition where schluessel = v_key) or exists (select 1 from schule.aufgabe where expedition_id = v_id) then v_f := v_f || 'Expedition oder Teile noch da'; end if;
+  if (select count(*) from schule.expedition) is distinct from v_ev - (case v_zu when 'da' then 1 else 0 end) or (select count(*) from schule.aufgabe) is distinct from v_av - (case v_zu when 'da' then v_teile else 0 end) then
+    v_f := v_f || 'Löschmenge: gelöscht wurde nicht genau eine Expedition und ihre Teile'; end if;
 """ + FP_NACH + """  if array_length(v_f, 1) > 0 then raise exception 'K7 RÜCKNAHME ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
-  v_bericht := jsonb_build_object('expedition', v_key, 'zustand_vorher', v_zu, 'teile_geloescht', coalesce(v_n, 0), 'angebote_geloescht', v_angebote, 'fehler', 0);
+  v_bericht := jsonb_build_object('expedition', v_key, 'zustand_vorher', v_zu, 'teile_geloescht', case v_zu when 'da' then v_teile else 0 end, 'angebote_testkinder_geloescht', v_at, 'fehler', 0);
   if v_probe then raise exception 'PROBELAUF bestanden (K7 Rücknahme %): alles zurückgerollt, nichts zurückgenommen. Bericht: %', v_key, v_bericht::text; end if;
   raise notice 'K7 zurückgenommen: %', v_bericht::text;
 end $kx$;
@@ -238,19 +257,19 @@ declare
   v_drei constant text[] := array['7-spielplatz', '7-preisentwicklung', '7-pflasterplatz'];
   v_t constant jsonb := '@@TAB@@'::jsonb;
   v_fremd_x constant text := '@@FX@@'; v_fremd_a constant text := '@@FA@@';
-  v_f text[] := '{}'; v_xid xid; v_id bigint; v_ids bigint[] := '{}'; z record; tab text; cnt bigint; v_h text; v_x text; v_a text; v_zu text; v_n bigint := 0;
-  v_fp_vor jsonb; v_fp_nach jsonb; v_sql_fp text; v_sql_x text; v_sql_a text; v_w_exp text; v_w_auf text; v_w_ang text; v_audit jsonb := '{}'; v_bericht jsonb := '[]'; v_neu int := 0;
+  v_f text[] := '{}'; v_xid xid; v_id bigint; v_ids bigint[] := '{}'; v_aend text[] := '{}'; z record; tab text; cnt bigint; v_h text; v_x text; v_a text; v_n bigint := 0;
+  v_k0 text; v_k1 text; v_fp_vor jsonb; v_fp_nach jsonb; v_sql_fp text; v_sql_x text; v_sql_a text; v_w_exp text; v_w_auf text; v_w_ang text; v_audit jsonb := '{}'; v_bericht jsonb := '[]'; v_neu int := 0;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   v_xid := pg_current_xact_id()::xid;
-  lock table schule.expedition, schule.aufgabe in share row exclusive mode;
-""" + FP + SQL_X + SQL_A.replace('where expedition_id = $1$q$', 'where expedition_id = $1$q$') + """  -- Bindung: die drei Entwürfe sind genau die eingespielten (Kopf- und Teile-Hash), die Bezugs-Einheiten freigegeben, die übrigen Expeditionen wie erwartet
+  lock table schule.expedition, schule.aufgabe, schule.expedition_angebot in share row exclusive mode;
+""" + SQL_X + SQL_A + BIND + """  -- Bindung: die drei Entwürfe sind genau die eingespielten (Kopf- und Teile-Hash), die Bezugs-Einheiten freigegeben, die übrigen Expeditionen wie erwartet
   for z in select x->>'key' k, x->>'sx_e' sx_e, x->>'sx_f' sx_f, x->>'sa' sa, x->'themen' themen from jsonb_array_elements(v_t) x order by 1 loop
     select id into v_id from schule.expedition where schluessel = z.k;
     if v_id is null then v_f := v_f || format('%s: Expedition fehlt (zuerst das Einspiel-Paket)', z.k); continue; end if;
     execute v_sql_x into v_x using v_id; execute v_sql_a into v_a using v_id;
     if v_a is distinct from z.sa then v_f := v_f || format('%s: Teile weichen ab (Teile %s, erwartet %s)', z.k, v_a, z.sa); end if;
-    if v_x = z.sx_e || ':1' then v_ids := v_ids || v_id; v_neu := v_neu + 1;
+    if v_x = z.sx_e || ':1' then v_ids := v_ids || v_id; v_aend := v_aend || z.k; v_neu := v_neu + 1;
     elsif v_x is distinct from z.sx_f || ':1' then v_f := v_f || format('%s: Kopf weicht ab (%s, erwartet %s:1 oder %s:1)', z.k, v_x, z.sx_e, z.sx_f); end if;
     for tab in select jsonb_array_elements_text(z.themen) loop
       if not exists (select 1 from schule.einheit e join schule.thema th on th.id = e.thema_id where th.schluessel = tab and e.status = 'freigegeben') then
@@ -258,11 +277,18 @@ begin
     end loop;
   end loop;
 """ + FREMD + """  if array_length(v_f, 1) > 0 then raise exception 'K7 FREIGABE ABBRUCH, nichts geändert (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
+  -- erlaubt ist nur: die Spalte status der Köpfe, die jetzt von entwurf auf freigegeben gehen. Teile, Angebote, alle anderen Zeilen und die übrigen Spalten bleiben gleich.
+  v_w_exp := format('where t.schluessel <> all(%L)', v_aend);
+  v_w_auf := '';
+  v_w_ang := '';
+""" + FP + """  select md5(coalesce(string_agg(md5((to_jsonb(x) - 'status')::text), ',' order by x.id), '')) into v_k0 from schule.expedition x where x.id = any(v_ids);
 """ + FP_VOR + """  if v_neu > 0 then
     update schule.expedition set status = 'freigegeben' where id = any(v_ids) and status = 'entwurf';
     get diagnostics v_n = row_count;
-    if v_n <> v_neu then v_f := v_f || format('%s Zeilen freigegeben, erwartet %s', v_n, v_neu); end if;
+    if v_n is distinct from v_neu then v_f := v_f || format('%s Zeilen freigegeben, erwartet %s', v_n, v_neu); end if;
   end if;
+  select md5(coalesce(string_agg(md5((to_jsonb(x) - 'status')::text), ',' order by x.id), '')) into v_k1 from schule.expedition x where x.id = any(v_ids);
+  if v_k0 is distinct from v_k1 then v_f := v_f || 'Köpfe: außer status hat sich eine Spalte geändert'; end if;
   for z in select x->>'key' k, x->>'sx_f' sx_f from jsonb_array_elements(v_t) x loop
     select id into v_id from schule.expedition where schluessel = z.k;
     execute v_sql_x into v_x using v_id;
@@ -284,39 +310,54 @@ declare
   v_drei constant text[] := array['7-spielplatz', '7-preisentwicklung', '7-pflasterplatz'];
   v_t constant jsonb := '@@TAB@@'::jsonb;
   v_fremd_x constant text := '@@FX@@'; v_fremd_a constant text := '@@FA@@';
-  v_f text[] := '{}'; v_xid xid; v_id bigint; v_aids bigint[]; v_ids bigint[] := '{}'; z record; tab text; cnt bigint; v_h text; v_x text; v_a text; v_n bigint := 0; v_neu int := 0; v_angebote bigint := 0;
-  v_fp_vor jsonb; v_fp_nach jsonb; v_sql_fp text; v_sql_x text; v_sql_a text; v_w_exp text; v_w_auf text; v_w_ang text; v_audit jsonb := '{}'; v_bericht jsonb;
+  v_f text[] := '{}'; v_xid xid; v_id bigint; v_aids bigint[]; v_ids bigint[] := '{}'; v_aend text[] := '{}'; z record; r record; tab text; cnt bigint; v_h text; v_x text; v_a text; v_n bigint := 0; v_neu int := 0;
+  v_at bigint := 0; v_k0 text; v_k1 text; v_fp_vor jsonb; v_fp_nach jsonb; v_sql_fp text; v_sql_x text; v_sql_a text; v_w_exp text; v_w_auf text; v_w_ang text; v_audit jsonb := '{}'; v_bericht jsonb;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   v_xid := pg_current_xact_id()::xid;
   lock table schule.expedition, schule.aufgabe, schule.expedition_angebot in share row exclusive mode;
-""" + FP + SQL_X + SQL_A + """  for z in select x->>'key' k, x->>'sx_e' sx_e, x->>'sx_f' sx_f, x->>'sa' sa from jsonb_array_elements(v_t) x order by 1 loop
+""" + SQL_X + SQL_A + BIND + """  for z in select x->>'key' k, x->>'sx_e' sx_e, x->>'sx_f' sx_f, x->>'sa' sa from jsonb_array_elements(v_t) x order by 1 loop
     select id into v_id from schule.expedition where schluessel = z.k;
     if v_id is null then v_f := v_f || format('%s: Expedition fehlt', z.k); continue; end if;
     execute v_sql_x into v_x using v_id; execute v_sql_a into v_a using v_id;
     if v_a is distinct from z.sa then v_f := v_f || format('%s: Teile weichen ab', z.k); end if;
-    if v_x = z.sx_f || ':1' then v_ids := v_ids || v_id; v_neu := v_neu + 1;
-""" + KINDER.replace('\n    ', '\n      ').replace('    select array_agg', '      select array_agg', 1) + """    elsif v_x is distinct from z.sx_e || ':1' then v_f := v_f || format('%s: Kopf weicht ab (%s)', z.k, v_x); end if;
+    if v_x = z.sx_f || ':1' then v_ids := v_ids || v_id; v_aend := v_aend || z.k; v_neu := v_neu + 1;
+""" + KINDER + """    elsif v_x is distinct from z.sx_e || ':1' then v_f := v_f || format('%s: Kopf weicht ab (%s)', z.k, v_x); end if;
   end loop;
 """ + FREMD + """  if array_length(v_f, 1) > 0 then raise exception 'K7 FREIGABE-RÜCKNAHME ABBRUCH, nichts geändert (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
+  -- erlaubt ist nur: die Spalte status (freigegeben -> entwurf) und die Angebote von Testkindern zu diesen Expeditionen (gelöscht)
+  v_w_exp := format('where t.schluessel <> all(%L)', v_aend);
+  v_w_auf := '';
+  v_w_ang := format('@@ANGTEST@@', v_aend);
+""" + FP + """  select md5(coalesce(string_agg(md5((to_jsonb(x) - 'status')::text), ',' order by x.id), '')) into v_k0 from schule.expedition x where x.id = any(v_ids);
 """ + FP_VOR + """  if v_neu > 0 then
     delete from schule.expedition_angebot where expedition_id = any(v_ids);
-    get diagnostics v_angebote = row_count;
+    get diagnostics v_n = row_count;
+    if v_n is distinct from v_at then v_f := v_f || format('%s Angebotszeilen gelöscht, erwartet %s', v_n, v_at); end if;
     update schule.expedition set status = 'entwurf' where id = any(v_ids) and status = 'freigegeben';
     get diagnostics v_n = row_count;
-    if v_n <> v_neu then v_f := v_f || format('%s Zeilen zurückgesetzt, erwartet %s', v_n, v_neu); end if;
+    if v_n is distinct from v_neu then v_f := v_f || format('%s Zeilen zurückgesetzt, erwartet %s', v_n, v_neu); end if;
   end if;
+  select md5(coalesce(string_agg(md5((to_jsonb(x) - 'status')::text), ',' order by x.id), '')) into v_k1 from schule.expedition x where x.id = any(v_ids);
+  if v_k0 is distinct from v_k1 then v_f := v_f || 'Köpfe: außer status hat sich eine Spalte geändert'; end if;
   for z in select x->>'key' k, x->>'sx_e' sx_e from jsonb_array_elements(v_t) x loop
     execute v_sql_x into v_x using (select id from schule.expedition where schluessel = z.k);
     if v_x is distinct from z.sx_e || ':1' then v_f := v_f || format('%s: Endzustand Kopf %s, erwartet %s:1', z.k, v_x, z.sx_e); end if;
   end loop;
 """ + FP_NACH + AUDIT + """  if v_audit is distinct from (case when v_neu > 0 then jsonb_build_object('expedition', v_neu) else '{}'::jsonb end) then v_f := v_f || format('Schreibprüfung: %s (erwartet nur expedition: %s Zeilen)', v_audit, v_neu); end if;
   if array_length(v_f, 1) > 0 then raise exception 'K7 FREIGABE-RÜCKNAHME ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
-  v_bericht := jsonb_build_object('zurueckgesetzt', v_neu, 'angebote_geloescht', v_angebote, 'fehler', 0);
+  v_bericht := jsonb_build_object('zurueckgesetzt', v_neu, 'angebote_testkinder_geloescht', v_at, 'fehler', 0);
   if v_probe then raise exception 'PROBELAUF bestanden (K7 Freigabe-Rücknahme): alles zurückgerollt, nichts zurückgesetzt. Bericht: %', v_bericht::text; end if;
   raise notice 'K7 Freigabe zurückgenommen: %', v_bericht::text;
 end $kx$;
 """
+
+
+def ersetze(t, **kw):
+    for k, v in kw.items():
+        t = t.replace('@@' + k + '@@', str(v))
+    assert '@@' not in t, re.findall('@@[A-Z_]+@@', t)
+    return t
 
 
 def dname(base, art, probe):
@@ -324,10 +365,13 @@ def dname(base, art, probe):
     return f'{base}_' + (('ruecknahme_probe' if art == 'ruecknahme' else 'probe') if probe else art)
 
 
-def pakete():
+def pakete(fremd_x=None, fremd_a=None, funktion=None):
+    """Ohne Argumente: die auszuliefernden Dateien mit den ECHTEN Bindungswerten. Der Test baut sie mit den Werten seines Nachbaus (fremd_x, fremd_a, funktion)."""
     out = {}
-    fx = '%d|%s' % REAL_FREMD_EXPEDITION
-    fa = '%d|%s' % REAL_FREMD_AUFGABE
+    fx = fremd_x or '%d|%s' % REAL_FREMD_EXPEDITION
+    fa = fremd_a or '%d|%s' % REAL_FREMD_AUFGABE
+    fk = dict(REAL_FUNKTION, **(funktion or {}))
+    binds = lambda art: kompakt([{'sig': g, 'm': fk[g]} for g in BINDUNG[art]])  # noqa: E731
     S = {k: soll(k) for k in DREI}
     for k in DREI:
         s = S[k]
@@ -336,12 +380,13 @@ def pakete():
             for probe in (True, False):
                 t = tpl.replace('@@WAS@@', f'{s["titel"]} ({k}), ' + ('einspielen als Entwurf' if art == 'einspielen' else 'Rücknahme des Entwurfs'))
                 t = ersetze(t, PROBE='true' if probe else 'false', KEY=k, MJSON=s['m_json'], SXE=s['sx_e'], SA=s['sa'], FX=fx, FA=fa, N=s['n'],
-                            BEZ=kompakt(s['bez']) if '@@BEZ@@' in t else '', JSON=s['json'] if '@@JSON@@' in t else '')
+                            BEZ=kompakt(s['bez']) if '@@BEZ@@' in t else '', JSON=s['json'] if '@@JSON@@' in t else '',
+                            BINDS=binds(art), ANGTEST=ANG_TEST)
                 out[dname(name, art, probe) + '.sql'] = t
     tab = kompakt([{'key': k, 'sx_e': S[k]['sx_e'], 'sx_f': S[k]['sx_f'], 'sa': S[k]['sa'], 'themen': sorted({v['thema_schluessel'] for v in lade(k)['voraussetzungen']})} for k in DREI])
     for art, tpl, was in (('einspielen', FREIGABE, 'Freigabe (Status entwurf -> freigegeben)'), ('ruecknahme', FREI_RUECK, 'Rücknahme der Freigabe (Status freigegeben -> entwurf)')):
         for probe in (True, False):
-            t = ersetze(tpl.replace('@@WAS@@', was), PROBE='true' if probe else 'false', TAB=tab, FX=fx, FA=fa)
+            t = ersetze(tpl.replace('@@WAS@@', was), PROBE='true' if probe else 'false', TAB=tab, FX=fx, FA=fa, BINDS=binds('freigabe'), ANGTEST=ANG_TEST)
             out[dname('expedition_k7_freigabe', art, probe) + '.sql'] = t
     return out
 

@@ -47,8 +47,8 @@
    "k": "b",
    "y": "luecken",
    "f": {
-    "text": "Zum Vergleich: Ein Sechseck lässt sich von einer Ecke aus in Dreiecke zerlegen. Wie viele Dreiecke sind das, und wie groß ist die Winkelsumme im Sechseck?",
-    "schablone": "Das Sechseck hat □ Dreiecke und die Winkelsumme □°.",
+    "text": "Zum Vergleich ein Blick auf das Sechseck allein, ohne den Mittelpunkt: Zeichne von einer Ecke aus die drei Diagonalen zu den Ecken, die nicht neben dieser Ecke liegen. Das Sechseck wird dadurch in Dreiecke zerlegt.",
+    "schablone": "Von einer Ecke aus entstehen □ Dreiecke. Die Innenwinkelsumme beträgt □°.",
     "hinweis": "Trage zuerst die Anzahl der Dreiecke ein, dann die Winkelsumme in Grad"
    },
    "o": {
@@ -61,8 +61,8 @@
     "4",
     "720"
    ],
-   "w": "Von einer Ecke aus gibt es zu den übrigen Ecken Diagonalen. Ein n-Eck zerfällt so in n − 2 Dreiecke: 6 − 2 = 4. Jedes Dreieck hat 180°: 4 · 180° = 720°.",
-   "h": "Ein Dreieck hat 3 Ecken und eine Winkelsumme von 180°. Wie viele Dreiecke passen in ein n-Eck?",
+   "w": "Von einer Ecke aus gibt es zu den nicht benachbarten Ecken drei Diagonalen; sie zerlegen das Sechseck in 4 Dreiecke (allgemein n − 2 Dreiecke). Jedes Dreieck hat 180°: 4 · 180° = 720°. Gegenprobe mit den sechs Dreiecken aus Teil a: 6 · 180° = 1 080°; davon gehören 360° zum vollen Winkel in der Mitte, bleibt 1 080° − 360° = 720°.",
+   "h": "Ein Dreieck hat die Winkelsumme 180°. Zähle die Dreiecke in deiner Zerlegung.",
    "bezug": {
     "thema_schluessel": "geometrie.winkelsaetze",
     "lernziel": "vieleck"
@@ -72,7 +72,7 @@
    "k": "c",
    "y": "zahl",
    "f": {
-    "text": "Jedes der sechs Dreiecke hat eine Grundseite von 4 m und eine Höhe von 3,5 m (auf eine Nachkommastelle gerundet, rechne mit diesem Wert). Wie groß ist die Fläche des ganzen Platzes?"
+    "text": "Zurück zu den sechs Dreiecken um den Mittelpunkt: Jedes der sechs Dreiecke hat eine Grundseite von 4 m und eine Höhe von 3,5 m (auf eine Nachkommastelle gerundet, rechne mit diesem Wert). Wie groß ist die Fläche des ganzen Platzes?"
    },
    "o": {
     "wert": 42,
@@ -94,8 +94,7 @@
    },
    "o": {
     "wert": 1570.8,
-    "einheit": "€",
-    "toleranz": 0.01
+    "einheit": "€"
    },
    "c": "42 * 1.1 * 40 * 0.85",
    "w": "Gegeben: 42 m², 10 % Verschnitt, 40 € je m², 15 % Rabatt auf den Gesamtpreis. Gesucht: Preis. Ansatz: bestellte Fläche · Preis je m² · 0,85. Rechnung: 42 · 1,1 = 46,2 m²; 46,2 · 40 = 1 848 €; 1 848 · 0,85 = 1 570,80. Antwort: Das Pflaster kostet 1 570,80 €.",

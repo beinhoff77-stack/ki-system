@@ -47,8 +47,11 @@ for opt, (m, c0) in {'4 · (2x + 20)': (8, 80), '4 · (8x + 20)': (32, 80), 'x �
     ok = (m, c0) != (8, 20)
     print(f'{"ok " if ok else "FEHLER"} Spielplatz d falsche Option {opt}: gäbe {m}x + {c0} statt 8x + 20')
     if not ok: fehler.append('d ' + opt)
-pruefe('Spielplatz e', t['e']['o']['wert'], (diff[1] * 6 + diff[0]) / 4)
-pruefe('Spielplatz e Probe 68 m2', 68, (6 + 2) * (6 + 10) - 6 * (6 + 4))
+zuwachs = diff[1] * 6 + diff[0]
+pruefe('Spielplatz e (Plan 2 minus Plan 1, Plan 1 aus Skizze)', t['e']['o']['wert'], 6 * 10 + zuwachs - D(str(gauss)))
+pruefe('Spielplatz e Probe über (x+2)(x+10)', t['e']['o']['wert'], (6 + 2) * (6 + 10) - D(str(gauss)))
+pruefe('Spielplatz Zuwachs 68 m2 = 17 Pakete', 17, zuwachs / 4)
+pruefe('Spielplatz d: für jedes ganze x ganze Pakete', 1, 1 if all((diff[1] * x + diff[0]) % 4 == 0 for x in range(0, 100)) else 0)
 
 # --- Preisentwicklung --------------------------------------------------------------
 t = lade('7-preisentwicklung')
@@ -61,7 +64,8 @@ pruefe('Preis b 480 * 88 %', 422.4, D(480) * D(88) / 100)
 x = D(330) * 100 / 110
 pruefe('Preis c', t['c']['o']['wert'], x)
 pruefe('Preis c Probe', 330, x + x * 10 / 100)
-pruefe('Preis d', t['d']['o']['wert'], D(9) * 100 / D(300))
+pruefe('Preis d (Kapital 300 aus Teil c)', t['d']['o']['wert'], D(9) * 100 / x)
+pruefe('Preis d Vergleich 300 + 9 = 309 < 330', 1, 1 if x + 9 < 330 else 0)
 b100 = D(100); b110 = b100 * D(110) / 100; b99 = b110 * D(90) / 100
 pruefe('Preis e Beispiel 100 -> 110 -> 99', 99, b99)
 print('ok  Preis e Optionen: richtig "1 % weniger, 1,1·0,9 = 0,99" (Beispiel 99 von 100); falsch: +10-10=0 (Prozente addiert); 1,01 (Rechenfehler, 1,1·0,9 = 0,99); "10 % weniger" (Aufschlag vergessen)')
@@ -71,11 +75,13 @@ assert D('1.1') * D('0.9') == D('0.99')
 t = lade('7-pflasterplatz')
 pruefe('Pflaster a', t['a']['o']['wert'], (180 - D(360) / 6) / 2)
 pruefe('Pflaster b', t['b']['o']['werte'], [6 - 2, (6 - 2) * 180])
+pruefe('Pflaster b Gegenprobe 6*180 - 360', 720, 6 * 180 - 360)
 fl = 6 * D(4) * D('3.5') / 2
 pruefe('Pflaster c', t['c']['o']['wert'], fl)
 pruefe('Pflaster d', t['d']['o']['wert'], (fl + fl * 10 / 100) * 40 * (1 - D(15) / 100))
 a = t['e']['a']
 pruefe('Pflaster e', a[t['e']['o']['index']].rstrip('°'), D((8 - 2) * 180) / 8)
+assert 'toleranz' not in t['d']['o'] and 'toleranz' not in lade('7-preisentwicklung')['a']['o'], 'Cent-Beträge ohne Toleranz'
 for opt, v in {'45°': D(360) / 8, '1 080°': D(1080), '120°': D((6 - 2) * 180) / 6}.items():
     ok = v != 135 and opt in a
     print(f'{"ok " if ok else "FEHLER"} Pflaster e falsche Option {opt}: entsteht als {"360:8" if opt=="45°" else "Winkelsumme" if opt.startswith("1 ") else "Innenwinkel Sechseck"} = {v}')

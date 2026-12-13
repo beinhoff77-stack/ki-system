@@ -21,6 +21,7 @@ import regelbezug_sql_test as T  # noqa: E402
 AUS = WURZEL / 'tools' / 'tests' / 'aus'
 DREI = P.DREI
 ZAEHLER = {'faelle': 0}
+PAK = {}   # die im Test verwendeten Pakete: wie ausgeliefert, nur die zwei Bindungswerte der übrigen Expeditionen stammen aus dem Nachbau (siehe main)
 
 
 def ok(text):
@@ -108,7 +109,7 @@ def nachbau(pg):
         for th, lz in lst:
             teile.append(f"insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am) select {kid}, e.id, '{lz}', true, now() from schule.thema t join schule.einheit e on e.thema_id = t.id "
                          f"where t.schluessel = '{th}' and e.status = 'freigegeben';")
-    teile.append("delete from schule.expedition_angebot;")   # Trigger hat Angebote für Bestand angelegt? Bestand hat keine Voraussetzungen -> keine; zur Sicherheit leeren
+    teile.append("delete from schule.expedition_angebot; insert into schule.expedition_angebot (lernender_id, expedition_id, angeboten_am) values (1, 8, '2026-12-02 10:00+00');")   # wie live: ein Angebot eines echten Kindes für eine Bestands-Expedition
     pg.sql('\n'.join(teile))
 
 
@@ -124,7 +125,7 @@ class PGX(T.PG):
         return self.sql('\\pset tuples_only on\n\\pset format unaligned\n' + sql).strip()
 
     def datei(self, name, erwartet_fehler=None, ersetze=None):
-        t = (AUS / name).read_text(encoding='utf-8')
+        t = PAK[name]
         for a, b in (ersetze or []):
             assert a in t, a
             t = t.replace(a, b)
@@ -145,6 +146,7 @@ def main():
     out = P.pakete()
     pruefe_formal(out)
     pg = PGX(b)
+    PAK.clear()
     try:
         # 0. Fehler im Testwerkzeug werden rot
         try:
@@ -164,13 +166,21 @@ def main():
         falsch = [f'{n}: echte Datenbank {m}, Nachbau {ist.get(n)}' for n, m in F.REAL_FUNKTION_MD5.items() if ist.get(n) != m]
         assert not falsch, falsch
         ok(f'{len(F.REAL_FUNKTION_MD5)} Funktionen im Nachbau (aus den Migrationen) haben denselben md5(pg_get_functiondef) wie die echte Datenbank')
-        # 2. Bindungswerte der echten Datenbank im Nachbau
-        r = pg.q("select count(*) || '|' || md5(string_agg(schluessel || ':' || version || ':' || status, ',' order by schluessel)) from schule.expedition")
-        assert r == '%d|%s' % P.REAL_FREMD_EXPEDITION, r
-        r = pg.q("select count(*) || '|' || md5(string_agg(a.id || ':' || a.expedition_id || ':' || a.teil || ':' || a.freigegeben, ',' order by a.id)) from schule.aufgabe a where a.pool = 'expedition'")
-        assert r == '%d|%s' % P.REAL_FREMD_AUFGABE, r
-        ok('Nachbau-Bestand (21 Expeditionen, 90 Teile) liefert dieselben Bindungswerte wie die echte Datenbank: 21|96d91d4f…, 90|a8c2fd10…')
+        # 2. Zahl der Bestandszeilen wie live
+        assert pg.q("select count(*) from schule.expedition") == '21' and pg.q("select count(*) from schule.aufgabe where pool = 'expedition'") == '90'
+        ok('Nachbau-Bestand: 21 Expeditionen, 90 Expedition-Teile, 1 Angebot eines echten Kindes (wie live)')
 
+        # Die Bindungswerte (vollständige Zeilen) der übrigen Expeditionen kennt der Nachbau nicht aus der echten Datenbank (Zeitstempel, Titel, Texte):
+        # der Test baut die Pakete mit den Nachbau-Werten, sonst gleich; die echten Werte stehen in den ausgelieferten Dateien (Abgleich gegen die echte Datenbank im Bericht).
+        fx = pg.q("select count(*) || '|' || md5(coalesce(string_agg(md5(x::text), ',' order by x.id), '')) from schule.expedition x where x.schluessel <> all(array['7-spielplatz','7-preisentwicklung','7-pflasterplatz'])")
+        fa = pg.q("select count(*) || '|' || md5(coalesce(string_agg(md5(a::text), ',' order by a.id), '')) from schule.aufgabe a where a.pool = 'expedition'")
+        PAK.update(P.pakete(fremd_x=fx, fremd_a=fa))
+        assert fx.split('|')[0] == '21' and fa.split('|')[0] == '90'
+        for n, t in PAK.items():
+            real = out[n]
+            assert t != real or n.startswith('expedition_k7_x')
+            assert t.replace(fx, '%d|%s' % P.REAL_FREMD_EXPEDITION, 1).replace(fa, '%d|%s' % P.REAL_FREMD_AUFGABE, 1) == real, n
+        ok('Test-Pakete = ausgelieferte Pakete bis auf die zwei Bindungswerte der übrigen Bestands-Zeilen (Nachbau hat andere Zeitstempel/Texte als die echten Zeilen)')
         s0 = zustand(pg)
         # 3. Probe ändert nichts, Einspielen = Soll, zweiter Lauf
         for k in DREI:
@@ -270,6 +280,41 @@ def main():
         pg.datei(E, erwartet_fehler='Schreibprüfung', ersetze=[(marke, "  update schule.lernender set zeitzone = zeitzone where id = 1;\n" + marke)])
         ok('Negativtest: Schreibzugriff ohne sichtbare Änderung (update auf sich selbst) wird von der xmin-Schreibprüfung gemeldet')
         pg.datei(E)
+        # 5b Geschwister und Angebote: nur die Änderung der eigenen Operation ist vom Fingerabdruck ausgenommen
+        z_alle = zustand(pg)
+        sib = "(select id from schule.expedition where schluessel = '7-spielplatz')"
+        marke = '  execute v_sql_fp into v_fp_nach;'
+        R = 'expedition_k7_pflasterplatz_ruecknahme.sql'
+        for datei, beschr, sql, erw in (
+                (E, 'Einspielen (fertig): Teil der Geschwister-Expedition gelöscht', f"delete from schule.aufgabe where expedition_id = {sib} and teil = 'e';", 'Fingerabdruck verändert: aufgabe'),
+                (E, 'Einspielen (fertig): Kopf der Geschwister-Expedition geändert', "update schule.expedition set titel = 'x' where schluessel = '7-preisentwicklung';", 'Fingerabdruck verändert: expedition'),
+                (E, 'Einspielen (fertig): Angebotszeile gelöscht', "delete from schule.expedition_angebot;", 'Fingerabdruck verändert: expedition_angebot'),
+                (R, 'Rücknahme: Teil der Geschwister-Expedition gelöscht', f"delete from schule.aufgabe where expedition_id = {sib} and teil = 'e';", 'Fingerabdruck verändert: aufgabe'),
+                (R, 'Rücknahme: Angebotszeile (anderes Kind) gelöscht', "delete from schule.expedition_angebot;", 'Fingerabdruck verändert: expedition_angebot'),
+                ('expedition_k7_freigabe_einspielen.sql', 'Freigabe: Teil gelöscht', "delete from schule.aufgabe where teil = 'e' and expedition_id in (select id from schule.expedition where schluessel like '7-%');", 'Fingerabdruck verändert: aufgabe'),
+                ('expedition_k7_freigabe_einspielen.sql', 'Freigabe: Angebotszeile gelöscht', "delete from schule.expedition_angebot;", 'Fingerabdruck verändert: expedition_angebot'),
+                ('expedition_k7_freigabe_einspielen.sql', 'Freigabe: neben status noch der Titel geändert', "update schule.expedition set titel = 'x' where schluessel = '7-spielplatz';", 'außer status')):
+            pg.datei(datei, erwartet_fehler=erw, ersetze=[(marke if 'freigabe' not in datei or 'Titel' not in beschr else "  select md5(coalesce(string_agg(md5((to_jsonb(x) - 'status')::text), ',' order by x.id), '')) into v_k1", ('  ' + sql + '\n' + marke) if 'Titel' not in beschr or 'freigabe' not in datei else '  ' + sql + '\n  select md5(coalesce(string_agg(md5((to_jsonb(x) - \'status\')::text), \',\' order by x.id), \'\')) into v_k1')])
+            assert zustand(pg) == z_alle, beschr
+            ok(f'Negativtest "{beschr}": Fingerabdruck/Prüfung schlägt an ({erw}), alles zurückgerollt, Zustand unverändert')
+        # 5c IS DISTINCT FROM: ein fehlendes Feld im Funktionsergebnis (NULL) darf nicht still durchgehen
+        pg.datei(R)
+        z_pf = zustand(pg)
+        pg.datei(E, erwartet_fehler='Funktionsergebnis unerwartet', ersetze=[("v_res := schule.expedition_importieren(v_json, 'entwurf');", "v_res := schule.expedition_importieren(v_json, 'entwurf') - 'teile_gesperrt';")])
+        pg.datei(E, erwartet_fehler='Funktionsergebnis unerwartet', ersetze=[("v_res := schule.expedition_importieren(v_json, 'entwurf');", "v_res := schule.expedition_importieren(v_json, 'entwurf') - 'status';")])
+        assert zustand(pg) == z_pf
+        ok('Negativtest: fehlt "teile_gesperrt" oder "status" im Ergebnis der Importfunktion (NULL), bricht das Paket ab (IS DISTINCT FROM statt <>), zurückgerollt')
+        # 5d Funktionsstand zur Laufzeit gebunden
+        for sig, aend, teil in (('schule.expedition_importieren(jsonb, text)', "set statement_timeout = '5s'", 'expedition_importieren'),
+                                ('schule.expedition_sichtbar(bigint, schule.expedition)', "set work_mem = '5MB'", 'expedition_sichtbar'),
+                                ('schule.expedition_voraussetzungen_ok(bigint, schule.expedition)', "set work_mem = '5MB'", 'expedition_voraussetzungen_ok')):
+            t = PAK[E.replace('_einspielen', '_einspielen')]
+            pg.sql(f"alter function {sig} {aend};\ndo $rbpaket$ begin execute $rbpaketinhalt${t}$rbpaketinhalt$; end $rbpaket$;", erwartet_fehler=f'Funktion schule.{teil}')
+            assert zustand(pg) == z_pf
+        t = PAK['expedition_k7_freigabe_einspielen.sql']
+        pg.sql(f"alter function schule.expedition_zustand(bigint, schule.expedition) set work_mem = '5MB';\ndo $rbpaket$ begin execute $rbpaketinhalt${t}$rbpaketinhalt$; end $rbpaket$;", erwartet_fehler='Funktion schule.expedition_zustand')
+        ok('Negativtest: Importfunktion, Sichtbarkeits-, Voraussetzungs- und Zustandsfunktion im Nachbau verändert -> das Paket bricht VOR dem Schreiben mit "Paket erwartet md5 …, Datenbank liefert …" ab')
+        pg.datei(E)
 
         # 6. Lese-Funktionen
         def kind(l):
@@ -305,11 +350,19 @@ def main():
         # Rücknahme der Freigabe
         pg.datei('expedition_k7_freigabe_ruecknahme_probe.sql', erwartet_fehler='PROBELAUF bestanden')
         assert zustand(pg) == st1
+        # Zeitanker: Angebot eines ECHTEN Kindes -> Rücknahme bricht ab und löscht nichts; Angebot eines Testkindes -> mitgelöscht und im Bericht gezählt
         pg.sql("insert into schule.expedition_angebot (lernender_id, expedition_id, angeboten_am) select 2, id, now() from schule.expedition where schluessel = '7-spielplatz';")
+        zz = zustand(pg)
+        pg.datei('expedition_k7_freigabe_ruecknahme.sql', erwartet_fehler='Zeitanker')
+        pg.datei('expedition_k7_spielplatz_ruecknahme.sql', erwartet_fehler='RÜCKNAHME ABBRUCH')
+        assert zustand(pg) == zz
+        ok('Zeitanker: Angebotszeile eines echten Kindes -> Freigabe-Rücknahme und Entwurfs-Rücknahme brechen ab ("Zeitanker einer Staffelung"), nichts gelöscht')
+        pg.sql("delete from schule.expedition_angebot where lernender_id = 2;")
+        pg.sql("insert into schule.expedition_angebot (lernender_id, expedition_id, angeboten_am) select 3, id, now() from schule.expedition where schluessel = '7-spielplatz';")
         o = pg.datei('expedition_k7_freigabe_ruecknahme.sql')
-        assert '"zurueckgesetzt": 3' in o and '"angebote_geloescht": 1' in o, o[-500:]
+        assert '"zurueckgesetzt": 3' in o and '"angebote_testkinder_geloescht": 1' in o, o[-500:]
         assert zustand(pg) == z_vor
-        ok('Rücknahme der Freigabe: Zustand md5-gleich zu vor der Freigabe (eine zwischendurch entstandene Angebotszeile wurde mitgelöscht); Kind B sieht wieder keine: ' + str(liste(2)))
+        ok('Rücknahme der Freigabe: Angebot eines Testkindes mitgelöscht und gemeldet (1); danach Zustand aller Tabellen md5-gleich zu vor der Freigabe; Kind B sieht wieder keine: ' + str(liste(2)))
         assert liste(2) == []
         # Rücknahme der Freigabe bricht ab, wenn ein Kind begonnen hat
         pg.datei('expedition_k7_freigabe_einspielen.sql')

@@ -4657,12 +4657,12 @@ test('LW-3b: Info-Seite – „Lehrplan von:“ statt „Einordnen“', async (t
 // Nachgestellter Server wie EX-S (lernen-api 0.9.3): expeditionen[] mit angeboten_am/ausgeblendet/sterne_*, expeditionen_stand, schule_expedition_spaeter, schule_reise_karte.
 // Erfundene Daten: Kind A (Klasse 5), Expedition 7 = „Die Wetterstation“ (5-wetterstation, Station 9 Neumayer-Station III).
 const EX_HEUTE = '2026-11-23';
-function exServer({ zustand = 'angeboten', frei = true, erledigt = [], angebotenAm = EX_HEUTE + 'T08:00:00Z', ausgeblendet = false, geschafftFertig = null, nachLandung = false } = {}) {
+function exServer({ sieben = false, gesamt = 21, zustand = 'angeboten', frei = true, erledigt = [], angebotenAm = EX_HEUTE + 'T08:00:00Z', ausgeblendet = false, geschafftFertig = null, nachLandung = false } = {}) {
   const st = { frei: frei && !nachLandung, ausgeblendet, erledigt: [...erledigt], spaeter: 0, karte: 0, geschafft: null };
   const x = () => {
     const fertig = st.erledigt.length === 3;
     const z = fertig ? 'geschafft' : st.erledigt.length ? 'begonnen' : zustand;
-    return { id: 7, schluessel: '5-wetterstation', titel: 'Die Wetterstation', klasse: { gym_by: 5 }, einleitung: 'Auf deiner Reise besuchst du eine Wetterstation.', zustand: z,
+    return { id: sieben ? 25 : 7, schluessel: sieben ? '7-spielplatz' : '5-wetterstation', titel: sieben ? 'Spielplatz-Umbau' : 'Die Wetterstation', klasse: { gym_by: sieben ? 7 : 5 }, einleitung: 'Auf deiner Reise besuchst du eine Wetterstation.', zustand: z,
       teile_gesamt: 3, teile_erledigt: st.erledigt.length,
       teile: [601, 602, 603].map((id) => ({ ...zeig(AUFG[id]), k: AUFG[id].k, erledigt: st.erledigt.includes(id), richtig_erst: st.erledigt.includes(id) && (st.richtig?.[id] ?? false),
         ...(st.erledigt.includes(id) ? { loesung: AUFG[id].loesung, loesungsweg: 'So wird gerechnet.' } : {}) })),
@@ -4673,7 +4673,7 @@ function exServer({ zustand = 'angeboten', frei = true, erledigt = [], angeboten
     if (aktion === 'schule_konto') { const k = structuredClone(e); const xs = st.frei ? [x()] : [];
       const offen = xs.filter((y) => ['angeboten', 'begonnen'].includes(y.zustand));
       k.expeditionen = xs;
-      k.expeditionen_stand = { stationen_gesamt: 21, stationen_geschafft: xs.filter((y) => y.zustand === 'geschafft').length, angeboten: offen.length, vorn: offen.filter((y) => !y.ausgeblendet).length,
+      k.expeditionen_stand = { stationen_gesamt: gesamt, stationen_geschafft: xs.filter((y) => y.zustand === 'geschafft').length, angeboten: offen.length, vorn: offen.filter((y) => !y.ausgeblendet).length,
         oben_id: offen.find((y) => !y.ausgeblendet)?.id ?? null, heute: EX_HEUTE, angebote: [] };
       return k; }
     if (aktion === 'schule_uebung_pruefen') {
@@ -4843,6 +4843,42 @@ test('EX-App: Ansicht 3 nach geschaffter Expedition – 3b fehlerfrei 200 ★, 3
     await page.screenshot({ path: path.join(root, `test-results/ex-3${falsch ? 'a-geschafft' : 'b-fehlerfrei'}-${w}.png`) });
     await ab.getByRole('link', { name: 'Stempel-Sammlung ansehen' }).click();
     await page.waitForURL(/#\/stationen\/1$/); await page.getByText('1 von 21 Stationen').waitFor();
+  }
+});
+
+test('EX-App: Stationen 22 bis 24 (Klasse 7) – Datenbank OHNE die drei: alles wie bisher (21 Plätze, „von 21“); MIT den drei: „Station 22 von 24“, 24 Plätze, Klasse-7-Gruppe, Ansicht 1 und Sammlung (360)', async (t) => {
+  // ohne: Server kennt nur 21 Stationen (gesamt 21), Expedition 7 = Wetterstation → keine der drei erscheint
+  { const ex = exServer({ gesamt: 21 });
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen });
+    await page.addInitScript(() => localStorage.setItem('lern.exfrei.1.7', '1'));
+    await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(origin + '/#/stationen/1'); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+    assert.equal(await page.locator('.lr-ex-platz').count(), 21);
+    assert.deepEqual(await page.locator('.lr-ex-gruppe-kopf').allInnerTexts(), ['KLASSE 5 · 10 STATIONEN', 'KLASSE 8 · 11 STATIONEN']);
+    assert.match(await page.locator('.lr-ex-samml-zahl').innerText(), /0 von 21 Stationen/);
+    assert.doesNotMatch(await page.locator('main').innerText(), /Concordia|Kunlun|Dome Fuji|Station 2[234]/);
+  }
+  // mit: gesamt 24, die Expedition 7-spielplatz ist freigeschaltet (Station 22, Concordia)
+  for (const gestaltung of ['tag', 'nacht']) {
+    const ex = exServer({ sieben: true, gesamt: 24 });
+    const { page } = await setup(t, { gestaltung, anpassen: ex.anpassen });
+    page._ohneKarte = true;
+    await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(origin + '/#/reise/1');
+    const a = page.locator('.lr-abschluss .lr-ex-frei'); await a.waitFor();
+    const txt = await a.innerText();
+    assert.match(txt, /ANTARKTIS · STATION 22 VON 24/);
+    assert.match(txt, /Spielplatz-Umbau an der Concordia-Station/);
+    await page.waitForTimeout(1900);
+    await page.screenshot({ path: path.join(root, `test-results/ex-s22-ansicht1-360-${gestaltung}.png`) });
+    await page.goto(origin + '/#/stationen/1'); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+    assert.equal(await page.locator('.lr-ex-platz').count(), 24);
+    assert.deepEqual(await page.locator('.lr-ex-gruppe-kopf').allInnerTexts(), ['KLASSE 5 · 10 STATIONEN', 'KLASSE 7 · 3 STATIONEN', 'KLASSE 8 · 11 STATIONEN']);
+    assert.match(await page.locator('.lr-ex-samml-kopf').innerText(), /0 von 24 Stationen/);
+    for (const n of [22, 23, 24]) assert.equal(await page.getByRole('button', { name: new RegExp('Station ' + n + ',') }).count(), 1, 'Station ' + n);
+    const abgeschnitten = await page.evaluate(() => [...document.querySelectorAll('.lr-ex-name')].filter((n) => n.scrollWidth > n.clientWidth + 1).map((n) => n.textContent));
+    assert.deepEqual(abgeschnitten, []);
+    await page.screenshot({ path: path.join(root, `test-results/ex-s22-sammlung-360-${gestaltung}.png`), fullPage: true });
   }
 });
 

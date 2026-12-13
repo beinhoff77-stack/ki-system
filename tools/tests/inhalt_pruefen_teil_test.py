@@ -41,11 +41,25 @@ f = fehler([B('terme.umformen', 'ausmultiplizieren'), B('terme.umformen', 'summe
 f = fehler([B('terme.umformen_teil2', 'ausmultiplizieren'), B('terme.umformen', 'zusammenfassen'), B('messen.flaechen_vielecke', 'zusammengesetzt')]); assert any('terme.umformen_teil2/ausmultiplizieren' in x for x in f), f
 # 4 Teil-Thema ohne Stamm-Datei -> Thema fehlt
 f = fehler([B('gibtes.nicht_teil2', 'x'), B('terme.umformen', 'zusammenfassen'), B('messen.flaechen_vielecke', 'zusammengesetzt')]); assert any('Thema gibt es nicht' in x for x in f), f
-# 5 ungeteiltes Thema mit _teil2-Namen und erfundenem Lernziel -> Fehler
-f = fehler([B('bruch.prozent_teil2', 'rabatt_aufschlag'), B('terme.umformen', 'zusammenfassen'), B('messen.flaechen_vielecke', 'zusammengesetzt')]); assert f == [] or any('Lernkarte' in x for x in f), f  # Stamm ungeteilt: Familie genügt
+# 5 ungeteiltes Thema mit _teil2-Namen: nicht in der Teil-Zuordnung -> FEHLER (kein Rückfall auf die Lernziele des Stamms)
+f = fehler([B('bruch.prozent_teil2', 'rabatt_aufschlag'), B('terme.umformen', 'zusammenfassen'), B('messen.flaechen_vielecke', 'zusammengesetzt')]); assert any('nicht eingetragen' in x for x in f), f
+# 5b unbekannter Teil _teil999 mit einem Lernziel, das der Stamm hat -> FEHLER
+f = fehler([B('terme.umformen_teil999', 'ausmultiplizieren'), B('terme.umformen', 'zusammenfassen'), B('messen.flaechen_vielecke', 'zusammengesetzt')]); assert any('terme.umformen_teil999' in x and 'nicht eingetragen' in x for x in f), f
+# 5c Teil-Zuordnung fehlt / defekt / leer / ohne Einträge -> FEHLER statt Rückfall auf alle Lernziele des Stamms
+orig = ip.PLAN_PFAD
+try:
+    with tempfile.TemporaryDirectory() as t:
+        for name, inhalt in (('fehlt.json', None), ('defekt.json', '{kaputt'), ('leer.json', '{"einheiten": {}}'), ('ohne.json', '{}')):
+            if inhalt is not None: (Path(t) / name).write_text(inhalt, encoding='utf-8')
+            ip.PLAN_PFAD = Path(t) / name
+            f = fehler(OK3); assert any('Teil-Zuordnung' in x for x in f), (name, f)
+            f = fehler([B('bruch.prozent', 'rabatt_aufschlag'), B('terme.umformen', 'zusammenfassen'), B('messen.flaechen_vielecke', 'zusammengesetzt')]); assert any('Teil-Zuordnung' in x for x in f), (name, f)
+finally:
+    ip.PLAN_PFAD = orig
+f = fehler(OK3); assert f == [], f
 # 6 Bestand: 8-schulfest (Teil-Thema stochastik.grundbegriffe_teil2) ohne Fehler
 fe, _w, _i = ip.pruefe_expedition(WURZEL / 'inhalte/expeditionen/8-schulfest.json'); assert fe == [], fe
 # 7 Bestand gesamt: keine Datei mit FEHLER
 for p in sorted((WURZEL / 'inhalte/expeditionen').glob('*.json')):
     fe, _w, _i = ip.pruefe_expedition(p); assert fe == [], (p.name, fe)
-print('inhalt_pruefen_teil_test: OK (7 Fälle, %d Expeditionen ohne Fehler)' % len(list((WURZEL / 'inhalte/expeditionen').glob('*.json'))))
+print('inhalt_pruefen_teil_test: OK (11 Fälle, %d Expeditionen ohne Fehler)' % len(list((WURZEL / 'inhalte/expeditionen').glob('*.json'))))

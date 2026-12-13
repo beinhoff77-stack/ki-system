@@ -4657,7 +4657,7 @@ test('LW-3b: Info-Seite – „Lehrplan von:“ statt „Einordnen“', async (t
 // Nachgestellter Server wie EX-S (lernen-api 0.9.3): expeditionen[] mit angeboten_am/ausgeblendet/sterne_*, expeditionen_stand, schule_expedition_spaeter, schule_reise_karte.
 // Erfundene Daten: Kind A (Klasse 5), Expedition 7 = „Die Wetterstation“ (5-wetterstation, Station 9 Neumayer-Station III).
 const EX_HEUTE = '2026-11-23';
-function exServer({ zustand = 'angeboten', frei = true, erledigt = [], angebotenAm = EX_HEUTE + 'T08:00:00Z', ausgeblendet = false, geschafftFertig = null, nachLandung = false } = {}) {
+function exServer({ zustand = 'angeboten', frei = true, erledigt = [], angebotenAm = EX_HEUTE + 'T08:00:00Z', ausgeblendet = false, geschafftFertig = null, nachLandung = false, staffel = null } = {}) {
   const st = { frei: frei && !nachLandung, ausgeblendet, erledigt: [...erledigt], spaeter: 0, karte: 0, geschafft: null };
   const x = () => {
     const fertig = st.erledigt.length === 3;
@@ -4674,7 +4674,7 @@ function exServer({ zustand = 'angeboten', frei = true, erledigt = [], angeboten
       const offen = xs.filter((y) => ['angeboten', 'begonnen'].includes(y.zustand));
       k.expeditionen = xs;
       k.expeditionen_stand = { stationen_gesamt: 21, stationen_geschafft: xs.filter((y) => y.zustand === 'geschafft').length, angeboten: offen.length, vorn: offen.filter((y) => !y.ausgeblendet).length,
-        oben_id: offen.find((y) => !y.ausgeblendet)?.id ?? null, heute: EX_HEUTE, angebote: [] };
+        oben_id: offen.find((y) => !y.ausgeblendet)?.id ?? null, heute: EX_HEUTE, angebote: [], ...(staffel || {}) }; // staffel: neue Felder der Datenbank (abstand_lerntage, wartend, bald_lerntage); ohne = alte Datenbank
       return k; }
     if (aktion === 'schule_uebung_pruefen') {
       if (e?.landung && nachLandung) st.frei = true; // Auslöser auf karte_stand.sitzt: die Landung schaltet frei
@@ -4886,6 +4886,63 @@ test('EX-App: Stempel-Sammlung „k von 21 Stationen“ – je Station ein Platz
     await page.locator('.lr-abschluss.lr-ab-fertig .lr-ex-frei').waitFor();
     assert.doesNotMatch(await page.locator('main').innerText(), /freiwillig/i);
   }
+});
+
+// Staffelung (inhalte/plan/expeditionen-staffelung.md): wartende Expeditionen als „bald“, ohne Titel; alte Datenbank (ohne die neuen Felder) wie bisher
+test('EX-Staffel: wartende Expedition zeigt „Nächste Expedition in etwa N Lerntagen“ (kein Titel), Reisepass „bald“; hell und dunkel, 360 px', async (t) => {
+  for (const gestaltung of ['tag', 'nacht']) {
+    const ex = exServer({ frei: false, staffel: { abstand_lerntage: 15, wartend: ['5-wetterstation', '5-kettennachricht'], bald_lerntage: 6 } });
+    const { page } = await setup(t, { gestaltung, anpassen: ex.anpassen });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto(origin + '/#/reise/1');
+    const chip = page.locator('.lr-ex-bald'); await chip.waitFor();
+    assert.equal((await chip.innerText()).replace(/\s+/g, ' ').trim(), '⛯ Nächste Expedition in etwa 6 Lerntagen ›');
+    assert.doesNotMatch(await page.locator('main').innerText(), /Wetterstation|Kettennachricht/);
+    assert.equal(await page.locator('.lr-ex-karte').count(), 0);
+    const b = await chip.boundingBox(); assert.ok(b.height >= 44 && b.x >= 0 && b.x + b.width <= 360, 'Chip passt in 360 px und ist groß genug');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'kein Querscrollen');
+    await page.screenshot({ path: path.join(root, `test-results/ex-staffel-chip-${gestaltung}-360.png`) });
+    await chip.click(); await page.waitForURL(/#\/stationen\/1$/);
+    await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+    assert.equal(await page.locator('.lr-ex-luecke.bald').count(), 2);
+    assert.equal(await page.locator('.lr-ex-platz[aria-label$="kommt bald"]').count(), 2);
+    assert.equal(await page.locator('.lr-ex-platz.lr-ex-gesperrt:not([aria-label$="kommt bald"])').count(), 19, 'übrige bleiben gesperrt');
+    const abgeschnitten = await page.evaluate(() => [...document.querySelectorAll('.lr-ex-name')].filter((n) => n.scrollWidth > n.clientWidth + 1).map((n) => n.textContent));
+    assert.deepEqual(abgeschnitten, []);
+    await page.screenshot({ path: path.join(root, `test-results/ex-staffel-sammlung-${gestaltung}-360.png`), fullPage: true });
+    const texte = [];
+    for (const nr of [0, 1]) {
+      await page.locator('.lr-ex-platz[aria-label$="kommt bald"]').nth(nr).click();
+      const bl = page.locator('.lr-ex-blatt-info'); await bl.waitFor();
+      const bt = await bl.innerText(); assert.match(bt, /BALD[\s\S]*Kommt bald/); assert.doesNotMatch(bt, /Wetterstation|Kettennachricht/); texte.push(bt);
+      if (nr === 0) await page.screenshot({ path: path.join(root, `test-results/ex-staffel-blatt-${gestaltung}-360.png`) });
+      await bl.getByRole('button', { name: 'Schließen' }).click();
+    }
+    assert.equal(texte.filter((x) => /in etwa 6 Lerntagen frei/.test(x)).length, 1, 'genau eine ist die nächste');
+    assert.equal(texte.filter((x) => /Danach, etwa alle 15 Lerntage, kommt die nächste/.test(x)).length, 1);
+  }
+});
+
+test('EX-Staffel: Verträglichkeit – alte Datenbank (ohne neue Felder) zeigt nichts Neues; neue Datenbank ohne Wartende ebenso; sichtbare Karte mit Wartenden zeigt Zeile', async (t) => {
+  for (const [name, staffel, frei] of [['alt', null, false], ['neu, nichts wartet', { abstand_lerntage: 15, wartend: [], bald_lerntage: null }, false], ['alt, offene Karte', null, true]]) {
+    const ex = exServer({ frei, staffel });
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen });
+    await page.addInitScript(() => { localStorage.setItem('lern.exfrei.1.7', '1'); }); page._ohneKarte = true;
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto(origin + '/#/reise/1');
+    await page.locator('main').waitFor(); await page.waitForTimeout(400);
+    assert.equal(await page.locator('.lr-ex-bald').count(), 0, name);
+    assert.equal(await page.locator('.lr-ex-karte').count(), frei ? 1 : 0, name);
+    assert.doesNotMatch(await page.locator('main').innerText(), /Nächste Expedition/, name);
+  }
+  const ex = exServer({ frei: true, staffel: { abstand_lerntage: 15, wartend: ['5-kettennachricht'], bald_lerntage: 1 } });
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen });
+  await page.addInitScript(() => { localStorage.setItem('lern.exfrei.1.7', '1'); }); page._ohneKarte = true;
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(origin + '/#/reise/1');
+  await page.locator('.lr-ex-karte').waitFor();
+  assert.match(await page.locator('.lr-ex-karte .lr-ex-mehr').innerText(), /Nächste Expedition: beim nächsten Lerntag/);
+  await page.screenshot({ path: path.join(root, 'test-results/ex-staffel-karte-360.png') });
 });
 
 // ---------- LZ-App + Kopf (0.91.1): Ladezeit, flüssiges Umschalten, größerer Kopf ----------

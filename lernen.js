@@ -827,10 +827,18 @@ function lernExVorKnopf(knopf, warten) {
   return knopf;
 }
 // Ansicht 2 – oberste, größte Karte der Abflugtafel; 2b – nach „Später“ ein Chip bis Lerntag-Ende
+// Staffelung: wartende Expeditionen (Voraussetzungen erfüllt, noch nicht freigegeben) – ohne Titel und Inhalt. Fehlen die Felder (alte Datenbank): null, alles wie bisher.
+const lernExBaldListe = (d) => (Array.isArray(d?.exStand?.wartend) ? d.exStand.wartend : []);
+function lernExBaldText(d) {
+  if (!lernExBaldListe(d).length) return null;
+  const n = Math.floor(Number(d.exStand.bald_lerntage));
+  return n >= 2 ? `Nächste Expedition in etwa ${n} Lerntagen` : 'Nächste Expedition: beim nächsten Lerntag';
+}
 function lernExKarte(d) {
   const x = lernExOben(d); const kindId = d.kind.id;
   if (!x) {
-    const w = lernExWartet(d); if (!w) return null;
+    const w = lernExWartet(d);
+    if (!w) { const t = lernExBaldText(d); return t ? el('a', { class: 'lr-ex-bald', href: `#/stationen/${kindId}` }, el('span', { 'aria-hidden': 'true' }, '⛯ '), t, ' ›') : null; }
     return el('button', { type: 'button', class: 'lr-ex-wartet', onclick: () => lernExFreiZeigen(d, w, { bewegt: false, spaeterRufen: false }) },
       el('span', { 'aria-hidden': 'true' }, '⛯ '), 'Expedition wartet: ', el('b', {}, w.titel), ' ›');
   }
@@ -851,7 +859,8 @@ function lernExKarte(d) {
       mitLohn ? el('div', { class: 'lr-ex-karte-lohn' }, el('b', {}, `★ ${lernZahl(g)}`), ff ? el('small', {}, `★ ${lernZahl(f)} ohne Fehler`) : null) : null),
     el('a', { class: 'lr-ex-knopf', href: ziel }, el('span', {}, el('b', {}, begonnen ? `Weiter mit Teil ${lernExBuchstabe(k)}` : 'Expedition starten'),
       n ? el('small', {}, `Teil ${lernExBuchstabe(k)} von ${n} · ${lernExMinuten(Math.max(1, n - k))}`) : null), el('span', { 'aria-hidden': 'true' }, '›')),
-    weitere ? el('a', { class: 'lr-ex-mehr', href: `#/stationen/${kindId}` }, `+${weitere} weitere ${weitere === 1 ? 'wartet' : 'warten'} im Reisepass`) : null);
+    weitere ? el('a', { class: 'lr-ex-mehr', href: `#/stationen/${kindId}` }, `+${weitere} weitere ${weitere === 1 ? 'wartet' : 'warten'} im Reisepass`)
+      : lernExBaldText(d) ? el('a', { class: 'lr-ex-mehr', href: `#/stationen/${kindId}` }, lernExBaldText(d)) : null);
 }
 // Ansicht 3 – nach geschaffter Expedition (3a 150 ★, 3b fehlerfrei 200 ★). Sterne kommen vom Server.
 function lernExGeschafftAnsicht({ d, x, sterne, fehlerfrei }) {
@@ -1210,6 +1219,15 @@ async function viewStationen(arg) {
         el('a', { class: 'lr-textlink', href: `#/expedition/${kind.id}-${x.id}` }, 'Expedition ansehen'));
       return;
     }
+    const bald = lernExBaldListe(d).indexOf(s.schluessel);
+    if (bald >= 0) {
+      const n = Math.floor(Number(d.exStand.bald_lerntage)); const ab = Number(d.exStand.abstand_lerntage) || 0;
+      zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr} VON ${gesamt} · BALD`), el('h2', {}, 'Kommt bald'),
+        el('p', {}, bald === 0 ? (n >= 2 ? `Diese Expedition ist in etwa ${n} Lerntagen frei.` : 'Diese Expedition ist beim nächsten Lerntag frei.')
+          : `Danach, etwa ${ab ? `alle ${ab} Lerntage` : 'bald'}, kommt die nächste.`),
+        el('p', { class: 'lr-leise' }, 'Du hast alle Etappen dafür geschafft. Es kommt immer nur eine Expedition auf einmal.'));
+      return;
+    }
     const abKlasse = s.klasse && kind.klasse && s.klasse > kind.klasse;
     const f = abKlasse ? null : lernExFehlt(s, karte);
     const fehlen = f ? f.filter((v) => !v.ok) : null;
@@ -1233,8 +1251,9 @@ async function viewStationen(arg) {
     const inhalt = z === 'geschafft' ? lernExStempel(s, { klein: true, ff: x.fehlerfrei === true })
       : z === 'begonnen' ? el('span', { class: 'lr-ex-luecke frei' }, el('b', {}, String(s.nr)), el('small', {}, `Teil ${kz + 1}/${n}`))
       : z === 'angeboten' ? el('span', { class: 'lr-ex-luecke frei puls' }, el('b', {}, String(s.nr)), el('small', {}, 'frei'))
+      : lernExBaldListe(d).includes(s.schluessel) ? el('span', { class: 'lr-ex-luecke bald' }, el('b', {}, String(s.nr)), el('small', {}, 'bald'))
       : el('span', { class: 'lr-ex-luecke' }, el('b', {}, String(s.nr)), el('small', { 'aria-hidden': 'true' }, '🔒'));
-    const wort = { geschafft: 'geschafft' + (x?.fehlerfrei ? ', fehlerfrei' : ''), begonnen: `begonnen, Teil ${kz + 1} von ${n}`, angeboten: 'freigeschaltet', gesperrt: 'gesperrt' }[z];
+    const wort = { geschafft: 'geschafft' + (x?.fehlerfrei ? ', fehlerfrei' : ''), begonnen: `begonnen, Teil ${kz + 1} von ${n}`, angeboten: 'freigeschaltet', gesperrt: lernExBaldListe(d).includes(s.schluessel) ? 'kommt bald' : 'gesperrt' }[z];
     return el('button', { type: 'button', class: 'lr-ex-platz lr-ex-' + z, 'aria-label': `Station ${s.nr}, ${s.kurz}: ${wort}`, onclick: () => tippen(s, x) }, inhalt, el('span', { class: 'lr-ex-name' }, s.kurz));
   };
   const klassen = [...new Set(stationen.map((s) => s.klasse))].sort((a, b) => (a ?? 99) - (b ?? 99));

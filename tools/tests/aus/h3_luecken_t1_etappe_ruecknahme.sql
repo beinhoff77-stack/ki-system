@@ -1,21 +1,21 @@
 -- H3-Lücken Tranche 1 (ETAPPE): nimmt Etappe aufteilen zurück: zuerst Aufgaben unsichtbar, Etappe aus Inhalt, Stadt, Kann-Satz, Kennzeichnung; Vorzustand md5-gleich
--- Erzeugt von tools/h3_luecken_t1.py (nicht von Hand ändern). Ein do-Block, eine Transaktion. Nur mit ausdrücklichem Satz des Projektleiters einspielen.
--- Probe (v_probe = true, rollt alles zurück) und Einspielen sind byte-gleich bis auf die Zeile v_probe. Reihenfolge: AUF_A, AUF_B, AUF_C, RF, ETAPPE (erst ETAPPE macht sichtbar); Rücknahme umgekehrt.
+-- Erzeugt von tools/h3_luecken_t1.py. Ein do-Block, eine Transaktion; nur auf ausdrücklichen Satz des Projektleiters. Probe und Einspielen gleich bis auf die Zeile v_probe. Reihenfolge AUF_A, AUF_B, AUF_C, RF, ETAPPE; Rücknahme umgekehrt.
 do $h3e$
 declare
+  v_chain boolean;
   v_probe boolean := false;
-  v_x constant jsonb := $h3j${"et":{"lernziel":"aufteilen","titel":"Im Verhältnis aufteilen","regel":"Teile zusammenzählen, ⟦einen Teil berechnen⟧, dann mit a und mit b malnehmen.","schritte":[{"text":"Ist die Summe gegeben (hier 120 €): 3 + 5 = 8 Teile."},{"text":"Ein Teil: 120 € : 8 = 15 €.","bild":{"gefaerbt":1,"teil_text":"1 Teil = 15 €"}},{"text":"3 Teile: 3 · 15 € = ⟦45 €⟧.","bild":{"teil_text":"45 €"}},{"text":"5 Teile: 5 · 15 € = ⟦75 €⟧.","bild":{"teil_text":"45 €","zeilen":[{"teile":8,"gefaerbt":5,"teil_text":"75 €"}]}},{"text":"Unterschied gegeben (30 € mehr)? Er gehört zu 5 − 3 = 2 Teilen: 30 € : 2 = ⟦15 €⟧ ein Teil.","bild":{"gefaerbt":2,"teil_text":"30 €"}},{"text":"Ein Anteil gegeben (45 € für 3 Teile)? 45 € : 3 = ⟦15 €⟧ ein Teil, alle 8 Teile: 8 · 15 € = ⟦120 €⟧.","bild":{"gefaerbt":3,"teil_text":"45 €"}}],"bild":{"typ":"bruchstreifen","teile":8,"gefaerbt":3,"ganzes":"120 €"},"fehler":"120 € : 3 und 120 € : 5 ist falsch. Zusammen wären das nur 64 €. Teile durch die ⟦Summe der Teile⟧.","einstieg":"Zwei Geschwister gewinnen 120 €. Eines hat 3 € Einsatz gezahlt, das andere 5 €. Sie verteilen im Verhältnis 3 : 5. Dafür zählt man die ⟦Teile⟧.","woerter":[["Teile","gleich große Stücke; bei 3 : 5 sind es zusammen 8"]]},"tf":{"k":"aufteilen","text":"Im Verhältnis aufteilen","lernziele":["aufteilen"]},"kann":"eine Gesamtmenge im Verhältnis aufteilen, zum Beispiel 220 im Verhältnis 8 : 3","stadt":{"art":"etappe","land_id":6,"thema_id":21,"einheit_id":9,"lernziel":"aufteilen","name":"Oldenburg","breite":53.14118,"laenge":8.21467,"geonames_id":2857458,"geonames_name":"Oldenburg","reihenfolge":9,"kuer_vorschlag":null},"ns":[{"r":381,"k":"H3T1:bruch.brueche#381","g":"Zwei Teilrechnungen nachrechnen genügt; keine Gedankenkette."},{"r":382,"k":"H3T1:bruch.brueche#382","g":"Eine Aussage prüfen: Teile zählen, ein Schritt."},{"r":384,"k":"H3T1:bruch.brueche#384","g":"Bekannter Ablauf; Einsätze nur vorher als Verhältnis aufschreiben."}],"q":"h3-luecken-t1 (Gegenprüfung 13.12.2026): nicht schwer"}$h3j$::jsonb;
-  v_m_alt constant text := '2a405ba7eec76c4086f27b3c3e8f5037'; v_m_neu constant text := 'f358ff43bfa776e862981415d4f6d300'; v_n_auf constant int := 34; v_fbh constant text := '3e429a500f2697104776ebf15ad19948';
+  v_x constant jsonb := $h3j${"kann":"eine Gesamtmenge im Verhältnis aufteilen, zum Beispiel 220 im Verhältnis 8 : 3","stadt":{"art":"etappe","land_id":6,"thema_id":21,"einheit_id":9,"lernziel":"aufteilen","name":"Oldenburg","breite":53.14118,"laenge":8.21467,"geonames_id":2857458,"geonames_name":"Oldenburg","reihenfolge":9,"kuer_vorschlag":null}}$h3j$::jsonb;
+  v_m_alt constant text := '2a405ba7eec76c4086f27b3c3e8f5037'; v_m_neu constant text := 'f358ff43bfa776e862981415d4f6d300'; v_sn constant text := $s$select md5(string_agg((to_jsonb(s) || jsonb_build_object('breite', trim_scale(s.breite), 'laenge', trim_scale(s.laenge)))::text, '|' order by s.reihenfolge)) from schule.reise_stadt s where s.land_id = 6 and s.art = 'etappe' and s.id is distinct from $1$s$; v_n_auf constant int := 34; v_fbh constant text := '2d34724b354f1330eb307e81668b7eeb';
   v_st_alt constant text := 'fe998faf911f045ac798c4a52ade450f'; v_st_neu constant text := '8a5e65f00a3b4cb113d7a6a69aa1afb8'; v_nsx constant text := 'f1b2a6630e27ed80447d13ad8bc5b861';
-  v_hz constant jsonb := '[[0, ""], [13, "54ed2b3458cf9150fed520c806b508a2"], [22, "ea75d413ce15444385b979b9a3401d42"], [34, "5803a32efb6bd0c61a3df9525fd804c6"], [34, "6f0303032fc34545c75937d3691b3fa7"]]'::jsonb;
+  v_hz constant jsonb := '[[0, ""], [13, "54ed2b3458cf9150fed520c806b508a2"], [22, "b1904b25acb4bebad4af3f841ca585b0"], [34, "3ef9db810a19da85de7592b67cde3b6b"], [34, "71689aa719b4370fcf85a950a639be53"]]'::jsonb;
   v_tabs constant text[] := array['aufgabe', 'aufgabe_fehlbild', 'aufgabe_regel', 'aufgabe_vtest', 'aufgabe_nicht_schwer', 'einheit', 'thema', 'etappe_text', 'reise_stadt', 'reise_land', 'zuordnung', 'voraussetzung', 'block', 'block_thema', 'karte_stand', 'lernziel_stand', 'versuch', 'misch_ausgabe', 'sterne', 'route', 'testsitzung', 'rueckmeldung', 'wiederholung', 'lernender', 'regel', 'abgelegt', 'besprochen', 'flug_erstabschluss', 'wdh_runde', 'wdh_runde_etappe', 'wdh_staffel_sicherung', 'cockpit_besprechung_etappe', 'cockpit_np_erstwert', 'cockpit_np_ausgabe'];
   v_f text[] := '{}'; v_xid xid; v_e bigint[]; v_row schule.einheit; v_vor jsonb; v_nach jsonb; v_sql text; v_fp_vor text[]; v_fp_nach text[]; v_n int; v_i int; v_j int; v_h text; v_ids bigint[]; v_pre bigint[] := '{}';
-  v_audit jsonb := '{}'; r record; tab text; cnt bigint; v_z text; v_bericht jsonb; v_ist_h text; v_a schule.aufgabe; v_g schule.aufgabe_fehlbild; v_b jsonb; v_inh jsonb; v_pos int; v_nst bigint; v_nsh int; v_land bigint[]; v_st_id bigint; v_nrg int; v_nfb int;
+  v_audit jsonb := '{}'; r record; tab text; cnt bigint; v_z text; v_bericht jsonb; v_ist_h text; v_a schule.aufgabe; v_g schule.aufgabe_fehlbild; v_b jsonb; v_inh jsonb; v_pos int; v_nst bigint; v_nsh int; v_land bigint[]; v_st_id bigint; v_nrg int; v_nfb int; v_nls int;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
-  v_xid := pg_current_xact_id()::xid;
-  if exists (select 1 from unnest(array['aufgabe', 'einheit', 'etappe_text', 'reise_stadt', 'reise_land', 'aufgabe_regel', 'aufgabe_fehlbild', 'aufgabe_nicht_schwer', 'lernziel_stand']) t where to_regclass('schule.' || t) is null) then
-    raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: Tabelle fehlt'; end if;
+  v_chain := pg_current_xact_id_if_assigned() is not null; v_xid := pg_current_xact_id()::xid;
+  if exists (select 1 from unnest(v_tabs) t where to_regclass('schule.' || t) is null) then
+    raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: eine der 34 geprüften Tabellen fehlt'; end if;
   if (select md5(string_agg(c.relname || '.' || t.tgname || '.' || t.tgenabled::text || '.' || pg_get_triggerdef(t.oid) || '.' || md5(p.prosrc), ' ; ' order by c.relname, t.tgname)) from pg_trigger t join pg_class c on c.oid = t.tgrelid join pg_proc p on p.oid = t.tgfoid
        where c.relnamespace = 'schule'::regnamespace and not t.tgisinternal and c.relname in ('aufgabe', 'einheit', 'etappe_text', 'reise_stadt', 'aufgabe_fehlbild', 'aufgabe_regel', 'aufgabe_nicht_schwer', 'lernziel_stand')) is distinct from '1f900da7cccc361d207f1dce89c849a0' then
     raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: Auslöser (Definition, Funktion, Aktivierung) nicht wie geprüft'; end if;
@@ -44,7 +44,9 @@ begin
   if v_i < 3 then raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: Zustand % (Aufgaben unvollständig); die Rücknahme der Aufgaben-Pakete steht an', v_i; end if;
   if v_z = 'alt' and (v_nst is not null or exists (select 1 from schule.etappe_text t where t.thema_id = 21 and t.lernziel = 'aufteilen') or exists (select 1 from schule.aufgabe_nicht_schwer n where n.aufgabe_id = any(v_ids))) then
     raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: Etappe nicht aktiv, aber Stadt, Kann-Satz oder Kennzeichnung noch da (Teilstand)'; end if;
-  -- Vorabprüfung der ganzen Kette (bevor irgendetwas zurückgenommen wird): Verweise von Kinder-/Testdaten auf die Aufgaben und die Etappe
+  -- Zeilen sperren (konkurrierende App-Zugriffe, z. B. Antworten auf gesperrte Aufgaben, warten oder scheitern am Fremdschlüssel), dann Vorabprüfung der ganzen Kette
+  perform 1 from schule.aufgabe a where a.id = any(v_ids) order by a.id for update;
+  perform 1 from schule.lernziel_stand l where l.einheit_id = 9 and l.lernziel = 'aufteilen' order by l.lernender_id for update;
   for r in select c.table_name, c.column_name from information_schema.columns c join pg_class cl on cl.relname = c.table_name and cl.relnamespace = 'schule'::regnamespace and cl.relkind = 'r'
             where c.table_schema = 'schule' and c.column_name in ('aufgabe_id', 'np_aufgabe_id', 'neue_aufgabe_id', 'ersetzt_test') and c.table_name not in ('aufgabe', 'aufgabe_regel', 'aufgabe_fehlbild', 'aufgabe_nicht_schwer') loop
     execute format('select count(*) from schule.%I where %I = any($1)', r.table_name, r.column_name) into cnt using v_ids;
@@ -61,14 +63,20 @@ begin
   select count(*) filter (where status = 'offen' and fehler_anzahl = 0 and sicherungen = 0 and letzte_sitzung_id is null), count(*) filter (where not (status = 'offen' and fehler_anzahl = 0 and sicherungen = 0 and letzte_sitzung_id is null))
     into v_n, cnt from schule.lernziel_stand where einheit_id = 9 and lernziel = 'aufteilen';
   if cnt > 0 then v_f := v_f || format('lernziel_stand: %s Zeilen mit Fortschritt zur Etappe aufteilen – Rücknahme gesperrt (Kind hat schon geübt)', cnt); end if;
+  if v_z = 'neu' then
+  select count(*) into v_nrg from schule.aufgabe_regel q0 where q0.aufgabe_id = any(v_ids) and q0.regel = 'rr.verhaeltnis';
+  select count(*), md5(string_agg(a.reihenfolge || (to_jsonb(f) - 'am' - 'aufgabe_id')::text, ';' order by a.reihenfolge, f.nr)) into v_nfb, v_ist_h from schule.aufgabe_fehlbild f join schule.aufgabe a on a.id = f.aufgabe_id where a.id = any(v_ids);
+    if v_nrg <> v_n_auf or v_nfb <> 54 or v_ist_h is distinct from v_fbh then v_f := v_f || format('Regel/Fehlbilder (RF) weichen vom Sollbestand ab (%s Regeln, %s Fehlbilder)', v_nrg, v_nfb); end if;
+  end if;
   if array_length(v_f, 1) > 0 then raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: %', array_to_string(v_f, ' | '); end if;
+  execute v_sn into v_h using v_nst;
   if v_z = 'neu' then
     if md5(coalesce(v_row.inhalt::text, '')) is distinct from v_m_neu then raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: Inhalt von Einheit 9 weder Vorzustand noch Zustand nach dem Paket (md5 %)', md5(coalesce(v_row.inhalt::text, '')); end if;
     if (select to_jsonb(s) - 'id' from schule.reise_stadt s where s.id = v_nst) is distinct from v_x->'stadt' or v_pos is distinct from (v_x#>>'{stadt,reihenfolge}')::int
        or (select t.kann from schule.etappe_text t where t.thema_id = 21 and t.lernziel = 'aufteilen') is distinct from v_x->>'kann'
-       or (select md5(string_agg(to_jsonb(s)::text, '|' order by s.reihenfolge)) from schule.reise_stadt s where s.land_id = 6 and s.art = 'etappe' and s.id is distinct from v_nst) is distinct from v_st_neu or not ((select md5(string_agg(a.reihenfolge || '|' || n.schluessel || '|' || n.grund || '|' || n.quelle, ';' order by a.reihenfolge)) from schule.aufgabe_nicht_schwer n join schule.aufgabe a on a.id = n.aufgabe_id where n.aufgabe_id = any(v_ids)) is not distinct from v_nsx) then
+       or v_h is distinct from v_st_neu or not ((select md5(string_agg(a.reihenfolge || '|' || n.schluessel || '|' || n.grund || '|' || n.quelle, ';' order by a.reihenfolge)) from schule.aufgabe_nicht_schwer n join schule.aufgabe a on a.id = n.aufgabe_id where n.aufgabe_id = any(v_ids)) is not distinct from v_nsx) then
       raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: Stadt (alle Felder), Kann-Satz, Städte-Reihenfolge oder Kennzeichnung nicht wie im Paket (fremd verändert?)'; end if;
-  elsif (select md5(string_agg(to_jsonb(s)::text, '|' order by s.reihenfolge)) from schule.reise_stadt s where s.land_id = 6 and s.art = 'etappe' and s.id is distinct from v_nst) is distinct from v_st_alt then raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: die 14 Städte des Deutschland-Flugs nicht wie bei der Prüfung'; end if;
+  elsif v_h is distinct from v_st_alt then raise exception 'H3-T1-ETAPPE ABBRUCH – nichts geändert: die 14 Städte des Deutschland-Flugs nicht wie bei der Prüfung'; end if;
   v_sql := 'select array[' || (select string_agg(format('(select md5(coalesce(string_agg(md5(%s), %L order by md5(%s)), %L)) from schule.%I x%s)', case t.n when 'reise_stadt' then '(to_jsonb(x) - ''reihenfolge'' || jsonb_build_object(''rf'', x.reihenfolge - (case when x.land_id = 6 and x.art = ''etappe'' and x.reihenfolge > $3 then 1 else 0 end)))::text' when 'einheit' then '(case when x.id = 9 then to_jsonb(x) - ''inhalt'' else to_jsonb(x) end)::text' else 'x::text' end, '|', case t.n when 'reise_stadt' then '(to_jsonb(x) - ''reihenfolge'' || jsonb_build_object(''rf'', x.reihenfolge - (case when x.land_id = 6 and x.art = ''etappe'' and x.reihenfolge > $3 then 1 else 0 end)))::text' when 'einheit' then '(case when x.id = 9 then to_jsonb(x) - ''inhalt'' else to_jsonb(x) end)::text' else 'x::text' end, '', t.n, case t.n when 'aufgabe' then ' where x.id <> all($1)' when 'etappe_text' then ' where (x.thema_id, x.lernziel) is distinct from (21, ''aufteilen'')' when 'reise_stadt' then ' where x.id <> all($2)' when 'aufgabe_nicht_schwer' then ' where x.aufgabe_id <> all($1)' when 'lernziel_stand' then ' where not (x.einheit_id = 9 and x.lernziel = ''aufteilen'')' else '' end), ', ' order by t.o)
             from unnest(v_tabs) with ordinality t(n, o) where to_regclass('schule.' || t.n) is not null) || ']';
   execute v_sql into v_fp_vor using v_ids, array[coalesce(v_nst, 0)], v_pos;
@@ -90,24 +98,26 @@ begin
     update schule.reise_stadt set reihenfolge = reihenfolge - 1001 where land_id = 6 and art = 'etappe' and reihenfolge >= 1000;
     delete from schule.etappe_text where thema_id = 21 and lernziel = 'aufteilen';
   end if;
-  delete from schule.lernziel_stand where einheit_id = 9 and lernziel = 'aufteilen';
-  get diagnostics cnt = row_count;
+  delete from schule.lernziel_stand where einheit_id = 9 and lernziel = 'aufteilen' and status = 'offen' and fehler_anzahl = 0 and sicherungen = 0 and letzte_sitzung_id is null;
+  get diagnostics v_nls = row_count;
+  if v_nls <> v_n or exists (select 1 from schule.lernziel_stand l where l.einheit_id = 9 and l.lernziel = 'aufteilen') then v_f := v_f || format('lernziel_stand: %s Zeilen entfernt, erwartet %s, oder neue/berührte Zeilen (konkurrierende Änderung)', v_nls, v_n); end if;
   select count(*), coalesce(md5(string_agg(md5((to_jsonb(a) - 'id')::text), ',' order by md5((to_jsonb(a) - 'id')::text))), '') into v_n, v_h from schule.aufgabe a where a.einheit_id = 9 and (a.variante_gruppe = 'aufteilen' or a.teilfaehigkeit = 'aufteilen');
-  if (v_n::text, v_h) is distinct from (v_hz->3->>0, v_hz->3->>1) then v_f := v_f || format('Aufgaben nicht im Zustand 3 (% Zeilen)', v_n); end if;
+  if (v_n::text, v_h) is distinct from (v_hz->3->>0, v_hz->3->>1) then v_f := v_f || format('Aufgaben nicht im Zustand 3 (%s Zeilen)', v_n); end if;
   select to_jsonb(e) into v_nach from schule.einheit e where e.id = 9;
   if v_z = 'neu' and (md5((v_nach->'inhalt')::text) is distinct from v_m_alt or (v_nach - 'inhalt') is distinct from (v_vor - 'inhalt')) then v_f := array_append(v_f, 'Einheit 9 nicht im Vorzustand'); end if;
   if v_z = 'alt' and v_nach is distinct from v_vor then v_f := array_append(v_f, 'Einheitszeile 9 verändert'); end if;
-  if (select md5(string_agg(to_jsonb(s)::text, '|' order by s.reihenfolge)) from schule.reise_stadt s where s.land_id = 6 and s.art = 'etappe' and s.id is distinct from v_nst) is distinct from v_st_alt then v_f := array_append(v_f, 'Städte 1 bis 14 nicht wie vorher'); end if;
+  execute v_sn into v_h using v_nst;
+  if v_h is distinct from v_st_alt then v_f := array_append(v_f, 'Städte 1 bis 14 nicht wie vorher'); end if;
   execute v_sql into v_fp_nach using v_ids, '{}'::bigint[], 2147483647;
   if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert (Tabellen-Nr. %s)', (select string_agg(i::text, ',') from generate_subscripts(v_fp_vor, 1) i where v_fp_vor[i] is distinct from v_fp_nach[i])); end if;
   for tab in select cl.relname from pg_class cl where cl.relnamespace = 'schule'::regnamespace and cl.relkind = 'r' order by 1 loop
     execute format('select count(*) from schule.%I where xmin = $1', tab) into cnt using v_xid;
     if cnt > 0 then v_audit := v_audit || jsonb_build_object(tab, cnt); end if;
   end loop;
-  if v_audit is distinct from (case when v_z = 'neu' then jsonb_build_object('aufgabe', v_n_auf, 'einheit', 1, 'reise_stadt', (select count(*) from schule.reise_stadt s where s.land_id = 6 and s.reihenfolge >= v_pos)) else '{}'::jsonb end) then
+  if not v_chain and v_audit is distinct from (case when v_z = 'neu' then jsonb_build_object('aufgabe', v_n_auf, 'einheit', 1, 'reise_stadt', (select count(*) from schule.reise_stadt s where s.land_id = 6 and s.reihenfolge >= v_pos)) else '{}'::jsonb end) then
     v_f := v_f || format('Schreibprüfung: %s', v_audit); end if;
   if array_length(v_f, 1) > 0 then raise exception 'H3-T1-ETAPPE ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
-  v_bericht := jsonb_build_object('zustand_vorher', v_z, 'lernziel_stand_entfernt', cnt, 'schreibzeilen_je_tabelle', v_audit);
+  v_bericht := jsonb_build_object('zustand_vorher', v_z, 'lernziel_stand_entfernt', v_nls, 'schreibzeilen_je_tabelle', v_audit);
   if v_probe then raise exception 'PROBELAUF bestanden (H3-T1-ETAPPE Rücknahme): alles zurückgerollt, nichts geändert. Bericht: %', v_bericht::text; end if;
   raise notice 'H3-T1-ETAPPE Rücknahme fertig: %', v_bericht::text;
 end $h3e$;

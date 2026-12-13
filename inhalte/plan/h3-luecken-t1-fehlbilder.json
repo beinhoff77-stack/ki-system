@@ -253,7 +253,7 @@
     {
      "antwort": 150,
      "c": "300//2",
-     "beschreibung": "Kann es sein, dass du nur einen Anteil oder den Wert eines Teils angegeben hast? Gefragt sind alle Karten zusammen.",
+     "beschreibung": "Kann es sein, dass du nur den Wert eines Teils (300 : 2) angegeben hast? Gefragt sind alle Karten zusammen.",
      "fehlfall": "ein_teil"
     },
     {
@@ -437,7 +437,7 @@
     {
      "antwort": 40,
      "c": "240//6",
-     "beschreibung": "Kann es sein, dass du den Anteil des Kleinsten berechnet hast? Gefragt ist der Spieler mit 10 € Einsatz.",
+     "beschreibung": "Kann es sein, dass du den Anteil beim kleinsten Einsatz berechnet hast? Gefragt ist der Spieler mit 10 € Einsatz.",
      "fehlfall": "kleinster"
     },
     {

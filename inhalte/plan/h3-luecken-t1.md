@@ -41,3 +41,15 @@ Offen / ungeprüft
 - Pakete nie gegen die echte Datenbank gelaufen (nur SELECT dort). Lernt ein Kind während des Laufs, kann der Fingerabdruck abbrechen (sicher, nichts geändert).
 - Themen-Datei hat vor diesem Paket keinen Schlüssel `quellen.aufgaben`, die Datenbank schon (Abweichung Datei/Datenbank): `quellen.aufgaben` nicht blind vergleichen; das Paket bindet den Inhalt per md5 der Datenbank.
 - Keine Voraussetzungen je Etappe für die neuen Aufgaben. Hinweise der Karte: 6 Schritte, zwei Schritte länger als 15 Wörter (nur Hinweise).
+
+## Nachtrag Runde 4 (Stand nach 39dc983f)
+
+- Stadt-Hash: Koordinaten sind in der echten Datenbank numeric(9,5) (Text 6.95000). Generator und SQL normalisieren verlustfrei mit trim_scale in allen Vergleichen. Tests decken beide Darstellungen und eine echte Abweichung (0.00001, muss abbrechen) ab.
+- Abgleich der Vorher-Hashes gegen die echte Datenbank (nur SELECT): tools/h3_nachweis/abgleich_t1.py erzeugt tools/tests/abgleich_t1.sql und die Erwartungswerte. Stand: inhalt, Trigger, Staedte alt/neu, Fehlbilder, Zustand 0 bis 4 stimmen mit dem Paket ueberein.
+- Reihenfolge: Probe a, Einspielen a, Probe b, Einspielen b, Probe c, Einspielen c, Probe rf, Einspielen rf, Probe etappe, Einspielen etappe. Jede Probe setzt den installierten Vorgaenger voraus. Zusaetzlich h3_luecken_t1_kette_probe.psql (nur psql, eine Transaktion, Rollback; die xmin-Pruefung entfaellt dort, weil die Transaktion schon Schreibvorgaenge hat). Ein einzelnes do fuer alle fuenf Stufen passt nicht in 20 KB.
+- Status-Ausnahme: der kurze Statuswechsel gilt ausschliesslich fuer Einheit 9, Version 1, gebunden an inhalt-md5; alle Updates tragen where id = 9. Freigabe der Ausnahme durch den Nutzer steht aus.
+- Ruecknahme nur in einer Lernpause, danach offene Ansichten neu laden. Zeilen werden gesperrt (3 s Sperr-Timeout), nur unberuehrte lernziel_stand-Zeilen werden geloescht, Fortschritt bricht ab. Der RF-Sollbestand wird vor dem Unsichtbarmachen geprueft.
+- Schwere Aufgaben: bei Schalter 1 genau 49, 52, 344, 345, 383, 385; bei Schalter 0 alle neun.
+- Texte: 52 ohne Anteil, 384 Anteil beim kleinsten Einsatz, 382 Loesungsweg ueber Teile.
+- Einschalt-Paket v3 (stufe3_regel_einschalten_v3.sql und _probe): Basis 380 per Inhalts-Hash plus genau 0 oder die drei H3T1-Zuordnungen. Aeltere Einschalt-Dateien tragen den Kopfvermerk ueberholt.
+- Release: daten/regelbezug.json, inhalte/themen/bruch.brueche.json und der Lernkarten-Eintrag sind betroffen.

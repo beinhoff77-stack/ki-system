@@ -6,7 +6,7 @@ Jeder Fall läuft in einer frischen Kopie (createdb -T h3_tpl). Fingerabdruck = 
 Werkzeug-Härtung: fp/fp_je werfen eine Ausnahme, wenn psql nicht mit Rückgabewert 0 endet oder die Ausgabe nicht genau 32 Hexzeichen hat
 (Abschnitt 1 zeigt mit einem absichtlich kaputten Aufruf, dass das auffällt). Tests über Abbrüche verlangen zusätzlich den Rückgabewert != 0 von psql.
 """
-import os, re, subprocess, sys
+import os, re, subprocess, sys, time
 from pathlib import Path
 W = Path(__file__).resolve().parent.parent.parent
 AUS = W / 'tools/tests/aus'
@@ -287,6 +287,69 @@ def main():
     fall('Etappe steht im Inhalt, aber keine Aufgaben sichtbar/ vorhanden', EH("update schule.einheit set inhalt = jsonb_set(inhalt, '{etappen}', inhalt->'etappen' || '[{\"lernziel\": \"aufteilen\"}]'::jsonb) where id = 9"), 'auf_a', vorab=())
     fall('Aufgaben schon sichtbar ohne Etappe im Inhalt (AUF_C)', AU("update schule.aufgabe set freigegeben = true where einheit_id = 9 and variante_gruppe = 'aufteilen'"), 'auf_c', vorab=('auf_a', 'auf_b', 'auf_c'))
 
+    print('== 6d. Nachbesserung 14.12.: Skala der Koordinaten, konkurrierende Zugriffe, RF-Sollbestand in der Rücknahme, schwere Übungen exakt, Kette')
+    pre4 = ('auf_a', 'auf_b', 'auf_c', 'rf')
+    NORM = "jsonb_build_object('breite', trim_scale(s.breite), 'laenge', trim_scale(s.laenge))"
+    x = neu('h3_sk'); psql_ok(x, "alter table schule.reise_stadt alter column breite type numeric, alter column laenge type numeric; update schule.reise_stadt set breite = breite::float8::numeric, laenge = laenge::float8::numeric")
+    check('Skala: Variante mit unnormiertem numeric (Köln 6.95 statt 6.95000) im Testbestand', psql_ok(x, "select (to_jsonb(s)->'laenge')::text from schule.reise_stadt s where name = 'Köln'") == '6.95')
+    check('Skala: echte Skala der Datenbank (numeric(9,5)) im Nachbau (Köln 6.95000)', psql_ok(base_db, "select (to_jsonb(s)->'laenge')::text from schule.reise_stadt s where name = 'Köln'") == '6.95000')
+    einsp(x, *KETTE); check('Skala: Kette läuft auch mit der Darstellung 6.95 durch', psql_ok(x, "select count(*) from schule.aufgabe where variante_gruppe = 'aufteilen' and freigegeben") == '34')
+    rueck(x, *reversed(KETTE)); check('Skala: Rücknahme in beiden Darstellungen bis zum Ausgangszustand', psql_ok(x, "select md5(inhalt::text) from schule.einheit where id = 9") == G.M_ALT and psql_ok(x, "select count(*) from schule.reise_stadt where name = 'Oldenburg'") == '0')
+    fall('Skala: die ALTE Prüfung (to_jsonb(s)::text ohne Normierung) bricht an der echten Skala ab (Beleg für den Blocker)', None, 'etappe', '14 Städte', vorab=pre4, ersetze=[(NORM, "'{}'::jsonb")])
+    fall('Koordinate um 0.00001 abweichend (Köln): Etappe bricht ab', "update schule.reise_stadt set laenge = laenge + 0.00001 where name = 'Köln'", 'etappe', '14 Städte', vorab=pre4)
+    fall('Koordinate um 0.00001 abweichend: Etappe-Probe bricht ab', "update schule.reise_stadt set breite = breite - 0.00001 where name = 'Köln'", 'etappe', '14 Städte', vorab=pre4, modus='probe')
+    fall('Koordinate abweichend: Rücknahme bricht ab (Stadt nicht wie geprüft)', "update schule.reise_stadt set laenge = laenge + 0.00001 where name = 'Köln'", 'etappe', name=Z('etappe') + 'ruecknahme.sql', vorab=full)
+    print('  -- Punkt 3: RF-Sollbestand vor dem Unsichtbarmachen')
+    TFB = lambda sql: TRGOFF('aufgabe_fehlbild', 'aufgabe_fehlbild_schutz', sql)
+    TRG_ = lambda sql: TRGOFF('aufgabe_regel', 'aufgabe_regel_schutz', sql)
+    fall('Rücknahme ETAPPE: Fehlbildtext verändert -> Abbruch vor jeder Änderung', TFB("update schule.aufgabe_fehlbild set beschreibung = beschreibung || ' x' where nr = 1 and aufgabe_id = (select min(id) from schule.aufgabe where einheit_id = 9 and variante_gruppe = 'aufteilen' and pool = 'uebung')"), 'etappe', 'Sollbestand', name=Z('etappe') + 'ruecknahme.sql', vorab=full, nachher=('Aufgaben noch sichtbar', "select count(*) from schule.aufgabe where variante_gruppe = 'aufteilen' and freigegeben", '34'))
+    fall('Rücknahme ETAPPE: eine Regelzeile fehlt -> Abbruch vor jeder Änderung', TRG_("delete from schule.aufgabe_regel where aufgabe_id = (select min(id) from schule.aufgabe where einheit_id = 9 and variante_gruppe = 'aufteilen')"), 'etappe', 'Sollbestand', name=Z('etappe') + 'ruecknahme.sql', vorab=full, nachher=('Aufgaben noch sichtbar', "select count(*) from schule.aufgabe where variante_gruppe = 'aufteilen' and freigegeben", '34'))
+    fall('Rücknahme ETAPPE: ein Fehlbild zu viel -> Abbruch vor jeder Änderung', "insert into schule.aufgabe_fehlbild (aufgabe_id, nr, art, wert, beschreibung) select id, 9, 'zahl', '1', 'extra' from schule.aufgabe where einheit_id = 9 and variante_gruppe = 'aufteilen' and pool = 'uebung' limit 1", 'etappe', 'Sollbestand', name=Z('etappe') + 'ruecknahme.sql', vorab=full)
+    x = neu('h3_ls2'); einsp(x, *KETTE)
+    psql_ok(x, "insert into schule.lernziel_stand (lernender_id, einheit_id, lernziel, pflicht) values (3, 9, 'aufteilen', true), (1, 9, 'aufteilen', true)")
+    t = rueck(x, 'etappe')[0]
+    check('Bericht lernziel_stand_entfernt zählt die entfernten Zeilen (2), nicht den Zähler der Audit-Schleife', '"lernziel_stand_entfernt": 2' in t, t[-300:])
+    print('  -- Punkt 2: konkurrierende Zugriffe bei der Rücknahme (zweite Sitzung hält Sperre / schreibt)')
+    def konkurrenz(titel, sperre, erwartet='lock timeout'):
+        x = neu('h3_kk'); einsp(x, *KETTE); v = fp(x)
+        pb = subprocess.Popen(['psql'] + PG + ['-d', x, '-X', '-At', '-v', 'ON_ERROR_STOP=1', '-c', f"begin; {sperre}; select pg_sleep(8); commit"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        time.sleep(1.5)
+        rc, t = psql_rc(x, f=datei(Z('etappe') + 'ruecknahme.sql')); pb.communicate()
+        check(f'{titel}: Rücknahme wartet höchstens 3 s und bricht dann ab (Sperrzeit), nichts geändert', rc != 0 and erwartet in t and psql_ok(x, "select count(*) from schule.aufgabe where variante_gruppe = 'aufteilen' and freigegeben") == '34', t[:250])
+        return x
+    konkurrenz('Antwort auf eine gesperrte Aufgabe (versuch-Insert hält Schlüsselsperre)', "insert into schule.versuch (lernender_id, aufgabe_id, richtig, am) select 3, id, true, now() from schule.aufgabe where einheit_id = 9 and variante_gruppe = 'aufteilen' and pool = 'sicherung' limit 1")
+    x = neu('h3_kk0'); einsp(x, *KETTE); psql_ok(x, "insert into schule.lernziel_stand (lernender_id, einheit_id, lernziel, pflicht) values (3, 9, 'aufteilen', true)")
+    pb = subprocess.Popen(['psql'] + PG + ['-d', x, '-X', '-At', '-v', 'ON_ERROR_STOP=1', '-c', "begin; update schule.lernziel_stand set fehler_anzahl = 1 where lernziel = 'aufteilen'; select pg_sleep(8); commit"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    time.sleep(1.5); rc, t = psql_rc(x, f=datei(Z('etappe') + 'ruecknahme.sql')); pb.communicate()
+    check('Kind schreibt Fortschritt in lernziel_stand während der Rücknahme: Sperre -> Abbruch, nichts geändert; Fortschritt bleibt', rc != 0 and 'lock timeout' in t and psql_ok(x, "select fehler_anzahl from schule.lernziel_stand where lernziel = 'aufteilen'") == '1', t[:250])
+    rc, t = psql_rc(x, f=datei(Z('etappe') + 'ruecknahme.sql')); check('   danach (Fortschritt committed): Rücknahme bricht wegen Fortschritt ab', abbruch(rc, t) and 'Fortschritt' in t, t[:250])
+    print('  -- Punkt 8: schwere Übungen EXAKT')
+    AUSFUNK = "create or replace function schule.aufgabe_schwer_zaehlt(a schule.aufgabe) returns boolean language sql stable set search_path to '' as $b$ select true $b$"
+    fall('Schalter 1, aber alle neun zählen (Funktion verändert): Etappe bricht ab', AUSFUNK, 'etappe', vorab=pre4)
+    fall('Schalter 1, aber 49 zählt nicht: Etappe bricht ab', "create or replace function schule.aufgabe_schwer_zaehlt(a schule.aufgabe) returns boolean language sql stable set search_path to '' as $b$ select a.reihenfolge <> 49 $b$", 'etappe', vorab=pre4)
+    x = neu('h3_sw0'); psql_ok(x, "update schule.regel set wert = '0' where schluessel = 'stufe3_nicht_schwer_an'"); einsp(x, *KETTE)
+    check('Schalter 0: Etappe läuft, alle neun zählen', psql_ok(x, "select count(*) from schule.aufgabe a where einheit_id = 9 and variante_gruppe = 'aufteilen' and pool = 'uebung' and stufe = 3 and typ in ('rueckwaerts','verknuepfen','begruenden','fehler','transfer','parameter','pruefung') and schule.aufgabe_schwer_zaehlt(a)") == '9')
+    fall('Schalter 0, aber nur sechs zählen (Funktion verändert): Etappe bricht ab', "update schule.regel set wert = '0' where schluessel = 'stufe3_nicht_schwer_an'; create or replace function schule.aufgabe_schwer_zaehlt(a schule.aufgabe) returns boolean language sql stable set search_path to '' as $b$ select a.reihenfolge not in (381, 382) $b$", 'etappe', vorab=pre4)
+    print('  -- Punkt 4: Bericht der Aufgaben-Pakete')
+    x = neu('h3_b4'); einsp(x, 'auf_a'); t = einsp(x, 'auf_a')[0]
+    check('auf_a Zweitlauf vor ETAPPE meldet sichtbar=false', '"sichtbar": false' in t, t[-250:])
+    einsp(x, 'auf_b', 'auf_c', 'rf', 'etappe'); t = einsp(x, 'auf_a')[0]; t2 = einsp(x, 'auf_c')[0]
+    check('auf_a/auf_c Zweitlauf im aktiven Zustand melden sichtbar=true und Zustand 4', '"sichtbar": true' in t and '"sichtbar": true' in t2 and '"zustand_nachher": 4' in t, t[-250:])
+    print('  -- Punkt 5: Ketten-Probe (psql, eine Transaktion, ROLLBACK)')
+    x = neu('h3_kp'); v = fp(x)
+    r = sh(['psql'] + PG + ['-d', x, '-X', '-f', str(AUS / 'h3_luecken_t1_kette_probe.psql')])
+    check('Ketten-Probe: alle fünf Stufen in einer Transaktion, danach Datenbank unverändert', r.returncode == 0 and 'KETTEN-PROBE bestanden' in r.stdout and 'Zustand 4' in r.stderr and fp(x) == v, (r.stdout + r.stderr)[-300:])
+    x = neu('h3_kp2'); psql_ok(x, "create function schule.zzz() returns trigger language plpgsql as $$ begin return new; end $$; create trigger zzz after insert on schule.aufgabe for each row execute function schule.zzz()"); v = fp(x)
+    r = sh(['psql'] + PG + ['-d', x, '-X', '-f', str(AUS / 'h3_luecken_t1_kette_probe.psql')])
+    check('Ketten-Probe mit fremdem Auslöser bricht in Stufe 1 ab, Datenbank unverändert', r.returncode != 0 and 'KETTEN-PROBE bestanden' not in r.stdout and fp(x) == v, (r.stdout + r.stderr)[-300:])
+    x = neu('h3_kp3'); einsp(x, 'auf_a'); v = fp(x)
+    r = sh(['psql'] + PG + ['-d', x, '-X', '-f', str(AUS / 'h3_luecken_t1_kette_probe.psql')])
+    check('Ketten-Probe nach schon eingespielter Stufe A: Kette läuft weiter (A no-op), Datenbank unverändert', r.returncode == 0 and 'KETTEN-PROBE bestanden' in r.stdout and fp(x) == v, (r.stdout + r.stderr)[-300:])
+    print('  -- Punkt 6: Statuswechsel nur für Einheit 9')
+    alle = ''.join((AUS / f'{Z(p)}{m}.sql').read_text(encoding='utf-8') for p in KETTE for m in ('probe', 'einspielen', 'ruecknahme'))
+    ups = re.findall(r'update schule\.einheit[^;]*;', alle)
+    check(f'Alle {len(ups)} update-Anweisungen auf schule.einheit in den 15 Paketen betreffen nur id = 9', len(ups) > 0 and all('where id = 9' in u for u in ups), str([u for u in ups if 'where id = 9' not in u])[:200])
+    check('Kein Paket schaltet den Status ohne Einheit-9/Version-1-Eintrittsprüfung (Bindung in VORBED, 15 Dateien)', all(("Einheit 9 nicht freigegeben/Version 1" in (AUS / f'{Z(p)}{m}.sql').read_text(encoding='utf-8')) for p in KETTE for m in ('probe', 'einspielen', 'ruecknahme')))
     print('== 7. Nebenwirkungs-Trigger: Löschung in fremder Tabelle (Trigger-Konstante angepasst, damit der Fingerabdruck allein greift)')
     TRGQ = "select md5(string_agg(c.relname||'.'||t.tgname||'.'||t.tgenabled::text||'.'||pg_get_triggerdef(t.oid)||'.'||md5(p.prosrc), ' ; ' order by c.relname, t.tgname)) from pg_trigger t join pg_class c on c.oid = t.tgrelid join pg_proc p on p.oid = t.tgfoid where c.relnamespace = 'schule'::regnamespace and not t.tgisinternal and c.relname in ('aufgabe', 'einheit', 'etappe_text', 'reise_stadt', 'aufgabe_fehlbild', 'aufgabe_regel', 'aufgabe_nicht_schwer', 'lernziel_stand')"
     check('Nachbau: Trigger-md5 = Paketkonstante (echte Trigger der Datenbank, SELECT-belegt)', psql_ok('h3_tpl', TRGQ) == G.TRG_MD5, psql_ok('h3_tpl', TRGQ))

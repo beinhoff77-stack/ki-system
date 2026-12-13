@@ -110,6 +110,8 @@ def roh():
         if k in GESPERRT: continue
         platz = int(PLATZ[k]); b = copy.deepcopy(a)
         b['f']['text'] = text_neu(platz, b['f']['text'])
+        if platz == 382: b['w'] = b['w'].replace('Der Größte bekommt 2 davon', 'Der größte Anteil umfasst 2 der 4 Teile')
+        assert platz != 382 or 'Der größte Anteil umfasst' in b['w']
         out.append((platz, b))
     out.sort(key=lambda x: x[0])
     return out, d
@@ -179,13 +181,12 @@ def fill(s, **kw):
 
 
 KOPF = """-- H3-Lücken Tranche 1 ({paket}): {was}
--- Erzeugt von tools/h3_luecken_t1.py (nicht von Hand ändern). Ein do-Block, eine Transaktion. Nur mit ausdrücklichem Satz des Projektleiters einspielen.
--- Probe (v_probe = true, rollt alles zurück) und Einspielen sind byte-gleich bis auf die Zeile v_probe. Reihenfolge: AUF_A, AUF_B, AUF_C, RF, ETAPPE (erst ETAPPE macht sichtbar); Rücknahme umgekehrt.
+-- Erzeugt von tools/h3_luecken_t1.py. Ein do-Block, eine Transaktion; nur auf ausdrücklichen Satz des Projektleiters. Probe und Einspielen gleich bis auf die Zeile v_probe. Reihenfolge AUF_A, AUF_B, AUF_C, RF, ETAPPE; Rücknahme umgekehrt.
 """
 
 # Eingangsprüfung: Tabellen, Auslöser (Definition, Funktionskörper, Aktivierung), genau Einheit 9, Eingangsstatus freigegeben/Version 1
-VORBED = """  if exists (select 1 from unnest(array['aufgabe', 'einheit', 'etappe_text', 'reise_stadt', 'reise_land', 'aufgabe_regel', 'aufgabe_fehlbild', 'aufgabe_nicht_schwer', 'lernziel_stand']) t where to_regclass('schule.' || t) is null) then
-    raise exception '@T@ ABBRUCH – nichts geändert: Tabelle fehlt'; end if;
+VORBED = """  if exists (select 1 from unnest(v_tabs) t where to_regclass('schule.' || t) is null) then
+    raise exception '@T@ ABBRUCH – nichts geändert: eine der 34 geprüften Tabellen fehlt'; end if;
   if (select md5(string_agg(c.relname || '.' || t.tgname || '.' || t.tgenabled::text || '.' || pg_get_triggerdef(t.oid) || '.' || md5(p.prosrc), ' ; ' order by c.relname, t.tgname)) from pg_trigger t join pg_class c on c.oid = t.tgrelid join pg_proc p on p.oid = t.tgfoid
        where c.relnamespace = 'schule'::regnamespace and not t.tgisinternal and c.relname in (@TRGTABS@)) is distinct from '@TRG@' then
     raise exception '@T@ ABBRUCH – nichts geändert: Auslöser (Definition, Funktion, Aktivierung) nicht wie geprüft'; end if;
@@ -207,13 +208,16 @@ ZUSTAND = """  select count(*), coalesce(md5(string_agg(md5((to_jsonb(a) - 'id')
     raise exception '@T@ ABBRUCH – nichts geändert: Etappe im Inhalt und Sichtbarkeit der Aufgaben passen nicht zusammen (Zustand %)', @V@; end if;"""
 
 ZUSTAND2 = """  select count(*), coalesce(md5(string_agg(md5((to_jsonb(a) - 'id')::text), ',' order by md5((to_jsonb(a) - 'id')::text))), '') into v_n, v_h from schule.aufgabe a where a.einheit_id = 9 and (a.variante_gruppe = 'aufteilen' or a.teilfaehigkeit = 'aufteilen');
-  if (v_n::text, v_h) is distinct from (v_hz->@S@->>0, v_hz->@S@->>1) then v_f := v_f || format('Aufgaben nicht im Zustand @S@ (% Zeilen)', v_n); end if;"""
+  if (v_n::text, v_h) is distinct from (v_hz->@S@->>0, v_hz->@S@->>1) then v_f := v_f || format('Aufgaben nicht im Zustand @S@ (%s Zeilen)', v_n); end if;"""
 
 AUDIT = """  for tab in select cl.relname from pg_class cl where cl.relnamespace = 'schule'::regnamespace and cl.relkind = 'r' order by 1 loop
     execute format('select count(*) from schule.%I where xmin = $1', tab) into cnt using v_xid;
     if cnt > 0 then v_audit := v_audit || jsonb_build_object(tab, cnt); end if;
   end loop;"""
 
+
+
+STM_SQL = "select md5(string_agg((to_jsonb(s) || jsonb_build_object('breite', trim_scale(s.breite), 'laenge', trim_scale(s.laenge)))::text, '|' order by s.reihenfolge)) from schule.reise_stadt s where s.land_id = 6 and s.art = 'etappe' and s.id is distinct from $1"   # die 14 alten Städte (ohne die neue); Skala der Koordinaten normalisiert (Datenbank liefert numeric(9,5): 6.95000)
 
 
 def FP(excl=None, einheit=False, stadt=False):
@@ -239,12 +243,12 @@ REFS = """  for r in select c.table_name, c.column_name from information_schema.
 
 
 def kopf_decl(name, probe, daten_sql, hz, extra_decl=''):
-    return ("do $" + name + "$\ndeclare\n  v_probe boolean := " + ('true' if probe else 'false') + ";\n" + daten_sql +
+    return ("do $" + name + "$\ndeclare\n  v_chain boolean;\n  v_probe boolean := " + ('true' if probe else 'false') + ";\n" + daten_sql +
             "  v_hz constant jsonb := '" + json.dumps(hz) + "'::jsonb;\n"
             "  v_tabs constant text[] := array[" + ', '.join("'" + t + "'" for t in TABS) + "];\n"
             "  v_f text[] := '{}'; v_xid xid; v_e bigint[]; v_row schule.einheit; v_vor jsonb; v_nach jsonb; v_sql text; v_fp_vor text[]; v_fp_nach text[]; v_n int; v_i int; v_j int; v_h text; v_ids bigint[]; v_pre bigint[] := '{}';\n"
             "  v_audit jsonb := '{}'; r record; tab text; cnt bigint; v_z text; v_bericht jsonb; v_ist_h text; v_a schule.aufgabe; v_g schule.aufgabe_fehlbild; v_b jsonb; v_inh jsonb; v_pos int; v_nst bigint; v_nsh int; v_land bigint[]; v_st_id bigint; v_nrg int; v_nfb int;" + extra_decl + "\n"
-            "begin\n  perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);\n  v_xid := pg_current_xact_id()::xid;\n")
+            "begin\n  perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);\n  v_chain := pg_current_xact_id_if_assigned() is not null; v_xid := pg_current_xact_id()::xid;\n")
 
 
 def aufg(mode, rows, hz, k):
@@ -274,13 +278,13 @@ def aufg(mode, rows, hz, k):
     if v_nrg <> jsonb_array_length(v_d) then v_f := v_f || format('%s statt {len(mine)} Aufgaben gelöscht', v_nrg); end if;
   end if;
 {zu('v_j')}
-  if v_j is distinct from least(v_i, {k}) then v_f := v_f || format('Zustand nach der Rücknahme % statt %', v_j, least(v_i, {k})); end if;
+  if v_j is distinct from least(v_i, {k}) then v_f := v_f || format('Zustand nach der Rücknahme %s statt %s', v_j, least(v_i, {k})); end if;
   select to_jsonb(e) into v_nach from schule.einheit e where e.id = 9;
   if v_nach is distinct from v_vor then v_f := array_append(v_f, 'Einheitszeile 9 verändert'); end if;
   execute v_sql into v_fp_nach using '{{}}'::bigint[];
   if v_fp_vor is distinct from v_fp_nach then v_f := array_append(v_f, 'Fingerabdruck einer Tabelle verändert (Rücknahme darf nur die Aufgaben des Pakets entfernen)'); end if;
 {AUDIT}
-  if v_audit is distinct from (case when v_i = {P} then jsonb_build_object('einheit', 1) else '{{}}'::jsonb end) then v_f := v_f || format('Schreibprüfung: %s (erwartet nur einheit)', v_audit); end if;
+  if not v_chain and v_audit is distinct from (case when v_i = {P} then jsonb_build_object('einheit', 1) else '{{}}'::jsonb end) then v_f := v_f || format('Schreibprüfung: %s (erwartet nur einheit)', v_audit); end if;
   if array_length(v_f, 1) > 0 then raise exception '{T} ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
   v_bericht := jsonb_build_object('zustand_vorher', case when v_i = {P} then 'neu' else 'alt' end, 'geloescht', case when v_i = {P} then v_nrg else 0 end, 'schreibzeilen_je_tabelle', v_audit);
   if v_probe then raise exception 'PROBELAUF bestanden ({T} Rücknahme): alles zurückgerollt, nichts geändert. Bericht: %', v_bericht::text; end if;
@@ -300,7 +304,7 @@ end $h3a$;
              x->>'h', x->>'w', 1, (x->>'r')::int, x->>'p', false, x->>'g', null, null from jsonb_array_elements(v_d) x order by (x->>'r')::int;
   end if;
 {zu('v_j')}
-  if v_j is distinct from greatest(v_i, {P}) then v_f := v_f || format('Zustand nach dem Einspielen % statt %', v_j, greatest(v_i, {P})); end if;
+  if v_j is distinct from greatest(v_i, {P}) then v_f := v_f || format('Zustand nach dem Einspielen %s statt %s', v_j, greatest(v_i, {P})); end if;
   if exists (select 1 from schule.aufgabe a where a.id = any(v_ids) and a.freigegeben) and v_j < 4 then v_f := array_append(v_f, 'sichtbare Aufgabe vor der Etappe'); end if;
   v_new := array(select a.id from schule.aufgabe a where a.id = any(v_ids) and {part} order by a.id);
   select to_jsonb(e) into v_nach from schule.einheit e where e.id = 9;
@@ -308,12 +312,12 @@ end $h3a$;
   execute v_sql into v_fp_nach using v_new;
   if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert (Tabellen-Nr. %s von {len(TABS)})', (select string_agg(i::text, ',') from generate_subscripts(v_fp_vor, 1) i where v_fp_vor[i] is distinct from v_fp_nach[i])); end if;
 {AUDIT}
-  if v_audit is distinct from (case when v_i = {k} then jsonb_build_object('aufgabe', jsonb_array_length(v_d)) else '{{}}'::jsonb end) then v_f := v_f || format('Schreibprüfung: %s (erwartet nur aufgabe)', v_audit); end if;
+  if not v_chain and v_audit is distinct from (case when v_i = {k} then jsonb_build_object('aufgabe', jsonb_array_length(v_d)) else '{{}}'::jsonb end) then v_f := v_f || format('Schreibprüfung: %s (erwartet nur aufgabe)', v_audit); end if;
   if array_length(v_f, 1) > 0 then raise exception '{T} ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
-  v_bericht := jsonb_build_object('zustand_vorher', case when v_i = {k} then 'alt' else 'neu' end, 'aufgaben_dieses_teils', cardinality(v_new), 'zustand_nachher', v_j, 'sichtbar', false, 'schreibzeilen_je_tabelle', v_audit,
+  v_bericht := jsonb_build_object('zustand_vorher', case when v_i = {k} then 'alt' else 'neu' end, 'aufgaben_dieses_teils', cardinality(v_new), 'zustand_nachher', v_j, 'sichtbar', exists (select 1 from schule.aufgabe a where a.id = any(v_new) and a.freigegeben), 'schreibzeilen_je_tabelle', v_audit,
     'je_pool', (select jsonb_object_agg(pool, n) from (select a.pool, count(*) n from schule.aufgabe a where a.id = any(v_new) group by 1) q));
   if v_probe then raise exception 'PROBELAUF bestanden ({T}): alles zurückgerollt, nichts eingespielt. Bericht: %', v_bericht::text; end if;
-  raise notice '{T} eingespielt (unsichtbar): %', v_bericht::text;
+  raise notice '{T} eingespielt (Sichtbarkeit: siehe Bericht, vor ETAPPE unsichtbar): %', v_bericht::text;
 end $h3a$;
 """
     return KOPF.format(paket=PART_NAME[k], was=f'{len(mine)} Aufgaben der Entwurfs-Etappe aufteilen UNSICHTBAR in Einheit 9 (bruch.brueche); Plätze wie im Entwurf') + decl + vorb + body
@@ -363,7 +367,7 @@ def rf(mode, rows, hz):
   execute v_sql into v_fp_nach using v_ids;
   if v_fp_vor is distinct from v_fp_nach then v_f := array_append(v_f, 'Fingerabdruck einer Tabelle verändert (Rücknahme darf nur Regel und Fehlbilder des Pakets entfernen)'); end if;
 {AUDIT}
-  if v_audit is distinct from (case when v_z = 'neu' then jsonb_build_object('einheit', 1) else '{{}}'::jsonb end) then v_f := v_f || format('Schreibprüfung: %s (erwartet nur einheit)', v_audit); end if;
+  if not v_chain and v_audit is distinct from (case when v_z = 'neu' then jsonb_build_object('einheit', 1) else '{{}}'::jsonb end) then v_f := v_f || format('Schreibprüfung: %s (erwartet nur einheit)', v_audit); end if;
   if array_length(v_f, 1) > 0 then raise exception '{T} ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
   v_bericht := jsonb_build_object('zustand_vorher', v_z, 'regeln_geloescht', case when v_z = 'neu' then v_nrg else 0 end, 'fehlbilder_geloescht', case when v_z = 'neu' then v_nfb else 0 end, 'schreibzeilen_je_tabelle', v_audit);
   if v_probe then raise exception 'PROBELAUF bestanden ({T} Rücknahme): alles zurückgerollt, nichts geändert. Bericht: %', v_bericht::text; end if;
@@ -380,8 +384,8 @@ end $h3r$;
   end if;
   -- Selbstprüfung
 {rf_pruefung(T, rows, fbz)}
-  if v_nrg <> {len(rows)} then v_f := v_f || format('Regel: % statt {len(rows)}', v_nrg); end if;
-  if v_nfb <> v_n_fb or v_ist_h is distinct from v_fbh then v_f := v_f || format('Fehlbilder: % statt {len(fbz)} oder Inhalt weicht ab', v_nfb); end if;
+  if v_nrg <> {len(rows)} then v_f := v_f || format('Regel: %s statt {len(rows)}', v_nrg); end if;
+  if v_nfb <> v_n_fb or v_ist_h is distinct from v_fbh then v_f := v_f || format('Fehlbilder: %s statt {len(fbz)} oder Inhalt weicht ab', v_nfb); end if;
   if (select count(*) from schule.aufgabe_regel x) < v_nrg then v_f := array_append(v_f, 'Regelzeilen verschwunden'); end if;
   if to_regprocedure('schule.fehlbild_finden(schule.aufgabe, jsonb)') is null or to_regprocedure('schule.fehlbild_probeantwort(schule.aufgabe, text, integer, text)') is null or to_regprocedure('schule.antwort_bewerten(schule.aufgabe, jsonb)') is null then
     v_f := array_append(v_f, 'Funktion fehlbild_finden, fehlbild_probeantwort oder antwort_bewerten fehlt (nicht prüfbar)');
@@ -403,7 +407,7 @@ end $h3r$;
   execute v_sql into v_fp_nach using v_ids;
   if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert (Tabellen-Nr. %s von {len(TABS)})', (select string_agg(i::text, ',') from generate_subscripts(v_fp_vor, 1) i where v_fp_vor[i] is distinct from v_fp_nach[i])); end if;
 {AUDIT}
-  if v_audit is distinct from (case when v_z = 'alt' then jsonb_build_object('aufgabe_regel', {len(rows)}, 'aufgabe_fehlbild', v_n_fb) else '{{}}'::jsonb end) then v_f := v_f || format('Schreibprüfung: %s (erwartet nur aufgabe_regel und aufgabe_fehlbild)', v_audit); end if;
+  if not v_chain and v_audit is distinct from (case when v_z = 'alt' then jsonb_build_object('aufgabe_regel', {len(rows)}, 'aufgabe_fehlbild', v_n_fb) else '{{}}'::jsonb end) then v_f := v_f || format('Schreibprüfung: %s (erwartet nur aufgabe_regel und aufgabe_fehlbild)', v_audit); end if;
   if array_length(v_f, 1) > 0 then raise exception '{T} ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
   v_bericht := jsonb_build_object('zustand_vorher', v_z, 'regeln', v_nrg, 'fehlbilder', v_nfb, 'aufgaben_mit_fehlbild', (select count(distinct f.aufgabe_id) from schule.aufgabe_fehlbild f where f.aufgabe_id = any(v_ids)), 'sichtbar', v_i = 4, 'schreibzeilen_je_tabelle', v_audit, 'fehler', 0);
   if v_probe then raise exception 'PROBELAUF bestanden ({T}): alles zurückgerollt, nichts eingespielt. Bericht: %', v_bericht::text; end if;
@@ -420,10 +424,11 @@ def etappe(mode, rows, et, hz):
     assert md5(jb(alt)) == M_ALT
     assert neu['bewertung']['lernziele_pflicht'].count(LZ) == 1 and LZ not in neu['bewertung']['lernziele_vertiefung']
     X = {'et': et, 'tf': TF, 'kann': KANN, 'stadt': STADT, 'ns': NS, 'q': NS_QUELLE}
+    if mode == 'ruecknahme': X = {'kann': KANN, 'stadt': STADT}   # die Rücknahme braucht Karte, Teilfähigkeit und Kennzeichnung nicht (Inhalt per md5 gebunden)
     xj = json.dumps(X, ensure_ascii=False, separators=(',', ':')); assert '$h3j$' not in xj
     fbz = fb_daten()
-    decl = kopf_decl('h3e', probe, "  v_x constant jsonb := $h3j$" + xj + "$h3j$::jsonb;\n  v_m_alt constant text := '" + M_ALT + "'; v_m_neu constant text := '" + md5(jb(neu)) + "'; v_n_auf constant int := " + str(len(rows)) + "; v_fbh constant text := '" + fb_hash(fbz) + "';\n"
-                     "  v_st_alt constant text := '" + ST_ALT + "'; v_st_neu constant text := '" + ST_NEU + "'; v_nsx constant text := '" + NS_H + "';\n", hz)
+    decl = kopf_decl('h3e', probe, "  v_x constant jsonb := $h3j$" + xj + "$h3j$::jsonb;\n  v_m_alt constant text := '" + M_ALT + "'; v_m_neu constant text := '" + md5(jb(neu)) + "'; v_sn constant text := $s$" + STM_SQL + "$s$; v_n_auf constant int := " + str(len(rows)) + "; v_fbh constant text := '" + fb_hash(fbz) + "';\n"
+                     "  v_st_alt constant text := '" + ST_ALT + "'; v_st_neu constant text := '" + ST_NEU + "'; v_nsx constant text := '" + NS_H + "';\n", hz, ' v_nls int;')
     vorb = fill(VORBED, T=T, TRG=TRG_MD5, TRGTABS=', '.join("'" + t + "'" for t in TRG_TABS))
     zu = lambda v: fill(ZUSTAND, T=T, V=v)
     funk = "  if exists (select 1 from unnest(array[" + ', '.join("'" + f + "'" for f in PFLICHT_FUNKTIONEN) + f"]) f where to_regprocedure('schule.' || f) is null) then raise exception '{T} ABBRUCH – nichts geändert: Pflichtfunktion der App fehlt (antwort_bewerten, fehlbild_*, aufgabe_schwer_zaehlt, karte_*)'; end if;"
@@ -432,7 +437,7 @@ def etappe(mode, rows, et, hz):
   perform 1 from schule.reise_stadt s where s.land_id = 6 order by s.id for update;   
   v_nst := (select s.id from schule.reise_stadt s where s.thema_id = 21 and s.lernziel = 'aufteilen');
   v_pos := (select o from jsonb_array_elements(v_row.inhalt->'etappen') with ordinality q(x, o) where x->>'lernziel' = 'gleichwertig') + 1;"""
-    stm = "(select md5(string_agg(to_jsonb(s)::text, '|' order by s.reihenfolge)) from schule.reise_stadt s where s.land_id = 6 and s.art = 'etappe' and s.id is distinct from v_nst)"   # die 14 alten Städte (ohne die neue)
+    stm = "execute v_sn into v_h using v_nst"
     stfull = "(select to_jsonb(s) - 'id' from schule.reise_stadt s where s.id = v_nst)"
     ns_ok = "(select md5(string_agg(a.reihenfolge || '|' || n.schluessel || '|' || n.grund || '|' || n.quelle, ';' order by a.reihenfolge)) from schule.aufgabe_nicht_schwer n join schule.aufgabe a on a.id = n.aufgabe_id where n.aufgabe_id = any(v_ids)) is not distinct from v_nsx"
     fpx = {'aufgabe': 'where x.id <> all($1)', 'etappe_text': "where (x.thema_id, x.lernziel) is distinct from (21, ''aufteilen'')", 'reise_stadt': 'where x.id <> all($2)', 'aufgabe_nicht_schwer': 'where x.aufgabe_id <> all($1)'}
@@ -448,7 +453,9 @@ def etappe(mode, rows, et, hz):
   if v_i < 3 then raise exception '{T} ABBRUCH – nichts geändert: Zustand % (Aufgaben unvollständig); die Rücknahme der Aufgaben-Pakete steht an', v_i; end if;
   if v_z = 'alt' and (v_nst is not null or exists (select 1 from schule.etappe_text t where t.thema_id = 21 and t.lernziel = 'aufteilen') or exists (select 1 from schule.aufgabe_nicht_schwer n where n.aufgabe_id = any(v_ids))) then
     raise exception '{T} ABBRUCH – nichts geändert: Etappe nicht aktiv, aber Stadt, Kann-Satz oder Kennzeichnung noch da (Teilstand)'; end if;
-  -- Vorabprüfung der ganzen Kette (bevor irgendetwas zurückgenommen wird): Verweise von Kinder-/Testdaten auf die Aufgaben und die Etappe
+  -- Zeilen sperren (konkurrierende App-Zugriffe, z. B. Antworten auf gesperrte Aufgaben, warten oder scheitern am Fremdschlüssel), dann Vorabprüfung der ganzen Kette
+  perform 1 from schule.aufgabe a where a.id = any(v_ids) order by a.id for update;
+  perform 1 from schule.lernziel_stand l where l.einheit_id = 9 and l.lernziel = 'aufteilen' order by l.lernender_id for update;
 {fill(REFS, EIGENE=", 'aufgabe_regel', 'aufgabe_fehlbild', 'aufgabe_nicht_schwer'")}
   for r in select c.table_name from information_schema.columns c join pg_class cl on cl.relname = c.table_name and cl.relnamespace = 'schule'::regnamespace and cl.relkind = 'r'
             where c.table_schema = 'schule' and c.column_name = 'lernziel' and c.table_name not in ('etappe_text', 'reise_stadt', 'lernziel_stand') loop
@@ -460,14 +467,19 @@ def etappe(mode, rows, et, hz):
   select count(*) filter (where status = 'offen' and fehler_anzahl = 0 and sicherungen = 0 and letzte_sitzung_id is null), count(*) filter (where not (status = 'offen' and fehler_anzahl = 0 and sicherungen = 0 and letzte_sitzung_id is null))
     into v_n, cnt from schule.lernziel_stand where einheit_id = 9 and lernziel = 'aufteilen';
   if cnt > 0 then v_f := v_f || format('lernziel_stand: %s Zeilen mit Fortschritt zur Etappe aufteilen – Rücknahme gesperrt (Kind hat schon geübt)', cnt); end if;
+  if v_z = 'neu' then
+{rf_pruefung(T, rows, fbz)}
+    if v_nrg <> v_n_auf or v_nfb <> {len(fbz)} or v_ist_h is distinct from v_fbh then v_f := v_f || format('Regel/Fehlbilder (RF) weichen vom Sollbestand ab (%s Regeln, %s Fehlbilder)', v_nrg, v_nfb); end if;
+  end if;
   if array_length(v_f, 1) > 0 then raise exception '{T} ABBRUCH – nichts geändert: %', array_to_string(v_f, ' | '); end if;
+  {stm};
   if v_z = 'neu' then
     if md5(coalesce(v_row.inhalt::text, '')) is distinct from v_m_neu then raise exception '{T} ABBRUCH – nichts geändert: Inhalt von Einheit 9 weder Vorzustand noch Zustand nach dem Paket (md5 %)', md5(coalesce(v_row.inhalt::text, '')); end if;
     if {stfull} is distinct from v_x->'stadt' or v_pos is distinct from (v_x#>>'{{stadt,reihenfolge}}')::int
        or (select t.kann from schule.etappe_text t where t.thema_id = 21 and t.lernziel = 'aufteilen') is distinct from v_x->>'kann'
-       or {stm} is distinct from v_st_neu or not ({ns_ok}) then
+       or v_h is distinct from v_st_neu or not ({ns_ok}) then
       raise exception '{T} ABBRUCH – nichts geändert: Stadt (alle Felder), Kann-Satz, Städte-Reihenfolge oder Kennzeichnung nicht wie im Paket (fremd verändert?)'; end if;
-  elsif {stm} is distinct from v_st_alt then raise exception '{T} ABBRUCH – nichts geändert: die 14 Städte des Deutschland-Flugs nicht wie bei der Prüfung'; end if;
+  elsif v_h is distinct from v_st_alt then raise exception '{T} ABBRUCH – nichts geändert: die 14 Städte des Deutschland-Flugs nicht wie bei der Prüfung'; end if;
 {fpr}
   execute v_sql into v_fp_vor using v_ids, array[coalesce(v_nst, 0)], v_pos;
   if v_z = 'neu' then
@@ -488,20 +500,22 @@ def etappe(mode, rows, et, hz):
     update schule.reise_stadt set reihenfolge = reihenfolge - 1001 where land_id = 6 and art = 'etappe' and reihenfolge >= 1000;
     delete from schule.etappe_text where thema_id = 21 and lernziel = 'aufteilen';
   end if;
-  delete from schule.lernziel_stand where einheit_id = 9 and lernziel = 'aufteilen';
-  get diagnostics cnt = row_count;
+  delete from schule.lernziel_stand where einheit_id = 9 and lernziel = 'aufteilen' and status = 'offen' and fehler_anzahl = 0 and sicherungen = 0 and letzte_sitzung_id is null;
+  get diagnostics v_nls = row_count;
+  if v_nls <> v_n or exists (select 1 from schule.lernziel_stand l where l.einheit_id = 9 and l.lernziel = 'aufteilen') then v_f := v_f || format('lernziel_stand: %s Zeilen entfernt, erwartet %s, oder neue/berührte Zeilen (konkurrierende Änderung)', v_nls, v_n); end if;
 {fill(ZUSTAND2, S=3)}
   select to_jsonb(e) into v_nach from schule.einheit e where e.id = 9;
   if v_z = 'neu' and (md5((v_nach->'inhalt')::text) is distinct from v_m_alt or (v_nach - 'inhalt') is distinct from (v_vor - 'inhalt')) then v_f := array_append(v_f, 'Einheit 9 nicht im Vorzustand'); end if;
   if v_z = 'alt' and v_nach is distinct from v_vor then v_f := array_append(v_f, 'Einheitszeile 9 verändert'); end if;
-  if {stm} is distinct from v_st_alt then v_f := array_append(v_f, 'Städte 1 bis 14 nicht wie vorher'); end if;
+  {stm};
+  if v_h is distinct from v_st_alt then v_f := array_append(v_f, 'Städte 1 bis 14 nicht wie vorher'); end if;
   execute v_sql into v_fp_nach using v_ids, '{{}}'::bigint[], 2147483647;
   if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert (Tabellen-Nr. %s)', (select string_agg(i::text, ',') from generate_subscripts(v_fp_vor, 1) i where v_fp_vor[i] is distinct from v_fp_nach[i])); end if;
 {AUDIT}
-  if v_audit is distinct from (case when v_z = 'neu' then jsonb_build_object('aufgabe', v_n_auf, 'einheit', 1, 'reise_stadt', (select count(*) from schule.reise_stadt s where s.land_id = 6 and s.reihenfolge >= v_pos)) else '{{}}'::jsonb end) then
+  if not v_chain and v_audit is distinct from (case when v_z = 'neu' then jsonb_build_object('aufgabe', v_n_auf, 'einheit', 1, 'reise_stadt', (select count(*) from schule.reise_stadt s where s.land_id = 6 and s.reihenfolge >= v_pos)) else '{{}}'::jsonb end) then
     v_f := v_f || format('Schreibprüfung: %s', v_audit); end if;
   if array_length(v_f, 1) > 0 then raise exception '{T} ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
-  v_bericht := jsonb_build_object('zustand_vorher', v_z, 'lernziel_stand_entfernt', cnt, 'schreibzeilen_je_tabelle', v_audit);
+  v_bericht := jsonb_build_object('zustand_vorher', v_z, 'lernziel_stand_entfernt', v_nls, 'schreibzeilen_je_tabelle', v_audit);
   if v_probe then raise exception 'PROBELAUF bestanden ({T} Rücknahme): alles zurückgerollt, nichts geändert. Bericht: %', v_bericht::text; end if;
   raise notice '{T} Rücknahme fertig: %', v_bericht::text;
 end $h3e$;
@@ -518,7 +532,7 @@ end $h3e$;
   if v_nrg <> v_n_auf or v_nfb <> {len(fbz)} or v_ist_h is distinct from v_fbh then
     raise exception '{T} ABBRUCH – nichts geändert: Regel/Fehlbilder der Aufgaben (Paket RF) fehlen oder weichen ab (% Regeln, % Fehlbilder)', v_nrg, v_nfb; end if;
 {land}
-  v_h := {stm};
+  {stm};
   if v_z = 'alt' then
     if v_nst is not null or exists (select 1 from schule.etappe_text t where t.thema_id = 21 and t.lernziel = 'aufteilen') or exists (select 1 from schule.reise_stadt s where s.geonames_id = (v_x#>>'{{stadt,geonames_id}}')::bigint)
        or exists (select 1 from schule.aufgabe_nicht_schwer n where n.aufgabe_id = any(v_ids)) or v_pos is distinct from (v_x#>>'{{stadt,reihenfolge}}')::int or v_h is distinct from v_st_alt then
@@ -554,19 +568,20 @@ end $h3e$;
   select to_jsonb(e) into v_nach from schule.einheit e where e.id = 9;
   if (v_nach - 'inhalt') is distinct from (v_vor - 'inhalt') then v_f := array_append(v_f, 'Einheitszeile 9 außer inhalt verändert'); end if;
   if md5((v_nach->'inhalt')::text) is distinct from v_m_neu then v_f := v_f || format('Inhalt nicht wie erwartet (md5 %s)', md5((v_nach->'inhalt')::text)); end if;
-  v_h := {stm};
+  {stm};
   if {stfull} is distinct from v_x->'stadt' or v_h is distinct from v_st_neu
      or (select array_agg(s.reihenfolge order by s.reihenfolge) from schule.reise_stadt s where s.land_id = 6 and s.art = 'etappe') is distinct from (select array_agg(g) from generate_series(1, 15) g) then v_f := array_append(v_f, 'Stadt (alle Felder), Städte 1 bis 14 oder Reihenfolge 1..15 nicht wie erwartet'); end if;
   if (select t.kann from schule.etappe_text t where t.thema_id = 21 and t.lernziel = 'aufteilen') is distinct from v_x->>'kann' then v_f := array_append(v_f, 'Kann-Satz fehlt'); end if;
   if not ({ns_ok}) then v_f := array_append(v_f, 'Kennzeichnung nicht schwer nicht wie im Paket'); end if;
-  -- landbar: Ziel, Typen, schwere Übung, und mindestens 5 echte schwere Übungen (so wie aufgabe_schwer_zaehlt sie heute zählt)
+  -- landbar: Ziel, Typen, schwere Übung, und EXAKT die schweren Übungen: Schalter 1 = 49, 52, 344, 345, 383, 385; Schalter 0 = alle neun
   if schule.karte_ziel(9, 'aufteilen') is distinct from 6 or schule.karte_typen_noetig(9, 'aufteilen') is distinct from 2 or not schule.karte_schwer_noetig(9, 'aufteilen')
-     or (select count(*) from schule.aufgabe a where a.id = any(v_ids) and a.pool = 'uebung' and a.stufe = 3 and a.freigegeben and a.typ in ({', '.join("'" + t + "'" for t in SCHWER)}) and schule.aufgabe_schwer_zaehlt(a)) < 5 then
+     or (select array_agg(a.reihenfolge order by a.reihenfolge) from schule.aufgabe a where a.id = any(v_ids) and a.pool = 'uebung' and a.stufe = 3 and a.freigegeben and a.typ in ({', '.join("'" + t + "'" for t in SCHWER)}) and schule.aufgabe_schwer_zaehlt(a))
+        is distinct from (case when schule.wd_regel('stufe3_nicht_schwer_an', 0) = 1 then array[49, 52, 344, 345, 383, 385] else array[49, 52, 344, 345, 381, 382, 383, 384, 385] end) then
     v_f := array_append(v_f, 'Etappe nicht landbar (Ziel/Typen/schwere Übungen)'); end if;
   execute v_sql into v_fp_nach using v_ids, array[v_st_id], v_pos;
   if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert (Tabellen-Nr. %s)', (select string_agg(i::text, ',') from generate_subscripts(v_fp_vor, 1) i where v_fp_vor[i] is distinct from v_fp_nach[i])); end if;
 {AUDIT}
-  if v_audit is distinct from (case when v_z = 'alt' then jsonb_build_object('aufgabe', v_n_auf, 'einheit', 1, 'etappe_text', 1, 'reise_stadt', 1 + v_nsh, 'aufgabe_nicht_schwer', jsonb_array_length(v_x->'ns')) else '{{}}'::jsonb end) then v_f := v_f || format('Schreibprüfung: %s', v_audit); end if;
+  if not v_chain and v_audit is distinct from (case when v_z = 'alt' then jsonb_build_object('aufgabe', v_n_auf, 'einheit', 1, 'etappe_text', 1, 'reise_stadt', 1 + v_nsh, 'aufgabe_nicht_schwer', jsonb_array_length(v_x->'ns')) else '{{}}'::jsonb end) then v_f := v_f || format('Schreibprüfung: %s', v_audit); end if;
   if array_length(v_f, 1) > 0 then raise exception '{T} ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
   v_bericht := jsonb_build_object('zustand_vorher', v_z, 'stadt_platz', v_pos, 'schreibzeilen_je_tabelle', v_audit, 'pflicht', jsonb_array_length(v_nach->'inhalt'->'bewertung'->'lernziele_pflicht'),
     'flugtest_fragen', (select count(*) from schule.aufgabe a where a.einheit_id = 9 and a.pool = 'test' and a.freigegeben and not exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = a.id)));
@@ -577,6 +592,26 @@ end $h3e$;
     return KOPF.format(paket='ETAPPE', was='schaltet alles in einer Transaktion sichtbar: Aufgaben, Etappe aufteilen (PFLICHT, nach gleichwertig), Kann-Satz, Stadt, Kennzeichnung nicht schwer') + decl + vorb + body
 
 
+KETTE = """-- Ketten-Probe H3-T1 (nur mit psql, aus diesem Ordner: psql -X -f h3_luecken_t1_kette_probe.psql): die fünf EINSPIEL-Dateien nacheinander in EINER Transaktion, am Ende ROLLBACK.
+-- Nichts davon bleibt bestehen. Ein Fehler in einer Stufe beendet psql (ON_ERROR_STOP), die offene Transaktion wird beim Beenden zurückgerollt.
+-- In der Kette überspringen die Pakete die Schreibprüfung per xmin (alle Stufen teilen sich eine Transaktions-ID); Fingerabdrücke, Zustandsketten und Endkontrollen laufen weiter.
+-- Ersetzt NICHT die Einzel-Proben: Ablauf im Betrieb: Probe A, Einspielen A, Probe B, Einspielen B, Probe C, Einspielen C, Probe RF, Einspielen RF, Probe ETAPPE, Einspielen ETAPPE.
+\\set ON_ERROR_STOP on
+begin;
+\\ir h3_luecken_t1_auf_a_einspielen.sql
+\\ir h3_luecken_t1_auf_b_einspielen.sql
+\\ir h3_luecken_t1_auf_c_einspielen.sql
+\\ir h3_luecken_t1_rf_einspielen.sql
+\\ir h3_luecken_t1_etappe_einspielen.sql
+do $k$ begin
+  if (select count(*) from schule.aufgabe where einheit_id = 9 and variante_gruppe = 'aufteilen' and freigegeben) <> 34 then raise exception 'KETTEN-PROBE FEHLER: nicht alle 34 Aufgaben sichtbar'; end if;
+  raise notice 'KETTEN-PROBE: alle fünf Stufen laufen in einer Transaktion durch (Zustand 4)';
+end $k$;
+rollback;
+\\echo KETTEN-PROBE bestanden: alles zurückgerollt
+"""
+
+
 def bauen():
     rows, et = daten()
     hz = zustaende(rows)
@@ -584,6 +619,7 @@ def bauen():
     for pk, fn in (('auf_a', lambda m: aufg(m, rows, hz, 0)), ('auf_b', lambda m: aufg(m, rows, hz, 1)), ('auf_c', lambda m: aufg(m, rows, hz, 2)), ('rf', lambda m: rf(m, rows, hz)), ('etappe', lambda m: etappe(m, rows, et, hz))):
         for mode in ('probe', 'einspielen', 'ruecknahme'):
             out[f'h3_luecken_t1_{pk}_{mode}.sql'] = fn(mode)
+    out['h3_luecken_t1_kette_probe.psql'] = KETTE
     return out
 
 

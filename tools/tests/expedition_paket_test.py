@@ -44,7 +44,7 @@ def extrahiere(name):
 
 def nachbau(pg):
     teile = ["set check_function_bodies = off;", "create role anon nologin; create role authenticated nologin; create schema schule;"]
-    for n in ['lernender', 'thema', 'einheit', 'expedition', 'aufgabe', 'versuch', 'karte_stand', 'sterne', 'expedition_angebot', 'regel', 'reise_station_expedition', 'wiederholung',
+    for n in ['lernender', 'thema', 'einheit', 'expedition', 'aufgabe', 'versuch', 'karte_stand', 'sterne', 'expedition_angebot', 'regel', 'reise_station', 'reise_station_expedition', 'wiederholung',
               'misch_ausgabe', 'rueckmeldung', 'aufgabe_nicht_schwer', 'aufgabe_vtest', 'aufgabe_regel', 'aufgabe_fehlbild']:
         teile.append(f'create table schule.{n} ({F.SPALTEN[n]});')
     teile.append("create unique index aufgabe_expedition_teil on schule.aufgabe (expedition_id, teil) where expedition_id is not null;")
@@ -86,6 +86,10 @@ def nachbau(pg):
     teile.append("alter table schule.expedition alter column id restart with 4;")
     for eid, sch, kl, ver, autor in F.EXPEDITIONEN:
         teile.append(f"insert into schule.expedition (id, schluessel, klasse, titel, einleitung, autor, status, version) overriding system value values ({eid}, '{sch}', '{{\"gym_by\": {kl}}}', 'Bestand', '', '{autor}', 'freigegeben', {ver});")
+    for sid, name, bt, br, la in F.STATIONEN:   # echte Stationen 1..21, Zuordnung Expedition sid+3 -> Station sid
+        teile.append(f"insert into schule.reise_station (id, name, betreiber, breite, laenge) overriding system value values ({sid}, '{name}', '{bt}', {br}, {la});"
+                     f"insert into schule.reise_station_expedition (expedition_id, station_id) values ({sid + 3}, {sid});")
+    teile.append(f"select setval(pg_get_serial_sequence('schule.reise_station', 'id'), {F.SEQ_STATION});")
     nr = F.AUFGABE_ERSTE_ID
     for eid, n in F.TEILE_JE.items():
         for i in range(n):
@@ -160,6 +164,25 @@ def main():
         except AssertionError:
             ok('Testwerkzeug: ein erwarteter Fehler, der ausbleibt, macht den Test ebenfalls rot')
 
+        # 0b. Eingabedatei der echten Werte: ein Aufruf des Erzeugers mit anderer Datei ergibt andere Bindungen; fehlende/falsche Werte sind ein harter Fehler (kein Rückfall)
+        import os, tempfile
+        real = json.loads((WURZEL / 'tools' / 'expedition_real.json').read_text(encoding='utf-8'))
+        def erzeuger(*args):
+            return subprocess.run([sys.executable, '-I', '-B', str(WURZEL / 'tools' / 'expedition_paket.py'), *args], capture_output=True, text=True)
+        with tempfile.TemporaryDirectory() as d:
+            neu = json.loads(json.dumps(real)); neu['funktion']['schule.expedition_sichtbar(bigint, schule.expedition)'] = '0' * 32
+            (Path(d) / 'neu.json').write_text(json.dumps(neu)); r = erzeuger('--pakete', '--real', str(Path(d) / 'neu.json'), '--pruefen')
+            assert r.returncode != 0 and 'weicht vom Erzeuger ab' in (r.stderr + r.stdout), (r.stdout[-300:], r.stderr[-300:])
+            for beschr, aender in (('Schlüssel fehlt', lambda x: x.pop('funktion')), ('md5 zu kurz', lambda x: x['fremd_station'].__setitem__(1, 'abc')), ('Bezug fehlt', lambda x: x['bezug'].pop('bruch.prozent')),
+                                   ('Funktion fehlt', lambda x: x['funktion'].pop('schule.expedition_zustand(bigint, schule.expedition)')), ('Anzahl kein int', lambda x: x['fremd_aufgabe'].__setitem__(0, '90'))):
+                x = json.loads(json.dumps(real)); aender(x); (Path(d) / 'x.json').write_text(json.dumps(x))
+                r = erzeuger('--pakete', '--real', str(Path(d) / 'x.json'), '--pruefen')
+                assert r.returncode != 0 and 'FEHLER' in (r.stderr + r.stdout), (beschr, r.stdout[-200:], r.stderr[-200:])
+            r = erzeuger('--pakete', '--real', str(Path(d) / 'gibt_es_nicht.json'), '--pruefen')
+            assert r.returncode != 0 and 'FEHLER' in (r.stderr + r.stdout)
+        r = erzeuger('--pakete', '--pruefen'); assert r.returncode == 0 and '16 Pakete' not in r.stdout and 'Pakete auf dem Stand' in r.stdout, r.stdout + r.stderr
+        r = erzeuger('--real-sql', '--pruefen'); assert r.returncode == 0, r.stdout + r.stderr
+        ok('Eingabedatei der echten Werte: andere Funktions-md5 -> andere Pakete; fehlender Schlüssel, falsche md5, fehlender Bezug, fehlende Funktion, falscher Typ, fehlende Datei -> FEHLER (Rückgabewert ungleich 0); ausgelieferte Pakete und Lese-SELECT sind auf dem Stand des Erzeugers')
         nachbau(pg)
         # 1. Funktionen gegen die echte Datenbank
         ist = dict(l.split('|') for l in pg.q("select p.proname || '|' || md5(pg_get_functiondef(p.oid)) from pg_proc p where p.pronamespace = 'schule'::regnamespace and p.proname like any(array['expedition%', 'thema_familie'])").splitlines())
@@ -174,13 +197,17 @@ def main():
         # der Test baut die Pakete mit den Nachbau-Werten, sonst gleich; die echten Werte stehen in den ausgelieferten Dateien (Abgleich gegen die echte Datenbank im Bericht).
         fx = pg.q("select count(*) || '|' || md5(coalesce(string_agg(md5(x::text), ',' order by x.id), '')) from schule.expedition x where x.schluessel <> all(array['7-spielplatz','7-preisentwicklung','7-pflasterplatz'])")
         fa = pg.q("select count(*) || '|' || md5(coalesce(string_agg(md5(a::text), ',' order by a.id), '')) from schule.aufgabe a where a.pool = 'expedition'")
-        PAK.update(P.pakete(fremd_x=fx, fremd_a=fa))
-        assert fx.split('|')[0] == '21' and fa.split('|')[0] == '90'
+        fs = pg.q("select count(*) || '|' || md5(coalesce(string_agg(md5(t::text), ',' order by t.id), '')) from schule.reise_station t where t.name <> all(array['Concordia-Station','Kunlun-Station','Dome-Fuji-Station'])")
+        fse = pg.q("select count(*) || '|' || md5(coalesce(string_agg(md5(t::text), ',' order by t.expedition_id), '')) from schule.reise_station_expedition t")
+        PAK.update(P.pakete(fremd_x=fx, fremd_a=fa, fremd_station=fs, fremd_se=fse))
+        assert fx.split('|')[0] == '21' and fa.split('|')[0] == '90' and fs.split('|')[0] == '21' and fse.split('|')[0] == '21'
+        # Zeilenzahlen des Nachbaus = echte Zeilenzahlen aus der Eingabedatei (die Hashes selbst kann der Nachbau nicht gleich haben: andere Zeitstempel/Texte der Bestandszeilen)
+        assert [int(x.split('|')[0]) for x in (fx, fa, fs, fse)] == [P.REAL_FREMD_EXPEDITION[0], P.REAL_FREMD_AUFGABE[0], P.REAL_FREMD_STATION[0], P.REAL_FREMD_SE[0]]
         for n, t in PAK.items():
             real = out[n]
-            assert t != real or n.startswith('expedition_k7_x')
-            assert t.replace(fx, '%d|%s' % P.REAL_FREMD_EXPEDITION, 1).replace(fa, '%d|%s' % P.REAL_FREMD_AUFGABE, 1) == real, n
-        ok('Test-Pakete = ausgelieferte Pakete bis auf die zwei Bindungswerte der übrigen Bestands-Zeilen (Nachbau hat andere Zeitstempel/Texte als die echten Zeilen)')
+            assert t != real or n.startswith('expedition_k7_x') or n.startswith('expedition_k7_stationen')
+            assert t.replace(fx, '%d|%s' % P.REAL_FREMD_EXPEDITION, 1).replace(fa, '%d|%s' % P.REAL_FREMD_AUFGABE, 1).replace(fs, '%d|%s' % P.REAL_FREMD_STATION, 1).replace(fse, '%d|%s' % P.REAL_FREMD_SE, 1) == real, n
+        ok('Test-Pakete = ausgelieferte Pakete bis auf die vier Bindungswerte der übrigen Bestands-Zeilen (Expeditionen, Teile, Stationen, Zuordnungen; Nachbau hat andere Zeitstempel/Texte als die echten Zeilen); Zeilenzahlen gleich der Eingabedatei')
         s0 = zustand(pg)
         # 3. Probe ändert nichts, Einspielen = Soll, zweiter Lauf
         for k in DREI:
@@ -290,11 +317,8 @@ def main():
                 (E, 'Einspielen (fertig): Kopf der Geschwister-Expedition geändert', "update schule.expedition set titel = 'x' where schluessel = '7-preisentwicklung';", 'Fingerabdruck verändert: expedition'),
                 (E, 'Einspielen (fertig): Angebotszeile gelöscht', "delete from schule.expedition_angebot;", 'Fingerabdruck verändert: expedition_angebot'),
                 (R, 'Rücknahme: Teil der Geschwister-Expedition gelöscht', f"delete from schule.aufgabe where expedition_id = {sib} and teil = 'e';", 'Fingerabdruck verändert: aufgabe'),
-                (R, 'Rücknahme: Angebotszeile (anderes Kind) gelöscht', "delete from schule.expedition_angebot;", 'Fingerabdruck verändert: expedition_angebot'),
-                ('expedition_k7_freigabe_einspielen.sql', 'Freigabe: Teil gelöscht', "delete from schule.aufgabe where teil = 'e' and expedition_id in (select id from schule.expedition where schluessel like '7-%');", 'Fingerabdruck verändert: aufgabe'),
-                ('expedition_k7_freigabe_einspielen.sql', 'Freigabe: Angebotszeile gelöscht', "delete from schule.expedition_angebot;", 'Fingerabdruck verändert: expedition_angebot'),
-                ('expedition_k7_freigabe_einspielen.sql', 'Freigabe: neben status noch der Titel geändert', "update schule.expedition set titel = 'x' where schluessel = '7-spielplatz';", 'außer status')):
-            pg.datei(datei, erwartet_fehler=erw, ersetze=[(marke if 'freigabe' not in datei or 'Titel' not in beschr else "  select md5(coalesce(string_agg(md5((to_jsonb(x) - 'status')::text), ',' order by x.id), '')) into v_k1", ('  ' + sql + '\n' + marke) if 'Titel' not in beschr or 'freigabe' not in datei else '  ' + sql + '\n  select md5(coalesce(string_agg(md5((to_jsonb(x) - \'status\')::text), \',\' order by x.id), \'\')) into v_k1')])
+                (R, 'Rücknahme: Angebotszeile (anderes Kind) gelöscht', "delete from schule.expedition_angebot;", 'Fingerabdruck verändert: expedition_angebot')):
+            pg.datei(datei, erwartet_fehler=erw, ersetze=[(marke, '  ' + sql + '\n' + marke)])
             assert zustand(pg) == z_alle, beschr
             ok(f'Negativtest "{beschr}": Fingerabdruck/Prüfung schlägt an ({erw}), alles zurückgerollt, Zustand unverändert')
         # 5c IS DISTINCT FROM: ein fehlendes Feld im Funktionsergebnis (NULL) darf nicht still durchgehen
@@ -324,6 +348,98 @@ def main():
         assert liste(1) == [] and liste(2) == [] and liste(5) == []
         assert liste(3) == [('7-pflasterplatz', 'angeboten'), ('7-preisentwicklung', 'angeboten'), ('7-spielplatz', 'angeboten')], liste(3)
         ok('Als Entwurf: nur Testkinder sehen die drei (zustand "angeboten"); Kind A (ohne Etappen), Kind B (4 von 4 für zwei Expeditionen) und Kind C sehen keine')
+        # 6b. Stationen (Antarktis-Karte): Reihenfolge im Code erzwungen, Einspielen, Zweitlauf, Abbruchfälle, Rücknahme md5-gleich
+        SE = 'expedition_k7_stationen_einspielen.sql'; SP = 'expedition_k7_stationen_probe.sql'; SR = 'expedition_k7_stationen_ruecknahme.sql'; SRP = 'expedition_k7_stationen_ruecknahme_probe.sql'
+        marke = '  execute v_sql_fp into v_fp_nach;'
+        zs0 = zustand(pg)
+        pg.datei('expedition_k7_freigabe_einspielen.sql', erwartet_fehler='zuerst das Stationen-Paket')
+        pg.datei('expedition_k7_freigabe_probe.sql', erwartet_fehler='zuerst das Stationen-Paket')
+        assert zustand(pg) == zs0
+        ok('Reihenfolge erzwungen: Freigabe (und ihre Probe) bricht ab, solange die Stationen fehlen ("zuerst das Stationen-Paket"), nichts geschrieben')
+        o = pg.datei(SP, erwartet_fehler='PROBELAUF bestanden')
+        assert '"zustand_vorher": "leer"' in o and '"reise_station": 3' in o and '"reise_station_expedition": 3' in o and '"fehler": 0' in o, o[:900]
+        assert zustand(pg) == zs0
+        ok('Stationen-Probe: "PROBELAUF bestanden … zurückgerollt", geschrieben würden genau reise_station 3 und reise_station_expedition 3, Zustand aller Tabellen unverändert')
+        # Abbruchfälle vor dem Einspielen
+        def sabbruch(name, datei, erw, vor, nach, ersetze=None):
+            pg.sql(vor); z = zustand(pg)
+            pg.datei(datei, erwartet_fehler=erw, ersetze=ersetze)
+            assert zustand(pg) == z, name
+            pg.sql(nach); ok(f'Abbruch Stationen: {name} -> "{erw}", nichts geschrieben')
+        sabbruch('eine der drei Expeditionen fehlt (Einspielen vergessen)', SE, 'von 3 vorhanden', "update schule.expedition set schluessel = 'zz' where schluessel = '7-pflasterplatz';", "update schule.expedition set schluessel = '7-pflasterplatz' where schluessel = 'zz';")
+        sabbruch('Kopf einer Expedition verändert (Titel)', SE, 'weichen vom eingespielten Stand ab', "update schule.expedition set titel = 'x' where schluessel = '7-spielplatz';", "update schule.expedition set titel = 'Spielplatz-Umbau' where schluessel = '7-spielplatz';")
+        tipp_a = "'Zerlege die L-Form in zwei Rechtecke und rechne beide Flächen aus.'"
+        teil_a = "expedition_id = (select id from schule.expedition where schluessel = '7-spielplatz') and teil = 'a'"
+        sabbruch('Teil einer Expedition verändert (Tipp)', SE, 'weichen vom eingespielten Stand ab', f"update schule.aufgabe set tipp = 'x' where {teil_a};", f"update schule.aufgabe set tipp = {tipp_a} where {teil_a};")
+        sabbruch('Name einer Station schon mit anderen Werten belegt', SE, 'Ausgangszustand der Stationen', "insert into schule.reise_station (name, betreiber, breite, laenge) values ('Kunlun-Station', 'China', -80, 77);", "delete from schule.reise_station where name = 'Kunlun-Station';")
+        sabbruch('halber Zustand (eine Station schon da, ohne Zuordnung)', SE, 'Ausgangszustand der Stationen', "insert into schule.reise_station (name, betreiber, breite, laenge) values ('Concordia-Station', 'Frankreich und Italien', -75.09978, 123.33220);", "delete from schule.reise_station where name = 'Concordia-Station';")
+        sabbruch('Zuordnung einer der drei Expeditionen zeigt auf eine fremde Station', SE, 'Ausgangszustand der Stationen', "insert into schule.reise_station_expedition (expedition_id, station_id) select id, 1 from schule.expedition where schluessel = '7-pflasterplatz';",
+                 "delete from schule.reise_station_expedition where expedition_id = (select id from schule.expedition where schluessel = '7-pflasterplatz');")
+        sabbruch('übrige Stationszeile verändert (Betreiber)', SE, 'übrige Stationen', "update schule.reise_station set betreiber = 'X' where id = 1;", "update schule.reise_station set betreiber = 'USA' where id = 1;")
+        sabbruch('übrige Station gelöscht (samt Zuordnung)', SE, 'übrige Stationen', "delete from schule.reise_station_expedition where station_id = 21; delete from schule.reise_station where id = 21;",
+                 "insert into schule.reise_station (id, name, betreiber, breite, laenge) overriding system value values (21, 'Scott Base', 'Neuseeland', -77.84944, 166.76728); insert into schule.reise_station_expedition values (24, 21);")
+        sabbruch('übrige Zuordnung verändert (andere Station)', SE, 'übrige Zuordnungen', "update schule.reise_station_expedition set station_id = 2 where expedition_id = 4;", "update schule.reise_station_expedition set station_id = 1 where expedition_id = 4;")
+        sabbruch('Trigger auf einer Stationstabelle', SE, 'Trigger auf den Stationstabellen',
+                 "create function schule.k7_tr() returns trigger language plpgsql as $f$ begin return new; end $f$; create trigger k7_tr before insert on schule.reise_station for each row execute function schule.k7_tr();",
+                 "drop trigger k7_tr on schule.reise_station; drop function schule.k7_tr();")
+        sabbruch('weiterer Fremdschlüssel auf reise_station', SE, 'weitere Fremdschlüssel', "create table schule.k7_x (s int8 references schule.reise_station(id));", "drop table schule.k7_x;")
+        assert zustand(pg) == zs0
+        # eingeschleuste Schreibzugriffe: Fingerabdruck beider Stationstabellen und Löschungen
+        for beschr, sql, erw in (('Löschung einer fremden Station samt Zuordnung', "delete from schule.reise_station_expedition where expedition_id = 5; delete from schule.reise_station where id = 2;", 'Fingerabdruck verändert: reise_station'),
+                                 ('Änderung einer fremden Zuordnung', "update schule.reise_station_expedition set station_id = 3 where expedition_id = 5;", 'Fingerabdruck verändert: reise_station_expedition'),
+                                 ('Änderung einer fremden Station (Koordinate)', "update schule.reise_station set breite = -70 where id = 3;", 'Fingerabdruck verändert: reise_station'),
+                                 ('Einfügen einer vierten Station', "insert into schule.reise_station (name, betreiber, breite, laenge) values ('Vierte-Station', 'X', -70, 10);", 'Fingerabdruck verändert: reise_station')):
+            pg.datei(SE, erwartet_fehler=erw, ersetze=[(marke, '  ' + sql + '\n' + marke)])
+            assert zustand(pg) == zs0, beschr
+            ok(f'Negativtest eingeschleust "{beschr}": Fingerabdruck schlägt an, alles zurückgerollt, Zustand unverändert')
+        pg.datei(SE, erwartet_fehler='Fingerabdruck verändert: aufgabe, expedition', ersetze=[(marke, "  delete from schule.aufgabe where expedition_id = (select id from schule.expedition where schluessel = '7-spielplatz') and teil = 'e';\n  update schule.expedition set titel = 'x' where schluessel = '7-spielplatz';\n" + marke)])
+        assert zustand(pg) == zs0
+        ok('Negativtest eingeschleust: Teil und Kopf einer der drei Expeditionen verändert -> Fingerabdruck schlägt an (diese Tabellen sind beim Stationen-Paket nicht ausgenommen)')
+        # Einspielen
+        o = pg.datei(SE)
+        assert 'K7 Stationen eingespielt' in o and '"zustand_vorher": "leer"' in o and '"reise_station": 3' in o, o[-900:]
+        assert pg.q("select count(*) from schule.reise_station") == '24' and pg.q("select count(*) from schule.reise_station_expedition") == '24'
+        z = pg.q("select string_agg(x.schluessel || '=' || st.name || '|' || st.betreiber || '|' || st.breite || '|' || st.laenge, ';' order by x.schluessel) from schule.reise_station_expedition se "
+                 "join schule.reise_station st on st.id = se.station_id join schule.expedition x on x.id = se.expedition_id where x.schluessel like '7-%'")
+        soll = ';'.join(f"{x['key']}={x['name']}|{x['betreiber']}|{x['b']}|{x['l']}" for x in sorted(P.stationen(), key=lambda x: x['key']))
+        assert z == soll, (z, soll)
+        ok('Stationen eingespielt: 24 Stationszeilen und 24 Zuordnungen; Namen, Betreiber, Breite und Länge (auf 5 Stellen wie numeric(9,5)) genau wie in aufbau-vorschlag.json')
+        zs1 = zustand(pg)
+        o = pg.datei(SE); assert '"zustand_vorher": "fertig"' in o and '"schreibzeilen_je_tabelle": {}' in o, o[-500:]
+        pg.datei(SP, erwartet_fehler='PROBELAUF bestanden')
+        assert zustand(pg) == zs1
+        ok('Stationen zweiter Lauf (Einspielen und Probe): "fertig", nichts geschrieben, Zustand unverändert')
+        sabbruch('Station nachträglich verändert (Koordinate) -> weder leer noch fertig', SE, 'Ausgangszustand der Stationen', "update schule.reise_station set breite = -75 where name = 'Concordia-Station';", "update schule.reise_station set breite = -75.09978 where name = 'Concordia-Station';")
+        # Reihenfolge Rücknahme: Expeditions-Rücknahme bricht ab, solange die Zuordnung hängt
+        pg.datei('expedition_k7_spielplatz_ruecknahme.sql', erwartet_fehler='reise_station_expedition.expedition_id')
+        assert zustand(pg) == zs1
+        ok('Reihenfolge erzwungen: Rücknahme einer Expedition bricht ab, solange ihre Stationszuordnung da ist (reise_station_expedition.expedition_id), nichts geschrieben')
+        for beschr, sql, erw in (('Löschung einer fremden Station', "delete from schule.reise_station_expedition where expedition_id = 6; delete from schule.reise_station where id = 3;", 'Fingerabdruck verändert: reise_station'),
+                                 ('Änderung einer fremden Zuordnung', "update schule.reise_station_expedition set station_id = 2 where expedition_id = 6;", 'Fingerabdruck verändert: reise_station_expedition')):
+            pg.datei(SR, erwartet_fehler=erw, ersetze=[(marke, '  ' + sql + '\n' + marke)])
+            assert zustand(pg) == zs1, beschr
+        ok('Negativtest Stationen-Rücknahme: eine fremde Station oder Zuordnung zusätzlich gelöscht/geändert -> Fingerabdruck schlägt an, zurückgerollt')
+        pg.datei(SRP, erwartet_fehler='PROBELAUF bestanden')
+        assert zustand(pg) == zs1
+        o = pg.datei(SR)
+        assert 'K7 Stationen zurückgenommen' in o and '"stationszeilen_geloescht": 3' in o and '"zuordnungen_geloescht": 3' in o, o[-500:]
+        assert zustand(pg) == zs0
+        ok('Stationen-Rücknahme: Probe ändert nichts; danach Zustand aller Tabellen md5-gleich zu vor dem Einspielen der Stationen (24 -> 21 Zeilen), genau 3 + 3 gelöscht')
+        o = pg.datei(SR); assert '"zustand_vorher": "schon_zurueck"' in o and zustand(pg) == zs0
+        ok('Stationen-Rücknahme zweimal: zweiter Lauf "schon_zurueck", nichts geschrieben')
+        pg.datei(SE)   # wieder da (die Stations-Ids sind neu: Sequenzen laufen weiter)
+        assert pg.q("select count(*) from schule.reise_station") == '24'
+        # Freigabe: nur der Kopf-Status der betroffenen Expeditionen ist ausgenommen (Teile, Angebote, andere Spalten, Stationen werden vollständig verglichen)
+        FG = 'expedition_k7_freigabe_einspielen.sql'; zg = zustand(pg)
+        k1 = "  select md5(coalesce(string_agg(md5((to_jsonb(x) - 'status')::text), ',' order by x.id), '')) into v_k1"
+        for beschr, sql, erw, vorher in (('Teil gelöscht', "delete from schule.aufgabe where teil = 'e' and expedition_id in (select id from schule.expedition where schluessel like '7-%');", 'Fingerabdruck verändert: aufgabe', False),
+                                         ('Angebotszeile gelöscht', "delete from schule.expedition_angebot;", 'Fingerabdruck verändert: expedition_angebot', False),
+                                         ('Station gelöscht (Zuordnung und Zeile)', "delete from schule.reise_station_expedition where expedition_id = 5; delete from schule.reise_station where id = 2;", 'Fingerabdruck verändert: reise_station', False),
+                                         ('neben status noch der Titel geändert', "update schule.expedition set titel = 'x' where schluessel = '7-spielplatz';", 'außer status', True)):
+            anker = k1 if vorher else marke
+            pg.datei(FG, erwartet_fehler=erw, ersetze=[(anker, '  ' + sql + '\n' + anker)])
+            assert zustand(pg) == zg, beschr
+            ok(f'Negativtest Freigabe "{beschr}": Fingerabdruck/Prüfung schlägt an ({erw}), alles zurückgerollt, Zustand unverändert')
         # Freigabe
         o = pg.datei('expedition_k7_freigabe_probe.sql', erwartet_fehler='PROBELAUF bestanden')
         assert o.count('"kinder_ohne_test_sofort_angeboten"') == 3, o[:900]
@@ -343,10 +459,14 @@ def main():
         o = pg.datei('expedition_k7_freigabe_einspielen.sql')
         assert 'K7 freigegeben (0)' in o and zustand(pg) == st1
         ok('Freigabe zweimal: zweiter Lauf "0" neu freigegeben, nichts geschrieben')
+        zf = zustand(pg)
+        pg.datei(SR, erwartet_fehler='zuerst die Freigabe zurücknehmen'); pg.datei(SRP, erwartet_fehler='zuerst die Freigabe zurücknehmen')
+        assert zustand(pg) == zf
+        ok('Reihenfolge erzwungen: Stationen-Rücknahme (und Probe) bricht ab, solange die Expeditionen freigegeben sind ("zuerst die Freigabe zurücknehmen"), nichts geschrieben')
         # expedition_stand
         sd = json.loads(pg.q("select schule.expedition_stand(2)::text"))
         assert sd['stationen_gesamt'] == 24, sd
-        ok(f'expedition_stand: stationen_gesamt = {sd["stationen_gesamt"]} (21 + 3; die App-Liste LERN_EX_STATIONEN hat nur 21), geschafft {sd["stationen_geschafft"]}')
+        ok(f'expedition_stand: stationen_gesamt = {sd["stationen_gesamt"]} (21 + 3; die App-Liste LERN_EX_STATIONEN hat 24, ältere App-Stände nur 21), geschafft {sd["stationen_geschafft"]}')
         # Rücknahme der Freigabe
         pg.datei('expedition_k7_freigabe_ruecknahme_probe.sql', erwartet_fehler='PROBELAUF bestanden')
         assert zustand(pg) == st1
@@ -354,7 +474,7 @@ def main():
         pg.sql("insert into schule.expedition_angebot (lernender_id, expedition_id, angeboten_am) select 2, id, now() from schule.expedition where schluessel = '7-spielplatz';")
         zz = zustand(pg)
         pg.datei('expedition_k7_freigabe_ruecknahme.sql', erwartet_fehler='Zeitanker')
-        pg.datei('expedition_k7_spielplatz_ruecknahme.sql', erwartet_fehler='RÜCKNAHME ABBRUCH')
+        pg.datei('expedition_k7_spielplatz_ruecknahme.sql', erwartet_fehler='Zeitanker')
         assert zustand(pg) == zz
         ok('Zeitanker: Angebotszeile eines echten Kindes -> Freigabe-Rücknahme und Entwurfs-Rücknahme brechen ab ("Zeitanker einer Staffelung"), nichts gelöscht')
         pg.sql("delete from schule.expedition_angebot where lernender_id = 2;")
@@ -371,7 +491,7 @@ def main():
         zz = zustand(pg)
         pg.datei('expedition_k7_freigabe_ruecknahme.sql', erwartet_fehler='versuch.aufgabe_id')
         assert zustand(pg) == zz
-        pg.datei('expedition_k7_spielplatz_ruecknahme.sql', erwartet_fehler='RÜCKNAHME ABBRUCH')
+        pg.datei('expedition_k7_spielplatz_ruecknahme.sql', erwartet_fehler='versuch.aufgabe_id')
         assert zustand(pg) == zz
         ok('Rücknahme bricht ab, sobald ein Kind einen Teil beantwortet hat (versuch.aufgabe_id, 1 Verweis): Freigabe-Rücknahme und Entwurfs-Rücknahme, nichts geschrieben')
         pg.sql("delete from schule.versuch where client_id = 'c-k7-test';")
@@ -380,9 +500,12 @@ def main():
         pg.sql("update schule.einheit set status = 'geprueft' where id = 305;")
         pg.datei('expedition_k7_freigabe_einspielen.sql', erwartet_fehler='keine freigegebene Einheit')
         pg.sql("update schule.einheit set status = 'freigegeben' where id = 305;")
+        pg.datei(SRP, erwartet_fehler='PROBELAUF bestanden')   # Entwurf: Stationen lassen sich zurücknehmen
+        pg.datei(SR)
         pg.datei('expedition_k7_pflasterplatz_ruecknahme.sql')
         pg.datei('expedition_k7_freigabe_einspielen.sql', erwartet_fehler='Expedition fehlt')
         pg.datei('expedition_k7_pflasterplatz_einspielen.sql')
+        pg.datei(SE)
         ok('Freigabe bricht ab: Bezugs-Einheit nicht mehr freigegeben; Expedition fehlt (Einspielen vergessen)')
 
         # 7. Durchspielen: Testkind löst alle Teile richtig / mit Fehler

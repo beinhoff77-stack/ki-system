@@ -5165,7 +5165,7 @@ test('RK-App: Land antippen → Blatt → „Städte in Italien ansehen“ → S
     const namen = await page.locator('.rk-kname').allTextContents();
     assert.equal(namen.length, srv.daten.kontinente.length + 1, 'alle Kontinente aus den Daten + Antarktis'); assert.ok(namen.includes('EUROPA') && namen.includes('ANTARKTIS'));
     assert.ok((await page.locator('.rk-kzahl').allTextContents()).includes('Expeditionen · 0 von 21 Stationen'));
-    assert.equal(await page.locator('.rk-station').count(), srv.daten.antarktis.stationen.length, 'Stationen nach Breite/Länge');
+    assert.equal(await page.locator('.rk-station').count(), srv.daten.antarktis.stationen.length - 3, 'Stationen nach Breite/Länge (die drei Klasse-7-Stationen 22–24 zeigt die Karte erst, wenn ihre Expedition sichtbar ist)');
     await page.screenshot({ path: path.join(root, `test-results/rk-welt-${b}.png`) });
     // Kontinent antippen → Kontinent
     await page.locator('.rk-kname', { hasText: 'AFRIKA' }).dispatchEvent('click'); await page.locator('.rk-pfad-teil.an', { hasText: 'Afrika' }).waitFor(); // Handy: Afrika liegt evtl. außerhalb des Ausschnitts (S5)
@@ -5400,6 +5400,28 @@ test('RK-App: Verschieben und Zoomen mit Maus und Finger, + / − / ⤢; Beschri
     const groesse = await page.locator('.rk-pland').first().evaluate((x) => x.getBoundingClientRect().height); assert.ok(groesse > 8 && groesse < 20, `Schild ${groesse} px`);
     // Antippen nach dem Ziehen öffnet kein Blatt
     assert.equal(await page.locator('.rk-blatt:not([hidden]), .rk-seite-blatt').count(), 0);
+  }
+});
+
+test('EX-App: Antarktis-Karte – Nadeln der Stationen 22 bis 24 erscheinen nur, wenn ihre Expedition sichtbar ist (DB-Zeilen vorhanden, Expedition noch Entwurf = keine Nadel; freigegeben = Nadel); 360 px hell/dunkel', async (t) => {
+  const stationen = [
+    { name: 'Scott Base', betreiber: 'Neuseeland', breite: -77.84944, laenge: 166.76728, expeditionen: ['8-zelt'] },
+    { name: 'Concordia-Station', betreiber: 'Frankreich und Italien', breite: -75.09978, laenge: 123.3322, expeditionen: ['7-spielplatz'] },
+    { name: 'Kunlun-Station', betreiber: 'China', breite: -80.41714, laenge: 77.11611, expeditionen: ['7-preisentwicklung'] },
+    { name: 'Dome-Fuji-Station', betreiber: 'Japan', breite: -77.31694, laenge: 39.70333, expeditionen: ['7-pflasterplatz'] }];
+  for (const [mit, gestaltung] of [[false, 'tag'], [true, 'tag'], [true, 'nacht']]) {
+    const ex = exServer({ sieben: mit, gesamt: mit ? 24 : 21 }); const srv = rkServer({ basis: ex.anpassen });
+    srv.daten.antarktis.stationen = stationen;   // die Datenbank hat die Stationszeilen in beiden Fällen
+    const { page } = await setup(t, { gestaltung, anpassen: srv.anpassen }); await page.setViewportSize({ width: 360, height: 780 });
+    await page.addInitScript(() => localStorage.setItem('lern.exfrei.1.7', '1'));
+    await page.goto(origin + '/#/reise/1'); await page.locator('.rk .rk-pin').first().waitFor();
+    await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).dispatchEvent('click');
+    await page.waitForFunction(() => document.querySelectorAll('.rk-station').length > 0, null, { timeout: 8000 });
+    const n = await page.locator('.rk-station').count();
+    assert.equal(n, mit ? 4 : 1, `Nadeln ${mit ? 'mit' : 'ohne'} sichtbare Expeditionen 22–24`);
+    await page.screenshot({ path: path.join(root, `test-results/ex-s22-karte-360-${mit ? 'mit' : 'ohne'}-${gestaltung}.png`) });
+    const txt = await page.locator('.rk').innerText();
+    assert.doesNotMatch(txt, /undefined|NaN/);
   }
 });
 

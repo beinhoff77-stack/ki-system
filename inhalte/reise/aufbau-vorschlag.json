@@ -11058,22 +11058,22 @@
    "expedition": "7-spielplatz",
    "station": "Concordia-Station",
    "betreiber": "Frankreich und Italien",
-   "breite": -75.0998,
-   "laenge": 123.3328
+   "breite": -75.09978,
+   "laenge": 123.332196
   },
   {
    "expedition": "7-preisentwicklung",
    "station": "Kunlun-Station",
    "betreiber": "China",
-   "breite": -80.4167,
-   "laenge": 77.1167
+   "breite": -80.417139,
+   "laenge": 77.116111
   },
   {
    "expedition": "7-pflasterplatz",
    "station": "Dome-Fuji-Station",
    "betreiber": "Japan",
-   "breite": -77.3167,
-   "laenge": 39.7
+   "breite": -77.316944,
+   "laenge": 39.703333
   }
  ],
  "quellen": {

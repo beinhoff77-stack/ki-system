@@ -34,7 +34,9 @@ SPALTEN = {   # name -> Spaltenliste (Postgres-Typen wie live)
     'expedition_angebot': "lernender_id int8 not null references schule.lernender(id), expedition_id int8 not null references schule.expedition(id), angeboten_am timestamptz not null, "
                           "spaeter_am timestamptz, spaeter_bis date, primary key (lernender_id, expedition_id)",
     'regel': "schluessel text not null primary key, wert jsonb not null, hinweis text",
-    'reise_station_expedition': "expedition_id int8 not null references schule.expedition(id), station_id int8 not null",
+    'reise_station': "id int8 generated always as identity primary key, name text not null unique, betreiber text, breite numeric(9,5) not null check (breite >= -90 and breite <= -60), "
+                     "laenge numeric(9,5) not null check (laenge >= -180 and laenge <= 180)",
+    'reise_station_expedition': "expedition_id int8 not null primary key references schule.expedition(id), station_id int8 not null references schule.reise_station(id)",
     'wiederholung': "id int8 generated always as identity primary key, lernender_id int8 not null, aufgabe_id int8 not null references schule.aufgabe(id), ausloeser_versuch_id int8, "
                     "faellig_ab_lerntag int4 not null default 0, erledigt_am timestamptz, nachweis_versuch_id int8",
     'misch_ausgabe': "id int8 generated always as identity primary key, lernender_id int8 not null, aufgabe_id int8 not null references schule.aufgabe(id), ausgegeben_am timestamptz not null default now(), "
@@ -66,6 +68,18 @@ THEMEN = [(24, 'bruch.prozent', None, 8), (29, 'terme.umformen', 29, 3), (71, 'f
           (98, 'geometrie.winkelsaetze', None, 5), (99, 'messen.flaechen_vielecke', None, 4), (277, 'terme.umformen_teil2', 29, 3)]
 # schule.einheit (echt, ohne Inhalt): id, thema_id, status, version
 EINHEITEN = [(2, 71, 'freigegeben', 1), (3, 29, 'freigegeben', 1), (11, 24, 'freigegeben', 1), (55, 94, 'freigegeben', 1), (92, 98, 'freigegeben', 1), (93, 99, 'freigegeben', 1), (305, 277, 'freigegeben', 1)]
+# schule.reise_station (echt, 21 Zeilen; Spalten id, name, betreiber, breite numeric(9,5), laenge numeric(9,5)); Zuordnung: Expedition 4..24 -> Station 1..21; Sequenzstand 315
+STATIONEN = [
+    (1, 'Palmer-Station', 'USA', '-64.77417', '-64.05306'), (2, 'McMurdo-Station', 'USA', '-77.85000', '166.66667'), (3, 'Amundsen-Scott-Südpolstation', 'USA', '-89.98333', '142.26667'),
+    (4, 'Maitri-Station (Schirmacher-Oase)', 'Indien', '-70.76683', '11.73078'), (5, 'Princess-Elisabeth-Station', 'Belgien', '-71.94986', '23.34689'),
+    (6, 'Mario-Zucchelli-Station', 'Italien', '-74.69481', '164.11327'), (7, 'Esperanza-Station', 'Argentinien', '-63.39696', '-56.99805'),
+    (8, 'Halley-VI-Station', 'Vereinigtes Königreich', '-75.57111', '-25.47389'), (9, 'Neumayer-Station III', 'Deutschland', '-70.66052', '-8.28415'),
+    (10, 'Kohnen-Station', 'Deutschland', '-75.00191', '0.06634'), (11, 'Troll-Station', 'Norwegen', '-72.01195', '2.53307'), (12, 'Rothera-Station', 'Vereinigtes Königreich', '-67.56953', '-68.12489'),
+    (13, 'Wostok-Station', 'Russland', '-78.46418', '106.83688'), (14, 'Dumont-d’Urville-Station', 'Frankreich', '-66.66283', '140.00133'), (15, 'Davis-Station', 'Australien', '-68.57594', '77.96952'),
+    (16, 'Casey-Station', 'Australien', '-66.28234', '110.52679'), (17, 'Mawson-Station', 'Australien', '-67.60264', '62.87303'), (18, 'Syowa-Station', 'Japan', '-69.00412', '39.58184'),
+    (19, 'Zhongshan-Station', 'China', '-69.37321', '76.37187'), (20, 'Arctowski-Station', 'Polen', '-62.15977', '-58.47332'), (21, 'Scott Base', 'Neuseeland', '-77.84944', '166.76728'),
+]
+SEQ_STATION = 315
 REGELN = [('sterne_expedition_fehlerfrei', 300), ('sterne_expedition_geschafft', 200)]
 SEQ = {'expedition': 94, 'aufgabe': 56274}   # last_value (is_called) live am 13.12.
 

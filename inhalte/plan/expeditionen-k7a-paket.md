@@ -4,14 +4,38 @@ Zweig `helfer-expeditionen-k7a`. Inhalte: `inhalte/expeditionen/7-*.json` (Erzeu
 Pakete: `tools/expedition_paket.py --pakete` schreibt 16 Dateien nach `tools/tests/aus/expedition_k7_*.sql`. Test: `python3 -I -B tools/tests/expedition_paket_test.py`.
 Nachrechnen mit einem zweiten, unabhängigen Rechner: `python3 -I -B tools/tests/expedition_k7_nachrechnen.py` (Rückgabewert 1 bei Abweichung).
 
-## Reihenfolge beim Einspielen (nur auf ausdrücklichen Satz des Nutzers)
-1. Je Expedition: `..._probe.sql` laufen lassen (Meldung "PROBELAUF bestanden … zurückgerollt"), dann `..._einspielen.sql`. Status danach `entwurf`: nur Testkinder sehen die Expedition,
-   und nur, wenn sie die Voraussetzungen erfüllen (die Lese-Funktion liefert nur Expeditionen mit Zustand ungleich NULL).
-2. Danach Bericht der Probe von `expedition_k7_freigabe_probe.sql` ansehen (je Expedition: Zahl der Kinder ohne Test, denen sie sofort angeboten würde), dann `expedition_k7_freigabe_einspielen.sql`.
-   Die Freigabe setzt nur die Spalte `status` von `entwurf` auf `freigegeben` (Version und Zeitstempel bleiben).
-3. Rücknahme: `..._ruecknahme_probe.sql` / `..._ruecknahme.sql` je Expedition, `expedition_k7_freigabe_ruecknahme*.sql` für die Freigabe. Sie brechen ab, sobald irgendeine Zeile (Versuch,
-   Wiederholung, Mischkarte, Rückmeldung, Sterne, Stationszuordnung …) an der Expedition oder ihren Teilen hängt; nur abgeleitete Angebotszeilen werden mitgelöscht.
-   Die Zähler der Identitäten (Expedition, Aufgabe) laufen auch bei Probe und Rücknahme weiter; Ids springen deshalb.
+## Reihenfolge beim Einspielen (nur auf ausdrücklichen Satz des Nutzers; im Code erzwungen)
+1. Je Expedition (drei Stück, beliebige Reihenfolge): `..._probe.sql` (Meldung "PROBELAUF bestanden … zurückgerollt"), dann `..._einspielen.sql`. Status danach `entwurf`: nur Testkinder sehen die Expedition,
+   und nur, wenn sie die Voraussetzungen erfüllen.
+2. Stationen: `expedition_k7_stationen_probe.sql`, dann `expedition_k7_stationen_einspielen.sql` (legt 3 Zeilen in `reise_station` und 3 in `reise_station_expedition` an). Bricht ab, wenn eine der drei
+   Expeditionen fehlt oder nicht der eingespielte Stand ist.
+3. Freigabe: `expedition_k7_freigabe_probe.sql` ansehen, dann `expedition_k7_freigabe_einspielen.sql`. Bricht ab, solange eine der drei Stationen samt Zuordnung fehlt. Setzt nur `status` (entwurf -> freigegeben).
+4. Rücknahme in umgekehrter Reihenfolge: `freigabe_ruecknahme*`, dann `stationen_ruecknahme*` (bricht ab, solange eine Expedition freigegeben ist), dann `..._ruecknahme*` je Expedition
+   (bricht ab, solange die Stationszuordnung hängt, und bei Versuchen, Sternen, Wiederholungen, Mischkarten, Rückmeldungen und Angeboten echter Kinder).
+   Die Zähler der Identitäten laufen auch bei Probe und Rücknahme weiter; Ids springen deshalb.
+
+## Was die Kinder in den Zwischenzuständen sehen (alte App = Stand live, 21 Stationen; neue App = dieser Zweig)
+Abgeleitet aus dem Code (`lernen.js`, `reise_karte`, `expedition_stand`) und den lokalen Tests; nicht auf der echten Datenbank ausprobiert.
+| Zustand der Datenbank | alte App | neue App |
+|---|---|---|
+| A: weder Expeditionen noch Stationszeilen | wie heute | wie heute (21 Stationen, "von 21") |
+| B: drei Entwürfe, keine Stationszeilen | Kinder: nichts. Testkind (bei erfüllten Voraussetzungen): Karte "Expedition freigeschaltet" mit "STATION ? VON 24", Satz "an der <Station>" fehlt, keine Nadel | Kinder: nichts. Testkind: "STATION 22 VON 24" mit Stationsname, Sammlung 24 Plätze, keine Nadel |
+| C: drei Entwürfe + Stationszeilen | Kinder: drei zusätzliche graue Nadeln (gesperrt) auf der Antarktis-Karte, Zähler "von 21". Testkind wie B, dazu grüne Nadel | Kinder: nichts Neues (Nadeln 22 bis 24 werden ausgeblendet, solange die Expedition nicht sichtbar ist). Testkind: vollständig (Ansicht, Sammlung, Nadel) |
+| D: freigegeben (nach C) | Kinder mit erfüllten Voraussetzungen: Angebot mit "STATION ? VON 24", Sammlung 21 Plätze aber "von 24"; unschön, nichts bricht | alles vollständig: Station 22 bis 24, 24 Plätze, Klasse-7-Gruppe, Nadeln |
+| E: freigegeben ohne Stationszeilen (verhindert die Reihenfolge) | wie D ohne Nadel | wie D ohne Nadel |
+Empfehlung: neue App (mit Versions- und Cache-Erhöhung durch den Koordinator) vor Schritt 3 ausliefern; Schritte 1 und 2 sind für Kinder mit der alten App harmlos bis auf die grauen Nadeln in C.
+
+## Eingabewerte und Neuerzeugen
+Alle Werte, die an der echten Datenbank hängen, stehen in `tools/expedition_real.json` (nur gelesen mit dem SELECT `tools/expedition_real_lesen.sql`, den `python3 -I -B tools/expedition_paket.py --real-sql` schreibt).
+Neu erzeugen: SELECT auf der echten Datenbank ausführen, Spalte `real` unverändert als `tools/expedition_real.json` speichern, dann `python3 -I -B tools/expedition_paket.py --pakete`
+(oder mit `--real DATEI`). Fehlende oder falsch geformte Werte sind ein harter Fehler. Abhängigkeit der Bindungen:
+- `expedition_importieren(jsonb, text)`: Einspiel-Pakete (3 x Probe/Einspielen).
+- `expedition_sichtbar(bigint, schule.expedition)`: Einspiel-Pakete, Rücknahme-Pakete der Expeditionen, Freigabe und Freigabe-Rücknahme.
+- `expedition_voraussetzungen_ok(bigint, schule.expedition)`: Einspiel-Pakete, Freigabe, Freigabe-Rücknahme.
+- `expedition_zustand(bigint, schule.expedition)`: Freigabe, Freigabe-Rücknahme.
+- `fremd_expedition`, `fremd_aufgabe` (volle Zeilen der übrigen Expeditionen und Teile): alle Pakete außer Stationen. `fremd_station`, `fremd_station_expedition`: nur Stationen-Pakete.
+- `bezug` (Thema- und Einheit-Ids der sieben Themen): Einspiel-Pakete und Freigabe (Soll-Hashes).
+Die Stationen-Pakete binden keine Funktion; sie prüfen zusätzlich: keine Trigger und keine weiteren Fremdschlüssel auf den Stationstabellen.
 
 ## Was die Pakete prüfen (jedes für sich, alles in einer Transaktion)
 - Bindung an den Ausgangszustand: md5 der eingebetteten Datei, Soll-Hashes (Kopf und Teile) aus der Datei und den echten Bezugs-Ids, Thema- und Einheits-Ids der zehn Etappen,
@@ -35,11 +59,13 @@ Nachrechnen mit einem zweiten, unabhängigen Rechner: `python3 -I -B tools/tests
 
 ## Stationen (Antarktis-Karte)
 - Einträge 22 bis 24 (Concordia, Kunlun, Dome Fuji) in `aufbau-vorschlag.json`, `aufbau_daten.py`, `.md`; `python3 -I -B tools/ex_stationen.py` schreibt sie nach `LERN_EX_STATIONEN` in `lernen.js`.
-  Koordinaten gerundete Bekanntwerte, nicht gegen die COMNAP-Tabelle geprüft.
+  Koordinaten: Concordia und Kunlun nach den Angaben in Wikipedia (Concordia 75°05′59″S 123°19′56″E, Kunlun 80°25′02″S 77°06′58″E), Dome Fuji nach den Angaben des japanischen
+  Polarforschungsinstituts NIPR (77°19′01″S 39°42′12″E); nicht gegen die COMNAP-Tabelle geprüft.
 - `lernExStationenFuer(d)`: Stationen 1 bis 21 immer; 22 bis 24 nur, wenn die Expedition in der Kindliste steht oder der Server 24 zählt. So bleibt die App ohne die drei in der Datenbank bei "von 21".
   Test: "EX-App: Stationen 22 bis 24" (ohne und mit, hell und dunkel, 360 px).
-- Kartenstecknadeln: kommen aus `schule.reise_station` und `reise_station_expedition` (je 21 Zeilen). Für die drei fehlen diese Zeilen; ein Datenbankpaket dafuer ist NICHT gebaut (offen). Ohne sie:
-  Station im Stempelbuch ja, Nadel auf der Karte nein. Die Zuordnung (FK) blockiert zugleich die Rücknahme der Expedition.
+- Kartennadeln: kommen aus `schule.reise_station` (id, name, betreiber, breite/laenge numeric(9,5) mit Prüfung Antarktis, name eindeutig) und `reise_station_expedition` (expedition_id Schlüssel, station_id),
+  gelesen von `schule.reise_karte` (je 21 Zeilen). Das Paket `expedition_k7_stationen_*` legt die drei Zeilen und Zuordnungen an. Koordinaten in der Datenbank auf 5 Stellen gerundet.
+  Die App blendet Nadeln der Stationen 22 bis 24 aus, solange die Expedition für das Kind nicht sichtbar ist.
 - Eine Änderung an `lernen.js` braucht beim Release Versions- und Cache-Nummer; hier nicht geändert.
 
 ## Durchspielen als Entwurf mit dem Testkind (nur Beschreibung)

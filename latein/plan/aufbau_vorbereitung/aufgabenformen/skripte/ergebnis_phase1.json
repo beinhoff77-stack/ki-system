@@ -216,6 +216,7 @@
      "der Sklave",
      "der Herrin"
     ],
+    "hinweis": null,
     "baustein_folge": [
      "der Sklave",
      "gibt",
@@ -236,6 +237,7 @@
     "falsche_bausteine": [
      "gab"
     ],
+    "hinweis": null,
     "baustein_folge": [
      "die Herrin",
      "gab",
@@ -267,6 +269,7 @@
     "falsche_bausteine": [
      "den Sklaven"
     ],
+    "hinweis": null,
     "baustein_folge": [
      "die Herrin",
      "gibt",
@@ -478,6 +481,7 @@
      "der Sklave",
      "eilt"
     ],
+    "hinweis": null,
     "baustein_folge": [
      "der Sklave",
      "eilt",
@@ -752,6 +756,7 @@
     "falsche_bausteine": [
      "durch die Türen"
     ],
+    "hinweis": null,
     "baustein_folge": [
      "der Dieb",
      "läuft",
@@ -946,6 +951,7 @@
      "W"
     ],
     "falsche_bausteine": [],
+    "hinweis": "Reihenfolge/Rollen vertauscht",
     "baustein_folge": [
      "ihr",
      "schweigt",
@@ -1000,6 +1006,7 @@
      "hörst",
      "uns"
     ],
+    "hinweis": null,
     "baustein_folge": [
      "du",
      "hörst",
@@ -1014,24 +1021,11 @@
     "fehlerart": "Subjekt/Objekt (nos/te) vertauscht"
    },
    {
-    "status": "abgelehnt",
-    "typo": true,
-    "fehlercodes": [
-     "P",
-     "T"
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "höre"
     ],
-    "falsche_bausteine": [
-     "ich",
-     "hörte"
-    ],
-    "baustein_folge": [
-     "ich",
-     "hörte",
-     "dich",
-     "aber",
-     "ihr",
-     "schweigt"
-    ],
+    "typo": false,
     "typ": "f2",
     "soll": "falsch",
     "antwort": "Ich höre dich, aber ihr schweigt.",
@@ -1057,6 +1051,7 @@
     "falsche_bausteine": [
      "euch"
     ],
+    "hinweis": null,
     "baustein_folge": [
      "wir",
      "hören",
@@ -1324,6 +1319,7 @@
     "falsche_bausteine": [
      "wurde"
     ],
+    "hinweis": null,
     "baustein_folge": [
      "die Rede des Konsuls",
      "wurde",
@@ -1657,6 +1653,7 @@
     "falsche_bausteine": [
      "dem Tor der Stadt"
     ],
+    "hinweis": null,
     "baustein_folge": [
      "der Bote",
      "rief",
@@ -1992,6 +1989,7 @@
      "wird",
      "verzweifeln"
     ],
+    "hinweis": null,
     "baustein_folge": [
      "die Stadt",
      "wird",
@@ -2027,6 +2025,7 @@
      "W"
     ],
     "falsche_bausteine": [],
+    "hinweis": "fehlt: nicht",
     "baustein_folge": [
      "die Stadt",
      "wurde",
@@ -3503,27 +3502,11 @@
     "fehlerart": "-"
    },
    {
-    "status": "abgelehnt",
-    "typo": true,
-    "fehlercodes": [
-     "W"
+    "status": "nicht_baubar",
+    "unbekannte_woerter": [
+     "würde"
     ],
-    "falsche_bausteine": [],
-    "baustein_folge": [
-     "der Konsul",
-     "fürchtete",
-     "dass",
-     "die Stadt",
-     "die Feinde",
-     "vor Tagesanbruch",
-     "erobern würden",
-     "und",
-     "befahl",
-     "deshalb",
-     "den Soldaten",
-     "die Mauern",
-     "zu bewachen"
-    ],
+    "typo": false,
     "typ": "f1",
     "soll": "falsch",
     "antwort": "Der Konsul fürchtete, dass die Stadt die Feinde vor Tagesanbruch erobern würde, und befahl deshalb den Soldaten, die Mauern zu bewachen.",
@@ -3538,6 +3521,7 @@
     "falsche_bausteine": [
      "befiehlt"
     ],
+    "hinweis": null,
     "baustein_folge": [
      "der Konsul",
      "fürchtete",
@@ -3567,6 +3551,7 @@
     "falsche_bausteine": [
      "nicht"
     ],
+    "hinweis": null,
     "baustein_folge": [
      "der Konsul",
      "fürchtete",
@@ -3898,9 +3883,22 @@
     "fehlerart": "-"
    },
    {
-    "status": "nicht_baubar",
-    "unbekannte_woerter": [],
-    "typo": false,
+    "status": "angenommen",
+    "typo": true,
+    "baustein_folge": [
+     "der Anführer",
+     "wusste",
+     "dass",
+     "die Feinde",
+     "bald",
+     "zum Lager",
+     "kommen würden",
+     "und",
+     "wollte",
+     "deshalb",
+     "nicht",
+     "ruhen"
+    ],
     "typ": "r3",
     "soll": "richtig",
     "antwort": "der anfuehrer wusste das die feinde bald zum lager kommen wuerden und wollte deshalb nicht ruhen",
@@ -3944,6 +3942,7 @@
     "falsche_bausteine": [
      "will"
     ],
+    "hinweis": null,
     "baustein_folge": [
      "der Anführer",
      "wusste",
@@ -3982,6 +3981,7 @@
      "W"
     ],
     "falsche_bausteine": [],
+    "hinweis": "fehlt: nicht",
     "baustein_folge": [
      "der Anführer",
      "wusste",

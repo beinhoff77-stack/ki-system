@@ -1,0 +1,334 @@
+{
+ "stand": "2026-12-13",
+ "hinweis": "Abrufart je Quelle angegeben. Heidelberger Seiten (Q33, Q34) waren gesperrt.",
+ "quellen": [
+  {
+   "id": "Q01",
+   "zitat": "Norris, J. & Ortega, L. (2000/2001). Effectiveness of L2 instruction / Does type of instruction make a difference? Language Learning 50(3) / 51(S1).",
+   "url": "https://www.deepdyve.com/lp/wiley/does-type-of-instruction-make-a-difference-substantive-findings-from-a-9dzVAhpcHv/",
+   "abgerufen_als": "Abstract (Suchausschnitt)",
+   "getestet_an": "Erwachsene überwiegend (Anteil für diese Studie nicht geprüft)",
+   "aussage": "49 Stichproben; gezielter Unterricht groß wirksam; explizit wirksamer als implizit; Wirkung dauerhaft."
+  },
+  {
+   "id": "Q01b",
+   "zitat": "R. Ellis u.a.: Implicit and explicit learning, knowledge and instruction (Lehrbuchauszug, Zweitquelle für Zahlen)",
+   "url": "https://issuu.com/betifca/docs/libro_ingles/33",
+   "abgerufen_als": "Suchausschnitt",
+   "getestet_an": "wie Q01",
+   "aussage": "Explizit d=1,13 (69 Behandlungen), implizit d=0,54 (29), SD 0,93 und 0,86."
+  },
+  {
+   "id": "Q01c",
+   "zitat": "Shin, H. W. (2010). Another look at Norris and Ortega (2000). Studies in Applied Linguistics & TESOL 10.",
+   "url": "https://journals.library.columbia.edu/index.php/SALT/article/view/1434",
+   "abgerufen_als": "Abstract",
+   "getestet_an": "-",
+   "aussage": "Methodenkritik (Datenerhebung, Kodierung, Statistik)."
+  },
+  {
+   "id": "Q02",
+   "zitat": "Spada, N. & Tomita, Y. (2010). Interactions between type of instruction and type of language feature: a meta-analysis. Language Learning 60(2).",
+   "url": "https://www.eas.utoronto.ca/node/790",
+   "abgerufen_als": "Abstract",
+   "getestet_an": "Lerner des Englischen, Alter nicht geprüft",
+   "aussage": "41 Studien; explizit > implizit bei einfachen und komplexen Merkmalen."
+  },
+  {
+   "id": "Q03",
+   "zitat": "Goo, J., Granena, G., Yilmaz, Y., Novella, M. (2015). Implicit and explicit instruction in L2 learning: Norris and Ortega revisited. In Rebuschat (Hg.), Implicit and explicit learning of languages.",
+   "url": "https://www.degruyterbrill.com/document/doi/10.1075/sibil.48.18goo/html",
+   "abgerufen_als": "Abstract",
+   "getestet_an": "nicht geprüft",
+   "aussage": "34 Stichproben; Zahlen nicht gelesen."
+  },
+  {
+   "id": "Q04",
+   "zitat": "Erlam, R. (2003). Deductive and inductive instruction on direct object pronouns in French. Modern Language Journal 87(2).",
+   "url": "https://researchspace.auckland.ac.nz/handle/2292/321",
+   "abgerufen_als": "Abstract / Katalogseite",
+   "getestet_an": "92 Schüler einer neuseeländischen Highschool (Alter nicht angegeben)",
+   "aussage": "Vorteil der deduktiven Gruppe; 'induktiv' = ohne Regel."
+  },
+  {
+   "id": "Q05",
+   "zitat": "Cerezo, L. (2016). Guided induction vs. deductive instruction on Spanish gustar. Studies in Second Language Acquisition.",
+   "url": "https://www.cambridge.org/core/product/0A256FD27F2DF9B1C21C577FA0A24725",
+   "abgerufen_als": "Abstract",
+   "getestet_an": "70 englischsprachige Anfänger im Spanischen (Studierende angenommen)",
+   "aussage": "Geführtes Entdecken per Videospiel vs. Regelvorgabe; Potenzial des geführten Entdeckens."
+  },
+  {
+   "id": "Q06",
+   "zitat": "Kasprowicz, R., Marsden, E., Sephton, N. (2019). Distribution of practice effects for foreign language verb morphology in the young learner classroom. Modern Language Journal 103.",
+   "url": "https://eprints.whiterose.ac.uk/141710/14/KASPROWICZ_et_al_2019_The_Modern_Language_Journal.pdf",
+   "abgerufen_als": "Suchausschnitt, Abstract",
+   "getestet_an": "Kinder 8-11 Jahre, Französisch",
+   "aussage": "Explizit eingabebasiert; 7 vs 3,5 Tage Abstand: kaum Unterschiede."
+  },
+  {
+   "id": "Q07",
+   "zitat": "Barbieri, C. A., Miller-Cotto, D., Clerjuste, S. N., Chawla, K. (2023). A meta-analysis of the worked examples effect on mathematics performance. Educational Psychology Review 35, 11.",
+   "url": "https://link.springer.com/content/pdf/10.1007/s10648-023-09745-1.pdf",
+   "abgerufen_als": "Suchausschnitte, Zusammenfassungen",
+   "getestet_an": "Grundschule bis Hochschule, Mathematik",
+   "aussage": "55 Studien; g ca. 0,48 (Poster-Fassung 0,43); Selbsterklärungs-Aufforderungen als Moderator negativ; richtige Beispiele besser als falsche."
+  },
+  {
+   "id": "Q08",
+   "zitat": "Bisra, K., Liu, Q., Nesbit, J. C., Salimi, F., Winne, P. H. (2018). Inducing self-explanation: a meta-analysis. Educational Psychology Review 30.",
+   "url": "https://doi.org/10.1007/s10648-018-9434-x",
+   "abgerufen_als": "Abstract / Suchausschnitt",
+   "getestet_an": "verschiedene Stufen und Fächer",
+   "aussage": "69 Effektgrößen aus 64 Berichten; g=0,55."
+  },
+  {
+   "id": "Q09",
+   "zitat": "Kalyuga, S. (2007). Expertise reversal effect and its implications for learner-tailored instruction. Educational Psychology Review 19.",
+   "url": "https://link.springer.com/article/10.1007%2Fs10648-007-9054-3",
+   "abgerufen_als": "Abstract / Suchausschnitt",
+   "getestet_an": "verschiedene",
+   "aussage": "Anleitung hilft Anfängern, schadet Fortgeschrittenen."
+  },
+  {
+   "id": "Q09b",
+   "zitat": "Meta-Analyse zum Expertise-Umkehr-Effekt (Titel im Ausschnitt nicht sichtbar)",
+   "url": "https://d-nb.info/1398457086/34",
+   "abgerufen_als": "Suchausschnitt",
+   "getestet_an": "nicht geprüft",
+   "aussage": "Effekt nicht symmetrisch: Hilfe für Anfänger wirkt stärker als Entzug bei Experten."
+  },
+  {
+   "id": "Q10",
+   "zitat": "Atkinson, R. K., Renkl, A., Merrill, M. M. (2003). Transitioning from studying examples to solving problems: self-explanation prompts and fading worked-out steps. Journal of Educational Psychology 95.",
+   "url": "https://doi.org/10.1007/s10648-018-9434-x (Literaturliste von Q08)",
+   "abgerufen_als": "nur als Literaturangabe in Q08 gesehen",
+   "getestet_an": "nicht gelesen",
+   "aussage": "Ergebnis nicht gelesen."
+  },
+  {
+   "id": "Q11",
+   "zitat": "Alfieri, L., Nokes-Malach, T. J., Schunn, C. D. (2013). Learning through case comparisons: a meta-analytic review. Educational Psychologist 48(2).",
+   "url": "https://www.lrdc.pitt.edu/Schunn/papers/ContrastingCasesMeta-AlfieriEtAl2013.pdf",
+   "abgerufen_als": "Suchausschnitt, Abstract",
+   "getestet_an": "verschiedene, Alter nicht geprüft",
+   "aussage": "57 Experimente, 336 Tests; d ca. 0,50; vier Moderatoren."
+  },
+  {
+   "id": "Q12",
+   "zitat": "Brunmair, M. & Richter, T. (2019). Similarity matters: a meta-analysis of interleaved learning and its moderators. Psychological Bulletin 145(11).",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31556629/",
+   "abgerufen_als": "Abstract",
+   "getestet_an": "verschiedene",
+   "aussage": "59 Studien, 238 Effekte, g=0,42; Mathe 0,34; Wörter -0,39; ähnliche Kategorien stärker."
+  },
+  {
+   "id": "Q12b",
+   "zitat": "Pan u.a. (2024), PMC-Volltext mit Verweis auf Heterogenität I2=77 %",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10950551",
+   "abgerufen_als": "Suchausschnitt",
+   "getestet_an": "-",
+   "aussage": "Heterogenität des Interleaving-Effekts."
+  },
+  {
+   "id": "Q13",
+   "zitat": "Pan, S. C., Tajran, J., Lovelett, J., Osuna, J., Rickard, T. C. (2019). Does interleaved practice enhance foreign language learning? Spanish verb conjugation. Journal of Educational Psychology.",
+   "url": "https://sc-pan.github.io/pdf/PTLOR_2019W.pdf",
+   "abgerufen_als": "Volltext (Zusammenfassung des Abrufwerkzeugs)",
+   "getestet_an": "Studierende, Durchschnittsalter 20-21, ohne Spanisch",
+   "aussage": "Exp.1/2 einmalige Sitzung: kein Vorteil; Exp.3 d=0,53; Exp.4 d=0,79 bei zwei Sitzungen."
+  },
+  {
+   "id": "Q14",
+   "zitat": "Pan, S. C., Lovelett, J. T., Phun, V., Rickard, T. C. (2019). The synergistic benefits of systematic and random interleaving for second language grammar learning. J. Applied Research in Memory and Cognition.",
+   "url": "https://sc-pan.github.io/pdf/PLPR_2019.pdf",
+   "abgerufen_als": "Suchausschnitt",
+   "getestet_an": "Erwachsene",
+   "aussage": "Gemischt allein ohne Vorteil gegenüber blockweise."
+  },
+  {
+   "id": "Q15",
+   "zitat": "Pan, S. C., Rodríguez Flores, S., Kaku, M. E., Lai, W. H. E. (2024/2025). Interleaved practice enhances grammar skill learning for similar and dissimilar tenses in Romance languages. Learning and Instruction.",
+   "url": "https://sc-pan.github.io/pdf/PRKL_2024.pdf",
+   "abgerufen_als": "Abstract (Zusammenfassung)",
+   "getestet_an": "Studierende und Erwachsene online, Spanisch/Französisch",
+   "aussage": "d=0,52 Konjugation, 0,36 Erkennen; nur regelmäßige Verben."
+  },
+  {
+   "id": "Q16",
+   "zitat": "Rohrer, D., Dedrick, R. F., Hartwig, M. K., Cheung, C.-N. (2020). A randomized controlled trial of interleaved mathematics practice. Journal of Educational Psychology 112.",
+   "url": "https://ies.ed.gov/use-work/awards/efficacy-study-interleaved-mathematics-practice",
+   "abgerufen_als": "Förderseite, Suchausschnitt",
+   "getestet_an": "787 Siebtklässler, 54 Klassen, Mathematik",
+   "aussage": "61 % gegen 38 %, d=0,83."
+  },
+  {
+   "id": "Q17",
+   "zitat": "Nakata, T. & Suzuki, Y. (2019). Mixing grammar exercises facilitates long-term retention. Modern Language Journal 103.",
+   "url": "https://www.slideshare.net/MadisenHawes/a-summary-of-optimizing-second-language-practice-in-the-classroom-perspectives-from-cognitive-psychology",
+   "abgerufen_als": "nur Zitat in Sekundärtext",
+   "getestet_an": "115 japanische Lerner (Alter nicht gelesen)",
+   "aussage": "Vorteil gemischter Grammatikübungen; nicht selbst gelesen."
+  },
+  {
+   "id": "Q18",
+   "zitat": "Shintani, N., Li, S., Ellis, R. (2013). Comprehension-based versus production-based grammar instruction: a meta-analysis. Language Learning 63(2).",
+   "url": "https://espace.curtin.edu.au/handle/20.500.11937/54469",
+   "abgerufen_als": "Volltext (Zusammenfassung des Abrufwerkzeugs)",
+   "getestet_an": "35 Stichproben: 28 Erwachsene, 6 Jugendliche, 1 Kinder",
+   "aussage": "Verstehen sofort d=1,09; verzögert n.s.; Produktion verzögert PBI besser d=-0,21; PI d=1,71."
+  },
+  {
+   "id": "Q19",
+   "zitat": "DeKeyser, R. & Prieto Botana, G. (2015). The effectiveness of processing instruction in L2 grammar acquisition: a narrative review. Applied Linguistics 36(3).",
+   "url": "https://eric.ed.gov/?id=EJ1067994",
+   "abgerufen_als": "Abstract",
+   "getestet_an": "überwiegend amerikanische Studierende",
+   "aussage": "Wenig Unterschied PI mit/ohne Erklärung; PI vs. Produktion; hängt von task-essentialness ab."
+  },
+  {
+   "id": "Q20",
+   "zitat": "Van der Kleij, F. M., Feskens, R. C. W., Eggen, T. J. H. M. (2015). Effects of feedback in a computer-based learning environment: a meta-analysis. Review of Educational Research 85(4).",
+   "url": "https://people.acer.org/en/publications/effects-of-feedback-in-a-computer-based-learning-environment-on-s/",
+   "abgerufen_als": "Abstract",
+   "getestet_an": "40 Studien; Studierende und Schüler",
+   "aussage": "EF 0,49; KR 0,05; KCR 0,32; verzögert und Schulstufe negativ."
+  },
+  {
+   "id": "Q21",
+   "zitat": "Kulik, J. A. & Kulik, C.-L. C. (1988). Timing of feedback and verbal learning. Review of Educational Research 58(1).",
+   "url": "https://synapsesocial.com/papers/W2124699212",
+   "abgerufen_als": "Abstract (Suchausschnitt)",
+   "getestet_an": "53 Studien",
+   "aussage": "Praxis: sofort besser; Labor: oft verzögert besser."
+  },
+  {
+   "id": "Q22",
+   "zitat": "Lyster, R. & Saito, K. (2010). Oral feedback in classroom SLA: a meta-analysis. Studies in Second Language Acquisition 32.",
+   "url": "https://escholarship.mcgill.ca/downloads/6w924g64b",
+   "abgerufen_als": "Volltext (Zusammenfassung des Abrufwerkzeugs)",
+   "getestet_an": "15 Klassenstudien, N=827; jüngste Gruppen ca. 10,5-11,5 Jahre",
+   "aussage": "Gesamt d=0,74; prompts 0,83 vs recasts 0,53; jüngere profitieren stärker (r=-0,51)."
+  },
+  {
+   "id": "Q23",
+   "zitat": "Lavolette, E. (2014). Effects of feedback timing and type on learning ESL grammar rules. Dissertation, Michigan State University.",
+   "url": "https://d.lib.msu.edu/etd/2812/FULL_TEXT/view",
+   "abgerufen_als": "Abstract (Suchausschnitt)",
+   "getestet_an": "118 erwachsene ESL-Lerner",
+   "aussage": "Rückmeldung mit Regelhinweis sofort besser für Items; Effekte klein."
+  },
+  {
+   "id": "Q24",
+   "zitat": "Kulik, C.-L. C., Kulik, J. A., Bangert-Drowns, R. L. (1990). Effectiveness of mastery learning programs: a meta-analysis. Review of Educational Research 60(2).",
+   "url": "https://typeset.io/pdf/effectiveness-of-mastery-learning-programs-a-meta-analysis-45bgwh1byb.pdf",
+   "abgerufen_als": "Abstract",
+   "getestet_an": "108 Auswertungen, Schule bis Hochschule",
+   "aussage": "0,52 bei lokal erstellten Tests; Slavin 1987 Kritik: nahe 0 bei standardisierten Tests (https://Www.Gwern.net/doc/psychology/1987-slavin.pdf)."
+  },
+  {
+   "id": "Q25",
+   "zitat": "Yang, C., Luo, L., Vadillo, M. A., Yu, R., Shanks, D. R. (2021). Testing (quizzing) boosts classroom learning. Psychological Bulletin 147(4).",
+   "url": "https://scholars.hkbu.edu.hk/en/publications/testing-quizzing-boosts-classroom-learning-a-systematic-and-meta-/",
+   "abgerufen_als": "Abstract",
+   "getestet_an": "222 Studien, 48.478 Lernende",
+   "aussage": "mittelstarke Wirkung; genauer Wert nicht geprüft."
+  },
+  {
+   "id": "Q26",
+   "zitat": "Cowan, N. (2010). The magical mystery four. Current Directions in Psychological Science; Cowan u.a. (2011) Development of chunks in children.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034",
+   "abgerufen_als": "Abstract",
+   "getestet_an": "Erwachsene, Kinder",
+   "aussage": "Kapazität ca. 3-5 Einheiten."
+  },
+  {
+   "id": "Q27",
+   "zitat": "Adema, S. M. (2019). Latin learning and instruction as a research field. Journal of Latin Linguistics 18.",
+   "url": "https://scholarlypublications.universiteitleiden.nl/access/item%3A3608119/download",
+   "abgerufen_als": "Abstract (Katalogseite)",
+   "getestet_an": "-",
+   "aussage": "'Empirische Forschung zum Lernen und Lehren von Latein ist noch spärlich.'"
+  },
+  {
+   "id": "Q28",
+   "zitat": "Boyd, R. Benefits of experimental research investigating Latin reading strategies (Abstract, Annual Meeting SCS).",
+   "url": "https://classicalstudies.org/annual-meeting/154/abstract/benefits-experimental-research-investigating-latin-reading-strategies",
+   "abgerufen_als": "Abstract",
+   "getestet_an": "-",
+   "aussage": "Sehr wenige quantitative Studien; Plädoyer für Forschung statt Tradition."
+  },
+  {
+   "id": "Q29",
+   "zitat": "Jacobs, T. (2025). How do students translate? A study of the translation process from student perspectives at Key Stage 3. Journal of Classics Teaching 26.",
+   "url": "https://doi.org/10.1017/S2058631024000680",
+   "abgerufen_als": "Abstract (DOAJ)",
+   "getestet_an": "englische Lerner Key Stage 3 (ca. 11-14), Stichprobe im Abstract nicht genannt",
+   "aussage": "Schüler halten Grammatik für schwer und verlassen sich auf Kontext."
+  },
+  {
+   "id": "Q30",
+   "zitat": "AMLaP-Abstract Universität des Saarlandes: L1-Transfer bei deutschsprachigen Lateinlernenden (Self-paced reading).",
+   "url": "https://www.uni-saarland.de/fileadmin/upload/fakultaet-p/amlap/Abstracts/submission_224.pdf",
+   "abgerufen_als": "Abstract",
+   "getestet_an": "48 Latein-Studierende",
+   "aussage": "Subjekt-zuerst-Vorteil; Einfluss deutscher Satzmuster."
+  },
+  {
+   "id": "Q31",
+   "zitat": "Kuhlmann, P.: Textverstehen und übersetzen: Einblicke in die empirische Forschung (Folien Potsdam); Florian, L. (2015) Heimliche Strategien.",
+   "url": "https://www.uni-potsdam.de/fileadmin/projects/klassphil/Veranstaltungen/Alte_Dateien/Einblicke/Textverstehen_Potsdam_Kuhlmann.pdf",
+   "abgerufen_als": "Folien (Zusammenfassung des Abrufwerkzeugs)",
+   "getestet_an": "Stichproben nicht erkennbar",
+   "aussage": "Wenige Daten; keine Aussage zur Wirksamkeit von Methoden."
+  },
+  {
+   "id": "Q32",
+   "zitat": "LMU-Referate nach Kuhlmann (2009) und Kipf (2006): Muth, Dyckhoff, Schmidmayer, Weinert, Weber (Grammatikunterricht), Übersetzungsmethoden.",
+   "url": "https://www.fachdidaktik.klassphil.uni-muenchen.de/studium_lehre/lehrverans/sommer_12/einf_fachdid_lat_m/muth.pdf ; https://www.fachdidaktik.klassphil.uni-muenchen.de/studium_lehre/lehrverans/sommer_12/einf_fachdid_lat_w/schmidmayer.pdf ; https://www.fachdidaktik.klassphil.uni-muenchen.de/studium_lehre/lehrverans/sommer_12/examensrepetitorium/praeparation5.pdf ; https://www.fachdidaktik.klassphil.uni-muenchen.de/download/__bersetzungsmethoden.pdf",
+   "abgerufen_als": "Referate Studierender (Zweitquelle)",
+   "getestet_an": "-",
+   "aussage": "Beschreibung von Konstruktions-, Pendel-, Einrück-Methode, linearem Dekodieren; induktiv/deduktiv; keine Empirie genannt."
+  },
+  {
+   "id": "Q33",
+   "zitat": "Kuhlmann, P. (2022). Schwere Kost oder Beitrag zur Allgemeinbildung? In: Sauer (Hg.), Lateinische Grammatik unterrichten.",
+   "url": "https://books.ub.uni-heidelberg.de/propylaeum/catalog/view/976/1658/97988",
+   "abgerufen_als": "nur Suchausschnitt (Abruf gesperrt)",
+   "getestet_an": "-",
+   "aussage": "Beispiel: Plusquamperfekt als Präteritum, auch bei Studierenden."
+  },
+  {
+   "id": "Q34",
+   "zitat": "Pegasus-Onlinezeitschrift (Heidelberg), u.a. Florian (2013) Übersetzen und Verstehen im Lateinunterricht.",
+   "url": "https://journals.ub.uni-heidelberg.de/index.php/pegasus/article/download/35354/29008/109574 ; https://journals.ub.uni-heidelberg.de/index.php/pegasus/article/download/35251/28909/109207",
+   "abgerufen_als": "nur Suchausschnitt (Abruf gesperrt)",
+   "getestet_an": "-",
+   "aussage": "Methoden empirisch nicht ausreichend abgesichert; Überprüfungen kaum vorhanden."
+  },
+  {
+   "id": "Q35",
+   "zitat": "Cross-linguistic influence in the acquisition of English as a third language: the state of the art (Göteborg).",
+   "url": "https://gupea.ub.gu.se/items/3e975377-5e3d-48a1-a554-2907d92ff337",
+   "abgerufen_als": "Abstract",
+   "getestet_an": "Schüler weiterführender Schulen",
+   "aussage": "Empfiehlt ausdrücklich mehrsprachig-vergleichendes Grammatiklehren."
+  },
+  {
+   "id": "Q36",
+   "zitat": "Aus der GPT-Ideenrunde (Nachricht 1740) übernommen, nicht von mir geprüft: Butler 2010 (https://pubmed.ncbi.nlm.nih.gov/20804289/), Cepeda 2006 (https://pubmed.ncbi.nlm.nih.gov/16719566/), Roediger & Karpicke 2006 (https://pubmed.ncbi.nlm.nih.gov/16507066/).",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/20804289/",
+   "abgerufen_als": "nicht abgerufen",
+   "getestet_an": "-",
+   "aussage": "Transfer, Abstand, Abruf."
+  },
+  {
+   "id": "Q36b",
+   "zitat": "Role of L1 explicit metalinguistic knowledge in L3 oral production at the initial state. Bilingualism: Language and Cognition (2013).",
+   "url": "https://cambridge.org/core/services/aop-cambridge-core/content/view/S1366728913000552",
+   "abgerufen_als": "Abstract (Suchausschnitt)",
+   "getestet_an": "40 Erwachsene, L3 Niederländisch",
+   "aussage": "Ausdrückliches L1-Wissen wichtig am Anfang."
+  }
+ ]
+}

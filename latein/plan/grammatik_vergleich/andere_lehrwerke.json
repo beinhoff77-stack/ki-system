@@ -1,0 +1,1631 @@
+{
+ "stand": "2026-12-13",
+ "hinweis": "Kurzfassungen aus Zusammenfassungen des Abrufwerkzeugs; kein Volltext",
+ "lehrwerke": {
+  "PON_BY1": {
+   "name": "Pontes Bayern Band 1 (2. FS, ab Kl. 6), vorläufiges Inhaltsverzeichnis",
+   "quelle": "https://asset.klett.de/assets/39e73653/622401_Pontes_BY_Bd1_Inhaltsverzeichnis_161103.pdf",
+   "lektionen": "17 in Bd. 1 (Bd. 2/3 nicht gefunden)",
+   "tabelle": [
+    {
+     "lektion": 1,
+     "grammatik": "Satz: Subjekt, Prädikat, verstecktes Subjekt, Prädikatsnomen"
+    },
+    {
+     "lektion": 2,
+     "grammatik": "Nom./Akk. Sg. a-/o-Dekl.; Verb 3. Sg./Pl., Infinitiv (a/e); Akkusativobjekt"
+    },
+    {
+     "lektion": 3,
+     "grammatik": "Nom./Akk. Pl., Vokativ; Verb 1./2. Person; Personalpronomen 1./2. Person"
+    },
+    {
+     "lektion": 4,
+     "grammatik": "i-Konjugation; esse; Neutra o-Dekl.; Richtungsangabe"
+    },
+    {
+     "lektion": 5,
+     "grammatik": "kons. Konjugation; Imperativ; posse; Aufforderungs-/Satzfragen"
+    },
+    {
+     "lektion": 6,
+     "grammatik": "Adjektive a/o Nom./Akk.; kons. Konj. mit i-Erweiterung; KNG"
+    },
+    {
+     "lektion": 7,
+     "grammatik": "Dativ (a/o, Subst./Adj.); Dativobjekt; Dativus possessivus; Akk. der Ausdehnung"
+    },
+    {
+     "lektion": 8,
+     "grammatik": "Genitiv; Possessivpronomen (refl./nicht refl.); Genitivattribut"
+    },
+    {
+     "lektion": 9,
+     "grammatik": "Ablativ; velle, nolle/malle; Ablativ als Adverbiale"
+    },
+    {
+     "lektion": 10,
+     "grammatik": "3. Dekl. (-or, -oris; weitere Stämme)"
+    },
+    {
+     "lektion": 11,
+     "grammatik": "Pronomen is; AcI"
+    },
+    {
+     "lektion": 12,
+     "grammatik": "v-Perfekt und u-, s-, Dehnungs-, Stammperfekt (fast alle Arten zugleich); Infinitiv Perfekt; Zeitverhältnisse im AcI; adverbiale Nebensätze"
+    },
+    {
+     "lektion": 13,
+     "grammatik": "Imperfekt; Reduplikationsperfekt; Perfekt von esse/posse/velle/nolle/malle; Perfekt vs. Imperfekt"
+    },
+    {
+     "lektion": 14,
+     "grammatik": "Futur I"
+    },
+    {
+     "lektion": 15,
+     "grammatik": "Relativpronomen/-sätze; Plusquamperfekt; Numeralia"
+    },
+    {
+     "lektion": 16,
+     "grammatik": "ire; Adjektive 3. Dekl. (dreiendig)"
+    },
+    {
+     "lektion": 17,
+     "grammatik": "Adjektive 3. Dekl. (ein-/zweiendig); Futur II; relativer Satzanschluss"
+    }
+   ]
+  },
+  "PON": {
+   "name": "Pontes Gesamtband 2020 (Klett), Stoffverteilung Niedersachsen",
+   "quelle": "https://asset.klett.de/assets/1accc497/623301_Stoffverteilung_Niedersachsen.pdf",
+   "lektionen": "31 + T1-T6 = 37 (+ Einführung Salve)",
+   "tabelle": [
+    {
+     "lektion": 1,
+     "grammatik": "Akkusativobjekt; Nom./Akk. Sg. (o-, a-, kons. Dekl.); Genus; 3. Sg."
+    },
+    {
+     "lektion": 2,
+     "grammatik": "3. Pl., Infinitiv; Nom./Akk. Pl.; Vokativ; Neutra o-Dekl."
+    },
+    {
+     "lektion": 3,
+     "grammatik": "1./2. Pl.; esse; Personalpronomen; Richtung (Präp.+Akk.)"
+    },
+    {
+     "lektion": 4,
+     "grammatik": "Befehl-/Verbotssätze; Fragesätze; posse"
+    },
+    {
+     "lektion": 5,
+     "grammatik": "Adjektiv als Attribut, KNG; Prädikatsnomen; gemischte Konj."
+    },
+    {
+     "lektion": 6,
+     "grammatik": "Genitivattribut, Genitiv; Possessivpronomina"
+    },
+    {
+     "lektion": 7,
+     "grammatik": "Ablativ (lok., sep., soc., instr., temp.); ire"
+    },
+    {
+     "lektion": 8,
+     "grammatik": "AcI; Adverb zu a/o-Adjektiven"
+    },
+    {
+     "lektion": 9,
+     "grammatik": "Dativobjekt; is"
+    },
+    {
+     "lektion": 10,
+     "grammatik": "Perfekt Aktiv; Infinitiv Perfekt; Zeitverhältnisse im AcI"
+    },
+    {
+     "lektion": 11,
+     "grammatik": "Perfekt (Redupl., esse, posse, ire); hic, ille; adverbiale Nebensätze"
+    },
+    {
+     "lektion": 12,
+     "grammatik": "Imperfekt; Imperfekt/Perfekt im Text; Neutra kons. Dekl."
+    },
+    {
+     "lektion": 13,
+     "grammatik": "Substantivierung; Futur I; ipse; Komposita"
+    },
+    {
+     "lektion": 14,
+     "grammatik": "Plusquamperfekt; Sinnrichtung Nebensätze"
+    },
+    {
+     "lektion": 15,
+     "grammatik": "Passiv (Präs., Impf., Futur I, Inf. Präs.)"
+    },
+    {
+     "lektion": 16,
+     "grammatik": "Passiv (Perf., Plusq., Inf. Perf.); PPP; Relativsätze"
+    },
+    {
+     "lektion": 17,
+     "grammatik": "Adjektive i-Dekl.; relativer Satzanschluss; Zustandsperfekt"
+    },
+    {
+     "lektion": 18,
+     "grammatik": "PPP als PC"
+    },
+    {
+     "lektion": 19,
+     "grammatik": "iste; Gen. possessivus/subiectivus/obiectivus/partitivus; weitere PC-Übersetzungen"
+    },
+    {
+     "lektion": 20,
+     "grammatik": "PPA als PC; dum; postquam"
+    },
+    {
+     "lektion": 21,
+     "grammatik": "e-Deklination; Akk. der Ausdehnung"
+    },
+    {
+     "lektion": 22,
+     "grammatik": "Ablativus absolutus"
+    },
+    {
+     "lektion": 23,
+     "grammatik": "Reflexivität im AcI; se, sibi; velle"
+    },
+    {
+     "lektion": 24,
+     "grammatik": "Konjunktiv Irrealis (Impf., Plusq.)"
+    },
+    {
+     "lektion": 25,
+     "grammatik": "ut-Sätze (final, konsekutiv, Wunsch)"
+    },
+    {
+     "lektion": 26,
+     "grammatik": "u-Deklination; cum-Sätze; Komposita von esse"
+    },
+    {
+     "lektion": 27,
+     "grammatik": "Prädikativum; nominaler Abl. abs."
+    },
+    {
+     "lektion": 28,
+     "grammatik": "PPA/PPP als Attribut; Konjunktiv Präsens (Hauptsatz)"
+    },
+    {
+     "lektion": 29,
+     "grammatik": "indirekte Fragesätze; cum + Konj. Perfekt; Zeitenfolge; Konj. Perfekt"
+    },
+    {
+     "lektion": 30,
+     "grammatik": "Konjunktiv im Hauptsatz (Optativ, Iussiv, Adhortativ, Prohibitiv); ferre"
+    },
+    {
+     "lektion": 31,
+     "grammatik": "Deponentien; fieri"
+    },
+    {
+     "lektion": 32,
+     "grammatik": "T1: nolle; Dativfunktionen"
+    },
+    {
+     "lektion": 33,
+     "grammatik": "T2: Gerundium; Gen. qualitatis"
+    },
+    {
+     "lektion": 34,
+     "grammatik": "T3: Gerundivum (Attribut, Adverbiale, nd+esse); Dativus auctoris"
+    },
+    {
+     "lektion": 35,
+     "grammatik": "T4: i-Dekl. Subst.; Komparation; Abl. comparationis"
+    },
+    {
+     "lektion": 36,
+     "grammatik": "T5: Futur II; PFA; Inf. Futur Aktiv; Deliberativ"
+    },
+    {
+     "lektion": 37,
+     "grammatik": "T6: Konjunktiv im Relativsatz; Genitiv als Prädikatsnomen; Abl. qualitatis"
+    }
+   ]
+  },
+  "ROM": {
+   "name": "ROMA, Ausgabe A (Buchner), Synopsen Baden-Württemberg",
+   "quelle": "https://www.ccbuchner.de/_files_media/mediathek/downloads/1941.pdf ; https://www.ccbuchner.de/_files_media/mediathek/downloads/2420.pdf",
+   "lektionen": "30",
+   "tabelle": [
+    {
+     "lektion": 1,
+     "grammatik": "Nom. a/o; Verb 3. Pers. a/e/i, esse, Infinitiv; Subjekt/Prädikat"
+    },
+    {
+     "lektion": 2,
+     "grammatik": "Akk. a/o; 1./2. Pers.; Akk. als Objekt; Präp. mit Akk."
+    },
+    {
+     "lektion": 3,
+     "grammatik": "Imperativ; Vokativ; Dativ; Dativ als Objekt/Besitzer"
+    },
+    {
+     "lektion": 4,
+     "grammatik": "Ablativ; velle, nolle; Präp. mit Abl.; Abl. des Mittels"
+    },
+    {
+     "lektion": 5,
+     "grammatik": "Genitiv; kons. Konj.; Neutra auf -um; Genitiv als Attribut"
+    },
+    {
+     "lektion": 6,
+     "grammatik": "Adjektive a/o (auch -er); kons. Konj. i-Erw.; KNG; Satz-/Wortfragen"
+    },
+    {
+     "lektion": 7,
+     "grammatik": "3. Dekl. (-or, -as); posse; AcI"
+    },
+    {
+     "lektion": 8,
+     "grammatik": "Imperfekt; Perfekt (v, u, Hilfsverb); 3. Dekl. Erweiterung; Nebensätze als Adverbiale"
+    },
+    {
+     "lektion": 9,
+     "grammatik": "Perfekt (s, Dehnung, Redupl., ohne Veränderung); Personalpronomen; AcI Erweiterungen, Zeitverhältnisse"
+    },
+    {
+     "lektion": 10,
+     "grammatik": "is; Plusquamperfekt; Ablativ der Zeit"
+    },
+    {
+     "lektion": 11,
+     "grammatik": "Relativpronomen/-satz; Futur"
+    },
+    {
+     "lektion": 12,
+     "grammatik": "Adjektive 3. Dekl.; Reflexivpronomen; ire; Pronomina im AcI"
+    },
+    {
+     "lektion": 13,
+     "grammatik": "e-Deklination; Passiv Impf. und Präs."
+    },
+    {
+     "lektion": 14,
+     "grammatik": "3. Dekl. Neutra; PPP; Passiv Perf./Plusq."
+    },
+    {
+     "lektion": 15,
+     "grammatik": "3. Dekl. i-Stämme; Adverbbildung; PPP als PC"
+    },
+    {
+     "lektion": 16,
+     "grammatik": "u-Dekl.; ferre; PC als Adverbiale"
+    },
+    {
+     "lektion": 17,
+     "grammatik": "hic, ille; PPA; PPA als PC; Dativ des Zwecks"
+    },
+    {
+     "lektion": 18,
+     "grammatik": "Konj. Impf./Plusq. (Irrealis); Gen. subiectivus/obiectivus"
+    },
+    {
+     "lektion": 19,
+     "grammatik": "Ablativus absolutus; cum + Konj.; Genitiv/Ablativ der Beschaffenheit"
+    },
+    {
+     "lektion": 20,
+     "grammatik": "ut/ne-Sätze (Konj.); Abl. abs. Wiedergabe"
+    },
+    {
+     "lektion": 21,
+     "grammatik": "Konj. Präs. und Perf.; indirekte Fragesätze; doppelter Akk.; Prädikativum"
+    },
+    {
+     "lektion": 22,
+     "grammatik": "Interrogativpronomen; Passiv Futur; Prohibitiv; nominaler Abl. abs."
+    },
+    {
+     "lektion": 23,
+     "grammatik": "Gerundium; Deponentien (kons.); relativer Satzanschluss"
+    },
+    {
+     "lektion": 24,
+     "grammatik": "Steigerung; Gerundivum attributiv; Abl. comparationis"
+    },
+    {
+     "lektion": 25,
+     "grammatik": "Adverb-Steigerung; Optativ/Jussiv/Hortativ; Gerundivum prädikativ"
+    },
+    {
+     "lektion": 26,
+     "grammatik": "PFA; fieri"
+    },
+    {
+     "lektion": 27,
+     "grammatik": "Infinitiv Futur Aktiv; Potentialis, Deliberativ; satzwertige Konstruktionen (Übersicht)"
+    },
+    {
+     "lektion": 28,
+     "grammatik": "Deponentien (alle Klassen); Relativsätze im Konj.; NcI"
+    },
+    {
+     "lektion": 29,
+     "grammatik": "keine eigene Grammatik (Satzanalyse)"
+    },
+    {
+     "lektion": 30,
+     "grammatik": "keine eigene Grammatik (Texterschließung)"
+    }
+   ]
+  },
+  "NOV": {
+   "name": "prima.nova (Buchner), Identität per Abgleich (siehe BOOKS-Hinweis)",
+   "quelle": "https://www.ccbuchner.de/_files_media/mediathek/downloads/2266.pdf",
+   "lektionen": "44 + Additum (45)",
+   "tabelle": [
+    {
+     "lektion": 1,
+     "grammatik": "Nom. Sg.; Verb 3. Pers. Sg.; Infinitiv"
+    },
+    {
+     "lektion": 2,
+     "grammatik": "Nom. Pl.; 3. Pers. Pl.; kons. Konj. (3. Pers.); Subjekt/Prädikat, Prädikatsnomen"
+    },
+    {
+     "lektion": 3,
+     "grammatik": "Akkusativ; Akk. als Objekt; Präpositionalausdruck"
+    },
+    {
+     "lektion": 4,
+     "grammatik": "Ablativ; Abl. des Mittels; Verwendung der Präpositionen"
+    },
+    {
+     "lektion": 5,
+     "grammatik": "1./2. Pers. Präs.; Abl. des Grundes"
+    },
+    {
+     "lektion": 6,
+     "grammatik": "Imperativ; Vokativ; o-Dekl. auf -er"
+    },
+    {
+     "lektion": 7,
+     "grammatik": "Genitiv; velle, nolle; Gen. der Zugehörigkeit"
+    },
+    {
+     "lektion": 8,
+     "grammatik": "i-Konjugation; 3. Dekl. Neutra und Wortstamm"
+    },
+    {
+     "lektion": 9,
+     "grammatik": "Dativ; Dativ als Objekt/Besitzer"
+    },
+    {
+     "lektion": 10,
+     "grammatik": "kons. Konj. i-Erweiterung; 3. Dekl. Zusammenfassung"
+    },
+    {
+     "lektion": 11,
+     "grammatik": "Perfekt (v/u); posse; Verwendung des Perfekts"
+    },
+    {
+     "lektion": 12,
+     "grammatik": "Infinitiv Perfekt; AcI"
+    },
+    {
+     "lektion": 13,
+     "grammatik": "Adjektive a/o; KNG; Attribut; Prädikatsnomen"
+    },
+    {
+     "lektion": 14,
+     "grammatik": "Perfekt (s, Dehnung); Personalpronomen"
+    },
+    {
+     "lektion": 15,
+     "grammatik": "Relativpronomen; Relativsatz"
+    },
+    {
+     "lektion": 16,
+     "grammatik": "Perfekt (Redupl., ohne Veränderung); is; Abl. der Zeit"
+    },
+    {
+     "lektion": 17,
+     "grammatik": "Adjektive 3. Dekl. (einendig); Satzgefüge; Gliedsätze als Adverbiale"
+    },
+    {
+     "lektion": 18,
+     "grammatik": "AcI: Erweiterung"
+    },
+    {
+     "lektion": 19,
+     "grammatik": "Reflexivpronomen; Pronomina im AcI"
+    },
+    {
+     "lektion": 20,
+     "grammatik": "Imperfekt"
+    },
+    {
+     "lektion": 21,
+     "grammatik": "Adjektive 3. Dekl. (zwei-/dreiendig); ire"
+    },
+    {
+     "lektion": 22,
+     "grammatik": "Plusquamperfekt; Adverbbildung"
+    },
+    {
+     "lektion": 23,
+     "grammatik": "Futur; Übersicht Tempora Aktiv"
+    },
+    {
+     "lektion": 24,
+     "grammatik": "Passiv (Präs., Impf., Futur)"
+    },
+    {
+     "lektion": 25,
+     "grammatik": "PPP; Passiv (Perf., Plusq.)"
+    },
+    {
+     "lektion": 26,
+     "grammatik": "hic, ille; Übersicht Passiv-Tempora"
+    },
+    {
+     "lektion": 27,
+     "grammatik": "PPA"
+    },
+    {
+     "lektion": 28,
+     "grammatik": "ipse; Partizip als Adverbiale (Überblick)"
+    },
+    {
+     "lektion": 29,
+     "grammatik": "u-Dekl.; idem; Gen. subiectivus/obiectivus"
+    },
+    {
+     "lektion": 30,
+     "grammatik": "Ablativus absolutus (1)"
+    },
+    {
+     "lektion": 31,
+     "grammatik": "Ablativus absolutus (2), (3)"
+    },
+    {
+     "lektion": 32,
+     "grammatik": "e-Dekl.; Interrogativpronomen; Wort-/Satzfragen"
+    },
+    {
+     "lektion": 33,
+     "grammatik": "Steigerung (1) Adjektiv/Adverb; quam/Abl. comparationis; doppelter Akk."
+    },
+    {
+     "lektion": 34,
+     "grammatik": "Steigerung (2); Dativ des Zwecks/Vorteils"
+    },
+    {
+     "lektion": 35,
+     "grammatik": "Indefinitpronomen (ali)quis; Gen. der Zugehörigkeit; Gen. partitivus"
+    },
+    {
+     "lektion": 36,
+     "grammatik": "ferre; Abl./Gen. der Beschaffenheit"
+    },
+    {
+     "lektion": 37,
+     "grammatik": "Konjunktiv Impf./Plusq.; Irrealis"
+    },
+    {
+     "lektion": 38,
+     "grammatik": "esse/posse Zusammenfassung; Prädikativum"
+    },
+    {
+     "lektion": 39,
+     "grammatik": "Konjunktiv Präsens; Konjunktiv in Gliedsätzen; Gliedsätze Übersicht"
+    },
+    {
+     "lektion": 40,
+     "grammatik": "Konjunktiv Perfekt; indirekte Fragesätze; Tempusgebrauch im Konj."
+    },
+    {
+     "lektion": 41,
+     "grammatik": "iste; Konjunktiv im Hauptsatz (Hortativ, Jussiv, Optativ, Prohibitiv)"
+    },
+    {
+     "lektion": 42,
+     "grammatik": "PFA; Infinitiv Futur Aktiv"
+    },
+    {
+     "lektion": 43,
+     "grammatik": "Gerundium; Gerundiv(um); attributives Gerundiv"
+    },
+    {
+     "lektion": 44,
+     "grammatik": "prädikatives Gerundiv; satzwertige Konstruktionen (Übersicht)"
+    },
+    {
+     "lektion": 45,
+     "grammatik": "Additum: Potentialis/Deliberativ; fieri; Deponentien (1), (2); Part. Perf. der Deponentien; nd-Formen der Deponentien"
+    }
+   ]
+  },
+  "LAT": {
+   "name": "LATEIN (Buchner, neu), Synopse Hessen, Teil 1",
+   "quelle": "https://www.ccbuchner.de/_files_media/mediathek/downloads/28825.pdf",
+   "lektionen": "20 Stofflektionen in Teil 1 (+3 in Teil 2)",
+   "tabelle": [
+    {
+     "lektion": 1,
+     "grammatik": "Nom. a/o; Verb 3. Pers.; Infinitiv; Subjekt/Prädikat"
+    },
+    {
+     "lektion": 2,
+     "grammatik": "Akk. a/o; 1./2. Pers.; Präp. mit Akk."
+    },
+    {
+     "lektion": 3,
+     "grammatik": "3. Dekl.; Vokativ; Imperativ; velle, nolle"
+    },
+    {
+     "lektion": 4,
+     "grammatik": "Ablativ (a/o/3.); posse; Präp. mit Abl.; Abl. des Mittels"
+    },
+    {
+     "lektion": 5,
+     "grammatik": "Dativ (a/o/3.); kons. Konj."
+    },
+    {
+     "lektion": 6,
+     "grammatik": "Genitiv (a/o/3.); kons. Konj. i-Erweiterung"
+    },
+    {
+     "lektion": 7,
+     "grammatik": "3. Dekl. Wortstamm, Neutra; AcI; Abl. der Zeit"
+    },
+    {
+     "lektion": 8,
+     "grammatik": "o-Dekl. auf -er; Adjektive a/o; ire; KNG"
+    },
+    {
+     "lektion": 9,
+     "grammatik": "Imperfekt; Perfekt (v, u, Hilfsverb); Dativ des Besitzers"
+    },
+    {
+     "lektion": 10,
+     "grammatik": "Perfekt (s, Dehnung, Redupl., ohne Veränderung); AcI Zeitverhältnisse und Pronomina; Gen. obiectivus"
+    },
+    {
+     "lektion": 11,
+     "grammatik": "Adjektive 3. Dekl.; Plusquamperfekt; Nebensätze als Adverbiale"
+    },
+    {
+     "lektion": 12,
+     "grammatik": "Futur; is; Gen. der Beschaffenheit"
+    },
+    {
+     "lektion": 13,
+     "grammatik": "Relativpronomen; Adverbien; Relativsatz; relativer Anschluss"
+    },
+    {
+     "lektion": 14,
+     "grammatik": "Passiv (Präs., Impf., Futur); hic, ille"
+    },
+    {
+     "lektion": 15,
+     "grammatik": "e-Dekl.; Steigerung (Adj./Adv.); ferre; Abl. comparationis; Prädikativum"
+    },
+    {
+     "lektion": 16,
+     "grammatik": "PPP; Passiv Perfekt/Plusq.; Konj. Impf./Plusq. (Irrealis)"
+    },
+    {
+     "lektion": 17,
+     "grammatik": "u-Dekl.; PPP als PC; Nebensätze im Konj.: cum, ut, ne"
+    },
+    {
+     "lektion": 18,
+     "grammatik": "Konj. Präs./Perf.; Interrogativpronomen; Deponentien a/e; indirekte Fragesätze"
+    },
+    {
+     "lektion": 19,
+     "grammatik": "PPA; fieri; PPA als PC"
+    },
+    {
+     "lektion": 20,
+     "grammatik": "Deponentien alle Klassen; Konjunktiv des Wollens; Part. Perf. der Deponentien als PC"
+    }
+   ]
+  },
+  "CAM": {
+   "name": "Campus B 1-3 (Buchner, Bayern, L1), Analyse des LMU-Projekts Latein plus",
+   "quelle": "https://www.fachdidaktik.klassphil.uni-muenchen.de/forschung/latein_plus/materialien/syn_inhalt/campus_1_analyse.pdf ; https://www.fachdidaktik.klassphil.uni-muenchen.de/forschung/latein_plus/materialien/syn_inhalt/campus_2_analyse.pdf ; https://www.fachdidaktik.klassphil.uni-muenchen.de/forschung/latein_plus/materialien/syn_inhalt/campus_3_analyse.pdf",
+   "lektionen": "mindestens 102 (Quelle endet; L76-79 fehlen)",
+   "tabelle": [
+    {
+     "lektion": 1,
+     "grammatik": "Nom. a/o"
+    },
+    {
+     "lektion": 2,
+     "grammatik": "e-Konj. + esse 3. Pers./Inf.; Subjekt/Prädikat"
+    },
+    {
+     "lektion": 3,
+     "grammatik": "Akk. a/o"
+    },
+    {
+     "lektion": 4,
+     "grammatik": "e-Konj. 1./2. Pers."
+    },
+    {
+     "lektion": 5,
+     "grammatik": "Dativ a/o"
+    },
+    {
+     "lektion": 6,
+     "grammatik": "Imperativ; Vokativ"
+    },
+    {
+     "lektion": 7,
+     "grammatik": "Genitiv a/o"
+    },
+    {
+     "lektion": 8,
+     "grammatik": "a-Konjugation"
+    },
+    {
+     "lektion": 9,
+     "grammatik": "Ablativ a/o"
+    },
+    {
+     "lektion": 11,
+     "grammatik": "i-Konjugation"
+    },
+    {
+     "lektion": 12,
+     "grammatik": "Neutra o-Dekl."
+    },
+    {
+     "lektion": 13,
+     "grammatik": "Präpositionen"
+    },
+    {
+     "lektion": 14,
+     "grammatik": "Personalpronomen; Wort-/Satzfragen"
+    },
+    {
+     "lektion": 15,
+     "grammatik": "Adjektive a/o; KNG"
+    },
+    {
+     "lektion": 16,
+     "grammatik": "-er-Substantive/-Adjektive"
+    },
+    {
+     "lektion": 17,
+     "grammatik": "kons. Konj."
+    },
+    {
+     "lektion": 18,
+     "grammatik": "Komposita von posse"
+    },
+    {
+     "lektion": 19,
+     "grammatik": "kons. Konj. i-Erw."
+    },
+    {
+     "lektion": 21,
+     "grammatik": "3. Dekl. -or, -oris"
+    },
+    {
+     "lektion": 22,
+     "grammatik": "3. Dekl.; velle; Gliedsätze"
+    },
+    {
+     "lektion": 23,
+     "grammatik": "3. Dekl. (-er/-ris, -as/-atis, -us/-utis)"
+    },
+    {
+     "lektion": 24,
+     "grammatik": "Imperfekt a/e + esse"
+    },
+    {
+     "lektion": 25,
+     "grammatik": "Imperfekt i/kons."
+    },
+    {
+     "lektion": 26,
+     "grammatik": "3. Dekl. -o, -onis/-inis"
+    },
+    {
+     "lektion": 27,
+     "grammatik": "Perfekt v"
+    },
+    {
+     "lektion": 28,
+     "grammatik": "Perfekt u + esse"
+    },
+    {
+     "lektion": 29,
+     "grammatik": "is, ea, id; Pluralwörter"
+    },
+    {
+     "lektion": 30,
+     "grammatik": "Verwendung der Tempora"
+    },
+    {
+     "lektion": 31,
+     "grammatik": "Perfekt s, Reduplikation"
+    },
+    {
+     "lektion": 32,
+     "grammatik": "Perfekt Dehnung, ohne Veränderung"
+    },
+    {
+     "lektion": 34,
+     "grammatik": "AcI"
+    },
+    {
+     "lektion": 35,
+     "grammatik": "Reflexivpronomen"
+    },
+    {
+     "lektion": 36,
+     "grammatik": "Plusquamperfekt"
+    },
+    {
+     "lektion": 37,
+     "grammatik": "Adjektive 3. Dekl. dreiendig"
+    },
+    {
+     "lektion": 38,
+     "grammatik": "Adjektive 3. Dekl. zweiendig; Gliedsätze"
+    },
+    {
+     "lektion": 39,
+     "grammatik": "Relativpronomen"
+    },
+    {
+     "lektion": 40,
+     "grammatik": "Futur I (a/e + esse)"
+    },
+    {
+     "lektion": 41,
+     "grammatik": "Futur I (i/kons.)"
+    },
+    {
+     "lektion": 42,
+     "grammatik": "Futur II; Dativ des Besitzers"
+    },
+    {
+     "lektion": 43,
+     "grammatik": "u-Dekl."
+    },
+    {
+     "lektion": 44,
+     "grammatik": "e-Dekl."
+    },
+    {
+     "lektion": 45,
+     "grammatik": "ire und Komposita"
+    },
+    {
+     "lektion": 46,
+     "grammatik": "hic, ille"
+    },
+    {
+     "lektion": 47,
+     "grammatik": "einendige Adjektive 3. Dekl."
+    },
+    {
+     "lektion": 48,
+     "grammatik": "Passiv Präsens; AcI"
+    },
+    {
+     "lektion": 49,
+     "grammatik": "Passiv Imperfekt"
+    },
+    {
+     "lektion": 50,
+     "grammatik": "Hilfsverb werden"
+    },
+    {
+     "lektion": 51,
+     "grammatik": "3. Dekl. Neutra"
+    },
+    {
+     "lektion": 52,
+     "grammatik": "Passiv Futur"
+    },
+    {
+     "lektion": 53,
+     "grammatik": "3. Dekl. i-Stämme; Zahlen 1-10"
+    },
+    {
+     "lektion": 55,
+     "grammatik": "Passiv Perfekt; AcI"
+    },
+    {
+     "lektion": 56,
+     "grammatik": "Ordnungszahlen"
+    },
+    {
+     "lektion": 57,
+     "grammatik": "Stammformen"
+    },
+    {
+     "lektion": 58,
+     "grammatik": "Passiv Plusq. und Futur II"
+    },
+    {
+     "lektion": 59,
+     "grammatik": "Gen./Abl. qualitatis"
+    },
+    {
+     "lektion": 60,
+     "grammatik": "PPP"
+    },
+    {
+     "lektion": 61,
+     "grammatik": "Wiedergabe von Partizipien"
+    },
+    {
+     "lektion": 62,
+     "grammatik": "ipse; doppelter Akk."
+    },
+    {
+     "lektion": 63,
+     "grammatik": "PPA"
+    },
+    {
+     "lektion": 64,
+     "grammatik": "Partizip als Adverbiale"
+    },
+    {
+     "lektion": 65,
+     "grammatik": "abweichende Kasusrektion"
+    },
+    {
+     "lektion": 66,
+     "grammatik": "Dativus finalis/commodi"
+    },
+    {
+     "lektion": 67,
+     "grammatik": "idem; Korrelativa"
+    },
+    {
+     "lektion": 68,
+     "grammatik": "Konj. Impf. (Irrealis Gegenwart)"
+    },
+    {
+     "lektion": 69,
+     "grammatik": "Konj. Plusq. (Irrealis Vergangenheit)"
+    },
+    {
+     "lektion": 70,
+     "grammatik": "Begehrsätze; Gen. possessivus"
+    },
+    {
+     "lektion": 71,
+     "grammatik": "Wiedergabe der Modi"
+    },
+    {
+     "lektion": 72,
+     "grammatik": "Gen. subiectivus/obiectivus; Konsekutiv-/Finalsätze"
+    },
+    {
+     "lektion": 73,
+     "grammatik": "iste; Prädikativum"
+    },
+    {
+     "lektion": 74,
+     "grammatik": "quidam; cum-Sätze"
+    },
+    {
+     "lektion": 75,
+     "grammatik": "Pro-Formen"
+    },
+    {
+     "lektion": 80,
+     "grammatik": "Interrogativpronomen; Fragen"
+    },
+    {
+     "lektion": 81,
+     "grammatik": "Konj. Präsens (Gliedsätze)"
+    },
+    {
+     "lektion": 82,
+     "grammatik": "Konj. Perfekt (Gliedsätze)"
+    },
+    {
+     "lektion": 84,
+     "grammatik": "indirekte Fragesätze; Zeitenfolge"
+    },
+    {
+     "lektion": 85,
+     "grammatik": "Adverbbildung"
+    },
+    {
+     "lektion": 86,
+     "grammatik": "ferre"
+    },
+    {
+     "lektion": 88,
+     "grammatik": "Indefinitpronomen (ali)quis"
+    },
+    {
+     "lektion": 89,
+     "grammatik": "Steigerung (1)"
+    },
+    {
+     "lektion": 90,
+     "grammatik": "Steigerung (2); quam/Abl. comparationis"
+    },
+    {
+     "lektion": 91,
+     "grammatik": "Steigerung (3)"
+    },
+    {
+     "lektion": 92,
+     "grammatik": "nolle; Prohibitiv"
+    },
+    {
+     "lektion": 93,
+     "grammatik": "Konj. Hauptsatz: Hortativ, Jussiv"
+    },
+    {
+     "lektion": 95,
+     "grammatik": "Optativ"
+    },
+    {
+     "lektion": 96,
+     "grammatik": "PFA"
+    },
+    {
+     "lektion": 97,
+     "grammatik": "Infinitiv Futur Aktiv"
+    },
+    {
+     "lektion": 99,
+     "grammatik": "Adverbien: Steigerung"
+    },
+    {
+     "lektion": 100,
+     "grammatik": "Gerundium (1)"
+    },
+    {
+     "lektion": 101,
+     "grammatik": "Gerundium (2)"
+    }
+   ]
+  }
+ },
+ "vergleichsbasis": {
+  "ADE": {
+   "name": "Adeamus! C (Band 1-3)",
+   "N": 68,
+   "hinweis": "68 Lektionen, davon L25 reine Lektüre; 205 Grammatikschritte"
+  },
+  "PON": {
+   "name": "Pontes Gesamtband 2020 (Klett)",
+   "N": 37,
+   "hinweis": "31 Lektionen + T1-T6 (als 32-37 gezählt). Niedersachsen-Stoffverteilung des Verlags; Bayern-Ausgabe nur für Bd. 1 gefunden (siehe PON_BY1). T5/T6 laut Plan erst Jgst. 10 bzw. Oberstufe."
+  },
+  "ROM": {
+   "name": "ROMA, Ausgabe A (Buchner)",
+   "N": 30,
+   "hinweis": "30 Lektionen (L29/L30 ohne neue Grammatik). Baden-Württemberg-Synopse; Ausgabe B (Bayern) nur Bd. 1 mit 12 Lektionen belegt."
+  },
+  "NOV": {
+   "name": "prima.nova (Buchner), Identität per Abgleich",
+   "N": 45,
+   "hinweis": "Das Inhaltsverzeichnis nennt den Titel nicht; Zuordnung zu prima.nova über Abgleich der Lektion 2 mit der prima.nova-Synopse (NOVA_SYN) und der 45 Lektionen (NOVA_K). 44 Stofflektionen + Additum (L45). Älteres Lehrwerk (Konzeption 2011)."
+  },
+  "LAT": {
+   "name": "LATEIN (Buchner, neu 2025/26)",
+   "N": 20,
+   "hinweis": "Teil 1: 20 Stofflektionen (+6 Lese-, +6 Übergangslektüre-Lektionen); Teil 2 hat 3 weitere Stofflektionen (Inhalt nicht abrufbar). Prozent bezogen auf die 20 Lektionen von Teil 1. Zielgruppe (L1/L2) im Text nicht genannt."
+  },
+  "CAM": {
+   "name": "Campus B 1-3 (Buchner, Bayern, Latein ALS 1. Fremdsprache)",
+   "N": 102,
+   "hinweis": "KONTRAST-Referenz, kein L2-Lehrwerk: Quelle (LMU Projekt Latein plus) reicht nur bis L102; L76-79 und ab L103 fehlen. Prozent bezogen auf 102 und deshalb ungefähr."
+  }
+ },
+ "erste_einfuehrung_je_thema": [
+  {
+   "thema": "Nominativ",
+   "gruppe": "Kasus",
+   "lektion": {
+    "ADE": 1,
+    "PON": 1,
+    "ROM": 1,
+    "NOV": 1,
+    "LAT": 1,
+    "CAM": 1
+   }
+  },
+  {
+   "thema": "Akkusativ",
+   "gruppe": "Kasus",
+   "lektion": {
+    "ADE": 3,
+    "PON": 1,
+    "ROM": 2,
+    "NOV": 3,
+    "LAT": 2,
+    "CAM": 3
+   }
+  },
+  {
+   "thema": "Vokativ",
+   "gruppe": "Kasus",
+   "lektion": {
+    "ADE": 2,
+    "PON": 2,
+    "ROM": 3,
+    "NOV": 6,
+    "LAT": 3,
+    "CAM": 6
+   }
+  },
+  {
+   "thema": "Dativ",
+   "gruppe": "Kasus",
+   "lektion": {
+    "ADE": 6,
+    "PON": 9,
+    "ROM": 3,
+    "NOV": 9,
+    "LAT": 5,
+    "CAM": 5
+   }
+  },
+  {
+   "thema": "Genitiv",
+   "gruppe": "Kasus",
+   "lektion": {
+    "ADE": 7,
+    "PON": 6,
+    "ROM": 5,
+    "NOV": 7,
+    "LAT": 6,
+    "CAM": 7
+   }
+  },
+  {
+   "thema": "Ablativ",
+   "gruppe": "Kasus",
+   "lektion": {
+    "ADE": 8,
+    "PON": 7,
+    "ROM": 4,
+    "NOV": 4,
+    "LAT": 4,
+    "CAM": 9
+   }
+  },
+  {
+   "thema": "3. Deklination (erste Formen)",
+   "gruppe": "Deklination",
+   "lektion": {
+    "ADE": 5,
+    "PON": 1,
+    "ROM": 7,
+    "NOV": 8,
+    "LAT": 3,
+    "CAM": 21
+   }
+  },
+  {
+   "thema": "e- und u-Deklination",
+   "gruppe": "Deklination",
+   "lektion": {
+    "ADE": 26,
+    "PON": 21,
+    "ROM": 13,
+    "NOV": 29,
+    "LAT": 15,
+    "CAM": 43
+   }
+  },
+  {
+   "thema": "Konsonantische Konjugation",
+   "gruppe": "Konjugation",
+   "lektion": {
+    "ADE": 4,
+    "PON": 5,
+    "ROM": 5,
+    "NOV": 2,
+    "LAT": 5,
+    "CAM": 17
+   }
+  },
+  {
+   "thema": "i-Konjugation",
+   "gruppe": "Konjugation",
+   "lektion": {
+    "ADE": 2,
+    "PON": 5,
+    "ROM": 1,
+    "NOV": 8,
+    "LAT": 1,
+    "CAM": 11
+   }
+  },
+  {
+   "thema": "1./2. Person (Verb)",
+   "gruppe": "Konjugation",
+   "lektion": {
+    "ADE": 3,
+    "PON": 3,
+    "ROM": 2,
+    "NOV": 5,
+    "LAT": 2,
+    "CAM": 4
+   }
+  },
+  {
+   "thema": "Imperativ",
+   "gruppe": "Verb",
+   "lektion": {
+    "ADE": 2,
+    "PON": 4,
+    "ROM": 3,
+    "NOV": 6,
+    "LAT": 3,
+    "CAM": 6
+   }
+  },
+  {
+   "thema": "posse",
+   "gruppe": "Sonderverb",
+   "lektion": {
+    "ADE": 6,
+    "PON": 4,
+    "ROM": 7,
+    "NOV": 11,
+    "LAT": 4,
+    "CAM": 18
+   }
+  },
+  {
+   "thema": "velle/nolle",
+   "gruppe": "Sonderverb",
+   "lektion": {
+    "ADE": 14,
+    "PON": 23,
+    "ROM": 4,
+    "NOV": 7,
+    "LAT": 3,
+    "CAM": 22
+   }
+  },
+  {
+   "thema": "ire",
+   "gruppe": "Sonderverb",
+   "lektion": {
+    "ADE": 21,
+    "PON": 7,
+    "ROM": 12,
+    "NOV": 21,
+    "LAT": 8,
+    "CAM": 45
+   }
+  },
+  {
+   "thema": "ferre",
+   "gruppe": "Sonderverb",
+   "lektion": {
+    "ADE": 49,
+    "PON": 30,
+    "ROM": 16,
+    "NOV": 36,
+    "LAT": 15,
+    "CAM": 86
+   }
+  },
+  {
+   "thema": "fieri",
+   "gruppe": "Sonderverb",
+   "lektion": {
+    "ADE": 64,
+    "PON": 31,
+    "ROM": 26,
+    "NOV": 45,
+    "LAT": 19,
+    "CAM": null
+   }
+  },
+  {
+   "thema": "Präpositionen mit Akk./Abl.",
+   "gruppe": "Syntax",
+   "lektion": {
+    "ADE": 9,
+    "PON": 3,
+    "ROM": 2,
+    "NOV": 3,
+    "LAT": 2,
+    "CAM": 13
+   }
+  },
+  {
+   "thema": "Adjektive a-/o-Deklination",
+   "gruppe": "Adjektiv",
+   "lektion": {
+    "ADE": 11,
+    "PON": 5,
+    "ROM": 6,
+    "NOV": 13,
+    "LAT": 8,
+    "CAM": 15
+   }
+  },
+  {
+   "thema": "Adjektive 3. Deklination",
+   "gruppe": "Adjektiv",
+   "lektion": {
+    "ADE": 19,
+    "PON": 17,
+    "ROM": 12,
+    "NOV": 17,
+    "LAT": 11,
+    "CAM": 37
+   }
+  },
+  {
+   "thema": "Steigerung (Komparation)",
+   "gruppe": "Adjektiv",
+   "lektion": {
+    "ADE": 51,
+    "PON": 35,
+    "ROM": 24,
+    "NOV": 33,
+    "LAT": 15,
+    "CAM": 89
+   }
+  },
+  {
+   "thema": "Personalpronomen 1./2. Person",
+   "gruppe": "Pronomen",
+   "lektion": {
+    "ADE": 10,
+    "PON": 3,
+    "ROM": 9,
+    "NOV": 14,
+    "LAT": null,
+    "CAM": 14
+   }
+  },
+  {
+   "thema": "is, ea, id",
+   "gruppe": "Pronomen",
+   "lektion": {
+    "ADE": 10,
+    "PON": 9,
+    "ROM": 10,
+    "NOV": 16,
+    "LAT": 12,
+    "CAM": 29
+   }
+  },
+  {
+   "thema": "Relativpronomen / Relativsatz",
+   "gruppe": "Pronomen",
+   "lektion": {
+    "ADE": 12,
+    "PON": 16,
+    "ROM": 11,
+    "NOV": 15,
+    "LAT": 13,
+    "CAM": 39
+   }
+  },
+  {
+   "thema": "Possessiv-/Reflexivpronomen",
+   "gruppe": "Pronomen",
+   "lektion": {
+    "ADE": 20,
+    "PON": 6,
+    "ROM": 12,
+    "NOV": 19,
+    "LAT": null,
+    "CAM": 35
+   }
+  },
+  {
+   "thema": "hic / ille",
+   "gruppe": "Pronomen",
+   "lektion": {
+    "ADE": 28,
+    "PON": 11,
+    "ROM": 17,
+    "NOV": 26,
+    "LAT": 14,
+    "CAM": 46
+   }
+  },
+  {
+   "thema": "Perfekt (erste Bildungsart)",
+   "gruppe": "Tempus",
+   "lektion": {
+    "ADE": 13,
+    "PON": 10,
+    "ROM": 8,
+    "NOV": 11,
+    "LAT": 9,
+    "CAM": 27
+   }
+  },
+  {
+   "thema": "Perfekt (alle Bildungsarten fertig)",
+   "gruppe": "Tempus",
+   "lektion": {
+    "ADE": 15,
+    "PON": 11,
+    "ROM": 9,
+    "NOV": 16,
+    "LAT": 10,
+    "CAM": 32
+   }
+  },
+  {
+   "thema": "Imperfekt",
+   "gruppe": "Tempus",
+   "lektion": {
+    "ADE": 16,
+    "PON": 12,
+    "ROM": 8,
+    "NOV": 20,
+    "LAT": 9,
+    "CAM": 24
+   }
+  },
+  {
+   "thema": "Plusquamperfekt",
+   "gruppe": "Tempus",
+   "lektion": {
+    "ADE": 22,
+    "PON": 14,
+    "ROM": 10,
+    "NOV": 22,
+    "LAT": 11,
+    "CAM": 36
+   }
+  },
+  {
+   "thema": "Futur I",
+   "gruppe": "Tempus",
+   "lektion": {
+    "ADE": 23,
+    "PON": 13,
+    "ROM": 11,
+    "NOV": 23,
+    "LAT": 12,
+    "CAM": 40
+   }
+  },
+  {
+   "thema": "Futur II",
+   "gruppe": "Tempus",
+   "lektion": {
+    "ADE": 24,
+    "PON": 36,
+    "ROM": null,
+    "NOV": null,
+    "LAT": null,
+    "CAM": 42
+   }
+  },
+  {
+   "thema": "AcI (erste Einführung)",
+   "gruppe": "Syntax",
+   "lektion": {
+    "ADE": 17,
+    "PON": 8,
+    "ROM": 7,
+    "NOV": 12,
+    "LAT": 7,
+    "CAM": 34
+   }
+  },
+  {
+   "thema": "Passiv (erste Zeiten)",
+   "gruppe": "Passiv",
+   "lektion": {
+    "ADE": 27,
+    "PON": 15,
+    "ROM": 13,
+    "NOV": 24,
+    "LAT": 14,
+    "CAM": 48
+   }
+  },
+  {
+   "thema": "Passiv Perfekt-Gruppe + PPP",
+   "gruppe": "Passiv",
+   "lektion": {
+    "ADE": 30,
+    "PON": 16,
+    "ROM": 14,
+    "NOV": 25,
+    "LAT": 16,
+    "CAM": 55
+   }
+  },
+  {
+   "thema": "Participium coniunctum (PC)",
+   "gruppe": "Partizip",
+   "lektion": {
+    "ADE": 32,
+    "PON": 18,
+    "ROM": 15,
+    "NOV": 28,
+    "LAT": 17,
+    "CAM": 64
+   }
+  },
+  {
+   "thema": "PPA",
+   "gruppe": "Partizip",
+   "lektion": {
+    "ADE": 33,
+    "PON": 20,
+    "ROM": 17,
+    "NOV": 27,
+    "LAT": 19,
+    "CAM": 63
+   }
+  },
+  {
+   "thema": "PFA / Infinitiv Futur",
+   "gruppe": "Partizip",
+   "lektion": {
+    "ADE": 53,
+    "PON": 36,
+    "ROM": 26,
+    "NOV": 42,
+    "LAT": null,
+    "CAM": 96
+   }
+  },
+  {
+   "thema": "Ablativus absolutus",
+   "gruppe": "Partizip",
+   "lektion": {
+    "ADE": 43,
+    "PON": 22,
+    "ROM": 19,
+    "NOV": 30,
+    "LAT": null,
+    "CAM": null
+   }
+  },
+  {
+   "thema": "Konjunktiv (erster: Impf./Plusq., Irrealis)",
+   "gruppe": "Konjunktiv",
+   "lektion": {
+    "ADE": 36,
+    "PON": 24,
+    "ROM": 18,
+    "NOV": 37,
+    "LAT": 16,
+    "CAM": 68
+   }
+  },
+  {
+   "thema": "cum-Sätze (Konj.) / ut-ne-Sätze",
+   "gruppe": "Konjunktiv",
+   "lektion": {
+    "ADE": 38,
+    "PON": 25,
+    "ROM": 19,
+    "NOV": null,
+    "LAT": 17,
+    "CAM": null
+   }
+  },
+  {
+   "thema": "Konjunktiv Präsens/Perfekt",
+   "gruppe": "Konjunktiv",
+   "lektion": {
+    "ADE": 45,
+    "PON": 28,
+    "ROM": 21,
+    "NOV": 39,
+    "LAT": 18,
+    "CAM": 81
+   }
+  },
+  {
+   "thema": "indirekte Fragesätze",
+   "gruppe": "Konjunktiv",
+   "lektion": {
+    "ADE": 47,
+    "PON": 29,
+    "ROM": 21,
+    "NOV": 40,
+    "LAT": 18,
+    "CAM": 84
+   }
+  },
+  {
+   "thema": "Konjunktiv im Hauptsatz (Optativ/Hortativ/...)",
+   "gruppe": "Konjunktiv",
+   "lektion": {
+    "ADE": 56,
+    "PON": 30,
+    "ROM": 25,
+    "NOV": 41,
+    "LAT": 20,
+    "CAM": 93
+   }
+  },
+  {
+   "thema": "Deponentien",
+   "gruppe": "Verb",
+   "lektion": {
+    "ADE": 58,
+    "PON": 31,
+    "ROM": 23,
+    "NOV": 45,
+    "LAT": 18,
+    "CAM": null
+   }
+  },
+  {
+   "thema": "Gerundium",
+   "gruppe": "nd-Formen",
+   "lektion": {
+    "ADE": 55,
+    "PON": 33,
+    "ROM": 23,
+    "NOV": 43,
+    "LAT": null,
+    "CAM": 100
+   }
+  },
+  {
+   "thema": "Gerundivum",
+   "gruppe": "nd-Formen",
+   "lektion": {
+    "ADE": 62,
+    "PON": 34,
+    "ROM": 24,
+    "NOV": 43,
+    "LAT": null,
+    "CAM": null
+   }
+  },
+  {
+   "thema": "NcI",
+   "gruppe": "Syntax",
+   "lektion": {
+    "ADE": 65,
+    "PON": null,
+    "ROM": 28,
+    "NOV": null,
+    "LAT": null,
+    "CAM": null
+   }
+  },
+  {
+   "thema": "Zahlwörter",
+   "gruppe": "Formen",
+   "lektion": {
+    "ADE": 19,
+    "PON": null,
+    "ROM": null,
+    "NOV": null,
+    "LAT": null,
+    "CAM": null
+   }
+  }
+ ],
+ "nicht_gefunden": [
+  "Pontes Bayern Bd 2/3",
+  "ROMA B Bd 2/3 Stoffliste",
+  "Campus C",
+  "Cursus B Bayern",
+  "VIA MEA",
+  "ISB-Stoffverteilung",
+  "prima. 2020 Stoffliste je Lektion"
+ ]
+}

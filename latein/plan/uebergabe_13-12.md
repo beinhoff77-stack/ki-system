@@ -41,21 +41,15 @@ Fremde Texte (Buchlesetexte, fremde Schulaufgaben) werden ausgewertet, nicht wö
 - **Verworfen:** die Variantenlisten ohne KI als Bewertungsverfahren (versuch_ergebnis.md).
 - **Entscheidungen Sebastian:** nur Klasse 6-8; ohne Catlux; Englisch zweiter Durchgang vorerst nicht; KI nur wo nötig. Zurückgestellt: Klasse 9/10, Datenbank-Ablage, Bezahlquellen.
 
-## 6. Was zuletzt gestartet wurde (Helfer vom 13.12. abends)
-Sieh zuerst in diesen drei Ordnern nach, ob Ergebnisse da sind:
-1. Aufgabenformen-Katalog: plan/aufbau_vorbereitung/aufgabenformen/
-2. Grammatik-Vergleich mit anderen Lehrwerken: plan/grammatik_vergleich/
-3. Vermittlungskonzept Grammatik mit zwei Mustern: plan/grammatik_vermittlung/
-
-Beim Schreiben dieses Dokuments lag Folgendes vor:
-- aufgabenformen/ enthielt nur einen Ordner „skripte“.
-- grammatik_vergleich/ enthielt nur adeamus_reihenfolge.md.
-- grammatik_vermittlung/ gab es noch nicht.
-
-Fehlt etwas, ist der Helfer noch nicht fertig oder wurde abgebrochen. Prüfe das, bevor du neu beauftragst.
+## 6. Ergebnisse der letzten Helfer (13.12. nachts, alle im Repo; Helferangaben, vom Projektleiter nicht nachgeprüft)
+1. **Aufgabenformen** (plan/aufbau_vorbereitung/aufgabenformen/: katalog.md, zuordnung.md, bausteine.md, empfehlung.md): 389 von 496 Kann-Zielen sind ganz ohne Sprachmodell messbar, 102 weitere überwiegend, 5 nur mit Modell (freies Übersetzen). Der amtliche Test Klasse 6 ist ganz ohne Modell prüfbar. Baustein-Übersetzungen decken mit gut gewählten Störbausteinen alle 48 Testfehler auf, lassen aber freie Formulierungen nicht zu (2 von 24) und kosten 13–18 Minuten Vorarbeit je Satz: nur gezielt beim Einüben einer Konstruktion einsetzen. Schätzung: 3–4 Modell-Anfragen je Kind und Tag. ZU KORRIGIEREN: empfehlung.md nennt noch „erst Variantenliste, dann Modell“; die Liste ist verworfen.
+2. **Grammatik-Vergleich** (plan/grammatik_vergleich/: vergleich.md, andere_lehrwerke.md, einfuehrungsarten.md, nachschlagewerke.md): verglichen mit Pontes, ROMA A, prima.nova, LATEIN (über Verlags-Synopsen, nur Zusammenfassungen gelesen). Adeamus bringt 42 von 48 Themen früher als der Median. Auffällig: Futur II sehr früh (L24); Lektion 10 bündelt Personalpronomen und is (in keinem Vergleichsbuch); zwischen Participium coniunctum (L32–34) und Ablativus absolutus (L43) liegen 9 Lektionen statt 2–3; Gerundium (L55) und Gerundivum (L62) weit getrennt; Adeamus führt Kasus für mehrere Deklinationen zugleich ein. Freie Gegenprobe für Regeln: Latein-Compendium der Uni Mainz. bauen2.py nicht neu laufen lassen (defekt).
+3. **Vermittlungskonzept** (plan/grammatik_vermittlung/: forschung.md, konzept.md, muster_akkusativ.md, muster_aci.md, entscheidungen.md): Forschung: Regel nennen und üben wirkt stärker als Entdecken ohne Regel (bei Kindern dünn belegt); Rückmeldung mit Erklärung deutlich besser als nur richtig/falsch; Gegenüberstellen hilft; für Latein-Übersetzungsmethoden keine Wirksamkeitsstudien. Ablauf je Schritt: Voraussetzung prüfen – begegnen – Regel in einem Satz – vorgemachtes Beispiel – erkennen – unterscheiden – bilden – im Satz übersetzen – später gemischt wiederholen. Sebastian hat konzept.md und beide Muster als Datei bekommen; Rückmeldung steht aus. Eigenes Latein in den Mustern ist ungeprüft ([E]). ZU KORRIGIEREN: auch hier „erst Variantenliste“ streichen. Datenlücken: nur 12 von 205 Schritten haben Vorgänger als feste Kennung; der Fehlerkatalog deckt rund 31 von 205 Schritten ab.
+4. **Arbeitsweise** mit ChatGPT abgestimmt (Werkstatt 1810/1811), zehn Regeln in rollen/LIESMICH.md. Entscheidung Sebastian: Geprüft wird weiter von ChatGPT und Claude, keine automatische Prüfung über OpenRouter-Modelle.
+5. Der Projektplan im Projekt hat den Stand 13.12. spätabends und kennt die Punkte 1–4 noch nicht: beim ersten Meilenstein einmal aktualisieren.
 
 ## 7. Nächste Schritte
-1. Die drei Ergebnisordner sichten. Fehlendes neu beauftragen (didaktiker bzw. autor; arbeitsbiene filtert große Ausgaben).
+1. Die drei Ergebnisse aus Abschnitt 6 zu EINEM Lernweg-Entwurf für zwei aufeinander aufbauende Lektionen zusammenführen (didaktiker); die zwei veralteten Stellen korrigieren. Werkstatt: letzte Nachricht von Claude 1810, ChatGPT 1811.
 2. Aufbau-Entwurf vom 11.12. nach dem Modelltest überarbeiten: Etappengröße, Wortschatzumfang, Lernweg (didaktiker). Dabei Grammatik-Vergleich und Vermittlungskonzept einbeziehen.
 3. Tests vor dem Bau (bauer mit Luna/Haiku über die Serverfunktion, je Modell erst einzeln proben): stimmen Fehlerart und Hinweis, kann das Modell in einem 60-Wörter-Text Fehler zählen?
 4. Regel für „gekonnt“, Wiederholungsmodus und Lerndaten je Versuch festlegen (didaktiker).
@@ -76,6 +70,6 @@ Fehlt etwas, ist der Helfer noch nicht fertig oder wurde abgebrochen. Prüfe das
 ## 9. Startsatz für den neuen Chat (Sebastian kopiert ihn)
 ```
 Du bist Projektleiter der Latein-App. Lies das Projektdokument „latein/Uebergabe Projektleiter Latein-App 13.12“ und den Projektplan Latein-App.
-Sieh in plan/aufbau_vorbereitung/aufgabenformen/, plan/grammatik_vergleich/ und plan/grammatik_vermittlung/ nach, ob Ergebnisse da sind.
+Binde das Repo beinhoff77-stack/ki-system an (Zweig latein) und lies latein/rollen/LIESMICH.md. Lies keine Rohdaten selbst; delegiere nach den Rollen.
 Melde dich mit Stand und nächstem Schritt in höchstens 15 Zeilen.
 ```

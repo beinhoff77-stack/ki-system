@@ -148,6 +148,23 @@ def bewerten(seg, seqs):
     return "abgelehnt", ["W"], []   # nur Reihenfolge/fehlende oder ueberzaehlige Bausteine
 
 
+def hinweis_w(seg, seqs, tiles):
+    """Was fehlt/ist zu viel/ist falsch geordnet? (naechstes erlaubtes Muster)"""
+    rollen = [t.rolle for t in seg]
+    best = min(seqs, key=lambda s: (len(set(s) ^ set(rollen)), sum(a != b for a, b in zip(s, rollen)) + abs(len(s) - len(rollen))))
+    fehlt = [r for r in best if r not in rollen]
+    zuviel = [r for r in rollen if r not in best]
+    bsp = {}
+    for t in tiles:
+        if t.ok:
+            bsp.setdefault(t.rolle, t.text)
+    if fehlt:
+        return "fehlt: " + ", ".join(bsp.get(r, r) for r in fehlt)
+    if zuviel:
+        return "zu viel: " + ", ".join(bsp.get(r, r) for r in zuviel)
+    return "Reihenfolge/Rollen vertauscht"
+
+
 def snap(tokens, vocab):
     out, geaendert = [], False
     for w in tokens:
@@ -168,17 +185,30 @@ def snap(tokens, vocab):
     return tuple(out), geaendert
 
 
-def pruefe_antwort(tokens, tiles, seqs):
+def pruefe_antwort(tokens, tiles, seqs, tippfehler_erlaubt):
+    """tippfehler_erlaubt nur fuer Typ r3: Die Bausteinoberflaeche kennt keine Tippfehler; eine r3-Antwort steht
+    hier fuer 'das Kind hat richtig verstanden und baut es' -> Tippfehler werden auf Baustein-Woerter zurueckgefuehrt."""
     segs = segmentieren(tokens, tiles)
     typo = False
-    if not segs:
-        vocab = {w for t in tiles for w in t.tok}
+    vocab = {w for t in tiles for w in t.tok}
+    if not segs and tippfehler_erlaubt:
         tk2, ch = snap(tokens, vocab)
         if ch:
             segs = segmentieren(tk2, tiles)
             typo = bool(segs)
+        if not segs:
+            for i, w in enumerate(tokens):
+                lim = 1 if len(w) < 8 else 2
+                for v in vocab:
+                    if v != w and osa1(w, v, lim) <= lim:
+                        tk3 = tokens[:i] + (v,) + tokens[i + 1:]
+                        segs = segmentieren(snap(tk3, vocab)[0], tiles)
+                        if segs:
+                            typo = True
+                            break
+                if segs:
+                    break
     if not segs:
-        vocab = {w for t in tiles for w in t.tok}
         unb = [w for w in tokens if w not in vocab]
         return dict(status="nicht_baubar", unbekannte_woerter=unb, typo=False)
     best = None
@@ -188,7 +218,8 @@ def pruefe_antwort(tokens, tiles, seqs):
             return dict(status="angenommen", typo=typo, baustein_folge=[t.text for t in s])
         if best is None:
             best = (f, ft, s)
-    return dict(status="abgelehnt", typo=typo, fehlercodes=best[0], falsche_bausteine=best[1],
+    hw = hinweis_w(best[2], seqs, tiles) if best[0] == ["W"] else None
+    return dict(status="abgelehnt", typo=typo, fehlercodes=best[0], falsche_bausteine=best[1], hinweis=hw,
                 baustein_folge=[t.text for t in best[2]])
 
 
@@ -206,7 +237,7 @@ def main():
         for a in ant:
             if a["satz_id"] != sid:
                 continue
-            r = pruefe_antwort(norm(a["antwort"]), tiles, seqs)
+            r = pruefe_antwort(norm(a["antwort"]), tiles, seqs, a["typ"] == "r3")
             r.update(typ=a["typ"], soll=a["soll"], antwort=a["antwort"], fehlerart=a["fehlerart"])
             zeilen.append(r)
         res[sid] = dict(

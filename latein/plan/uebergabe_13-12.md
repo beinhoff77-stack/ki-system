@@ -68,7 +68,7 @@ Fehlt etwas, ist der Helfer noch nicht fertig oder wurde abgebrochen. Prüfe das
 - Große Werkzeug-Ausgaben nie selbst lesen. Die arbeitsbiene filtert.
 - Den Projektplan nur bei echten Änderungen neu schreiben. Das ist teuer.
 - Vor einem bezahlten Modell-Lauf jedes Modell einzeln proben (Mistral Large 4 verbrauchte 0,22 $ ohne Antwort).
-- Von Helfern geschriebenes Latein hat Fehler. Es braucht Luna-Vorprüfung und ChatGPT als Endprüfung.
+- Von Helfern geschriebenes Latein hat Fehler. Es braucht blindes Gegenlösen durch einen zweiten Helfer und ChatGPT als Endprüfung (keine automatische Prüfung über OpenRouter, Entscheidung Sebastian 13.12.).
 - Helferangaben als solche kennzeichnen (Fakt, Ableitung, Einschätzung).
 - Maßgebliche Dateien nie direkt ändern: Vorschlagsdatei, dann baut die arbeitsbiene mit Sicherung und Summenprüfung.
 - Den Wunsch 183 selbst auf neue ChatGPT-Antworten prüfen, nicht Sebastian fragen.

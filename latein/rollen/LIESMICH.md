@@ -9,7 +9,7 @@ Grundsatz von Sebastian: so gut wie noetig, so billig wie moeglich. Der Projektl
 | buchleser | Sonnet | Seiten im Cornelsen-Reader am Druckbild lesen (Laengenzeichen) | alles ohne Chrome |
 | autor | Sonnet | Regeltexte, Aufgaben, eigene lateinische Saetze und Texte, Konzepte | Abschlussurteil ueber eigenes Latein |
 | didaktiker | Sonnet | Lernweg, Vermittlung, Auswertung von Forschung | Programmieren |
-| lateinpruefer-billig | GPT-6 Luna ueber OpenRouter (Serverfunktion, Cent-Betraege) | Vorpruefung jedes eigenen lateinischen Satzes; Bewertung von Schuelerantworten | Endurteil |
+| bewerter (in der App) | GPT-6 Luna ueber OpenRouter (Serverfunktion, Cent-Betraege) | Bewertung freier Schuelerantworten in der App | Pruefung unserer Inhalte (das machen ChatGPT und Claude) |
 | lateinprofessor | ChatGPT ueber die Werkstatt (kostet kein Claude-Guthaben) | Endpruefung von Latein, Regeln, Schulaufgaben | Fleissarbeit, die ein Skript kann |
 | designer | Fable-Designer-Chat bzw. Helfer mit starkem Modell, nur in der Entwurfsphase | Aussehen, Bedienung, Geschichte, Spielmechanik | Daten |
 | bauer | Sonnet | App und Serverfunktionen bauen und testen (mit Werkstatt-Sperre) | Inhalte |
@@ -27,8 +27,8 @@ Regeln fuer alle Helfer
 ## Arbeitsweise ab 14.12.2026 (Projektleiter + ChatGPT, Werkstatt 1810/1811)
 1. Frischer Projektleiter-Chat je Arbeitspaket; Uebergabe auf 2 Seiten (Ziel, Stand, Beschluesse, Risiken, Links). Bei Konflikten sieht die Leitung den betroffenen Originalausschnitt, sonst keine Rohdaten.
 2. Erst Skript, dann Modell: Zaehlen, Vergleichen, Formatieren macht ein Skript; Haiku einfache Zuordnung; Sonnet Schreiben; starkes Modell nur fuer strittige Entscheidungen.
-3. Pruefkette fuer eigenes Latein und Aufgaben: Autor -> Skript (Lemma, Form, Konstruktion, Stoffgrenze je Lektion) -> blindes Loesen durch ein zweites Modell OHNE Loesungsschluessel, dann Sollvergleich und gezielte Gegenbeispiele -> Endpruefung. Uneinigkeit oder fehlender Beleg: Einzelfall sperren.
-4. Automatische Zweitpruefung ueber OpenRouter (z. B. GPT-6.1 Sol) nur fuer bekannte Routinen und erst nach einem Vergleichstest. Neue Regeln, Musterloesungen, mehrdeutige Aufgaben und alles Benotungsrelevante gehen vor Freigabe an ChatGPT.
+3. Pruefkette fuer eigenes Latein und Aufgaben: Autor -> Skript (Lemma, Form, Konstruktion, Stoffgrenze je Lektion) -> blindes Loesen durch einen zweiten Helfer OHNE Loesungsschluessel, dann Sollvergleich und gezielte Gegenbeispiele -> Endpruefung durch ChatGPT. Uneinigkeit oder fehlender Beleg: Einzelfall sperren.
+4. Entscheidung Sebastian 13.12.: Geprueft wird weiter von ChatGPT und Claude, KEINE automatische Zweitpruefung ueber OpenRouter-Modelle. Die OpenRouter-Modelle bleiben dem Bewerten von Schuelerantworten in der App vorbehalten (und Tests dazu).
 5. Pruefpakete fuer ChatGPT: eine Fragestellung, 20-40 kurze Aufgaben oder 1-2 Texte; Paket-Kennung, feste Commit-Kennung, direkter Dateilink, Abnahmekriterien; nur Aenderungen plus noetigen Kontext; Soll und Begruendung getrennt fuer den zweiten Durchgang. Rueckgabe je Befund: Kennung, Schwere, Beleg, Korrektur, Testfall.
 6. Tagespakete: 3-5 Pakete mit Rolle, Eingang, Ausgabe, Abnahmetest; nur unabhaengige parallel; EINE Freigabe von Sebastian mit Umfang, Kostenobergrenze und Stopps. Bericht an ihn nur an Meilensteinen, bei Budgetgrenze oder echtem Blocker.
 7. Erst schmal: zwei aufeinander aufbauende Lektionen plus eine Transferaufgabe in einer dritten bis zum Probelauf mit beiden Kindern; dann in die Breite.

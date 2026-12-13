@@ -1,0 +1,220 @@
+{
+ "schluessel": "7-spielplatz",
+ "klasse": {
+  "gym_by": 7
+ },
+ "titel": "Spielplatz-Umbau",
+ "autor": "Claude (Auftrag Expeditionen Klasse 7)",
+ "einleitung": "Der Spielplatz hinter deiner Schule ist ein Rechteck: 10 m lang und 6 m breit. Die Gemeinde will ihn vergrößern und lässt dafür drei Pläne vergleichen. Du hilfst beim Rechnen.",
+ "voraussetzungen": [
+  {
+   "thema_schluessel": "terme.umformen",
+   "lernziel": "ausmultiplizieren"
+  },
+  {
+   "thema_schluessel": "terme.umformen_teil2",
+   "lernziel": "summe_mal_summe"
+  },
+  {
+   "thema_schluessel": "terme.umformen_teil2",
+   "lernziel": "ausklammern"
+  },
+  {
+   "thema_schluessel": "messen.flaechen_vielecke",
+   "lernziel": "zusammengesetzt"
+  }
+ ],
+ "teile": [
+  {
+   "k": "a",
+   "y": "zahl",
+   "f": {
+    "text": "Plan 1: Der alte Spielplatz ist 10 m lang und 6 m breit. An einer Ecke wird ein Rechteck von 4 m Länge und 3 m Breite angebaut, es entsteht eine L-förmige Fläche (siehe Skizze). Wie groß ist der Spielplatz nach dem Anbau?",
+    "grafik": {
+     "typ": "figur",
+     "punkte": {
+      "_A": [
+       0,
+       3
+      ],
+      "_B": [
+       6,
+       3
+      ],
+      "_C": [
+       6,
+       0
+      ],
+      "_D": [
+       10,
+       0
+      ],
+      "_E": [
+       10,
+       9
+      ],
+      "_F": [
+       0,
+       9
+      ]
+     },
+     "flaeche": [
+      "_A",
+      "_B",
+      "_C",
+      "_D",
+      "_E",
+      "_F"
+     ],
+     "linien": [
+      [
+       "_A",
+       "_B",
+       ""
+      ],
+      [
+       "_B",
+       "_C",
+       "3 m"
+      ],
+      [
+       "_C",
+       "_D",
+       "4 m"
+      ],
+      [
+       "_D",
+       "_E",
+       ""
+      ],
+      [
+       "_E",
+       "_F",
+       "10 m"
+      ],
+      [
+       "_F",
+       "_A",
+       "6 m"
+      ]
+     ],
+     "rechter_winkel": [
+      [
+       "_A",
+       "_B",
+       "_C"
+      ],
+      [
+       "_E",
+       "_F",
+       "_A"
+      ]
+     ]
+    }
+   },
+   "o": {
+    "wert": 72,
+    "einheit": "m²"
+   },
+   "c": "10 * 6 + 4 * 3",
+   "w": "Gegeben: altes Rechteck 10 m · 6 m, Anbau 4 m · 3 m. Gesucht: Fläche der L-Form. Ansatz: Fläche = altes Rechteck + Anbau. Rechnung: 10 · 6 = 60; 4 · 3 = 12; 60 + 12 = 72. Antwort: Der Spielplatz hat danach 72 m².",
+   "h": "Zerlege die L-Form in zwei Rechtecke und rechne beide Flächen aus.",
+   "bezug": {
+    "thema_schluessel": "messen.flaechen_vielecke",
+    "lernziel": "zusammengesetzt"
+   }
+  },
+  {
+   "k": "b",
+   "y": "luecken",
+   "f": {
+    "text": "Plan 2: Die Breite des Spielplatzes ist noch offen. Sie heißt x (in Metern). Die Länge ist immer 4 m länger als die Breite, also (x + 4) m. Der Flächeninhalt ist A = x · (x + 4). Schreibe A ohne Klammer.",
+    "schablone": "A = □x² + □x",
+    "hinweis": "Trage die Zahl vor x² und die Zahl vor x ein, in dieser Reihenfolge"
+   },
+   "o": {
+    "werte": [
+     1,
+     4
+    ]
+   },
+   "c": [
+    "1",
+    "4"
+   ],
+   "w": "Jeder Summand in der Klammer wird mit x multipliziert: x · (x + 4) = x · x + x · 4 = x² + 4x. Die Zahl vor x² ist 1, die Zahl vor x ist 4.",
+   "h": "x · x ist x², und x · 4 ist 4x.",
+   "bezug": {
+    "thema_schluessel": "terme.umformen",
+    "lernziel": "ausmultiplizieren"
+   }
+  },
+  {
+   "k": "c",
+   "y": "luecken",
+   "f": {
+    "text": "Plan 3: Der Spielplatz wird breiter und länger. Er war x Meter breit und (x + 4) Meter lang. Die Breite wächst um 2 m, die Länge um 6 m. Die neuen Maße sind (x + 2) m und (x + 10) m. Schreibe den neuen Flächeninhalt A = (x + 2) · (x + 10) ohne Klammern.",
+    "schablone": "A = □x² + □x + □",
+    "hinweis": "Trage die drei Zahlen in dieser Reihenfolge ein: vor x², vor x, ohne x"
+   },
+   "o": {
+    "werte": [
+     1,
+     12,
+     20
+    ]
+   },
+   "c": [
+    "1",
+    "12",
+    "20"
+   ],
+   "w": "(x + 2) · (x + 10) = x · x + x · 10 + 2 · x + 2 · 10 = x² + 10x + 2x + 20 = x² + 12x + 20.",
+   "h": "Jedes Glied der ersten Klammer wird mit jedem Glied der zweiten multipliziert: vier Produkte. Danach fasst du 10x + 2x zusammen.",
+   "bezug": {
+    "thema_schluessel": "terme.umformen_teil2",
+    "lernziel": "summe_mal_summe"
+   }
+  },
+  {
+   "k": "d",
+   "y": "auswahl",
+   "f": {
+    "text": "Bei Plan 3 kommen 8x + 20 Quadratmeter Spielfläche dazu (x ist die alte Breite in Metern). Das Pflaster wird in Paketen zu je 4 m² geliefert. Welche Schreibweise zeigt dir sofort, wie viele Pakete du brauchst?"
+   },
+   "a": [
+    "4 · (2x + 20)",
+    "4 · (2x + 5)",
+    "4 · (8x + 20)",
+    "x · (8 + 20)"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Der gemeinsame Faktor von 8x und 20 ist 4: 8x = 4 · 2x und 20 = 4 · 5, also 8x + 20 = 4 · (2x + 5). Die Zahl in der Klammer sagt, wie viele Pakete es sind. Falsch: 4 · (2x + 20) ergibt 8x + 80 (die 20 wurde nicht durch 4 geteilt); 4 · (8x + 20) ergibt 32x + 80 (gar nichts geteilt); x · (8 + 20) ergibt 28x (x steckt nicht in der 20).",
+   "h": "Welche Zahl passt in 8x und in 20, sodass beide Zahlen sich damit teilen lassen?",
+   "bezug": {
+    "thema_schluessel": "terme.umformen_teil2",
+    "lernziel": "ausklammern"
+   }
+  },
+  {
+   "k": "e",
+   "y": "zahl",
+   "f": {
+    "text": "Bei Plan 3 ist x = 6: Der alte Spielplatz ist 6 m breit und 10 m lang. Es kommen 8x + 20 Quadratmeter dazu, und ein Paket Pflaster deckt 4 m². Wie viele Pakete brauchst du? (Es geht genau auf.)"
+   },
+   "o": {
+    "wert": 17,
+    "einheit": "Pakete"
+   },
+   "c": "(8 * 6 + 20) / 4",
+   "w": "Gegeben: x = 6, zusätzliche Fläche 8x + 20 m², ein Paket 4 m². Gesucht: Anzahl der Pakete. Ansatz: 8x + 20 = 4 · (2x + 5), die Klammer zählt die Pakete. Rechnung: 2 · 6 + 5 = 17. Probe: 8 · 6 + 20 = 68 m² und 68 : 4 = 17. Antwort: Du brauchst 17 Pakete.",
+   "h": "Setze x = 6 in die Klammer von 4 · (2x + 5) ein.",
+   "bezug": {
+    "thema_schluessel": "terme.umformen_teil2",
+    "lernziel": "ausklammern"
+   }
+  }
+ ]
+}

@@ -422,11 +422,29 @@ def _themenliste():
     except Exception: return {}  # noqa: BLE001
 
 
+def _basis(schl):
+    """Teil-Themen (`<thema>_teil2`, `_teil3`) gehören zur Familie ihres Stamm-Themas (wie schule.thema_familie / teil_stamm)."""
+    return re.sub(r'_teil\d+$', '', schl or '')
+
+
+def _teile_plan():
+    try: return json.loads((WURZEL / 'inhalte' / 'plan' / 'rollend-einheiten.json').read_text(encoding='utf-8')).get('einheiten') or {}
+    except Exception: return {}  # noqa: BLE001
+
+
 def _lernziele(schl, liste):
-    t = liste.get(schl)
-    pfad = WURZEL / (t.get('datei') or f'inhalte/themen/{schl}.json') if t else WURZEL / 'inhalte' / 'themen' / f'{schl}.json'
-    try: return {e.get('lernziel') for e in json.loads(pfad.read_text(encoding='utf-8'))['inhalt']['etappen']}
+    """Lernziele, die zu diesem Thema-Schlüssel gehören. Teil-Themen: die Datei des Stamm-Themas (Familie) liefert alle Etappen; wie beim Einspielen
+    (`schule.expedition_importieren` sucht die Lernkarte im Thema des Schlüssels selbst) zählen nur die Lernziele dieses Teils (`lz` in
+    inhalte/plan/rollend-einheiten.json), sofern das Thema geteilt ist."""
+    b = _basis(schl)
+    t = liste.get(b)
+    pfad = WURZEL / (t.get('datei') or f'inhalte/themen/{b}.json') if t else WURZEL / 'inhalte' / 'themen' / f'{b}.json'
+    try: alle = {e.get('lernziel') for e in json.loads(pfad.read_text(encoding='utf-8'))['inhalt']['etappen']}
     except Exception: return None  # noqa: BLE001
+    teil = _teile_plan().get(schl)
+    if teil and teil.get('lz') and (b != schl or teil.get('tf') and set(teil['tf']) != set(teil['lz'])):
+        return alle & set(teil['lz'])
+    return alle
 
 
 def pruefe_antwort(wo, a, F, W):
@@ -501,7 +519,7 @@ def pruefe_expedition(pfad):
         lzs = _lernziele(schl, liste)
         if lzs is None: F(f'Voraussetzung {schl}: Thema gibt es nicht in inhalte/themen'); continue
         if lz not in lzs: F(f'Voraussetzung {schl}/{lz}: Lernkarte gibt es in diesem Thema nicht')
-        tk = (liste.get(schl) or {}).get('klasse') or {}
+        tk = (liste.get(schl) or liste.get(_basis(schl)) or {}).get('klasse') or {}
         for sa, k in kl.items():
             if sa not in tk: W(f'Voraussetzung {schl}: keine Klasse für {sa} in der Themenliste')
             elif tk[sa] > k: F(f'Voraussetzung {schl}: Plan-Klasse {sa} {tk[sa]} liegt über der Klasse der Expedition ({k})')

@@ -1,0 +1,377 @@
+"""Test für tools/expedition_paket.py (Einspiel-Pakete der drei Klasse-7-Expeditionen). Aufruf: python3 -I -B tools/tests/expedition_paket_test.py (endet mit OK, Rückgabewert 0)
+
+Läuft auf einer lokalen, leeren PostgreSQL-Instanz (Nachbau, NICHT die echte Datenbank): echte Spalten/Typen und echte Zeilen der betroffenen Tabellen (expedition_k7_fixture.py),
+die Funktionen aus den Migrationen im Repo (ihr md5 wird gegen die echte Datenbank verglichen). Der Test endet ROT, sobald psql einen Fehler meldet (Rückgabewert von psql, -v ON_ERROR_STOP=1);
+Abschnitt 0 zeigt das mit einem absichtlich kaputten Aufruf.
+"""
+import glob
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+WURZEL = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(WURZEL / 'tools'))
+sys.path.insert(0, str(WURZEL / 'tools/tests'))
+import expedition_k7_fixture as F  # noqa: E402
+import expedition_paket as P  # noqa: E402
+import regelbezug_sql_test as T  # noqa: E402
+
+AUS = WURZEL / 'tools' / 'tests' / 'aus'
+DREI = P.DREI
+ZAEHLER = {'faelle': 0}
+
+
+def ok(text):
+    ZAEHLER['faelle'] += 1
+    print('  ok  ' + text)
+
+
+def extrahiere(name):
+    """Letzte Fassung der Funktion aus den Migrationen (Kopf bis Ende des Dollar-Blocks)."""
+    best = None
+    for f in sorted(glob.glob(str(WURZEL / 'supabase/migrations/*.sql'))):
+        s = open(f, encoding='utf-8').read()
+        for m in re.finditer(r'create (?:or replace )?function schule\.' + name + r'\(', s):
+            m2 = re.search(r'\bas\s+(\$[a-z_0-9]*\$)', s[m.end():])
+            tag = m2.group(1); st = m.end() + m2.end()
+            best = s[m.start():s.index(tag, st) + len(tag)] + ';'
+    assert best, name
+    return best
+
+
+def nachbau(pg):
+    teile = ["set check_function_bodies = off;", "create role anon nologin; create role authenticated nologin; create schema schule;"]
+    for n in ['lernender', 'thema', 'einheit', 'expedition', 'aufgabe', 'versuch', 'karte_stand', 'sterne', 'expedition_angebot', 'regel', 'reise_station_expedition', 'wiederholung',
+              'misch_ausgabe', 'rueckmeldung', 'aufgabe_nicht_schwer', 'aufgabe_vtest', 'aufgabe_regel', 'aufgabe_fehlbild']:
+        teile.append(f'create table schule.{n} ({F.SPALTEN[n]});')
+    teile.append("create unique index aufgabe_expedition_teil on schule.aufgabe (expedition_id, teil) where expedition_id is not null;")
+    # Trigger wie live: aufgabe_schutz lässt pool 'expedition' durch (Nachbau, vereinfacht), aufgabe_bedingung_schutz: nichts
+    teile.append("""create function schule.aufgabe_schutz() returns trigger language plpgsql as $f$ begin
+      if coalesce(new.pool, old.pool) = 'expedition' and coalesce(old.pool, new.pool) = 'expedition' then return coalesce(new, old); end if;
+      if exists (select 1 from schule.einheit e where e.id = coalesce(old.einheit_id, new.einheit_id) and e.status = 'freigegeben') then raise exception 'Aufgaben einer freigegebenen Einheit sind unveränderlich'; end if;
+      return coalesce(new, old); end $f$;
+    create trigger aufgabe_schutz before update or delete on schule.aufgabe for each row execute function schule.aufgabe_schutz();
+    create function schule.aufgabe_bedingung_schutz() returns trigger language plpgsql as $f$ begin return new; end $f$;
+    create trigger aufgabe_bedingung_schutz before update on schule.aufgabe for each row execute function schule.aufgabe_bedingung_schutz();
+    create function schule.karte_faellig(k schule.karte_stand) returns boolean language sql stable as $f$ select false $f$;""")   # karte_faellig: Nachbau-Stub
+    for n in list(F.REAL_FUNKTION_MD5) + ['kind_heute', 'wd_regel', 'aufgabe_anzeige', 'karte_faellig_machen', 'aufgabe_zaehlt', 'loesung_sicht']:
+        t = extrahiere(n)
+        if n == 'expedition_buchen':   # FT-S (20261203_ft_s_form_takt.sql) ändert die Funktion per Textersatz: zählende Aufgaben
+            a1 = "coalesce(p_anlauf, 1) = 1 then"; a2 = "a.variante_gruppe, p_zeit); -- H8"
+            assert t.count(a1) == 1 and t.count(a2) == 1
+            t = t.replace(a1, "coalesce(p_anlauf, 1) = 1 and schule.aufgabe_zaehlt(a) then").replace(a2, "a.variante_gruppe, p_zeit) where schule.aufgabe_zaehlt(a); -- H8")
+        if n == 'expedition_importieren':   # I-2/H12 (20261120_i2_lernregeln.sql): Voraussetzung auch auf die Lernkarte prüfen, Textersatz
+            a1 = "    if v_t is null then raise exception 'Voraussetzung: Thema % gibt es nicht', v->>'thema_schluessel'; end if;"
+            assert t.count(a1) == 1
+            t = t.replace(a1, a1 + chr(10) + "    if not exists (select 1 from schule.aufgabe a join schule.einheit e on e.id = a.einheit_id" + chr(10)
+                          + "                    where e.thema_id = v_t and a.variante_gruppe = v->>'lernziel' and a.pool = 'uebung' and e.status <> 'ersetzt') then" + chr(10)
+                          + "      raise exception 'Voraussetzung: Lernkarte %/% gibt es nicht', v->>'thema_schluessel', v->>'lernziel'; end if; -- I-2/H12")
+        if n in ('expeditionen_kind', 'expeditionen_alle'):   # BD-S2 (20261202_bd_s2_bedingung_ausgabe.sql): Lösung über loesung_sicht, Textersatz
+            assert t.count("'loesung', a.loesung") == 1
+            t = t.replace("'loesung', a.loesung", "'loesung', schule.loesung_sicht(a)")
+        if n == 'aufgabe_anzeige':   # FT-S: form, zaehlt
+            assert t.count("'typ', a.typ, 'bonus'") == 1
+            t = t.replace("'typ', a.typ, 'bonus'", "'typ', a.typ, 'form', a.form, 'zaehlt', a.zaehlt, 'bonus'")
+        teile.append(t)
+    teile.append("create trigger karte_expedition_angebot after insert or update of sitzt on schule.karte_stand for each row execute function schule.expedition_angebot_ausloesen();")
+    # echte Zeilen
+    teile.append("insert into schule.regel values " + ', '.join(f"('{k}', '{v}'::jsonb)" for k, v in F.REGELN) + ';')
+    for tid, sch, stamm, gym in F.THEMEN:
+        teile.append(f"insert into schule.thema (id, fach, schluessel, block, teil_stamm, lehrplan_reihenfolge) values ({tid}, 'Mathematik', '{sch}', 'x', {stamm or 'null'}, '{{\"gym_by\": {gym}}}');")
+    for eid, tid, st, ver in F.EINHEITEN:
+        teile.append(f"insert into schule.einheit (id, thema_id, status, version) values ({eid}, {tid}, '{st}', {ver});")
+    teile.append("alter table schule.expedition alter column id restart with 4;")
+    for eid, sch, kl, ver, autor in F.EXPEDITIONEN:
+        teile.append(f"insert into schule.expedition (id, schluessel, klasse, titel, einleitung, autor, status, version) overriding system value values ({eid}, '{sch}', '{{\"gym_by\": {kl}}}', 'Bestand', '', '{autor}', 'freigegeben', {ver});")
+    nr = F.AUFGABE_ERSTE_ID
+    for eid, n in F.TEILE_JE.items():
+        for i in range(n):
+            teile.append(f"insert into schule.aufgabe (id, einheit_id, thema_id, art, antworttyp, frage, loesung, pool, expedition_id, teil, reihenfolge) overriding system value values "
+                         f"({nr}, 3, 29, 'uebung', 'zahl', '{{\"text\": \"Bestand\"}}', '{{\"wert\": 1}}', 'expedition', {eid}, '{chr(97 + i)}', {i + 1});")
+            nr += 1
+    # Übungskarten (pool uebung) für die zehn Etappen, je 3 Aufgaben, damit die Importfunktion die Lernkarten findet
+    karten = [('terme.umformen', 'ausmultiplizieren'), ('terme.umformen_teil2', 'summe_mal_summe'), ('terme.umformen_teil2', 'ausklammern'), ('messen.flaechen_vielecke', 'zusammengesetzt'),
+              ('bruch.prozent_grundwert', 'zurueck'), ('bruch.prozent_grundwert', 'mehrfach'), ('bruch.prozent', 'rabatt_aufschlag'), ('finanzen.zinsen', 'zinssatz'),
+              ('geometrie.winkelsaetze', 'innenwinkelsumme'), ('geometrie.winkelsaetze', 'vieleck')]
+    for th, lz in karten:
+        teile.append(f"insert into schule.aufgabe (einheit_id, thema_id, art, variante_gruppe, antworttyp, frage, loesung, pool) select e.id, t.id, 'uebung', '{lz}', 'zahl', '{{\"text\": \"k\"}}', '{{\"wert\": 1}}', 'uebung' "
+                     f"from schule.thema t join schule.einheit e on e.thema_id = t.id where t.schluessel = '{th}' and e.status = 'freigegeben' limit 3;")
+    teile.append(f"select setval(pg_get_serial_sequence('schule.expedition', 'id'), {F.SEQ['expedition']}); select setval(pg_get_serial_sequence('schule.aufgabe', 'id'), greatest({F.SEQ['aufgabe']}, (select max(id) from schule.aufgabe)));")
+    # Kinder (erfunden): 1 Kind ohne Etappen, 2 Kind mit den Etappen von 7-spielplatz und 7-preisentwicklung, 3 und 4 Testkinder mit allen Etappen; 5 fremdes Kind mit Etappen von 7-pflasterplatz
+    teile.append("insert into schule.lernender (id, anzeigename, klasse, ist_test) values (1, 'Kind A', 5, false), (2, 'Kind B', 8, false), (3, 'Testkind', 7, true), (4, 'Testkind 2', 7, true), (5, 'Kind C', 8, false);")
+    vor = {2: [('terme.umformen', 'ausmultiplizieren'), ('terme.umformen_teil2', 'summe_mal_summe'), ('terme.umformen_teil2', 'ausklammern'), ('messen.flaechen_vielecke', 'zusammengesetzt'),
+               ('bruch.prozent_grundwert', 'zurueck'), ('bruch.prozent_grundwert', 'mehrfach'), ('bruch.prozent', 'rabatt_aufschlag'), ('finanzen.zinsen', 'zinssatz')],
+           3: karten, 4: karten, 5: [('geometrie.winkelsaetze', 'innenwinkelsumme'), ('geometrie.winkelsaetze', 'vieleck'), ('messen.flaechen_vielecke', 'zusammengesetzt'), ('bruch.prozent', 'rabatt_aufschlag')]}
+    for kid, lst in vor.items():
+        for th, lz in lst:
+            teile.append(f"insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am) select {kid}, e.id, '{lz}', true, now() from schule.thema t join schule.einheit e on e.thema_id = t.id "
+                         f"where t.schluessel = '{th}' and e.status = 'freigegeben';")
+    teile.append("delete from schule.expedition_angebot;")   # Trigger hat Angebote für Bestand angelegt? Bestand hat keine Voraussetzungen -> keine; zur Sicherheit leeren
+    pg.sql('\n'.join(teile))
+
+
+def zustand(pg, mit_seq=False):
+    """md5 über ALLE Tabellen des Schemas (sortierte Zeilentexte) – für 'Probe ändert nichts' und 'Rücknahme stellt wieder her'."""
+    ts = pg.q("select relname from pg_class where relnamespace = 'schule'::regnamespace and relkind = 'r' order by 1").split()
+    teile = [f"select '{t}' || ':' || count(*) || ':' || coalesce(md5(string_agg(x::text, '|' order by x::text)), '-') from schule.{t} x" for t in ts]
+    return pg.q(' union all '.join(teile) + ' order by 1')
+
+
+class PGX(T.PG):
+    def q(self, sql):
+        return self.sql('\\pset tuples_only on\n\\pset format unaligned\n' + sql).strip()
+
+    def datei(self, name, erwartet_fehler=None, ersetze=None):
+        t = (AUS / name).read_text(encoding='utf-8')
+        for a, b in (ersetze or []):
+            assert a in t, a
+            t = t.replace(a, b)
+        return self.paket(t, erwartet_fehler)
+
+
+def pruefe_formal(out):
+    P.pruefe(out)
+    for n, t in out.items():
+        assert (AUS / n).read_text(encoding='utf-8') == t, n
+    ok(f'{len(out)} Paketdateien: je EIN do-Block, unter 20 KB (größte {max(len(t.encode()) for t in out.values())} Byte), kein BEGIN/COMMIT, Probe und Einspielen byte-gleich bis auf v_probe, stimmen mit dem Erzeuger überein')
+
+
+def main():
+    b = T.pg_bin()
+    if not b:
+        print('FEHLER: kein Postgres gefunden'); return 1
+    out = P.pakete()
+    pruefe_formal(out)
+    pg = PGX(b)
+    try:
+        # 0. Fehler im Testwerkzeug werden rot
+        try:
+            pg.sql('select 1;'); pg.sql('select * from schule.gibt_es_nicht;')
+            raise SystemExit('FEHLER: kaputter psql-Aufruf wurde nicht erkannt')
+        except AssertionError:
+            ok('Testwerkzeug: ein absichtlich kaputter Aufruf (Tabelle gibt es nicht) lässt psql mit Fehlercode enden und den Test rot werden (AssertionError)')
+        try:
+            pg.sql('select 1;', erwartet_fehler='gibt es nicht')
+            raise SystemExit('FEHLER: erwarteter Fehler blieb aus')
+        except AssertionError:
+            ok('Testwerkzeug: ein erwarteter Fehler, der ausbleibt, macht den Test ebenfalls rot')
+
+        nachbau(pg)
+        # 1. Funktionen gegen die echte Datenbank
+        ist = dict(l.split('|') for l in pg.q("select p.proname || '|' || md5(pg_get_functiondef(p.oid)) from pg_proc p where p.pronamespace = 'schule'::regnamespace and p.proname like any(array['expedition%', 'thema_familie'])").splitlines())
+        falsch = [f'{n}: echte Datenbank {m}, Nachbau {ist.get(n)}' for n, m in F.REAL_FUNKTION_MD5.items() if ist.get(n) != m]
+        assert not falsch, falsch
+        ok(f'{len(F.REAL_FUNKTION_MD5)} Funktionen im Nachbau (aus den Migrationen) haben denselben md5(pg_get_functiondef) wie die echte Datenbank')
+        # 2. Bindungswerte der echten Datenbank im Nachbau
+        r = pg.q("select count(*) || '|' || md5(string_agg(schluessel || ':' || version || ':' || status, ',' order by schluessel)) from schule.expedition")
+        assert r == '%d|%s' % P.REAL_FREMD_EXPEDITION, r
+        r = pg.q("select count(*) || '|' || md5(string_agg(a.id || ':' || a.expedition_id || ':' || a.teil || ':' || a.freigegeben, ',' order by a.id)) from schule.aufgabe a where a.pool = 'expedition'")
+        assert r == '%d|%s' % P.REAL_FREMD_AUFGABE, r
+        ok('Nachbau-Bestand (21 Expeditionen, 90 Teile) liefert dieselben Bindungswerte wie die echte Datenbank: 21|96d91d4f…, 90|a8c2fd10…')
+
+        s0 = zustand(pg)
+        # 3. Probe ändert nichts, Einspielen = Soll, zweiter Lauf
+        for k in DREI:
+            nm = 'expedition_k7_' + k.split('-', 1)[1]
+            o = pg.datei(nm + '_probe.sql', erwartet_fehler='PROBELAUF bestanden')
+            assert '"zustand_vorher": "neu"' in o and '"fehler": 0' in o and '"sichtbar_fuer_kinder_ohne_test": 0' in o, o[:1500]
+        assert zustand(pg) == s0
+        ok('Probelauf aller drei: Meldung "PROBELAUF bestanden … zurückgerollt", Zustand aller Tabellen unverändert (md5 je Tabelle)')
+        vorher = {}
+        for i, k in enumerate(DREI):
+            nm = 'expedition_k7_' + k.split('-', 1)[1]
+            vorher[k] = zustand(pg)
+            o = pg.datei(nm + '_einspielen.sql')
+            assert 'K7 eingespielt' in o and '"zustand_vorher": "neu"' in o and f'"status": "entwurf"' in o and '"schreibzeilen_je_tabelle": {"aufgabe": 5, "expedition": 1}' in o, o[-1200:]
+            ok(f'{k} eingespielt: Status entwurf, geschrieben genau expedition 1 + aufgabe 5')
+        n = pg.q("select count(*) from schule.expedition") + '/' + pg.q("select count(*) from schule.aufgabe where pool = 'expedition'")
+        assert n == '24/105', n
+        ids = pg.q("select string_agg(id::text, ',' order by id) from schule.expedition where schluessel = any(array['7-spielplatz','7-preisentwicklung','7-pflasterplatz'])")
+        assert ids == '98,99,100', ids   # die 3 Probeläufe haben 95-97 verbraucht (Sequenzen werden nicht zurückgerollt)
+        mn = pg.q("select min(id) || '-' || max(id) from schule.aufgabe where expedition_id >= 95")
+        assert mn == '56290-56304', mn   # Probeläufe haben 56275-56289 verbraucht
+        ok('Bestand danach 24 Expeditionen und 105 Expedition-Teile; neue Ids 98-100 und 56290-56304 (die drei Probeläufe haben davor 95-97 und 56275-56289 verbraucht: Sequenzen laufen weiter, das ist normal)')
+        # Soll-Zustand gegen die JSON-Dateien: Feldvergleich
+        for k in DREI:
+            d = P.lade(k)
+            for t in d['teile']:
+                zeile = json.loads(pg.q(f"select jsonb_build_object('y', antworttyp, 'f', frage, 'a', antworten, 'o', loesung, 'h', tipp, 'w', loesungsweg, 'lz', variante_gruppe, 'pool', pool, 'frei', freigegeben) "
+                                        f"from schule.aufgabe a join schule.expedition x on x.id = a.expedition_id where x.schluessel = '{k}' and a.teil = '{t['k']}'"))
+                assert zeile['y'] == t['y'] and zeile['f'] == t['f'] and zeile['o'] == t['o'] and zeile['lz'] == t['bezug']['lernziel'] and zeile['pool'] == 'expedition' and zeile['frei'] is True, (k, t['k'])
+                assert zeile['w'] == t['w'] and zeile['h'] == t.get('h') and zeile['a'] == t.get('a'), (k, t['k'])
+            kopf = json.loads(pg.q(f"select to_jsonb(x) - 'id' - 'angelegt_am' - 'geaendert_am' from schule.expedition x where schluessel = '{k}'"))
+            assert kopf['klasse'] == {'gym_by': 7} and kopf['titel'] == d['titel'] and kopf['einleitung'] == d['einleitung'] and kopf['status'] == 'entwurf' and kopf['version'] == 1 and kopf['autor'] == d['autor']
+            assert [(v['thema_schluessel'], v['lernziel']) for v in kopf['voraussetzungen']] == [(v['thema_schluessel'], v['lernziel']) for v in d['voraussetzungen']]
+        ok('Einspielen = Soll: jedes Feld jedes Teils (Antworttyp, Frage, Antworten, Lösung, Tipp, Lösungsweg, Lernziel, Pool) und der Kopf (Klasse, Titel, Einleitung, Autor, Voraussetzungen) wie die JSON-Datei (15 Teile, 3 Köpfe)')
+        s1 = zustand(pg)
+        for k in DREI:
+            nm = 'expedition_k7_' + k.split('-', 1)[1]
+            o = pg.datei(nm + '_einspielen.sql')
+            assert '"zustand_vorher": "fertig"' in o and '"schreibzeilen_je_tabelle": {}' in o, o[-800:]
+            o = pg.datei(nm + '_probe.sql', erwartet_fehler='PROBELAUF bestanden')
+            assert '"zustand_vorher": "fertig"' in o
+        assert zustand(pg) == s1
+        ok('Zweiter Lauf (Einspielen und Probe): "fertig", nichts geschrieben, Zustand aller Tabellen unverändert')
+
+        # 4. Rücknahme der Einspielung: md5-gleich zum Zustand vor dem ersten Einspielen
+        for k in reversed(DREI):
+            nm = 'expedition_k7_' + k.split('-', 1)[1]
+            pg.datei(nm + '_ruecknahme_probe.sql', erwartet_fehler='PROBELAUF bestanden')
+        assert zustand(pg) == s1
+        for k in reversed(DREI):
+            nm = 'expedition_k7_' + k.split('-', 1)[1]
+            o = pg.datei(nm + '_ruecknahme.sql')
+            assert 'K7 zurückgenommen' in o and '"teile_geloescht": 5' in o, o[-600:]
+            assert zustand(pg) == vorher[k], k   # jeweils wie vor dem Einspielen dieser Expedition
+        assert zustand(pg) == s0
+        ok('Rücknahme: Probe ändert nichts; nach der Rücknahme jeder Expedition ist der Zustand aller Tabellen md5-gleich zu dem vor ihrem Einspielen, am Ende gleich dem Ausgangszustand (Sequenzen bleiben weitergezählt: dokumentiert)')
+        o = pg.datei('expedition_k7_spielplatz_ruecknahme.sql')
+        assert '"zustand_vorher": "schon_zurueck"' in o and zustand(pg) == s0
+        ok('Rücknahme zweimal: zweiter Lauf "schon_zurueck", nichts geschrieben')
+        for k in DREI:
+            pg.datei('expedition_k7_' + k.split('-', 1)[1] + '_einspielen.sql')
+        s1 = zustand(pg)
+
+        # 5. Abbruchfälle (jeweils: Fehlermeldung, Zustand danach unverändert)
+        def abbruch(name, datei, erw, vorsatz, nachsatz, ersetze=None, probe=False):
+            pg.sql(vorsatz)
+            z = zustand(pg)
+            pg.datei(datei, erwartet_fehler=erw, ersetze=ersetze)
+            assert zustand(pg) == z, name
+            pg.sql(nachsatz)
+            ok(f'Abbruch: {name} -> "{erw}", nichts geschrieben')
+        # frischer Pflasterplatz-Fall: erst zurücknehmen, dann Abbruchfälle am Einspiel-Paket
+        pg.datei('expedition_k7_pflasterplatz_ruecknahme.sql')
+        s_pf = zustand(pg)
+        E = 'expedition_k7_pflasterplatz_einspielen.sql'
+        abbruch('Bezug-Einheit nur geprüft statt freigegeben', E, 'Bezug', "update schule.einheit set status = 'geprueft' where id = 92;", "update schule.einheit set status = 'freigegeben' where id = 92;")
+        abbruch('Bezug-Thema fehlt (NULL-sicher)', E, 'Bezug', "update schule.thema set schluessel = 'weg' where id = 99; update schule.einheit set status = 'freigegeben' where id = 93;", "update schule.thema set schluessel = 'messen.flaechen_vielecke' where id = 99;")
+        abbruch('Bezug-Einheit: andere Einheit ist jetzt die beste', E, 'Bezug', "insert into schule.einheit (id, thema_id, status, version) values (999, 98, 'freigegeben', 2);", "delete from schule.einheit where id = 999;")
+        abbruch('Bestand der übrigen Expeditionen verändert (22. Expedition)', E, 'übrige Expeditionen',
+                "insert into schule.expedition (schluessel, titel, status) values ('9-fremd', 'x', 'freigegeben');", "delete from schule.expedition where schluessel = '9-fremd';")
+        abbruch('Bestand der übrigen Teile verändert (Teil freigegeben=false)', E, 'übrige Expedition-Teile',
+                "update schule.aufgabe set freigegeben = false where id = 37254;", "update schule.aufgabe set freigegeben = true where id = 37254;")
+        pg.sql("insert into schule.expedition (schluessel, klasse, titel, einleitung, autor, status) values ('7-pflasterplatz', '{}', 'Anderer Titel', '', 'x', 'entwurf');")
+        pg.datei(E, erwartet_fehler='Ausgangszustand')
+        pg.sql("delete from schule.expedition where schluessel = '7-pflasterplatz'")
+        ok('Abbruch: gleichnamige, aber andere Expedition schon da (md5-Bindung) -> "Ausgangszustand", nichts geschrieben')
+        assert zustand(pg) == s_pf
+        # Löschungs-/Änderungs-/Einfüge-Negativtest: eingeschleuste Schreibzugriffe in unberührte Tabellen müssen die Fingerabdrücke und die Schreibprüfung treffen
+        marke = '  execute v_sql_fp into v_fp_nach;'
+        for beschr, sql, erw in (('Löschung in thema', "delete from schule.einheit where id = 2; delete from schule.thema where id = 71;", 'Fingerabdruck verändert'),
+                                 ('Änderung in regel', "update schule.regel set wert = '1' where schluessel = 'sterne_expedition_geschafft';", 'Fingerabdruck verändert: regel'),
+                                 ('Einfügen in sterne', "insert into schule.sterne (lernender_id, menge, grund, bezug) values (1, 1, 'x', 'y');", 'Fingerabdruck verändert: sterne'),
+                                 ('Löschung eines fremden Expedition-Teils', "delete from schule.aufgabe where id = 37254;", 'Fingerabdruck verändert: aufgabe')):
+            pg.datei(E, erwartet_fehler=erw, ersetze=[(marke, '  ' + sql + '\n' + marke)])
+            assert zustand(pg) == s_pf, beschr
+            ok(f'Negativtest eingeschleust "{beschr}": Fingerabdruck schlägt an, alles zurückgerollt, Zustand unverändert')
+        pg.datei(E, erwartet_fehler='Schreibprüfung', ersetze=[(marke, "  update schule.lernender set zeitzone = zeitzone where id = 1;\n" + marke)])
+        ok('Negativtest: Schreibzugriff ohne sichtbare Änderung (update auf sich selbst) wird von der xmin-Schreibprüfung gemeldet')
+        pg.datei(E)
+
+        # 6. Lese-Funktionen
+        def kind(l):
+            return json.loads(pg.q(f"select schule.expeditionen_kind({l})::text"))
+        def liste(l):
+            return sorted((x['schluessel'], x['zustand']) for x in kind(l) if x['schluessel'].startswith('7-'))
+        assert liste(1) == [] and liste(2) == [] and liste(5) == []
+        assert liste(3) == [('7-pflasterplatz', 'angeboten'), ('7-preisentwicklung', 'angeboten'), ('7-spielplatz', 'angeboten')], liste(3)
+        ok('Als Entwurf: nur Testkinder sehen die drei (zustand "angeboten"); Kind A (ohne Etappen), Kind B (4 von 4 für zwei Expeditionen) und Kind C sehen keine')
+        # Freigabe
+        o = pg.datei('expedition_k7_freigabe_probe.sql', erwartet_fehler='PROBELAUF bestanden')
+        assert o.count('"kinder_ohne_test_sofort_angeboten"') == 3, o[:900]
+        z_vor = zustand(pg)
+        pg.datei('expedition_k7_freigabe_probe.sql', erwartet_fehler='PROBELAUF bestanden')
+        assert zustand(pg) == z_vor
+        ok('Freigabe-Probe: Bericht je Expedition (Kinder ohne Test, denen sie sofort angeboten würde), Zustand unverändert')
+        o = pg.datei('expedition_k7_freigabe_einspielen.sql')
+        assert 'K7 freigegeben (3)' in o and '"schreibzeilen' not in o
+        st = pg.q("select string_agg(schluessel || ':' || status || ':' || version, ',' order by schluessel) from schule.expedition where schluessel like '7-%'")
+        assert st == '7-pflasterplatz:freigegeben:1,7-preisentwicklung:freigegeben:1,7-spielplatz:freigegeben:1', st
+        assert liste(2) == [('7-preisentwicklung', 'angeboten'), ('7-spielplatz', 'angeboten')], liste(2)
+        assert liste(5) == [('7-pflasterplatz', 'angeboten')], liste(5)
+        assert liste(1) == []
+        ok('Nach der Freigabe: Kind B sieht 7-spielplatz und 7-preisentwicklung (angeboten), nicht 7-pflasterplatz; Kind C nur 7-pflasterplatz; Kind A nichts; Version bleibt 1')
+        st1 = zustand(pg)
+        o = pg.datei('expedition_k7_freigabe_einspielen.sql')
+        assert 'K7 freigegeben (0)' in o and zustand(pg) == st1
+        ok('Freigabe zweimal: zweiter Lauf "0" neu freigegeben, nichts geschrieben')
+        # expedition_stand
+        sd = json.loads(pg.q("select schule.expedition_stand(2)::text"))
+        assert sd['stationen_gesamt'] == 24, sd
+        ok(f'expedition_stand: stationen_gesamt = {sd["stationen_gesamt"]} (21 + 3; die App-Liste LERN_EX_STATIONEN hat nur 21), geschafft {sd["stationen_geschafft"]}')
+        # Rücknahme der Freigabe
+        pg.datei('expedition_k7_freigabe_ruecknahme_probe.sql', erwartet_fehler='PROBELAUF bestanden')
+        assert zustand(pg) == st1
+        pg.sql("insert into schule.expedition_angebot (lernender_id, expedition_id, angeboten_am) select 2, id, now() from schule.expedition where schluessel = '7-spielplatz';")
+        o = pg.datei('expedition_k7_freigabe_ruecknahme.sql')
+        assert '"zurueckgesetzt": 3' in o and '"angebote_geloescht": 1' in o, o[-500:]
+        assert zustand(pg) == z_vor
+        ok('Rücknahme der Freigabe: Zustand md5-gleich zu vor der Freigabe (eine zwischendurch entstandene Angebotszeile wurde mitgelöscht); Kind B sieht wieder keine: ' + str(liste(2)))
+        assert liste(2) == []
+        # Rücknahme der Freigabe bricht ab, wenn ein Kind begonnen hat
+        pg.datei('expedition_k7_freigabe_einspielen.sql')
+        aid = pg.q("select a.id from schule.aufgabe a join schule.expedition x on x.id = a.expedition_id where x.schluessel = '7-spielplatz' and a.teil = 'a'")
+        pg.sql(f"insert into schule.versuch (lernender_id, aufgabe_id, client_id, richtig, anlauf) values (2, {aid}, 'c-k7-test', true, 1);")
+        zz = zustand(pg)
+        pg.datei('expedition_k7_freigabe_ruecknahme.sql', erwartet_fehler='versuch.aufgabe_id')
+        assert zustand(pg) == zz
+        pg.datei('expedition_k7_spielplatz_ruecknahme.sql', erwartet_fehler='RÜCKNAHME ABBRUCH')
+        assert zustand(pg) == zz
+        ok('Rücknahme bricht ab, sobald ein Kind einen Teil beantwortet hat (versuch.aufgabe_id, 1 Verweis): Freigabe-Rücknahme und Entwurfs-Rücknahme, nichts geschrieben')
+        pg.sql("delete from schule.versuch where client_id = 'c-k7-test';")
+        # Freigabe-Abbrüche
+        pg.datei('expedition_k7_freigabe_ruecknahme.sql')
+        pg.sql("update schule.einheit set status = 'geprueft' where id = 305;")
+        pg.datei('expedition_k7_freigabe_einspielen.sql', erwartet_fehler='keine freigegebene Einheit')
+        pg.sql("update schule.einheit set status = 'freigegeben' where id = 305;")
+        pg.datei('expedition_k7_pflasterplatz_ruecknahme.sql')
+        pg.datei('expedition_k7_freigabe_einspielen.sql', erwartet_fehler='Expedition fehlt')
+        pg.datei('expedition_k7_pflasterplatz_einspielen.sql')
+        ok('Freigabe bricht ab: Bezugs-Einheit nicht mehr freigegeben; Expedition fehlt (Einspielen vergessen)')
+
+        # 7. Durchspielen: Testkind löst alle Teile richtig / mit Fehler
+        pg.datei('expedition_k7_freigabe_einspielen.sql')
+        def loese(l, key, plan):
+            """plan: Liste (teil, [(richtig, anlauf), ...]); ruft je Versuch expedition_buchen wie die App-Funktion nach dem Speichern."""
+            for teil, versuche in plan:
+                a = pg.q(f"select a.id from schule.aufgabe a join schule.expedition x on x.id = a.expedition_id where x.schluessel = '{key}' and a.teil = '{teil}'")
+                for i, (ri, an) in enumerate(versuche):
+                    pg.sql(f"insert into schule.versuch (lernender_id, aufgabe_id, client_id, richtig, anlauf) values ({l}, {a}, 'k7-{l}-{key}-{teil}-{i}', {str(ri).lower()}, {an});"
+                           f"select schule.expedition_buchen({l}, {a}, {str(ri).lower()}, 0::int2, {an}::int2, now());")
+        def sterne(l, key):
+            return pg.q(f"select coalesce(string_agg(menge::text, ','), '') from schule.sterne s join schule.expedition x on s.bezug = 'expedition:' || x.id where s.lernender_id = {l} and s.grund = 'expedition' and x.schluessel = '{key}'")
+        for k in DREI:
+            teile = [t['k'] for t in P.lade(k)['teile']]
+            loese(3, k, [(t, [(True, 1)]) for t in teile[:-1]])
+            assert sterne(3, k) == '', 'Sterne vor dem letzten Teil'
+            assert pg.q(f"select schule.expedition_zustand(3, x) from schule.expedition x where schluessel = '{k}'") == 'begonnen'
+            loese(3, k, [(teile[-1], [(True, 1)])])
+            assert sterne(3, k) == '300', (k, sterne(3, k))
+            assert pg.q(f"select schule.expedition_zustand(3, x) from schule.expedition x where schluessel = '{k}'") == 'geschafft'
+            # Fehler: zweites Testkind, Teil b erst falsch (1. Anlauf), dann richtig (2. Anlauf)
+            plan = [(t, [(True, 1)]) for t in teile]
+            plan[1] = (teile[1], [(False, 1), (True, 2)])
+            loese(4, k, plan)
+            assert sterne(4, k) == '200', (k, sterne(4, k))
+            # nochmal buchen: genau einmal
+            a = pg.q(f"select a.id from schule.aufgabe a join schule.expedition x on x.id = a.expedition_id where x.schluessel = '{k}' and a.teil = '{teile[-1]}'")
+            pg.sql(f"select schule.expedition_buchen(4, {a}, true, 0::int2, 1::int2, now());")
+            assert sterne(4, k) == '200'
+        ok('Durchspielen je Expedition: Testkind löst alle Teile richtig im 1. Anlauf -> genau 1 Sternbuchung zu 300 (fehlerfrei), erst nach dem letzten Teil, Zustand begonnen -> geschafft; '
+           'zweites Testkind mit einem Fehler im 1. Anlauf von Teil b -> 200; erneutes Buchen schreibt keine zweite Zeile (je 3 Expeditionen, 6 Läufe)')
+        n = pg.q("select count(*) from schule.sterne where grund = 'expedition'")
+        assert n == '6', n
+        # Rücknahme bricht bei Sternen ab
+        o = pg.datei('expedition_k7_freigabe_ruecknahme.sql', erwartet_fehler='versuch.aufgabe_id')
+        ok('Nach dem Durchspielen bricht jede Rücknahme ab (Versuche und Sterne hängen dran)')
+        print(f'\nOK ({ZAEHLER["faelle"]} Prüfpunkte, lokaler Nachbau PostgreSQL {pg.q("show server_version")})')
+        return 0
+    finally:
+        pg.ende()
+
+
+if __name__ == '__main__':
+    sys.exit(main())

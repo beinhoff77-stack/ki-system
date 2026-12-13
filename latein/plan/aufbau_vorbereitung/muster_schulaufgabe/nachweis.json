@@ -1,0 +1,1216 @@
+{
+ "hinweis": "VORSCHLAG/Muster. Alle Zahlen per Skript bau/pruefe.py (python3 -I) aus bestand/lemmata.json berechnet. Fehlerwertung und Notenschluessel nicht amtlich belegt.",
+ "zahlen": {
+  "teil_a": {
+   "woerter": 60,
+   "saetze": 8,
+   "woerter_je_satz": [
+    9,
+    6,
+    4,
+    9,
+    10,
+    8,
+    6,
+    8
+   ],
+   "laengster_satz": 10,
+   "mittel_woerter_je_satz": 7.5,
+   "vokabelangaben": 1,
+   "eigennamen_tokens": 9,
+   "verschiedene_lemmata": 32,
+   "hoechste_lektion": 10,
+   "lemmata_je_einfuehrungslektion": {
+    "1": 5,
+    "2": 4,
+    "3": 4,
+    "4": 2,
+    "5": 5,
+    "6": 2,
+    "7": 2,
+    "8": 1,
+    "9": 6,
+    "10": 1
+   }
+  },
+  "teil_b": {
+   "woerter": 27,
+   "saetze": 4,
+   "aufgaben": 7,
+   "be": 12,
+   "hoechste_lektion": 10,
+   "sprache_be": 4,
+   "text_be": 4,
+   "kultur_be": 4,
+   "latein_schreiben_aufgaben": 0,
+   "kurzantworten": 1
+  },
+  "pruefung": {
+   "fehler_nachweis": [],
+   "fehler_pass2": [],
+   "pass2_fand_waehrend_bau": 1
+  }
+ },
+ "pass2_beschreibung": "2. Durchgang maschinell: (a) Textform = Stamm + Endung (je Token), (b) Subjekt-Prädikat-Kongruenz, (c) Präposition/Verb -> Kasus der Ergänzung laut 1. Durchgang. Beim Bau fand der 2. Durchgang einen Fehler im 1. Durchgang (Längezeichen: Infinitiv spectā-re), behoben.",
+ "text_a": [
+  "Mārcus et Quīntus cum senātōre in theātrō fābulam spectant.",
+  "Subitō Quīntus in turbā fūrem videt.",
+  "Is pecūniam senātōris abdit.",
+  "Quīntus clāmat: „Mārce, ego fūrem comprehendō, tū senātōrem vocā!“",
+  "Mārcus senātōrem vocat, sed senātor nōn audit; nam spectāre cupit.",
+  "Mox Quīntus per turbam currit et fūrem comprehendit.",
+  "Fūr nōn iam resistit et timet.",
+  "Quīntus pecūniam senātōrī dat; senātor Quīntum honōre afficit."
+ ],
+ "text_b": [
+  "Servī in theātrō fābulam agunt.",
+  "Populus rīdet et clāmat: „Bene agitis!“",
+  "Dominus autem servīs praemium dat.",
+  "Servī gaudent; nam nōn sōlum fābulam agunt, sed etiam lībertātem petunt."
+ ],
+ "wortnachweis_teil_a": [
+  {
+   "satz": 1,
+   "form": "Mārcus",
+   "bestimmung": "Nom. Sg. m, Subjekt",
+   "lemma": "(Eigenname)",
+   "lektion": null,
+   "status": "Eigenname, Person aus Lektionen 1-10 (Marcus, Quintus in lesetexte.json)"
+  },
+  {
+   "satz": 1,
+   "form": "et",
+   "bestimmung": "Konjunktion",
+   "lemma": "et",
+   "lektion": 1,
+   "band": 1,
+   "wort_id": "W-B1-L01-09",
+   "buch": "et = und; auch",
+   "status": "bekannt"
+  },
+  {
+   "satz": 1,
+   "form": "Quīntus",
+   "bestimmung": "Nom. Sg. m, Subjekt",
+   "lemma": "(Eigenname)",
+   "lektion": null,
+   "status": "Eigenname, Person aus Lektionen 1-10 (Marcus, Quintus in lesetexte.json)"
+  },
+  {
+   "satz": 1,
+   "form": "cum",
+   "bestimmung": "Praep. + Abl.",
+   "lemma": "cum",
+   "lektion": 9,
+   "band": 1,
+   "wort_id": "W-B1-L09-15",
+   "buch": "cum (m. Abl.) = (zusammen) mit",
+   "status": "bekannt"
+  },
+  {
+   "satz": 1,
+   "form": "senātōre",
+   "bestimmung": "Abl. Sg. m (kons. Dekl.)",
+   "lemma": "senātor",
+   "lektion": 5,
+   "band": 1,
+   "wort_id": "W-B1-L05-08",
+   "buch": "senātor m = der Senator",
+   "status": "bekannt"
+  },
+  {
+   "satz": 1,
+   "form": "in",
+   "bestimmung": "Praep. + Abl. (wo?)",
+   "lemma": "in",
+   "lektion": 9,
+   "band": 1,
+   "wort_id": "W-B1-L09-17",
+   "buch": "in = (m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (wo?)",
+   "status": "bekannt"
+  },
+  {
+   "satz": 1,
+   "form": "theātrō",
+   "bestimmung": "Abl. Sg. n (o-Dekl.)",
+   "lemma": "theātrum",
+   "lektion": 5,
+   "band": 1,
+   "wort_id": "W-B1-L05-01",
+   "buch": "theātrum n = das Theater",
+   "status": "bekannt"
+  },
+  {
+   "satz": 1,
+   "form": "fābulam",
+   "bestimmung": "Akk. Sg. f (a-Dekl.)",
+   "lemma": "fābula",
+   "lektion": 3,
+   "band": 1,
+   "wort_id": "W-B1-L03-06",
+   "buch": "fābula f = die Geschichte, die Erzählung; das Theaterstück",
+   "status": "bekannt"
+  },
+  {
+   "satz": 1,
+   "form": "spectant",
+   "bestimmung": "3. Pl. Präs. Akt. (a-Konj.)",
+   "lemma": "spectāre",
+   "lektion": 3,
+   "band": 1,
+   "wort_id": "W-B1-L03-13",
+   "buch": "spectāre = (an)schauen, betrachten",
+   "status": "bekannt"
+  },
+  {
+   "satz": 2,
+   "form": "Subitō",
+   "bestimmung": "Adverb",
+   "lemma": "subitō",
+   "lektion": 2,
+   "band": 1,
+   "wort_id": "W-B1-L02-20",
+   "buch": "subitō = plötzlich",
+   "status": "bekannt"
+  },
+  {
+   "satz": 2,
+   "form": "Quīntus",
+   "bestimmung": "Nom. Sg. m, Subjekt",
+   "lemma": "(Eigenname)",
+   "lektion": null,
+   "status": "Eigenname, Person aus Lektionen 1-10 (Marcus, Quintus in lesetexte.json)"
+  },
+  {
+   "satz": 2,
+   "form": "in",
+   "bestimmung": "Praep. + Abl. (wo?)",
+   "lemma": "in",
+   "lektion": 9,
+   "band": 1,
+   "wort_id": "W-B1-L09-17",
+   "buch": "in = (m. Akk.) in; auf; nach; gegen (wohin?); (m. Abl.) in, an, auf, bei (wo?)",
+   "status": "bekannt"
+  },
+  {
+   "satz": 2,
+   "form": "turbā",
+   "bestimmung": "Abl. Sg. f (a-Dekl.)",
+   "lemma": "turba",
+   "lektion": 5,
+   "band": 1,
+   "wort_id": "W-B1-L05-16",
+   "buch": "turba f = die (Menschen-)Menge; das Durcheinander, das Gedränge",
+   "status": "bekannt"
+  },
+  {
+   "satz": 2,
+   "form": "fūrem",
+   "bestimmung": "Akk. Sg. m (kons. Dekl.)",
+   "lemma": "fūr",
+   "lektion": 5,
+   "band": 1,
+   "wort_id": "W-B1-L05-10",
+   "buch": "fūr m/f = der Dieb / die Diebin",
+   "status": "bekannt"
+  },
+  {
+   "satz": 2,
+   "form": "videt",
+   "bestimmung": "3. Sg. Präs. Akt. (e-Konj.)",
+   "lemma": "vidēre",
+   "lektion": 5,
+   "band": 1,
+   "wort_id": "W-B1-L05-02",
+   "buch": "vidēre, videō = sehen",
+   "status": "bekannt"
+  },
+  {
+   "satz": 3,
+   "form": "Is",
+   "bestimmung": "Nom. Sg. m (Pronomen is, ea, id), als Personalpronomen 'er'",
+   "lemma": "is",
+   "lektion": 10,
+   "band": 1,
+   "wort_id": "W-B1-L10-17",
+   "buch": "is, ea, id = dieser; der(jenige); er",
+   "status": "bekannt"
+  },
+  {
+   "satz": 3,
+   "form": "pecūniam",
+   "bestimmung": "Akk. Sg. f (a-Dekl.)",
+   "lemma": "pecūnia",
+   "lektion": 9,
+   "band": 1,
+   "wort_id": "W-B1-L09-27",
+   "buch": "pecūnia, -ae f = das Geld",
+   "status": "bekannt"
+  },
+  {
+   "satz": 3,
+   "form": "senātōris",
+   "bestimmung": "Gen. Sg. m (kons. Dekl.)",
+   "lemma": "senātor",
+   "lektion": 5,
+   "band": 1,
+   "wort_id": "W-B1-L05-08",
+   "buch": "senātor m = der Senator",
+   "status": "bekannt"
+  },
+  {
+   "satz": 3,
+   "form": "abdit",
+   "bestimmung": "3. Sg. Präs. Akt. (kons. Konj.)",
+   "lemma": "abdere",
+   "lektion": 9,
+   "band": 1,
+   "wort_id": "W-B1-L09-22",
+   "buch": "abdere, abdō = verstecken, verbergen",
+   "status": "bekannt"
+  },
+  {
+   "satz": 4,
+   "form": "Quīntus",
+   "bestimmung": "Nom. Sg. m, Subjekt",
+   "lemma": "(Eigenname)",
+   "lektion": null,
+   "status": "Eigenname, Person aus Lektionen 1-10 (Marcus, Quintus in lesetexte.json)"
+  },
+  {
+   "satz": 4,
+   "form": "clāmat",
+   "bestimmung": "3. Sg. Präs. Akt. (a-Konj.)",
+   "lemma": "clāmāre",
+   "lektion": 1,
+   "band": 1,
+   "wort_id": "W-B1-L01-16",
+   "buch": "clāmāre = (laut) rufen, schreien",
+   "status": "bekannt"
+  },
+  {
+   "satz": 4,
+   "form": "Mārce",
+   "bestimmung": "Vok. Sg. m (-us -> -e)",
+   "lemma": "(Eigenname)",
+   "lektion": null,
+   "status": "Eigenname, Person aus Lektionen 1-10 (Marcus, Quintus in lesetexte.json)"
+  },
+  {
+   "satz": 4,
+   "form": "ego",
+   "bestimmung": "Personalpronomen 1. Sg. Nom.",
+   "lemma": "ego",
+   "lektion": 3,
+   "band": 1,
+   "wort_id": "W-B1-L03-12",
+   "buch": "ego = ich",
+   "status": "bekannt"
+  },
+  {
+   "satz": 4,
+   "form": "fūrem",
+   "bestimmung": "Akk. Sg. m",
+   "lemma": "fūr",
+   "lektion": 5,
+   "band": 1,
+   "wort_id": "W-B1-L05-10",
+   "buch": "fūr m/f = der Dieb / die Diebin",
+   "status": "bekannt"
+  },
+  {
+   "satz": 4,
+   "form": "comprehendō",
+   "bestimmung": "1. Sg. Präs. Akt. (kons. Konj.)",
+   "lemma": "comprehendere",
+   "lektion": 7,
+   "band": 1,
+   "wort_id": "W-B1-L07-22",
+   "buch": "comprehendere, comprehendō = ergreifen, festnehmen; erfassen",
+   "status": "bekannt"
+  },
+  {
+   "satz": 4,
+   "form": "tū",
+   "bestimmung": "Personalpronomen 2. Sg. Nom.",
+   "lemma": "tū",
+   "lektion": 3,
+   "band": 1,
+   "wort_id": "W-B1-L03-09",
+   "buch": "tū = du",
+   "status": "bekannt"
+  },
+  {
+   "satz": 4,
+   "form": "senātōrem",
+   "bestimmung": "Akk. Sg. m",
+   "lemma": "senātor",
+   "lektion": 5,
+   "band": 1,
+   "wort_id": "W-B1-L05-08",
+   "buch": "senātor m = der Senator",
+   "status": "bekannt"
+  },
+  {
+   "satz": 4,
+   "form": "vocā",
+   "bestimmung": "Imperativ Sg. (a-Konj.)",
+   "lemma": "vocāre",
+   "lektion": 2,
+   "band": 1,
+   "wort_id": "W-B1-L02-06",
+   "buch": "vocāre = rufen",
+   "status": "bekannt"
+  },
+  {
+   "satz": 5,
+   "form": "Mārcus",
+   "bestimmung": "Nom. Sg. m, Subjekt",
+   "lemma": "(Eigenname)",
+   "lektion": null,
+   "status": "Eigenname, Person aus Lektionen 1-10 (Marcus, Quintus in lesetexte.json)"
+  },
+  {
+   "satz": 5,
+   "form": "senātōrem",
+   "bestimmung": "Akk. Sg. m",
+   "lemma": "senātor",
+   "lektion": 5,
+   "band": 1,
+   "wort_id": "W-B1-L05-08",
+   "buch": "senātor m = der Senator",
+   "status": "bekannt"
+  },
+  {
+   "satz": 5,
+   "form": "vocat",
+   "bestimmung": "3. Sg. Präs. Akt. (a-Konj.)",
+   "lemma": "vocāre",
+   "lektion": 2,
+   "band": 1,
+   "wort_id": "W-B1-L02-06",
+   "buch": "vocāre = rufen",
+   "status": "bekannt"
+  },
+  {
+   "satz": 5,
+   "form": "sed",
+   "bestimmung": "Konjunktion",
+   "lemma": "sed",
+   "lektion": 1,
+   "band": 1,
+   "wort_id": "W-B1-L01-25",
+   "buch": "sed = aber; sondern",
+   "status": "bekannt"
+  },
+  {
+   "satz": 5,
+   "form": "senātor",
+   "bestimmung": "Nom. Sg. m, Subjekt",
+   "lemma": "senātor",
+   "lektion": 5,
+   "band": 1,
+   "wort_id": "W-B1-L05-08",
+   "buch": "senātor m = der Senator",
+   "status": "bekannt"
+  },
+  {
+   "satz": 5,
+   "form": "nōn",
+   "bestimmung": "Negation",
+   "lemma": "nōn",
+   "lektion": 1,
+   "band": 1,
+   "wort_id": "W-B1-L01-12",
+   "buch": "nōn = nicht",
+   "status": "bekannt"
+  },
+  {
+   "satz": 5,
+   "form": "audit",
+   "bestimmung": "3. Sg. Präs. Akt. (i-Konj.)",
+   "lemma": "audīre",
+   "lektion": 2,
+   "band": 1,
+   "wort_id": "W-B1-L02-15",
+   "buch": "audīre = hören, anhören",
+   "status": "bekannt"
+  },
+  {
+   "satz": 5,
+   "form": "nam",
+   "bestimmung": "Konjunktion",
+   "lemma": "nam",
+   "lektion": 1,
+   "band": 1,
+   "wort_id": "W-B1-L01-20",
+   "buch": "nam = denn, nämlich",
+   "status": "bekannt"
+  },
+  {
+   "satz": 5,
+   "form": "spectāre",
+   "bestimmung": "Infinitiv Präs. Akt.",
+   "lemma": "spectāre",
+   "lektion": 3,
+   "band": 1,
+   "wort_id": "W-B1-L03-13",
+   "buch": "spectāre = (an)schauen, betrachten",
+   "status": "bekannt"
+  },
+  {
+   "satz": 5,
+   "form": "cupit",
+   "bestimmung": "3. Sg. Präs. Akt. (kons. Konj. mit i-Erw.)",
+   "lemma": "cupere",
+   "lektion": 4,
+   "band": 1,
+   "wort_id": "W-B1-L04-17",
+   "buch": "cupere, cupiō (m. Inf.) = wünschen (zu tun), (haben) wollen, begehren",
+   "status": "bekannt"
+  },
+  {
+   "satz": 6,
+   "form": "Mox",
+   "bestimmung": "Adverb (Angabe)",
+   "lemma": "mox",
+   "lektion": null,
+   "status": "UNBEKANNT -> Vokabelangabe: bald, kurz darauf"
+  },
+  {
+   "satz": 6,
+   "form": "Quīntus",
+   "bestimmung": "Nom. Sg. m, Subjekt",
+   "lemma": "(Eigenname)",
+   "lektion": null,
+   "status": "Eigenname, Person aus Lektionen 1-10 (Marcus, Quintus in lesetexte.json)"
+  },
+  {
+   "satz": 6,
+   "form": "per",
+   "bestimmung": "Praep. + Akk.",
+   "lemma": "per",
+   "lektion": 9,
+   "band": 1,
+   "wort_id": "W-B1-L09-11",
+   "buch": "per (m. Akk.) = durch (… hindurch)",
+   "status": "bekannt"
+  },
+  {
+   "satz": 6,
+   "form": "turbam",
+   "bestimmung": "Akk. Sg. f",
+   "lemma": "turba",
+   "lektion": 5,
+   "band": 1,
+   "wort_id": "W-B1-L05-16",
+   "buch": "turba f = die (Menschen-)Menge; das Durcheinander, das Gedränge",
+   "status": "bekannt"
+  },
+  {
+   "satz": 6,
+   "form": "currit",
+   "bestimmung": "3. Sg. Präs. Akt. (kons. Konj.)",
+   "lemma": "currere",
+   "lektion": 9,
+   "band": 1,
+   "wort_id": "W-B1-L09-05",
+   "buch": "currere, currō = laufen, rennen",
+   "status": "bekannt"
+  },
+  {
+   "satz": 6,
+   "form": "et",
+   "bestimmung": "Konjunktion",
+   "lemma": "et",
+   "lektion": 1,
+   "band": 1,
+   "wort_id": "W-B1-L01-09",
+   "buch": "et = und; auch",
+   "status": "bekannt"
+  },
+  {
+   "satz": 6,
+   "form": "fūrem",
+   "bestimmung": "Akk. Sg. m",
+   "lemma": "fūr",
+   "lektion": 5,
+   "band": 1,
+   "wort_id": "W-B1-L05-10",
+   "buch": "fūr m/f = der Dieb / die Diebin",
+   "status": "bekannt"
+  },
+  {
+   "satz": 6,
+   "form": "comprehendit",
+   "bestimmung": "3. Sg. Präs. Akt.",
+   "lemma": "comprehendere",
+   "lektion": 7,
+   "band": 1,
+   "wort_id": "W-B1-L07-22",
+   "buch": "comprehendere, comprehendō = ergreifen, festnehmen; erfassen",
+   "status": "bekannt"
+  },
+  {
+   "satz": 7,
+   "form": "Fūr",
+   "bestimmung": "Nom. Sg. m, Subjekt",
+   "lemma": "fūr",
+   "lektion": 5,
+   "band": 1,
+   "wort_id": "W-B1-L05-10",
+   "buch": "fūr m/f = der Dieb / die Diebin",
+   "status": "bekannt"
+  },
+  {
+   "satz": 7,
+   "form": "nōn",
+   "bestimmung": "Negation",
+   "lemma": "nōn",
+   "lektion": 1,
+   "band": 1,
+   "wort_id": "W-B1-L01-12",
+   "buch": "nōn = nicht",
+   "status": "bekannt"
+  },
+  {
+   "satz": 7,
+   "form": "iam",
+   "bestimmung": "Adverb",
+   "lemma": "iam",
+   "lektion": 2,
+   "band": 1,
+   "wort_id": "W-B1-L02-19",
+   "buch": "iam = schon, bereits",
+   "status": "bekannt"
+  },
+  {
+   "satz": 7,
+   "form": "resistit",
+   "bestimmung": "3. Sg. Präs. Akt. (kons. Konj.)",
+   "lemma": "resistere",
+   "lektion": 6,
+   "band": 1,
+   "wort_id": "W-B1-L06-23",
+   "buch": "resistere, resistō = sich widersetzen, Widerstand leisten",
+   "status": "bekannt"
+  },
+  {
+   "satz": 7,
+   "form": "et",
+   "bestimmung": "Konjunktion",
+   "lemma": "et",
+   "lektion": 1,
+   "band": 1,
+   "wort_id": "W-B1-L01-09",
+   "buch": "et = und; auch",
+   "status": "bekannt"
+  },
+  {
+   "satz": 7,
+   "form": "timet",
+   "bestimmung": "3. Sg. Präs. Akt. (e-Konj.)",
+   "lemma": "timēre",
+   "lektion": 4,
+   "band": 1,
+   "wort_id": "W-B1-L04-10",
+   "buch": "timēre = fürchten, sich fürchten; Angst haben",
+   "status": "bekannt"
+  },
+  {
+   "satz": 8,
+   "form": "Quīntus",
+   "bestimmung": "Nom. Sg. m, Subjekt",
+   "lemma": "(Eigenname)",
+   "lektion": null,
+   "status": "Eigenname, Person aus Lektionen 1-10 (Marcus, Quintus in lesetexte.json)"
+  },
+  {
+   "satz": 8,
+   "form": "pecūniam",
+   "bestimmung": "Akk. Sg. f",
+   "lemma": "pecūnia",
+   "lektion": 9,
+   "band": 1,
+   "wort_id": "W-B1-L09-27",
+   "buch": "pecūnia, -ae f = das Geld",
+   "status": "bekannt"
+  },
+  {
+   "satz": 8,
+   "form": "senātōrī",
+   "bestimmung": "Dat. Sg. m (kons. Dekl.)",
+   "lemma": "senātor",
+   "lektion": 5,
+   "band": 1,
+   "wort_id": "W-B1-L05-08",
+   "buch": "senātor m = der Senator",
+   "status": "bekannt"
+  },
+  {
+   "satz": 8,
+   "form": "dat",
+   "bestimmung": "3. Sg. Präs. Akt.",
+   "lemma": "dare",
+   "lektion": 6,
+   "band": 1,
+   "wort_id": "W-B1-L06-08",
+   "buch": "dare, dō = geben",
+   "status": "bekannt"
+  },
+  {
+   "satz": 8,
+   "form": "senātor",
+   "bestimmung": "Nom. Sg. m, Subjekt",
+   "lemma": "senātor",
+   "lektion": 5,
+   "band": 1,
+   "wort_id": "W-B1-L05-08",
+   "buch": "senātor m = der Senator",
+   "status": "bekannt"
+  },
+  {
+   "satz": 8,
+   "form": "Quīntum",
+   "bestimmung": "Akk. Sg. m",
+   "lemma": "(Eigenname)",
+   "lektion": null,
+   "status": "Eigenname, Person aus Lektionen 1-10 (Marcus, Quintus in lesetexte.json)"
+  },
+  {
+   "satz": 8,
+   "form": "honōre",
+   "bestimmung": "Abl. Sg. m (kons. Dekl.)",
+   "lemma": "honor",
+   "lektion": 7,
+   "band": 1,
+   "wort_id": "W-B1-L07-04",
+   "buch": "honor m = die Ehre; das Ehrenamt",
+   "status": "bekannt"
+  },
+  {
+   "satz": 8,
+   "form": "afficit",
+   "bestimmung": "3. Sg. Präs. Akt. (kons. Konj. mit i-Erw.)",
+   "lemma": "afficere",
+   "lektion": 8,
+   "band": 1,
+   "wort_id": "W-B1-L08-13",
+   "buch": "afficere, afficiō (m. Abl.) = versehen (mit)",
+   "status": "bekannt"
+  }
+ ],
+ "wortnachweis_teil_b": [
+  {
+   "form": "Servī",
+   "lemma": "servus",
+   "lektion": 1,
+   "bestimmung": "Nom. Pl. m, Subjekt",
+   "status": "bekannt"
+  },
+  {
+   "form": "in",
+   "lemma": "in",
+   "lektion": 9,
+   "bestimmung": "Praep. + Abl.",
+   "status": "bekannt"
+  },
+  {
+   "form": "theātrō",
+   "lemma": "theātrum",
+   "lektion": 5,
+   "bestimmung": "Abl. Sg. n",
+   "status": "bekannt"
+  },
+  {
+   "form": "fābulam",
+   "lemma": "fābula",
+   "lektion": 3,
+   "bestimmung": "Akk. Sg. f",
+   "status": "bekannt"
+  },
+  {
+   "form": "agunt",
+   "lemma": "agere",
+   "lektion": 6,
+   "bestimmung": "3. Pl. Präs.",
+   "status": "bekannt"
+  },
+  {
+   "form": "Populus",
+   "lemma": "populus",
+   "lektion": 8,
+   "bestimmung": "Nom. Sg. m, Subjekt",
+   "status": "bekannt"
+  },
+  {
+   "form": "rīdet",
+   "lemma": "rīdēre",
+   "lektion": 2,
+   "bestimmung": "3. Sg.",
+   "status": "bekannt"
+  },
+  {
+   "form": "et",
+   "lemma": "et",
+   "lektion": 1,
+   "bestimmung": "",
+   "status": "bekannt"
+  },
+  {
+   "form": "clāmat",
+   "lemma": "clāmāre",
+   "lektion": 1,
+   "bestimmung": "3. Sg.",
+   "status": "bekannt"
+  },
+  {
+   "form": "Bene",
+   "lemma": "bene",
+   "lektion": 3,
+   "bestimmung": "Adverb",
+   "status": "bekannt"
+  },
+  {
+   "form": "agitis",
+   "lemma": "agere",
+   "lektion": 6,
+   "bestimmung": "2. Pl. Präs.",
+   "status": "bekannt"
+  },
+  {
+   "form": "Dominus",
+   "lemma": "dominus",
+   "lektion": 1,
+   "bestimmung": "Nom. Sg. m, Subjekt",
+   "status": "bekannt"
+  },
+  {
+   "form": "autem",
+   "lemma": "autem",
+   "lektion": 3,
+   "bestimmung": "Konj., nachgestellt",
+   "status": "bekannt"
+  },
+  {
+   "form": "servīs",
+   "lemma": "servus",
+   "lektion": 1,
+   "bestimmung": "Dat. Pl. m (Dativobjekt)",
+   "status": "bekannt"
+  },
+  {
+   "form": "praemium",
+   "lemma": "praemium",
+   "lektion": 7,
+   "bestimmung": "Akk. Sg. n (Akkusativobjekt)",
+   "status": "bekannt"
+  },
+  {
+   "form": "dat",
+   "lemma": "dare",
+   "lektion": 6,
+   "bestimmung": "3. Sg.",
+   "status": "bekannt"
+  },
+  {
+   "form": "Servī",
+   "lemma": "servus",
+   "lektion": 1,
+   "bestimmung": "Nom. Pl. m, Subjekt",
+   "status": "bekannt"
+  },
+  {
+   "form": "gaudent",
+   "lemma": "gaudēre",
+   "lektion": 1,
+   "bestimmung": "3. Pl.",
+   "status": "bekannt"
+  },
+  {
+   "form": "nam",
+   "lemma": "nam",
+   "lektion": 1,
+   "bestimmung": "",
+   "status": "bekannt"
+  },
+  {
+   "form": "nōn",
+   "lemma": "nōn",
+   "lektion": 1,
+   "bestimmung": "",
+   "status": "bekannt"
+  },
+  {
+   "form": "sōlum",
+   "lemma": "sōlum",
+   "lektion": 8,
+   "bestimmung": "Adverb (nōn sōlum ... sed etiam)",
+   "status": "bekannt"
+  },
+  {
+   "form": "fābulam",
+   "lemma": "fābula",
+   "lektion": 3,
+   "bestimmung": "Akk. Sg. f",
+   "status": "bekannt"
+  },
+  {
+   "form": "agunt",
+   "lemma": "agere",
+   "lektion": 6,
+   "bestimmung": "3. Pl. Präs.",
+   "status": "bekannt"
+  },
+  {
+   "form": "sed",
+   "lemma": "sed",
+   "lektion": 1,
+   "bestimmung": "",
+   "status": "bekannt"
+  },
+  {
+   "form": "etiam",
+   "lemma": "etiam",
+   "lektion": 1,
+   "bestimmung": "",
+   "status": "bekannt"
+  },
+  {
+   "form": "lībertātem",
+   "lemma": "lībertās",
+   "lektion": 10,
+   "bestimmung": "Akk. Sg. f (kons. Dekl.)",
+   "status": "bekannt"
+  },
+  {
+   "form": "petunt",
+   "lemma": "petere",
+   "lektion": 7,
+   "bestimmung": "3. Pl. Präs.",
+   "status": "bekannt"
+  }
+ ],
+ "satzanalysen": [
+  {
+   "satz": 1,
+   "text": "Mārcus et Quīntus cum senātōre in theātrō fābulam spectant.",
+   "uebersetzung": "Marcus und Quintus sehen sich mit einem Senator im Theater ein Theaterstück an.",
+   "analyse": {
+    "art": "Aussagesatz, 1 Hauptsatz",
+    "subjekt": "Mārcus et Quīntus (2 Nominative -> Prädikat Plural)",
+    "praedikat": "spectant (3. Pl. Präs.)",
+    "akkusativobjekt": "fābulam",
+    "adverbiale": [
+     "cum senātōre (Abl. mit cum, Begleitung)",
+     "in theātrō (Abl. mit in, wo?)"
+    ]
+   },
+   "stolpersteine": [
+    "in + Abl. = wo?",
+    "cum + Abl."
+   ],
+   "lernziele": [
+    "L9 G1 S/G2 S Präpositionen",
+    "L8 G1 Ablativ",
+    "L3 G2 Akkusativ"
+   ]
+  },
+  {
+   "satz": 2,
+   "text": "Subitō Quīntus in turbā fūrem videt.",
+   "uebersetzung": "Plötzlich sieht Quintus in der Menge einen Dieb.",
+   "analyse": {
+    "art": "Aussagesatz",
+    "subjekt": "Quīntus",
+    "praedikat": "videt (3. Sg.)",
+    "akkusativobjekt": "fūrem (kons. Dekl.)",
+    "adverbiale": [
+     "Subitō (Adverb)",
+     "in turbā (Abl., wo?)"
+    ]
+   },
+   "stolpersteine": [
+    "fūrem = Akk. Sg. kons. Deklination (L5)"
+   ],
+   "lernziele": [
+    "L5 G1 kons. Dekl.",
+    "L9 G2 in"
+   ]
+  },
+  {
+   "satz": 3,
+   "text": "Is pecūniam senātōris abdit.",
+   "uebersetzung": "Dieser versteckt das Geld des Senators.",
+   "analyse": {
+    "art": "Aussagesatz",
+    "subjekt": "Is (Personalpronomen 3. Pers., 'er' = der Dieb aus Satz 2)",
+    "praedikat": "abdit (3. Sg.)",
+    "akkusativobjekt": "pecūniam",
+    "attribut": "senātōris (Genitiv zu pecūniam)"
+   },
+   "stolpersteine": [
+    "Genitiv als Attribut",
+    "is = er/dieser mit Bezug auf fūrem (Satz 2); leichte Mehrdeutigkeit moeglich (Hinweis fuer Pruefer)"
+   ],
+   "lernziele": [
+    "L10 G2 S is, ea, id (Verwendung 2)",
+    "L7 G1 S Genitiv als Attribut"
+   ]
+  },
+  {
+   "satz": 4,
+   "text": "Quīntus clāmat: „Mārce, ego fūrem comprehendō, tū senātōrem vocā!“",
+   "uebersetzung": "Quintus ruft: „Marcus, ich ergreife den Dieb, du ruf den Senator!“",
+   "analyse": {
+    "art": "Einleitungssatz + wörtliche Rede aus 2 Hauptsätzen",
+    "einleitung": "Quīntus clāmat (Subjekt Quīntus, Prädikat clāmat)",
+    "anrede": "Mārce (Vokativ)",
+    "rede_1": "ego (Subjekt) fūrem (Akk.-Obj.) comprehendō (1. Sg.)",
+    "rede_2": "tū (Subjekt, betont) senātōrem (Akk.-Obj.) vocā (Imperativ Sg.)"
+   },
+   "stolpersteine": [
+    "Vokativ -e",
+    "Imperativ vocā",
+    "ego/tū betont"
+   ],
+   "lernziele": [
+    "L2 G1 F Vokativ",
+    "L2 G2 F Imperativ",
+    "L10 G1 F Personalpronomen"
+   ]
+  },
+  {
+   "satz": 5,
+   "text": "Mārcus senātōrem vocat, sed senātor nōn audit; nam spectāre cupit.",
+   "uebersetzung": "Marcus ruft den Senator, aber der Senator hört nicht (zu); denn er will zuschauen.",
+   "analyse": {
+    "art": "3 Hauptsätze (Semikolon; sed; nam)",
+    "teil_1": "Mārcus (S) senātōrem (Akk.-Obj.) vocat",
+    "teil_2": "sed senātor (S) nōn audit (Negation)",
+    "teil_3": "nam (Begründung) [senātor] spectāre (Infinitiv als Objekt) cupit (3. Sg.)"
+   },
+   "stolpersteine": [
+    "cupere + Infinitiv",
+    "Subjektwechsel in Teil 2, Subjekt von Teil 3 nicht neu genannt"
+   ],
+   "lernziele": [
+    "L4 G2 F cupere + Inf.",
+    "L3 enim/nam"
+   ]
+  },
+  {
+   "satz": 6,
+   "text": "Mox Quīntus per turbam currit et fūrem comprehendit.",
+   "uebersetzung": "Bald läuft Quintus durch die Menge und ergreift den Dieb.",
+   "analyse": {
+    "art": "Aussagesatz mit 2 Prädikaten",
+    "subjekt": "Quīntus",
+    "praedikate": [
+     "currit",
+     "comprehendit"
+    ],
+    "adverbiale": [
+     "Mox (Angabe)",
+     "per turbam (Akk. mit per)"
+    ],
+    "akkusativobjekt": "fūrem (zu comprehendit)"
+   },
+   "stolpersteine": [
+    "per + Akk."
+   ],
+   "lernziele": [
+    "L9 G1 S per + Akk.",
+    "L7 comprehendere"
+   ]
+  },
+  {
+   "satz": 7,
+   "text": "Fūr nōn iam resistit et timet.",
+   "uebersetzung": "Der Dieb leistet keinen Widerstand mehr und fürchtet sich.",
+   "analyse": {
+    "art": "Aussagesatz mit 2 Prädikaten",
+    "subjekt": "Fūr",
+    "praedikate": [
+     "resistit",
+     "timet"
+    ],
+    "adverbiale": [
+     "nōn iam (nicht mehr)"
+    ]
+   },
+   "stolpersteine": [
+    "nōn iam = nicht mehr (Wendung L5)",
+    "resistere absolut"
+   ],
+   "lernziele": [
+    "L5 nōn iam",
+    "L6 resistere"
+   ]
+  },
+  {
+   "satz": 8,
+   "text": "Quīntus pecūniam senātōrī dat; senātor Quīntum honōre afficit.",
+   "uebersetzung": "Quintus gibt dem Senator das Geld; der Senator erweist Quintus Ehre.",
+   "analyse": {
+    "art": "2 Hauptsätze (Semikolon)",
+    "teil_1": "Quīntus (S) pecūniam (Akk.-Obj.) senātōrī (Dativ-Obj.) dat",
+    "teil_2": "senātor (S) Quīntum (Akk.-Obj.) honōre (Abl. des Mittels) afficit"
+   },
+   "stolpersteine": [
+    "Dativobjekt vs. Akkusativobjekt",
+    "honōre afficere (Wendung L8)"
+   ],
+   "lernziele": [
+    "L6 G1 S Dativ als Objekt",
+    "L8 G1/G2 Ablativ, afficere"
+   ]
+  }
+ ],
+ "teil_b_aufgaben": [
+  {
+   "nr": 1,
+   "thema": "Textverständnis",
+   "format": "ankreuzen_mehrfach",
+   "be": 2,
+   "optionen": {
+    "A": "Die Sklaven führen ein Theaterstück auf.",
+    "B": "Das Publikum verlässt enttäuscht das Theater.",
+    "C": "Der Herr gibt den Sklaven eine Belohnung.",
+    "D": "Die Sklaven sind traurig, weil sie kein Geld haben.",
+    "E": "Der Herr schimpft mit den Zuschauern."
+   },
+   "loesung": [
+    "A",
+    "C"
+   ],
+   "wertung": "je richtiges Kreuz +1, je falsches -1, min. 0, max. 2"
+  },
+  {
+   "nr": "2a",
+   "thema": "Belegen",
+   "format": "textstelle_markieren",
+   "be": 1,
+   "aussage": "Die Zuschauer reagieren laut.",
+   "loesung": "clāmat",
+   "regel": "Markierung enthält 'clāmat'; sonst nur 'Populus' erlaubt"
+  },
+  {
+   "nr": "2b",
+   "thema": "Belegen",
+   "format": "textstelle_markieren",
+   "be": 1,
+   "aussage": "Die Sklaven wünschen sich die Freiheit.",
+   "loesung": "lībertātem petunt",
+   "regel": "Markierung enthält 'lībertātem' und 'petunt'; zusätzlich 'sed etiam' erlaubt"
+  },
+  {
+   "nr": 3,
+   "thema": "Satzglieder",
+   "format": "zuordnen",
+   "be": 2,
+   "paare": {
+    "Dominus": "Subjekt",
+    "servīs": "Dativobjekt",
+    "praemium": "Akkusativobjekt",
+    "dat": "Prädikat"
+   },
+   "optionen": [
+    "Subjekt",
+    "Prädikat",
+    "Akkusativobjekt",
+    "Dativobjekt",
+    "Adverbiale"
+   ],
+   "wertung": "4 richtig=2, 3 richtig=1, sonst 0"
+  },
+  {
+   "nr": 4,
+   "thema": "Form bestimmen",
+   "format": "ankreuzen_eins",
+   "be": 1,
+   "form": "agitis",
+   "optionen": [
+    "2. Pers. Sg. Präs.",
+    "3. Pers. Pl. Präs.",
+    "2. Pers. Pl. Präs.",
+    "2. Pers. Pl. Imperativ"
+   ],
+   "loesung": "2. Pers. Pl. Präs."
+  },
+  {
+   "nr": 5,
+   "thema": "Fremdwort",
+   "format": "ankreuzen_eins",
+   "be": 1,
+   "fremdwort": "populär",
+   "optionen": [
+    "dominus",
+    "populus",
+    "praemium",
+    "fābula"
+   ],
+   "loesung": "populus"
+  },
+  {
+   "nr": "6a",
+   "thema": "Kultur",
+   "format": "richtig_falsch",
+   "be": 1,
+   "aussage": "Die Schauspieler trugen im römischen Theater häufig Masken.",
+   "loesung": true
+  },
+  {
+   "nr": "6b",
+   "thema": "Kultur",
+   "format": "richtig_falsch",
+   "be": 1,
+   "aussage": "Das Kolosseum war ein Theater, in dem vor allem Komödien aufgeführt wurden.",
+   "loesung": false
+  },
+  {
+   "nr": "6c",
+   "thema": "Kultur",
+   "format": "richtig_falsch",
+   "be": 1,
+   "aussage": "In Rom gab es keine staatlichen Schulen; die Eltern bezahlten private Lehrer.",
+   "loesung": true
+  },
+  {
+   "nr": 7,
+   "thema": "Kultur",
+   "format": "kurzantwort (einzige freie Antwort)",
+   "be": 1,
+   "frage": "Wie nennt man einen freigelassenen Sklaven?",
+   "akzeptiert": [
+    "libertus",
+    "lībertus",
+    "libertī",
+    "lībertī",
+    "freigelassener",
+    "freigelassene",
+    "freigelassen",
+    "freigelassene sklaven"
+   ],
+   "nicht_akzeptiert": [
+    "sklave",
+    "freier",
+    "bürger"
+   ]
+  }
+ ],
+ "vergleich_lj1": {
+  "muster": "Spanne lj1.md (9 Arbeiten mit Wortzahl 45-83, Mittel ca. 70; Saetze ca. 6-20; laengster Satz ca. 5-17; Vokabelangaben 0-7, Mittel ca. 4)",
+  "dieser_entwurf": {
+   "woerter": 60,
+   "saetze": 8,
+   "laengster_satz": 10,
+   "angaben": 1
+  }
+ },
+ "notenschluessel": {
+  "teil_a": "Sprung 2,5: 1: 0-2,0; 2: 2,5-4,5; 3: 5,0-7,0; 4: 7,5-9,5; 5: 10,0-12,0; 6: ab 12,5",
+  "teil_b": "1: 12-11; 2: 10-9; 3: 8-7; 4: 6-5; 5: 4-3; 6: 2-0",
+  "gesamt": "(3*A + B)/4, bei x,5 bessere Note"
+ }
+}

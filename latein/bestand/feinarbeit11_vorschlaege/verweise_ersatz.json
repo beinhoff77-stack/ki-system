@@ -1,0 +1,955 @@
+[
+ {
+  "id": "G-B1-L01-G3Fa",
+  "ort": "regel",
+  "satz_alt": "Bei sedēre ist das ē des Stammes vor -t und -nt kurz: sedet, sedent (in den Tabellen als sede-t und sede-nt).",
+  "satz_neu": "Bei sedēre ist das ē des Stammes vor -t und -nt kurz: sedet, sedent (in den Formen als sede-t und sede-nt geschrieben).",
+  "art": "tabelle_zu_formen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L03-G2S",
+  "ort": "regel",
+  "satz_alt": "Merke: Nicht die Stellung im Satz, sondern die Endung verrät dir den Kasus (L3 Ü7).",
+  "satz_neu": "Merke: Nicht die Stellung im Satz, sondern die Endung verrät dir den Kasus.",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L05-G1F",
+  "ort": "regel",
+  "satz_alt": "Bei der konsonantischen Deklination gilt dasselbe Bauprinzip wie bei a- und o-Deklination (L1 G2 F): Ein Basisteil, hier Stamm genannt, bekommt eine Endung (mercātōr- + -em = Akk. Sg.).",
+  "satz_neu": "Bei der konsonantischen Deklination gilt dasselbe Bauprinzip wie bei a- und o-Deklination: Ein Basisteil, hier Stamm genannt, bekommt eine Endung (mercātōr- + -em = Akk. Sg.).",
+  "art": "schrittverweis",
+  "verweist_auf": [
+   "G-B1-L01-G2F"
+  ],
+  "hinweis": "wie bei a- und o-Deklination bleibt im Satz"
+ },
+ {
+  "id": "G-B1-L05-G1F",
+  "ort": "regel",
+  "satz_alt": "Vorsicht bei mercātōr-ēs: Die Form ist doppeldeutig, denn sie steht für Wer?-Fall (Nom. Pl.) oder Wen?-Fall (Akk. Pl.), beide „die Händler“; den Kasus liefert der Zusammenhang (L3 G2 F).",
+  "satz_neu": "Vorsicht bei mercātōr-ēs: Die Form ist doppeldeutig, denn sie steht für Wer?-Fall (Nom. Pl.) oder Wen?-Fall (Akk. Pl.), beide „die Händler“; den Kasus liefert der Zusammenhang.",
+  "art": "schrittverweis",
+  "verweist_auf": [
+   "G-B1-L03-G2F"
+  ],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L05-G2F",
+  "ort": "regel",
+  "satz_alt": "„seid!“ im Plural (L5 Üb7b).",
+  "satz_neu": "„seid!“ im Plural.",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L06-G1S",
+  "ort": "regel",
+  "satz_alt": "Da lateinische Sätze die Wörter freier anordnen als deutsche, kommt es auf die Endungen an (L6 Ü4).",
+  "satz_neu": "Da lateinische Sätze die Wörter freier anordnen als deutsche, kommt es auf die Endungen an.",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L06-G1S",
+  "ort": "regel",
+  "satz_alt": "Zum Übersetzen empfiehlt sich diese Reihenfolge: erst das Prädikat bestimmen und übersetzen, danach das Subjekt (S.193 oben).",
+  "satz_neu": "Zum Übersetzen empfiehlt sich diese Reihenfolge: erst das Prädikat bestimmen und übersetzen, danach das Subjekt.",
+  "art": "seite_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L06-G2F",
+  "ort": "regel",
+  "satz_alt": "Man konjugiert es, indem man die Formen von esse (L5 G2 F) an pot- anfügt: pot-es – „du kannst“.",
+  "satz_neu": "Man konjugiert es, indem man die Formen von esse an pot- anfügt: pot-es – „du kannst“.",
+  "art": "schrittverweis",
+  "verweist_auf": [
+   "G-B1-L05-G2F"
+  ],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L08-G2S",
+  "ort": "regel",
+  "satz_alt": "Der zweite Geschafft!-Kasten (S.199) zählt alle sechs Kasus des Lateinischen auf: Nominativ („Wer/Was?“), Genitiv („Wessen?“), Dativ („Wem?“), Akkusativ („Wen/Was?“), Ablativ („Womit/Wodurch/Wovon?“), Vokativ (Anrede).",
+  "satz_neu": "Die sechs Kasus des Lateinischen im Überblick: Nominativ („Wer/Was?“), Genitiv („Wessen?“), Dativ („Wem?“), Akkusativ („Wen/Was?“), Ablativ („Womit/Wodurch/Wovon?“), Vokativ (Anrede).",
+  "art": "kasten_ersetzt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld \"Die sechs Kasus (Geschafft!)\" ist gefüllt"
+ },
+ {
+  "id": "G-B1-L09-G1S",
+  "ort": "regel",
+  "satz_alt": "Im Deutschen kann dabei ein anderer Kasus vorkommen: post templum (Akkusativ) ↔ „hinter dem Tempel“ (Dativ) (L9 Üb1).",
+  "satz_neu": "Im Deutschen kann dabei ein anderer Kasus vorkommen: post templum (Akkusativ) ↔ „hinter dem Tempel“ (Dativ).",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L10-G1F",
+  "ort": "regel",
+  "satz_alt": "Der Genitiv ist sehr selten und steht deshalb nicht in der Tabelle.",
+  "satz_neu": "Der Genitiv ist sehr selten und steht deshalb nicht in den Formen.",
+  "art": "tabelle_zu_formen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L10-G2S",
+  "ort": "regel",
+  "satz_alt": "Drei Fälle (L10 Ü6): ea serva ergibt „diese Sklavin“, cum eā „mit ihr“ und serva eius „seine/ihre Sklavin“.",
+  "satz_neu": "Drei Beispiele: ea serva ergibt „diese Sklavin“, cum eā „mit ihr“ und serva eius „seine/ihre Sklavin“.",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": "Beispiele stehen im Satz selbst"
+ },
+ {
+  "id": "G-B1-L11-G1F",
+  "ort": "regel",
+  "satz_alt": "Gehören beide Wörter zu verschiedenen Deklinationen, bleiben die Endungen trotz KNG-Kongruenz verschieden (gladiātōr-ēs bon-ī; L11 Ü2, Ü3).",
+  "satz_neu": "Gehören beide Wörter zu verschiedenen Deklinationen, bleiben die Endungen trotz KNG-Kongruenz verschieden (gladiātōr-ēs bon-ī).",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L11-G1F",
+  "ort": "regel",
+  "satz_alt": "Bei manchen Adjektiven schiebt sich eine Präposition gern zwischen Adjektiv und Bezugswort: māgnō cum gaudiō – „mit großer Freude“ (L11 Ü4c).",
+  "satz_neu": "Bei manchen Adjektiven schiebt sich eine Präposition gern zwischen Adjektiv und Bezugswort: māgnō cum gaudiō – „mit großer Freude“.",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L11-G1S",
+  "ort": "regel",
+  "satz_alt": "Genau wie ein Substantiv (L5 G2 S Geschafft!) kann ein Adjektiv Attribut oder Prädikatsnomen sein.",
+  "satz_neu": "Genau wie ein Substantiv kann ein Adjektiv Attribut oder Prädikatsnomen sein.",
+  "art": "schrittverweis",
+  "verweist_auf": [
+   "G-B1-L05-G2S"
+  ],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L11-G+F",
+  "ort": "regel",
+  "satz_alt": "Ein Adjektiv kann auch die Rolle eines Substantivs übernehmen; das heißt Substantivierung des Adjektivs (L11 Üb5).",
+  "satz_neu": "Ein Adjektiv kann auch die Rolle eines Substantivs übernehmen; das heißt Substantivierung des Adjektivs.",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": "Beispiel fehlt (Regeltext ohne Beispiel; Buchbeispiele nennen nur bonum, bonī, bona ohne Übersetzung; Formen-Feld \"Substantivierung\" ist gefüllt)"
+ },
+ {
+  "id": "G-B1-L12-G1F",
+  "ort": "regel",
+  "satz_alt": "Merke: Steht das Relativpronomen im Ablativ, behandelst du es beim Übersetzen wie ein Substantiv im Ablativ (L8 G1 F, G2 S); mögliche Wiedergaben sind „mit dem“, „durch den“ oder „von dem“, und der Zusammenhang zeigt, welche passt.",
+  "satz_neu": "Merke: Steht das Relativpronomen im Ablativ, behandelst du es beim Übersetzen wie ein Substantiv im Ablativ; mögliche Wiedergaben sind „mit dem“, „durch den“ oder „von dem“, und der Zusammenhang zeigt, welche passt.",
+  "art": "schrittverweis",
+  "verweist_auf": [
+   "G-B1-L08-G1F",
+   "G-B1-L08-G2S"
+  ],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L12-G2F",
+  "ort": "regel",
+  "satz_alt": "Achtung, mehrdeutig (L12 Ü7): quae ist Nominativ im Femininum (Singular und Plural) und im Neutrum Plural Nominativ oder Akkusativ.",
+  "satz_neu": "Achtung, mehrdeutig: quae ist Nominativ im Femininum (Singular und Plural) und im Neutrum Plural Nominativ oder Akkusativ.",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L12-G+S",
+  "ort": "regel",
+  "satz_alt": "Adjektive und Pronomina stehen im Lateinischen auch im Neutrum Plural als Substantiv (siehe L11 G+ F): Videō ea.",
+  "satz_neu": "Adjektive und Pronomina stehen im Lateinischen auch im Neutrum Plural als Substantiv: Videō ea.",
+  "art": "schrittverweis",
+  "verweist_auf": [
+   "G-B1-L11-G+F"
+  ],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L12-G+S",
+  "ort": "regel",
+  "satz_alt": "Häufig folgt ein Relativsatz: multa, quae bedeutet „vieles, was“ oder „viele Dinge, die“, ea, quae „das, was“ (L12 Ü7).",
+  "satz_neu": "Häufig folgt ein Relativsatz: multa, quae bedeutet „vieles, was“ oder „viele Dinge, die“, ea, quae „das, was“.",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L14-G1F",
+  "ort": "regel",
+  "satz_alt": "Darum beugt man beide ähnlich wie velle (siehe Tabellen).",
+  "satz_neu": "Darum beugt man beide ähnlich wie velle (siehe Formen).",
+  "art": "tabelle_zu_formen",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld ist gefüllt"
+ },
+ {
+  "id": "G-B1-L14-G2S",
+  "ort": "regel",
+  "satz_alt": "Mit einem Infinitiv verbunden verneint er den Befehl, es entsteht ein Verbot (L14 Ü5).",
+  "satz_neu": "Mit einem Infinitiv verbunden verneint er den Befehl, es entsteht ein Verbot.",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L15-G1F",
+  "ort": "regel",
+  "satz_alt": "Zusätzlich zum v- und u-Perfekt (L13 G1 F, G2 F) gibt es vier weitere Arten der Perfektbildung; die Personalendungen bleiben immer dieselben.",
+  "satz_neu": "Zusätzlich zum v- und u-Perfekt gibt es vier weitere Arten der Perfektbildung; die Personalendungen bleiben immer dieselben.",
+  "art": "schrittverweis",
+  "verweist_auf": [
+   "G-B1-L13-G1F",
+   "G-B1-L13-G2F"
+  ],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L16-G1F",
+  "ort": "regel",
+  "satz_alt": "Das Perfekt als Vergangenheitsform kennst du bereits (siehe L13 und L15, jeweils G1 und G2).",
+  "satz_neu": "Das Perfekt als Vergangenheitsform kennst du bereits.",
+  "art": "schrittverweis",
+  "verweist_auf": [
+   "G-B1-L13-G1F",
+   "G-B1-L13-G2F",
+   "G-B1-L15-G1F",
+   "G-B1-L15-G2F"
+  ],
+  "hinweis": "vom Muster \"L<Zahl> G\" zunächst nicht erfasst (Form \"L13 und L15, jeweils G1 und G2\")"
+ },
+ {
+  "id": "G-B1-L16-G1S",
+  "ort": "regel",
+  "satz_alt": "Geschieht währenddessen etwas Einmaliges (Punktuelles), steht dafür im Lateinischen das Perfekt, das man meist ebenfalls mit dem Präteritum übersetzt (L16 Ü7b).",
+  "satz_neu": "Geschieht währenddessen etwas Einmaliges (Punktuelles), steht dafür im Lateinischen das Perfekt, das man meist ebenfalls mit dem Präteritum übersetzt.",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L18-G1F",
+  "ort": "regel",
+  "satz_alt": "Lateinisch wird -isse an den Perfektstamm gehängt (zu den Perfektstämmen siehe L15 G1 F, G2 F; L14 G2 F; L13 G1 F, G2 F): vocāv-isse, vēn-isse.",
+  "satz_neu": "Lateinisch wird -isse an den Perfektstamm gehängt (den Perfektstamm kennst du aus den bisherigen Perfektbildungen): vocāv-isse, vēn-isse.",
+  "art": "schrittverweis",
+  "verweist_auf": [
+   "G-B1-L15-G1F",
+   "G-B1-L15-G2F",
+   "G-B1-L14-G2F",
+   "G-B1-L13-G1F",
+   "G-B1-L13-G2F"
+  ],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L18-G1S",
+  "ort": "regel",
+  "satz_alt": "Geschafft! (S.219): Du kennst nun zwei Infinitive (L18 Ü4).",
+  "satz_neu": "Geschafft!: Du kennst nun zwei Infinitive.",
+  "art": "seite_gestrichen+uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L19-G2F",
+  "ort": "regel",
+  "satz_alt": "Anschließend zeigt eine Tabelle die Zahlen 1 bis 12 als Ziffer, Kardinal- und Ordinalzahl.",
+  "satz_neu": "Die Formen zeigen die Zahlen 1 bis 12 als Ziffer, Kardinal- und Ordinalzahl.",
+  "art": "tabelle_zu_formen",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld \"Zahlen 1–12\" ist gefüllt"
+ },
+ {
+  "id": "G-B1-L20-G2S",
+  "ort": "regel",
+  "satz_alt": "Fehlt dieser Rückbezug (nicht-reflexiv), nimmst du die passende Form von is, ea, id (L10 G2 S; S.225).",
+  "satz_neu": "Fehlt dieser Rückbezug (nicht-reflexiv), nimmst du die passende Form von is, ea, id.",
+  "art": "schrittverweis",
+  "verweist_auf": [
+   "G-B1-L10-G2S"
+  ],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L20-G3S",
+  "ort": "regel",
+  "satz_alt": "Auch im AcI (L17 G1 S) wird unterschieden, ob ein Pronomen der 3. Person als Subjekt reflexiv ist oder nicht (L20 Ü6, 7).",
+  "satz_neu": "Auch im AcI wird unterschieden, ob ein Pronomen der 3. Person als Subjekt reflexiv ist oder nicht.",
+  "art": "schrittverweis+uebung_gestrichen",
+  "verweist_auf": [
+   "G-B1-L17-G1S"
+  ],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L21-G2F",
+  "ort": "regel",
+  "satz_alt": "Mehrdeutig sind eo, is, ii (im Buch ohne Längenzeichen gedruckt): Sie können von īre kommen oder vom Demonstrativpronomen is, ea, id (L21 Ü3).",
+  "satz_neu": "Mehrdeutig sind eo, is, ii (ohne Längenzeichen geschrieben): Sie können von īre kommen oder vom Demonstrativpronomen is, ea, id.",
+  "art": "buchverweis+uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": "Zweifelsfall: \"im Buch\" ist kein Auftragsmuster; sinngleiche Umformulierung vorgeschlagen; Beispiel fehlt"
+ },
+ {
+  "id": "G-B1-L22-G1S",
+  "ort": "regel",
+  "satz_alt": "Das Plusquamperfekt zeigt Vorzeitigkeit in der Vergangenheit an: Eine vergangene Handlung liegt noch weiter zurück als ein anderes vergangenes Geschehen (L22 Ü3).",
+  "satz_neu": "Das Plusquamperfekt zeigt Vorzeitigkeit in der Vergangenheit an: Eine vergangene Handlung liegt noch weiter zurück als ein anderes vergangenes Geschehen.",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B1-L23-G1F",
+  "ort": "regel",
+  "satz_alt": "Als Bild: Ein einzelnes a-Kamel führt viele e-Kamele an (audi-a-m, audi-ē-s).",
+  "satz_neu": "Als Bild: Ein einzelnes a-Kamel führt viele e-Kamele an (audi-a-m, audi-ē-s).",
+  "art": "falsch_treffer",
+  "verweist_auf": [],
+  "hinweis": "\"Als Bild\" beschreibt ein Merkbild (a-Kamel), kein Buchverweis; unverändert"
+ },
+ {
+  "id": "G-B1-L23-G1F",
+  "ort": "teilkarte #1",
+  "satz_alt": "Als Bild: Ein einzelnes a-Kamel führt viele e-Kamele an (audi-a-m, audi-ē-s).",
+  "satz_neu": "Als Bild: Ein einzelnes a-Kamel führt viele e-Kamele an (audi-a-m, audi-ē-s).",
+  "art": "falsch_treffer",
+  "verweist_auf": [],
+  "hinweis": "\"Als Bild\" beschreibt ein Merkbild (a-Kamel), kein Buchverweis; unverändert"
+ },
+ {
+  "id": "G-B1-L24-G2F",
+  "ort": "regel",
+  "satz_alt": "Es wird bei allen Perfektarten gleich gebildet (siehe Tabelle) und gilt auch für esse, posse und īre: esse: fuerō, fueris, fuerit, fuerimus, fueritis, fuerint (fuerō bedeutet „ich werde gewesen sein“). posse: potuerō, potueris, potuerit, potuerimus, potueritis, potuerint (potuerō bedeutet „ich werde gekonnt haben“). īre: ierō, ieris, ierit, ierimus, ieritis, ierint (ierō bedeutet „ich werde gegangen sein“).",
+  "satz_neu": "Es wird bei allen Perfektarten gleich gebildet (siehe Formen) und gilt auch für esse, posse und īre: esse: fuerō, fueris, fuerit, fuerimus, fueritis, fuerint (fuerō bedeutet „ich werde gewesen sein“). posse: potuerō, potueris, potuerit, potuerimus, potueritis, potuerint (potuerō bedeutet „ich werde gekonnt haben“). īre: ierō, ieris, ierit, ierimus, ieritis, ierint (ierō bedeutet „ich werde gegangen sein“).",
+  "art": "tabelle_zu_formen",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld ist gefüllt"
+ },
+ {
+  "id": "G-B2-L27-G1F",
+  "ort": "regel",
+  "satz_alt": "Die Tabellen stehen unter Formen.",
+  "satz_neu": "Siehe Formen.",
+  "art": "tabelle_zu_formen",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld ist gefüllt"
+ },
+ {
+  "id": "G-B2-L28-G1F",
+  "ort": "regel",
+  "satz_alt": "Die Tabellen stehen unter Formen.",
+  "satz_neu": "Siehe Formen.",
+  "art": "tabelle_zu_formen",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld ist gefüllt"
+ },
+ {
+  "id": "G-B2-L30-G2F",
+  "ort": "regel",
+  "satz_alt": "Die Beispieltabellen stehen unter Formen.",
+  "satz_neu": "Beispiele siehe Formen.",
+  "art": "tabelle_zu_formen",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld ist gefüllt"
+ },
+ {
+  "id": "G-B2-L33-G1F",
+  "ort": "regel",
+  "satz_alt": "Merke an dominī vocantēs „rufende Herren“: lateinisch zeigt -nt- das PPA an, deutsch ist „-nd-“ das Zeichen des Partizips I. Die Tabellen stehen unter Formen.",
+  "satz_neu": "Merke an dominī vocantēs „rufende Herren“: lateinisch zeigt -nt- das PPA an, deutsch ist „-nd-“ das Zeichen des Partizips I. Siehe Formen.",
+  "art": "tabelle_zu_formen",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld ist gefüllt"
+ },
+ {
+  "id": "G-B2-L40-G1F",
+  "ort": "regel",
+  "satz_alt": "Die Tabellen stehen unter Formen.",
+  "satz_neu": "Siehe Formen.",
+  "art": "tabelle_zu_formen",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld ist gefüllt"
+ },
+ {
+  "id": "G-B2-L41-G1F",
+  "ort": "regel",
+  "satz_alt": "Die Tabellen stehen unter Formen.",
+  "satz_neu": "Siehe Formen.",
+  "art": "tabelle_zu_formen",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld ist gefüllt"
+ },
+ {
+  "id": "G-B2-L43-WHS",
+  "ort": "regel",
+  "satz_alt": "Die Tabelle unter Formen ordnet jeder Sinnrichtung (temporal, kausal, konzessiv, modal) Subjunktionen, Adverbien und Präpositionen zu.",
+  "satz_neu": "Die Formen ordnen jeder Sinnrichtung (temporal, kausal, konzessiv, modal) Subjunktionen, Adverbien und Präpositionen zu.",
+  "art": "tabelle_zu_formen",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld ist gefüllt"
+ },
+ {
+  "id": "G-B2-L44-GESCHAFFT",
+  "ort": "regel",
+  "satz_alt": "Die Tabelle steht unter Formen.",
+  "satz_neu": "Siehe Formen.",
+  "art": "tabelle_zu_formen",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld ist gefüllt"
+ },
+ {
+  "id": "G-B2-L45-GESCHAFFT",
+  "ort": "regel",
+  "satz_alt": "Die Tabellen stehen unter Formen.",
+  "satz_neu": "Siehe Formen.",
+  "art": "tabelle_zu_formen",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld ist gefüllt"
+ },
+ {
+  "id": "G-B3-L51-G1F",
+  "ort": "regel",
+  "satz_alt": "Randmerksatz: Der Komparativ gehört zur kons. Deklination, der Superlativ zur a-/o-Deklination.",
+  "satz_neu": "Merke: Der Komparativ gehört zur kons. Deklination, der Superlativ zur a-/o-Deklination.",
+  "art": "randhinweis_ersetzt",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B3-L51-G1F",
+  "ort": "teilkarte #3",
+  "satz_alt": "Randmerksatz: Der Komparativ gehört zur kons. Deklination, der Superlativ zur a-/o-Deklination.",
+  "satz_neu": "Merke: Der Komparativ gehört zur kons. Deklination, der Superlativ zur a-/o-Deklination.",
+  "art": "randhinweis_ersetzt",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B3-L52-G1F",
+  "ort": "regel",
+  "satz_alt": "Bei einigen Adjektiven und ihren Adverbien weichen Komparativ und Superlativ von der Regel ab (siehe Tabellen).",
+  "satz_neu": "Bei einigen Adjektiven und ihren Adverbien weichen Komparativ und Superlativ von der Regel ab (siehe Formen).",
+  "art": "tabelle_zu_formen",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld ist gefüllt"
+ },
+ {
+  "id": "G-B3-L52-G1F",
+  "ort": "regel",
+  "satz_alt": "Diese unregelmäßigen Steigerungsformen kannst du auch freier wiedergeben (vgl. L51 G1 S), z. B. plūrima = „sehr viele“ oder optimē = „sehr gut“.",
+  "satz_neu": "Diese unregelmäßigen Steigerungsformen kannst du auch freier wiedergeben, z. B. plūrima = „sehr viele“ oder optimē = „sehr gut“.",
+  "art": "schrittverweis",
+  "verweist_auf": [
+   "G-B3-L51-G1S"
+  ],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B3-L52-G2S",
+  "ort": "regel",
+  "satz_alt": "Geschafft! (S.140): Die Rubrik fasst die Aufgaben des Ablativs zusammen (Mittel, Grund, Trennung, Ort, Ausgangspunkt, Zeit, Vergleich), jeweils ohne oder mit Präposition.",
+  "satz_neu": "Geschafft!: Die Übersicht fasst die Aufgaben des Ablativs zusammen (Mittel, Grund, Trennung, Ort, Ausgangspunkt, Zeit, Vergleich), jeweils ohne oder mit Präposition.",
+  "art": "seite_gestrichen",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld \"Funktionen des Ablativs (Geschafft!)\" ist gefüllt"
+ },
+ {
+  "id": "G-B3-L54-G1S",
+  "ort": "regel",
+  "satz_alt": "Geschafft!: Eine Tabelle stellt alle Infinitive des Lateinischen mit ihren Zeitverhältnissen im AcI zusammen (L54 Ü3).",
+  "satz_neu": "Geschafft!: Die Formen stellen alle Infinitive des Lateinischen mit ihren Zeitverhältnissen im AcI zusammen.",
+  "art": "tabelle_zu_formen+uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld \"Infinitive und Zeitverhältnis im AcI (Geschafft!)\" ist gefüllt"
+ },
+ {
+  "id": "G-B3-L54-G3S",
+  "ort": "regel",
+  "satz_alt": "Vor allem im indirekten Fragesatz kommt das vor (L54 Ü6).",
+  "satz_neu": "Vor allem im indirekten Fragesatz kommt das vor.",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B3-L54-G3S",
+  "ort": "regel",
+  "satz_alt": "Geschafft!: In der Tabelle siehst du, welches Zeitverhältnis der Konjunktiv im Nebensatz gegenüber dem übergeordneten Satz ausdrückt (Zeitfolge – Consecutio temporum).",
+  "satz_neu": "Geschafft!: In den Formen siehst du, welches Zeitverhältnis der Konjunktiv im Nebensatz gegenüber dem übergeordneten Satz ausdrückt (Zeitfolge – Consecutio temporum).",
+  "art": "tabelle_zu_formen",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld \"Consecutio temporum (Geschafft!)\" ist gefüllt"
+ },
+ {
+  "id": "G-B3-L55-G2S",
+  "ort": "regel",
+  "satz_alt": "Frei formulierte Übersetzungen sind auch beim erweiterten Gerundium oft besser (L55 Ü5, Ü6).",
+  "satz_neu": "Frei formulierte Übersetzungen sind auch beim erweiterten Gerundium oft besser.",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B3-L57-G1S",
+  "ort": "regel",
+  "satz_alt": "Er ist dem verneinten Imperativ gleichwertig (Nōlī dubitāre!, Nōlīte dubitāre!) und wird genauso übersetzt (L57 Ü4b).",
+  "satz_neu": "Er ist dem verneinten Imperativ gleichwertig (Nōlī dubitāre!, Nōlīte dubitāre!) und wird genauso übersetzt.",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B3-L57-G1S",
+  "ort": "regel",
+  "satz_alt": "Geschafft! (S.150): Eine Übersicht stellt die Funktionen des Konjunktivs im Hauptsatz zusammen.",
+  "satz_neu": "Geschafft!: Eine Übersicht stellt die Funktionen des Konjunktivs im Hauptsatz zusammen.",
+  "art": "seite_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B3-L57-G2F",
+  "ort": "regel",
+  "satz_alt": "ADJEKTIVISCH: Man setzt ali- vor die Formen des adjektivischen Interrogativpronomens (T3.4), die mit dem Relativpronomen quī übereinstimmen (ali- + -quī).",
+  "satz_neu": "ADJEKTIVISCH: Man setzt ali- vor die Formen des adjektivischen Interrogativpronomens, die mit dem Relativpronomen quī übereinstimmen (ali- + -quī).",
+  "art": "tabellenkennung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": "T3.4 ist eine Tabelle im Buch; Zuordnung zu einem Schritt nicht eindeutig (Interrogativpronomina: G-B2-L47-G1S/G1F), daher kein verweist_auf"
+ },
+ {
+  "id": "G-B3-L57-G2F",
+  "ort": "regel",
+  "satz_alt": "SUBSTANTIVISCH: Hier steht ali- vor dem substantivischen Interrogativpronomen quis (ali- + -quis; T3.5); diese Formen gibt es nur im Singular.",
+  "satz_neu": "SUBSTANTIVISCH: Hier steht ali- vor dem substantivischen Interrogativpronomen quis (ali- + -quis); diese Formen gibt es nur im Singular.",
+  "art": "tabellenkennung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": "T3.5: Zuordnung nicht eindeutig"
+ },
+ {
+  "id": "G-B3-L57-G2F",
+  "ort": "regel",
+  "satz_alt": "Nach sī, nē, nisī und num kann ali- entfallen (L57 Ü7d).",
+  "satz_neu": "Nach sī, nē, nisī und num kann ali- entfallen.",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B3-L59-G1F",
+  "ort": "regel",
+  "satz_alt": "An den Stammformen erkennst du Konjugation und PPP, deshalb lernst du sie mit (L59 Ü3b): loquī, loquor, locūtus sum → kons. Konj.",
+  "satz_neu": "An den Stammformen erkennst du Konjugation und PPP, deshalb lernst du sie mit: loquī, loquor, locūtus sum → kons. Konj.",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B3-L60-G2S",
+  "ort": "regel",
+  "satz_alt": "(Mehr Beispiele stehen auf Seite 156, siehe G2 F.)",
+  "satz_neu": "Beispiel: Quīdam vir sē Chrīstiānum esse cōnfitētur.",
+  "art": "seite_ersetzt",
+  "verweist_auf": [
+   "G-B3-L60-G2F"
+  ],
+  "hinweis": "Beispielsatz aus Buchbeispielen dieses Schritts; vom Muster \"S.<Zahl>\" zunächst nicht erfasst (Form \"Seite 156, siehe G2 F\"); Übersetzung im Bestand nicht vorhanden"
+ },
+ {
+  "id": "G-B3-L60-G2F",
+  "ort": "regel",
+  "satz_alt": "quīdam wird gebildet, indem man an das Relativpronomen (T3.4) die Silbe -dam hängt.",
+  "satz_neu": "quīdam wird gebildet, indem man an das Relativpronomen die Silbe -dam hängt.",
+  "art": "tabellenkennung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": "T3.4 ist eine Tabelle im Buch (Relativpronomen quī, quae, quod); Zuordnung nicht eindeutig"
+ },
+ {
+  "id": "G-B3-L61-G1S",
+  "ort": "regel",
+  "satz_alt": "Meist klingt es besser, freier zu übersetzen („ein sehr tugendhafter Mann“): Aus dem Substantiv wird dann ein Adjektiv („Tugend“ → „tugendhaft“), aus dem Adjektiv ein Adverb („groß“ → „sehr“; L61 Ü5a).",
+  "satz_neu": "Meist klingt es besser, freier zu übersetzen („ein sehr tugendhafter Mann“): Aus dem Substantiv wird dann ein Adjektiv („Tugend“ → „tugendhaft“), aus dem Adjektiv ein Adverb („groß“ → „sehr“).",
+  "art": "uebung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": ""
+ },
+ {
+  "id": "G-B3-L62-WHS",
+  "ort": "regel",
+  "satz_alt": "Die Tabelle zeigt für jeden Kasus ein Beispiel mit Übersetzung.",
+  "satz_neu": "Die Formen zeigen für jeden Kasus ein Beispiel mit Übersetzung.",
+  "art": "tabelle_zu_formen",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld \"Verwendung des Gerundiums\" ist gefüllt"
+ },
+ {
+  "id": "G-B3-L66-G1F",
+  "ort": "regel",
+  "satz_alt": "Bei quisquis wird das substantivische Interrogativpronomen quis, quid verdoppelt; es wird meist substantivisch gebraucht. quīcumque entsteht, indem -cumque an das Relativpronomen (T3.4) tritt, und steht in der Regel adjektivisch.",
+  "satz_neu": "Bei quisquis wird das substantivische Interrogativpronomen quis, quid verdoppelt; es wird meist substantivisch gebraucht. quīcumque entsteht, indem -cumque an das Relativpronomen tritt, und steht in der Regel adjektivisch.",
+  "art": "tabellenkennung_gestrichen",
+  "verweist_auf": [],
+  "hinweis": "T3.4: Zuordnung nicht eindeutig"
+ },
+ {
+  "id": "G-B1-L13-G2F",
+  "ort": "regel",
+  "satz_alt": "Die Formen von esse und posse siehst du unter Formen.",
+  "satz_neu": "Die Formen von esse und posse siehst du unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (2 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B1-L13-G2F",
+  "ort": "teilkarte #3",
+  "satz_alt": "Die Formen von esse und posse siehst du unter Formen.",
+  "satz_neu": "Die Formen von esse und posse siehst du unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (2 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L26-G1F",
+  "ort": "regel",
+  "satz_alt": "Alle Formen stehen unter Formen.",
+  "satz_neu": "Alle Formen stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L28-G2F",
+  "ort": "regel",
+  "satz_alt": "Die Formen stehen unter Formen.",
+  "satz_neu": "Die Formen stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (2 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L28-G+S",
+  "ort": "regel",
+  "satz_alt": "Siehe auch Formen.",
+  "satz_neu": "Siehe auch Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (2 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L29-G2F",
+  "ort": "regel",
+  "satz_alt": "Alle Bausteine stehen unter Formen.",
+  "satz_neu": "Alle Bausteine stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (3 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L29-G2F",
+  "ort": "teilkarte #4",
+  "satz_alt": "Alle Bausteine stehen unter Formen.",
+  "satz_neu": "Alle Bausteine stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (3 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L31-G2F",
+  "ort": "regel",
+  "satz_alt": "Alle Formen stehen unter Formen.",
+  "satz_neu": "Alle Formen stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (2 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L34-G2S",
+  "ort": "regel",
+  "satz_alt": "Weitere Beispiele stehen unter Formen.",
+  "satz_neu": "Weitere Beispiele stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L34-G2S",
+  "ort": "teilkarte #3",
+  "satz_alt": "Weitere Beispiele stehen unter Formen.",
+  "satz_neu": "Weitere Beispiele stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L34-GESCHAFFT",
+  "ort": "regel",
+  "satz_alt": "Zu jeder Sinnrichtung passen bestimmte Subjunktionen (für den Adverbialsatz), Adverbien (für die Beiordnung) und Präpositionen (für den Präpositionalausdruck); sie stehen unter Formen.",
+  "satz_neu": "Zu jeder Sinnrichtung passen bestimmte Subjunktionen (für den Adverbialsatz), Adverbien (für die Beiordnung) und Präpositionen (für den Präpositionalausdruck); sie stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L35-WHF",
+  "ort": "regel",
+  "satz_alt": "Die Bausteine stehen unter Formen.",
+  "satz_neu": "Die Bausteine stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (3 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L35-WHF",
+  "ort": "teilkarte #3",
+  "satz_alt": "Die Bausteine stehen unter Formen.",
+  "satz_neu": "Die Bausteine stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (3 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L36-G1F",
+  "ort": "regel",
+  "satz_alt": "Alle Formen stehen unter Formen.",
+  "satz_neu": "Alle Formen stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (6 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L36-G2F",
+  "ort": "regel",
+  "satz_alt": "Alle Formen stehen unter Formen.",
+  "satz_neu": "Alle Formen stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (6 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L36-G2F",
+  "ort": "teilkarte #3",
+  "satz_alt": "Alle Formen stehen unter Formen.",
+  "satz_neu": "Alle Formen stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (6 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L37-G2S",
+  "ort": "regel",
+  "satz_alt": "Die Wendungen stehen unter Formen.",
+  "satz_neu": "Die Wendungen stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L37-GESCHAFFT",
+  "ort": "regel",
+  "satz_alt": "Die Übersicht steht auch unter Formen.",
+  "satz_neu": "Die Übersicht steht auch unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L38-GESCHAFFTa",
+  "ort": "regel",
+  "satz_alt": "Siehe auch Formen.",
+  "satz_neu": "Siehe auch Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L38-GESCHAFFTb",
+  "ort": "regel",
+  "satz_alt": "Siehe auch Formen.",
+  "satz_neu": "Siehe auch Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L39-G2S",
+  "ort": "regel",
+  "satz_alt": "Die Übersicht steht auch unter Formen.",
+  "satz_neu": "Die Übersicht steht auch unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L40-G2S",
+  "ort": "regel",
+  "satz_alt": "Häufige Wendungen stehen unter Formen.",
+  "satz_neu": "Häufige Wendungen stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L41-G2S",
+  "ort": "regel",
+  "satz_alt": "Die Übersicht steht unter Formen.",
+  "satz_neu": "Die Übersicht steht unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (2 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L42-G2S",
+  "ort": "regel",
+  "satz_alt": "Die Listen stehen unter Formen.",
+  "satz_neu": "Die Listen stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (2 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L42-G3S",
+  "ort": "regel",
+  "satz_alt": "Eine Liste wichtiger Verben steht unter Formen.",
+  "satz_neu": "Eine Liste wichtiger Verben steht unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L44-G2S",
+  "ort": "regel",
+  "satz_alt": "Wichtige Wendungen stehen unter Formen.",
+  "satz_neu": "Wichtige Wendungen stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L45-G1F",
+  "ort": "regel",
+  "satz_alt": "Sonderverben: esse und posse sowie velle, nōlle, mālle, īre; ihre Formen stehen unter Formen.",
+  "satz_neu": "Sonderverben: esse und posse sowie velle, nōlle, mālle, īre; ihre Formen stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (8 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L45-G2F",
+  "ort": "regel",
+  "satz_alt": "Alle Formen stehen unter Formen.",
+  "satz_neu": "Alle Formen stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (6 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L45-G2Sb",
+  "ort": "regel",
+  "satz_alt": "Die Übersicht steht unter Formen.",
+  "satz_neu": "Die Übersicht steht unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L46-G1F",
+  "ort": "regel",
+  "satz_alt": "Siehe Formen.",
+  "satz_neu": "Siehe Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (2 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L46-G2S",
+  "ort": "regel",
+  "satz_alt": "Einige lateinische Adjektive verlangen den Genitiv; eine Liste steht unter Formen.",
+  "satz_neu": "Einige lateinische Adjektive verlangen den Genitiv; eine Liste steht unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L47-G1F",
+  "ort": "regel",
+  "satz_alt": "Die Formen stehen unter Formen.",
+  "satz_neu": "Die Formen stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L48-WH1S",
+  "ort": "regel",
+  "satz_alt": "Eine Übersicht steht unter Formen.",
+  "satz_neu": "Eine Übersicht steht unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L48-WH2F",
+  "ort": "regel",
+  "satz_alt": "Die Übersichten stehen unter Formen.",
+  "satz_neu": "Die Übersichten stehen unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (2 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L49-G1F",
+  "ort": "regel",
+  "satz_alt": "Ihre Stammformen und Bedeutungen findest du unter Formen.",
+  "satz_neu": "Ihre Stammformen und Bedeutungen findest du unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (7 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L49-G2F",
+  "ort": "regel",
+  "satz_alt": "Siehe Formen.",
+  "satz_neu": "Siehe Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (2 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L50-WH1F",
+  "ort": "regel",
+  "satz_alt": "Die Übersicht steht unter Formen.",
+  "satz_neu": "Die Übersicht steht unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ },
+ {
+  "id": "G-B2-L50-WH2F",
+  "ort": "regel",
+  "satz_alt": "Die Übersicht steht unter Formen.",
+  "satz_neu": "Die Übersicht steht unter Formen.",
+  "art": "formen_verweis_bleibt",
+  "verweist_auf": [],
+  "hinweis": "Formen-Feld gefüllt (1 Tabellen): Verweis stimmt, bleibt"
+ }
+]

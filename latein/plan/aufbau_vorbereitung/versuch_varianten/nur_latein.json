@@ -1,0 +1,182 @@
+[
+ {
+  "id": "S1-01",
+  "stufe": 1,
+  "latein": "Domina servō vīnum dat.",
+  "worthilfen": []
+ },
+ {
+  "id": "S1-02",
+  "stufe": 1,
+  "latein": "Parentēs līberōs libenter laudant.",
+  "worthilfen": []
+ },
+ {
+  "id": "S1-03",
+  "stufe": 1,
+  "latein": "Cūr senātor in forō nōn adest?",
+  "worthilfen": []
+ },
+ {
+  "id": "S1-04",
+  "stufe": 1,
+  "latein": "Servī cum dominō ad forum properant.",
+  "worthilfen": []
+ },
+ {
+  "id": "S1-05",
+  "stufe": 1,
+  "latein": "Fūr per portam in tabernam currit.",
+  "worthilfen": []
+ },
+ {
+  "id": "S1-06",
+  "stufe": 1,
+  "latein": "Servō in forō dormīre nōn licet.",
+  "worthilfen": []
+ },
+ {
+  "id": "S1-07",
+  "stufe": 1,
+  "latein": "Amīce, venī ad mē et aperī portam!",
+  "worthilfen": []
+ },
+ {
+  "id": "S1-08",
+  "stufe": 1,
+  "latein": "Fīlius senātōris in theātrō cum amīcīs sedet.",
+  "worthilfen": []
+ },
+ {
+  "id": "S1-09",
+  "stufe": 1,
+  "latein": "Nōs tē audīmus, sed vōs tacētis.",
+  "worthilfen": []
+ },
+ {
+  "id": "S1-10",
+  "stufe": 1,
+  "latein": "Eam in vīcō nōndum vidēmus.",
+  "worthilfen": []
+ },
+ {
+  "id": "S2-01",
+  "stufe": 2,
+  "latein": "Ōrātiō cōnsulis ā multīs cīvibus in forō libenter audītur.",
+  "worthilfen": []
+ },
+ {
+  "id": "S2-02",
+  "stufe": 2,
+  "latein": "Nūntius clāmāvit hostēs iam ad portās urbis appropinquāre.",
+  "worthilfen": []
+ },
+ {
+  "id": "S2-03",
+  "stufe": 2,
+  "latein": "Magister putat puerōs fābulam dē bellō nōn intellēxisse.",
+  "worthilfen": []
+ },
+ {
+  "id": "S2-04",
+  "stufe": 2,
+  "latein": "Servus ā dominō vocātus statim ad forum cucurrit.",
+  "worthilfen": []
+ },
+ {
+  "id": "S2-05",
+  "stufe": 2,
+  "latein": "Māter fīlium in lectō dormientem diū spectābat.",
+  "worthilfen": []
+ },
+ {
+  "id": "S2-06",
+  "stufe": 2,
+  "latein": "Urbs ab hostibus oppressa est, sed cīvēs nōn dēspērāvērunt.",
+  "worthilfen": []
+ },
+ {
+  "id": "S2-07",
+  "stufe": 2,
+  "latein": "Dux putābat hanc urbem ā paucīs mīlitibus nōn posse dēfendī.",
+  "worthilfen": []
+ },
+ {
+  "id": "S2-08",
+  "stufe": 2,
+  "latein": "Postquam nūntius dē victōriā nārrāvit, cīvēs laetī ad templum cucurrērunt.",
+  "worthilfen": []
+ },
+ {
+  "id": "S2-09",
+  "stufe": 2,
+  "latein": "Librōs, quōs pater tibi dōnāvit, hodiē legere dēbēs.",
+  "worthilfen": []
+ },
+ {
+  "id": "S2-10",
+  "stufe": 2,
+  "latein": "Sī ad oppidum vēnerīs, amīcōs meōs in forō inveniēs.",
+  "worthilfen": []
+ },
+ {
+  "id": "S3-01",
+  "stufe": 3,
+  "latein": "Hostibus victīs imperātor cum mīlitibus ad urbem rediit, ut praemium ā senātū peteret.",
+  "worthilfen": []
+ },
+ {
+  "id": "S3-02",
+  "stufe": 3,
+  "latein": "Cum cōnsul in forō ōrātiōnem habēret, subitō māgnus clāmor audītus est.",
+  "worthilfen": []
+ },
+ {
+  "id": "S3-03",
+  "stufe": 3,
+  "latein": "Sī nūntius nōn tam sērō ad portās urbis pervēnisset, cīvēs patriam suam servāre potuissent.",
+  "worthilfen": []
+ },
+ {
+  "id": "S3-04",
+  "stufe": 3,
+  "latein": "Magister puerōs rogāvit, quid in libellō scrīptum esset, sed nēmō respondēre audēbat.",
+  "worthilfen": []
+ },
+ {
+  "id": "S3-05",
+  "stufe": 3,
+  "latein": "Iuvenēs lēgendō librōs antīquōs multa dē vītā māiōrum discere possunt.",
+  "worthilfen": []
+ },
+ {
+  "id": "S3-06",
+  "stufe": 3,
+  "latein": "Utinam fīlius meus nunc domī esset, nam eum semper dēsīderō.",
+  "worthilfen": []
+ },
+ {
+  "id": "S3-07",
+  "stufe": 3,
+  "latein": "Senex quīdam, quī multōs annōs in vīcō habitābat, sē ā fīliō relictum esse querēbātur.",
+  "worthilfen": []
+ },
+ {
+  "id": "S3-08",
+  "stufe": 3,
+  "latein": "Cōnsul timēbat, nē hostēs urbem ante lūcem expūgnārent, itaque mīlitēs mūrōs custōdīre iussit.",
+  "worthilfen": []
+ },
+ {
+  "id": "S3-09",
+  "stufe": 3,
+  "latein": "Dux sciēbat hostēs mox ad castra ventūrōs esse, itaque quiēscere nōlēbat.",
+  "worthilfen": []
+ },
+ {
+  "id": "S3-10",
+  "stufe": 3,
+  "latein": "Rēgīnā prō captīvīs ōrante rēx, quamquam īrātus erat, eōs līberāre dēcrēvit.",
+  "worthilfen": []
+ }
+]

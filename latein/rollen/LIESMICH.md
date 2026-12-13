@@ -34,4 +34,4 @@ Regeln fuer alle Helfer
 7. Erst schmal: zwei aufeinander aufbauende Lektionen plus eine Transferaufgabe in einer dritten bis zum Probelauf mit beiden Kindern; dann in die Breite.
 8. Qualitaet messen: je Aufgabenart ein zurueckgehaltener, fachlich bestaetigter Testsatz; Fehlannahmen und Fehlablehnungen getrennt zaehlen; im Probelauf jede neue Vorlage pruefen, danach 10 % Stichprobe je Typ (mindestens 5); jeder bestaetigte Fehler wird ein Dauertest; bei Modell- oder Anweisungswechsel den ganzen Testsatz neu laufen lassen.
 9. Kosten messen: je Paket Tokens, API-Kosten, Wartezeit und Nacharbeit festhalten (eine Woche lang), dann nachsteuern.
-10. ChatGPT kann selbst uebernehmen: Stoffgrenzen als Tests, Pruefskripte, eigene Uebungen und Kurztexte mit Loesungsvarianten, Fehlantworten bauen, Kinderprobelaeufe auswerten. Seine Entwuerfe prueft eine andere Instanz.
+10. ChatGPT bleibt Pruefer und schreibt keine Inhalte (Entscheidung 13.12.: wer schreibt, kann nicht selbst pruefen, und sein Latein-Urteil ist das knappste Gut). Ausnahme nur fuer leicht pruefbare Zuarbeit: Fehlantworten und Stoerbausteine erfinden, Pruefskripte, Auswertung der Kinderprobelaeufe.

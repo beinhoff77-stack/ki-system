@@ -5,18 +5,17 @@
 do $ex$
 declare
   v_probe boolean := true;   -- true = Probelauf: am Ende ALLES zurückrollen
-  k constant text := 'expedition_abstand_lerntage'; r record; fehler text[] := '{}'; v_z text; v_m text; v_n0 int; v_s0 int; v_e text := ''; v_w text; v_y jsonb; v_t text; a0 text[]; a1 text[]; v_rev int; v_ist jsonb; t0 jsonb; t1 jsonb; v_d text;
+  k constant text := 'expedition_abstand_lerntage'; r record; fehler text[] := '{}'; v_z text; v_m text; v_n0 int; v_s0 int; v_e text := ''; v_w text; v_y jsonb; v_t text; a0 text[]; a1 text[]; v_rev int; v_ist jsonb; t0 jsonb; t1 jsonb; v_d text; v_t0 timestamptz; v_lim numeric; v_fp numeric;
   v_soll constant jsonb := '{"schluessel": "expedition_abstand_lerntage", "gruppe": "ueben", "untergruppe": "Expeditionen", "einstellbar": "ja", "stufe": 1, "block": null, "typ": "zahl", "json_typ": null, "min": 0, "max": 40, "schritt": 1, "standard": 15, "aus_wert": null, "hat_aus": false, "risiko": "niedrig", "wirkung_ab": "nächster Lerntag", "bedingungen": [], "info": {"titel": "Neue Expedition frühestens alle … Lerntage", "einheit": "Lerntage", "erklaerung": "Wie viele Lerntage (Tage, an denen das Kind Mathematik geübt hat) mindestens zwischen zwei neuen Expeditionen liegen. Erfüllt ein Kind die Voraussetzungen mehrerer Expeditionen, wird nur eine sichtbar angeboten; die anderen warten als „bald“ und kommen der Reihe nach: zuerst die, die am längsten bereit ist, bei Gleichstand die mit der kleineren Nummer. Gezählt wird ab dem Angebot der letzten Expedition, egal ob sie schon gespielt wurde. 0 = keine Staffelung: alles erscheint, sobald es bereit ist.", "risiko_grund": "ändert nur, wann eine fertig vorbereitete Expedition erscheint; Lernstand, Sterne und Wiederholung bleiben unberührt, schon sichtbare Expeditionen bleiben", "heutiger_wert": 15, "repo_standard": 15, "anmerkung": "Bereich 0 bis 40, Standard 15. 0 schaltet die Staffelung aus. Gezählt wird in Lerntagen des Kindes, nicht in Kalendertagen.", "wirkung_hinweis": "Die Anzeige „bald“ und die Tage bis zur nächsten Expedition gelten sofort. Eine wartende Expedition erscheint bei der nächsten Landung oder beim ersten Üben eines Lerntags. Schon sichtbare Expeditionen werden nie zurückgenommen, auch nicht bei einem größeren Wert.", "bereich_geschaetzt": false}, "schreibbar": true}'::jsonb;   -- Sollinhalt der Katalogzeile (ohne Revision und Zeit)
   v_q constant text := $vq$select array[
     coalesce((select md5(string_agg(to_jsonb(c)::text, '|' order by c.schluessel collate "C")) from schule.regel_katalog c where c.schluessel <> 'expedition_abstand_lerntage'), '-'),
     coalesce((select md5(string_agg(to_jsonb(x)::text, '|' order by x.schluessel collate "C")) from schule.regel x where x.schluessel <> 'expedition_abstand_lerntage'), '-'),
-    coalesce((select md5(string_agg(p.oid::regprocedure::text || p.provolatile::text || p.prosecdef::text || p.proowner::text || coalesce(p.proconfig::text, '') || coalesce(p.proacl::text, '') || p.prolang::text || p.prorettype::text || p.proargtypes::text
-       || md5(p.prosrc), chr(10) order by p.oid::regprocedure::text collate "C")) from pg_proc p where p.pronamespace in ('schule'::regnamespace, 'api'::regnamespace)), '-'),
+    coalesce((select md5(string_agg(md5(p::text), '|' order by p.oid)) from pg_proc p where p.pronamespace in ('schule'::regnamespace, 'api'::regnamespace)), '-'),   -- ganze Zeile in pg_proc (Text, Attribute, Rechte)
     coalesce((select md5(string_agg(md5(x::text), '|' order by x.id)) from schule.regel_protokoll x where x.schluessel <> 'expedition_abstand_lerntage'), '-')]$vq$;
   v_tq constant text := $tq$select coalesce(jsonb_object_agg(t.n, t.h), '{}'::jsonb) from (select c.relname::text n, (xpath('/row/h/text()', query_to_xml(format('select coalesce(md5(string_agg(md5(x::text), ''|'' order by x::text collate "C")), ''-'') h from schule.%I x', c.relname), false, true, '')))[1]::text h
     from pg_class c where c.relnamespace = 'schule'::regnamespace and c.relkind in ('r', 'p') and c.relname not in ('regel', 'regel_katalog', 'regel_protokoll')) t$tq$;
 begin
-  perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
+  perform set_config('lock_timeout', '3s', true); v_t0 := clock_timestamp(); v_lim := extract(epoch from nullif(current_setting('statement_timeout'), '0')::interval) * 1000;   -- Zeitgrenze der SITZUNG (vor dem DO setzen)
   if to_regclass('schule.regel') is null or to_regclass('schule.regel_katalog') is null or to_regclass('schule.regel_protokoll') is null then
     raise exception 'EX-STAFFEL-REGEL ABBRUCH – nichts geändert: Tabellen fehlen'; end if;
   for r in select b.f, b.m, (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure(b.f)) ist from (values
@@ -41,6 +40,8 @@ begin
   v_n0 := (select count(*) from schule.regel_katalog); v_s0 := (select count(*) from schule.regel_katalog where schreibbar);   -- relative Zählung, keine festen Zahlen
   v_rev := (select c.revision from schule.regel_katalog c where c.schluessel = k);
   execute v_q into a0; execute v_tq into t0;
+  v_fp := extract(epoch from clock_timestamp() - v_t0) * 1000;   -- Dauer bis hierher (Vorprüfung + erster Fingerabdruck); der Rest ist etwa gleich lang
+  if v_lim is not null and v_fp * 3 > v_lim * 0.7 then raise exception 'EX-STAFFEL-REGEL ABBRUCH – nichts geändert: Zeitgrenze zu knapp (bis hier % ms, Grenze der Sitzung % ms) – vor dem DO setzen: set statement_timeout = ''120s''', round(v_fp), round(v_lim); end if;
   if v_z = 'A' then
     insert into schule.regel (schluessel, wert, hinweis) values (k, '15'::jsonb, 'EX-STAFFEL: höchstens eine neue Expedition je so viele Lerntage des Kindes (0 = keine Staffelung)');
     insert into schule.regel_katalog select (jsonb_populate_record(null::schule.regel_katalog, v_soll || '{"revision": 0}'::jsonb)).*;
@@ -64,6 +65,7 @@ begin
         and jsonb_typeof(e->'wert') = 'number' and e->>'titel' is not null and e->>'erklaerung' is not null and e->>'risiko_grund' is not null and e->>'wirkung_hinweis' is not null) <> 1
      or v_y->'gruppen'->>'ueben' is null then
     raise exception 'EX-STAFFEL-REGEL ABBRUCH – nichts geändert: Seiten-Lesefunktion oder Wertprüfung nicht wie erwartet%', v_e; end if;
+  v_m := v_m || format(' [Dauer %s ms, davon bis zum ersten Fingerabdruck %s ms, Zeitgrenze %s]', round(extract(epoch from clock_timestamp() - v_t0) * 1000), round(v_fp), coalesce(round(v_lim)::text, 'keine'));
   if v_probe then raise exception 'EX-STAFFEL-REGEL PROBELAUF bestanden – alles zurückgerollt (nichts geändert): %', v_m; end if;
   raise notice 'EX-STAFFEL-REGEL: %', v_m;
 end

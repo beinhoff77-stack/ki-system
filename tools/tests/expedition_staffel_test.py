@@ -130,6 +130,7 @@ def vorlage_bauen():
     psql('postgres', 'drop database if exists ex_vorlage'); psql('postgres', 'create database ex_vorlage')
     psql('ex_vorlage', NB / 'nachbau_schema.sql', datei=True)
     psql('ex_vorlage', NB / 'nachbau_einst_setzen.sql', datei=True)
+    psql('ex_vorlage', NB / 'nachbau_einst_api.sql', datei=True)
     tmp = Path('/tmp/ex_daten.sql'); tmp.write_text(daten_sql(), encoding='utf-8'); psql('ex_vorlage', tmp, datei=True)
     tmp.write_text(HILFEN, encoding='utf-8'); psql('ex_vorlage', tmp, datei=True)
     psql('ex_vorlage', "insert into schule.lernender (id, anzeigename, klasse, zeitzone) select i, 'Test ' || i, 5, 'UTC' from generate_series(11, 19) i")
@@ -301,7 +302,8 @@ def teil2(echt):
     anker = 'get diagnostics v_bf = row_count;'
     ok(ein.count(anker) == 1)
     ALLE = sc(vor, "select string_agg(relname, ',' order by relname) from pg_class where relnamespace = 'schule'::regnamespace and relkind = 'r'").split(',')
-    FUELL = {'regel_anfrage': "insert into schule.regel_anfrage (anfrage_id, daten_md5, antwort) values ('x', 'x', '{}')",
+    FUELL = {'lern_login': "insert into schule.lern_login (id, name, rolle) values (1, 'E', 'eltern')", 'lern_sitzung': "insert into schule.lern_sitzung (token_hash, login_id, laeuft_ab) values ('x', 1, now())",
+             'regel_anfrage': "insert into schule.regel_anfrage (anfrage_id, daten_md5, antwort) values ('x', 'x', '{}')",
              'regel_schreibauftrag': "insert into schule.regel_schreibauftrag (txid, anfrage_id, gruppe_nr, schluessel, wer) values (1, 'x', 1, 'x', 'x')",
              'regel_protokoll': "insert into schule.regel_protokoll (wer, schluessel, art, im_katalog, db_nutzer) values ('x', 'x', 'x', false, 'x')",
              'expedition_angebot': "set session_replication_role = replica; insert into schule.expedition_angebot values (11, 4, now(), null, null)",
@@ -617,23 +619,118 @@ def teil4():
     ok(p.returncode == 0 and a.returncode == 0 and dauer < 1.2, (p.stderr, dauer)); ok(anzahl_angebote(d, 19) <= 2, 'höchstens ein neues Angebot im Fenster'); gleich(anzahl_angebote(d, 19), 2)
 
 
+ENTWURF = ("set session_replication_role = replica; insert into schule.expedition (id, schluessel, titel, voraussetzungen, status) values (106, 'z-106', 'Z106', "
+           "'[{\"thema_id\": 15, \"lernziel\": \"ls_a\"}, {\"thema_id\": 15, \"lernziel\": \"ls_b\"}]', 'entwurf'); insert into schule.aufgabe (id, einheit_id, thema_id, expedition_id, teil) values (5601, 1, 15, 106, 'a'); "
+           "update schule.lernender set ist_test = true where id = 18; set session_replication_role = origin;")
+
+
+def zustaende(d, l):
+    return {e['id']: e['zustand'] for e in json.loads(sc(d, 'select schule.expeditionen_kind(%d)::text' % l))}
+
+
+def teil5():
+    # ---- 1. Entwürfe: Paare, die nur Testkonten sehen (Entwurf mit erfüllten Voraussetzungen, normales Kind: alt „angeboten“, neu NULL)
+    for tk in (11, 18):   # normales Konto / Testkonto
+        # a) Installation, wenn der bereite Entwurf schon da ist
+        d = szenario('ex_w1', mit_pakete=False); psql(d, ENTWURF); psql(d, "select t.lerne(%d); select t.lande(%d, 'ls_a'); select t.lande(%d, 'ls_b')" % (tk, tk, tk))
+        gleich(sc(d, "select schule.expedition_zustand(%d, x)" % tk + " from schule.expedition x where id = 106"), 'angeboten', 'alte Funktion: Entwurf für normales Konto „angeboten“ (kein Statusfilter)')
+        paket(d, 'regel'); paket(d, 'funktionen')   # darf nicht an der Sichtbarkeits-Prüfung scheitern
+        gleich(sc(d, "select schule.expedition_zustand(%d, x)" % tk + " from schule.expedition x where id = 106"), 'angeboten' if tk == 18 else '', 'neu: normales Konto NULL (unsichtbar), Testkonto angeboten (Rückfüllung)')
+        ok((106 in zustaende(d, tk)) == (tk == 18), 'nur das Testkonto sieht den Entwurf')
+        gleich(sc(d, "select count(*) from schule.expedition_angebot where expedition_id = 106"), '1' if tk == 18 else '0', 'Angebotszeile für den Entwurf nur beim Testkonto (sichtbar, Rückfüllung); nie für unsichtbare')
+        # b) Rücknahme und Zweitlauf VOR der Statusfreigabe
+        f1 = fp(d, ())
+        paket(d, 'funktionen', 'probe', ok_fehler='PROBELAUF bestanden – alles zurückgerollt'); gleich(fp(d, ()), f1)
+        paket(d, 'funktionen', 'ruecknahme'); gleich(meldung(d, 'funktionen', 'ruecknahme').count('schon zurückgenommen'), 1)
+        gleich(sc(d, "select schule.expedition_zustand(%d, x)" % tk + " from schule.expedition x where id = 106"), 'angeboten', 'nach der Rücknahme wie vor dem Einspielen')
+        paket(d, 'funktionen'); paket(d, 'funktionen', 'ruecknahme')
+        # c) Entwurf entsteht erst nach der Installation (Rücknahme erwartet NULL, findet „angeboten“)
+        d = szenario('ex_w2', mit_pakete=False); paket(d, 'regel'); paket(d, 'funktionen'); psql(d, ENTWURF)
+        psql(d, "select t.lerne(%d); select t.lande(%d, 'ls_a'); select t.lande(%d, 'ls_b')" % (tk, tk, tk))
+        paket(d, 'funktionen', 'ruecknahme'); gleich(meldung(d, 'funktionen', 'ruecknahme').count('schon zurückgenommen'), 1)
+        # d) Statusfreigabe: danach erscheint der Entwurf als Wartender, nie ohne Anstoß als Angebot
+        d = szenario('ex_w3'); psql(d, ENTWURF); psql(d, "select t.lerne(%d); select t.lande(%d, 'ls_a'); select t.lande(%d, 'ls_b')" % (tk, tk, tk))
+        n0 = anzahl_angebote(d, tk); psql(d, "update schule.expedition set status = 'freigegeben' where id = 106")
+        gleich(anzahl_angebote(d, tk), n0, 'Statusfreigabe allein: kein Angebot'); ok('z-106' in stand(d, tk)['wartend'], 'wartet sichtbar als „bald“')
+    # ---- 2. Funktionen-Paket prüft die Regel auch im Zustand C
+    for was, mut in (('Wert Text', "update schule.regel set wert = '\"x\"' where schluessel = 'expedition_abstand_lerntage'"), ('Wert 99', "update schule.regel set wert = '99' where schluessel = 'expedition_abstand_lerntage'"),
+                     ('Regelzeile fehlt', "delete from schule.regel where schluessel = 'expedition_abstand_lerntage'"), ('Katalog: max geändert', "update schule.regel_katalog set max = '99'::jsonb where schluessel = 'expedition_abstand_lerntage'"),
+                     ('Katalog: nicht schreibbar', "update schule.regel_katalog set schreibbar = false where schluessel = 'expedition_abstand_lerntage'")):
+        d = szenario('ex_r2'); psql(d, mut); f = fp(d, ())
+        paket(d, 'funktionen', 'einspielen', ok_fehler='fehlt oder ist ungültig'); paket(d, 'funktionen', 'probe', ok_fehler='fehlt oder ist ungültig'); gleich(fp(d, ()), f, 'Zustand C mit ungültiger Regel: ' + was)
+        if was == 'Wert Text':   # kaputter Regelwert: auch der Rückbau bricht (Fingerabdruck liest die Regel) – ohne Änderung, vorher/nachher gleich
+            paket(d, 'funktionen', 'ruecknahme', ok_fehler='invalid input syntax'); gleich(fp(d, ()), f, 'Rückbau bei Textwert: abgebrochen, nichts geändert')
+        else:
+            paket(d, 'funktionen', 'ruecknahme')   # Rückbau bleibt möglich
+    # ---- 3. Zeitgrenze erkennen ohne Meldungstext (Zustand: so lange gelaufen wie erlaubt); Nutzerabbruch läuft durch (Teil 4); keine deutsche Locale im Nachbau
+    d = szenario('ex_t1'); psql(d, "select t.lerne(17); select t.lande(17, 'ls_a'); select t.lande(17, 'ls_b')"); setze_n(d, 1); psql(d, 'select t.tage(2)')
+    psql(d, "create function public.langsam() returns trigger language plpgsql as $$ begin perform pg_sleep(1.5); return new; end $$; create trigger langsam before insert on schule.expedition_angebot for each row execute function public.langsam()")
+    for grenze in ('400ms', '1s'):
+        dd = db('ex_t1b', d)
+        p, dauer = lauf(dd, "set statement_timeout = '%s'; insert into schule.versuch (lernender_id, aufgabe_id, am) values (17, 9001, now())" % grenze)
+        ok(p.returncode == 0 and 'Zeitgrenze erreicht' in p.stderr, (grenze, p.returncode, p.stderr)); gleich(int(sc(dd, "select count(*) from schule.versuch where lernender_id = 17")), 1)
+    ok('statement timeout' not in sc(d, "select prosrc from pg_proc where proname = 'expedition_staffel_nachziehen'"), 'Erkennung ohne Meldungstext')
+    # ---- 4. Zeitgrenze im Paket: Dauer wird gemeldet; zu knapp -> Abbruch ohne Änderung; echte Zeitgrenze der Sitzung -> nichts geändert
+    d = szenario('ex_t2', mit_pakete=False); paket(d, 'regel'); f = fp(d, ())
+    env = dict(ENV, PGOPTIONS='-c statement_timeout=600000')
+    p = subprocess.run(PSQL + ['-d', d, '-f', str(AUS / 'ex_staffel_funktionen_probe.sql')], capture_output=True, text=True, env=env); ok('PROBELAUF bestanden' in p.stderr and 'Dauer' in p.stderr and 'Zeitgrenze 600000' in p.stderr, p.stderr[-300:])
+    knapp = lies('funktionen', 'einspielen').replace('v_fp * 3 > v_lim * 0.7', 'true')
+    tmp = Path('/tmp/ex_knapp.sql'); tmp.write_text(knapp, encoding='utf-8')
+    p = subprocess.run(PSQL + ['-d', d, '-f', str(tmp)], capture_output=True, text=True, env=env); ok('Zeitgrenze zu knapp' in p.stderr, p.stderr[-300:]); gleich(fp(d, ()), f, 'zu knapp: nichts geändert')
+    p = subprocess.run(PSQL + ['-d', d, '-f', str(AUS / 'ex_staffel_funktionen_einspielen.sql')], capture_output=True, text=True, env=dict(ENV, PGOPTIONS='-c statement_timeout=3')); ok(p.returncode != 0, 'echte Zeitgrenze bricht ab'); gleich(fp(d, ()), f, 'abgebrochen: nichts geändert')
+    # ---- 5a. Einstellungsseite über die api-Hülle (Lern-Anmeldung, Eltern ohne Kindbindung)
+    d = szenario('ex_a1')
+    psql(d, "insert into schule.lern_login (id, name, rolle, lernender_id) values (1, 'E', 'eltern', null), (2, 'K', 'kind', 11), (3, 'L', 'lehrer', 12); "
+            "insert into schule.lern_sitzung (token_hash, login_id, laeuft_ab) values ('tok1', 1, now() + interval '1 hour'), ('tok2', 2, now() + interval '1 hour'), ('tok3', 1, now() - interval '1 hour'), ('tok4', 3, now() + interval '1 hour')")
+    api = lambda tok, w, rev, aid: json.loads(sc(d, "select api.schule_einstellungen_setzen(%s, %s::jsonb)::text" % (q('lern:' + tok), q(json.dumps({'anfrage_id': aid, 'aenderungen': [{'schluessel': E.KEY, 'wert': w, 'revision': rev}]})))))
+    wert = lambda: sc(d, "select schule.wd_regel('%s', 99)" % E.KEY)
+    for n, w in enumerate((0, 15, 40, 15)):
+        r = api('tok1', w, n, 'api-anfrage-%02d' % n); ok(r['ok'] and r['geaendert'], r); gleich(wert(), str(w)); gleich(stand(d, 11)['abstand_lerntage'], w)
+    for w, code in ((41, 'EINST_BEREICH'), (-5, 'EINST_BEREICH'), ('x', 'EINST_TYP'), (1.5, 'EINST_GANZZAHL'), (None, 'EINST_NULL_NICHT_ERLAUBT')):
+        r = api('tok1', w, 4, 'api-fehler-%s' % abs(hash(str(w)) % 99999)); ok(not r['ok'] and r['fehler'][0]['code'] == code, (w, r)); gleich(wert(), '15')
+    r = api('tok1', 20, 1, 'api-alt-0001'); ok(not r['ok'] and r['fehler'][0]['code'] == 'EINST_STAND_VERALTET', r)   # Revisionskonflikt
+    r = api('tok1', 15, 4, 'api-anfrage-03'); ok(r['fehler'][0]['code'] == 'EINST_ANFRAGE_ANDERS' or r.get('wiederholt'), r)
+    for tok, text in (('tok2', 'EINST_NICHT_BERECHTIGT'), ('tok4', 'EINST_NICHT_BERECHTIGT'), ('tok3', 'Nicht angemeldet'), ('gibtsnicht', 'Nicht angemeldet')):
+        pr = subprocess.run(PSQL + ['-d', d, '-c', "select api.schule_einstellungen_setzen('lern:%s', '{}'::jsonb)" % tok], capture_output=True, text=True, env=ENV); ok(pr.returncode != 0 and text in pr.stderr, (tok, pr.stderr))
+    gleich(wert(), '15'); y = json.loads(sc(d, "select api.schule_einstellungen_lesen('lern:tok1')::text")); ok([x for x in y['regeln'] if x['schluessel'] == E.KEY][0]['revision'] == 4)
+    # ---- 5b. Stand-In für misch_buchen: gleiche Sperrfolge (karte_stand FOR UPDATE, Änderung ohne Spalte sitzt) parallel zu Landung und erstem Versuch
+    d = szenario('ex_m1')
+    psql(d, "select t.lerne(11); select t.lande(11, 'ls_a'); select t.lande(11, 'ls_b'); select t.lande(11, 'ls_c')"); setze_n(d, 1); psql(d, 'select t.tage(2)')
+    a = bg(d, "begin; select 1 from schule.karte_stand where lernender_id = 11 and lernziel = 'ls_a' for update; update schule.karte_stand set sitzt_am = sitzt_am where lernender_id = 11 and lernziel = 'ls_a'; select pg_sleep(2); commit;"); time.sleep(0.5)
+    p, d1 = lauf(d, "insert into schule.versuch (lernender_id, aufgabe_id, am) values (11, 9001, now())")
+    p2, d2 = lauf(d, "select t.lande(11, 'ls_d')")
+    ok(p.returncode == 0 and p2.returncode == 0 and d1 < 1.2 and d2 < 1.2, (p.stderr, p2.stderr, d1, d2)); a.wait(); ok(a.returncode == 0)
+    ok(anzahl_angebote(d, 11) >= 2, 'Anstoß wurde ausgeführt'); a = bg(d, "begin; select 1 from schule.karte_stand where lernender_id = 11 and lernziel = 'ls_a' for update; select pg_sleep(1.5); commit;"); time.sleep(0.4)
+    p, d1 = lauf(d, "select t.lande(11, 'ls_a')"); ok(p.returncode == 0 or 'canceling' not in p.stderr, p.stderr); a.wait()   # Landung auf DIESELBE Zeile wartet auf die Zeile (wie im Live-Weg), nicht auf die Staffel
+    # ---- 6. N = 0: Wartende (Inhaltsfreigabe) stehen unter „bald“ (nächster Lerntag)
+    d = szenario('ex_n0', extra="update schule.expedition set status = 'entwurf' where id = 102"); setze_n(d, 0)
+    psql(d, "update schule.lernender set ist_test = false"); psql(d, "select t.lerne(12); select t.lande(12, 'ls_a'); select t.lande(12, 'ls_b')")
+    gleich(sorted(sichtbar_ids(d, 12)), [101, 103]); psql(d, "update schule.expedition set status = 'freigegeben' where id = 102")
+    s_ = stand(d, 12); gleich((s_['wartend'], s_['bald_lerntage']), (['z-102'], 1), 'N=0: wartet sichtbar unter „bald“, nächster Lerntag'); gleich(sorted(sichtbar_ids(d, 12)), [101, 103])
+    psql(d, 'select t.tage(1); select t.lerne(12)'); gleich(sorted(sichtbar_ids(d, 12)), [101, 102, 103]); gleich(stand(d, 12)['wartend'], [])
+
+
 def zeiten():
     """Laufzeit (nur Bericht): Nachbau mit realistischer Datenmenge (aufgabe 33 000, versuch 2 100 Zeilen, Indexe wie live)."""
     d = db('ex_zeit')
     kind = 1 if ECHT else 11
-    psql(d, "set session_replication_role = replica; insert into schule.aufgabe (id, einheit_id, thema_id, pool) select 100000 + i, 1, 15, 'uebung' from generate_series(1, 33000) i;"
+    psql(d, "set session_replication_role = replica; insert into schule.aufgabe (id, einheit_id, thema_id, pool, loesungsweg) select 100000 + i, 1, 15, 'uebung', repeat(md5(i::text), 25) from generate_series(1, 33000) i;"
             "insert into schule.versuch (lernender_id, aufgabe_id, am) select %d, 100000 + (i %% 33000) + 1, now() - (i || ' minutes')::interval from generate_series(1, 2100) i;"
             "create index zz1 on schule.aufgabe (einheit_id, pool, variante_gruppe); create unique index zz2 on schule.aufgabe (expedition_id, teil) where expedition_id is not null; create index zz3 on schule.versuch (lernender_id, aufgabe_id); analyze; set session_replication_role = origin;" % kind)
     psql(d, "insert into schule.lerntag values (%d, 'Mathematik', current_date, 'UTC') on conflict do nothing" % kind)
     alt = db('ex_zeit_alt', d)
-    paket(d, 'regel'); paket(d, 'funktionen')
+    z = {}
+    for nm in ('regel', 'funktionen'):
+        if nm == 'funktionen': paket(d, 'regel')
+        pr = subprocess.run(PSQL + ['-d', d, '-f', str(AUS / ('ex_staffel_%s_probe.sql' % nm))], capture_output=True, text=True, env=ENV)
+        z['Probe Paket %s (Nachbau mit 33 000 Zeilen à rd. 800 Byte in aufgabe)' % nm] = re.search(r'\[(Dauer.*?)\]', pr.stderr).group(1)
+    paket(d, 'funktionen')
     def messen(db_, ausdruck, n=1000, vorher=''):
         sql = ("do $$ declare t0 timestamptz; a numeric[] := '{}'; begin %s for i in 1..%d loop t0 := clock_timestamp(); perform %s; a := a || (extract(epoch from clock_timestamp() - t0) * 1000)::numeric; end loop; "
                "raise notice '%%', (select round((percentile_cont(0.5) within group (order by x))::numeric, 2) || ' / ' || round((percentile_cont(0.95) within group (order by x))::numeric, 2) || ' / ' || round(max(x), 2) from unnest(a) x); end $$;") % (vorher, n, ausdruck)
         p = subprocess.run(PSQL + ['-d', db_, '-c', sql], capture_output=True, text=True, env=dict(ENV, PGOPTIONS='-c client_min_messages=notice')); ok(p.returncode == 0, p.stderr)
         return re.search(r'NOTICE:\s+(.*)', p.stderr).group(1)
     psql(d, "select t.lande(%d, 'ls_a'); select t.lande(%d, 'ls_b')" % (kind, kind))
-    z = {}
     z['alt: expedition_angebot_pruefen (volle Suche, wie heute bei jeder Landung)'] = messen(alt, "schule.expedition_angebot_pruefen(%d)" % kind)
     z['neu: Nachziehen, nicht fällig (häufiger Fall)'] = messen(d, "schule.expedition_staffel_nachziehen(%d)" % kind)
     psql(d, "update schule.expedition_angebot set angeboten_am = angeboten_am - interval '40 days'; update schule.lerntag set datum = datum - 30 where lernender_id = %d" % kind)
@@ -657,11 +754,14 @@ if __name__ == '__main__':
         sys.exit(0)
     teil1()
     vorlage_bauen()
+    if '--nur5' in sys.argv:
+        teil5(); print('OK Teil 5', N['ok']); sys.exit(0)
     print('Teil 1 ok:', N['ok'])
     for echt in ((False, True) if ECHT else (False,)):
         teil2(echt); print('Teil 2 ok (%s):' % ('echt' if echt else 'syn'), N['ok'])
     teil3(); print('Teil 3 ok:', N['ok'])
     teil4(); print('Teil 4 ok:', N['ok'])
+    teil5(); print('Teil 5 ok:', N['ok'])
     if '--zeit' in sys.argv:
         for k, v in zeiten().items(): print('ZEIT (Median / p95 / Max in ms) %-75s %s' % (k, v))
     print('OK', N['ok'], 'Prüfungen')

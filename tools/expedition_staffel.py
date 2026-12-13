@@ -36,7 +36,7 @@ NEU['expedition_zustand'] = ersetze(ALT['expedition_zustand'], "              wh
     "              when schule.expedition_voraussetzungen_ok(p_lernender, x)\n"
     "                   and exists (select 1 from schule.expedition_angebot a where a.lernender_id = p_lernender and a.expedition_id = x.id) then 'angeboten'   -- STAFFEL: sichtbar erst mit Angebotszeile\n")
 assert ALT['expedition_angebot_pruefen'].rstrip().endswith('end')
-NEU['expedition_angebot_pruefen'] = ("\nbegin\n  -- STAFFEL: statt aller Bereiten sofort zu öffnen, gibt expedition_staffel_nachziehen höchstens eine je N Lerntage frei (Regel expedition_abstand_lerntage; 0 = alle)\n"
+NEU['expedition_angebot_pruefen'] = ("\nbegin\n  -- STAFFEL: höchstens eine Freigabe je N Lerntage\n"
     "  return schule.expedition_staffel_nachziehen(p_l);\nend ")
 NEU['expedition_stand'] = ersetze(ALT['expedition_stand'], "from x where an->>'angeboten_am' is not null));\n",
     "from x where an->>'angeboten_am' is not null)) || schule.expedition_staffel(p_l);   -- STAFFEL: abstand_lerntage, wartend, bald_lerntage\n")
@@ -49,26 +49,23 @@ BEREIT = ("coalesce((select max(k.sitzt_am) from jsonb_array_elements(x.vorausse
           "                     join schule.karte_stand k on k.einheit_id = e.id and k.lernender_id = p_l and k.lernziel = v->>'lernziel' and k.sitzt), 'infinity'::timestamptz)")
 NF = {}
 NF['expedition_wartend'] = ("CREATE OR REPLACE FUNCTION schule.expedition_wartend(p_l bigint)\n RETURNS TABLE(id bigint, schluessel text, bereit timestamp with time zone)\n LANGUAGE sql\n STABLE\n SET search_path TO ''\nAS $function$\n"
-    "  -- STAFFEL: wartend = Voraussetzungen erfüllt, weder begonnen noch geschafft, noch keine Angebotszeile; bereit = späteste Landung ('infinity' wenn unbekannt)\n"
+    "  -- STAFFEL: wartend = bereit, nicht begonnen/geschafft, ohne Angebotszeile; bereit = späteste Landung\n"
     "  select x.id, x.schluessel, " + BEREIT + " bereit\n"
     "    from schule.expedition x\n"
     "   where schule.expedition_sichtbar(p_l, x) and schule.expedition_voraussetzungen_ok(p_l, x)\n"
     "     and not exists (select 1 from schule.expedition_angebot a where a.lernender_id = p_l and a.expedition_id = x.id)\n"
     "     and coalesce(schule.expedition_zustand(p_l, x), 'angeboten') = 'angeboten';\n$function$\n")
 NF['expedition_staffel_nachziehen'] = ("CREATE OR REPLACE FUNCTION schule.expedition_staffel_nachziehen(p_l bigint)\n RETURNS integer\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n"
-    "declare v_abst int; v_letzte timestamptz; v_n int := 0;\n"
+    "declare v_abst int; v_letzte timestamptz; v_n int := 0; v_ms numeric;\n"
     "begin\n"
-    "  -- STAFFEL: höchstens EINE wartende Expedition frei, wenn seit dem letzten Angebot N Lerntage vergangen sind (N = 0: alle). Der häufige Fall „nicht fällig“ ist billig\n"
-    "  -- (Regel, letztes Angebot, Tageszählung); die Suche läuft nur bei Fälligkeit. Nie blockierend: ist die Sperre belegt, arbeitet ein anderer Anstoß; der nächste Anstoß\n"
-    "  -- (Landung, erster Versuch eines Lerntags) holt Verpasstes nach, denn alles wird aus dem Zustand neu berechnet. Eine Antwort des Kindes geht hier nie verloren:\n"
-    "  -- Fehler und die Zeitgrenze der Anweisung werden zur Warnung, ein Abbruch durch Nutzer oder Server (query_canceled sonst) läuft durch.\n"
+    "  -- STAFFEL: höchstens EINE Wartende frei je N Lerntage (0: alle); billig wenn nicht fällig; nie wartend; Fehler/Zeitgrenze = Warnung, Antwort bleibt\n"
     "  if p_l is null then return 0; end if;\n"
     "  begin\n"
     "    v_abst := schule.wd_regel('expedition_abstand_lerntage', 15);\n"
     "    select max(a.angeboten_am) into v_letzte from schule.expedition_angebot a where a.lernender_id = p_l;\n"
     "    if v_abst > 0 and v_letzte is not null and schule.lerntage_seit(p_l, v_letzte) < v_abst then return 0; end if;\n"
     "    if not pg_try_advisory_xact_lock(hashtext('schule.expedition_staffel'), (p_l % 2000000000)::int) then return 0; end if;\n"
-    "    select max(a.angeboten_am) into v_letzte from schule.expedition_angebot a where a.lernender_id = p_l;   -- nach der Sperre neu lesen (neue Sicht)\n"
+    "    select max(a.angeboten_am) into v_letzte from schule.expedition_angebot a where a.lernender_id = p_l;   -- nach der Sperre neu lesen\n"
     "    if v_abst > 0 and v_letzte is not null and schule.lerntage_seit(p_l, v_letzte) < v_abst then return 0; end if;\n"
     "    insert into schule.expedition_angebot (lernender_id, expedition_id, angeboten_am)\n"
     "    select p_l, w.id, now()\n"
@@ -76,24 +73,25 @@ NF['expedition_staffel_nachziehen'] = ("CREATE OR REPLACE FUNCTION schule.expedi
     "    on conflict (lernender_id, expedition_id) do nothing;\n"
     "    get diagnostics v_n = row_count;\n"
     "  exception\n"
-    "    when query_canceled then\n"
-    "      if sqlerrm !~ 'statement timeout' then raise; end if;\n"
+    "    when query_canceled then   -- 57014: Zeitgrenze ODER Nutzerabbruch (gleicher Code): Zeitgrenze = so lange gelaufen wie erlaubt\n"
+    "      v_ms := extract(epoch from nullif(current_setting('statement_timeout'), '0')::interval) * 1000;\n"
+    "      if v_ms is null or extract(epoch from clock_timestamp() - statement_timestamp()) * 1000 < v_ms * 0.9 then raise; end if;\n"
     "      raise warning 'expedition_staffel: Zeitgrenze erreicht, der nächste Anstoß holt es nach'; return 0;\n"
-    "    when others then raise warning 'expedition_staffel: %', sqlerrm; return 0;\n"
+    "    when others then raise warning 'expedition_staffel: % %', sqlstate, sqlerrm; return 0;   -- auch 55P03 (Sperr-Zeitgrenze)\n"
     "  end;\n"
     "  return v_n;\nend $function$\n")
 NF['expedition_staffel'] = ("CREATE OR REPLACE FUNCTION schule.expedition_staffel(p_l bigint)\n RETURNS jsonb\n LANGUAGE sql\n STABLE\n SET search_path TO ''\nAS $function$\n"
-    "  -- STAFFEL: Anzeige „bald“: wartend = Schlüssel in Vergabe-Reihenfolge, bald_lerntage = Lerntage bis zur nächsten Vergabe (mindestens 1)\n"
+    "  -- STAFFEL: Anzeige „bald“ (Wartende in Vergabe-Reihenfolge, Lerntage bis zur nächsten Vergabe, mindestens 1)\n"
     "  with n as (select schule.wd_regel('expedition_abstand_lerntage', 15) abst, (select max(a.angeboten_am) from schule.expedition_angebot a where a.lernender_id = p_l) letzte),\n"
     "       w as (select * from schule.expedition_wartend(p_l))\n"
     "  select jsonb_build_object('abstand_lerntage', n.abst,\n"
-    "           'wartend', case when n.abst > 0 then coalesce((select jsonb_agg(w.schluessel order by w.bereit, w.id) from w), '[]'::jsonb) else '[]'::jsonb end,\n"
-    "           'bald_lerntage', case when n.abst > 0 and exists (select 1 from w)\n"
-    "                                 then case when n.letzte is null then 1 else greatest(n.abst - schule.lerntage_seit(p_l, n.letzte), 1) end end)\n"
+    "           'wartend', coalesce((select jsonb_agg(w.schluessel order by w.bereit, w.id) from w), '[]'::jsonb),\n"
+    "           'bald_lerntage', case when exists (select 1 from w)\n"
+    "                                 then case when n.abst <= 0 or n.letzte is null then 1 else greatest(n.abst - schule.lerntage_seit(p_l, n.letzte), 1) end end)\n"
     "    from n;\n$function$\n")
 NF['expedition_lerntag_ausloesen'] = ("CREATE OR REPLACE FUNCTION schule.expedition_lerntag_ausloesen()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n"
     "begin\n"
-    "  -- STAFFEL: zweiter Anstoß beim ersten Versuch eines Lerntags (holt Verpasstes nach); das Nachziehen fängt Fehler selbst ab und blockiert nie\n"
+    "  -- STAFFEL: zweiter Anstoß beim ersten Versuch eines Lerntags\n"
     "  if new.fach = 'Mathematik' then perform schule.expedition_staffel_nachziehen(new.lernender_id); end if;\n"
     "  return null;\nend $function$\n")
 NF_BODY = {k: re.search(r'AS \$function\$(.*)\$function\$\n$', v, re.S).group(1) for k, v in NF.items()}
@@ -117,8 +115,9 @@ T_PLACEHOLDER = None
 
 
 def T(vorlage, **kw):
-    for k, v in kw.items():
-        vorlage = vorlage.replace('@@%s@@' % k, str(v))
+    for _ in (0, 1):
+        for k, v in kw.items():
+            vorlage = vorlage.replace('@@%s@@' % k, str(v))
     assert '@@' not in vorlage, re.findall(r'@@\w+@@', vorlage)
     return vorlage
 
@@ -152,19 +151,18 @@ TQ = ("select coalesce(jsonb_object_agg(t.n, t.h), '{}'::jsonb) from (select c.r
 R_VQ = """select array[
     coalesce((select md5(string_agg(to_jsonb(c)::text, '|' order by c.schluessel collate "C")) from schule.regel_katalog c where c.schluessel <> '@@K@@'), '-'),
     coalesce((select md5(string_agg(to_jsonb(x)::text, '|' order by x.schluessel collate "C")) from schule.regel x where x.schluessel <> '@@K@@'), '-'),
-    coalesce((select md5(string_agg(p.oid::regprocedure::text || p.provolatile::text || p.prosecdef::text || p.proowner::text || coalesce(p.proconfig::text, '') || coalesce(p.proacl::text, '') || p.prolang::text || p.prorettype::text || p.proargtypes::text
-       || md5(p.prosrc), chr(10) order by p.oid::regprocedure::text collate "C")) from pg_proc p where p.pronamespace in ('schule'::regnamespace, 'api'::regnamespace)), '-'),
+    coalesce((select md5(string_agg(md5(p::text), '|' order by p.oid)) from pg_proc p where p.pronamespace in ('schule'::regnamespace, 'api'::regnamespace)), '-'),   -- ganze Zeile in pg_proc (Text, Attribute, Rechte)
     coalesce((select md5(string_agg(md5(x::text), '|' order by x.id)) from schule.regel_protokoll x where x.schluessel <> '@@K@@'), '-')]"""
 
 R_KOPF = """do $ex$
 declare
   v_probe boolean := @@PROBE@@;   -- true = Probelauf: am Ende ALLES zurückrollen
-  k constant text := '@@K@@'; r record; fehler text[] := '{}'; v_z text; v_m text; v_n0 int; v_s0 int; v_e text := ''; v_w text; v_y jsonb; v_t text; a0 text[]; a1 text[]; v_rev int; v_ist jsonb; t0 jsonb; t1 jsonb; v_d text;
+  k constant text := '@@K@@'; r record; fehler text[] := '{}'; v_z text; v_m text; v_n0 int; v_s0 int; v_e text := ''; v_w text; v_y jsonb; v_t text; a0 text[]; a1 text[]; v_rev int; v_ist jsonb; t0 jsonb; t1 jsonb; v_d text; v_t0 timestamptz; v_lim numeric; v_fp numeric;
   v_soll constant jsonb := '@@SOLL@@'::jsonb;   -- Sollinhalt der Katalogzeile (ohne Revision und Zeit)
   v_q constant text := $vq$@@VQ@@$vq$;
   v_tq constant text := $tq$@@TQ@@$tq$;
 begin
-  perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
+  perform set_config('lock_timeout', '3s', true); v_t0 := clock_timestamp(); v_lim := extract(epoch from nullif(current_setting('statement_timeout'), '0')::interval) * 1000;   -- Zeitgrenze der SITZUNG (vor dem DO setzen)
   if to_regclass('schule.regel') is null or to_regclass('schule.regel_katalog') is null or to_regclass('schule.regel_protokoll') is null then
     raise exception '@@N@@ ABBRUCH – nichts geändert: Tabellen fehlen'; end if;
   for r in select b.f, b.m, (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure(b.f)) ist from (values
@@ -189,6 +187,8 @@ begin
   v_n0 := (select count(*) from schule.regel_katalog); v_s0 := (select count(*) from schule.regel_katalog where schreibbar);   -- relative Zählung, keine festen Zahlen
   v_rev := (select c.revision from schule.regel_katalog c where c.schluessel = k);
   execute v_q into a0; execute @@TQEXEC@@ into t0;
+  v_fp := extract(epoch from clock_timestamp() - v_t0) * 1000;   -- Dauer bis hierher (Vorprüfung + erster Fingerabdruck); der Rest ist etwa gleich lang
+  if v_lim is not null and v_fp * 3 > v_lim * 0.7 then raise exception '@@N@@ ABBRUCH – nichts geändert: Zeitgrenze zu knapp (bis hier % ms, Grenze der Sitzung % ms) – vor dem DO setzen: set statement_timeout = ''120s''', round(v_fp), round(v_lim); end if;
 """
 
 R_PRUEF = """  execute v_q into a1; execute @@TQEXEC@@ into t1;
@@ -216,6 +216,7 @@ R_EINSPIELEN = R_KOPF + """  if v_z = 'A' then
         and jsonb_typeof(e->'wert') = 'number' and e->>'titel' is not null and e->>'erklaerung' is not null and e->>'risiko_grund' is not null and e->>'wirkung_hinweis' is not null) <> 1
      or v_y->'gruppen'->>'ueben' is null then
     raise exception '@@N@@ ABBRUCH – nichts geändert: Seiten-Lesefunktion oder Wertprüfung nicht wie erwartet%', v_e; end if;
+  v_m := v_m || format(' [Dauer %s ms, davon bis zum ersten Fingerabdruck %s ms, Zeitgrenze %s]', round(extract(epoch from clock_timestamp() - v_t0) * 1000), round(v_fp), coalesce(round(v_lim)::text, 'keine'));
   if v_probe then raise exception '@@N@@ PROBELAUF bestanden – alles zurückgerollt (nichts geändert): %', v_m; end if;
   raise notice '@@N@@: %', v_m;
 end
@@ -233,6 +234,7 @@ R_RUECK = R_KOPF + """  if v_z = 'C' then
 """ + R_PRUEF + """  if (select count(*) from schule.regel_katalog) <> v_n0 - (case v_z when 'C' then 1 else 0 end) or (select count(*) from schule.regel_katalog where schreibbar) <> v_s0 - (case v_z when 'C' then 1 else 0 end)
      or exists (select 1 from schule.regel where schluessel = k) or exists (select 1 from schule.regel_katalog where schluessel = k) then
     raise exception '@@N@@ ABBRUCH – nichts geändert: Selbstprüfung der Rücknahme nicht bestanden'; end if;
+  v_m := v_m || format(' [Dauer %s ms, davon bis zum ersten Fingerabdruck %s ms, Zeitgrenze %s]', round(extract(epoch from clock_timestamp() - v_t0) * 1000), round(v_fp), coalesce(round(v_lim)::text, 'keine'));
   if v_probe then raise exception '@@N@@ PROBELAUF bestanden – alles zurückgerollt (nichts geändert): %', v_m; end if;
   raise notice '@@N@@: %', v_m;
 end
@@ -267,20 +269,19 @@ def md5_wert_liste(namen, tabelle):
     return ',\n    '.join("('schule.%s(%s)', '%s')" % (n, SIG.get(n, BIND_F.get(n, '')), tabelle[n]) for n in namen)
 
 
-F_NAMEN = ['sichtbar', 'stand', 'zaehl', 'angebot', 'funktionen', 'attribute']
+F_NAMEN = ['sichtbar', 'stand', 'zaehl', 'angebot', 'funktionen', 'attribute', 'verdeckt']   # verdeckt: unsichtbare Paare (Entwürfe); 'angeboten' (alt) und NULL (neu) gleichgesetzt
 ZUSTAND_ALT = "coalesce(schule.expedition_zustand(l.id, x), case when exists (select 1 from schule.expedition_wartend(l.id) w where w.id = x.id) then 'angeboten' end)"   # Zustand, wie ihn die ALTE Funktion liefert
 F_VQ = """select array[
-    coalesce((select md5(string_agg(l.id || ':' || x.id || ':' || coalesce(schule.expedition_zustand(l.id, x), '-'), ',' order by l.id, x.id)) from schule.lernender l cross join schule.expedition x), '-'),
+    coalesce((select md5(string_agg(l.id || ':' || x.id || ':' || coalesce(schule.expedition_zustand(l.id, x), '-'), ',' order by l.id, x.id)) from schule.lernender l cross join schule.expedition x where schule.expedition_sichtbar(l.id, x)), '-'),
     coalesce((select md5(string_agg((schule.expedition_stand(l.id) - 'abstand_lerntage' - 'wartend' - 'bald_lerntage' - 'angebote' - 'angeboten' - 'vorn' - 'oben_id')::text, '|' order by l.id)) from schule.lernender l), '-'),
     coalesce((select md5(string_agg(l.id || ':' || (z.s->>'angeboten') || ':' || (z.s->>'vorn') || ':' || coalesce(z.s->>'oben_id', '-'), '|' order by l.id)) from schule.lernender l cross join lateral (select schule.expedition_stand(l.id) s) z), '-'),
     coalesce((select md5(string_agg(md5(x::text), '|' order by x::text collate "C")) from schule.expedition_angebot x), '-'),
-    coalesce((select md5(string_agg(p.oid::regprocedure::text || p.provolatile::text || p.prosecdef::text || p.proowner::text || coalesce(p.proconfig::text, '') || coalesce(p.proacl::text, '') || p.prolang::text || p.prorettype::text || p.proargtypes::text || md5(p.prosrc), chr(10) order by p.oid::regprocedure::text collate "C"))
-       from pg_proc p where p.pronamespace in ('schule'::regnamespace, 'api'::regnamespace) and p.proname not in (@@NAMEN@@)), '-'),
-    coalesce((select md5(string_agg(p.proname || p.provolatile::text || p.prosecdef::text || p.proowner::text || coalesce(p.proconfig::text, '') || coalesce(p.proacl::text, '') || p.prolang::text || p.prorettype::text || p.proargtypes::text, chr(10) order by p.proname))
-       from pg_proc p where p.pronamespace = 'schule'::regnamespace and p.proname in ('expedition_zustand', 'expedition_angebot_pruefen', 'expedition_stand')), '-')]"""
+    coalesce((select md5(string_agg(md5(p::text), '|' order by p.oid)) from pg_proc p where p.pronamespace in ('schule'::regnamespace, 'api'::regnamespace) and p.proname not in (@@NAMEN@@)), '-'),   -- ganze Zeile in pg_proc (Text, Attribute, Rechte)
+    coalesce((select md5(string_agg(md5((to_jsonb(p) - 'prosrc')::text), '|' order by p.oid)) from pg_proc p where p.pronamespace = 'schule'::regnamespace and p.proname in ('expedition_zustand', 'expedition_angebot_pruefen', 'expedition_stand')), '-'),
+    coalesce((select md5(string_agg(l.id || ':' || x.id || ':' || coalesce(nullif(schule.expedition_zustand(l.id, x), 'angeboten'), '-'), ',' order by l.id, x.id)) from schule.lernender l cross join schule.expedition x where not schule.expedition_sichtbar(l.id, x)), '-')]"""
 # erwarteter ALTER Stand je Kind, aus dem Vorzustand berechnet (nur im eingespielten Zustand auswertbar): wartende gelten als „angeboten“, wie es die alte Funktion zeigt
 F_QE = """select array[
-    coalesce((select md5(string_agg(l.id || ':' || x.id || ':' || coalesce(@@ZA@@, '-'), ',' order by l.id, x.id)) from schule.lernender l cross join schule.expedition x), '-'),
+    coalesce((select md5(string_agg(l.id || ':' || x.id || ':' || coalesce(@@ZA@@, '-'), ',' order by l.id, x.id)) from schule.lernender l cross join schule.expedition x where schule.expedition_sichtbar(l.id, x)), '-'),
     coalesce((select md5(string_agg(l.id || ':' || z.a || ':' || z.v || ':' || coalesce(z.o::text, '-'), '|' order by l.id)) from schule.lernender l cross join lateral (
        with x as (select x.id, @@ZA@@ zu, schule.expedition_angebot_json(l.id, x.id) an from schule.expedition x
                    where schule.expedition_sichtbar(l.id, x) and exists (select 1 from schule.aufgabe a where a.expedition_id = x.id and a.freigegeben))
@@ -291,14 +292,12 @@ F_QE = """select array[
 F_KOPF = """do $ex$
 declare
   v_probe boolean := @@PROBE@@;   -- true = Probelauf: am Ende ALLES zurückrollen
-  r record; fehler text[] := '{}'; v_z text; v_m text; v_d text; v_bf int := 0; a0 text[]; a1 text[]; e0 text[]; t0 jsonb; t1 jsonb; v_rows0 text[]; v_cnt0 int; v_acl text;
+  r record; fehler text[] := '{}'; v_z text; v_m text; v_d text; v_bf int := 0; a0 text[]; a1 text[]; e0 text[]; t0 jsonb; t1 jsonb; v_rows0 text[]; v_cnt0 int; v_t0 timestamptz; v_lim numeric; v_fp numeric;
   v_nm constant text[] := array[@@NM@@];
   v_q constant text := $vq$@@VQ@@$vq$;
   v_tq constant text := $tq$@@TQ@@$tq$;
 begin
-  perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
-  if to_regclass('schule.expedition_angebot') is null or to_regclass('schule.lerntag') is null or to_regclass('schule.karte_stand') is null or to_regclass('schule.regel') is null then
-    raise exception '@@N@@ ABBRUCH – nichts geändert: Tabellen fehlen'; end if;
+  perform set_config('lock_timeout', '3s', true); v_t0 := clock_timestamp(); v_lim := extract(epoch from nullif(current_setting('statement_timeout'), '0')::interval) * 1000;   -- Zeitgrenze der SITZUNG (vor dem DO setzen)
   for r in select b.f, b.m, (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure(b.f)) ist from (values
     @@BIND@@) b(f, m) loop
     if r.ist is distinct from r.m then fehler := fehler || format('%s md5 %s, erwartet %s', r.f, coalesce(r.ist, 'fehlt'), r.m); end if;
@@ -315,8 +314,15 @@ begin
                        and t.tgfoid = to_regprocedure('schule.expedition_lerntag_ausloesen()') and pg_get_triggerdef(t.oid) = '@@TRG@@') = 1
                 and (select count(*) from pg_trigger t where t.tgrelid = 'schule.lerntag'::regclass and not t.tgisinternal) = 1 then 'C' else 'X' end;
   if v_z = 'X' then raise exception '@@N@@ ABBRUCH – nichts geändert: Zustand weder A (wie live / zurückgenommen) noch C (eingespielt): Funktionen oder Trigger auf schule.lerntag sind anders'; end if;
-  v_rows0 := array(select x::text from schule.expedition_angebot x order by x::text collate "C"); v_cnt0 := cardinality(v_rows0);
+@@PRE@@  v_rows0 := array(select x::text from schule.expedition_angebot x order by x::text collate "C"); v_cnt0 := cardinality(v_rows0);
   execute v_q into a0; execute v_tq into t0;
+  v_fp := extract(epoch from clock_timestamp() - v_t0) * 1000;   -- Dauer bis hierher (Vorprüfung + erster Fingerabdruck); der Rest ist etwa gleich lang
+  if v_lim is not null and v_fp * 3 > v_lim * 0.7 then raise exception '@@N@@ ABBRUCH – nichts geändert: Zeitgrenze zu knapp (bis hier % ms, Grenze der Sitzung % ms) – vor dem DO setzen: set statement_timeout = ''120s''', round(v_fp), round(v_lim); end if;
+"""
+
+PRE = """  if not exists (select 1 from schule.regel x join schule.regel_katalog c on c.schluessel = x.schluessel where x.schluessel = 'expedition_abstand_lerntage' and jsonb_typeof(x.wert) = 'number'
+       and (x.wert #>> '{}') ~ '^[0-9]+$' and (x.wert #>> '{}')::numeric <= 40 and c.typ = 'zahl' and c.schreibbar and c.min = '0'::jsonb and c.max = '40'::jsonb and c.gruppe = 'ueben') then
+    raise exception '@@N@@ ABBRUCH – nichts geändert: Die Regel expedition_abstand_lerntage fehlt oder ist ungültig – zuerst ex_staffel_regel_einspielen'; end if;
 """
 
 F_PRUEF = """  execute v_q into a1; execute v_tq into t1;
@@ -328,10 +334,7 @@ F_PRUEF = """  execute v_q into a1; execute v_tq into t1;
     raise exception '@@N@@ ABBRUCH – nichts geändert: Selbstprüfung: vorhandene Angebotszeilen verändert oder gelöscht, oder Zeilenzahl nicht Vorher + %', v_bf; end if;
 """
 
-F_EIN = F_KOPF + """  if v_z = 'A' and not exists (select 1 from schule.regel x join schule.regel_katalog c on c.schluessel = x.schluessel where x.schluessel = 'expedition_abstand_lerntage' and jsonb_typeof(x.wert) = 'number'
-       and (x.wert #>> '{}') ~ '^[0-9]+$' and (x.wert #>> '{}')::numeric <= 40 and c.typ = 'zahl' and c.schreibbar) then
-    raise exception '@@N@@ ABBRUCH – nichts geändert: Die Regel expedition_abstand_lerntage fehlt oder ist ungültig – zuerst ex_staffel_regel_einspielen'; end if;
-  if v_z = 'A' then
+F_EIN = F_KOPF + """  if v_z = 'A' then
     for r in select * from (values @@NEUDDL@@) t(d) loop execute r.d; end loop;
     foreach v_m in array array[@@NEUFN@@] loop execute format('revoke all on function %s from public', v_m); end loop;
     insert into schule.expedition_angebot (lernender_id, expedition_id, angeboten_am)   -- Bestand: schon sichtbare, aber zeilenlose Expeditionen bekommen ihre Zeile (bleiben sichtbar)
@@ -345,6 +348,7 @@ F_EIN = F_KOPF + """  if v_z = 'A' and not exists (select 1 from schule.regel x 
   end loop;
   if exists (select 1 from schule.lernender l where jsonb_typeof(schule.expedition_staffel(l.id)->'wartend') is distinct from 'array' or not (schule.expedition_stand(l.id) ?& array['abstand_lerntage', 'wartend', 'bald_lerntage'])) then
     raise exception '@@N@@ ABBRUCH – nichts geändert: Stand liefert die neuen Felder nicht'; end if;
+  v_m := v_m || format(' [Dauer %s ms, davon bis zum ersten Fingerabdruck %s ms, Zeitgrenze %s]', round(extract(epoch from clock_timestamp() - v_t0) * 1000), round(v_fp), coalesce(round(v_lim)::text, 'keine'));
   if v_probe then raise exception '@@N@@ PROBELAUF bestanden – alles zurückgerollt (nichts geändert): %', v_m; end if;
   raise notice '@@N@@: %', v_m;
 end
@@ -363,6 +367,7 @@ F_RUECK = F_KOPF + """  if v_z = 'C' then execute $qe$@@QE@@$qe$ into e0; end if
   if (select count(*) from (values @@ALT3@@) b(f, m) join pg_proc p on p.oid = to_regprocedure(b.f) and md5(p.prosrc) = b.m) <> 3
      or (select count(*) from unnest(array[@@NEUFN@@]) f where to_regprocedure(f) is not null) > 0 or exists (select 1 from pg_trigger t where t.tgrelid = 'schule.lerntag'::regclass and not t.tgisinternal) then
     raise exception '@@N@@ ABBRUCH – nichts geändert: Selbstprüfung der Rücknahme nicht bestanden'; end if;
+  v_m := v_m || format(' [Dauer %s ms, davon bis zum ersten Fingerabdruck %s ms, Zeitgrenze %s]', round(extract(epoch from clock_timestamp() - v_t0) * 1000), round(v_fp), coalesce(round(v_lim)::text, 'keine'));
   if v_probe then raise exception '@@N@@ PROBELAUF bestanden – alles zurückgerollt (nichts geändert): %', v_m; end if;
   raise notice '@@N@@: %', v_m;
 end
@@ -373,11 +378,12 @@ $ex$;
 def funktionen_sql(modus, probe=False):
     rueck = modus == 'rueck'
     bind = md5_wert_liste(list(BIND_F), ALT_MD5)
-    m = dict(PROBE='true' if probe else 'false', N='EX-STAFFEL-FUNKTIONEN' + ('-RUECKNAHME' if rueck else ''), BIND=bind, TQ=T(TQ, AUS=FP_AUS_FUNK),
+    m = dict(PROBE='true' if probe else 'false', N='EX-STAFFEL-F' + ('-RUECKNAHME' if rueck else ''), BIND=bind, TQ=T(TQ, AUS=FP_AUS_FUNK),
              NM=', '.join("'%s'" % n for n in F_NAMEN), VQ=T(F_VQ, NAMEN=', '.join("'%s'" % n for n in ALLE_NAMEN)),
              ALT3=', '.join("('schule.%s(%s)', '%s')" % (n, SIG[n], ALT_MD5[n]) for n in GEAENDERT),
              NEU7=', '.join(["('schule.%s(%s)', '%s')" % (n, SIG[n], NEU_MD5[n]) for n in GEAENDERT] + ["('schule.%s(%s)', '%s')" % (n, SIG[n], NF_MD5[n]) for n in NEUE]),
              NEUFN=', '.join("'schule.%s(%s)'" % (n, SIG[n]) for n in NEUE), TRG=TRIGGER, EXTRA="and not (v_z = 'C' and v_nm[i] in ('sichtbar', 'zaehl'))" if rueck else '')
+    m['PRE'] = '' if rueck else PRE
     if rueck:
         m['ALTDDL'] = ', '.join("($kb$%s$kb$)" % ddl_alt(n) for n in ['expedition_stand', 'expedition_angebot_pruefen', 'expedition_zustand'])
         m['DROPFN'] = ', '.join("'schule.%s(%s)'" % (n, SIG[n]) for n in ['expedition_lerntag_ausloesen', 'expedition_staffel', 'expedition_staffel_nachziehen', 'expedition_wartend'])
@@ -387,9 +393,9 @@ def funktionen_sql(modus, probe=False):
                                                        'Danach die Regel-Rücknahme (ex_staffel_regel_ruecknahme) – sie bricht ab, solange die Funktionen noch eingespielt sind.']) + T(F_RUECK, **m)
     m['NEUDDL'] = ', '.join("($kb$%s$kb$)" % NF[n].rstrip('\n') for n in NEUE) + ', ' + ', '.join("($kb$%s$kb$)" % ddl_neu(n) for n in GEAENDERT)
     m['NEUNAMEN'] = ', '.join("'%s'" % n for n in NEUE)
-    return kopf('EX-STAFFEL-FUNKTIONEN: höchstens eine neue Expedition je N Lerntage (Regel expedition_abstand_lerntage, Standard 15; 0 = aus)',
-                ['Voraussetzung: Regel eingespielt (ex_staffel_regel_einspielen), sonst Abbruch. Neu: 4 Funktionen (expedition_wartend, _staffel_nachziehen, _staffel, _lerntag_ausloesen) + Trigger auf schule.lerntag. Geändert (Inhalt gebunden): expedition_zustand %s -> %s, expedition_angebot_pruefen %s -> %s, expedition_stand %s -> %s.' % (ALT_MD5['expedition_zustand'][:8], NEU_MD5['expedition_zustand'][:8], ALT_MD5['expedition_angebot_pruefen'][:8], NEU_MD5['expedition_angebot_pruefen'][:8], ALT_MD5['expedition_stand'][:8], NEU_MD5['expedition_stand'][:8]),
-                 'Keine neue Spalte: angeboten = Zeile in expedition_angebot. Bestand: sichtbare zeilenlose Expeditionen bekommen vorher ihre Zeile. Zustände A (live) / C (eingespielt), sonst Abbruch. Vorher/nachher gleich: Sichtbarkeit, Stand, Funktionen, jede andere Tabelle des Schemas (auch Löschungen); expedition_angebot: alte Zeilen unverändert.']) + T(F_EIN, **m)
+    return kopf('EX-STAFFEL-FUNKTIONEN (Regel expedition_abstand_lerntage, Standard 15)',
+                ['Verlangt die eingespielte Regel. Neu: 4 Funktionen + Trigger auf schule.lerntag; geändert (Inhalt gebunden): expedition_zustand %s -> %s, _angebot_pruefen %s -> %s, _stand %s -> %s. Einzelheiten: inhalte/plan/expeditionen-staffelung.md.' % (ALT_MD5['expedition_zustand'][:8], NEU_MD5['expedition_zustand'][:8], ALT_MD5['expedition_angebot_pruefen'][:8], NEU_MD5['expedition_angebot_pruefen'][:8], ALT_MD5['expedition_stand'][:8], NEU_MD5['expedition_stand'][:8]),
+                 'Zustände A (live) / C (eingespielt), sonst Abbruch. Vorher = nachher: Sichtbarkeit, Stand, Funktionen, jede Tabelle (auch Löschungen); expedition_angebot: alte Zeilen unverändert. Zeitgrenze der Sitzung VOR dem DO setzen.']) + T(F_EIN, **m)
 
 
 def dateien():

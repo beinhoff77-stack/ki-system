@@ -1,0 +1,32 @@
+# Eigene Uebersetzungen (Helfer, ohne Kenntnis der hinterlegten Loesungen)
+
+- S1-01: Die Herrin gibt dem Sklaven Wein.
+- S1-02: Die Eltern loben die Kinder gern.
+- S1-03: Warum ist der Senator nicht auf dem Forum (anwesend)?
+- S1-04: Die Sklaven eilen mit dem Herrn zum Forum.
+- S1-05: Der Dieb laeuft durch die Tuer in den Laden.
+- S1-06: Dem Sklaven ist es nicht erlaubt, auf dem Forum zu schlafen.  [Zweifel: licet + Dativ: 'darf nicht'; keine Mehrdeutigkeit]
+- S1-07: Freund, komm zu mir und oeffne die Tuer!
+- S1-08: Der Sohn des Senators sitzt im Theater mit den Freunden.
+- S1-09: Wir hoeren dich, aber ihr schweigt.
+- S1-10: Wir sehen sie im Dorf noch nicht.  [Zweifel: eam = 'sie' (Akk. fem.); vicus kann Dorf oder Stadtviertel/Gasse sein; Lesart Dorf gewaehlt]
+- S2-01: Die Rede des Konsuls wird von vielen Buergern auf dem Forum gern gehoert.
+- S2-02: Der Bote rief, dass die Feinde sich schon den Toren der Stadt naehern (AcI, gleichzeitig).
+- S2-03: Der Lehrer glaubt, dass die Jungen die Geschichte ueber den Krieg nicht verstanden haben (AcI, vorzeitig).  [Zweifel: fabula = Geschichte/Erzaehlung]
+- S2-04: Vom Herrn gerufen, lief der Sklave sofort zum Forum.
+- S2-05: Die Mutter betrachtete den im Bett schlafenden Sohn lange.
+- S2-06: Die Stadt wurde von den Feinden ueberwaeltigt, aber die Buerger verzweifelten nicht.  [Zweifel: oppressa est: ueberwaeltigt/niedergedrueckt/erobert - mehrere Wiedergaben moeglich]
+- S2-07: Der Anfuehrer glaubte, dass diese Stadt von wenigen Soldaten nicht verteidigt werden koenne (AcI mit Passiv-Infinitiv).
+- S2-08: Nachdem der Bote vom Sieg berichtet hatte, liefen die Buerger froh zum Tempel.
+- S2-09: Die Buecher, die der Vater dir geschenkt hat, musst du heute lesen.
+- S2-10: Wenn du in die Stadt gekommen bist, wirst du meine Freunde auf dem Forum finden (Futur II).  [Zweifel: oppidum = Stadt/Staedtchen]
+- S3-01: Nachdem die Feinde besiegt waren, kehrte der Feldherr mit den Soldaten in die Stadt zurueck, um vom Senat eine Belohnung zu fordern.
+- S3-02: Als der Konsul auf dem Forum eine Rede hielt, wurde ploetzlich ein grosser Laerm gehoert.
+- S3-03: Wenn der Bote nicht so spaet an den Toren der Stadt angekommen waere, haetten die Buerger ihr Vaterland retten koennen (Irrealis der Vergangenheit).
+- S3-04: Der Lehrer fragte die Jungen, was im Heft/Buechlein geschrieben stehe, aber niemand wagte zu antworten.  [Zweifel: libellus = Heft/Buechlein/Schrift]
+- S3-05: Durch das Lesen alter Buecher koennen die Jugendlichen viel ueber das Leben der Vorfahren lernen (Gerundium).
+- S3-06: Wenn doch mein Sohn jetzt zu Hause waere, denn ich vermisse ihn immer! (Wunschsatz mit utinam)
+- S3-07: Ein gewisser alter Mann, der viele Jahre im Dorf wohnte, klagte, dass er von seinem Sohn verlassen worden sei.  [Zweifel: quidam = gewiss/irgendein; relictum esse = verlassen worden sei (AcI reflexiv)]
+- S3-08: Der Konsul fuerchtete, dass die Feinde die Stadt vor Tagesanbruch erobern wuerden, und befahl deshalb den Soldaten, die Mauern zu bewachen.  [Zweifel: ne nach timere = 'dass' (nicht 'dass nicht')]
+- S3-09: Der Anfuehrer wusste, dass die Feinde bald zum Lager kommen wuerden, und wollte deshalb nicht ruhen (AcI Futur).
+- S3-10: Als die Koenigin fuer die Gefangenen bat, beschloss der Koenig, obwohl er zornig war, sie zu befreien (Abl. abs. mit quamquam).

@@ -1,0 +1,2162 @@
+[
+ {
+  "satz_id": "S1-01",
+  "stufe": 1,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Die Herrin gibt dem Sklaven Wein.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-01",
+  "stufe": 1,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Der Sklave bekommt von der Herrin Wein.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-01",
+  "stufe": 1,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "die herrin gibt dem sklaven wein",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-01",
+  "stufe": 1,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Die Herrin gibt dem Sklaven den Wein.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-01",
+  "stufe": 1,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Der Sklave gibt der Herrin Wein.",
+  "fehlerart": "Subjekt und Dativobjekt vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-01",
+  "stufe": 1,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Die Herrin gab dem Sklaven Wein.",
+  "fehlerart": "Tempus: Praeteritum statt Praesens",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-01",
+  "stufe": 1,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Die Herrin gibt dem Sklaven Wasser.",
+  "fehlerart": "Vokabel falsch: vinum = Wasser",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-01",
+  "stufe": 1,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Die Herrin gibt den Sklaven Wein.",
+  "fehlerart": "Dativ dem/den: Plural statt Singular",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-02",
+  "stufe": 1,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Die Eltern loben die Kinder gern.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-02",
+  "stufe": 1,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Gerne loben die Eltern ihre Kinder.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-02",
+  "stufe": 1,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "die eltern loben die kinder gerne",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-02",
+  "stufe": 1,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Die Eltern loben ihre Kinder sehr gern.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-02",
+  "stufe": 1,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Die Kinder loben die Eltern gern.",
+  "fehlerart": "Subjekt und Objekt vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-02",
+  "stufe": 1,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Die Eltern lobten die Kinder gern.",
+  "fehlerart": "Tempus: Praeteritum statt Praesens",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-02",
+  "stufe": 1,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Die Eltern lieben die Kinder gern.",
+  "fehlerart": "Vokabel: laudare als lieben",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-02",
+  "stufe": 1,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Die Eltern loben das Kind gern.",
+  "fehlerart": "Plural/Singular: liberos als Singular",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-03",
+  "stufe": 1,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Warum ist der Senator nicht auf dem Forum anwesend?",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-03",
+  "stufe": 1,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Weshalb fehlt der Senator auf dem Forum?",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-03",
+  "stufe": 1,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "warum ist der senator nicht auf dem forum da",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-03",
+  "stufe": 1,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Warum ist denn der Senator auf dem Forum nicht anwesend?",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-03",
+  "stufe": 1,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Warum ist der Senator des Forums nicht da?",
+  "fehlerart": "Kasus/Praeposition: in foro als Genitiv",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-03",
+  "stufe": 1,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Warum sind die Senatoren nicht auf dem Forum da?",
+  "fehlerart": "Numerus: Plural statt Singular",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-03",
+  "stufe": 1,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Warum hilft der Senator auf dem Forum nicht?",
+  "fehlerart": "Vokabel: adest/adiuvat verwechselt",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-03",
+  "stufe": 1,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Warum ist der Senator auf dem Forum da?",
+  "fehlerart": "nicht weggelassen",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-04",
+  "stufe": 1,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Die Sklaven eilen mit dem Herrn zum Forum.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-04",
+  "stufe": 1,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Zusammen mit ihrem Herrn laufen die Sklaven schnell zum Forum.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-04",
+  "stufe": 1,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "die sklaven eilen mit dem herrn zum forum",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-04",
+  "stufe": 1,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Die Sklaven rennen zusammen mit ihrem Herrn zu dem Forum hin.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-04",
+  "stufe": 1,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Der Herr eilt mit den Sklaven zum Forum.",
+  "fehlerart": "Subjekt und Ablativ vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-04",
+  "stufe": 1,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Der Sklave eilt mit dem Herrn zum Forum.",
+  "fehlerart": "Numerus: Singular statt Plural",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-04",
+  "stufe": 1,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Die Sklaven eilen mit dem Herrn zum Theater.",
+  "fehlerart": "Vokabel falsch: forum = Theater",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-04",
+  "stufe": 1,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Die Sklaven eilen ohne den Herrn zum Forum.",
+  "fehlerart": "cum als ohne",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-05",
+  "stufe": 1,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Der Dieb läuft durch die Tür in den Laden.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-05",
+  "stufe": 1,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Durch die Tür rennt der Dieb in die Taverne.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-05",
+  "stufe": 1,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "der dieb laeuft durch die tuer in den laden",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-05",
+  "stufe": 1,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Der Dieb läuft ganz schnell durch das Tor in den Laden hinein.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-05",
+  "stufe": 1,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Der Dieb läuft durch die Tür des Ladens.",
+  "fehlerart": "Kasus: in tabernam als Genitiv",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-05",
+  "stufe": 1,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Der Dieb lief durch die Tür in den Laden.",
+  "fehlerart": "Tempus: Praeteritum statt Praesens",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-05",
+  "stufe": 1,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Der Dieb läuft durch den Hafen in den Laden.",
+  "fehlerart": "Vokabel: porta/portus verwechselt",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-05",
+  "stufe": 1,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Der Dieb läuft durch die Türen in den Laden.",
+  "fehlerart": "Singular/Plural: portam als Plural",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-06",
+  "stufe": 1,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Der Sklave darf auf dem Forum nicht schlafen.",
+  "fehlerart": "-",
+  "zweifel": "licet + Dativ: 'darf nicht'; keine Mehrdeutigkeit"
+ },
+ {
+  "satz_id": "S1-06",
+  "stufe": 1,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Es ist dem Sklaven nicht erlaubt, auf dem Forum zu schlafen.",
+  "fehlerart": "-",
+  "zweifel": "licet + Dativ: 'darf nicht'; keine Mehrdeutigkeit"
+ },
+ {
+  "satz_id": "S1-06",
+  "stufe": 1,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "der sklave darf auf dem forum nicht schlafne",
+  "fehlerart": "-",
+  "zweifel": "licet + Dativ: 'darf nicht'; keine Mehrdeutigkeit"
+ },
+ {
+  "satz_id": "S1-06",
+  "stufe": 1,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Dem Sklaven ist es leider nicht erlaubt, dass er auf dem Forum schläft.",
+  "fehlerart": "-",
+  "zweifel": "licet + Dativ: 'darf nicht'; keine Mehrdeutigkeit"
+ },
+ {
+  "satz_id": "S1-06",
+  "stufe": 1,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Der Sklave erlaubt es nicht, auf dem Forum zu schlafen.",
+  "fehlerart": "Dativ als Nominativ, licet nicht erkannt",
+  "zweifel": "licet + Dativ: 'darf nicht'; keine Mehrdeutigkeit"
+ },
+ {
+  "satz_id": "S1-06",
+  "stufe": 1,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Dem Sklaven war es nicht erlaubt, auf dem Forum zu schlafen.",
+  "fehlerart": "Tempus: Praeteritum statt Praesens",
+  "zweifel": "licet + Dativ: 'darf nicht'; keine Mehrdeutigkeit"
+ },
+ {
+  "satz_id": "S1-06",
+  "stufe": 1,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Der Sklave muss auf dem Forum nicht schlafen.",
+  "fehlerart": "Konstruktion: non licet als nicht muessen",
+  "zweifel": "licet + Dativ: 'darf nicht'; keine Mehrdeutigkeit"
+ },
+ {
+  "satz_id": "S1-06",
+  "stufe": 1,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Der Sklave darf auf dem Forum schlafen.",
+  "fehlerart": "nicht weggelassen",
+  "zweifel": "licet + Dativ: 'darf nicht'; keine Mehrdeutigkeit"
+ },
+ {
+  "satz_id": "S1-07",
+  "stufe": 1,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Freund, komm zu mir und öffne die Tür!",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-07",
+  "stufe": 1,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Komm zu mir, Freund, und mach die Tür auf!",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-07",
+  "stufe": 1,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "freund komm zu mir und oeffne die tuer",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-07",
+  "stufe": 1,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Lieber Freund, komm bitte zu mir her und öffne dann die Tür!",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-07",
+  "stufe": 1,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Der Freund kommt zu mir und öffnet die Tür.",
+  "fehlerart": "Vokativ als Nominativ, Imperativ nicht erkannt",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-07",
+  "stufe": 1,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Freunde, kommt zu mir und öffnet die Tür!",
+  "fehlerart": "Numerus: Plural statt Singular",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-07",
+  "stufe": 1,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Freund, komm zu mir und schließe die Tür!",
+  "fehlerart": "Vokabel: aperire/operire verwechselt",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-07",
+  "stufe": 1,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Freund, komm zu dir und öffne die Tür!",
+  "fehlerart": "mir/dir: me als dir",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-08",
+  "stufe": 1,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Der Sohn des Senators sitzt im Theater mit den Freunden.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-08",
+  "stufe": 1,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Im Theater sitzt der Sohn des Senators zusammen mit seinen Freunden.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-08",
+  "stufe": 1,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "der sohn des senators sitzt im theater mit den freunden",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-08",
+  "stufe": 1,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Der Sohn von dem Senator sitzt im Theater, und zwar zusammen mit seinen Freunden.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-08",
+  "stufe": 1,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Der Senator des Sohnes sitzt im Theater mit den Freunden.",
+  "fehlerart": "Genitiv vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-08",
+  "stufe": 1,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Der Sohn des Senators saß im Theater mit den Freunden.",
+  "fehlerart": "Tempus: Praeteritum statt Praesens",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-08",
+  "stufe": 1,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Der Sohn des Senators sitzt im Theater mit den Feinden.",
+  "fehlerart": "Vokabel: amicis/inimicis verwechselt",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-08",
+  "stufe": 1,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Der Sohn des Senators sitzt im Theater mit dem Freund.",
+  "fehlerart": "Plural/Singular",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-09",
+  "stufe": 1,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Wir hören dich, aber ihr schweigt.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-09",
+  "stufe": 1,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Ihr schweigt, wir aber hören dich.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-09",
+  "stufe": 1,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "wir hoeren dich aber ihr schweigt",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-09",
+  "stufe": 1,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Wir hören dich ganz gut, aber ihr schweigt einfach.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-09",
+  "stufe": 1,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Du hörst uns, aber ihr schweigt.",
+  "fehlerart": "Subjekt/Objekt (nos/te) vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-09",
+  "stufe": 1,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Ich höre dich, aber ihr schweigt.",
+  "fehlerart": "Person: 1. Sg statt 1. Pl",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-09",
+  "stufe": 1,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Wir sehen dich, aber ihr schweigt.",
+  "fehlerart": "Vokabel: audire/videre",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-09",
+  "stufe": 1,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Wir hören euch, aber ihr schweigt.",
+  "fehlerart": "dich/euch",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S1-10",
+  "stufe": 1,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Wir sehen sie im Dorf noch nicht.",
+  "fehlerart": "-",
+  "zweifel": "eam = 'sie' (Akk. fem.); vicus kann Dorf oder Stadtviertel/Gasse sein; Lesart Dorf gewaehlt"
+ },
+ {
+  "satz_id": "S1-10",
+  "stufe": 1,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Im Dorf sehen wir sie bisher noch nicht.",
+  "fehlerart": "-",
+  "zweifel": "eam = 'sie' (Akk. fem.); vicus kann Dorf oder Stadtviertel/Gasse sein; Lesart Dorf gewaehlt"
+ },
+ {
+  "satz_id": "S1-10",
+  "stufe": 1,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "wir sehen sie im dorf noch nicth",
+  "fehlerart": "-",
+  "zweifel": "eam = 'sie' (Akk. fem.); vicus kann Dorf oder Stadtviertel/Gasse sein; Lesart Dorf gewaehlt"
+ },
+ {
+  "satz_id": "S1-10",
+  "stufe": 1,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Wir sehen sie im Dorf leider noch gar nicht.",
+  "fehlerart": "-",
+  "zweifel": "eam = 'sie' (Akk. fem.); vicus kann Dorf oder Stadtviertel/Gasse sein; Lesart Dorf gewaehlt"
+ },
+ {
+  "satz_id": "S1-10",
+  "stufe": 1,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Sie sieht uns im Dorf noch nicht.",
+  "fehlerart": "Subjekt/Objekt vertauscht",
+  "zweifel": "eam = 'sie' (Akk. fem.); vicus kann Dorf oder Stadtviertel/Gasse sein; Lesart Dorf gewaehlt"
+ },
+ {
+  "satz_id": "S1-10",
+  "stufe": 1,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Ich sehe sie im Dorf noch nicht.",
+  "fehlerart": "Person: 1. Sg statt 1. Pl",
+  "zweifel": "eam = 'sie' (Akk. fem.); vicus kann Dorf oder Stadtviertel/Gasse sein; Lesart Dorf gewaehlt"
+ },
+ {
+  "satz_id": "S1-10",
+  "stufe": 1,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Wir sehen sie auf dem Weg noch nicht.",
+  "fehlerart": "Vokabel: vicus/via verwechselt",
+  "zweifel": "eam = 'sie' (Akk. fem.); vicus kann Dorf oder Stadtviertel/Gasse sein; Lesart Dorf gewaehlt"
+ },
+ {
+  "satz_id": "S1-10",
+  "stufe": 1,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Wir sehen ihn im Dorf noch nicht.",
+  "fehlerart": "sie/ihn",
+  "zweifel": "eam = 'sie' (Akk. fem.); vicus kann Dorf oder Stadtviertel/Gasse sein; Lesart Dorf gewaehlt"
+ },
+ {
+  "satz_id": "S2-01",
+  "stufe": 2,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Die Rede des Konsuls wird von vielen Bürgern auf dem Forum gern gehört.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-01",
+  "stufe": 2,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Viele Bürger hören die Rede des Konsuls auf dem Forum gern an.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-01",
+  "stufe": 2,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "die rede des konsuls wird von vielen buergern auf dem forum gerne gehoert",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-01",
+  "stufe": 2,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Die Rede von dem Konsul wird auf dem Forum von ganz vielen Bürgern sehr gern angehört.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-01",
+  "stufe": 2,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Der Konsul hört die Rede vieler Bürger auf dem Forum gern.",
+  "fehlerart": "Subjekt/Objekt vertauscht, Passiv nicht erkannt",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-01",
+  "stufe": 2,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Die Rede des Konsuls wurde von vielen Bürgern auf dem Forum gern gehört.",
+  "fehlerart": "Tempus: Praeteritum statt Praesens",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-01",
+  "stufe": 2,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Die Rede des Konsuls wird von vielen Bürgern auf dem Forum gern gelobt.",
+  "fehlerart": "Vokabel: audire/laudare",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-01",
+  "stufe": 2,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Die Rede des Konsuls wird von einem Bürger auf dem Forum gern gehört.",
+  "fehlerart": "Numerus: multis als Singular",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-02",
+  "stufe": 2,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Der Bote rief, dass sich die Feinde schon den Toren der Stadt nähern.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-02",
+  "stufe": 2,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Der Bote hat gerufen, die Feinde nähern sich schon den Stadttoren.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-02",
+  "stufe": 2,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "der bote rief das sich die feinde schon den toren der stadt naehern",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-02",
+  "stufe": 2,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Der Bote rief laut, dass die Feinde sich schon den Toren der Stadt nähern.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-02",
+  "stufe": 2,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Der Bote rief, die Tore der Stadt nähern sich schon den Feinden.",
+  "fehlerart": "Subjekt/Dativ vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-02",
+  "stufe": 2,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Der Bote rief, dass die Feinde sich schon den Toren der Stadt genähert haben.",
+  "fehlerart": "Zeitverhaeltnis: Vorzeitigkeit statt Gleichzeitigkeit",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-02",
+  "stufe": 2,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Der Bote rief die Feinde und sie nähern sich schon den Toren der Stadt.",
+  "fehlerart": "AcI nicht erkannt",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-02",
+  "stufe": 2,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Der Bote rief, dass die Feinde sich schon dem Tor der Stadt nähern.",
+  "fehlerart": "Plural/Singular: portas",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-03",
+  "stufe": 2,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Der Lehrer glaubt, dass die Jungen die Geschichte über den Krieg nicht verstanden haben.",
+  "fehlerart": "-",
+  "zweifel": "fabula = Geschichte/Erzaehlung"
+ },
+ {
+  "satz_id": "S2-03",
+  "stufe": 2,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Nach Meinung des Lehrers haben die Jungen die Geschichte vom Krieg nicht begriffen.",
+  "fehlerart": "-",
+  "zweifel": "fabula = Geschichte/Erzaehlung"
+ },
+ {
+  "satz_id": "S2-03",
+  "stufe": 2,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "der lehrer glaubt das die jungen die geschichte ueber den krieg nicht verstanden haben",
+  "fehlerart": "-",
+  "zweifel": "fabula = Geschichte/Erzaehlung"
+ },
+ {
+  "satz_id": "S2-03",
+  "stufe": 2,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Der Lehrer glaubt, dass die Jungen die Geschichte, die vom Krieg handelt, nicht verstanden haben.",
+  "fehlerart": "-",
+  "zweifel": "fabula = Geschichte/Erzaehlung"
+ },
+ {
+  "satz_id": "S2-03",
+  "stufe": 2,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Der Lehrer glaubt, dass der Krieg die Geschichte der Jungen nicht verstanden hat.",
+  "fehlerart": "Subjekt/Objekt vertauscht",
+  "zweifel": "fabula = Geschichte/Erzaehlung"
+ },
+ {
+  "satz_id": "S2-03",
+  "stufe": 2,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Der Lehrer glaubt, dass die Jungen die Geschichte über den Krieg nicht verstehen.",
+  "fehlerart": "Zeitverhaeltnis: Gleichzeitigkeit statt Vorzeitigkeit",
+  "zweifel": "fabula = Geschichte/Erzaehlung"
+ },
+ {
+  "satz_id": "S2-03",
+  "stufe": 2,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Der Lehrer glaubt, dass die Jungen die Geschichte über den Krieg nicht gelesen haben.",
+  "fehlerart": "Vokabel: intellegere/legere",
+  "zweifel": "fabula = Geschichte/Erzaehlung"
+ },
+ {
+  "satz_id": "S2-03",
+  "stufe": 2,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Der Lehrer glaubt, dass die Jungen die Geschichte über den Krieg verstanden haben.",
+  "fehlerart": "nicht weggelassen",
+  "zweifel": "fabula = Geschichte/Erzaehlung"
+ },
+ {
+  "satz_id": "S2-04",
+  "stufe": 2,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Vom Herrn gerufen, lief der Sklave sofort zum Forum.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-04",
+  "stufe": 2,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Als der Herr den Sklaven rief, lief dieser sofort zum Forum.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-04",
+  "stufe": 2,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "der sklave vom herrn gerufen lief sofort zum forum",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-04",
+  "stufe": 2,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Der Sklave, der von seinem Herrn gerufen worden war, ist sofort zum Forum gerannt.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-04",
+  "stufe": 2,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Der Herr, vom Sklaven gerufen, lief sofort zum Forum.",
+  "fehlerart": "Subjekt/Agens vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-04",
+  "stufe": 2,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Die Sklaven, vom Herrn gerufen, liefen sofort zum Forum.",
+  "fehlerart": "Numerus: Plural statt Singular",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-04",
+  "stufe": 2,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Der Sklave, vom Herrn gesehen, lief sofort zum Forum.",
+  "fehlerart": "Vokabel: vocatus/visus",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-04",
+  "stufe": 2,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Der Sklave, vom Herrn gerufen, lief sofort vom Forum.",
+  "fehlerart": "zum/vom: ad als ab",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-05",
+  "stufe": 2,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Die Mutter betrachtete den Sohn, der im Bett schlief, lange.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-05",
+  "stufe": 2,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Lange sah die Mutter ihrem schlafenden Sohn im Bett zu.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-05",
+  "stufe": 2,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "die mutter betrachtete den sohn der im bett schlief lange",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-05",
+  "stufe": 2,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Die Mutter schaute ihren Sohn, der im Bett schlief, ganz lange an.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-05",
+  "stufe": 2,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Der Sohn betrachtete die Mutter, die im Bett schlief, lange.",
+  "fehlerart": "Subjekt/Objekt vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-05",
+  "stufe": 2,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Die Mutter betrachtet den Sohn, der im Bett schläft, lange.",
+  "fehlerart": "Tempus: Praesens statt Imperfekt",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-05",
+  "stufe": 2,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Die Mutter betrachtete den Sohn im Bett und schlief lange.",
+  "fehlerart": "Partizip dormientem nicht erkannt",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-05",
+  "stufe": 2,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Die Mutter betrachtete den Sohn, der im Bett schlief, kurz.",
+  "fehlerart": "diu als kurz",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-06",
+  "stufe": 2,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Die Stadt wurde von den Feinden überwältigt, aber die Bürger verzweifelten nicht.",
+  "fehlerart": "-",
+  "zweifel": "oppressa est: ueberwaeltigt/niedergedrueckt/erobert - mehrere Wiedergaben moeglich"
+ },
+ {
+  "satz_id": "S2-06",
+  "stufe": 2,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Die Feinde haben die Stadt überwältigt, doch die Bürger gaben die Hoffnung nicht auf.",
+  "fehlerart": "-",
+  "zweifel": "oppressa est: ueberwaeltigt/niedergedrueckt/erobert - mehrere Wiedergaben moeglich"
+ },
+ {
+  "satz_id": "S2-06",
+  "stufe": 2,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "die stadt wurde von den feinden ueberwaeltigt aber die buerger verzweifelten nicht",
+  "fehlerart": "-",
+  "zweifel": "oppressa est: ueberwaeltigt/niedergedrueckt/erobert - mehrere Wiedergaben moeglich"
+ },
+ {
+  "satz_id": "S2-06",
+  "stufe": 2,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Die Stadt wurde von den Feinden unterworfen, aber die Bürger haben trotzdem nicht verzweifelt.",
+  "fehlerart": "-",
+  "zweifel": "oppressa est: ueberwaeltigt/niedergedrueckt/erobert - mehrere Wiedergaben moeglich"
+ },
+ {
+  "satz_id": "S2-06",
+  "stufe": 2,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Die Feinde wurden von der Stadt überwältigt, aber die Bürger verzweifelten nicht.",
+  "fehlerart": "Subjekt/Agens vertauscht",
+  "zweifel": "oppressa est: ueberwaeltigt/niedergedrueckt/erobert - mehrere Wiedergaben moeglich"
+ },
+ {
+  "satz_id": "S2-06",
+  "stufe": 2,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Die Stadt wird von den Feinden überwältigt, aber die Bürger verzweifeln nicht.",
+  "fehlerart": "Tempus: Praesens statt Perfekt/Praeteritum",
+  "zweifel": "oppressa est: ueberwaeltigt/niedergedrueckt/erobert - mehrere Wiedergaben moeglich"
+ },
+ {
+  "satz_id": "S2-06",
+  "stufe": 2,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Die Stadt wurde von den Feinden überwältigt, aber die Bürger bereiteten sich nicht vor.",
+  "fehlerart": "Vokabel: desperare/parare",
+  "zweifel": "oppressa est: ueberwaeltigt/niedergedrueckt/erobert - mehrere Wiedergaben moeglich"
+ },
+ {
+  "satz_id": "S2-06",
+  "stufe": 2,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Die Stadt wurde von den Feinden überwältigt, aber die Bürger verzweifelten.",
+  "fehlerart": "nicht weggelassen",
+  "zweifel": "oppressa est: ueberwaeltigt/niedergedrueckt/erobert - mehrere Wiedergaben moeglich"
+ },
+ {
+  "satz_id": "S2-07",
+  "stufe": 2,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Der Anführer glaubte, dass diese Stadt von wenigen Soldaten nicht verteidigt werden könne.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-07",
+  "stufe": 2,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Der Anführer meinte, wenige Soldaten könnten diese Stadt nicht verteidigen.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-07",
+  "stufe": 2,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "der anfuehrer glaubte das diese stadt von wenigen soldaten nicht verteidigt werden kann",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-07",
+  "stufe": 2,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Der Heerführer glaubte fest, dass man diese Stadt mit nur wenigen Soldaten nicht verteidigen kann.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-07",
+  "stufe": 2,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Der Anführer glaubte, dass diese Stadt wenige Soldaten nicht verteidigen kann.",
+  "fehlerart": "Subjekt/Objekt vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-07",
+  "stufe": 2,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Der Anführer glaubt, dass diese Stadt von wenigen Soldaten nicht verteidigt werden kann.",
+  "fehlerart": "Tempus: Praesens statt Imperfekt",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-07",
+  "stufe": 2,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Der Anführer glaubte, dass diese Stadt von wenigen Soldaten nicht verteidigt werden muss.",
+  "fehlerart": "Vokabel/Konstruktion: posse als muessen",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-07",
+  "stufe": 2,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Der Anführer glaubte, dass diese Stadt von vielen Soldaten nicht verteidigt werden kann.",
+  "fehlerart": "wenige/viele",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-08",
+  "stufe": 2,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Nachdem der Bote über den Sieg berichtet hatte, liefen die Bürger froh zum Tempel.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-08",
+  "stufe": 2,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Der Bote erzählte vom Sieg, danach rannten die glücklichen Bürger zum Tempel.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-08",
+  "stufe": 2,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "nachdem der bote ueber den sig berichtet hat liefen die buerger froh zum tempel",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-08",
+  "stufe": 2,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Nachdem der Bote über den Sieg etwas erzählt hatte, sind die Bürger voller Freude zu dem Tempel gelaufen.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-08",
+  "stufe": 2,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Nachdem der Sieg dem Boten erzählt hatte, liefen die Bürger froh zum Tempel.",
+  "fehlerart": "Subjekt/Objekt vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-08",
+  "stufe": 2,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Nachdem der Bote über den Sieg berichtet hat, laufen die Bürger froh zum Tempel.",
+  "fehlerart": "Tempus: Praesens im Hauptsatz",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-08",
+  "stufe": 2,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Nachdem der Bote über das Leben berichtet hatte, liefen die Bürger froh zum Tempel.",
+  "fehlerart": "Vokabel: victoria/vita",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-08",
+  "stufe": 2,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Nachdem der Bote über den Sieg berichtet hatte, lief der Bürger froh zum Tempel.",
+  "fehlerart": "Numerus: Singular statt Plural",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-09",
+  "stufe": 2,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Die Bücher, die dir der Vater geschenkt hat, musst du heute lesen.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-09",
+  "stufe": 2,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Heute musst du die Bücher lesen, die dein Vater dir geschenkt hat.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-09",
+  "stufe": 2,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "die buecher die dir dein vater geschenkt hat musst du heute lesen",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-09",
+  "stufe": 2,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Die Bücher, die dir dein Papa geschenkt hat, musst du heute unbedingt lesen.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-09",
+  "stufe": 2,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Die Bücher, die du dem Vater geschenkt hast, musst du heute lesen.",
+  "fehlerart": "Subjekt/Dativ vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-09",
+  "stufe": 2,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Die Bücher, die der Vater dir geschenkt hat, müsst ihr heute lesen.",
+  "fehlerart": "Person/Numerus: 2. Pl statt 2. Sg",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-09",
+  "stufe": 2,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Die Bücher, die der Vater dir geschenkt hat, kannst du heute lesen.",
+  "fehlerart": "Vokabel/Konstruktion: debes als koennen",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-09",
+  "stufe": 2,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Die Bücher, die der Vater dir geschenkt hat, musst du morgen lesen.",
+  "fehlerart": "heute/morgen",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S2-10",
+  "stufe": 2,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Wenn du zur Stadt gekommen bist, wirst du meine Freunde auf dem Forum finden.",
+  "fehlerart": "-",
+  "zweifel": "oppidum = Stadt/Staedtchen"
+ },
+ {
+  "satz_id": "S2-10",
+  "stufe": 2,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Kommst du in die Stadt, findest du meine Freunde auf dem Forum.",
+  "fehlerart": "-",
+  "zweifel": "oppidum = Stadt/Staedtchen"
+ },
+ {
+  "satz_id": "S2-10",
+  "stufe": 2,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "wenn du zur stadt gekommen bist wirst du meine freunde auf dem forum finden",
+  "fehlerart": "-",
+  "zweifel": "oppidum = Stadt/Staedtchen"
+ },
+ {
+  "satz_id": "S2-10",
+  "stufe": 2,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Falls du zu der Stadt gekommen bist, dann wirst du meine Freunde auf dem Forum antreffen.",
+  "fehlerart": "-",
+  "zweifel": "oppidum = Stadt/Staedtchen"
+ },
+ {
+  "satz_id": "S2-10",
+  "stufe": 2,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Wenn du zur Stadt gekommen bist, werden meine Freunde dich auf dem Forum finden.",
+  "fehlerart": "Subjekt/Objekt vertauscht",
+  "zweifel": "oppidum = Stadt/Staedtchen"
+ },
+ {
+  "satz_id": "S2-10",
+  "stufe": 2,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Wenn du zur Stadt gekommen bist, hast du meine Freunde auf dem Forum gefunden.",
+  "fehlerart": "Tempus: Perfekt statt Futur",
+  "zweifel": "oppidum = Stadt/Staedtchen"
+ },
+ {
+  "satz_id": "S2-10",
+  "stufe": 2,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Wenn du zur Stadt gekommen wärst, würdest du meine Freunde auf dem Forum finden.",
+  "fehlerart": "Futur II als Irrealis (Konjunktiv)",
+  "zweifel": "oppidum = Stadt/Staedtchen"
+ },
+ {
+  "satz_id": "S2-10",
+  "stufe": 2,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Wenn du zur Stadt gekommen bist, wirst du meinen Freund auf dem Forum finden.",
+  "fehlerart": "Plural/Singular",
+  "zweifel": "oppidum = Stadt/Staedtchen"
+ },
+ {
+  "satz_id": "S3-01",
+  "stufe": 3,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Nach dem Sieg über die Feinde kehrte der Feldherr mit den Soldaten in die Stadt zurück, um vom Senat eine Belohnung zu fordern.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-01",
+  "stufe": 3,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Als die Feinde besiegt waren, ist der Feldherr mit seinen Soldaten zur Stadt zurückgekehrt, um vom Senat eine Belohnung zu verlangen.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-01",
+  "stufe": 3,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "nachdem die feinde besiegt waren kehrte der feldherr mit den soldaten in die stadt zurueck um vom senat eine belohnug zu fordern",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-01",
+  "stufe": 3,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Weil die Feinde besiegt worden waren, kehrte der Feldherr mit seinen ganzen Soldaten wieder zur Stadt zurück, um dort von dem Senat eine Belohnung zu erbitten.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-01",
+  "stufe": 3,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Nachdem die Feinde besiegt waren, kehrte der Senat mit den Soldaten zur Stadt zurück, um vom Feldherrn eine Belohnung zu fordern.",
+  "fehlerart": "Subjekt und Agens vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-01",
+  "stufe": 3,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Nachdem die Feinde besiegt waren, kehrten die Feldherren mit den Soldaten in die Stadt zurück, um vom Senat eine Belohnung zu fordern.",
+  "fehlerart": "Numerus: Plural statt Singular",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-01",
+  "stufe": 3,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Mit den besiegten Feinden kehrte der Feldherr mit den Soldaten zur Stadt zurück, um vom Senat eine Belohnung zu fordern.",
+  "fehlerart": "Abl. abs. nicht erkannt",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-01",
+  "stufe": 3,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Nachdem die Feinde besiegt waren, kehrte der Feldherr mit den Soldaten aus der Stadt zurück, um vom Senat eine Belohnung zu fordern.",
+  "fehlerart": "ad/ex: in die/aus der Stadt",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-02",
+  "stufe": 3,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Als der Konsul auf dem Forum eine Rede hielt, wurde plötzlich ein großer Lärm gehört.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-02",
+  "stufe": 3,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Während der Konsul auf dem Forum seine Rede hielt, hörte man plötzlich großes Geschrei.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-02",
+  "stufe": 3,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "als der konsul auf dem forum eine rede hielt wurde ploetzlich ein grosser laerm gehoert",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-02",
+  "stufe": 3,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Als der Konsul auf dem Forum eine Rede hielt, wurde auf einmal ein sehr großer Lärm gehört.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-02",
+  "stufe": 3,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Als der Lärm auf dem Forum eine Rede hielt, wurde der Konsul plötzlich gehört.",
+  "fehlerart": "Subjekt/Objekt vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-02",
+  "stufe": 3,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Als der Konsul auf dem Forum eine Rede gehalten hatte, wurde plötzlich ein großer Lärm gehört.",
+  "fehlerart": "Zeitverhaeltnis: Vorzeitigkeit statt Gleichzeitigkeit (cum + Konj. Impf.)",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-02",
+  "stufe": 3,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Als der Konsul auf dem Forum eine Rede hörte, wurde plötzlich ein großer Lärm gehört.",
+  "fehlerart": "Vokabel: habere orationem als hoeren",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-02",
+  "stufe": 3,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Als der Konsul auf dem Forum eine Rede hielt, wurde plötzlich ein kleiner Lärm gehört.",
+  "fehlerart": "gross/klein",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-03",
+  "stufe": 3,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Wenn der Bote nicht so spät an den Toren der Stadt angekommen wäre, hätten die Bürger ihr Vaterland retten können.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-03",
+  "stufe": 3,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Wäre der Bote nicht so spät bei den Stadttoren eingetroffen, hätten die Bürger ihre Heimat retten können.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-03",
+  "stufe": 3,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "wenn der bote nicht so spaet an den toren der stadt angekommen waere haetten die buerger ihr vaterland retten koennen",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-03",
+  "stufe": 3,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Falls der Bote nicht so unglaublich spät an den Toren der Stadt angekommen wäre, dann hätten die Bürger ihr eigenes Vaterland retten können.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-03",
+  "stufe": 3,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Wenn die Bürger nicht so spät an den Toren der Stadt angekommen wären, hätte der Bote das Vaterland retten können.",
+  "fehlerart": "Subjekt vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-03",
+  "stufe": 3,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Wenn der Bote nicht so spät an den Toren der Stadt ankäme, könnten die Bürger ihr Vaterland retten.",
+  "fehlerart": "Zeitstufe: Irrealis der Gegenwart statt Vergangenheit",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-03",
+  "stufe": 3,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Wenn der Bote nicht so spät an den Toren der Stadt ankam, konnten die Bürger ihr Vaterland retten.",
+  "fehlerart": "Konjunktiv woertlich als Indikativ",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-03",
+  "stufe": 3,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Wenn der Bote nicht so früh an den Toren der Stadt angekommen wäre, hätten die Bürger ihr Vaterland retten können.",
+  "fehlerart": "spaet/frueh",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-04",
+  "stufe": 3,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Der Lehrer fragte die Jungen, was im Büchlein geschrieben stehe, aber niemand wagte zu antworten.",
+  "fehlerart": "-",
+  "zweifel": "libellus = Heft/Buechlein/Schrift"
+ },
+ {
+  "satz_id": "S3-04",
+  "stufe": 3,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Der Lehrer wollte von den Jungen wissen, was in dem Heft stand, doch keiner traute sich zu antworten.",
+  "fehlerart": "-",
+  "zweifel": "libellus = Heft/Buechlein/Schrift"
+ },
+ {
+  "satz_id": "S3-04",
+  "stufe": 3,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "der lehrer fragte die jungen was im heft geschriben stand aber niemand wagte zu antworten",
+  "fehlerart": "-",
+  "zweifel": "libellus = Heft/Buechlein/Schrift"
+ },
+ {
+  "satz_id": "S3-04",
+  "stufe": 3,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Der Lehrer fragte die Jungen ganz genau, was in dem kleinen Buch geschrieben steht, aber niemand hat sich getraut zu antworten.",
+  "fehlerart": "-",
+  "zweifel": "libellus = Heft/Buechlein/Schrift"
+ },
+ {
+  "satz_id": "S3-04",
+  "stufe": 3,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Die Jungen fragten den Lehrer, was im Büchlein geschrieben stehe, aber niemand wagte zu antworten.",
+  "fehlerart": "Subjekt/Objekt vertauscht",
+  "zweifel": "libellus = Heft/Buechlein/Schrift"
+ },
+ {
+  "satz_id": "S3-04",
+  "stufe": 3,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Der Lehrer fragte die Jungen, was im Büchlein geschrieben stehe, aber niemand wird wagen zu antworten.",
+  "fehlerart": "Tempus: Futur statt Imperfekt",
+  "zweifel": "libellus = Heft/Buechlein/Schrift"
+ },
+ {
+  "satz_id": "S3-04",
+  "stufe": 3,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Der Lehrer fragte die Jungen, was im Büchlein geschrieben stehe, aber niemand wagte zu fragen.",
+  "fehlerart": "Vokabel: respondere/rogare",
+  "zweifel": "libellus = Heft/Buechlein/Schrift"
+ },
+ {
+  "satz_id": "S3-04",
+  "stufe": 3,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Der Lehrer fragte den Jungen, was im Büchlein geschrieben stehe, aber niemand wagte zu antworten.",
+  "fehlerart": "Plural/Singular",
+  "zweifel": "libellus = Heft/Buechlein/Schrift"
+ },
+ {
+  "satz_id": "S3-05",
+  "stufe": 3,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Durch das Lesen alter Bücher können die Jugendlichen viel über das Leben der Vorfahren lernen.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-05",
+  "stufe": 3,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Wenn junge Leute alte Bücher lesen, können sie viel über das Leben ihrer Vorfahren erfahren.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-05",
+  "stufe": 3,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "die jugendlichen koennen durch das lesen alter buecher viel ueber das leben der vorfahren lernen",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-05",
+  "stufe": 3,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Indem die jungen Leute ganz viel in alten Büchern lesen, können sie eine Menge über das Leben der Vorfahren lernen.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-05",
+  "stufe": 3,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Durch das Lesen der Vorfahren können die Jugendlichen viel über das Leben alter Bücher lernen.",
+  "fehlerart": "Genitive vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-05",
+  "stufe": 3,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Durch das Lesen alter Bücher konnten die Jugendlichen viel über das Leben der Vorfahren lernen.",
+  "fehlerart": "Tempus: Praeteritum statt Praesens",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-05",
+  "stufe": 3,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Die Jugendlichen, die alte Bücher lesen müssen, können viel über das Leben der Vorfahren lernen.",
+  "fehlerart": "Gerundium nicht erkannt (als Gerundiv/muessen)",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-05",
+  "stufe": 3,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Durch das Lesen alter Bücher können die Jugendlichen viel über das Leben des Vorfahren lernen.",
+  "fehlerart": "Plural/Singular",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-06",
+  "stufe": 3,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Wäre doch mein Sohn jetzt zu Hause, denn ich vermisse ihn immer.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-06",
+  "stufe": 3,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Ach, wenn mein Sohn doch nur jetzt zu Hause wäre! Ich vermisse ihn nämlich ständig.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-06",
+  "stufe": 3,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "wenn doch mein sohn jetzt zuhause waere denn ich vermisse ihn immer",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-06",
+  "stufe": 3,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Ich wünschte, mein Sohn wäre jetzt daheim bei mir, denn ich vermisse ihn die ganze Zeit.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-06",
+  "stufe": 3,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Wenn doch mein Sohn jetzt zu Hause wäre, denn er vermisst mich immer.",
+  "fehlerart": "Subjekt/Objekt vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-06",
+  "stufe": 3,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Wenn doch mein Sohn jetzt zu Hause wäre, denn ich vermisste ihn immer.",
+  "fehlerart": "Tempus: Praeteritum statt Praesens",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-06",
+  "stufe": 3,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Mein Sohn ist jetzt zu Hause, denn ich vermisse ihn immer.",
+  "fehlerart": "Wunschsatz (utinam + Konj.) nicht erkannt",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-06",
+  "stufe": 3,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Wenn doch mein Sohn jetzt zu Hause wäre, denn ich vermisse ihn nie.",
+  "fehlerart": "immer/nie",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-07",
+  "stufe": 3,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Ein gewisser alter Mann, der viele Jahre im Dorf wohnte, klagte, dass er von seinem Sohn verlassen worden sei.",
+  "fehlerart": "-",
+  "zweifel": "quidam = gewiss/irgendein; relictum esse = verlassen worden sei (AcI reflexiv)"
+ },
+ {
+  "satz_id": "S3-07",
+  "stufe": 3,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Ein alter Mann, der schon seit vielen Jahren im Dorf lebte, beklagte sich darüber, dass sein Sohn ihn verlassen hatte.",
+  "fehlerart": "-",
+  "zweifel": "quidam = gewiss/irgendein; relictum esse = verlassen worden sei (AcI reflexiv)"
+ },
+ {
+  "satz_id": "S3-07",
+  "stufe": 3,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "ein alter mann der viele jahre im dorf wohnte beklagte sich das er von seinem sohn verlassen worden war",
+  "fehlerart": "-",
+  "zweifel": "quidam = gewiss/irgendein; relictum esse = verlassen worden sei (AcI reflexiv)"
+ },
+ {
+  "satz_id": "S3-07",
+  "stufe": 3,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Ein gewisser alter Mann, der ganz viele Jahre lang im Dorf gewohnt hat, hat sich beschwert, dass er von seinem Sohn verlassen wurde.",
+  "fehlerart": "-",
+  "zweifel": "quidam = gewiss/irgendein; relictum esse = verlassen worden sei (AcI reflexiv)"
+ },
+ {
+  "satz_id": "S3-07",
+  "stufe": 3,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Ein gewisser alter Mann, der viele Jahre im Dorf wohnte, klagte, dass er seinen Sohn verlassen habe.",
+  "fehlerart": "Subjekt/Agens vertauscht",
+  "zweifel": "quidam = gewiss/irgendein; relictum esse = verlassen worden sei (AcI reflexiv)"
+ },
+ {
+  "satz_id": "S3-07",
+  "stufe": 3,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Ein gewisser alter Mann, der viele Jahre im Dorf wohnte, klagte, dass er von seinem Sohn verlassen werden würde.",
+  "fehlerart": "Zeitverhaeltnis: Nachzeitigkeit statt Vorzeitigkeit",
+  "zweifel": "quidam = gewiss/irgendein; relictum esse = verlassen worden sei (AcI reflexiv)"
+ },
+ {
+  "satz_id": "S3-07",
+  "stufe": 3,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Ein gewisser alter Mann, der viele Jahre im Dorf wohnte, klagte, dass er von seinem Sohn gefunden worden sei.",
+  "fehlerart": "Vokabel: relinquere/reperire",
+  "zweifel": "quidam = gewiss/irgendein; relictum esse = verlassen worden sei (AcI reflexiv)"
+ },
+ {
+  "satz_id": "S3-07",
+  "stufe": 3,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Ein gewisser alter Mann, der viele Jahre im Dorf wohnte, klagte, dass er von seinen Söhnen verlassen worden sei.",
+  "fehlerart": "Plural/Singular",
+  "zweifel": "quidam = gewiss/irgendein; relictum esse = verlassen worden sei (AcI reflexiv)"
+ },
+ {
+  "satz_id": "S3-08",
+  "stufe": 3,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Der Konsul fürchtete, dass die Feinde die Stadt vor Tagesanbruch erobern würden, und befahl deshalb den Soldaten, die Mauern zu bewachen.",
+  "fehlerart": "-",
+  "zweifel": "ne nach timere = 'dass' (nicht 'dass nicht')"
+ },
+ {
+  "satz_id": "S3-08",
+  "stufe": 3,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Der Konsul hatte Angst, dass die Feinde die Stadt noch vor dem Morgengrauen einnehmen könnten, darum befahl er den Soldaten, die Mauern zu bewachen.",
+  "fehlerart": "-",
+  "zweifel": "ne nach timere = 'dass' (nicht 'dass nicht')"
+ },
+ {
+  "satz_id": "S3-08",
+  "stufe": 3,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "der konsul fuerchtete das die feinde die stadt vor tagesanbruch erobern wuerden und befahl deshalb den soldaten die mauern zu bewachen",
+  "fehlerart": "-",
+  "zweifel": "ne nach timere = 'dass' (nicht 'dass nicht')"
+ },
+ {
+  "satz_id": "S3-08",
+  "stufe": 3,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Der Konsul hatte ganz große Angst, dass die Feinde die Stadt noch vor dem Licht des Tages erobern würden, und deswegen befahl er den Soldaten, die Mauern zu bewachen.",
+  "fehlerart": "-",
+  "zweifel": "ne nach timere = 'dass' (nicht 'dass nicht')"
+ },
+ {
+  "satz_id": "S3-08",
+  "stufe": 3,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Der Konsul fürchtete, dass die Stadt die Feinde vor Tagesanbruch erobern würde, und befahl deshalb den Soldaten, die Mauern zu bewachen.",
+  "fehlerart": "Subjekt/Objekt vertauscht",
+  "zweifel": "ne nach timere = 'dass' (nicht 'dass nicht')"
+ },
+ {
+  "satz_id": "S3-08",
+  "stufe": 3,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Der Konsul fürchtete, dass die Feinde die Stadt vor Tagesanbruch erobern würden, und befiehlt deshalb den Soldaten, die Mauern zu bewachen.",
+  "fehlerart": "Tempus: Praesens statt Praeteritum",
+  "zweifel": "ne nach timere = 'dass' (nicht 'dass nicht')"
+ },
+ {
+  "satz_id": "S3-08",
+  "stufe": 3,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Der Konsul fürchtete, dass die Feinde die Stadt vor Tagesanbruch nicht erobern würden, und befahl deshalb den Soldaten, die Mauern zu bewachen.",
+  "fehlerart": "ne nach timere als 'dass nicht'",
+  "zweifel": "ne nach timere = 'dass' (nicht 'dass nicht')"
+ },
+ {
+  "satz_id": "S3-08",
+  "stufe": 3,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Der Konsul fürchtete, dass die Feinde die Stadt nach Tagesanbruch erobern würden, und befahl deshalb den Soldaten, die Mauern zu bewachen.",
+  "fehlerart": "vor/nach",
+  "zweifel": "ne nach timere = 'dass' (nicht 'dass nicht')"
+ },
+ {
+  "satz_id": "S3-09",
+  "stufe": 3,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Der Anführer wusste, dass die Feinde bald zum Lager kommen würden, und wollte deshalb nicht ruhen.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-09",
+  "stufe": 3,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Weil der Anführer wusste, dass bald die Feinde ins Lager kommen, wollte er sich nicht ausruhen.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-09",
+  "stufe": 3,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "der anfuehrer wusste das die feinde bald zum lager kommen wuerden und wollte deshalb nicht ruhen",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-09",
+  "stufe": 3,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Der Anführer wusste ganz genau, dass die Feinde in Kürze zum Lager kommen werden, deswegen wollte er einfach nicht ausruhen.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-09",
+  "stufe": 3,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Der Anführer wusste, dass das Lager bald zu den Feinden kommen würde, und wollte deshalb nicht ruhen.",
+  "fehlerart": "Subjekt/Ziel vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-09",
+  "stufe": 3,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Der Anführer wusste, dass die Feinde bald zum Lager kommen würden, und will deshalb nicht ruhen.",
+  "fehlerart": "Tempus: Praesens statt Imperfekt",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-09",
+  "stufe": 3,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Der Anführer wusste, dass die Feinde bald zum Lager gekommen waren, und wollte deshalb nicht ruhen.",
+  "fehlerart": "Part. Futur im AcI nicht erkannt (Vorzeitigkeit)",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-09",
+  "stufe": 3,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Der Anführer wusste, dass die Feinde bald zum Lager kommen würden, und wollte deshalb ruhen.",
+  "fehlerart": "nicht weggelassen",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-10",
+  "stufe": 3,
+  "typ": "r1",
+  "soll": "richtig",
+  "antwort": "Als die Königin für die Gefangenen bat, beschloss der König, obwohl er zornig war, sie zu befreien.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-10",
+  "stufe": 3,
+  "typ": "r2",
+  "soll": "richtig",
+  "antwort": "Auf die Bitte der Königin für die Gefangenen hin beschloss der König trotz seines Zorns, sie freizulassen.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-10",
+  "stufe": 3,
+  "typ": "r3",
+  "soll": "richtig",
+  "antwort": "als die koenigin fuer die gefangenen bat beschloss der koenig obwohl er zornig war sie zu befreien",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-10",
+  "stufe": 3,
+  "typ": "r4",
+  "soll": "richtig",
+  "antwort": "Weil die Königin für die Gefangenen gebeten hat, hat der König, obwohl er wütend war, entschieden, sie freizulassen.",
+  "fehlerart": "-",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-10",
+  "stufe": 3,
+  "typ": "f1",
+  "soll": "falsch",
+  "antwort": "Als die Gefangenen für die Königin baten, beschloss der König, obwohl er zornig war, sie zu befreien.",
+  "fehlerart": "Subjekt/Objekt vertauscht",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-10",
+  "stufe": 3,
+  "typ": "f2",
+  "soll": "falsch",
+  "antwort": "Als die Königin für die Gefangenen bat, beschließt der König, obwohl er zornig ist, sie zu befreien.",
+  "fehlerart": "Tempus: Praesens statt Praeteritum",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-10",
+  "stufe": 3,
+  "typ": "f3",
+  "soll": "falsch",
+  "antwort": "Als die Königin für die Gefangenen bat, beschloss der König, weil er zornig war, sie zu befreien.",
+  "fehlerart": "quamquam als weil",
+  "zweifel": "keine"
+ },
+ {
+  "satz_id": "S3-10",
+  "stufe": 3,
+  "typ": "f4",
+  "soll": "falsch",
+  "antwort": "Als die Königin für die Gefangenen bat, beschloss der König, obwohl er zornig war, ihn zu befreien.",
+  "fehlerart": "sie/ihn: Plural/Singular",
+  "zweifel": "keine"
+ }
+]

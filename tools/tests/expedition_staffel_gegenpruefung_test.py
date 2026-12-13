@@ -185,15 +185,17 @@ def alle_kinder(d):
 
 def teil_b():
     print('Teil B: Rücknahme und Zweitlauf (verdeckt / Testkonto / Wartende) × Regelwert 0, 15, 40', flush=True)
-    for n in (0, 15, 40):
-        for art, kid in (('verdeckt', 11), ('testkonto', 18), ('wartende', 12)):
-            tag = '%s/N=%d' % (art, n)
+    for n, ohne, (art, kid) in [(n, o, a) for n in (0, 15, 40) for o in (False, True) for a in (('verdeckt', 11), ('testkonto', 18), ('wartende', 12))]:
+        if True:
+            tag = '%s/N=%d/%s' % (art, n, 'Bestand ohne Zeilen' if ohne else 'Zeilen vorhanden')
             d = szenario('gp_b', mit_pakete=False)
             if art in ('verdeckt', 'testkonto'):
                 psql(d, T.ENTWURF)   # Entwurf 106 (Voraussetzungen ls_a + ls_b), Konto 18 ist Testkonto
             else:
                 psql(d, "update schule.expedition set status = 'entwurf' where id = 102")
             psql(d, "select t.lerne(%d); select t.lande(%d, 'ls_a'); select t.lande(%d, 'ls_b')" % (kid, kid, kid))
+            if ohne:   # Bestand wie nach einem Import: sichtbare Expeditionen ohne Angebotszeile (Rückfüllung wird gebraucht)
+                psql(d, "set session_replication_role = replica; delete from schule.expedition_angebot where lernender_id = %d" % kid)
             vorher_alt = {l: liste(d, l) for l in alle_kinder(d)}
             paare0 = paare(d); soll1 = erwartet_alt(d)
             paket(d, 'regel'); setze_n(d, n)
@@ -202,10 +204,12 @@ def teil_b():
             gleich(neu1, soll1, '%s: neu angelegte Angebotspaare = erwartete Menge (Einspielen)' % tag)
             ok(paare0 <= paare(d), '%s: keine Angebotszeile verschwunden' % tag)
             if art == 'verdeckt':
+                ok(not ohne or len(neu1) >= 3, '%s: Rückfüllung hat etwas anzulegen (%s)' % (tag, sorted(neu1)))
                 ok('11:106' not in paare(d) and '11:106' not in soll1, '%s: für den verdeckten Entwurf keine Zeile beim normalen Konto' % tag)
                 gleich(liste(d, 11), vorher_alt[11], '%s: Sichtbarkeit des normalen Kontos unverändert (Entwurf bleibt verdeckt)' % tag)
             if art == 'testkonto':
-                gleich(('18:106' in neu1, '18:106' in soll1), (True, True), '%s: Testkonto bekommt für den sichtbaren Entwurf eine Zeile' % tag)
+                ok('18:106' in paare(d), '%s: Testkonto hat für den sichtbaren Entwurf eine Zeile' % tag)
+                if ohne: gleich(('18:106' in neu1, '18:106' in soll1), (True, True), '%s: Rückfüllung legt sie neu an' % tag)
                 ok(all(not p.startswith('11:106') for p in neu1), '%s: normales Konto nicht' % tag)
             ok(all(p.split(':')[0] in [str(x) for x in alle_kinder(d)] for p in neu1))
             # nur sichtbare Paare
@@ -243,7 +247,7 @@ def teil_b():
             gleich(sc(d, "select schule.wd_regel('expedition_abstand_lerntage', 99)"), str(n), '%s: Regelwert unverändert' % tag)
             # und noch einmal zurück: Regel-Rücknahme geht
             paket(d, 'funktionen', 'ruecknahme'); paket(d, 'regel', 'ruecknahme')
-    merke('B: 9 Fälle (verdeckt/Testkonto/Wartende × 0/15/40): Einspielen, Probe, Rücknahme, Zweitlauf, Wiedereinspielen; neu angelegte Paare jeweils gleich der unabhängig berechneten Menge')
+    merke('B: 18 Fälle (verdeckt/Testkonto/Wartende × 0#15#40 × Bestand mit/ohne Angebotszeilen): Einspielen, Probe, Rücknahme, Zweitlauf, Wiedereinspielen; neu angelegte Paare jeweils gleich der unabhängig berechneten Menge')
 
 
 # ======================================================================================================= Teil C

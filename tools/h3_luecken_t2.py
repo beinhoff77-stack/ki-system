@@ -34,7 +34,7 @@ PLATZ = {
 GESPERRT = {'er': {'a262d7', 'd01e46', 'f85bfe'}, 'st': {'8f7cd9', 'd3b924', '64a564', 'e1b472', '9ef14d', '9683f1', '3d5d21', '974123'}}
 CFG = {
  'er': dict(key='er', tag='H3-T2ER', pre='h3_luecken_t2er', lz='einheitsrate', anker='verhaeltnis', eid=67, th=26, land=15, schl='groessen.proportional', draft='groessen.verhaeltnisse', ziel=6,
-            regel='rr.verhaeltnis', ns_pre='H3T2ER:groessen.proportional#',
+            regel='id.verhaeltnisse.wert_fuer_eins', ns_pre='H3T2ER:groessen.proportional#',
             kann='Preise und Geschwindigkeiten pro Einheit ausrechnen und Angebote über den Preis pro 100 g oder pro kg vergleichen',
             stadt=dict(name='Bayamo', breite=20.37368, laenge=-76.64272, geonames_id=3567597, geonames_name='Bayamo'),
             tf={'k': 'einheitsrate', 'text': 'Einheitsraten und Stückpreise', 'lernziele': ['einheitsrate']},
@@ -183,6 +183,11 @@ def inhalt_alt():
         return ink
     ink = json.loads((W / 'inhalte/themen/funktionen.quadratisch.json').read_text(encoding='utf-8'))['inhalt']
     ink['quellen'] = d['db']['quellen']   # Stand der Datenbank (die Datei hat andere Quellentexte)
+    lz = P['lz']   # Datei schon nachgezogen (--themen)? Dann die neue Etappe wieder herausnehmen: Vorzustand = Stand der Datenbank
+    ink['etappen'] = [e for e in ink['etappen'] if e['lernziel'] != lz]
+    for ab in ink['abschnitte']: ab['lernziele'] = [x for x in ab['lernziele'] if x != lz]
+    ink['teilfaehigkeiten'] = [t for t in ink['teilfaehigkeiten'] if t['k'] != lz]
+    for pf in pflicht_pfade(ink['bewertung']): liste_pfad(ink['bewertung'], pf)[:] = [x for x in liste_pfad(ink['bewertung'], pf) if x != lz]
     return ink
 
 
@@ -549,7 +554,7 @@ def etappe(mode, rows, et, hz):
   execute v_sql into v_fp_nach using v_ids, '{{}}'::bigint[], 2147483647;
   if v_fp_vor is distinct from v_fp_nach then v_f := v_f || format('Fingerabdruck verändert (Tabellen-Nr. %s)', (select string_agg(i::text, ',') from generate_subscripts(v_fp_vor, 1) i where v_fp_vor[i] is distinct from v_fp_nach[i])); end if;
 {AUDIT}
-  if not v_chain and v_audit is distinct from (case when v_z = 'neu' then jsonb_build_object('aufgabe', v_n_auf, 'einheit', 1, 'reise_stadt', (select count(*) from schule.reise_stadt s where s.land_id = @LAND@ and s.reihenfolge >= v_pos)) else '{{}}'::jsonb end) then
+  if not v_chain and v_audit is distinct from (case when v_z = 'neu' then jsonb_build_object('aufgabe', v_n_auf, 'einheit', 1, 'reise_stadt', (select count(*) from schule.reise_stadt s where s.land_id = @LAND@ and s.art = 'etappe' and s.reihenfolge >= v_pos)) else '{{}}'::jsonb end) then
     v_f := v_f || format('Schreibprüfung: %s', v_audit); end if;
   if array_length(v_f, 1) > 0 then raise exception '{T} ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
   v_bericht := jsonb_build_object('zustand_vorher', v_z, 'lernziel_stand_entfernt', v_nls, 'schreibzeilen_je_tabelle', v_audit);

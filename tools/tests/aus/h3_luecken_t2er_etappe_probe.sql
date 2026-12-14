@@ -38,7 +38,7 @@ begin
   v_z := case when v_i = 3 then 'alt' else 'neu' end;
   if md5(coalesce(v_row.inhalt::text, '')) is distinct from (case v_z when 'alt' then v_m_alt else v_m_neu end) then
     raise exception 'H3-T2ER-ETAPPE ABBRUCH, unverändert: Inhalt von Einheit 67 weder Vorzustand noch Zustand nach dem Paket (md5 %)', md5(coalesce(v_row.inhalt::text, '')); end if;
-  select count(*) into v_nrg from schule.aufgabe_regel q0 where q0.aufgabe_id = any(v_ids) and q0.regel = 'rr.verhaeltnis';
+  select count(*) into v_nrg from schule.aufgabe_regel q0 where q0.aufgabe_id = any(v_ids) and q0.regel = 'id.verhaeltnisse.wert_fuer_eins';
   select count(*), md5(string_agg(a.reihenfolge || (to_jsonb(f) - 'am' - 'aufgabe_id')::text, ';' order by a.reihenfolge, f.nr)) into v_nfb, v_ist_h from schule.aufgabe_fehlbild f join schule.aufgabe a on a.id = f.aufgabe_id where a.id = any(v_ids);
   if v_nrg <> v_n_auf or v_nfb <> 50 or v_ist_h is distinct from v_fbh then
     raise exception 'H3-T2ER-ETAPPE ABBRUCH, unverändert: Regel/Fehlbilder der Aufgaben (Paket RF) fehlen oder weichen ab (% Regeln, % Fehlbilder)', v_nrg, v_nfb; end if;

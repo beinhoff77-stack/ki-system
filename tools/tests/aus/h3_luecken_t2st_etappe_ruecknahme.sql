@@ -114,7 +114,7 @@ begin
     execute format('select count(*) from schule.%I where xmin = $1', tab) into cnt using v_xid;
     if cnt > 0 then v_audit := v_audit || jsonb_build_object(tab, cnt); end if;
   end loop;
-  if not v_chain and v_audit is distinct from (case when v_z = 'neu' then jsonb_build_object('aufgabe', v_n_auf, 'einheit', 1, 'reise_stadt', (select count(*) from schule.reise_stadt s where s.land_id = 44 and s.reihenfolge >= v_pos)) else '{}'::jsonb end) then
+  if not v_chain and v_audit is distinct from (case when v_z = 'neu' then jsonb_build_object('aufgabe', v_n_auf, 'einheit', 1, 'reise_stadt', (select count(*) from schule.reise_stadt s where s.land_id = 44 and s.art = 'etappe' and s.reihenfolge >= v_pos)) else '{}'::jsonb end) then
     v_f := v_f || format('Schreibprüfung: %s', v_audit); end if;
   if array_length(v_f, 1) > 0 then raise exception 'H3-T2ST-ETAPPE ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
   v_bericht := jsonb_build_object('zustand_vorher', v_z, 'lernziel_stand_entfernt', v_nls, 'schreibzeilen_je_tabelle', v_audit);

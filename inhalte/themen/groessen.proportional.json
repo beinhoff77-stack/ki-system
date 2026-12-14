@@ -38,7 +38,8 @@
      "einheit",
      "dreisatz",
      "geschickt",
-     "verhaeltnis"
+     "verhaeltnis",
+     "einheitsrate"
     ]
    },
    {
@@ -883,6 +884,71 @@
     "regel": "Rechne zuerst das bekannte Verhältnis aus (der ⟦Faktor⟧). Steht x vorn, ⟦multiplizierst⟧ du mit der Zahl dahinter. Steht x hinten, ⟦teilst⟧ du die Zahl davor durch den Faktor. Steht die gesuchte Zahl in der linken Hälfte der Gleichung, vertausche zuerst die beiden Seiten."
    },
    {
+    "lernziel": "einheitsrate",
+    "titel": "Einheitsraten und Stückpreise",
+    "regel": "Angebote vergleichen: ⟦Preis pro Einheit⟧ berechnen, z. B. pro 100 g. Der kleinere Wert ist günstiger.",
+    "schritte": [
+     {
+      "text": "A kostet mehr, enthält aber auch mehr."
+     },
+     {
+      "text": "Pro 100 g: A kostet 3,00 € : 7,5 = 0,40 €."
+     },
+     {
+      "text": "B kostet 2,20 € : 5 = 0,44 € pro 100 g.",
+      "bild": {
+       "einheit": "€ pro 100 g",
+       "werte": [
+        {
+         "name": "A",
+         "wert": 0.4
+        },
+        {
+         "name": "B",
+         "wert": 0.44
+        }
+       ]
+      }
+     },
+     {
+      "text": "Also ist ⟦Packung A günstiger⟧."
+     },
+     {
+      "text": "Auch Geschwindigkeit ist eine Einheitsrate: 150 km in 3 Stunden sind 150 km : 3 h = ⟦50 km/h⟧."
+     },
+     {
+      "text": "Kennst du die Rate, rechnest du mit mal weiter: 50 km/h · 4 h = ⟦200 km⟧."
+     }
+    ],
+    "fehler": "„B ist billiger, weil 2,20 € < 3,00 €“ ist falsch. B enthält weniger. Vergleiche den ⟦Preis pro gleicher Menge⟧.",
+    "einstieg": "Packung A hat 750 g für 3,00 €, Packung B 500 g für 2,20 €. Was ist günstiger? Vergleiche den Preis für dieselbe Menge, die ⟦Einheitsrate⟧.",
+    "woerter": [
+     [
+      "Einheitsrate",
+      "der Wert für genau 1 Einheit, z. B. Preis pro 100 g"
+     ],
+     [
+      "pro",
+      "je, für jede: 0,40 € pro 100 g"
+     ]
+    ],
+    "bild": {
+     "typ": "saeulen",
+     "einheit": "€",
+     "werte": [
+      {
+       "name": "A 750 g",
+       "wert": 3.0
+      },
+      {
+       "name": "B 500 g",
+       "wert": 2.2
+      }
+     ],
+     "zahlen": true
+    }
+   },
+   {
     "lernziel": "sach",
     "titel": "Sachaufgaben mit Dreisatz",
     "regel": "Prüfe zuerst, ob die Zuordnung ⟦proportional⟧ ist. Nur dann rechnest du mit dem Dreisatz.",
@@ -1125,6 +1191,13 @@
     "lernziele": [
      "aenderung"
     ]
+   },
+   {
+    "k": "einheitsrate",
+    "text": "Einheitsraten und Stückpreise",
+    "lernziele": [
+     "einheitsrate"
+    ]
    }
   ],
   "bewertung": {
@@ -1134,6 +1207,7 @@
     "einheit",
     "dreisatz",
     "geschickt",
+    "einheitsrate",
     "sach"
    ],
    "lernziele_vertiefung": [
@@ -9485,6 +9559,696 @@
    },
    "c": "12 * 18 // 4",
    "w": "12 : 4 = 3 km je cm. 3 · 18 = 54 km."
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Radfahrer legt in 5 Stunden 100 km zurück. Wie viele km sind das pro Stunde?"
+   },
+   "o": {
+    "wert": 20,
+    "einheit": "km/h"
+   },
+   "c": "100 / 5",
+   "w": "100 km : 5 h = 20 km pro Stunde.",
+   "h": "Rate = Weg : Zeit.",
+   "g": "direkt"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "4 Hefte kosten zusammen 8,80 €. Wie viel kostet ein Heft?"
+   },
+   "o": {
+    "wert": 2.2,
+    "einheit": "€"
+   },
+   "c": "44/5 / 4",
+   "w": "8,80 € : 4 = 2,20 €.",
+   "h": "Teile den Gesamtpreis durch die Anzahl.",
+   "g": "direkt"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Zug legt in 4 Stunden 240 km zurück. Wie viele km sind das pro Stunde?"
+   },
+   "o": {
+    "wert": 60,
+    "einheit": "km/h"
+   },
+   "c": "240 / 4",
+   "w": "240 km : 4 h = 60 km pro Stunde.",
+   "h": "Rate = Weg : Zeit.",
+   "g": "direkt"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Radfahrer legt in 5 Stunden 60 km zurück. Wie viele km sind das pro Stunde?"
+   },
+   "o": {
+    "wert": 12,
+    "einheit": "km/h"
+   },
+   "c": "60 / 5",
+   "w": "60 km : 5 h = 12 km pro Stunde.",
+   "h": "Rate = Weg : Zeit.",
+   "g": "direkt"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "3 Hefte kosten zusammen 3,30 €. Wie viel kostet ein Heft?"
+   },
+   "o": {
+    "wert": 1.1,
+    "einheit": "€"
+   },
+   "c": "33/10 / 3",
+   "w": "3,30 € : 3 = 1,10 €.",
+   "h": "Teile den Gesamtpreis durch die Anzahl.",
+   "g": "direkt"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Zug legt in 1,5 Stunden 150 km zurück. Wie viele km sind das pro Stunde?"
+   },
+   "o": {
+    "wert": 100,
+    "einheit": "km/h"
+   },
+   "c": "150 / 1.5",
+   "w": "150 km : 1,5 h = 100 km pro Stunde.",
+   "h": "Rate = Weg : Zeit.",
+   "g": "direkt"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Kaffee wird angeboten – A: 750 g für 9,15 €, B: 200 g für 3,30 €. Welches Angebot ist am günstigsten?"
+   },
+   "a": [
+    "Beide gleich günstig",
+    "Angebot A",
+    "Angebot B"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "A: 9,15 € : 7,5 ≈ 1,22 € pro 100 g; B: 3,30 € : 2 ≈ 1,65 € pro 100 g. Am wenigsten pro 100 g kostet A.",
+   "h": "Berechne für jedes Angebot den Preis pro 100 g.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Eine Packung Käse mit 200 g kostet 7,90 €. Wie viel kostet das pro 100 g?"
+   },
+   "o": {
+    "wert": 3.95,
+    "einheit": "€"
+   },
+   "c": "7.9 / (200 / 100)",
+   "w": "200 g sind 2-mal 100 g. 7,90 € : 2 = 3,95 €.",
+   "h": "Wie oft passen 100 g in die Packung?",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Kaffee wird angeboten – A: 1 000 g für 8,70 €, B: 250 g für 4 €. Welches Angebot ist am günstigsten?"
+   },
+   "a": [
+    "Angebot B",
+    "Beide gleich günstig",
+    "Angebot A"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "A: 8,70 € : 10 ≈ 0,87 € pro 100 g; B: 4 € : 2,5 ≈ 1,6 € pro 100 g. Am wenigsten pro 100 g kostet A.",
+   "h": "Berechne für jedes Angebot den Preis pro 100 g.",
+   "g": "transfer"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Kaffee wird angeboten – A: 1 000 g für 17,20 €, B: 500 g für 9,15 €. Welches Angebot ist am günstigsten?"
+   },
+   "a": [
+    "Angebot B",
+    "Angebot A",
+    "Beide gleich günstig"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "A: 17,20 € : 10 ≈ 1,72 € pro 100 g; B: 9,15 € : 5 ≈ 1,83 € pro 100 g. Am wenigsten pro 100 g kostet A.",
+   "h": "Berechne für jedes Angebot den Preis pro 100 g.",
+   "g": "transfer"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Eine Packung Kaffee mit 250 g kostet 8,25 €. Wie viel kostet das pro 100 g?"
+   },
+   "o": {
+    "wert": 3.3,
+    "einheit": "€"
+   },
+   "c": "8.25 / (250 / 100)",
+   "w": "250 g sind 2,5-mal 100 g. 8,25 € : 2,5 = 3,30 €.",
+   "h": "Wie oft passen 100 g in die Packung?",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Äpfel kosten 1,50 € pro kg. Wie viel kosten 6 kg?"
+   },
+   "o": {
+    "wert": 9,
+    "einheit": "€"
+   },
+   "c": "1.5 * 6",
+   "w": "6 · 1,50 € = 9 €.",
+   "h": "Einheitsrate mal Menge.",
+   "g": "direkt"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Äpfel kosten 2,40 € pro kg. Wie viel kosten 12 kg?"
+   },
+   "o": {
+    "wert": 28.8,
+    "einheit": "€"
+   },
+   "c": "2.4 * 12",
+   "w": "12 · 2,40 € = 28,80 €.",
+   "h": "Einheitsrate mal Menge.",
+   "g": "direkt"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Kaffee wird angeboten – A: 250 g für 3,30 €, B: 750 g für 7,20 €. Welches Angebot ist am günstigsten?"
+   },
+   "a": [
+    "Angebot A",
+    "Beide gleich günstig",
+    "Angebot B"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "A: 3,30 € : 2,5 ≈ 1,32 € pro 100 g; B: 7,20 € : 7,5 ≈ 0,96 € pro 100 g. Am wenigsten pro 100 g kostet B.",
+   "h": "Berechne für jedes Angebot den Preis pro 100 g.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Kaffee wird angeboten – A: 1 000 g für 12,30 €, B: 400 g für 6,90 €, C: 500 g für 7,65 €. Welches Angebot ist am günstigsten?"
+   },
+   "a": [
+    "Angebot C",
+    "Angebot B",
+    "Angebot A"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "A: 12,30 € : 10 ≈ 1,23 € pro 100 g; B: 6,90 € : 4 ≈ 1,725 € pro 100 g; C: 7,65 € : 5 ≈ 1,53 € pro 100 g. Am wenigsten pro 100 g kostet A.",
+   "h": "Berechne für jedes Angebot den Preis pro 100 g.",
+   "g": "transfer"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "test",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Kaffee wird angeboten – A: 750 g für 11,70 €, B: 400 g für 7,50 €. Welches Angebot ist am günstigsten?"
+   },
+   "a": [
+    "Beide gleich günstig",
+    "Angebot A",
+    "Angebot B"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "A: 11,70 € : 7,5 ≈ 1,56 € pro 100 g; B: 7,50 € : 4 ≈ 1,875 € pro 100 g. Am wenigsten pro 100 g kostet A."
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Eine Packung Nüsse mit 200 g kostet 7,90 €. Wie viel kostet das pro 100 g?"
+   },
+   "o": {
+    "wert": 3.95,
+    "einheit": "€"
+   },
+   "c": "7.9 / (200 / 100)",
+   "w": "200 g sind 2-mal 100 g. 7,90 € : 2 = 3,95 €."
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Eine Packung Müsli mit 400 g kostet 10,40 €. Wie viel kostet das pro 100 g?"
+   },
+   "o": {
+    "wert": 2.6,
+    "einheit": "€"
+   },
+   "c": "10.4 / (400 / 100)",
+   "w": "400 g sind 4-mal 100 g. 10,40 € : 4 = 2,60 €."
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "korrektur",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Kaffee wird angeboten – A: 250 g für 3,50 €, B: 500 g für 5,60 €. Welches Angebot ist am günstigsten?"
+   },
+   "a": [
+    "Angebot A",
+    "Beide gleich günstig",
+    "Angebot B"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "A: 3,50 € : 2,5 ≈ 1,4 € pro 100 g; B: 5,60 € : 5 ≈ 1,12 € pro 100 g. Am wenigsten pro 100 g kostet B."
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Eine Packung Nüsse mit 400 g kostet 9 €. Wie viel kostet das pro 100 g?"
+   },
+   "o": {
+    "wert": 2.25,
+    "einheit": "€"
+   },
+   "c": "9.0 / (400 / 100)",
+   "w": "400 g sind 4-mal 100 g. 9 € : 4 = 2,25 €."
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Radfahrer legt in 2 Stunden 24 km zurück. Wie viele km sind das pro Stunde?"
+   },
+   "o": {
+    "wert": 12,
+    "einheit": "km/h"
+   },
+   "c": "24 / 2",
+   "w": "24 km : 2 h = 12 km pro Stunde."
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Kaffee wird angeboten – A: 250 g für 3,90 €, B: 1 000 g für 9,80 €. Welches Angebot ist am günstigsten?"
+   },
+   "a": [
+    "Angebot A",
+    "Beide gleich günstig",
+    "Angebot B"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "A: 3,90 € : 2,5 ≈ 1,56 € pro 100 g; B: 9,80 € : 10 ≈ 0,98 € pro 100 g. Am wenigsten pro 100 g kostet B."
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Kaffee wird angeboten – A: 200 g für 2,60 €, B: 500 g für 4,45 €. Welches Angebot ist am günstigsten?"
+   },
+   "a": [
+    "Angebot A",
+    "Angebot B",
+    "Beide gleich günstig"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "A: 2,60 € : 2 ≈ 1,3 € pro 100 g; B: 4,45 € : 5 ≈ 0,89 € pro 100 g. Am wenigsten pro 100 g kostet B."
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Radfahrer legt in 0,5 Stunden 12 km zurück. Wie viele km sind das pro Stunde?"
+   },
+   "o": {
+    "wert": 24,
+    "einheit": "km/h"
+   },
+   "c": "12 / 0.5",
+   "w": "12 km : 0,5 h = 24 km pro Stunde."
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Radfahrer legt in 4 Stunden 48 km zurück. Wie viele km sind das pro Stunde?"
+   },
+   "o": {
+    "wert": 12,
+    "einheit": "km/h"
+   },
+   "c": "48 / 4",
+   "w": "48 km : 4 h = 12 km pro Stunde."
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Angebot A: 3 Stück für 2,40 €. Angebot B: 5 Stück für 3,75 €. Um wie viel Cent ist ein Stück bei B günstiger?"
+   },
+   "o": {
+    "wert": 5,
+    "einheit": "ct"
+   },
+   "c": "240/3 - 375/5",
+   "w": "A: 2,40 € : 3 = 0,80 €. B: 3,75 € : 5 = 0,75 €. Unterschied 5 ct.",
+   "h": "Berechne den Stückpreis bei beiden.",
+   "g": "verknuepfen"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Aktion „4 nehmen, 3 bezahlen“: Ein Stück kostet sonst 1,20 €. Wie viel kostet ein Stück bei der Aktion?"
+   },
+   "o": {
+    "wert": 0.9,
+    "einheit": "€"
+   },
+   "c": "3*1.2/4",
+   "w": "Man zahlt 3 · 1,20 € = 3,60 € für 4 Stück. 3,60 € : 4 = 0,90 €.",
+   "h": "Wie viel zahlt man für 4 Stück?",
+   "g": "einkleidung"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Saft: 1,5 l kosten 1,95 €, 0,75 l kosten 1,05 €. Wie viele Euro spart man pro Liter mit der großen Flasche?"
+   },
+   "o": {
+    "wert": 0.1,
+    "einheit": "€"
+   },
+   "c": "1.05/0.75 - 1.95/1.5",
+   "w": "Groß: 1,95 € : 1,5 = 1,30 € pro l. Klein: 1,05 € : 0,75 = 1,40 € pro l. Ersparnis 0,10 €.",
+   "h": "Berechne den Literpreis beider Flaschen.",
+   "g": "verknuepfen"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Auto verbraucht 6 Liter auf 100 km. Wie weit kommt es mit 45 Litern?"
+   },
+   "o": {
+    "wert": 750,
+    "einheit": "km"
+   },
+   "c": "45/6*100",
+   "w": "1 Liter reicht für 100 : 6 km. 45 Liter: 45 : 6 · 100 = 750 km.",
+   "h": "Wie viele „6-Liter-Portionen“ stecken in 45 Litern?",
+   "g": "umkehr"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Drucker druckt 18 Seiten in 45 Sekunden. Wie viele Seiten schafft er pro Minute?"
+   },
+   "o": {
+    "wert": 24
+   },
+   "c": "18/45*60",
+   "w": "Pro Sekunde 18 : 45 = 0,4 Seiten. Pro Minute 0,4 · 60 = 24 Seiten.",
+   "h": "Achte auf die Einheit: Minute statt Sekunde.",
+   "g": "verknuepfen"
+  },
+  {
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Läuferin A schafft 400 m in 80 s, Läuferin B 1 km in 210 s. Wer ist schneller?"
+   },
+   "a": [
+    "B",
+    "A",
+    "beide gleich schnell"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "A: 400 : 80 = 5 m/s. B: 1 000 : 210 ≈ 4,76 m/s. A ist schneller.",
+   "h": "Berechne für beide die Meter pro Sekunde.",
+   "g": "begruenden"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Angabe ist eine Einheitsrate?"
+   },
+   "a": [
+    "12 Äpfel in der Tüte",
+    "3 € pro kg",
+    "3 € für 2 kg",
+    "2 kg Äpfel"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Eine Einheitsrate gibt an, wie viel auf genau eine Einheit kommt: 3 € für 1 kg.",
+   "h": "Auf wie viel bezieht sich die Angabe?",
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 1,
+   "g": "erkennen"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Jemand vergleicht 500 g für 4 € mit 1 kg für 7 € und sagt: „Das erste ist billiger, weil 4 € weniger ist als 7 €.“ Was stimmt?"
+   },
+   "a": [
+    "Falsch: Das zweite kostet 14 € pro kg.",
+    "Richtig.",
+    "Falsch: Beide sind gleich teuer.",
+    "Falsch: Pro kg kostet das erste 8 €, das zweite nur 7 €."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Man muss gleiche Mengen vergleichen: 500 g für 4 € sind 8 € pro kg.",
+   "h": "Rechne beide auf 1 kg um.",
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 3,
+   "g": "fehler"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Packung A: 400 g für 5,20 €. Packung B: 600 g für p €. Bei welchem Preis p sind beide gleich günstig?"
+   },
+   "o": {
+    "wert": 7.8,
+    "einheit": "€"
+   },
+   "c": "5.2 / 4 * 6",
+   "w": "A kostet 5,20 € : 4 = 1,30 € pro 100 g. Gleich günstig: 6 · 1,30 € = 7,80 €.",
+   "h": "Berechne den Preis pro 100 g.",
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 3,
+   "g": "parameter"
+  },
+  {
+   "y": "luecken",
+   "f": {
+    "text": "Saft: einzeln 1 l für 1,20 € oder im 6er-Pack (je 1 l) für 6,30 €. a) Wie viel Cent kostet 1 l im 6er-Pack? b) Wie viel Cent spart man pro Liter?",
+    "schablone": "a) □ ct; b) □ ct",
+    "hinweis": "Je Lücke eine ganze Zahl."
+   },
+   "o": {
+    "werte": [
+     105,
+     15
+    ]
+   },
+   "c": [
+    "630 // 6",
+    "120 - 105"
+   ],
+   "w": "a) 6,30 € : 6 = 1,05 € = 105 ct. b) 120 ct − 105 ct = 15 ct.",
+   "h": "Rechne in Cent.",
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "uebung",
+   "s": 3,
+   "g": "pruefung"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Ein Wasserhahn füllt eine Wanne in 12 Minuten, ein zweiter in 6 Minuten. Wie lange dauert es mit beiden zusammen?"
+   },
+   "o": {
+    "wert": 4,
+    "einheit": "min"
+   },
+   "c": "4",
+   "w": "Pro Minute füllt der erste 1/12, der zweite 1/6 = 2/12 der Wanne. Zusammen 3/12 = 1/4 pro Minute, also 4 Minuten.",
+   "h": "Welchen Teil der Wanne füllt jeder Hahn pro Minute?",
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Ein Auto fährt 60 km mit 60 km/h und danach 60 km mit 120 km/h. Wie groß ist die Durchschnittsgeschwindigkeit?"
+   },
+   "o": {
+    "wert": 80,
+    "einheit": "km/h"
+   },
+   "c": "120 / 1.5",
+   "w": "Zeit: 1 h + 0,5 h = 1,5 h für 120 km. 120 : 1,5 = 80 km/h – nicht 90 km/h, denn das Auto ist länger langsam unterwegs.",
+   "h": "Rechne die Gesamtzeit aus.",
+   "l": "einheitsrate",
+   "t": "einheitsrate",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
   }
  ]
 }

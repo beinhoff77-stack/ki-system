@@ -64,7 +64,7 @@ begin
     into v_n, cnt from schule.lernziel_stand where einheit_id = 67 and lernziel = 'einheitsrate';
   if cnt > 0 then v_f := v_f || format('lernziel_stand: %s Zeilen mit Fortschritt zur Etappe einheitsrate – Rücknahme gesperrt (Kind hat schon geübt)', cnt); end if;
   if v_z = 'neu' then
-  select count(*) into v_nrg from schule.aufgabe_regel q0 where q0.aufgabe_id = any(v_ids) and q0.regel = 'rr.verhaeltnis';
+  select count(*) into v_nrg from schule.aufgabe_regel q0 where q0.aufgabe_id = any(v_ids) and q0.regel = 'id.verhaeltnisse.wert_fuer_eins';
   select count(*), md5(string_agg(a.reihenfolge || (to_jsonb(f) - 'am' - 'aufgabe_id')::text, ';' order by a.reihenfolge, f.nr)) into v_nfb, v_ist_h from schule.aufgabe_fehlbild f join schule.aufgabe a on a.id = f.aufgabe_id where a.id = any(v_ids);
     if v_nrg <> v_n_auf or v_nfb <> 50 or v_ist_h is distinct from v_fbh then v_f := v_f || format('Regel/Fehlbilder (RF) weichen vom Sollbestand ab (%s Regeln, %s Fehlbilder)', v_nrg, v_nfb); end if;
   end if;
@@ -114,7 +114,7 @@ begin
     execute format('select count(*) from schule.%I where xmin = $1', tab) into cnt using v_xid;
     if cnt > 0 then v_audit := v_audit || jsonb_build_object(tab, cnt); end if;
   end loop;
-  if not v_chain and v_audit is distinct from (case when v_z = 'neu' then jsonb_build_object('aufgabe', v_n_auf, 'einheit', 1, 'reise_stadt', (select count(*) from schule.reise_stadt s where s.land_id = 15 and s.reihenfolge >= v_pos)) else '{}'::jsonb end) then
+  if not v_chain and v_audit is distinct from (case when v_z = 'neu' then jsonb_build_object('aufgabe', v_n_auf, 'einheit', 1, 'reise_stadt', (select count(*) from schule.reise_stadt s where s.land_id = 15 and s.art = 'etappe' and s.reihenfolge >= v_pos)) else '{}'::jsonb end) then
     v_f := v_f || format('Schreibprüfung: %s', v_audit); end if;
   if array_length(v_f, 1) > 0 then raise exception 'H3-T2ER-ETAPPE ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(v_f, 1), array_to_string(v_f, ' | '); end if;
   v_bericht := jsonb_build_object('zustand_vorher', v_z, 'lernziel_stand_entfernt', v_nls, 'schreibzeilen_je_tabelle', v_audit);

@@ -2,7 +2,7 @@
 
 Stand 13.12.2026, Rolle didaktiker. Nichts committet, nichts in bestand/ geändert. Skript: `/home/claude/skripte/lernweg/uebersicht.py` (liest nur lernziele.json, Lektionen 1 bis 17, zum Nachprüfen der Kennungen).
 
-**Kennzeichnung:** **[Fakt]** = steht in Bestand oder Eingangsdateien (Quelle genannt). **[Ableitung]** = von mir aus Fakten geschlossen oder gerechnet. **[Einschätzung]** = mein Urteil, zu erproben. **[Annahme-G]** = Annahme zur Regel für „gekonnt“ (entwirft ein anderer Helfer). **[Annahme-W]** = Annahme zum Wiederholungsmodus (ebenso). Alle Minutenangaben sind Inhaltsumfang je Sitzung, keine festen Tagesvorgaben (Sebastian: Kind lernt so viel es will [Fakt, Memory 9.12.]).
+**Kennzeichnung:** **[Fakt]** = steht in Bestand oder Eingangsdateien (Quelle genannt). **[Ableitung]** = von mir aus Fakten geschlossen oder gerechnet. **[Einschätzung]** = mein Urteil, zu erproben. **[Annahme-G]** = Annahme zur Regel für „gekonnt“ (entwirft ein anderer Helfer). **[Annahme-W]** = Annahme zum Wiederholungsmodus (ebenso). Alle Minutenangaben sind Inhaltsumfang je Sitzung, keine festen Tagesvorgaben (der Nutzer: Kind lernt so viel es will [Fakt, Memory 9.12.]).
 
 **Übernommene Vorgaben [Fakt]:** Freie Übersetzungen bewertet nur GPT-6 Luna (Denken „low“, Antwort nur aus fester Liste „richtig / falsch / Fehlerart“); der Hinweistext für das Kind kommt aus dem festen Katalog. Das Verfahren „erst Variantenliste, dann Modell“ ist in allen Eingangsdateien ignoriert (betrifft konzept.md Station 7, entscheidungen.md E4/E5, empfehlung.md Punkt 3, katalog.md A12). Ablauf je Grammatikschritt: Stationen 0 bis 8 laut konzept.md.
 

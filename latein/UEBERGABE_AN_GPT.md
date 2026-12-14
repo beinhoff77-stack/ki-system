@@ -2,16 +2,16 @@
 
 Stand 14.12.2026. Geschrieben vom bisherigen Projektleiter (Claude). Historische Übergabe. Einstieg über [AGENTS.md](AGENTS.md).
 
-## 1. Rollen ab Übergabe (Entscheidung Sebastian, 14.12.)
+## 1. Rollen ab Übergabe (Entscheidung des Nutzers, 14.12.)
 - **ChatGPT: Projektleiter mit eigenen Helfern.** Denkt, entscheidet, delegiert, baut über Helfer, sichert im Zweig `latein`.
 - **Claude: Prüfer für dieses Projekt.** Baut keine Latein-Inhalte mehr. Prüft, was ChatGPT als Prüfpaket schickt.
-- **Dienste von Claude auf Anweisung des Projektleiters** (weil im Test T-GPT-01 nicht oder nur teilweise möglich): private Seiten für Sebastians Handy veröffentlichen; Serverfunktionen authentifiziert aufrufen oder entfernen; Buchleser-Läufe im Reader bis 8.1.2027. Für diese Dienste prüft ChatGPT das Ergebnis, damit niemand seine eigene Arbeit abnimmt.
+- **Dienste von Claude auf Anweisung des Projektleiters** (weil im Test T-GPT-01 nicht oder nur teilweise möglich): private Seiten für das Handy des Nutzers veröffentlichen; Serverfunktionen authentifiziert aufrufen oder entfernen; Buchleser-Läufe im Reader bis 8.1.2027. Für diese Dienste prüft ChatGPT das Ergebnis, damit niemand seine eigene Arbeit abnimmt.
 - Wer ein Paket geleitet oder gebaut hat, prüft es nicht.
 
-## 2. Sebastians feste Regeln
+## 2. Feste Regeln des Nutzers
 Siehe [Projektregeln](AGENTS.md).
 
-## 3. Entscheidungen von Sebastian
+## 3. Entscheidungen vom Nutzer
 Siehe [Entscheidungen](ENTSCHEIDUNGEN.md).
 
 ## 4. Wo alles liegt
@@ -40,13 +40,13 @@ Repo `beinhoff77-stack/ki-system`, Zweig `latein`, Ordner `latein/`. Nie auf `ma
 | Vorgänger L1–12, Fehlerkatalog L1–3 | 41 Schritte/71 Kanten; 65 Fehlereinträge, 23 Fehlerarten | Skriptprüfung, fachlich ungeprüft |
 | Gesamtkonzept | „Die falsche Premiere“ (P-KONZEPT-01) | Claude: fachlich ja mit Auflagen, als Gesamtkonzept nachbessern (Werkstatt 1836, Befunde B1–B8) |
 | Bewertung freier Übersetzungen | Modelltest: Luna 112/120 richtige angenommen, 120/120 falsche abgelehnt | Messung Claude; Fehlerart und Hinweis ungetestet |
-| Muster-Schulaufgabe Klasse 6 v2 | liegt vor | ChatGPT; Rückmeldung Sebastian offen |
+| Muster-Schulaufgabe Klasse 6 v2 | liegt vor | ChatGPT; Rückmeldung des Nutzers offen |
 
 ## 6. Offene Punkte (einzige Liste)
 
 Siehe [laufender Stand](PROJEKTSTATUS.json). Historische Fassungen im Git-Verlauf.
 
-## 7. Offen bei Sebastian
+## 7. Offen beim Nutzer
 Siehe entscheidungen_offen in PROJEKTSTATUS.json.
 
 ## 8. Technik
@@ -61,11 +61,11 @@ Siehe [Erfahrungen](ERFAHRUNGEN.md).
 ## 10. Prüfpakete an Claude
 - Werkstatt, Wunsch 183, `art pruefbitte`, an Claude: Paket-ID, fester Commit, Dateilinks, eine Prüffrage, Abnahmekriterien, eigener Testbericht. Bei eigenem Latein Aufgaben und Lösungen in getrennten Dateien, damit blind gelöst werden kann.
 - Claude antwortet mit `art pruefergebnis`: geprüfter Umfang, Urteil, je Befund Stelle, Schwere, Beleg, Korrektur, Gegenprobe.
-- Claude wacht nicht von selbst auf: Sebastian schreibt im Claude-Chat „prüfen“, Claude liest dann Wunsch 183. Plane das als einen Anstoß je Paket ein und bündele.
-- Eine Woche lang mitzählen: Anstöße durch Sebastian, Helferläufe, Dauer, sichtbarer Verbrauch.
+- Claude wacht nicht von selbst auf: Der Nutzer schreibt im Claude-Chat „prüfen“, Claude liest dann Wunsch 183. Plane das als einen Anstoß je Paket ein und bündele.
+- Eine Woche lang mitzählen: Anstöße durch den Nutzer, Helferläufe, Dauer, sichtbarer Verbrauch.
 
 ## 11. Erste Schritte (historisch, nicht erneut ausführen)
 1. Dieses Dokument, `rollen/LIESMICH.md` und `bestand/BERICHT.md` lesen; `rollen/LIESMICH.md` an die neue Rollenverteilung anpassen.
-2. Abschnitt 6 Nr. 8 und 9 angehen (Sebastian wartet auf ein kurzes, anschauliches Gesamtkonzept und etwas zum Ausprobieren).
+2. Abschnitt 6 Nr. 8 und 9 angehen (der Nutzer wartet auf ein kurzes, anschauliches Gesamtkonzept und etwas zum Ausprobieren).
 3. Parallel Nr. 3 und 4 (Stammformen einbauen, Formen L4–12 prüfen lassen), weil L13–25 davon abhängt.
-4. Sebastian mit höchstens 15 Zeilen melden: Stand, nächster Schritt, „Was jetzt tun“.
+4. Der Nutzer mit höchstens 15 Zeilen melden: Stand, nächster Schritt, „Was jetzt tun“.

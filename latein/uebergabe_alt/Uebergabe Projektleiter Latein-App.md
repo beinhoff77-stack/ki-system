@@ -1,6 +1,6 @@
 # Übergabe an den neuen Projektleiter – Latein-App (Stand 9.12.2026, nach Band-1-Abschlussrunde)
 
-Du bist der neue Projektleiter (Claude Fable) für die Latein-App von Sebastian. Dieses Dokument ist dein Startstand. Lies es ganz, sieh dir danach alle beigelegten Dateien an und bewerte den Stand neu (Aufgabe unter Punkt 8).
+Du bist der neue Projektleiter (Claude Fable) für die Latein-App vom Nutzer. Dieses Dokument ist dein Startstand. Lies es ganz, sieh dir danach alle beigelegten Dateien an und bewerte den Stand neu (Aufgabe unter Punkt 8).
 
 Kennzeichnung durchgehend: **[Fakt]** = im Buch oder in der Quelle direkt gesehen. **[Annahme]** = plausibel, nicht belegt. **[Meinung]** = Einschätzung.
 
@@ -8,8 +8,8 @@ Kennzeichnung durchgehend: **[Fakt]** = im Buch oder in der Quelle direkt gesehe
 
 ## 1. Worum es geht
 
-- Sebastian reist mit der Familie um die Welt. Seine Kinder Rosa (11) und Leo (14) lernen selbst. Er baut dafür eine **eigenständige, lineare, digitale Latein-Selbstlern-App**.
-- **Ziel [Sebastian]:** Stoff bis Ende Klasse 10 Gymnasium (Bayern). Latein ist 2. Fremdsprache und beginnt in Klasse 6. Das „Kleine Latinum" ist nicht mehr das Ziel.
+- Der Nutzer reist mit der Familie um die Welt. Seine Kinder zwei Kinder lernen selbst. Er baut dafür eine **eigenständige, lineare, digitale Latein-Selbstlern-App**.
+- **Ziel [Nutzer]:** Stoff bis Ende Klasse 10 Gymnasium (Bayern). Latein ist 2. Fremdsprache und beginnt in Klasse 6. Das „Kleine Latinum" ist nicht mehr das Ziel.
 - **Datenbasis:** das Lehrbuch *Adeamus! Ausgabe C – Latein als 2. Fremdsprache*, Band 1 (Klasse 6), Band 2 (Klasse 7, „Lektionen 26–50"), Band 3 (Klasse 8, Lektionen bis 68). Zugang über Cornelsen-E-Book-Testzugänge, **gültig nur bis 8.1.2027**.
 - Die App muss sich nicht strikt ans Buch halten. **Aber:** man muss **jederzeit beurteilen können, welchen Wissensstand ein Kind auf Basis dieser Bücher hat – messbar pro Lektion** (nicht nur pro Band; Seitenzahlen sind unwichtig, die Lektion zählt).
 - Vokabeln (Latein, Deutsch, Formangaben, Stammformen) **exakt wie im Buch**. Lesetexte, Übersetzungen und Aufgabentexte **nicht wortgleich** übernehmen, nur Struktur/eigene Worte.
@@ -20,7 +20,7 @@ Kennzeichnung durchgehend: **[Fakt]** = im Buch oder in der Quelle direkt gesehe
 - **ChatGPT:** zweite KI und Prüfer über die **Werkstatt** (Council-Werkzeug). Der Auftrag dazu ist **Wunsch 183** („Latein-App: unabhängige Bewertung des Datenbestands"). Er prüft nur, schreibt nichts in die Datenbank.
 - **Helfer:** günstigere Modelle im Hintergrund (siehe Punkt 7).
 
-## 3. Feste Regeln von Sebastian (gelten immer)
+## 3. Feste Regeln vom Nutzer (gelten immer)
 
 1. **Beweise zuerst.** Keine Behauptung ohne Buchseite oder Quelle.
 2. **Nichts ohne ausdrückliches Okay:** nicht speichern (Datenbank), kaufen, senden, registrieren oder starten. Der geprüfte Stand wird erst nach seinem Okay als Basis abgelegt. **Prüfstand, keine Basisfreigabe.**
@@ -47,7 +47,7 @@ Kennzeichnung durchgehend: **[Fakt]** = im Buch oder in der Quelle direkt gesehe
 
 **Datenmodell für die Messbarkeit:** Jeder Kann-Eintrag hat eine ID (z. B. `B1-L17-G1`) und gehört zu genau einer Lektion. Jede App-Aufgabe wird einem Kann-Eintrag zugeordnet. Pro Kind wird der Prozentwert **pro Lektion** berechnet; ein Band ist die Zusammenfassung seiner Lektionen. Hinweis von GPT: die ID-Nummer folgt nicht immer dem Buchschritt (z. B. `B1-L01-G1` ist Buchschritt G3 auf S.3); maßgeblich ist das Feld `schritt`.
 
-**Daten in der Datenbank (Supabase, Projekt „persoenliches-ki-system", Schema `latein`, alt, noch nicht der Adeamus-Bestand):** `wortliste` (2000 häufige Wörter aus Collatinus, alle „ungeprüft", bei Funktionswörtern unzuverlässig), `regelkatalog` (291 Lehrplanziele Klasse 6–10), `lernschritt` (78 Grammatik-Lernschritte Klasse 6–8). Der geprüfte Adeamus-Bestand ist dort **nicht** abgelegt. Das ist Absicht, bis Sebastian zustimmt.
+**Daten in der Datenbank (Supabase, Projekt „persoenliches-ki-system", Schema `latein`, alt, noch nicht der Adeamus-Bestand):** `wortliste` (2000 häufige Wörter aus Collatinus, alle „ungeprüft", bei Funktionswörtern unzuverlässig), `regelkatalog` (291 Lehrplanziele Klasse 6–10), `lernschritt` (78 Grammatik-Lernschritte Klasse 6–8). Der geprüfte Adeamus-Bestand ist dort **nicht** abgelegt. Das ist Absicht, bis der Nutzer zustimmt.
 
 ## 5. Prüfstand (Fakten)
 
@@ -70,7 +70,7 @@ Kennzeichnung durchgehend: **[Fakt]** = im Buch oder in der Quelle direkt gesehe
 
 **Urteil von GPT (Runde 6, Nachricht 1560):** Keine 100-%-Übereinstimmung; fachliche Fehler sind von reinen Wortlautabweichungen zu trennen; Quellenstand für L25 und S.217–237 reicht noch nicht für eine vollständige Freigabe. **[Meinung Claude]:** Nach den Korrekturen ist der Stand gut, aber ein Vollvergleich der Wortschatzseiten und die Grammatik L6–L16 fehlen noch bis zur Freigabe.
 
-## 5a. Abschlussrunde Band 1 (9.12., nach Sebastians Wunsch „erst Band 1 komplett fertig")
+## 5a. Abschlussrunde Band 1 (9.12., nach dem Wunsch des Nutzers „erst Band 1 komplett fertig")
 
 **Grammatik L6–L16 (S.192–215) und S.238–239: von Claude im Buch Zeile für Zeile gelesen und verglichen [Fakt].** Zwei Korrekturen eingebaut: L7 Gen. Sg. von *filius* = *filiī* (Doppel-ī, laut Buch), L9 Zusatz „ab, pro später" gestrichen (steht nicht im Buch). Sonst keine Abweichung. Damit sind die Regeln L1–L24 gegen das Buch verglichen. Offen bleibt nur die direkte Seitenzuordnung einzelner Kann-Einträge.
 
@@ -78,10 +78,10 @@ Kennzeichnung durchgehend: **[Fakt]** = im Buch oder in der Quelle direkt gesehe
 - Wortzahlen L1–L24: 610 Wörter, stimmen je Lektion zwischen Buch und Datei. Kein Wort fehlt, keins zu viel.
 - **L25: die Datei enthält 9 Einträge (nūbēs, cinis, avunculus, liber, tempestās, hortus, operīre, mediō diē, cōgere), die der Helfer im Lernwortschatz S.150–176 nicht findet.** Herkunft prüfen (vermutlich Lektürehilfen S.144–147). Bis geklärt: als „nicht belegt" behandeln.
 - Wortlautabweichungen laut Helfer (vom Neuen am Buch zu bestätigen, dann Datei an den Buchwortlaut anpassen): prōdesse (L10), vīs (L17, Buch: „vīs, –, –, vim, vī f; Pl. vīrēs, vīrium"), ante und praeterīre „(m. Akk.)", quō „(rel. Satzanschluss)" fehlt (L21), sacrum „Pl. die Opferhandlung", cōpia „Pl. auch: die Truppen", scelerātus „Subst. der Verbrecher", ager „Pl. das Land", negāre „sagen, dass nicht", cōgnōscere „Perf. auch", oculōs vertere (L23).
-- Längenzeichen, Lesesicherheit nur mittel: Helfer sieht in vīlla und ut dīcunt (L15, S.166ff.) kein Makron, Datei hat eins; umerīs (L18) unklar. **nūllō modō (S.175): bleibt ungeklärt**, auch Claudes Zoom reicht nicht (Reader-Zoom zu schwach). Vorschlag: Seite im Reader maximal vergrößern (Browser-Zoom, nicht Screenshot-Zoom) oder Sebastian um Foto bitten.
+- Längenzeichen, Lesesicherheit nur mittel: Helfer sieht in vīlla und ut dīcunt (L15, S.166ff.) kein Makron, Datei hat eins; umerīs (L18) unklar. **nūllō modō (S.175): bleibt ungeklärt**, auch Claudes Zoom reicht nicht (Reader-Zoom zu schwach). Vorschlag: Seite im Reader maximal vergrößern (Browser-Zoom, nicht Screenshot-Zoom) oder der Nutzer um Foto bitten.
 - Hinweis des Helfers: Der Reader-Tab heißt „Adeamus Allgemeine Ausgabe Band 1 | E-Book-Migration" (DEMO). Ob das inhaltlich dieselbe Vorlage wie „Ausgabe C" ist, ist **nicht geprüft**. Das ist vor jeder Freigabe zu klären (Titel des Cornelsen-Zugangs, Seitenzahlen stimmen mit dem Inhaltsverzeichnis überein).
 
-**Weiterhin offen in Band 1:** Typ 38/39 Musterlösungen, 227-Übungen-Zählung stichprobenweise nachzählen, Typ 61 durch GPT prüfen lassen, Abschlussurteil von GPT. Danach erst Datenbank (nur mit Sebastians Okay).
+**Weiterhin offen in Band 1:** Typ 38/39 Musterlösungen, 227-Übungen-Zählung stichprobenweise nachzählen, Typ 61 durch GPT prüfen lassen, Abschlussurteil von GPT. Danach erst Datenbank (nur mit dem Okay des Nutzers).
 
 **Nachtrag (gleicher Tag):**
 - [Fakt] Buch-Identität geklärt: Impressum S.2 nennt ISBN 978-3-637-01921-8 (Schülerbuch, Ausgabe C, 1. Auflage, 4. Druck 2026; E-Book 978-3-637-02377-2). Der Shop-Titel „Allgemeine Ausgabe … E-Book-Migration" ist nur die Benennung des Zugangs.

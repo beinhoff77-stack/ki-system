@@ -22,7 +22,7 @@ Stand und Ideen zunächst direkt im Chat. Zurückgestellte Ideen bleiben sichtba
 
 ## Ideenmanagement · 14.12.2026
 
-Die Projektleitung führt und priorisiert den Ideenspeicher eigenständig. Größere neue Funktionen brauchen Sebastians Entscheidung. Verfahren in [AGENTS.md](AGENTS.md).
+Die Projektleitung führt und priorisiert den Ideenspeicher eigenständig. Größere neue Funktionen brauchen die Entscheidung des Nutzers. Verfahren in [AGENTS.md](AGENTS.md).
 
 ## Qualitätskontrolle · 14.12.2026
 

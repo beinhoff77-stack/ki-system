@@ -96,6 +96,10 @@ def lies_stationen_app():
     return [json.loads(l.strip().rstrip(',')) for l in s[a:b].splitlines() if l.strip().startswith('{')]
 
 
+def stand_ist_test(pg, l):
+    return pg.q(f"select ist_test from schule.lernender where id = {l}") == 't'
+
+
 def karte(pg, l):
     return json.loads(pg.q(f"select schule.reise_karte({l})::text"))
 
@@ -123,6 +127,75 @@ def neues_kind(pg, l, karten, test=False):
 
 def aufrufe(pg, namen):
     return {n: int(pg.q(f"select coalesce(sum(calls), 0) from pg_stat_user_functions where funcname = '{n}'")) for n in namen}
+
+
+def zusatz_block(pg):
+    """Auflage 1: Ein Kind hat einen Zusatz TATSÄCHLICH eingeplant; die Landung löst über den echten Trigger zusatz_landung_ausloesen wirklich zusatz_geschafft_buchen aus (Buchung nachgewiesen)."""
+    pg.sql((NB / 'nachbau_zusatz_echt.sql').read_text(encoding='utf-8'))
+    # Einheit des Zusatzthemas (geometrie.winkelsaetze) bekommt ihre beiden Etappen als inhalt (der Nachbau hatte keinen inhalt; echte Einheiten haben ihn)
+    pg.sql("update schule.einheit e set inhalt = jsonb_build_object('etappen', jsonb_build_array(jsonb_build_object('lernziel', 'innenwinkelsumme', 'titel', 'x'), jsonb_build_object('lernziel', 'vieleck', 'titel', 'y'))) "
+           "from schule.thema t where t.id = e.thema_id and t.schluessel = 'geometrie.winkelsaetze' and e.status = 'freigegeben';")
+    th = pg.q("select t.id from schule.thema t where t.schluessel = 'geometrie.winkelsaetze'")
+    ee = pg.q(f"select schule.thema_einheit({th})")
+    assert ee != '' and pg.q(f"select schule.etappen_alle({ee})::text") == '{innenwinkelsumme,vieleck}'
+    zfn = ['zusatz_landung_ausloesen', 'zusatz_eingeplant', 'zusatz_geschafft_buchen', 'zusatz_gelandet']
+    # Kontrollkind 11: gleiche Landung, aber der Zusatz ist NICHT eingeplant (leere Route) -> Trigger läuft, bucht nichts
+    # Zusatzkind 12: Zusatz eingeplant (Route-Eintrag art normal, Status aktiv, im Plan) -> Trigger bucht
+    for l in (11, 12):
+        neues_kind(pg, l, [('geometrie.winkelsaetze', 'vieleck'), ('messen.flaechen_vielecke', 'zusammengesetzt'), ('bruch.prozent', 'rabatt_aufschlag')])
+    pg.sql(f"update schule.thema set zusatz = array[schule.kind_gruppe(12)] where id = {th};")   # Gruppe des Kindes (Stand-in kind_gruppe), das Thema ist für diese Gruppe Zusatz
+    pg.sql("insert into schule.block_thema (block_id, thema_id, reihenfolge) values (900, " + th + ", 1);")
+    pg.sql("insert into schule.route (lernender_id, block_id, art, status, ausgelassen, position) values (12, 900, 'normal', 'aktiv', '{}', 1);")
+    assert pg.q(f"select schule.zusatz_eingeplant(12, {th})") == 't', 'Zusatz muss für Kind 12 eingeplant sein'
+    assert pg.q(f"select schule.zusatz_eingeplant(11, {th})") == 'f', 'Kontrollkind hat nichts eingeplant'
+    for l in (11, 12):   # Ausgangslage: noch kein Angebot, Zusatz noch nicht gebucht
+        s = G.kind_stand(pg, l); assert s['angeboten'] == 0 and s['wartend'] == [], (l, s)
+        assert pg.q(f"select count(*) from schule.expedition_angebot where lernender_id = {l}") == '0'
+    def zeilen(l):
+        return {t: pg.q(f"select count(*) from schule.{t} where lernender_id = {l}") for t in ('zusatz_geschafft', 'flug_erstabschluss', 'expedition_angebot')} | {'sterne_ort': pg.q(f"select count(*) from schule.sterne where lernender_id = {l} and grund = 'ort'")}
+    # --- Kontrollkind: Landung ohne eingeplanten Zusatz
+    v0 = aufrufe(pg, zfn)
+    G.lande_echt(pg, 11, 'geometrie.winkelsaetze', 'innenwinkelsumme')
+    v1 = aufrufe(pg, zfn)
+    assert v1['zusatz_landung_ausloesen'] > v0['zusatz_landung_ausloesen'] and v1['zusatz_geschafft_buchen'] == v0['zusatz_geschafft_buchen'], (v0, v1)
+    assert zeilen(11) == {'zusatz_geschafft': '0', 'flug_erstabschluss': '0', 'expedition_angebot': '1', 'sterne_ort': '0'}, zeilen(11)
+    merke('Kontrollkind (Zusatz nicht eingeplant): Landung löst zusatz_landung_ausloesen aus (+%d Aufrufe), zusatz_geschafft_buchen wird NICHT ausgeführt (+0), keine Zusatz-Buchung, 1 Angebot' % (v1['zusatz_landung_ausloesen'] - v0['zusatz_landung_ausloesen']))
+    # --- Zusatzkind: Landung bucht wirklich
+    vor_stand = G.zeile(pg, 12, 'Zusatzkind vor der Landung')
+    v0 = aufrufe(pg, zfn)
+    G.lande_echt(pg, 12, 'geometrie.winkelsaetze', 'innenwinkelsumme')
+    v1 = aufrufe(pg, zfn)
+    assert v1['zusatz_geschafft_buchen'] > v0['zusatz_geschafft_buchen'], 'zusatz_geschafft_buchen wurde nicht ausgeführt'
+    assert v1['zusatz_gelandet'] > v0['zusatz_gelandet'], 'der Zweig "Landung prüfen" wurde nicht erreicht (Frühausstieg)'
+    z = zeilen(12)
+    assert z == {'zusatz_geschafft': '1', 'flug_erstabschluss': '1', 'expedition_angebot': '1', 'sterne_ort': '1'}, z
+    assert pg.q("select sterne from schule.zusatz_geschafft where lernender_id = 12") == '100' and pg.q("select block_id from schule.zusatz_geschafft where lernender_id = 12") == '900'
+    assert pg.q(f"select einheit_id from schule.zusatz_geschafft where lernender_id = 12") == ee and pg.q(f"select einheit_id from schule.flug_erstabschluss where lernender_id = 12") == ee
+    merke('Zusatzkind: zusatz_geschafft_buchen +%d Aufrufe, zusatz_gelandet +%d (Buchungszweig erreicht); gebucht: 1 Zeile zusatz_geschafft (100 Sterne, Block 900), 1 Stempel flug_erstabschluss, 1 Sternbuchung "ort"' % (v1['zusatz_geschafft_buchen'] - v0['zusatz_geschafft_buchen'], v1['zusatz_gelandet'] - v0['zusatz_gelandet']))
+    # Zustandswechsel der Expedition/Staffel
+    nach = G.zeile(pg, 12, 'Zusatzkind nach der Landung')
+    assert nach['angeboten'] == 1 and nach['vorn'] == 1 and nach['wartend'] == [] and nach['bald_lerntage'] is None, nach
+    assert G.kind_liste(pg, 12) == [('7-pflasterplatz', 'angeboten')], G.kind_liste(pg, 12)
+    assert G.kind_stand(pg, 11)['angeboten'] == 1 and G.kind_liste(pg, 11) == [('7-pflasterplatz', 'angeboten')]
+    # genau EIN zulässiges Angebot
+    ang = pg.q("select string_agg(x.schluessel || ':' || x.status || ':' || schule.expedition_sichtbar(12, x) || ':' || schule.expedition_voraussetzungen_ok(12, x) || ':' || coalesce(schule.expedition_zustand(12, x), '-'), ',') "
+               "from schule.expedition_angebot a join schule.expedition x on x.id = a.expedition_id where a.lernender_id = 12")
+    assert ang == '7-pflasterplatz:freigegeben:true:true:angeboten', ang
+    ok('Zusatz tatsächlich eingeplant: die echte Kette (Versuch -> karte_stand.sitzt -> Trigger karte_zusatz_abschluss -> zusatz_landung_ausloesen -> zusatz_eingeplant -> zusatz_geschafft_buchen) bucht wirklich (Zusatz geschafft, Stempel, 100 Sterne je genau einmal); Kontrollkind ohne eingeplanten Zusatz: zusatz_geschafft_buchen nicht ausgeführt')
+    ok('Staffel in dieser Landung: Zustand 7-pflasterplatz wechselt für das Zusatzkind von nicht angeboten (angeboten 0) auf angeboten (angeboten 1, vorn 1, nichts wartend); genau EINE Angebotszeile, Expedition freigegeben, sichtbar, Voraussetzungen erfüllt, Zustand "angeboten"; Kontrollkind identisch (1 Angebot)')
+    # zweiter Aufruf: dieselbe Landung wird erneut ausgelöst (sitzt false -> true; Trigger feuert mit old.sitzt = false), dazu direkter Aufruf der Buchungsfunktion
+    pg.sql(f"update schule.karte_stand k set sitzt = false from schule.einheit e where e.id = k.einheit_id and k.lernender_id = 12 and e.thema_id = {th} and k.lernziel = 'innenwinkelsumme';")
+    w0 = aufrufe(pg, zfn)
+    pg.sql(f"update schule.karte_stand k set sitzt = true from schule.einheit e where e.id = k.einheit_id and k.lernender_id = 12 and e.thema_id = {th} and k.lernziel = 'innenwinkelsumme';")
+    w1 = aufrufe(pg, zfn)
+    assert w1['zusatz_geschafft_buchen'] > w0['zusatz_geschafft_buchen'], 'zweiter Auslöser hat zusatz_geschafft_buchen nicht erreicht'
+    assert pg.q(f"select schule.zusatz_geschafft_buchen(12, {th})") == 'f', 'direkter Zweitaufruf darf nichts Neues buchen (false)'
+    assert zeilen(12) == z, (zeilen(12), z)
+    nach2 = G.kind_stand(pg, 12); assert nach2['angeboten'] == 1 and nach2['wartend'] == [] and G.kind_liste(pg, 12) == [('7-pflasterplatz', 'angeboten')], nach2
+    pg.sql("select schule.expedition_angebot_pruefen(12); select schule.expedition_angebot_pruefen(12);")
+    assert zeilen(12) == z
+    assert pg.q("select count(*) from (select lernender_id, expedition_id from schule.expedition_angebot group by 1, 2 having count(*) > 1) q") == '0'
+    ok('Zweiter Aufruf (Landung erneut ausgelöst: sitzt false -> true; zusatz_geschafft_buchen +%d Aufrufe; dazu direkter Aufruf, Rückgabe false): kein zweites Angebot (weiter genau 1), keine zweite Zusatz-Buchung, kein zweiter Stempel, keine zweite Sternbuchung; Staffelstand unverändert' % (w1['zusatz_geschafft_buchen'] - w0['zusatz_geschafft_buchen']))
 
 
 def main():
@@ -191,7 +264,12 @@ def main():
         assert pg.q("select md5(string_agg(a::text, ',' order by lernender_id, expedition_id)) from schule.expedition_angebot a") == ang0
         assert pg.q("select string_agg(status, ',' order by schluessel) from schule.expedition where schluessel like '7-%'") == 'freigegeben,freigegeben,freigegeben'
         k_c3 = {l: stationen_der_karte(pg, l) for l in (1, 3)}
-        assert k_c3 == k_c2 | {} or k_c3[1] == k_c2[1], 'Karte nach Freigabe unverändert'
+        # beide Konten einzeln (1 = normales Kind-Konto, 3 = Testkonto) gegen den Zustand davor UND gegeneinander; keine abgeschwächte Bedingung
+        assert not stand_ist_test(pg, 1) and stand_ist_test(pg, 3), 'Konto 1 muss ein normales Kind-Konto, Konto 3 das Testkonto sein'
+        assert len(k_c3[1]) == 24 and k_c3[1] == k_c2[1], 'normales Konto: Karte nach Freigabe nicht byte-gleich zum Zustand davor'
+        assert len(k_c3[3]) == 24 and k_c3[3] == k_c2[3], 'Testkonto: Karte nach Freigabe nicht byte-gleich zum Zustand davor'
+        assert k_c3[1] == k_c3[3], 'normales Konto und Testkonto bekommen nicht dieselbe Karte'
+        merke('Karte nach Freigabe, Vergleich einzeln: normales Konto (id 1, ist_test = false) 24 Stationen, byte-gleich zu seinem Zustand "Stationen eingespielt"; Testkonto (id 3, ist_test = true) 24 Stationen, byte-gleich zu seinem Zustand davor; beide Konten untereinander byte-gleich')
         ok('Karte, Zustand "freigegeben": unverändert 24 Stationen für beide Kontotypen (die Freigabe ändert nur expedition.status, die Karte liest ihn nicht); Angebote vor/nach Freigabe byte-gleich (keine Angebote durch die Freigabe)')
         z_frei = K.zustand(pg)
         pg.datei(FG + '_ruecknahme_probe.sql', erwartet_fehler='PROBELAUF bestanden'); assert K.zustand(pg) == z_frei
@@ -256,13 +334,16 @@ def main():
         # Aufrufbeweis: die echten Trigger haben gelaufen
         nach = aufrufe(pg, list(vor))
         for n in vor:
-            assert nach[n] > vor[n] or n in ('zusatz_landung_ausloesen',) and nach[n] > vor[n], (n, vor[n], nach[n])
+            assert nach[n] > vor[n], (n, vor[n], nach[n])
         merke('Aufrufzähler (pg_stat_user_functions, track_functions = all) in Punkt 7: ' + ', '.join(f'{n} {vor[n]}->{nach[n]}' for n in vor))
-        ok('Beleg, dass die echten Funktionen der Kette wirklich liefen: Aufrufzähler von karte_np_takt, karte_wdh_ereignis, karte_wdh_zaehler, zusatz_landung_ausloesen, versuch_karte, offene_entscheiden, expedition_angebot_ausloesen stiegen')
+        merke('zusatz_landung_ausloesen wird in diesem Block nur ANGESTOSSEN (Kinder ohne Route: zusatz_eingeplant = false, es wird nichts gebucht); der echte Zusatz-Lauf steht im Block "Zusatz tatsächlich eingeplant"')
+        ok('Beleg, dass die echten Funktionen der Kette wirklich liefen: Aufrufzähler von karte_np_takt, karte_wdh_ereignis, karte_wdh_zaehler, versuch_karte, offene_entscheiden, expedition_angebot_ausloesen stiegen (zusatz_landung_ausloesen zählt hier NICHT als Beleg, siehe Zusatz-Block)')
         # keine Doppelangebote im ganzen Bestand
         assert pg.q("select count(*) from (select lernender_id, expedition_id from schule.expedition_angebot group by 1, 2 having count(*) > 1) z") == '0'
         # Staffel-Abstand je Kind: zwischen zwei Angeboten der K7-Expeditionen derselben Kinder mindestens ein Anstoß; hier genügt: nie mehr Angebote als Landungen/Anstöße erlauben
         ok('Keine doppelte Angebotszeile (Schlüssel lernender_id + expedition_id) im gesamten Nachbau nach allen Läufen')
+
+        zusatz_block(pg)
 
         # ================= Punkt 8: nach einem realen Angebot keine erzwungene Rücknahme =================
         zz = K.zustand(pg)
@@ -271,7 +352,7 @@ def main():
         assert K.zustand(pg) == zz and pg.q("select count(*) from schule.expedition_angebot") == n_ang
         assert pg.q("select string_agg(status, ',' order by schluessel) from schule.expedition where schluessel like '7-%'") == 'freigegeben,freigegeben,freigegeben'
         pg.datei(FG + '_ruecknahme_probe.sql', erwartet_fehler='Zeitanker'); assert K.zustand(pg) == zz
-        ok('Nach realen Angeboten (Kinder 7, 9, 10): Freigabe-Rücknahme UND ihre Probe brechen mit "Zeitanker" ab; Zustand aller Tabellen und alle %s Angebotszeilen unverändert, Expeditionen bleiben freigegeben (kein erzwungenes Löschen)' % n_ang)
+        ok('Nach realen Angeboten (Kinder 7, 9, 10, 11, 12): Freigabe-Rücknahme UND ihre Probe brechen mit "Zeitanker" ab; Zustand aller Tabellen und alle %s Angebotszeilen unverändert, Expeditionen bleiben freigegeben (kein erzwungenes Löschen)' % n_ang)
         # Rücknahme der Stationen: bricht ab, solange eine Expedition freigegeben ist
         pg.datei(ST + '_ruecknahme.sql', erwartet_fehler='ABBRUCH'); assert K.zustand(pg) == zz
         ok('Stationen-Rücknahme bricht ab, solange die Expeditionen freigegeben sind (Reihenfolge erzwungen), nichts geändert')

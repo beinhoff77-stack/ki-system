@@ -1,0 +1,510 @@
+{
+  "status": "Prüfvorschlag, ohne Lernfreigabe. Teilkartennummern und Zeilen ab 1, formale Tabellenpfade ab 0.",
+  "basis": [
+    {
+      "datei": "latein/bestand/lernziele.json",
+      "blob": "139098f0a443da3da33b35fc0aa1432592b6b6d5"
+    },
+    {
+      "datei": "latein/bestand/korrekturen_offen.md",
+      "blob": "7fcbf850bd3e2fa664f727eea8eeaa1177b8ba5f"
+    }
+  ],
+  "ansichten": [
+    {
+      "id": "G-B1-L04-G2F",
+      "nr": 3,
+      "tabellen": [
+        {
+          "pfad": "G-B1-L04-G2F/formen/3",
+          "zeilen": 4,
+          "spalten": 2
+        }
+      ],
+      "darstellung": "Vier Lernpaare. Zeile 3 als konsonantische Konjugation mit kurzem i anzeigen. Zeichen (ī) nur im Druckbeleg belassen."
+    },
+    {
+      "id": "G-B1-L13-G2F",
+      "nr": 2,
+      "tabellen": [],
+      "darstellung": "Stammformen trennen. Deutsche Hilfe bei cupere aus L-cupere. Stamm aus der Perfektform, keine Vorhersage aus dem Infinitiv.",
+      "ansicht": {
+        "spalten": [
+          "Infinitiv",
+          "Präsens 1. Sg.",
+          "Perfekt 1. Sg.",
+          "Perfektstamm",
+          "Bedeutung"
+        ],
+        "zeilen": [
+          [
+            "colere",
+            "colō",
+            "coluī",
+            "colu-",
+            "bebauen, pflegen, verehren"
+          ],
+          [
+            "cupere",
+            "cupiō",
+            "cupīvī",
+            "cupīv-",
+            "wünschen, begehren"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "G-B1-L13-G2F",
+      "nr": 3,
+      "tabellen": [
+        {
+          "pfad": "G-B1-L13-G2F/formen/0",
+          "zeilen": 3,
+          "spalten": 5
+        },
+        {
+          "pfad": "G-B1-L13-G2F/formen/1",
+          "zeilen": 3,
+          "spalten": 5
+        }
+      ],
+      "darstellung": "Zwei Personentabellen, fu- und potu- farblich unterscheiden. Komposita mit eigenen Stammformen separat."
+    },
+    {
+      "id": "G-B1-L15-G2F",
+      "nr": 3,
+      "tabellen": [
+        {
+          "pfad": "G-B1-L15-G2F/formen/2",
+          "zeilen": 2,
+          "spalten": 6
+        }
+      ],
+      "darstellung": "Zwei Reihen zu sechs Paaren transponieren. Zuordnung über Spaltenüberschrift."
+    },
+    {
+      "id": "G-B1-L19-G1F",
+      "nr": 1,
+      "tabellen": [
+        {
+          "pfad": "G-B1-L19-G1F/formen/0",
+          "zeilen": 5,
+          "spalten": 4
+        },
+        {
+          "pfad": "G-B1-L19-G1F/formen/2",
+          "zeilen": 5,
+          "spalten": 4
+        },
+        {
+          "pfad": "G-B1-L19-G1F/formen/4",
+          "zeilen": 5,
+          "spalten": 4
+        }
+      ],
+      "darstellung": "Nur erste Zeile jeder Tabelle nebeneinander nach m, f, n. Die Anzahl unterscheidet Formen, nicht Geschlechter."
+    },
+    {
+      "id": "G-B1-L22-G1F",
+      "nr": 3,
+      "tabellen": [],
+      "darstellung": "Vier Plusquamperfektreihen. Reihenfolge Singular 1–3, Plural 1–3.",
+      "ansicht": {
+        "spalten": [
+          "Verb",
+          "1. Sg.",
+          "2. Sg.",
+          "3. Sg.",
+          "1. Pl.",
+          "2. Pl.",
+          "3. Pl.",
+          "1. Sg. Deutsch"
+        ],
+        "zeilen": [
+          [
+            "velle",
+            "volueram",
+            "voluerās",
+            "voluerat",
+            "voluerāmus",
+            "voluerātis",
+            "voluerant",
+            "ich hatte gewollt"
+          ],
+          [
+            "nōlle",
+            "nōlueram",
+            "nōluerās",
+            "nōluerat",
+            "nōluerāmus",
+            "nōluerātis",
+            "nōluerant",
+            "ich hatte nicht gewollt"
+          ],
+          [
+            "mālle",
+            "mālueram",
+            "māluerās",
+            "māluerat",
+            "māluerāmus",
+            "māluerātis",
+            "māluerant",
+            "ich hatte lieber gewollt"
+          ],
+          [
+            "īre",
+            "ieram",
+            "ierās",
+            "ierat",
+            "ierāmus",
+            "ierātis",
+            "ierant",
+            "ich war gegangen"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "G-B1-L23-G1F",
+      "nr": 2,
+      "tabellen": [
+        {
+          "pfad": "G-B1-L23-G1F/formen/1",
+          "zeilen": 1,
+          "spalten": 1
+        },
+        {
+          "pfad": "G-B1-L23-G1F/formen/2",
+          "zeilen": 1,
+          "spalten": 1
+        }
+      ],
+      "darstellung": "Jede Zelle in sechs Personen auflösen. capere mit kurzem i kennzeichnen."
+    },
+    {
+      "id": "G-B1-L23-G1F",
+      "nr": 3,
+      "tabellen": [
+        {
+          "pfad": "G-B1-L23-G1F/formen/3",
+          "zeilen": 3,
+          "spalten": 5
+        },
+        {
+          "pfad": "G-B1-L23-G1F/formen/4",
+          "zeilen": 3,
+          "spalten": 5
+        }
+      ],
+      "darstellung": "Je Person zuerst Singular, dann Plural. Deutsch jeweils mitziehen."
+    },
+    {
+      "id": "G-B1-L23-G1F",
+      "nr": 4,
+      "tabellen": [
+        {
+          "pfad": "G-B1-L23-G1F/formen/5",
+          "zeilen": 3,
+          "spalten": 2
+        },
+        {
+          "pfad": "G-B1-L23-G1F/formen/6",
+          "zeilen": 1,
+          "spalten": 1
+        }
+      ],
+      "darstellung": "Je Verb sechs Personen. Übersetzung in Klammern separat, Kommas nur außerhalb von Klammern trennen."
+    },
+    {
+      "id": "G-B1-L24-G1S",
+      "nr": 2,
+      "tabellen": [
+        {
+          "pfad": "G-B1-L24-G1S/formen/1",
+          "zeilen": 4,
+          "spalten": 2
+        }
+      ],
+      "darstellung": "Vier Sinnrichtungen mit Subjunktionen verbinden. dum kontextgebunden, keine einzige starre Übersetzung."
+    },
+    {
+      "id": "G-B1-L24-G2S",
+      "nr": 2,
+      "tabellen": [
+        {
+          "pfad": "G-B1-L24-G2S/formen/0",
+          "zeilen": 4,
+          "spalten": 6
+        }
+      ],
+      "darstellung": "Zeilen 1–3 als Tempuspaare. Zeile 4 als Infinitive gesondert. Verwendung allein aus dem Kontext prüfen."
+    },
+    {
+      "id": "G-B2-L27-G2F",
+      "nr": 3,
+      "tabellen": [
+        {
+          "pfad": "G-B2-L27-G2F/formen/3",
+          "zeilen": 4,
+          "spalten": 2
+        },
+        {
+          "pfad": "G-B2-L27-G1F/formen/2",
+          "zeilen": 1,
+          "spalten": 1
+        },
+        {
+          "pfad": "G-B2-L27-G1F/formen/3",
+          "zeilen": 1,
+          "spalten": 1
+        },
+        {
+          "pfad": "G-B2-L27-G1F/formen/4",
+          "zeilen": 1,
+          "spalten": 1
+        }
+      ],
+      "darstellung": "Futurzeilen 2, 3, 4 paarweise mit Präsens aus Vorgänger 2, 3, 4 (Tabellenindizes). Je sechs Formen. Präsens ageris nicht mit Futur agēris zusammenführen. Längen im Kontrast sichtbar lassen."
+    },
+    {
+      "id": "G-B2-L29-G2F",
+      "nr": 1,
+      "tabellen": [
+        {
+          "pfad": "G-B2-L29-G2F/formen/0",
+          "zeilen": 9,
+          "spalten": 4
+        }
+      ],
+      "darstellung": "Zahlen 11–19. Römische Ziffer, Zahl, Grundzahl und Ordnungszahl zusammenhalten."
+    },
+    {
+      "id": "G-B2-L29-G2F",
+      "nr": 2,
+      "tabellen": [
+        {
+          "pfad": "G-B2-L29-G2F/formen/1",
+          "zeilen": 10,
+          "spalten": 4
+        }
+      ],
+      "darstellung": "Nur Zeilen 1 und 4–10. Sonst kommen 21 und 29 hinein und 80 und 90 fallen heraus.",
+      "zeilen_einsbasiert": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "G-B2-L30-G1F",
+      "nr": 3,
+      "tabellen": [],
+      "darstellung": "Bezugswort und Partizip zusammen markieren. Das neutrale Beispiel bleibt ohne Satz zwischen Nom. und Akk. mehrdeutig. Nur Genus prüfen.",
+      "ansicht": {
+        "spalten": [
+          "Bezugswort",
+          "PPP",
+          "Genus",
+          "Kasus",
+          "Numerus"
+        ],
+        "zeilen": [
+          [
+            "cōnsul",
+            "necātus",
+            "m",
+            "Nom.",
+            "Sg."
+          ],
+          [
+            "patria",
+            "amāta",
+            "f",
+            "Nom.",
+            "Sg."
+          ],
+          [
+            "auxilium",
+            "prōmissum",
+            "n",
+            "Nom. oder Akk.",
+            "Sg."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "G-B2-L34-G2S",
+      "nr": 3,
+      "tabellen": [
+        {
+          "pfad": "G-B2-L34-G2S/formen/0",
+          "zeilen": 3,
+          "spalten": 3
+        }
+      ],
+      "darstellung": "Drei Quellenzeilen zum Vergleich. Empfindung und Partizip getrennt hervorheben. Eigene geprüfte Sätze nötig."
+    },
+    {
+      "id": "G-B2-L35-WHF",
+      "nr": 1,
+      "tabellen": [
+        {
+          "pfad": "G-B2-L35-WHF/formen/0",
+          "zeilen": 2,
+          "spalten": 5
+        }
+      ],
+      "darstellung": "Zwei Konjugationsgruppen. Imperfekt und Futur getrennt anzeigen. Die Bausteine nicht ungeprüft verketten."
+    },
+    {
+      "id": "G-B2-L35-WHF",
+      "nr": 3,
+      "tabellen": [
+        {
+          "pfad": "G-B2-L35-WHF/formen/2",
+          "zeilen": 3,
+          "spalten": 2
+        }
+      ],
+      "darstellung": "PPP mit esse im Indikativ. Präsens ergibt Perfekt, Imperfekt ergibt Plusquamperfekt, Futur I ergibt Futur II."
+    },
+    {
+      "id": "G-B2-L38-G1S",
+      "nr": 3,
+      "tabellen": [],
+      "darstellung": "Übersicht nach Karte 3 aus allen drei Teilkarten, nur Konjunktiv. Keine Ergänzung des Satzfragments nötig.",
+      "ansicht": {
+        "spalten": [
+          "Funktion",
+          "Bejaht",
+          "Verneint",
+          "Leitfrage"
+        ],
+        "zeilen": [
+          [
+            "Wunsch oder Aufforderung",
+            "ut",
+            "nē",
+            "Worum wird gebeten?"
+          ],
+          [
+            "Zweck",
+            "ut",
+            "nē",
+            "Wozu?"
+          ],
+          [
+            "Folge",
+            "ut",
+            "ut nōn",
+            "Was ergibt sich daraus?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "G-B3-L51-G1F",
+      "nr": 3,
+      "tabellen": [
+        {
+          "pfad": "G-B3-L51-G1F/formen/0",
+          "zeilen": 5,
+          "spalten": 4
+        },
+        {
+          "pfad": "G-B3-L51-G1F/formen/2",
+          "zeilen": 5,
+          "spalten": 4
+        }
+      ],
+      "darstellung": "Für den Superlativ nur Tabelle 2, Tabelle 0 nur im Vergleich. Neben -issim- die Bildung mit -rim- am Nominativ auf -er aus der Teilkarte zeigen."
+    },
+    {
+      "id": "G-B3-L53-WHS",
+      "nr": 1,
+      "tabellen": [
+        {
+          "pfad": "G-B3-L53-WHS/formen/0",
+          "zeilen": 6,
+          "spalten": 2
+        }
+      ],
+      "darstellung": "Zeile 1 ist ein Infinitiv, Zeilen 2–4 Indikativ, 5–6 Konjunktiv. Keine sechs finiten Zeitformen behaupten."
+    }
+  ],
+  "teilung": [
+    {
+      "id": "G-B1-L19-G1F",
+      "nr": 2,
+      "woerter": 92,
+      "teilen_nach_wort": 28,
+      "neue_laengen": [
+        28,
+        64
+      ],
+      "ende": "deī.",
+      "anfang": "Ihre"
+    },
+    {
+      "id": "G-B2-L34-G2S",
+      "nr": 1,
+      "woerter": 100,
+      "teilen_nach_wort": 31,
+      "neue_laengen": [
+        31,
+        69
+      ],
+      "ende": "vorzeitig.",
+      "anfang": "Beiordnung:"
+    },
+    {
+      "id": "G-B3-L68-G2S",
+      "nr": 2,
+      "woerter": 97,
+      "teilen_nach_wort": 29,
+      "neue_laengen": [
+        29,
+        68
+      ],
+      "ende": "haben.“",
+      "anfang": "Du"
+    }
+  ],
+  "hinweise": [
+    {
+      "id": "G-B3-L52-G1F",
+      "tabelle": "G-B3-L52-G1F/formen/1",
+      "vorschlag": "Adverbien ihren Grundformen zuordnen und Sternchenverweise prüfen.",
+      "pruefung": "Mit Tabelle 0 nach Zeilen 1–5 paaren. Steigerungsreihen gesondert markieren, keine Wortableitung behaupten. Sternchen in Zeile 3 und 4 auflösen. valdē erst L62, māgnopere und paulum nicht als eigene Grundform bestätigt. Daher nur mit Hilfe zeigen."
+    },
+    {
+      "id": "G-B3-L54-G3S",
+      "tabelle": "G-B3-L54-G3S/formen/0",
+      "vorschlag": "Zeitfolge verknüpfen.",
+      "pruefung": "Zeilenpaare 1/2, 3/4 und 5/6. In der zweiten Zeile den Zeitbezug der vorigen Zeile übernehmen. Nachzeitigkeit in indirekten Fragen durch PFA und passende Konjunktivform von esse kennzeichnen."
+    },
+    {
+      "id": "G-B3-L61-WHS",
+      "tabelle": "G-B3-L61-WHS/formen/1",
+      "vorschlag": "Ablativfunktionen mit eigenen Beispielen wiederholen.",
+      "pruefung": "Sieben Funktionen im Kontext üben. Spalten 1 und 2 nur Orientierung. Dieselbe Form kann Ort oder Ausgangspunkt meinen. Ohne Satz keine erzwungene Auswahl."
+    }
+  ],
+  "wortbildung": {
+    "vorschlag": "ZZ-B3-L51-WB-3",
+    "art": "anwenden",
+    "status": "Transferziel im Entwurf, kein Drucknachweis von S. 134",
+    "voraussetzungen": [
+      "ZZ-B1-L10-WB-1",
+      "ZZ-B2-L37-WB-2"
+    ],
+    "inhalt": "Wortbausteine in einem neuen Kontext erkennen, Bedeutung vermuten und am Satz prüfen. Keine starre Einzelbedeutung eines Präfixes voraussetzen."
+  }
+}

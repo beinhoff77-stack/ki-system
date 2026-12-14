@@ -1,0 +1,2180 @@
+{
+ "stand": "2026-12-14",
+ "status": "Gegenprüfung, keine Freigabe",
+ "import": false,
+ "aufgaben": false,
+ "passivaufgaben": false,
+ "quelle": "https://github.com/biblissima/collatinus/blob/e1fef78818b5c5f8e7f9754cf58f50062b30abff/bin/data/lemmes.la",
+ "basis": "bestand/feinarbeit12_vorschlaege/stamm03.json",
+ "hinweis": "Buchfeld ist der exakte Treffer im dritten Kommafeld der erfassten Wortliste nach Bereinigung von Leerraum und nachgestelltem Klammerzusatz. Kein Treffer beweist keine Abwesenheit. Collatinus betrifft nur die Perfektstamm-Schreibweise. Methodik siehe Begleitbericht.",
+ "quellenvorschlag": {
+  "L-intueri": {
+   "perfekt": "intuitus sum",
+   "quelle": "W-B3-L58-10 und Druckprotokoll Block 2 Nr. 132, B3 S. 205, Hinweis bei tuērī"
+  },
+  "L-tueri": {
+   "perfekt": null,
+   "quelle": "W-B3-L63-02 und B2.132, B3 S. 205, Perfektstelle leer lassen"
+  },
+  "L-manere": {
+   "supinstamm": "māns",
+   "ppp_kandidat": null,
+   "quelle": "W-B2-L41-09 und B2.70 für leere PPP-Stelle. Supinstamm nur externe Analyse, Collatinus s.v. maneo"
+  },
+  "L-remanere": {
+   "supinstamm": null,
+   "ppp_kandidat": null,
+   "quelle": "W-B2-L39-23 und B2.68 für leere PPP-Stelle. Externer Zusatz remāns nur als Prüfhinweis, Collatinus s.v. remaneo, keine automatische Ergänzung"
+  }
+ },
+ "zeilen": [
+  {
+   "id": "L-properare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "properāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-laborare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "labōrāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-clamare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "clāmāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-gaudere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "gāvīsus sum",
+   "buchfeld": [
+    "W-B3-L60-11"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-debere",
+   "k": "G",
+   "irr": false,
+   "perfekt": "dēbuī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-cenare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "cēnāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-imperare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "imperāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-cessare",
+   "k": "K",
+   "irr": false,
+   "perfekt": "cessāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": [
+    "supinstamm"
+   ]
+  },
+  {
+   "id": "L-salutare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "salūtāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-dormire",
+   "k": "G",
+   "irr": false,
+   "perfekt": "dormīvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-desperare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "dēspērāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-intrare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "intrāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-tacere",
+   "k": "G",
+   "irr": false,
+   "perfekt": "tacuī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-rogare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "rogāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-laudare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "laudāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-amare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "amāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-curare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "cūrāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-spectare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "spectāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-narrare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "nārrāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-ignorare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "īgnōrāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-habere",
+   "k": "G",
+   "irr": false,
+   "perfekt": "habuī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-timere",
+   "k": "G",
+   "irr": false,
+   "perfekt": "timuī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-poscere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "popōscī",
+   "buchfeld": [
+    "W-B1-L19-05"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-effugere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "effūgī",
+   "buchfeld": [
+    "W-B1-L18-03"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-adesse",
+   "k": "G",
+   "irr": true,
+   "perfekt": "affuī",
+   "buchfeld": [
+    "W-B1-L13-22"
+   ],
+   "collatinus": "kein Treffer",
+   "delta": []
+  },
+  {
+   "id": "L-abesse",
+   "k": "G",
+   "irr": true,
+   "perfekt": "āfuī",
+   "buchfeld": [
+    "W-B1-L13-21"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-fugere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "fūgī",
+   "buchfeld": [
+    "W-B1-L18-02"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-appropinquare",
+   "k": "K",
+   "irr": false,
+   "perfekt": "appropinquāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": [
+    "supinstamm"
+   ]
+  },
+  {
+   "id": "L-posse",
+   "k": "G",
+   "irr": true,
+   "perfekt": "potuī",
+   "buchfeld": [
+    "W-B1-L13-19"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-exspectare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "exspectāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-resistere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "restitī",
+   "buchfeld": [
+    "W-B1-L18-05"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-explicare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "explicāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-studere",
+   "k": "G",
+   "irr": false,
+   "perfekt": "studuī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-servare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "servāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-sollicitare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "sollicitāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-exercere",
+   "k": "G",
+   "irr": false,
+   "perfekt": "exercuī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-carere",
+   "k": "G",
+   "irr": false,
+   "perfekt": "caruī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-liberare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "līberāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-recreare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "recreāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-habitare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "habitāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-stare",
+   "k": "G",
+   "irr": true,
+   "perfekt": "stetī",
+   "buchfeld": [
+    "W-B1-L18-06"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-mutare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "mūtāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-prodesse",
+   "k": "G",
+   "irr": true,
+   "perfekt": "prōfuī",
+   "buchfeld": [
+    "W-B1-L13-23"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-iacere",
+   "k": "G",
+   "irr": false,
+   "perfekt": "iacuī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-bibere",
+   "k": "K",
+   "irr": true,
+   "perfekt": "bibī",
+   "buchfeld": [
+    "W-B1-L19-02"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-parare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "parāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-pugnare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "pūgnāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-scire",
+   "k": "G",
+   "irr": false,
+   "perfekt": "scīvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-pergere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "perrēxī",
+   "buchfeld": [
+    "W-B1-L17-04"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-placere",
+   "k": "G",
+   "irr": false,
+   "perfekt": null,
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-velle",
+   "k": "G",
+   "irr": true,
+   "perfekt": "voluī",
+   "buchfeld": [
+    "W-B1-L14-14"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-nolle",
+   "k": "G",
+   "irr": true,
+   "perfekt": "nōluī",
+   "buchfeld": [
+    "W-B1-L14-15"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-malle",
+   "k": "G",
+   "irr": true,
+   "perfekt": "māluī",
+   "buchfeld": [
+    "W-B1-L14-16"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-parcere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "pepercī",
+   "buchfeld": [
+    "W-B1-L15-17"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-superare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "superāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-consistere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "cōnstitī",
+   "buchfeld": [
+    "W-B1-L15-34"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-terrere",
+   "k": "G",
+   "irr": false,
+   "perfekt": "terruī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-nescire",
+   "k": "G",
+   "irr": false,
+   "perfekt": "nescīvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-vivere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "vīxī",
+   "buchfeld": [
+    "W-B1-L16-14"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-tenere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "tenuī",
+   "buchfeld": [],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-servire",
+   "k": "G",
+   "irr": false,
+   "perfekt": "servīvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-negare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "negāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-putare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "putāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-instare",
+   "k": "G",
+   "irr": true,
+   "perfekt": "īnstitī",
+   "buchfeld": [
+    "W-B1-L17-17"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-necare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "necāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-custodire",
+   "k": "G",
+   "irr": false,
+   "perfekt": "custōdīvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-ruere",
+   "k": "K",
+   "irr": true,
+   "perfekt": "ruī",
+   "buchfeld": [
+    "W-B1-L20-08"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-valere",
+   "k": "G",
+   "irr": false,
+   "perfekt": "valuī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-violare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "violāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-prohibere",
+   "k": "G",
+   "irr": false,
+   "perfekt": "prohibuī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-delectare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "dēlectāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-praebere",
+   "k": "G",
+   "irr": false,
+   "perfekt": "praebuī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-ardere",
+   "k": "G",
+   "irr": true,
+   "perfekt": null,
+   "buchfeld": [],
+   "collatinus": "leer",
+   "delta": []
+  },
+  {
+   "id": "L-errare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "errāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-iurare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "iūrāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-orare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "ōrāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-indicare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "indicāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-creare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "creāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-sperare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "spērāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-fallere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "fefellī",
+   "buchfeld": [
+    "W-B2-L27-10"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-ignoscere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "īgnōvī",
+   "buchfeld": [
+    "W-B2-L27-22"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-mandare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "mandāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-nuntiare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "nūntiāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-portare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "portāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-excitare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "excitāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-perterrere",
+   "k": "G",
+   "irr": false,
+   "perfekt": "perterruī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-praeesse",
+   "k": "G",
+   "irr": true,
+   "perfekt": "praefuī",
+   "buchfeld": [
+    "W-B2-L30-07"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-accusare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "accūsāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-aedificare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "aedificāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-discere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "didicī",
+   "buchfeld": [
+    "W-B2-L31-15"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-donare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "dōnāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-spoliare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "spoliāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-occidere-2",
+   "k": "G",
+   "irr": true,
+   "perfekt": "óccidī",
+   "buchfeld": [
+    "W-B2-L32-13"
+   ],
+   "collatinus": "mehrdeutig",
+   "delta": []
+  },
+  {
+   "id": "L-perturbare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "perturbāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-damnare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "damnāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-temperare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "temperāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-occupare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "occupāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-obsecrare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "obsecrāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-turbare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "turbāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-ornare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "ōrnāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-dubitare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "dubitāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-vindicare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "vindicāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-confirmare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "cōnfīrmāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-metuere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "metuī",
+   "buchfeld": [
+    "W-B2-L35-17"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-praestare",
+   "k": "G",
+   "irr": true,
+   "perfekt": "praestitī",
+   "buchfeld": [
+    "W-B2-L35-18"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-aestimare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "aestimāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-solere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "solitus sum",
+   "buchfeld": [
+    "W-B3-L60-10"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-cogitare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "cōgitāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-quiescere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "quiēvī",
+   "buchfeld": [
+    "W-B2-L37-26"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-crescere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "crēvī",
+   "buchfeld": [
+    "W-B2-L38-11"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-impedire",
+   "k": "G",
+   "irr": false,
+   "perfekt": "impedīvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-desiderare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "dēsīderāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-volare",
+   "k": "K",
+   "irr": false,
+   "perfekt": "volāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": [
+    "supinstamm"
+   ]
+  },
+  {
+   "id": "L-cadere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "cécidī",
+   "buchfeld": [
+    "W-B2-L38-31"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-cantare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "cantāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-temptare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "temptāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-remanere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "remānsī",
+   "buchfeld": [
+    "W-B2-L39-23"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-cernere",
+   "k": "G",
+   "irr": true,
+   "perfekt": null,
+   "buchfeld": [],
+   "collatinus": "leer",
+   "delta": []
+  },
+  {
+   "id": "L-privare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "prīvāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-navigare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "nāvigāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-interesse",
+   "k": "G",
+   "irr": true,
+   "perfekt": "interfuī",
+   "buchfeld": [
+    "W-B2-L40-28"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-appellare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "appellāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-manere",
+   "k": "K",
+   "irr": true,
+   "perfekt": "mānsī",
+   "buchfeld": [
+    "W-B2-L41-09"
+   ],
+   "collatinus": "vereinbar",
+   "delta": [
+    "supinstamm"
+   ]
+  },
+  {
+   "id": "L-vitare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "vītāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-oppugnare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "oppūgnāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-praedicare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "praedicāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-interrogare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "interrogāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-accidere",
+   "k": "K",
+   "irr": true,
+   "perfekt": "áccidit",
+   "buchfeld": [
+    "W-B2-L46-18"
+   ],
+   "collatinus": "kein Schlüssel",
+   "delta": []
+  },
+  {
+   "id": "L-restare",
+   "k": "G",
+   "irr": true,
+   "perfekt": "restitī",
+   "buchfeld": [
+    "W-B2-L47-05"
+   ],
+   "collatinus": "kein Treffer",
+   "delta": []
+  },
+  {
+   "id": "L-demonstrare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "dēmōnstrāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-memorare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "memorāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-deesse",
+   "k": "G",
+   "irr": true,
+   "perfekt": "dēfuī",
+   "buchfeld": [
+    "W-B2-L48-13"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-probare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "probāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-visere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "vīsī",
+   "buchfeld": [
+    "W-B2-L50-07"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-nominare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "nōmināvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-iudicare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "iūdicāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-coercere",
+   "k": "T",
+   "irr": false,
+   "perfekt": "coërcuī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-punire",
+   "k": "G",
+   "irr": false,
+   "perfekt": "pūnīvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-disputare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "disputāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-ambulare",
+   "k": "K",
+   "irr": false,
+   "perfekt": "ambulāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": [
+    "supinstamm"
+   ]
+  },
+  {
+   "id": "L-convocare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "convocāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-finire",
+   "k": "G",
+   "irr": false,
+   "perfekt": "fīnīvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-incitare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "incitāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-vastare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "vāstāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-superesse",
+   "k": "G",
+   "irr": true,
+   "perfekt": "superfuī",
+   "buchfeld": [
+    "W-B3-L53-10"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-optare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "optāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-existimare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "exīstimāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-apparere",
+   "k": "K",
+   "irr": false,
+   "perfekt": "appāruī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": [
+    "supinstamm"
+   ]
+  },
+  {
+   "id": "L-convalescere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "convaluī",
+   "buchfeld": [
+    "W-B3-L56-07"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-sanare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "sānāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-dolere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "doluī",
+   "buchfeld": [
+    "W-B3-L56-10"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-festinare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "festīnāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-vacare",
+   "k": "K",
+   "irr": false,
+   "perfekt": "vacāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": [
+    "supinstamm"
+   ]
+  },
+  {
+   "id": "L-deterrere",
+   "k": "G",
+   "irr": false,
+   "perfekt": "dēterruī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-collocare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "collocāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-destinare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "dēstināvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-conservare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "cōnservāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-conciliare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "conciliāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-vereri",
+   "k": "G",
+   "irr": true,
+   "perfekt": "veritus sum",
+   "buchfeld": [
+    "W-B3-L58-09"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-intueri",
+   "k": "G",
+   "irr": true,
+   "perfekt": "intuitus sum",
+   "buchfeld": [
+    "W-B3-L58-10"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-polliceri",
+   "k": "G",
+   "irr": true,
+   "perfekt": "pollicitus sum",
+   "buchfeld": [
+    "W-B3-L58-11"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-arbitrari",
+   "k": "G",
+   "irr": false,
+   "perfekt": "arbitrātus sum",
+   "buchfeld": [
+    "W-B3-L58-12"
+   ],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-precari",
+   "k": "G",
+   "irr": false,
+   "perfekt": "precātus sum",
+   "buchfeld": [
+    "W-B3-L58-13"
+   ],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-versari",
+   "k": "G",
+   "irr": false,
+   "perfekt": "versātus sum",
+   "buchfeld": [
+    "W-B3-L58-14"
+   ],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-opinari",
+   "k": "G",
+   "irr": false,
+   "perfekt": "opīnātus sum",
+   "buchfeld": [
+    "W-B3-L58-17"
+   ],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-fateri",
+   "k": "G",
+   "irr": true,
+   "perfekt": "fassus sum",
+   "buchfeld": [
+    "W-B3-L58-18"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-recusare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "recūsāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-conari",
+   "k": "G",
+   "irr": false,
+   "perfekt": "cōnātus sum",
+   "buchfeld": [
+    "W-B3-L58-24"
+   ],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-mirari",
+   "k": "G",
+   "irr": false,
+   "perfekt": "mīrātus sum",
+   "buchfeld": [
+    "W-B3-L58-31"
+   ],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-expugnare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "expūgnāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-loqui",
+   "k": "G",
+   "irr": true,
+   "perfekt": "locūtus sum",
+   "buchfeld": [
+    "W-B3-L59-05"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-reri",
+   "k": "G",
+   "irr": true,
+   "perfekt": "ratus sum",
+   "buchfeld": [
+    "W-B3-L59-06"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-proficisci",
+   "k": "G",
+   "irr": true,
+   "perfekt": "profectus sum",
+   "buchfeld": [
+    "W-B3-L59-07"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-queri",
+   "k": "G",
+   "irr": true,
+   "perfekt": "questus sum",
+   "buchfeld": [
+    "W-B3-L59-08"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-oriri",
+   "k": "G",
+   "irr": true,
+   "perfekt": "ortus sum",
+   "buchfeld": [
+    "W-B3-L59-10"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-uti",
+   "k": "G",
+   "irr": true,
+   "perfekt": "ūsus sum",
+   "buchfeld": [
+    "W-B3-L59-11"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-consequi",
+   "k": "G",
+   "irr": true,
+   "perfekt": "cōnsecūtus sum",
+   "buchfeld": [
+    "W-B3-L59-12"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-postulare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "pōstulāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-venerari",
+   "k": "G",
+   "irr": false,
+   "perfekt": "venerātus sum",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-minari",
+   "k": "G",
+   "irr": false,
+   "perfekt": "minātus sum",
+   "buchfeld": [
+    "W-B3-L60-03"
+   ],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-mori",
+   "k": "G",
+   "irr": true,
+   "perfekt": "mortuus sum",
+   "buchfeld": [
+    "W-B3-L60-04"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-confiteri",
+   "k": "G",
+   "irr": true,
+   "perfekt": "cōnfessus sum",
+   "buchfeld": [
+    "W-B3-L60-06"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-impetrare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "impetrāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-audere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "ausus sum",
+   "buchfeld": [
+    "W-B3-L60-12"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-confidere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "cōnfīsus sum",
+   "buchfeld": [
+    "W-B3-L60-13"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-reverti",
+   "k": "G",
+   "irr": true,
+   "perfekt": "revertī",
+   "buchfeld": [
+    "W-B3-L60-15"
+   ],
+   "collatinus": "kein Treffer",
+   "delta": []
+  },
+  {
+   "id": "L-videri",
+   "k": "G",
+   "irr": true,
+   "perfekt": "vīsus sum",
+   "buchfeld": [
+    "W-B3-L60-19"
+   ],
+   "collatinus": "kein Schlüssel",
+   "delta": []
+  },
+  {
+   "id": "L-supplicare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "supplicāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-hortari",
+   "k": "G",
+   "irr": false,
+   "perfekt": "hortātus sum",
+   "buchfeld": [
+    "W-B3-L61-01"
+   ],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-experiri",
+   "k": "G",
+   "irr": true,
+   "perfekt": "expertus sum",
+   "buchfeld": [
+    "W-B3-L61-10"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-morari",
+   "k": "G",
+   "irr": false,
+   "perfekt": "morātus sum",
+   "buchfeld": [
+    "W-B3-L61-11"
+   ],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-captare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "captāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-arcere",
+   "k": "G",
+   "irr": false,
+   "perfekt": "arcuī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-sequi",
+   "k": "G",
+   "irr": true,
+   "perfekt": "secūtus sum",
+   "buchfeld": [
+    "W-B3-L62-07"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-merere",
+   "k": "G",
+   "irr": false,
+   "perfekt": "meruī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-deliberare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "dēlīberāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-splendere",
+   "k": "K",
+   "irr": false,
+   "perfekt": null,
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-tueri",
+   "k": "K",
+   "irr": true,
+   "perfekt": null,
+   "buchfeld": [],
+   "collatinus": "leer",
+   "delta": []
+  },
+  {
+   "id": "L-pati",
+   "k": "G",
+   "irr": true,
+   "perfekt": "passus sum",
+   "buchfeld": [
+    "W-B3-L63-10"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-philosophari",
+   "k": "G",
+   "irr": false,
+   "perfekt": "philosophātus sum",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-fieri",
+   "k": "G",
+   "irr": true,
+   "perfekt": "factus sum",
+   "buchfeld": [
+    "W-B3-L64-08"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-irasci",
+   "k": "G",
+   "irr": true,
+   "perfekt": "īrātus sum",
+   "buchfeld": [
+    "W-B3-L64-13"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-sapere",
+   "k": "G",
+   "irr": true,
+   "perfekt": "sapīvī",
+   "buchfeld": [
+    "W-B3-L65-02"
+   ],
+   "collatinus": "kein Treffer",
+   "delta": []
+  },
+  {
+   "id": "L-meminisse",
+   "k": "K",
+   "irr": true,
+   "perfekt": "meminī",
+   "buchfeld": [],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-odisse",
+   "k": "K",
+   "irr": true,
+   "perfekt": "ōdī",
+   "buchfeld": [],
+   "collatinus": "vereinbar",
+   "delta": [
+    "perfekt"
+   ]
+  },
+  {
+   "id": "L-recitare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "recitāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-vexare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "vexāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-saevire",
+   "k": "K",
+   "irr": true,
+   "perfekt": "saeviī",
+   "buchfeld": [],
+   "collatinus": "vereinbar",
+   "delta": [
+    "perfekt",
+    "supinstamm"
+   ]
+  },
+  {
+   "id": "L-iactare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "iactāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-gubernare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "gubernāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-formare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "fōrmāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-adipisci",
+   "k": "G",
+   "irr": true,
+   "perfekt": "adeptus sum",
+   "buchfeld": [
+    "W-B3-L67-02"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-frui",
+   "k": "G",
+   "irr": true,
+   "perfekt": "frūctus sum",
+   "buchfeld": [
+    "W-B3-L67-03"
+   ],
+   "collatinus": "kein Treffer",
+   "delta": []
+  },
+  {
+   "id": "L-insequi",
+   "k": "G",
+   "irr": true,
+   "perfekt": "īnsecūtus sum",
+   "buchfeld": [
+    "W-B3-L67-07"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-monstrare",
+   "k": "G",
+   "irr": false,
+   "perfekt": "mōnstrāvī",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-nasci",
+   "k": "G",
+   "irr": true,
+   "perfekt": "nātus sum",
+   "buchfeld": [
+    "W-B3-L67-24"
+   ],
+   "collatinus": "vereinbar",
+   "delta": []
+  },
+  {
+   "id": "L-contemplari",
+   "k": "G",
+   "irr": false,
+   "perfekt": "contemplātus sum",
+   "buchfeld": [],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-admirari",
+   "k": "G",
+   "irr": false,
+   "perfekt": "admīrātus sum",
+   "buchfeld": [
+    "W-B3-L68-02"
+   ],
+   "collatinus": "nicht getestet",
+   "delta": []
+  },
+  {
+   "id": "L-alloqui",
+   "k": "G",
+   "irr": true,
+   "perfekt": "allocūtus sum",
+   "buchfeld": [
+    "W-B3-L68-08"
+   ],
+   "collatinus": "kein Schlüssel",
+   "delta": []
+  }
+ ]
+}

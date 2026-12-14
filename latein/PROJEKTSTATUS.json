@@ -6,37 +6,38 @@
     {
       "id": 1,
       "status": "geplant",
-      "aufgabe": "Vor dem 8. Januar 2027 acht gezielte Buchprüfungen bündeln. Kein erneuter Reader-Lauf erfolgt.",
-      "beleg": "bestand/feinarbeit12_vorschlaege/druck.md"
+      "aufgabe": "Zwei von acht Stellen in Band 1 Allgemeine Ausgabe angesehen. Sechs Reader-Aufträge vor 8. Januar 2027 offen. Ausgabezuordnung und Druckabweichungen vor Übernahme klären.",
+      "beleg": "plan/pruefung14/reader14.md"
     },
     {
       "id": 2,
-      "status": "geplant",
-      "aufgabe": "Aus der Druckprüfung in den Bestand einzuarbeiten (als Vorschlag für Fassung 10): drei Regeltexte fachlich neu prüfen (Block 1, Nr. 9, 20, 21: Buch sagt „immer ein ‚als‘“, „in unmittelbarer Nähe des Sprechers“, „immer im Konjunktiv“); vier Seitenangaben korrigieren; Akute im Buch sind Betonungszeichen, keine Längen (cécidī, óccidī, áccidit, tétigī, intéllegō; Band 2 druckt intellegō ohne Akut); ārdēre ist im Buch uneinheitlich (arsī im Anhang, ārsī im Verzeichnis); Abweichungen aus Block 3: Punkt 27 (nūllo modō), 29 (Glossen in L25: Latein aus dem Buch, Deutsch ergänzt), 43 (kein doppeltes Beispiel), X1 (monuimus), X2 (agĕris: S. 191 Akut, S. 237 Breve), 158 (Druck sagt „kons. Dekl.“); placēre steht im Anhang nur als „mihī placet“."
+      "status": "in Arbeit",
+      "aufgabe": "Druckvorschlag mit drei präzisierten Regeln und vier Seitenbefunden erstellt. Gegenprüfung und Übernahme in die nächste Fassung noch offen.",
+      "beleg": "plan/pruefung14/druck14.md"
     },
     {
       "id": 3,
-      "status": "geplant",
-      "aufgabe": "F10-Vorschlag mit 219 Verben liegt vor. R1 Quellen zu Verbpaaren klären. Import bleibt gesperrt.",
-      "beleg": "Werkstatt 1848"
+      "status": "in Arbeit",
+      "aufgabe": "R1 zu beiden Verbpaaren geklärt. 219 Zeilen abgeglichen. Bis zur unabhängigen Abnahme kein Import.",
+      "beleg": "plan/pruefung14/stamm14.md"
     },
     {
       "id": 4,
-      "status": "geplant",
-      "aufgabe": "R2: 959 Formen noch ohne diesen externen Längentest, 4 Testfälle mit Rōmānus erneut prüfen. Benotung gesperrt. Lücken schließen (Stamm bei quis, quaesō, licet, nihil, fūr; Genitiv bei amor, dolor, clāmor, honor, senātor, gladiātor, mercātor; Vokativ Plural; dīc/fac; Gen. Pl. -ium); dann L13–25 (braucht die Stammformen aus Nr. 3).",
-      "beleg": "Werkstatt 1848 und 1850, plan/formen_erzeugung/Fremdcode_1850.md"
+      "status": "in Arbeit",
+      "aufgabe": "503 Formzeilen zusätzlich extern abgeglichen, einschließlich 11 Formen von Rōmānus. Keine Addition mit vorheriger Prüfung. Offene Formen und unabhängige Freigabe vor Bewertung und Ausbau L13–25 klären.",
+      "beleg": "plan/pruefung14/formen14.md"
     },
     {
       "id": 5,
-      "status": "geplant",
-      "aufgabe": "Vorschlag L13–15 fachlich gegenprüfen. Voraussetzungen L16–68 ergänzen. Fehlerkatalog ab L4 und fünf Fehlformen prüfen.",
-      "beleg": "plan/vorgaenger/vorgaenger_L13-L15_vorschlag.json"
+      "status": "in Arbeit",
+      "aufgabe": "Voraussetzungen bis L68 ergänzt. 205 Schritte und 444 Verbindungen technisch geprüft. 192 Hinweise als Vorschlag, Fehlantworten zuordnen und fachlich abnehmen.",
+      "beleg": "plan/pruefung14/grammatik14.md"
     },
     {
       "id": 6,
-      "status": "geplant",
-      "aufgabe": "Tabellenzuordnung und Teilungsvorschläge für drei lange Karten prüfen. 17/21 Ansichten mit Verweisen, vier zu gestalten. Drei weitere Hinweise prüfen. Wortbildung Band 3 kennzeichnen.",
-      "beleg": "bestand/feinarbeit12_vorschlaege/karten.json"
+      "status": "in Arbeit",
+      "aufgabe": "21 Ansichten mit 27 Verweisen geprüft, vier Tabellen entworfen. Fachabnahme, Originalbeleg S.134 und Gerätetest offen.",
+      "beleg": "plan/pruefung14/karten14.md"
     },
     {
       "id": 7,
@@ -137,13 +138,13 @@
       "id": "Wortfamilien01",
       "status": "in Arbeit",
       "ideenstatus": "eingeplant",
-      "aufgabe": "1.272 Wörter gesichtet, 1272 neue Merkhilfen als Entwurf, 151 mögliche Wortbezüge. Fachprüfung und didaktische Auswahl offen. Zuerst 70 Wörter L1–3 und Verwechslungsgefahren prüfen.",
+      "aufgabe": "L1–3 geprüft. 28 behalten, 34 überarbeitet, 8 ausgeblendet. 11 weitere gezielte Vorschläge. Einzelprüfung der restlichen 1.191 Einträge sowie unabhängige Abnahme offen.",
       "prioritaet": "hoch",
       "nutzen": "Bekannte Wörter nutzen, ohne spätere Inhalte vorauszusetzen.",
       "aufwand": "14–25 h erste Gesamtschätzung, nach L1–3 neu bewerten",
       "empfehlung": "Stufe V2 erhalten, Merkhilfe getrennt von Lösungen führen.",
       "grund": "Auftrag 14.12.",
-      "beleg": "plan/wortfamilien/README.md"
+      "beleg": "plan/pruefung14/merk14.md"
     }
   ],
   "entscheidungen_offen": [

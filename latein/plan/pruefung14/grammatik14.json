@@ -1,0 +1,3125 @@
+{
+ "meta": {
+  "stand": "0e879a1d0b5588294e0ea08d21e68dafd7a61d37",
+  "status": "Entwurf, fachliche Endabnahme offen. Keine automatische Sperre oder Fehlerdiagnose.",
+  "schritte": 205,
+  "kanten": 444,
+  "neue_schritte": 156,
+  "neue_kanten": 358,
+  "kreise": 0,
+  "doppelkanten": 0,
+  "unbekannt": 0,
+  "spaeter": 0,
+  "hinweise": 192,
+  "ziele_neu": 467
+ },
+ "vorgaenger": [
+  {
+   "id": "G-B1-L16-G1F",
+   "vorgaenger": [
+    "G-B1-L03-G1F",
+    "G-B1-L04-G2F",
+    "G-B1-L15-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L16-G1S",
+   "vorgaenger": [
+    "G-B1-L16-G1F",
+    "G-B1-L13-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L16-G2F",
+   "vorgaenger": [
+    "G-B1-L16-G1F",
+    "G-B1-L14-G1F",
+    "G-B1-L06-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L17-G1S",
+   "vorgaenger": [
+    "G-B1-L01-G1F",
+    "G-B1-L03-G2F",
+    "G-B1-L01-G3S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L17-G2S",
+   "vorgaenger": [
+    "G-B1-L06-G1F",
+    "G-B1-L05-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L18-G1F",
+   "vorgaenger": [
+    "G-B1-L15-G2F",
+    "G-B1-L14-G2F",
+    "G-B1-L13-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L18-G1S",
+   "vorgaenger": [
+    "G-B1-L17-G1S",
+    "G-B1-L18-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L18-G2S",
+   "vorgaenger": [
+    "G-B1-L03-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L19-G1F",
+   "vorgaenger": [
+    "G-B1-L07-G2F",
+    "G-B1-L11-G1F",
+    "G-B1-L11-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L19-G2F",
+   "vorgaenger": [
+    "G-B1-L11-G1F",
+    "G-B1-L11-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L20-G1F",
+   "vorgaenger": [
+    "G-B1-L11-G1F",
+    "G-B1-L10-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L20-G1S",
+   "vorgaenger": [
+    "G-B1-L20-G1F",
+    "G-B1-L10-G2S",
+    "G-B1-L10-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L20-G2F",
+   "vorgaenger": [
+    "G-B1-L10-G2S",
+    "G-B1-L10-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L20-G2S",
+   "vorgaenger": [
+    "G-B1-L20-G2F",
+    "G-B1-L10-G2S",
+    "G-B1-L01-G3S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L20-G3S",
+   "vorgaenger": [
+    "G-B1-L17-G1S",
+    "G-B1-L20-G2S",
+    "G-B1-L20-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L21-G1F",
+   "vorgaenger": [
+    "G-B1-L16-G1F",
+    "G-B1-L03-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L21-G2F",
+   "vorgaenger": [
+    "G-B1-L21-G1F",
+    "G-B1-L18-G1F",
+    "G-B1-L10-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L21-G3S",
+   "vorgaenger": [
+    "G-B1-L07-G1S",
+    "G-B1-L05-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L22-G1F",
+   "vorgaenger": [
+    "G-B1-L15-G2F",
+    "G-B1-L16-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L22-G1S",
+   "vorgaenger": [
+    "G-B1-L22-G1F",
+    "G-B1-L16-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L22-G2S",
+   "vorgaenger": [
+    "G-B1-L12-G1S",
+    "G-B1-L12-G1F",
+    "G-B1-L12-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L22-G3S",
+   "vorgaenger": [
+    "G-B1-L08-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L23-G1F",
+   "vorgaenger": [
+    "G-B1-L04-G2F",
+    "G-B1-L14-G1F",
+    "G-B1-L21-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L23-G1S",
+   "vorgaenger": [
+    "G-B1-L23-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L23-G2F",
+   "vorgaenger": [
+    "G-B1-L16-G1F",
+    "G-B1-L23-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L23-G3S",
+   "vorgaenger": [
+    "G-B1-L01-G3S"
+   ],
+   "quelle": "Fachurteil ohne Vorgabe"
+  },
+  {
+   "id": "G-B1-L24-G1S",
+   "vorgaenger": [
+    "G-B1-L12-G1S",
+    "G-B1-L18-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L24-G2F",
+   "vorgaenger": [
+    "G-B1-L22-G1F",
+    "G-B1-L23-G1F",
+    "G-B1-L15-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B1-L24-G2S",
+   "vorgaenger": [
+    "G-B1-L24-G2F",
+    "G-B1-L23-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L26-G1F",
+   "vorgaenger": [
+    "G-B1-L08-G1F",
+    "G-B1-L07-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L26-G2F",
+   "vorgaenger": [
+    "G-B1-L08-G1F",
+    "G-B1-L08-G+F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L26-GESCHAFFT",
+   "vorgaenger": [
+    "G-B2-L26-G1F",
+    "G-B2-L26-G2F",
+    "G-B1-L08-G+F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L27-G1Sa",
+   "vorgaenger": [
+    "G-B1-L01-G3S",
+    "G-B1-L03-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L27-G1F",
+   "vorgaenger": [
+    "G-B2-L27-G1Sa",
+    "G-B1-L04-G2F",
+    "G-B1-L03-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L27-G1Sb",
+   "vorgaenger": [
+    "G-B2-L27-G1Sa",
+    "G-B1-L09-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L27-G2F",
+   "vorgaenger": [
+    "G-B2-L27-G1F",
+    "G-B1-L16-G1F",
+    "G-B1-L23-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L27-GESCHAFFT",
+   "vorgaenger": [
+    "G-B2-L27-G2F",
+    "G-B2-L27-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L28-G1F",
+   "vorgaenger": [
+    "G-B1-L10-G2F",
+    "G-B1-L11-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L28-G2F",
+   "vorgaenger": [
+    "G-B2-L28-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L28-G2S",
+   "vorgaenger": [
+    "G-B2-L28-G1F",
+    "G-B2-L28-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L28-G+S",
+   "vorgaenger": [
+    "G-B2-L27-G1Sa",
+    "G-B1-L20-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L29-G1S",
+   "vorgaenger": [
+    "G-B1-L11-G1S",
+    "G-B1-L03-G2S",
+    "G-B1-L01-G3S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L29-G2F",
+   "vorgaenger": [
+    "G-B1-L19-G2F",
+    "G-B1-L11-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L30-G1F",
+   "vorgaenger": [
+    "G-B1-L11-G1F",
+    "G-B1-L15-G2F",
+    "G-B1-L04-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L30-G2F",
+   "vorgaenger": [
+    "G-B2-L30-G1F",
+    "G-B1-L16-G2F",
+    "G-B1-L23-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L30-GESCHAFFT",
+   "vorgaenger": [
+    "G-B2-L30-G2F",
+    "G-B2-L27-GESCHAFFT"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L31-G1F",
+   "vorgaenger": [
+    "G-B2-L30-G1F",
+    "G-B1-L18-G1F",
+    "G-B1-L05-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L31-G1S",
+   "vorgaenger": [
+    "G-B1-L18-G1S",
+    "G-B2-L31-G1F",
+    "G-B2-L27-G1Sb"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L31-GESCHAFFT",
+   "vorgaenger": [
+    "G-B2-L31-G1F",
+    "G-B2-L27-G1F",
+    "G-B1-L18-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L31-G2F",
+   "vorgaenger": [
+    "G-B1-L19-G1F",
+    "G-B1-L08-G+F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L32-G1S",
+   "vorgaenger": [
+    "G-B2-L30-G1F",
+    "G-B1-L11-G1S",
+    "G-B1-L12-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L32-G2S",
+   "vorgaenger": [
+    "G-B2-L32-G1S",
+    "G-B1-L24-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L32-GESCHAFFT",
+   "vorgaenger": [
+    "G-B2-L32-G1S",
+    "G-B2-L32-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L33-G1F",
+   "vorgaenger": [
+    "G-B2-L31-G2F",
+    "G-B1-L04-G2F",
+    "G-B1-L11-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L33-G1S",
+   "vorgaenger": [
+    "G-B2-L33-G1F",
+    "G-B2-L32-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L33-G2S",
+   "vorgaenger": [
+    "G-B2-L32-G2S",
+    "G-B2-L33-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L34-G1S",
+   "vorgaenger": [
+    "G-B2-L33-G2S",
+    "G-B1-L24-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L34-G2S",
+   "vorgaenger": [
+    "G-B2-L34-G1S",
+    "G-B1-L09-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L34-GESCHAFFT",
+   "vorgaenger": [
+    "G-B2-L34-G2S",
+    "G-B2-L33-G2S",
+    "G-B2-L32-GESCHAFFT"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L35-WHF",
+   "vorgaenger": [
+    "G-B2-L30-GESCHAFFT",
+    "G-B1-L15-G2F",
+    "G-B2-L27-GESCHAFFT"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L35-GS",
+   "vorgaenger": [
+    "G-B1-L07-G1S",
+    "G-B1-L03-G2S",
+    "G-B1-L01-G3S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L36-G1S",
+   "vorgaenger": [
+    "G-B1-L16-G1F",
+    "G-B1-L24-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L36-G1F",
+   "vorgaenger": [
+    "G-B2-L27-G1F",
+    "G-B1-L14-G1F",
+    "G-B1-L21-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L36-G2S",
+   "vorgaenger": [
+    "G-B2-L36-G1S",
+    "G-B2-L36-G1F",
+    "G-B1-L22-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L36-G2F",
+   "vorgaenger": [
+    "G-B2-L36-G1F",
+    "G-B1-L15-G2F",
+    "G-B2-L30-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L37-G1S",
+   "vorgaenger": [
+    "G-B1-L24-G1S",
+    "G-B1-L22-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L37-G2S",
+   "vorgaenger": [
+    "G-B1-L24-G1S",
+    "G-B1-L12-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L37-GESCHAFFT",
+   "vorgaenger": [
+    "G-B2-L37-G1S",
+    "G-B2-L37-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L38-G1S",
+   "vorgaenger": [
+    "G-B2-L37-G1S",
+    "G-B2-L36-G1F",
+    "G-B2-L36-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L38-GESCHAFFTa",
+   "vorgaenger": [
+    "G-B2-L37-G1S",
+    "G-B2-L38-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L38-G2S",
+   "vorgaenger": [
+    "G-B2-L38-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L38-GESCHAFFTb",
+   "vorgaenger": [
+    "G-B2-L38-G2S",
+    "G-B2-L38-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L39-G1S",
+   "vorgaenger": [
+    "G-B2-L37-G1S",
+    "G-B2-L36-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L39-G2S",
+   "vorgaenger": [
+    "G-B2-L39-G1S",
+    "G-B1-L09-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L40-G1S",
+   "vorgaenger": [
+    "G-B2-L28-G2F"
+   ],
+   "quelle": "Fachurteil ohne Vorgabe"
+  },
+  {
+   "id": "G-B2-L40-G1F",
+   "vorgaenger": [
+    "G-B2-L28-G2F",
+    "G-B2-L40-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L40-G2S",
+   "vorgaenger": [
+    "G-B2-L29-G1S",
+    "G-B2-L27-G1Sa",
+    "G-B1-L03-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L41-G1F",
+   "vorgaenger": [
+    "G-B1-L10-G2F",
+    "G-B1-L10-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L41-G2S",
+   "vorgaenger": [
+    "G-B1-L09-G2S",
+    "G-B1-L07-G1F",
+    "G-B1-L08-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L42-G1S",
+   "vorgaenger": [
+    "G-B1-L06-G1S"
+   ],
+   "quelle": "Fachurteil ohne Vorgabe"
+  },
+  {
+   "id": "G-B2-L42-G2S",
+   "vorgaenger": [
+    "G-B2-L42-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L42-G3S",
+   "vorgaenger": [
+    "G-B2-L42-G1S",
+    "G-B1-L03-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L43-WHF",
+   "vorgaenger": [
+    "G-B2-L33-G1F",
+    "G-B2-L30-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L43-WHS",
+   "vorgaenger": [
+    "G-B2-L34-G2S",
+    "G-B2-L43-WHF"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L43-GS",
+   "vorgaenger": [
+    "G-B2-L43-WHS",
+    "G-B1-L08-G1F",
+    "G-B2-L43-WHF"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L44-G1S",
+   "vorgaenger": [
+    "G-B2-L43-GS",
+    "G-B2-L34-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L44-G2S",
+   "vorgaenger": [
+    "G-B2-L43-GS",
+    "G-B1-L05-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L44-GESCHAFFT",
+   "vorgaenger": [
+    "G-B2-L43-WHS",
+    "G-B2-L44-G1S",
+    "G-B2-L44-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L45-G1S",
+   "vorgaenger": [
+    "G-B2-L38-G1S",
+    "G-B2-L39-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L45-G1F",
+   "vorgaenger": [
+    "G-B2-L45-G1S",
+    "G-B1-L23-G1F",
+    "G-B2-L27-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L45-G2Sa",
+   "vorgaenger": [
+    "G-B2-L45-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L45-G2F",
+   "vorgaenger": [
+    "G-B2-L45-G2Sa",
+    "G-B1-L15-G2F",
+    "G-B2-L30-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L45-GESCHAFFT",
+   "vorgaenger": [
+    "G-B2-L36-G2F",
+    "G-B2-L45-G1F",
+    "G-B2-L45-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L45-G2Sb",
+   "vorgaenger": [
+    "G-B2-L45-GESCHAFFT",
+    "G-B1-L22-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L46-G1F",
+   "vorgaenger": [
+    "G-B2-L28-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L46-G2S",
+   "vorgaenger": [
+    "G-B1-L07-G1F",
+    "G-B1-L11-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L47-G1S",
+   "vorgaenger": [
+    "G-B1-L23-G3S",
+    "G-B1-L12-G1F"
+   ],
+   "quelle": "Fachurteil ohne Vorgabe"
+  },
+  {
+   "id": "G-B2-L47-G1F",
+   "vorgaenger": [
+    "G-B2-L47-G1S",
+    "G-B1-L12-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L47-G2S",
+   "vorgaenger": [
+    "G-B2-L47-G1F",
+    "G-B2-L45-G2Sb",
+    "G-B1-L23-G3S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L48-WH1S",
+   "vorgaenger": [
+    "G-B2-L38-G2S",
+    "G-B2-L39-G1S",
+    "G-B2-L47-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L48-WH2F",
+   "vorgaenger": [
+    "G-B1-L04-G2F",
+    "G-B2-L35-WHF",
+    "G-B2-L45-GESCHAFFT"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L49-G1F",
+   "vorgaenger": [
+    "G-B2-L48-WH2F",
+    "G-B2-L45-GESCHAFFT"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L49-G2F",
+   "vorgaenger": [
+    "G-B2-L49-G1F",
+    "G-B1-L04-G1F",
+    "G-B1-L04-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L50-WH1F",
+   "vorgaenger": [
+    "G-B2-L31-G2F",
+    "G-B1-L11-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L50-WH2F",
+   "vorgaenger": [
+    "G-B2-L26-GESCHAFFT"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B2-L50-WH2S",
+   "vorgaenger": [
+    "G-B2-L50-WH1F",
+    "G-B2-L50-WH2F",
+    "G-B1-L11-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L51-G1F",
+   "vorgaenger": [
+    "G-B2-L50-WH1F",
+    "G-B2-L50-WH2F",
+    "G-B1-L07-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L51-G1S",
+   "vorgaenger": [
+    "G-B3-L51-G1F",
+    "G-B2-L50-WH2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L51-G2Fa",
+   "vorgaenger": [
+    "G-B2-L50-WH1F",
+    "G-B1-L07-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L51-G2Fb",
+   "vorgaenger": [
+    "G-B3-L51-G2Fa",
+    "G-B3-L51-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L52-G1F",
+   "vorgaenger": [
+    "G-B3-L51-G2Fb",
+    "G-B3-L51-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L52-G2S",
+   "vorgaenger": [
+    "G-B3-L51-G1S",
+    "G-B1-L08-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L53-GS-F",
+   "vorgaenger": [
+    "G-B2-L30-G1F",
+    "G-B2-L50-WH2S",
+    "G-B2-L43-WHS"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L53-WHF",
+   "vorgaenger": [
+    "G-B3-L53-GS-F",
+    "G-B2-L43-WHF"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L53-WHS",
+   "vorgaenger": [
+    "G-B3-L53-WHF",
+    "G-B2-L44-GESCHAFFT"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L54-G1F",
+   "vorgaenger": [
+    "G-B3-L53-GS-F",
+    "G-B1-L18-G1S",
+    "G-B1-L05-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L54-G1S",
+   "vorgaenger": [
+    "G-B3-L54-G1F",
+    "G-B2-L31-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L54-G2F",
+   "vorgaenger": [
+    "G-B3-L53-GS-F",
+    "G-B1-L05-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L54-G3S",
+   "vorgaenger": [
+    "G-B2-L47-G2S",
+    "G-B2-L45-G2Sb",
+    "G-B3-L53-GS-F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L55-G1F",
+   "vorgaenger": [
+    "G-B1-L01-G1F",
+    "G-B1-L08-G+F",
+    "G-B2-L33-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L55-G1S",
+   "vorgaenger": [
+    "G-B3-L55-G1F",
+    "G-B1-L09-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L55-G2S",
+   "vorgaenger": [
+    "G-B3-L55-G1S",
+    "G-B1-L03-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L56-G1S",
+   "vorgaenger": [
+    "G-B2-L36-G1F",
+    "G-B2-L36-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L56-G2S",
+   "vorgaenger": [
+    "G-B3-L56-G1S",
+    "G-B2-L45-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L57-G1S",
+   "vorgaenger": [
+    "G-B3-L56-G2S",
+    "G-B2-L45-G2F",
+    "G-B1-L14-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L57-G2S",
+   "vorgaenger": [
+    "G-B2-L47-G1S",
+    "G-B1-L12-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L57-G2F",
+   "vorgaenger": [
+    "G-B3-L57-G2S",
+    "G-B2-L47-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L58-G1F",
+   "vorgaenger": [
+    "G-B2-L27-G2F",
+    "G-B1-L02-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L58-G2F",
+   "vorgaenger": [
+    "G-B3-L58-G1F",
+    "G-B2-L30-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L59-G1F",
+   "vorgaenger": [
+    "G-B3-L58-G2F",
+    "G-B1-L04-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L59-G2F",
+   "vorgaenger": [
+    "G-B3-L59-G1F",
+    "G-B3-L53-WHS"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L60-G1F",
+   "vorgaenger": [
+    "G-B3-L58-G2F",
+    "G-B2-L30-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L60-G2S",
+   "vorgaenger": [
+    "G-B3-L57-G2S"
+   ],
+   "quelle": "Fachurteil ohne Vorgabe"
+  },
+  {
+   "id": "G-B3-L60-G2F",
+   "vorgaenger": [
+    "G-B3-L60-G2S",
+    "G-B1-L12-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L61-WHS",
+   "vorgaenger": [
+    "G-B2-L35-GS",
+    "G-B2-L46-G2S",
+    "G-B3-L52-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L61-G1S",
+   "vorgaenger": [
+    "G-B3-L61-WHS",
+    "G-B2-L50-WH2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L61-G2S",
+   "vorgaenger": [
+    "G-B1-L07-G1S",
+    "G-B3-L61-WHS"
+   ],
+   "quelle": "Fachurteil ohne Vorgabe"
+  },
+  {
+   "id": "G-B3-L62-WHF",
+   "vorgaenger": [
+    "G-B3-L55-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L62-WHS",
+   "vorgaenger": [
+    "G-B3-L62-WHF",
+    "G-B3-L55-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L62-GF",
+   "vorgaenger": [
+    "G-B3-L62-WHF",
+    "G-B2-L50-WH2S",
+    "G-B2-L33-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L62-GS",
+   "vorgaenger": [
+    "G-B3-L62-GF",
+    "G-B3-L62-WHS"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L63-G1S",
+   "vorgaenger": [
+    "G-B3-L62-GS",
+    "G-B1-L05-G2F",
+    "G-B2-L42-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L63-GESCHAFFT",
+   "vorgaenger": [
+    "G-B2-L42-G3S",
+    "G-B1-L17-G2S",
+    "G-B3-L63-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L63-G2S",
+   "vorgaenger": [
+    "G-B3-L62-GS",
+    "G-B2-L50-WH2S",
+    "G-B2-L42-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L64-G1F",
+   "vorgaenger": [
+    "G-B2-L27-G1F",
+    "G-B1-L02-G3F",
+    "G-B1-L04-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L64-G1S",
+   "vorgaenger": [
+    "G-B3-L64-G1F",
+    "G-B2-L38-G1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L64-G2S",
+   "vorgaenger": [
+    "G-B2-L47-G1F",
+    "G-B2-L28-G2S",
+    "G-B1-L12-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L65-G1F",
+   "vorgaenger": [
+    "G-B1-L15-G2F",
+    "G-B1-L22-G1F",
+    "G-B1-L24-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L65-G2S",
+   "vorgaenger": [
+    "G-B2-L31-G1S",
+    "G-B2-L27-G1Sa",
+    "G-B1-L01-G3S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L66-G1F",
+   "vorgaenger": [
+    "G-B2-L47-G1F",
+    "G-B1-L12-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L66-G2S",
+   "vorgaenger": [
+    "G-B1-L12-G1S",
+    "G-B2-L48-WH1S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L67-G1S",
+   "vorgaenger": [
+    "G-B2-L45-G1F",
+    "G-B2-L45-G2F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L67-G2S",
+   "vorgaenger": [
+    "G-B2-L45-G1F",
+    "G-B2-L36-G1F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L67-GESCHAFFT",
+   "vorgaenger": [
+    "G-B3-L57-G1S",
+    "G-B3-L67-G1S",
+    "G-B3-L67-G2S"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L68-G1S",
+   "vorgaenger": [
+    "G-B1-L12-G1S",
+    "G-B1-L12-G2F",
+    "G-B1-L11-G+F"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  },
+  {
+   "id": "G-B3-L68-G2S",
+   "vorgaenger": [
+    "G-B3-L68-G1S",
+    "G-B2-L31-G1S",
+    "G-B2-L44-GESCHAFFT"
+   ],
+   "quelle": "Zuordnung nach Bestand und Fachurteil"
+  }
+ ],
+ "fehler": [
+  {
+   "id": "G-B1-L04-G1F",
+   "risiko": "Bindevokal fehlt",
+   "hilfe": "Trenne Stamm und Endung. Welcher Vokal verbindet sie bei dieser Person?",
+   "ziele_im_schritt": [
+    "Z-B1-L04-G1F-1",
+    "Z-B1-L04-G1F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L04-G2F",
+   "risiko": "i-Erweiterung übersehen",
+   "hilfe": "Vergleiche erste Person und Infinitiv mit der Lernform. Wo erscheint das i?",
+   "ziele_im_schritt": [
+    "Z-B1-L04-G2F-1",
+    "Z-B1-L04-G2F-2",
+    "Z-B1-L04-G2F-3"
+   ]
+  },
+  {
+   "id": "G-B1-L05-G1F",
+   "risiko": "Nom. und Akk. verwechselt",
+   "hilfe": "Welche Rolle braucht der Satz? Prüfe dann, ob die Endung diese Rolle zulässt.",
+   "ziele_im_schritt": [
+    "Z-B1-L05-G1F-1",
+    "Z-B1-L05-G1F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L05-G2F",
+   "risiko": "Regelmäßige Form für esse",
+   "hilfe": "Vergleiche die ganze Form von esse mit der Tabelle für Person und Zahl.",
+   "ziele_im_schritt": [
+    "Z-B1-L05-G2F-1",
+    "Z-B1-L05-G2F-2",
+    "Z-B1-L05-G2F-3"
+   ]
+  },
+  {
+   "id": "G-B1-L05-G2S",
+   "risiko": "Gleichsetzung als Ortsangabe gelesen",
+   "hilfe": "Verbindet das Verb zwei Bezeichnungen oder sagt es, dass jemand da ist?",
+   "ziele_im_schritt": [
+    "Z-B1-L05-G2S-1",
+    "Z-B1-L05-G2S-2",
+    "Z-B1-L05-G2S-3"
+   ]
+  },
+  {
+   "id": "G-B1-L06-G1F",
+   "risiko": "Dativ falsch gebildet",
+   "hilfe": "Bestimme Wortgruppe und Zahl. Welche Endung bekommt die Wem-Form?",
+   "ziele_im_schritt": [
+    "Z-B1-L06-G1F-1",
+    "Z-B1-L06-G1F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L06-G1S",
+   "risiko": "Dativ als direktes Objekt",
+   "hilfe": "Frage zuerst nach der Handlung. Wem gilt sie?",
+   "ziele_im_schritt": [
+    "Z-B1-L06-G1S-1",
+    "Z-B1-L06-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L06-G2F",
+   "risiko": "Stamm von posse verwechselt",
+   "hilfe": "Achte auf den Anfang der entsprechenden Form von esse. Folgt s oder ein Vokal?",
+   "ziele_im_schritt": [
+    "Z-B1-L06-G2F-1",
+    "Z-B1-L06-G2F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L07-G1F",
+   "risiko": "Genitivendung verwechselt",
+   "hilfe": "Suche die zweite Lernform. Sie zeigt den Genitiv der Einzahl.",
+   "ziele_im_schritt": [
+    "Z-B1-L07-G1F-1",
+    "Z-B1-L07-G1F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L07-G1S",
+   "risiko": "Genitiv dem Verb zugeordnet",
+   "hilfe": "Zu welchem Nomen gehört die Antwort auf „Wessen?“",
+   "ziele_im_schritt": [
+    "Z-B1-L07-G1S-1",
+    "Z-B1-L07-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L07-G2F",
+   "risiko": "Stamm vom Nominativ abgelesen",
+   "hilfe": "Decke im Genitiv Singular die Endung ab. Was bleibt?",
+   "ziele_im_schritt": [
+    "Z-B1-L07-G2F-1",
+    "Z-B1-L07-G2F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L08-G1F",
+   "risiko": "Längenunterschied übersehen",
+   "hilfe": "Vergleiche kurzes und langes a. Falls die Länge fehlt, prüfe die Aufgabe des Wortes im Satz.",
+   "ziele_im_schritt": [
+    "Z-B1-L08-G1F-1",
+    "Z-B1-L08-G1F-2",
+    "Z-B1-L08-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B1-L08-G1S",
+   "risiko": "Adverbiale als Objekt gelesen",
+   "hilfe": "Beschreibt die Gruppe die Umstände der Handlung? Frage etwa „Womit?“",
+   "ziele_im_schritt": [
+    "Z-B1-L08-G1S-1",
+    "Z-B1-L08-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L08-G2S",
+   "risiko": "Funktion pauschal übersetzt",
+   "hilfe": "Geht es um ein Mittel, einen Grund oder die Trennung von etwas?",
+   "ziele_im_schritt": [
+    "Z-B1-L08-G2S-1",
+    "Z-B1-L08-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L08-G+F",
+   "risiko": "Neutrum falsch dekliniert",
+   "hilfe": "Vergleiche Nominativ und Akkusativ desselben Neutrums in derselben Zahl.",
+   "ziele_im_schritt": [
+    "Z-B1-L08-G+F-1",
+    "Z-B1-L08-G+F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L09-G1S",
+   "risiko": "Falscher Kasus nach Präposition",
+   "hilfe": "Lies die Präposition zusammen mit dem Nomen. Welchen Fall verlangt sie hier?",
+   "ziele_im_schritt": [
+    "Z-B1-L09-G1S-1",
+    "Z-B1-L09-G1S-2",
+    "Z-B1-L09-G1S-3"
+   ]
+  },
+  {
+   "id": "G-B1-L09-G2S",
+   "risiko": "Ort und Ziel verwechselt",
+   "hilfe": "Bleibt etwas an einem Ort oder gelangt es an ein Ziel? Bewegung allein entscheidet das nicht.",
+   "ziele_im_schritt": [
+    "Z-B1-L09-G2S-1",
+    "Z-B1-L09-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L10-G1F",
+   "risiko": "Person verwechselt",
+   "hilfe": "Zeigt das Wort auf den Sprecher oder die angesprochene Person?",
+   "ziele_im_schritt": [
+    "Z-B1-L10-G1F-1",
+    "Z-B1-L10-G1F-2",
+    "Z-B1-L10-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B1-L10-G2F",
+   "risiko": "Mehrdeutiges Pronomen vorschnell bestimmt",
+   "hilfe": "Welche Zahl und welches Geschlecht passen zum Bezugswort? Prüfe dann den Fall.",
+   "ziele_im_schritt": [
+    "Z-B1-L10-G2F-1",
+    "Z-B1-L10-G2F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L10-G2S",
+   "risiko": "Pronomenfunktion verwechselt",
+   "hilfe": "Begleitet es ein Nomen, ersetzt es ein Nomen oder zeigt es einen Besitzer?",
+   "ziele_im_schritt": [
+    "Z-B1-L10-G2S-1",
+    "Z-B1-L10-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L11-G1F",
+   "risiko": "Gleiche Endungen erzwungen",
+   "hilfe": "Vergleiche Fall, Zahl und Geschlecht. Die Endungen dürfen verschieden aussehen.",
+   "ziele_im_schritt": [
+    "Z-B1-L11-G1F-1",
+    "Z-B1-L11-G1F-2",
+    "Z-B1-L11-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B1-L11-G1S",
+   "risiko": "Attribut mit Prädikatsnomen verwechselt",
+   "hilfe": "Beschreibt das Wort ein Nomen direkt oder sagt der Satz etwas über das Subjekt aus?",
+   "ziele_im_schritt": [
+    "Z-B1-L11-G1S-1",
+    "Z-B1-L11-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L11-G+F",
+   "risiko": "Fehlendes Nomen ergänzt",
+   "hilfe": "Steht das Eigenschaftswort selbst für eine Person oder Sache?",
+   "ziele_im_schritt": [
+    "Z-B1-L11-G+F-1",
+    "Z-B1-L11-G+F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L11-G2F",
+   "risiko": "e im Stamm falsch ergänzt",
+   "hilfe": "Vergleiche die Lernformen. Bleibt das e im Stamm stehen?",
+   "ziele_im_schritt": [
+    "Z-B1-L11-G2F-1",
+    "Z-B1-L11-G2F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L12-G1S",
+   "risiko": "Fall vom Bezugswort übernommen",
+   "hilfe": "Bestimme den Fall aus der Aufgabe im Relativsatz selbst.",
+   "ziele_im_schritt": [
+    "Z-B1-L12-G1S-1",
+    "Z-B1-L12-G1S-2",
+    "Z-B1-L12-G1S-3"
+   ]
+  },
+  {
+   "id": "G-B1-L12-G1F",
+   "risiko": "Relativpronomen falsch gewählt",
+   "hilfe": "Prüfe das Geschlecht am Bezugswort und den Fall im Nebensatz.",
+   "ziele_im_schritt": [
+    "Z-B1-L12-G1F-1",
+    "Z-B1-L12-G1F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L12-G2F",
+   "risiko": "Pluralform eindeutig gelesen",
+   "hilfe": "Welche Personen oder Dinge meint das Pronomen? Prüfe mehrere mögliche Formen.",
+   "ziele_im_schritt": [
+    "Z-B1-L12-G2F-1",
+    "Z-B1-L12-G2F-2",
+    "Z-B1-L12-G2F-3"
+   ]
+  },
+  {
+   "id": "G-B1-L12-G+S",
+   "risiko": "Neutrum Plural als Personen gelesen",
+   "hilfe": "Probiere die Ergänzung „Dinge“. Passt sie zum Zusammenhang?",
+   "ziele_im_schritt": [
+    "Z-B1-L12-G+S-1",
+    "Z-B1-L12-G+S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L13-G1F",
+   "risiko": "Perfektstamm verwechselt",
+   "hilfe": "Trenne die Personalendung ab. Welcher Perfektstamm bleibt?",
+   "ziele_im_schritt": [
+    "Z-B1-L13-G1F-1",
+    "Z-B1-L13-G1F-2",
+    "Z-B1-L13-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B1-L13-G1S",
+   "risiko": "Falsches Erzähltempus",
+   "hilfe": "Wird Vergangenes erzählt oder liegt das Ergebnis jetzt vor?",
+   "ziele_im_schritt": [
+    "Z-B1-L13-G1S-1"
+   ]
+  },
+  {
+   "id": "G-B1-L13-G2F",
+   "risiko": "Perfekt regelmäßig erfunden",
+   "hilfe": "Vergleiche die angegebene Perfektform mit der Lernform des Verbs.",
+   "ziele_im_schritt": [
+    "Z-B1-L13-G2F-1",
+    "Z-B1-L13-G2F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L14-G1F",
+   "risiko": "Willensverb verwechselt",
+   "hilfe": "Geht es um wollen, nicht wollen oder lieber wollen?",
+   "ziele_im_schritt": [
+    "Z-B1-L14-G1F-1",
+    "Z-B1-L14-G1F-2",
+    "Z-B1-L14-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B1-L14-G2S",
+   "risiko": "Verbot falsch adressiert",
+   "hilfe": "Wie viele Personen sind angesprochen? Welche Handlung steht in der Grundform?",
+   "ziele_im_schritt": [
+    "Z-B1-L14-G2S-1",
+    "Z-B1-L14-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L14-G2F",
+   "risiko": "Präsensstamm benutzt",
+   "hilfe": "Suche beim Willensverb zuerst die Perfektform und ändere erst dann die Person.",
+   "ziele_im_schritt": [
+    "Z-B1-L14-G2F-1",
+    "Z-B1-L14-G2F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L15-G1F",
+   "risiko": "Perfektzeichen übersehen",
+   "hilfe": "Hörst du eine wiederholte Anfangssilbe oder erkennst du ein s im Perfektstamm?",
+   "ziele_im_schritt": [
+    "Z-B1-L15-G1F-1",
+    "Z-B1-L15-G1F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L15-G2F",
+   "risiko": "Zeitform allein aus Stamm abgelesen",
+   "hilfe": "Vergleiche auch Länge und Endung. Kann die Form mehrdeutig sein?",
+   "ziele_im_schritt": [
+    "Z-B1-L15-G2F-1",
+    "Z-B1-L15-G2F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L16-G1F",
+   "risiko": "Imperfektzeichen verwechselt",
+   "hilfe": "Suche das Zeitzeichen zwischen Stamm und Personalendung.",
+   "ziele_im_schritt": [
+    "Z-B1-L16-G1F-1",
+    "Z-B1-L16-G1F-2",
+    "Z-B1-L16-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B1-L16-G1S",
+   "risiko": "Hintergrund als Einzelereignis gelesen",
+   "hilfe": "Was lief schon ab und was geschah dann?",
+   "ziele_im_schritt": [
+    "Z-B1-L16-G1S-1",
+    "Z-B1-L16-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L16-G2F",
+   "risiko": "Sonderform übersehen",
+   "hilfe": "Vergleiche das Imperfekt mit der passenden Reihe des unregelmäßigen Verbs.",
+   "ziele_im_schritt": [
+    "Z-B1-L16-G2F-1",
+    "Z-B1-L16-G2F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L17-G1S",
+   "risiko": "Akkusativ als Objekt übersetzt",
+   "hilfe": "Wer führt die Handlung des Infinitivs aus?",
+   "ziele_im_schritt": [
+    "Z-B1-L17-G1S-1",
+    "Z-B1-L17-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L17-G2S",
+   "risiko": "Besitzer und Besitz vertauscht",
+   "hilfe": "Wem gehört etwas? Diese Person wird bei der Übersetzung mit „haben“ zum Subjekt.",
+   "ziele_im_schritt": [
+    "Z-B1-L17-G2S-1",
+    "Z-B1-L17-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L18-G1F",
+   "risiko": "Perfektinfinitiv verkannt",
+   "hilfe": "Vergleiche den Stamm mit der Perfektform und prüfe die Infinitivendung.",
+   "ziele_im_schritt": [
+    "Z-B1-L18-G1F-1",
+    "Z-B1-L18-G1F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L18-G1S",
+   "risiko": "Vorzeitigkeit übersehen",
+   "hilfe": "Was geschah zuerst? Vergleiche die Infinitivhandlung mit dem übergeordneten Verb.",
+   "ziele_im_schritt": [
+    "Z-B1-L18-G1S-1",
+    "Z-B1-L18-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L18-G2S",
+   "risiko": "Dauer und Zeitpunkt vertauscht",
+   "hilfe": "Frage „Wie lange?“ und vergleiche mit „Wann?“",
+   "ziele_im_schritt": [
+    "Z-B1-L18-G2S-1",
+    "Z-B1-L18-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L19-G1F",
+   "risiko": "Adjektivklasse verwechselt",
+   "hilfe": "Wie viele verschiedene Formen nennt der Eintrag für den Nominativ Singular?",
+   "ziele_im_schritt": [
+    "Z-B1-L19-G1F-1",
+    "Z-B1-L19-G1F-2",
+    "Z-B1-L19-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B1-L19-G2F",
+   "risiko": "Zahlwort falsch angeglichen",
+   "hilfe": "Prüfe, ob das Zahlwort hier eine eigene Fallform hat.",
+   "ziele_im_schritt": [
+    "Z-B1-L19-G2F-1",
+    "Z-B1-L19-G2F-2",
+    "Z-B1-L19-G2F-3"
+   ]
+  },
+  {
+   "id": "G-B1-L20-G1F",
+   "risiko": "Besitzer als Bezugswort behandelt",
+   "hilfe": "Nach welchem Nomen richtet sich die Endung des besitzanzeigenden Wortes?",
+   "ziele_im_schritt": [
+    "Z-B1-L20-G1F-1",
+    "Z-B1-L20-G1F-2",
+    "Z-B1-L20-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B1-L20-G1S",
+   "risiko": "Fremden Besitz angenommen",
+   "hilfe": "Gehört die Sache dem Subjekt oder jemand anderem?",
+   "ziele_im_schritt": [
+    "Z-B1-L20-G1S-1",
+    "Z-B1-L20-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L20-G2F",
+   "risiko": "Reflexivform als Subjekt erkannt",
+   "hilfe": "Wer handelt und auf wen verweist das rückbezügliche Wort?",
+   "ziele_im_schritt": [
+    "Z-B1-L20-G2F-1",
+    "Z-B1-L20-G2F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L20-G2S",
+   "risiko": "Bezug verwechselt",
+   "hilfe": "Prüfe zuerst das Subjekt im zugehörigen Satz.",
+   "ziele_im_schritt": [
+    "Z-B1-L20-G2S-1",
+    "Z-B1-L20-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L20-G3S",
+   "risiko": "Bezug im AcI vorschnell festgelegt",
+   "hilfe": "Vergleiche beide möglichen Bezugspersonen mit dem Zusammenhang.",
+   "ziele_im_schritt": [
+    "Z-B1-L20-G3S-1",
+    "Z-B1-L20-G3S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L21-G1F",
+   "risiko": "Stamm von īre verwechselt",
+   "hilfe": "Vergleiche die Form mit dem Muster für Person und Zeit von īre.",
+   "ziele_im_schritt": [
+    "Z-B1-L21-G1F-1",
+    "Z-B1-L21-G1F-2",
+    "Z-B1-L21-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B1-L21-G2F",
+   "risiko": "Perfekt von īre verkannt",
+   "hilfe": "Vergleiche die Perfektvarianten des Verbs. Fehlt bei der kürzeren Form ein v?",
+   "ziele_im_schritt": [
+    "Z-B1-L21-G2F-1",
+    "Z-B1-L21-G2F-2"
+   ]
+  },
+  {
+   "id": "G-B1-L21-G3S",
+   "risiko": "Genitiv als gewöhnliches Attribut",
+   "hilfe": "Was gehört wem oder ist wessen Aufgabe?",
+   "ziele_im_schritt": [
+    "Z-B1-L21-G3S-1",
+    "Z-B1-L21-G3S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L22-G1F",
+   "risiko": "Plusquamperfekt als Imperfekt",
+   "hilfe": "Prüfe, ob vor der Form von esse ein Perfektstamm steht.",
+   "ziele_im_schritt": [
+    "Z-B1-L22-G1F-1",
+    "Z-B1-L22-G1F-2",
+    "Z-B1-L22-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B1-L22-G1S",
+   "risiko": "Zeitfolge vertauscht",
+   "hilfe": "Welche Handlung war schon abgeschlossen, als die andere geschah?",
+   "ziele_im_schritt": [
+    "Z-B1-L22-G1S-1",
+    "Z-B1-L22-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L22-G2S",
+   "risiko": "Satzanschluss als Nebensatz",
+   "hilfe": "Bezieht sich das erste Wort auf den vorigen Satz? Probiere einen neuen Hauptsatz.",
+   "ziele_im_schritt": [
+    "Z-B1-L22-G2S-1",
+    "Z-B1-L22-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L22-G3S",
+   "risiko": "Zeitpunkt als Dauer",
+   "hilfe": "Frage „Wann?“ oder „In welchem Zeitraum?“",
+   "ziele_im_schritt": [
+    "Z-B1-L22-G3S-1",
+    "Z-B1-L22-G3S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L23-G1F",
+   "risiko": "Futurzeichen verwechselt",
+   "hilfe": "Vergleiche die Endung mit der passenden Verbgruppe.",
+   "ziele_im_schritt": [
+    "Z-B1-L23-G1F-1",
+    "Z-B1-L23-G1F-2",
+    "Z-B1-L23-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B1-L23-G1S",
+   "risiko": "Zukunft übersehen",
+   "hilfe": "Welches Signal zeigt, dass das Ereignis noch bevorsteht?",
+   "ziele_im_schritt": [
+    "Z-B1-L23-G1S-1"
+   ]
+  },
+  {
+   "id": "G-B1-L23-G2F",
+   "risiko": "Imperfekt statt Futur",
+   "hilfe": "Vergleiche die Verbindungen von b und dem folgenden Vokal.",
+   "ziele_im_schritt": [
+    "Z-B1-L23-G2F-1",
+    "Z-B1-L23-G2F-2",
+    "Z-B1-L23-G2F-3"
+   ]
+  },
+  {
+   "id": "G-B1-L23-G3S",
+   "risiko": "Frageart verwechselt",
+   "hilfe": "Wird nach einer Sache gefragt oder ist Ja oder Nein möglich?",
+   "ziele_im_schritt": [
+    "Z-B1-L23-G3S-1",
+    "Z-B1-L23-G3S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L24-G1S",
+   "risiko": "Sinnrichtung verwechselt",
+   "hilfe": "Geht es um Zeit, Ursache, Bedingung oder ein Hindernis?",
+   "ziele_im_schritt": [
+    "Z-B1-L24-G1S-1",
+    "Z-B1-L24-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B1-L24-G2F",
+   "risiko": "Perfekt und Futur II verwechselt",
+   "hilfe": "Prüfe die Endung und den Zukunftsbezug des Satzes.",
+   "ziele_im_schritt": [
+    "Z-B1-L24-G2F-1",
+    "Z-B1-L24-G2F-2",
+    "Z-B1-L24-G2F-3"
+   ]
+  },
+  {
+   "id": "G-B1-L24-G2S",
+   "risiko": "Vorzeitigkeit in der Zukunft übersehen",
+   "hilfe": "Was wird schon erledigt sein, wenn das andere geschieht?",
+   "ziele_im_schritt": [
+    "Z-B1-L24-G2S-1",
+    "Z-B1-L24-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B2-L26-G1F",
+   "risiko": "e-Deklination übersehen",
+   "hilfe": "Vergleiche den Genitiv Singular mit dem Muster der e-Deklination.",
+   "ziele_im_schritt": [
+    "Z-B2-L26-G1F-1",
+    "Z-B2-L26-G1F-2",
+    "Z-B2-L26-G1F-3",
+    "Z-B2-L26-G1F-4"
+   ]
+  },
+  {
+   "id": "G-B2-L26-G2F",
+   "risiko": "u-Deklination übersehen",
+   "hilfe": "Welche Deklination zeigt der Genitiv Singular an?",
+   "ziele_im_schritt": [
+    "Z-B2-L26-G2F-1",
+    "Z-B2-L26-G2F-2",
+    "Z-B2-L26-G2F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L26-GESCHAFFT",
+   "risiko": "Nur nach Nominativ entschieden",
+   "hilfe": "Prüfe den Genitiv und vergleiche die fünf Deklinationen.",
+   "ziele_im_schritt": [
+    "Z-B2-L26-GESCHAFFT-1"
+   ]
+  },
+  {
+   "id": "G-B2-L27-G1Sa",
+   "risiko": "Handelnde Person vertauscht",
+   "hilfe": "Tut das Subjekt etwas oder geschieht ihm etwas?",
+   "ziele_im_schritt": [
+    "Z-B2-L27-G1Sa-1",
+    "Z-B2-L27-G1Sa-2",
+    "Z-B2-L27-G1Sa-3"
+   ]
+  },
+  {
+   "id": "G-B2-L27-G1F",
+   "risiko": "Passivendung verkannt",
+   "hilfe": "Welche Personalendung unterscheidet die Form vom Aktiv?",
+   "ziele_im_schritt": [
+    "Z-B2-L27-G1F-1",
+    "Z-B2-L27-G1F-2",
+    "Z-B2-L27-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L27-G1Sb",
+   "risiko": "Urheber mit Mittel verwechselt",
+   "hilfe": "Wer handelt und womit wird gehandelt?",
+   "ziele_im_schritt": [
+    "Z-B2-L27-G1Sb-1",
+    "Z-B2-L27-G1Sb-2"
+   ]
+  },
+  {
+   "id": "G-B2-L27-G2F",
+   "risiko": "Zeit im Passiv vertauscht",
+   "hilfe": "Trenne das Zeitzeichen von der Passivendung.",
+   "ziele_im_schritt": [
+    "Z-B2-L27-G2F-1",
+    "Z-B2-L27-G2F-2",
+    "Z-B2-L27-G2F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L27-GESCHAFFT",
+   "risiko": "Aktiv und Passiv vermischt",
+   "hilfe": "Bestimme erst die Zeit und dann die Handlungsrichtung.",
+   "ziele_im_schritt": [
+    "Z-B2-L27-GESCHAFFT-1"
+   ]
+  },
+  {
+   "id": "G-B2-L28-G1F",
+   "risiko": "Zeigwortform verwechselt",
+   "hilfe": "Bestimme Fall, Zahl und Geschlecht des Bezugswortes.",
+   "ziele_im_schritt": [
+    "Z-B2-L28-G1F-1",
+    "Z-B2-L28-G1F-2",
+    "Z-B2-L28-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L28-G2F",
+   "risiko": "Demonstrativreihe vertauscht",
+   "hilfe": "Vergleiche die Wortanfänge beider Reihen.",
+   "ziele_im_schritt": [
+    "Z-B2-L28-G2F-1",
+    "Z-B2-L28-G2F-2",
+    "Z-B2-L28-G2F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L28-G2S",
+   "risiko": "Zeigperspektive vertauscht",
+   "hilfe": "Auf wen oder was zeigt der Sprecher hier?",
+   "ziele_im_schritt": [
+    "Z-B2-L28-G2S-1",
+    "Z-B2-L28-G2S-2",
+    "Z-B2-L28-G2S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L28-G+S",
+   "risiko": "Passiv zu wörtlich übersetzt",
+   "hilfe": "Wäre im Deutschen eine Form mit „sich“ natürlicher?",
+   "ziele_im_schritt": [
+    "Z-B2-L28-G+S-1",
+    "Z-B2-L28-G+S-2",
+    "Z-B2-L28-G+S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L29-G1S",
+   "risiko": "Prädikativum als festes Merkmal",
+   "hilfe": "Gilt die Eigenschaft gerade während der Handlung?",
+   "ziele_im_schritt": [
+    "Z-B2-L29-G1S-1",
+    "Z-B2-L29-G1S-2",
+    "Z-B2-L29-G1S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L29-G2F",
+   "risiko": "Zahlengröße vertauscht",
+   "hilfe": "Trenne Hunderter, Zehner und Einer.",
+   "ziele_im_schritt": [
+    "Z-B2-L29-G2F-1",
+    "Z-B2-L29-G2F-2",
+    "Z-B2-L29-G2F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L30-G1F",
+   "risiko": "Partizip falsch angeglichen",
+   "hilfe": "Zu welchem Bezugswort passt das Partizip in Fall, Zahl und Geschlecht?",
+   "ziele_im_schritt": [
+    "Z-B2-L30-G1F-1",
+    "Z-B2-L30-G1F-2",
+    "Z-B2-L30-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L30-G2F",
+   "risiko": "Zeit nur am Hilfsverb bestimmt",
+   "hilfe": "Welche Zeit ergibt sich aus Partizip und Hilfsverb zusammen?",
+   "ziele_im_schritt": [
+    "Z-B2-L30-G2F-1",
+    "Z-B2-L30-G2F-2",
+    "Z-B2-L30-G2F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L30-GESCHAFFT",
+   "risiko": "Einfaches und zusammengesetztes Passiv verwechselt",
+   "hilfe": "Gibt es ein Partizip mit einer Form von esse?",
+   "ziele_im_schritt": [
+    "Z-B2-L30-GESCHAFFT-1"
+   ]
+  },
+  {
+   "id": "G-B2-L31-G1F",
+   "risiko": "Infinitivteil übersehen",
+   "hilfe": "Suche die Verbindung aus Partizip und esse.",
+   "ziele_im_schritt": [
+    "Z-B2-L31-G1F-1",
+    "Z-B2-L31-G1F-2",
+    "Z-B2-L31-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L31-G1S",
+   "risiko": "Handlung im AcI umgekehrt",
+   "hilfe": "Geschieht dem Subjekt des AcI etwas? Prüfe die Infinitivform.",
+   "ziele_im_schritt": [
+    "Z-B2-L31-G1S-1",
+    "Z-B2-L31-G1S-2",
+    "Z-B2-L31-G1S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L31-GESCHAFFT",
+   "risiko": "Infinitivformen verwechselt",
+   "hilfe": "Vergleiche Zeitverhältnis und Handlungsrichtung getrennt.",
+   "ziele_im_schritt": [
+    "Z-B2-L31-GESCHAFFT-1"
+   ]
+  },
+  {
+   "id": "G-B2-L31-G2F",
+   "risiko": "Adjektivausnahme übersehen",
+   "hilfe": "Vergleiche die einzelnen Fälle mit der Sondertabelle.",
+   "ziele_im_schritt": [
+    "Z-B2-L31-G2F-1",
+    "Z-B2-L31-G2F-2",
+    "Z-B2-L31-G2F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L32-G1S",
+   "risiko": "Partizip ohne Bezug übersetzt",
+   "hilfe": "Welches Nomen beschreibt das Partizip?",
+   "ziele_im_schritt": [
+    "Z-B2-L32-G1S-1",
+    "Z-B2-L32-G1S-2",
+    "Z-B2-L32-G1S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L32-G2S",
+   "risiko": "PC nur wörtlich übertragen",
+   "hilfe": "Welche Verbindung passt zwischen die beiden Handlungen?",
+   "ziele_im_schritt": [
+    "Z-B2-L32-G2S-1",
+    "Z-B2-L32-G2S-2",
+    "Z-B2-L32-G2S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L32-GESCHAFFT",
+   "risiko": "Attribut und Adverbiale vermischt",
+   "hilfe": "Beschreibst du eine Person oder die Umstände einer Handlung?",
+   "ziele_im_schritt": [
+    "Z-B2-L32-GESCHAFFT-1"
+   ]
+  },
+  {
+   "id": "G-B2-L33-G1F",
+   "risiko": "PPA mit PPP verwechselt",
+   "hilfe": "Suche den Partizipialstamm und bestimme die Handlungsrichtung.",
+   "ziele_im_schritt": [
+    "Z-B2-L33-G1F-1",
+    "Z-B2-L33-G1F-2",
+    "Z-B2-L33-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L33-G1S",
+   "risiko": "Falsche Zeit im Relativsatz",
+   "hilfe": "Welche Handlung läuft gleichzeitig mit der Haupthandlung?",
+   "ziele_im_schritt": [
+    "Z-B2-L33-G1S-1",
+    "Z-B2-L33-G1S-2",
+    "Z-B2-L33-G1S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L33-G2S",
+   "risiko": "Zeitverhältnis beim PPA vertauscht",
+   "hilfe": "Spielen sich die Vorgänge gleichzeitig ab?",
+   "ziele_im_schritt": [
+    "Z-B2-L33-G2S-1",
+    "Z-B2-L33-G2S-2",
+    "Z-B2-L33-G2S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L34-G1S",
+   "risiko": "Sinnrichtung geraten",
+   "hilfe": "Welches Bindewort ergibt im Zusammenhang Sinn?",
+   "ziele_im_schritt": [
+    "Z-B2-L34-G1S-1",
+    "Z-B2-L34-G1S-2",
+    "Z-B2-L34-G1S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L34-G2S",
+   "risiko": "Falscher Anschluss",
+   "hilfe": "Probiere dieselbe Aussage als zweiten Hauptsatz.",
+   "ziele_im_schritt": [
+    "Z-B2-L34-G2S-1",
+    "Z-B2-L34-G2S-2",
+    "Z-B2-L34-G2S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L34-GESCHAFFT",
+   "risiko": "Übersetzung ohne Zusammenhang",
+   "hilfe": "Prüfe Bezug, Zeit und Sinnrichtung nacheinander.",
+   "ziele_im_schritt": [
+    "Z-B2-L34-GESCHAFFT-1"
+   ]
+  },
+  {
+   "id": "G-B2-L35-WHF",
+   "risiko": "Verbstämme gemischt",
+   "hilfe": "Ordne die Zeitform zuerst einem der Verbstämme zu.",
+   "ziele_im_schritt": [
+    "Z-B2-L35-WHF-1",
+    "Z-B2-L35-WHF-2",
+    "Z-B2-L35-WHF-3"
+   ]
+  },
+  {
+   "id": "G-B2-L35-GS",
+   "risiko": "Genitivrolle vertauscht",
+   "hilfe": "Handelt die Person selbst oder gilt ihr die Handlung?",
+   "ziele_im_schritt": [
+    "Z-B2-L35-GS-1",
+    "Z-B2-L35-GS-2",
+    "Z-B2-L35-GS-3"
+   ]
+  },
+  {
+   "id": "G-B2-L36-G1S",
+   "risiko": "Wirklichkeit und Vorstellung vermischt",
+   "hilfe": "Ist die Bedingung tatsächlich erfüllt oder nur vorgestellt?",
+   "ziele_im_schritt": [
+    "Z-B2-L36-G1S-1",
+    "Z-B2-L36-G1S-2",
+    "Z-B2-L36-G1S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L36-G1F",
+   "risiko": "Zeitzeichen statt Modus gelesen",
+   "hilfe": "Erkennst du den Präsensinfinitiv vor der Personalendung?",
+   "ziele_im_schritt": [
+    "Z-B2-L36-G1F-1",
+    "Z-B2-L36-G1F-2",
+    "Z-B2-L36-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L36-G2S",
+   "risiko": "Vergangene Möglichkeit als gegenwärtig gelesen",
+   "hilfe": "Geht es um etwas, das schon vorbei ist?",
+   "ziele_im_schritt": [
+    "Z-B2-L36-G2S-1",
+    "Z-B2-L36-G2S-2",
+    "Z-B2-L36-G2S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L36-G2F",
+   "risiko": "Konjunktivstamm verwechselt",
+   "hilfe": "Prüfe Aktiv oder Passiv und bestimme dann den Baustein vor der Endung.",
+   "ziele_im_schritt": [
+    "Z-B2-L36-G2F-1",
+    "Z-B2-L36-G2F-2",
+    "Z-B2-L36-G2F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L37-G1S",
+   "risiko": "Zeitbezug verkannt",
+   "hilfe": "Was geschieht wann im Verhältnis zum Hauptsatz?",
+   "ziele_im_schritt": [
+    "Z-B2-L37-G1S-1",
+    "Z-B2-L37-G1S-2",
+    "Z-B2-L37-G1S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L37-G2S",
+   "risiko": "quod falsch eingeordnet",
+   "hilfe": "Hat das Wort einen eigenen Satzteilwert oder leitet es eine Erklärung ein?",
+   "ziele_im_schritt": [
+    "Z-B2-L37-G2S-1",
+    "Z-B2-L37-G2S-2",
+    "Z-B2-L37-G2S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L37-GESCHAFFT",
+   "risiko": "Nebensatztyp vertauscht",
+   "hilfe": "Welche Frage beantwortet der Nebensatz?",
+   "ziele_im_schritt": [
+    "Z-B2-L37-GESCHAFFT-1",
+    "Z-B2-L37-GESCHAFFT-2"
+   ]
+  },
+  {
+   "id": "G-B2-L38-G1S",
+   "risiko": "Zweck und Folge verwechselt",
+   "hilfe": "War das beabsichtigt oder ist es als Ergebnis eingetreten?",
+   "ziele_im_schritt": [
+    "Z-B2-L38-G1S-1",
+    "Z-B2-L38-G1S-2",
+    "Z-B2-L38-G1S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L38-GESCHAFFTa",
+   "risiko": "ut pauschal übersetzt",
+   "hilfe": "Prüfe zuerst den Modus und dann den Sinn des Nebensatzes.",
+   "ziele_im_schritt": [
+    "Z-B2-L38-GESCHAFFTa-1"
+   ]
+  },
+  {
+   "id": "G-B2-L38-G2S",
+   "risiko": "Verneinung verdoppelt",
+   "hilfe": "Was genau wird befürchtet oder verhindert?",
+   "ziele_im_schritt": [
+    "Z-B2-L38-G2S-1",
+    "Z-B2-L38-G2S-2",
+    "Z-B2-L38-G2S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L38-GESCHAFFTb",
+   "risiko": "nē pauschal übersetzt",
+   "hilfe": "Prüfe das übergeordnete Verb vor der Übersetzung.",
+   "ziele_im_schritt": [
+    "Z-B2-L38-GESCHAFFTb-1"
+   ]
+  },
+  {
+   "id": "G-B2-L39-G1S",
+   "risiko": "cum nur zeitlich aufgefasst",
+   "hilfe": "Passt auch ein Grund oder ein Einwand zum Zusammenhang?",
+   "ziele_im_schritt": [
+    "Z-B2-L39-G1S-1",
+    "Z-B2-L39-G1S-2",
+    "Z-B2-L39-G1S-3",
+    "Z-B2-L39-G1S-4"
+   ]
+  },
+  {
+   "id": "G-B2-L39-G2S",
+   "risiko": "cum verwechselt",
+   "hilfe": "Folgt eine Nominalgruppe oder gehört ein eigenes Prädikat dazu?",
+   "ziele_im_schritt": [
+    "Z-B2-L39-G2S-1",
+    "Z-B2-L39-G2S-2",
+    "Z-B2-L39-G2S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L40-G1S",
+   "risiko": "Rückbezug verwechselt",
+   "hilfe": "Wen hebt das Wort besonders hervor?",
+   "ziele_im_schritt": [
+    "Z-B2-L40-G1S-1",
+    "Z-B2-L40-G1S-2",
+    "Z-B2-L40-G1S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L40-G1F",
+   "risiko": "Falsche Pronominalendung",
+   "hilfe": "Vergleiche Genitiv und Dativ mit der bekannten Reihe.",
+   "ziele_im_schritt": [
+    "Z-B2-L40-G1F-1",
+    "Z-B2-L40-G1F-2",
+    "Z-B2-L40-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L40-G2S",
+   "risiko": "Zweite Ergänzung übersehen",
+   "hilfe": "Welche zwei Ausdrücke beziehen sich auf dieselbe Person?",
+   "ziele_im_schritt": [
+    "Z-B2-L40-G2S-1",
+    "Z-B2-L40-G2S-2",
+    "Z-B2-L40-G2S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L41-G1F",
+   "risiko": "Identität übersehen",
+   "hilfe": "Ist dieselbe Person gemeint oder wird sie besonders betont?",
+   "ziele_im_schritt": [
+    "Z-B2-L41-G1F-1",
+    "Z-B2-L41-G1F-2",
+    "Z-B2-L41-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L41-G2S",
+   "risiko": "Ort und Richtung vertauscht",
+   "hilfe": "Frage nach Ort, Ziel oder Herkunft.",
+   "ziele_im_schritt": [
+    "Z-B2-L41-G2S-1",
+    "Z-B2-L41-G2S-2",
+    "Z-B2-L41-G2S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L42-G1S",
+   "risiko": "Dativfunktion verkannt",
+   "hilfe": "Für wen ergibt sich ein Vorteil oder Nachteil?",
+   "ziele_im_schritt": [
+    "Z-B2-L42-G1S-1",
+    "Z-B2-L42-G1S-2",
+    "Z-B2-L42-G1S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L42-G2S",
+   "risiko": "Zweck als Person übersetzt",
+   "hilfe": "Frage „Wozu dient das?“",
+   "ziele_im_schritt": [
+    "Z-B2-L42-G2S-1",
+    "Z-B2-L42-G2S-2",
+    "Z-B2-L42-G2S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L42-G3S",
+   "risiko": "Objekte vertauscht",
+   "hilfe": "Welche Ergänzung steht im Akkusativ, welche im Dativ?",
+   "ziele_im_schritt": [
+    "Z-B2-L42-G3S-1",
+    "Z-B2-L42-G3S-2",
+    "Z-B2-L42-G3S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L43-WHF",
+   "risiko": "Partizipien vermischt",
+   "hilfe": "Prüfe Handlungsrichtung und Zeitverhältnis getrennt.",
+   "ziele_im_schritt": [
+    "Z-B2-L43-WHF-1",
+    "Z-B2-L43-WHF-2",
+    "Z-B2-L43-WHF-3"
+   ]
+  },
+  {
+   "id": "G-B2-L43-WHS",
+   "risiko": "Satzbezug verloren",
+   "hilfe": "Hat das Bezugswort eine eigene Funktion im Hauptsatz?",
+   "ziele_im_schritt": [
+    "Z-B2-L43-WHS-1",
+    "Z-B2-L43-WHS-2",
+    "Z-B2-L43-WHS-3"
+   ]
+  },
+  {
+   "id": "G-B2-L43-GS",
+   "risiko": "Ablativgruppe als PC",
+   "hilfe": "Hat die Gruppe ein eigenes Bezugswort außerhalb der Hauptsatzstruktur?",
+   "ziele_im_schritt": [
+    "Z-B2-L43-GS-1",
+    "Z-B2-L43-GS-2",
+    "Z-B2-L43-GS-3"
+   ]
+  },
+  {
+   "id": "G-B2-L44-G1S",
+   "risiko": "Falscher Präpositionalausdruck",
+   "hilfe": "Formuliere zuerst den Nebensatz und prüfe seine Sinnrichtung.",
+   "ziele_im_schritt": [
+    "Z-B2-L44-G1S-1",
+    "Z-B2-L44-G1S-2",
+    "Z-B2-L44-G1S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L44-G2S",
+   "risiko": "Partizip erwartet",
+   "hilfe": "Kann die Ablativgruppe auch ohne Partizip einen Umstand ausdrücken?",
+   "ziele_im_schritt": [
+    "Z-B2-L44-G2S-1",
+    "Z-B2-L44-G2S-2",
+    "Z-B2-L44-G2S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L44-GESCHAFFT",
+   "risiko": "PC und Ablativgruppe verwechselt",
+   "hilfe": "Braucht der Hauptsatz selbst das Bezugswort?",
+   "ziele_im_schritt": [
+    "Z-B2-L44-GESCHAFFT-1",
+    "Z-B2-L44-GESCHAFFT-2"
+   ]
+  },
+  {
+   "id": "G-B2-L45-G1S",
+   "risiko": "Modus ungeprüft übertragen",
+   "hilfe": "Welche Aufgabe hat der Nebensatz?",
+   "ziele_im_schritt": [
+    "Z-B2-L45-G1S-1",
+    "Z-B2-L45-G1S-2",
+    "Z-B2-L45-G1S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L45-G1F",
+   "risiko": "Futur und Konjunktiv vertauscht",
+   "hilfe": "Vergleiche Verbgruppe, Moduszeichen und Satzumgebung.",
+   "ziele_im_schritt": [
+    "Z-B2-L45-G1F-1",
+    "Z-B2-L45-G1F-2",
+    "Z-B2-L45-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L45-G2Sa",
+   "risiko": "Falsche Zeitbeziehung",
+   "hilfe": "Ist die Handlung der übergeordneten Handlung vorausgegangen?",
+   "ziele_im_schritt": [
+    "Z-B2-L45-G2Sa-1",
+    "Z-B2-L45-G2Sa-2",
+    "Z-B2-L45-G2Sa-3"
+   ]
+  },
+  {
+   "id": "G-B2-L45-G2F",
+   "risiko": "Perfektkonjunktiv verwechselt",
+   "hilfe": "Vergleiche die Form mit dem Futur II und prüfe den Satzbau.",
+   "ziele_im_schritt": [
+    "Z-B2-L45-G2F-1",
+    "Z-B2-L45-G2F-2",
+    "Z-B2-L45-G2F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L45-GESCHAFFT",
+   "risiko": "Konjunktivzeiten vermischt",
+   "hilfe": "Prüfe nacheinander Stamm, Handlungsrichtung und Zeitzeichen.",
+   "ziele_im_schritt": [
+    "Z-B2-L45-GESCHAFFT-1"
+   ]
+  },
+  {
+   "id": "G-B2-L45-G2Sb",
+   "risiko": "Zeitenfolge vertauscht",
+   "hilfe": "Bestimme die Zeitstufe des Hauptsatzes und das Verhältnis der Handlungen.",
+   "ziele_im_schritt": [
+    "Z-B2-L45-G2Sb-1",
+    "Z-B2-L45-G2Sb-2"
+   ]
+  },
+  {
+   "id": "G-B2-L46-G1F",
+   "risiko": "Zeigwort verwechselt",
+   "hilfe": "Worauf verweist der Sprecher im Umfeld des Angesprochenen?",
+   "ziele_im_schritt": [
+    "Z-B2-L46-G1F-1",
+    "Z-B2-L46-G1F-2",
+    "Z-B2-L46-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L46-G2S",
+   "risiko": "Genitivanschluss übersehen",
+   "hilfe": "Welches Adjektiv verlangt diese Ergänzung?",
+   "ziele_im_schritt": [
+    "Z-B2-L46-G2S-1",
+    "Z-B2-L46-G2S-2",
+    "Z-B2-L46-G2S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L47-G1S",
+   "risiko": "Fragewort falsch zugeordnet",
+   "hilfe": "Begleitet es ein Nomen oder steht es allein?",
+   "ziele_im_schritt": [
+    "Z-B2-L47-G1S-1",
+    "Z-B2-L47-G1S-2",
+    "Z-B2-L47-G1S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L47-G1F",
+   "risiko": "Frageform falsch gebildet",
+   "hilfe": "Prüfe erst den Gebrauch und dann den Fall.",
+   "ziele_im_schritt": [
+    "Z-B2-L47-G1F-1",
+    "Z-B2-L47-G1F-2",
+    "Z-B2-L47-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L47-G2S",
+   "risiko": "Indirekte Frage übersehen",
+   "hilfe": "Von welchem Verb hängt die Frage ab?",
+   "ziele_im_schritt": [
+    "Z-B2-L47-G2S-1",
+    "Z-B2-L47-G2S-2",
+    "Z-B2-L47-G2S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L48-WH1S",
+   "risiko": "Konjunktiv immer wörtlich übernommen",
+   "hilfe": "Welcher Nebensatztyp liegt vor?",
+   "ziele_im_schritt": [
+    "Z-B2-L48-WH1S-1",
+    "Z-B2-L48-WH1S-2",
+    "Z-B2-L48-WH1S-3"
+   ]
+  },
+  {
+   "id": "G-B2-L48-WH2F",
+   "risiko": "Moduszeichen übersehen",
+   "hilfe": "Trenne Stamm, Zeit- oder Moduszeichen und Endung.",
+   "ziele_im_schritt": [
+    "Z-B2-L48-WH2F-1",
+    "Z-B2-L48-WH2F-2",
+    "Z-B2-L48-WH2F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L49-G1F",
+   "risiko": "Unregelmäßige Form geglättet",
+   "hilfe": "Vergleiche die Form mit der Sonderreihe von ferre.",
+   "ziele_im_schritt": [
+    "Z-B2-L49-G1F-1",
+    "Z-B2-L49-G1F-2",
+    "Z-B2-L49-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L49-G2F",
+   "risiko": "Imperativ zu lang",
+   "hilfe": "Welche verkürzte Befehlsform steht in der Ausnahmeliste?",
+   "ziele_im_schritt": [
+    "Z-B2-L49-G2F-1",
+    "Z-B2-L49-G2F-2",
+    "Z-B2-L49-G2F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L50-WH1F",
+   "risiko": "Adjektivklasse vertauscht",
+   "hilfe": "Welche Lernformen kennzeichnen die Deklinationsgruppe?",
+   "ziele_im_schritt": [
+    "Z-B2-L50-WH1F-1",
+    "Z-B2-L50-WH1F-2",
+    "Z-B2-L50-WH1F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L50-WH2F",
+   "risiko": "Nomen falsch eingeordnet",
+   "hilfe": "Welche Gruppe zeigt der Genitiv an?",
+   "ziele_im_schritt": [
+    "Z-B2-L50-WH2F-1",
+    "Z-B2-L50-WH2F-2",
+    "Z-B2-L50-WH2F-3"
+   ]
+  },
+  {
+   "id": "G-B2-L50-WH2S",
+   "risiko": "Gleichklang als Kongruenz",
+   "hilfe": "Vergleiche die drei Merkmale einzeln statt nur die Endungen.",
+   "ziele_im_schritt": [
+    "Z-B2-L50-WH2S-1",
+    "Z-B2-L50-WH2S-2",
+    "Z-B2-L50-WH2S-3"
+   ]
+  },
+  {
+   "id": "G-B3-L51-G1F",
+   "risiko": "Steigerungsstufe verwechselt",
+   "hilfe": "Suche das Kennzeichen der Vergleichsstufe vor der Endung.",
+   "ziele_im_schritt": [
+    "Z-B3-L51-G1F-1",
+    "Z-B3-L51-G1F-2",
+    "Z-B3-L51-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B3-L51-G1S",
+   "risiko": "Höchststufe zu eng übersetzt",
+   "hilfe": "Gibt es eine Vergleichsgruppe oder wird nur verstärkt?",
+   "ziele_im_schritt": [
+    "Z-B3-L51-G1S-1",
+    "Z-B3-L51-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L51-G2Fa",
+   "risiko": "Adverb als Adjektiv",
+   "hilfe": "Beschreibt das Wort eine Handlung oder ein Nomen?",
+   "ziele_im_schritt": [
+    "Z-B3-L51-G2Fa-1",
+    "Z-B3-L51-G2Fa-2",
+    "Z-B3-L51-G2Fa-3"
+   ]
+  },
+  {
+   "id": "G-B3-L51-G2Fb",
+   "risiko": "Adverb falsch gesteigert",
+   "hilfe": "Vergleiche die Formen der Steigerung bei Adjektiv und Adverb.",
+   "ziele_im_schritt": [
+    "Z-B3-L51-G2Fb-1",
+    "Z-B3-L51-G2Fb-2"
+   ]
+  },
+  {
+   "id": "G-B3-L52-G1F",
+   "risiko": "Unregelmäßige Steigerung übersehen",
+   "hilfe": "Gehören die verschieden aussehenden Stämme zu derselben Reihe?",
+   "ziele_im_schritt": [
+    "Z-B3-L52-G1F-1",
+    "Z-B3-L52-G1F-2",
+    "Z-B3-L52-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B3-L52-G2S",
+   "risiko": "Vergleichsablativ übersehen",
+   "hilfe": "Womit wird etwas verglichen?",
+   "ziele_im_schritt": [
+    "Z-B3-L52-G2S-1",
+    "Z-B3-L52-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L53-GS-F",
+   "risiko": "PFA mit PPP verwechselt",
+   "hilfe": "Liegt die Handlung noch vor der Person oder ist sie schon geschehen?",
+   "ziele_im_schritt": [
+    "Z-B3-L53-GS-F-1",
+    "Z-B3-L53-GS-F-2",
+    "Z-B3-L53-GS-F-3"
+   ]
+  },
+  {
+   "id": "G-B3-L53-WHF",
+   "risiko": "Partizipzeit absolut gelesen",
+   "hilfe": "Vergleiche die Handlung mit der des Hauptverbs.",
+   "ziele_im_schritt": [
+    "Z-B3-L53-WHF-1"
+   ]
+  },
+  {
+   "id": "G-B3-L53-WHS",
+   "risiko": "Partizipfunktion vertauscht",
+   "hilfe": "Wo ist das Bezugswort in den Satz eingebunden?",
+   "ziele_im_schritt": [
+    "Z-B3-L53-WHS-1",
+    "Z-B3-L53-WHS-2"
+   ]
+  },
+  {
+   "id": "G-B3-L54-G1F",
+   "risiko": "Futurinfinitiv unvollständig",
+   "hilfe": "Prüfe den Zusammenhang zwischen PFA und esse.",
+   "ziele_im_schritt": [
+    "Z-B3-L54-G1F-1",
+    "Z-B3-L54-G1F-2"
+   ]
+  },
+  {
+   "id": "G-B3-L54-G1S",
+   "risiko": "Nachzeitigkeit übersehen",
+   "hilfe": "Was liegt aus der Sicht des Sprechers noch in der Zukunft?",
+   "ziele_im_schritt": [
+    "Z-B3-L54-G1S-1",
+    "Z-B3-L54-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L54-G2F",
+   "risiko": "Absicht verkannt",
+   "hilfe": "Passt „im Begriff sein“ oder eine Absicht besser?",
+   "ziele_im_schritt": [
+    "Z-B3-L54-G2F-1",
+    "Z-B3-L54-G2F-2"
+   ]
+  },
+  {
+   "id": "G-B3-L54-G3S",
+   "risiko": "Nachzeitigkeit falsch gebildet",
+   "hilfe": "Welche Form des PFA passt zum Subjekt?",
+   "ziele_im_schritt": [
+    "Z-B3-L54-G3S-1",
+    "Z-B3-L54-G3S-2",
+    "Z-B3-L54-G3S-3"
+   ]
+  },
+  {
+   "id": "G-B3-L55-G1F",
+   "risiko": "Gerundium und Partizip verwechselt",
+   "hilfe": "Ist die Tätigkeit selbst wie ein Nomen gebraucht?",
+   "ziele_im_schritt": [
+    "Z-B3-L55-G1F-1",
+    "Z-B3-L55-G1F-2"
+   ]
+  },
+  {
+   "id": "G-B3-L55-G1S",
+   "risiko": "Fall des Gerundiums übersehen",
+   "hilfe": "Welche Form verlangt die Präposition oder das übergeordnete Wort?",
+   "ziele_im_schritt": [
+    "Z-B3-L55-G1S-1"
+   ]
+  },
+  {
+   "id": "G-B3-L55-G2S",
+   "risiko": "Ergänzung abgetrennt",
+   "hilfe": "Welche Wörter gehören zur Tätigkeit des Gerundiums?",
+   "ziele_im_schritt": [
+    "Z-B3-L55-G2S-1",
+    "Z-B3-L55-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L56-G1S",
+   "risiko": "Wunschzeit vertauscht",
+   "hilfe": "Betrifft der Wunsch die Gegenwart oder die Vergangenheit?",
+   "ziele_im_schritt": [
+    "Z-B3-L56-G1S-1",
+    "Z-B3-L56-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L56-G2S",
+   "risiko": "Erfüllbarkeit verkannt",
+   "hilfe": "Ist der Wunsch noch erfüllbar?",
+   "ziele_im_schritt": [
+    "Z-B3-L56-G2S-1",
+    "Z-B3-L56-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L57-G1S",
+   "risiko": "Aufforderungsart verwechselt",
+   "hilfe": "Wen bezieht die Aufforderung ein und ist sie verneint?",
+   "ziele_im_schritt": [
+    "Z-B3-L57-G1S-1",
+    "Z-B3-L57-G1S-2",
+    "Z-B3-L57-G1S-3"
+   ]
+  },
+  {
+   "id": "G-B3-L57-G2S",
+   "risiko": "Frage statt unbestimmter Angabe",
+   "hilfe": "Wird wirklich eine Frage gestellt?",
+   "ziele_im_schritt": [
+    "Z-B3-L57-G2S-1",
+    "Z-B3-L57-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L57-G2F",
+   "risiko": "Begleitende Form verwechselt",
+   "hilfe": "Steht das Pronomen allein oder begleitet es ein Nomen?",
+   "ziele_im_schritt": [
+    "Z-B3-L57-G2F-1",
+    "Z-B3-L57-G2F-2"
+   ]
+  },
+  {
+   "id": "G-B3-L58-G1F",
+   "risiko": "Deponens passiv übersetzt",
+   "hilfe": "Prüfe im Wörterverzeichnis, ob das Verb ein Deponens ist.",
+   "ziele_im_schritt": [
+    "Z-B3-L58-G1F-1",
+    "Z-B3-L58-G1F-2",
+    "Z-B3-L58-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B3-L58-G2F",
+   "risiko": "Perfekt eines Deponens verkannt",
+   "hilfe": "Welche Bedeutung hat die zusammengesetzte Form bei diesem Verb?",
+   "ziele_im_schritt": [
+    "Z-B3-L58-G2F-1",
+    "Z-B3-L58-G2F-2"
+   ]
+  },
+  {
+   "id": "G-B3-L59-G1F",
+   "risiko": "Verbklasse verwechselt",
+   "hilfe": "Vergleiche das Deponens mit der passenden Passivreihe.",
+   "ziele_im_schritt": [
+    "Z-B3-L59-G1F-1",
+    "Z-B3-L59-G1F-2",
+    "Z-B3-L59-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B3-L59-G2F",
+   "risiko": "Partizip pauschal passiv gelesen",
+   "hilfe": "Welche Handlungsrichtung hat das Partizip bei diesem Deponens?",
+   "ziele_im_schritt": [
+    "Z-B3-L59-G2F-1",
+    "Z-B3-L59-G2F-2",
+    "Z-B3-L59-G2F-3"
+   ]
+  },
+  {
+   "id": "G-B3-L60-G1F",
+   "risiko": "Semideponens falsch eingeordnet",
+   "hilfe": "Wechselt das Verb erst im Perfektsystem die Bildungsweise?",
+   "ziele_im_schritt": [
+    "Z-B3-L60-G1F-1",
+    "Z-B3-L60-G1F-2",
+    "Z-B3-L60-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B3-L60-G2S",
+   "risiko": "Unbestimmte Person übersehen",
+   "hilfe": "Ist eine bestimmte, aber ungenannte Person gemeint?",
+   "ziele_im_schritt": [
+    "Z-B3-L60-G2S-1",
+    "Z-B3-L60-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L60-G2F",
+   "risiko": "Falscher Teil verändert",
+   "hilfe": "Welche Silbe bleibt erhalten, welcher Teil wird dekliniert?",
+   "ziele_im_schritt": [
+    "Z-B3-L60-G2F-1",
+    "Z-B3-L60-G2F-2"
+   ]
+  },
+  {
+   "id": "G-B3-L61-WHS",
+   "risiko": "Kasusfunktion geraten",
+   "hilfe": "Wovon hängt die Gruppe ab und was beschreibt sie?",
+   "ziele_im_schritt": [
+    "Z-B3-L61-WHS-1",
+    "Z-B3-L61-WHS-2"
+   ]
+  },
+  {
+   "id": "G-B3-L61-G1S",
+   "risiko": "Eigenschaft verkannt",
+   "hilfe": "Welche Person oder Sache wird durch die Wortgruppe beschrieben?",
+   "ziele_im_schritt": [
+    "Z-B3-L61-G1S-1",
+    "Z-B3-L61-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L61-G2S",
+   "risiko": "Gesamtmenge übersehen",
+   "hilfe": "Woraus wird ein Teil ausgewählt?",
+   "ziele_im_schritt": [
+    "Z-B3-L61-G2S-1",
+    "Z-B3-L61-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L62-WHF",
+   "risiko": "Gerundium falsch bestimmt",
+   "hilfe": "Bezeichnet das Wort die Tätigkeit selbst?",
+   "ziele_im_schritt": [
+    "Z-B3-L62-WHF-1",
+    "Z-B3-L62-WHF-2"
+   ]
+  },
+  {
+   "id": "G-B3-L62-WHS",
+   "risiko": "Fallfunktion verwechselt",
+   "hilfe": "Welchen Fall verlangt der Ausdruck vor der Form?",
+   "ziele_im_schritt": [
+    "Z-B3-L62-WHS-1",
+    "Z-B3-L62-WHS-2"
+   ]
+  },
+  {
+   "id": "G-B3-L62-GF",
+   "risiko": "Gerundivum nicht angeglichen",
+   "hilfe": "Gibt es ein passendes Nomen in demselben Fall, derselben Zahl und demselben Geschlecht?",
+   "ziele_im_schritt": [
+    "Z-B3-L62-GF-1",
+    "Z-B3-L62-GF-2"
+   ]
+  },
+  {
+   "id": "G-B3-L62-GS",
+   "risiko": "Gerundium und Gerundivum verwechselt",
+   "hilfe": "Suche zuerst ein Bezugswort zur nd-Form.",
+   "ziele_im_schritt": [
+    "Z-B3-L62-GS-1",
+    "Z-B3-L62-GS-2"
+   ]
+  },
+  {
+   "id": "G-B3-L63-G1S",
+   "risiko": "Verpflichtete Person verwechselt",
+   "hilfe": "Wer muss etwas tun und woran geschieht die Handlung?",
+   "ziele_im_schritt": [
+    "Z-B3-L63-G1S-1",
+    "Z-B3-L63-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L63-GESCHAFFT",
+   "risiko": "Dativrolle verkannt",
+   "hilfe": "Bezeichnet der Dativ den Empfänger, Zweck oder Handelnden?",
+   "ziele_im_schritt": [
+    "Z-B3-L63-GESCHAFFT-1"
+   ]
+  },
+  {
+   "id": "G-B3-L63-G2S",
+   "risiko": "Zweck übersehen",
+   "hilfe": "Lässt sich die Gruppe mit „um zu“ ausdrücken?",
+   "ziele_im_schritt": [
+    "Z-B3-L63-G2S-1",
+    "Z-B3-L63-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L64-G1F",
+   "risiko": "Bedeutung von fierī verkannt",
+   "hilfe": "Passt werden, geschehen oder gemacht werden?",
+   "ziele_im_schritt": [
+    "Z-B3-L64-G1F-1",
+    "Z-B3-L64-G1F-2",
+    "Z-B3-L64-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B3-L64-G1S",
+   "risiko": "Unpersönliches Verb missdeutet",
+   "hilfe": "Was geschieht laut folgendem Nebensatz?",
+   "ziele_im_schritt": [
+    "Z-B3-L64-G1S-1",
+    "Z-B3-L64-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L64-G2S",
+   "risiko": "Wortpaar getrennt",
+   "hilfe": "Welche zwei Ausdrücke entsprechen einander?",
+   "ziele_im_schritt": [
+    "Z-B3-L64-G2S-1",
+    "Z-B3-L64-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L65-G1F",
+   "risiko": "Perfektform als Vergangenheit",
+   "hilfe": "Prüfe, ob die Perfektform eine gegenwärtige Bedeutung hat.",
+   "ziele_im_schritt": [
+    "Z-B3-L65-G1F-1",
+    "Z-B3-L65-G1F-2"
+   ]
+  },
+  {
+   "id": "G-B3-L65-G2S",
+   "risiko": "NcI und AcI vertauscht",
+   "hilfe": "Wo steht der Nominativ und auf wen bezieht sich der Infinitiv?",
+   "ziele_im_schritt": [
+    "Z-B3-L65-G2S-1",
+    "Z-B3-L65-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L66-G1F",
+   "risiko": "Unbestimmter Relativbezug übersehen",
+   "hilfe": "Ist eine bestimmte Person gemeint oder jeder, der die Bedingung erfüllt?",
+   "ziele_im_schritt": [
+    "Z-B3-L66-G1F-1",
+    "Z-B3-L66-G1F-2",
+    "Z-B3-L66-G1F-3"
+   ]
+  },
+  {
+   "id": "G-B3-L66-G2S",
+   "risiko": "Nebensatzfunktion verkannt",
+   "hilfe": "Drückt der Relativsatz zusätzlich einen Zweck oder einen Grund aus?",
+   "ziele_im_schritt": [
+    "Z-B3-L66-G2S-1",
+    "Z-B3-L66-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L67-G1S",
+   "risiko": "Möglichkeit als Tatsache",
+   "hilfe": "Prüfe, ob die Aussage nur als möglich dargestellt wird.",
+   "ziele_im_schritt": [
+    "Z-B3-L67-G1S-1",
+    "Z-B3-L67-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L67-G2S",
+   "risiko": "Überlegung als Sachfrage",
+   "hilfe": "Überlegt der Sprecher, was er tun soll?",
+   "ziele_im_schritt": [
+    "Z-B3-L67-G2S-1",
+    "Z-B3-L67-G2S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L67-GESCHAFFT",
+   "risiko": "Hauptsatzfunktion vertauscht",
+   "hilfe": "Wunsch, Aufforderung, Möglichkeit oder Überlegung?",
+   "ziele_im_schritt": [
+    "Z-B3-L67-GESCHAFFT-1"
+   ]
+  },
+  {
+   "id": "G-B3-L68-G1S",
+   "risiko": "Bezugswort erfunden",
+   "hilfe": "Lässt sich ein neutrales „wer“ oder „was“ einsetzen?",
+   "ziele_im_schritt": [
+    "Z-B3-L68-G1S-1",
+    "Z-B3-L68-G1S-2"
+   ]
+  },
+  {
+   "id": "G-B3-L68-G2S",
+   "risiko": "Fall aus falschem Satzteil",
+   "hilfe": "In welcher eingebetteten Konstruktion erfüllt das Pronomen seine Aufgabe?",
+   "ziele_im_schritt": [
+    "Z-B3-L68-G2S-1",
+    "Z-B3-L68-G2S-2"
+   ]
+  }
+ ]
+}

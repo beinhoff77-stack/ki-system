@@ -1,0 +1,830 @@
+{
+  "stand": "2026-12-14",
+  "status": "Prüfvorschlag, keine Lernfreigabe. Unveränderte Einträge außerhalb L1–3 nicht abgenommen.",
+  "basis": "0e879a1d0b5588294e0ea08d21e68dafd7a61d37",
+  "pruefung": {
+    "behalten": 28,
+    "ändern": 34,
+    "ausblenden": 8
+  },
+  "hinweise": [
+    {
+      "id": "L-familia",
+      "lektion": 1,
+      "empfehlung": "behalten",
+      "text": "Familia klingt fast wie Familie. Stell dir euer Familienfoto vor.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-servus",
+      "lektion": 1,
+      "empfehlung": "behalten",
+      "text": "Denk an englisch servant für Diener. Bei servus kann auch ein Sklave gemeint sein.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-serva",
+      "lektion": 1,
+      "empfehlung": "behalten",
+      "text": "Serva klingt wie servus. Hier geht es um eine Dienerin oder Sklavin.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-domina",
+      "lektion": 1,
+      "empfehlung": "ändern",
+      "text": "Die Hausherrin heißt domina, der Hausherr dominus. Vergleiche die Wortenden.",
+      "grund": "Die Wörter zeigen die Rollen. Gemeinsames Wohnen ist keine Voraussetzung.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-dominus",
+      "lektion": 1,
+      "empfehlung": "ändern",
+      "text": "Ein Hausherr, der das Haus dominiert. Hör auf den Anfang dom-.",
+      "grund": "Klang statt Gleichsetzung von Macht und Hausherr.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-negotium",
+      "lektion": 1,
+      "empfehlung": "ausblenden",
+      "text": null,
+      "grund": "Ein voller Kalender erklärt weder den Wortklang noch die Schreibweise. Erst mit ōtium kontrastieren.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-esse",
+      "lektion": 1,
+      "empfehlung": "behalten",
+      "text": "„Sein“ ist die Grundform von „ist“ und „sind“. Auf Latein heißt sie esse.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-amicus",
+      "lektion": 1,
+      "empfehlung": "ändern",
+      "text": "Kennst du das Wort „Amigo“ für Freund? Amīcus fängt ähnlich an.",
+      "grund": "Verständlichkeit auch ohne Spanisch.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-et",
+      "lektion": 1,
+      "empfehlung": "ändern",
+      "text": "Ein & zwischen zwei Namen liest du als „und“. Im Zeichen verstecken sich die Buchstaben e und t.",
+      "grund": "Verbindung zum Schriftbild.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-amica",
+      "lektion": 1,
+      "empfehlung": "behalten",
+      "text": "Amīcus ist der Freund, amīca die Freundin. Achte aufs Ende.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-ubi-1",
+      "lektion": 1,
+      "empfehlung": "ändern",
+      "text": "„Ubī?“ klingt ein bisschen wie der Anfang von U-Boot. Wo ist mein U-Boot?",
+      "grund": "Schriftbild als Eselsbrücke.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-non",
+      "lektion": 1,
+      "empfehlung": "behalten",
+      "text": "Das englische non-stop heißt „ohne Halt“. Man hält nicht an.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-hic-1",
+      "lektion": 1,
+      "empfehlung": "behalten",
+      "text": "Tippe auf die Stelle direkt vor dir. Hīc heißt hier.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-properare",
+      "lektion": 1,
+      "empfehlung": "behalten",
+      "text": "Der Propeller dreht sich schon. Beeil dich, das Flugzeug startet!",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-laborare",
+      "lektion": 1,
+      "empfehlung": "behalten",
+      "text": "Im Labor wird gearbeitet. Unter zu viel Arbeit kann man leiden.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-clamare",
+      "lektion": 1,
+      "empfehlung": "ändern",
+      "text": "Stell dir vor, du musst über einen lauten Platz rufen. Hörst du im englischen Wort clamour für Lärm das clam-?",
+      "grund": "Englisches Wort erklären und keine exakte Aussprachegleichheit unterstellen.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-sedere",
+      "lektion": 1,
+      "empfehlung": "ausblenden",
+      "text": null,
+      "grund": "Sedentary ist für viele Anfänger selbst ein Lernwort. Beim ersten Kontakt Sitzen vormachen.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-gaudere",
+      "lektion": 1,
+      "empfehlung": "behalten",
+      "text": "Eine Riesengaudi! Alle freuen sich.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-nam",
+      "lektion": 1,
+      "empfehlung": "behalten",
+      "text": "Nam erinnert an „nämlich“. Jetzt kommt der Grund.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-etiam",
+      "lektion": 1,
+      "empfehlung": "ändern",
+      "text": "„Darf ich auch mit?“ – „Ja, sogar dein Hund!“ Hier passen beide Bedeutungen von etiam.",
+      "grund": "Kontext für zwei Bedeutungen.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-ibi",
+      "lektion": 1,
+      "empfehlung": "ändern",
+      "text": "Bei hīc tippst du hier auf den Tisch. Bei ibi zeigst du dort zum Fenster.",
+      "grund": "Gezielter Gegensatz mit bekanntem Wort.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-debere",
+      "lektion": 1,
+      "empfehlung": "ändern",
+      "text": "Englisch debt heißt Geldschuld. Wer Geld schuldet, muss es zurückzahlen.",
+      "grund": "Kein moralischer Schuldbegriff.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-nunc",
+      "lektion": 1,
+      "empfehlung": "behalten",
+      "text": "Nunc fängt fast wie „nun“ an. Jetzt geht es los!",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-sed",
+      "lektion": 1,
+      "empfehlung": "ändern",
+      "text": "„Ich will mit, aber ich muss lernen.“ Nach sed kommt ein Gegensatz.",
+      "grund": "Bindewort konkret zeigen.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-cur",
+      "lektion": 1,
+      "empfehlung": "ändern",
+      "text": "Englisch curious heißt neugierig. Wer neugierig ist, fragt „Warum?“",
+      "grund": "Keine Kenntnis des englischen Adjektivs voraussetzen.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-otium",
+      "lektion": 1,
+      "empfehlung": "ändern",
+      "text": "Bei negōtium hast du eine Aufgabe. Bei ōtium hast du frei. Vergleiche das gemeinsame Ende.",
+      "grund": "Kontrast zur früheren Vokabel statt unbekanntem Vorgriff.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-lectus",
+      "lektion": 2,
+      "empfehlung": "behalten",
+      "text": "Stell dir deine letzte Lektüre vor dem Einschlafen im Bett vor.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-cibus",
+      "lektion": 2,
+      "empfehlung": "behalten",
+      "text": "Ein Bus voller Essen hält vor der Schule. Siehst du die Buchstaben bus in cibus?",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-cenare",
+      "lektion": 2,
+      "empfehlung": "ausblenden",
+      "text": null,
+      "grund": "Dritte Fremdsprache nur für diese Hilfe. Essensbild als eigene Übung möglich.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-vinum",
+      "lektion": 2,
+      "empfehlung": "behalten",
+      "text": "Im englischen wine und im deutschen Wein hörst du vīnum anklingen.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-aqua",
+      "lektion": 2,
+      "empfehlung": "behalten",
+      "text": "Ein Aquarium ohne Wasser wäre für die Fische ein Problem.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-vocare",
+      "lektion": 2,
+      "empfehlung": "ändern",
+      "text": "Englisch voice heißt Stimme. Zum Rufen brauchst du deine Stimme.",
+      "grund": "Voice ist verständlicher als vocal.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-quis",
+      "lektion": 2,
+      "empfehlung": "ändern",
+      "text": "Beim Fragen hilft dir oft das Paar „quis – wer?“ und „quid – was?“.",
+      "grund": "Kein absoluter Rückschluss für alle Verwendungen.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-ridere",
+      "lektion": 2,
+      "empfehlung": "ändern",
+      "text": "Bei einem lächerlichen Witz musst du lachen. Auf Englisch heißt lächerlich ridiculous.",
+      "grund": "Englischen Anker verständlich einführen.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-imperare",
+      "lektion": 2,
+      "empfehlung": "ändern",
+      "text": "Denk an einen Herrscher, einen Imperator. Er gibt Befehle.",
+      "grund": "Bedeutung von Imperator klären.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-parere-1",
+      "lektion": 2,
+      "empfehlung": "ändern",
+      "text": "„Pariere!“ bedeutet hier „Gehorche!“ Denk an einen Hund, der auf ein Kommando hört.",
+      "grund": "Sportbedeutung des deutschen Ankers abgrenzen.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-cessare",
+      "lektion": 2,
+      "empfehlung": "ausblenden",
+      "text": null,
+      "grund": "Die Szene illustriert nur die Bedeutung. Für die spätere Auswahl als Bild geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-salutare",
+      "lektion": 2,
+      "empfehlung": "behalten",
+      "text": "Wer salutiert, grüßt mit der Hand.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-salve",
+      "lektion": 2,
+      "empfehlung": "ändern",
+      "text": "Salvē ist der Gruß „Grüß dich!“. Salūtāre sagt, was du tust. Du grüßt.",
+      "grund": "Gruß und Tätigkeitswort unterscheiden.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-venire",
+      "lektion": 2,
+      "empfehlung": "behalten",
+      "text": "Im Advent warten viele darauf, dass Weihnachten kommt.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-audire",
+      "lektion": 2,
+      "empfehlung": "behalten",
+      "text": "Eine Audiodatei kannst du hören.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-dormire",
+      "lektion": 2,
+      "empfehlung": "behalten",
+      "text": "Denk an dormitory, das englische Wort für Schlafsaal. Dort schlafen viele.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-desperare",
+      "lektion": 2,
+      "empfehlung": "ändern",
+      "text": "Englisch desperate heißt verzweifelt. Stell dir vor, du gibst die Hoffnung auf.",
+      "grund": "Bedeutungsbrücke ohne die Annahme eines bekannten Grundworts.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-tum",
+      "lektion": 2,
+      "empfehlung": "behalten",
+      "text": "Du tippst zweimal auf die Trommel. Erst „bum“, dann „tum“.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-iam",
+      "lektion": 2,
+      "empfehlung": "ausblenden",
+      "text": null,
+      "grund": "Der Beispielsatz liefert keinen Anker für die lateinische Form.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-subito",
+      "lektion": 2,
+      "empfehlung": "behalten",
+      "text": "In der Musik heißt subito piano, dass es plötzlich leise wird.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-num",
+      "lektion": 2,
+      "empfehlung": "ändern",
+      "text": "„Du hast doch nicht etwa …?“ Bei einer direkten Frage mit num erwartet man oft ein Nein.",
+      "grund": "Indirekte Fragen mit ob abgrenzen.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-aperire",
+      "lektion": 2,
+      "empfehlung": "ausblenden",
+      "text": null,
+      "grund": "Aperture setzt technisches Englisch voraus.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-intrare",
+      "lektion": 2,
+      "empfehlung": "ändern",
+      "text": "Beim ersten in- denkst du an „ins Haus“. Du trittst ein.",
+      "grund": "Konkrete Lautstütze.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-verbum",
+      "lektion": 3,
+      "empfehlung": "ändern",
+      "text": "Ein Verb ist ein Wort. Auch „Haus“ ist ein verbum, obwohl es kein Verb ist.",
+      "grund": "Falschen Freund ausdrücklich auflösen.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-tacere",
+      "lektion": 3,
+      "empfehlung": "ausblenden",
+      "text": null,
+      "grund": "Das Musikwort tacet führt eine zusätzliche lateinische Form ein.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-rogare",
+      "lektion": 3,
+      "empfehlung": "ändern",
+      "text": "Englisch interrogation heißt Verhör. Beim Verhör stellt man Fragen.",
+      "grund": "Anker als Teilbedeutung kennzeichnen.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-respondere",
+      "lektion": 3,
+      "empfehlung": "behalten",
+      "text": "Englisch to respond heißt antworten.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-docere",
+      "lektion": 3,
+      "empfehlung": "ändern",
+      "text": "Eine Dozentin ist eine Lehrerin an einer Hochschule. Sie bringt anderen etwas bei.",
+      "grund": "Begriff erklären.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-fabula",
+      "lektion": 3,
+      "empfehlung": "ändern",
+      "text": "Eine Fabel ist eine Geschichte. Stell sie dir als Theaterstück auf einer Bühne vor.",
+      "grund": "Zwei Bedeutungen über ein Vorstellungsbild verknüpfen.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-laudare",
+      "lektion": 3,
+      "empfehlung": "ändern",
+      "text": "Bei einer Laudatio, einer feierlichen Rede, wird jemand gelobt.",
+      "grund": "Deutsches Fremdwort erklären.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-bene",
+      "lektion": 3,
+      "empfehlung": "ändern",
+      "text": "Ein Benefizkonzert sammelt Geld für einen guten Zweck. Hör auf bene am Anfang.",
+      "grund": "Deutsches Fremdwort erklären.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-tu",
+      "lektion": 3,
+      "empfehlung": "behalten",
+      "text": "Sag „du“ und vertausche das d mit einem t. Zeig dabei auf dein Gegenüber.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-amare",
+      "lektion": 3,
+      "empfehlung": "ändern",
+      "text": "Amor ist der römische Gott der Liebe. Er erinnert dich daran, wie sich Lieben anfühlt.",
+      "grund": "Namen erläutern.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-curare",
+      "lektion": 3,
+      "empfehlung": "ändern",
+      "text": "Denk an eine Kur. Dort kümmern sich Menschen um dich und pflegen dich.",
+      "grund": "Erste Bedeutungen veranschaulichen.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-ego",
+      "lektion": 3,
+      "empfehlung": "behalten",
+      "text": "Ein Egoist denkt oft nur „Ich, ich, ich!“",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-spectare",
+      "lektion": 3,
+      "empfehlung": "ändern",
+      "text": "Ein Zuschauer heißt auf Englisch spectator. Er schaut sich ein Spektakel an. Achte auf spect- und spekt-.",
+      "grund": "Zuschauer und zuschauen nicht gleichsetzen.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-monere",
+      "lektion": 3,
+      "empfehlung": "ändern",
+      "text": "Eine Mahnung erinnert dich an etwas. Vergleiche das m und das n in mahnen und monēre.",
+      "grund": "Schriftbild konkret vergleichen.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-tandem",
+      "lektion": 3,
+      "empfehlung": "behalten",
+      "text": "Endlich kommt das Tandem ins Ziel. Beide Fahrer jubeln.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-puella",
+      "lektion": 3,
+      "empfehlung": "behalten",
+      "text": "Stell dir ein Mädchen namens Ella vor. Es steckt am Ende von puella.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-autem",
+      "lektion": 3,
+      "empfehlung": "ausblenden",
+      "text": null,
+      "grund": "Kontextsatz ist für eine Übung geeignet. Die Wortform bleibt ohne Stütze.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-semper",
+      "lektion": 3,
+      "empfehlung": "behalten",
+      "text": "Denk an die Aufschrift „semper“ auf einer Uhr, die immer weiterläuft.",
+      "grund": "Als kurze Teilhilfe zur Buchbedeutung geeignet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-narrare",
+      "lektion": 3,
+      "empfehlung": "ändern",
+      "text": "Englisch narrator heißt Erzähler. Er erzählt die Geschichte.",
+      "grund": "Wortart unterscheiden.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-quaeso",
+      "lektion": 3,
+      "empfehlung": "ändern",
+      "text": "Quaesō heißt „ich bitte“, quaesumus heißt „wir bitten“. Einer hebt die Hand, dann die ganze Klasse.",
+      "grund": "Zahl und Sprecher klar machen.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-enim",
+      "lektion": 3,
+      "empfehlung": "ändern",
+      "text": "Enim und nam geben dir einen Grund. In beiden findest du n und m.",
+      "grund": "Das frühere nam als Anker verwenden.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-gladiator",
+      "lektion": 5,
+      "empfehlung": "ändern",
+      "text": "Gladiātor erinnert an den Gladiator in der Arena. Beachte den Strich über dem ā.",
+      "grund": "Schriftbild mit Längenmarkierung nicht identisch.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-diu",
+      "lektion": 13,
+      "empfehlung": "ändern",
+      "text": "Stell dir vor, du hältst den letzten Ton in diū lange aus. Der Strich über dem ū zeigt die Länge.",
+      "grund": "Alte Hilfe verlängert irrtümlich i.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-ager",
+      "lektion": 16,
+      "empfehlung": "ändern",
+      "text": "Ein Acker auf dem Feld. Ager sieht dem deutschen Acker ein wenig ähnlich.",
+      "grund": "Keine Aussprachegleichheit.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-noster",
+      "lektion": 20,
+      "empfehlung": "ändern",
+      "text": "Nōs bedeutet „wir“. Noster bedeutet „unser“. Wir spielen für unser Team.",
+      "grund": "Anlaut ist wegen Vokallänge verschieden.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-fides",
+      "lektion": 26,
+      "empfehlung": "ändern",
+      "text": "Fidēs erinnert an Fido. Ein treuer Hund wartet auf dich.",
+      "grund": "Vokallängen beibehalten, keine Lautgleichheit.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-hic-2",
+      "lektion": 28,
+      "empfehlung": "ändern",
+      "text": "Hic zeigt auf diesen Stuhl. Hīc mit langem ī sagt, wo er steht – hier.",
+      "grund": "Hinweis auf den Unterschied im Schriftbild, Kontext zusätzlich nötig.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-ubi-2",
+      "lektion": 29,
+      "empfehlung": "ändern",
+      "text": "Ubī kann auch „sobald“ heißen. Sobald die Pause beginnt, läutet die Glocke.",
+      "grund": "Gleiche Buchschreibung wie bei der Frage, Satz entscheidet.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-cor",
+      "lektion": 31,
+      "empfehlung": "ändern",
+      "text": "Ein Chor singt aus vollem Herzen. Stell dir die Buchstaben C, O und R im Herzen vor.",
+      "grund": "Keine Aussprachegleichheit unterstellen.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-liber-2",
+      "lektion": 48,
+      "empfehlung": "ändern",
+      "text": "Līber mit langem ī heißt „frei“. Liber mit kurzem i ist das Buch. Die Statue of Liberty erinnert an Freiheit.",
+      "grund": "Liberty hat kein langes i.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-longus",
+      "lektion": 49,
+      "empfehlung": "ändern",
+      "text": "Englisch long heißt lang. Du erkennst die vier Buchstaben in longus.",
+      "grund": "Kein langes -us.",
+      "freigegeben": false
+    },
+    {
+      "id": "L-superior",
+      "lektion": 59,
+      "empfehlung": "ändern",
+      "text": "Auf der oberen Treppenstufe stehst du höher. Denk an super, also oben.",
+      "grund": "Die Hotelkategorie garantiert keine höhere Etage.",
+      "freigegeben": false
+    }
+  ],
+  "bezuege": [
+    {
+      "wort": "L-serva",
+      "bezug": "L-servus",
+      "ab_lektion": 1,
+      "typ": "Wortpaar, keine Ableitungsrichtung",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-domina",
+      "bezug": "L-dominus",
+      "ab_lektion": 1,
+      "typ": "Wortpaar, keine Ableitungsrichtung",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-amica",
+      "bezug": "L-amicus",
+      "ab_lektion": 1,
+      "typ": "Wortpaar, keine Ableitungsrichtung",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-laborare",
+      "bezug": "L-labor",
+      "ab_lektion": 8,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-desperare",
+      "bezug": "L-sperare",
+      "ab_lektion": 26,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-adesse",
+      "bezug": "L-esse",
+      "ab_lektion": 5,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-abesse",
+      "bezug": "L-esse",
+      "ab_lektion": 5,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-exspectare",
+      "bezug": "L-spectare",
+      "ab_lektion": 6,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-convenire",
+      "bezug": "L-venire",
+      "ab_lektion": 10,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-invenire",
+      "bezug": "L-venire",
+      "ab_lektion": 12,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-servire",
+      "bezug": "L-servus",
+      "ab_lektion": 17,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-servitus",
+      "bezug": "L-servus",
+      "ab_lektion": 27,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-pervenire",
+      "bezug": "L-venire",
+      "ab_lektion": 29,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-imperator",
+      "bezug": "L-imperare",
+      "ab_lektion": 30,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-praeesse",
+      "bezug": "L-esse",
+      "ab_lektion": 30,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-evenire",
+      "bezug": "L-venire",
+      "ab_lektion": 37,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-interesse",
+      "bezug": "L-esse",
+      "ab_lektion": 40,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-inimicus",
+      "bezug": "L-amicus",
+      "ab_lektion": 41,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-interrogare",
+      "bezug": "L-rogare",
+      "ab_lektion": 46,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-deesse",
+      "bezug": "L-esse",
+      "ab_lektion": 48,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-convocare",
+      "bezug": "L-vocare",
+      "ab_lektion": 53,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-superesse",
+      "bezug": "L-esse",
+      "ab_lektion": 53,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-advenire",
+      "bezug": "L-venire",
+      "ab_lektion": 56,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    },
+    {
+      "wort": "L-amicitia",
+      "bezug": "L-amicus",
+      "ab_lektion": 63,
+      "typ": "nur nach Einführung beider Wörter",
+      "freigegeben": false
+    }
+  ]
+}

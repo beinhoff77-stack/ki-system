@@ -1,0 +1,122 @@
+[
+ {
+  "nr": 134,
+  "band": 3,
+  "kennung": "L-sapere",
+  "seite": "B3 S.204 (Anhang Nr.108)",
+  "bestand": "sapere, sapiō, sapīvī, –",
+  "druck": "sapere – sapiō – sapīvī – –",
+  "urteil": "gleich",
+  "sicherheit": "sicher."
+ },
+ {
+  "nr": 128,
+  "band": 3,
+  "kennung": "L-oriri",
+  "seite": "B3 S.205 (Anhang Nr.135)",
+  "bestand": "orīrī, orior, ortus sum",
+  "druck": "orīrī – orior – ortus sum",
+  "urteil": "gleich",
+  "sicherheit": "sicher."
+ },
+ {
+  "nr": 132,
+  "band": 3,
+  "kennung": "L-tueri",
+  "seite": "B3 S.205 (Anhang Nr.131)",
+  "bestand": "tuērī, tueor, – (Autor 'tuitus sum' / Gegenprüfer 'kein Perfekt')",
+  "druck": "tuērī – tueor – – – (Perfekt '–'; Hinweis auf intuērī: intuitus sum)",
+  "urteil": "gleich mit Bestand; Druck gibt kein Perfekt an (Autor-Vorschlag 'tuitus sum' steht nicht im Druck)",
+  "sicherheit": "sicher."
+ },
+ {
+  "nr": 129,
+  "band": 3,
+  "kennung": "L-reverti",
+  "seite": "B3 S.206 (Anhang Nr.151)",
+  "bestand": "revertī, revertor, revertī",
+  "druck": "revertī – revertor – revertī",
+  "urteil": "gleich",
+  "sicherheit": "sicher."
+ },
+ {
+  "nr": 125,
+  "band": 3,
+  "kennung": "L-ambulare",
+  "seite": "B3 S.213 (Vokabelverzeichnis, L52); nicht im Anhang",
+  "bestand": "ambulāre, ambulō (PPP: Autor 'ambulātum' / Gegenprüfer kein PPP)",
+  "druck": "ambulāre, ambulō (ohne Perfekt/PPP)",
+  "urteil": "im Buch nicht angegeben (nicht im Anhang; Vokabelverzeichnis nur Präsens)",
+  "sicherheit": "sicher; Anhang S.198-206 vollständig gelesen."
+ },
+ {
+  "nr": 126,
+  "band": 3,
+  "kennung": "L-vacare",
+  "seite": "B3 S.235 (Vokabelverzeichnis, L56); nicht im Anhang",
+  "bestand": "vacāre, vacō (m. Abl.) (PPP: Autor 'vacātum' / Gegenprüfer kein PPP)",
+  "druck": "vacāre, vacō (m. Abl.) (ohne Perfekt/PPP)",
+  "urteil": "im Buch nicht angegeben",
+  "sicherheit": "sicher."
+ },
+ {
+  "nr": 127,
+  "band": 3,
+  "kennung": "L-apparere",
+  "seite": "B3 S.213 (Vokabelverzeichnis, L56); nicht im Anhang",
+  "bestand": "appārēre, appāreō (PPP: Autor 'appāritum' / Gegenprüfer kein PPP)",
+  "druck": "appārēre, appāreō (ohne Perfekt/PPP)",
+  "urteil": "im Buch nicht angegeben",
+  "sicherheit": "sicher fürs Vokabelverzeichnis; Lektionswortschatz L56 nicht gesondert geprüft."
+ },
+ {
+  "nr": 130,
+  "band": 3,
+  "kennung": "L-splendere",
+  "seite": "B3 S.125 (Wortschatz 62); nicht im Anhang",
+  "bestand": "splendēre, splendeō (Perfekt: Autor 'splenduī' / Gegenprüfer kein Perfekt)",
+  "druck": "splendēre, splendeō (ohne Perfekt)",
+  "urteil": "im Buch nicht angegeben",
+  "sicherheit": "sicher; Suche ergab 3 Treffer, davon 2 gesichtet (S.76 Übung, S.125), dritter nicht angesehen."
+ },
+ {
+  "nr": 131,
+  "band": 3,
+  "kennung": "L-arcere",
+  "seite": "B3 S.213 (Vokabelverzeichnis) und S.125 (Wortschatz 62); nicht im Anhang",
+  "bestand": "arcēre, arceō",
+  "druck": "arcēre, arceō (ohne Perfekt/PPP)",
+  "urteil": "gleich (Lemma/Präsens); Perfekt/PPP im Buch nicht angegeben",
+  "sicherheit": "sicher."
+ },
+ {
+  "nr": 133,
+  "band": 3,
+  "kennung": "L-meminisse",
+  "seite": "B3 S.206 (Anhang Nr.163)",
+  "bestand": "meminisse, meminī (m. Gen./Akk.)",
+  "druck": "meminisse (m. Gen./Akk.) – – – meminī (Präsensspalte '–', Perfekt meminī mit Makron auf ī)",
+  "urteil": "gleich (Anhang-Zeile vorhanden; Listeneintrag 'nicht gefunden' war falsch)",
+  "sicherheit": "sicher."
+ },
+ {
+  "nr": 135,
+  "band": 3,
+  "kennung": "L-saevire",
+  "seite": "B3 S.95 (Wortschatz 66); nicht im Anhang",
+  "bestand": "saevīre, saeviō (PPP: Autor '–' / Gegenprüfer 'saevītum')",
+  "druck": "saevīre, saeviō (ohne Perfekt/PPP)",
+  "urteil": "im Buch nicht angegeben",
+  "sicherheit": "sicher fürs Wortschatz 66; Vokabelverzeichnis nicht gesondert geprüft."
+ },
+ {
+  "nr": 136,
+  "band": 3,
+  "kennung": "L-frui",
+  "seite": "B3 S.205 (Anhang Nr.137)",
+  "bestand": "fruī, fruor, frūctus sum (m. Abl.)",
+  "druck": "fruī (m. Abl.) – fruor – frūctus sum",
+  "urteil": "gleich (Anhang-Zeile vorhanden; Listeneintrag 'nicht gefunden' war falsch)",
+  "sicherheit": "sicher."
+ }
+]

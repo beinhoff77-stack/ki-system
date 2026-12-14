@@ -1,0 +1,415 @@
+{
+ "stand": "2026-12-14",
+ "rolle": "buchleser",
+ "aufgabe": "Druckprüfung Block 2 (A-Punkte + Stammformen)",
+ "anzahl_bearbeitet": 40,
+ "eintraege": [
+  {
+   "nr": 6,
+   "band": 1,
+   "kennung": "L-pergere",
+   "seite": "B1 S.251 (Anhang Nr.32); Wortschatz B1 S.164 (L13)",
+   "bestand": "pergere, pergō, perrēxī",
+   "druck": "pergere – pergō – perrēxī (Anhang, s-Perfekt, 3 Spalten, kein PPP-Feld); Wortschatz L13: pergere, pergō",
+   "urteil": "gleich",
+   "sicherheit": "sicher; Zeile beim vergrößerten Lesen gut lesbar, Längen ē/ī eindeutig.",
+   "nachtrag": "Nachtrag Band 2: S.264 (Gruppe 56) 'pergere – pergō – perrēxī – –' (PPP '–')."
+  },
+  {
+   "nr": 9,
+   "band": 1,
+   "kennung": "L-vivere",
+   "seite": "B1 S.251 (Anhang Nr.34)",
+   "bestand": "vīvere, vīvō, vīxī",
+   "druck": "vīvere – vīvō – vīxī (kein PPP-Feld im Anhang B1)",
+   "urteil": "gleich",
+   "sicherheit": "sicher.",
+   "nachtrag": "Nachtrag Band 2: S.264 Nr.62 'vīvere – vīvō – vīxī – –' (PPP '–')."
+  },
+  {
+   "nr": 5,
+   "band": 1,
+   "kennung": "L-bibere",
+   "seite": "B1 S.252 (Anhang Nr.45, 'Perfekt ohne Veränderung')",
+   "bestand": "bibere, bibō, bibī (Vorschlag PPP 'bibitum' / Gegenprüfer 'kein PPP')",
+   "druck": "bibere – bibō – bibī (B1 hat kein PPP-Feld; PPP siehe B2/B3-Eintrag)",
+   "urteil": "gleich (Perfekt); PPP in B1 im Buch nicht angegeben",
+   "sicherheit": "Perfekt sicher; Makron auf bibī in der Schrift klein, als ī gelesen (mittel).",
+   "nachtrag": "Nachtrag Band 2: S.265 Nr.85 'bibere – bibō – bibī – –' (PPP im Druck '–'; Vorschlag Autor 'bibitum' steht nicht im Druck, Gegenprüfer 'kein PPP' bestätigt)."
+  },
+  {
+   "nr": 10,
+   "band": 1,
+   "kennung": "L-ruere",
+   "seite": "B1 S.252 (Anhang Nr.51)",
+   "bestand": "ruere, ruō, ruī (Vorschlag PPP 'rutum' / Gegenprüfer 'kein PPP')",
+   "druck": "ruere – ruō – ruī (B1: kein PPP-Feld; PPP siehe B2/B3)",
+   "urteil": "gleich (Perfekt); PPP in B1 im Buch nicht angegeben",
+   "sicherheit": "Perfekt sicher; Makron auf ruī klein, ī gelesen (mittel).",
+   "nachtrag": "Nachtrag Band 2: S.265 Nr.90 'ruere – ruō – ruī – –' (PPP im Druck '–'; Vorschlag Autor 'rutum' steht nicht im Druck, Gegenprüfer 'kein PPP' bestätigt)."
+  },
+  {
+   "nr": 8,
+   "band": 1,
+   "kennung": "L-placere",
+   "seite": "B1 S.253 (Anhang Nr.62, Unpersönliche Ausdrücke); Wortschatz B1 S.165 (L14)",
+   "bestand": "placēre, placeō",
+   "druck": "Anhang: '(placēre) – mihī placet – mihī placuit' (nur unpersönlich, KEINE Reihe placeō); Wortschatz L14: 'placēre, placeō' mit 'mihī placet'",
+   "urteil": "Anhang weicht ab (keine Reihe placēre, placeō, placuī, sondern nur mihī placet / mihī placuit); Wortschatz L14 gleich",
+   "sicherheit": "sicher.",
+   "nachtrag": "Nachtrag Band 2: S.267 Nr.110 '(placēre) – mihi placet – mihi placuit' (hier ohne Makron auf mihi; B1 S.253 druckt 'mihī'); Band 2 hat ebenfalls keine Reihe placēre, placeō."
+  },
+  {
+   "nr": 1,
+   "band": 1,
+   "kennung": "L-cessare",
+   "seite": "nicht im Anhang B1 (a-Konjugation: nur vocāre als Muster S.250); Wortschatz B1 S.151 (L2)",
+   "bestand": "cessāre",
+   "druck": "Anhang: nicht im Anhang (S.250: 'In gleicher Weise werden die Stammformen der meisten Verben der a-Konjugation gebildet'); Wortschatz L2: 'cessāre' (ohne Stammformen)",
+   "urteil": "im Buch nicht angegeben",
+   "sicherheit": "sicher; a-Konjugation hat im Anhang nur vocāre – vocō – vocāvī."
+  },
+  {
+   "nr": 2,
+   "band": 1,
+   "kennung": "L-effugere",
+   "seite": "B1 S.253 (Anhang Nr.58); Wortschatz B1 S.154 (L5)",
+   "bestand": "effugere, effugiō, effūgī (m. Akk.)",
+   "druck": "Anhang: effugere (m. Akk.) – effugiō – effūgī; Wortschatz L5: effugere, effugiō (m. Akk.)",
+   "urteil": "gleich",
+   "sicherheit": "sicher. Die Vorgabe 'im Anhang nicht gefunden' war falsch: Zeile steht im Anhang unter 58 (fugere)."
+  },
+  {
+   "nr": 3,
+   "band": 1,
+   "kennung": "L-appropinquare",
+   "seite": "nicht im Anhang B1; Wortschatz B1 S.156 (L6)",
+   "bestand": "appropinquāre, appropinquō",
+   "druck": "Anhang: nicht im Anhang; Wortschatz L6: 'appropinquāre, appropinquō' (ohne Perfekt/PPP)",
+   "urteil": "im Buch nicht angegeben (Perfekt/PPP)",
+   "sicherheit": "sicher."
+  },
+  {
+   "nr": 4,
+   "band": 1,
+   "kennung": "L-fugere",
+   "seite": "B1 S.253 (Anhang Nr.58); Wortschatz B1 S.156 (L6)",
+   "bestand": "fugere, fugiō, fūgī (m. Akk.)",
+   "druck": "Anhang: fugere (m. Akk.) – fugiō – fūgī; Wortschatz L6: fugere, fugiō (m. Akk.)",
+   "urteil": "gleich",
+   "sicherheit": "sicher. Die Vorgabe 'im Anhang nicht gefunden' war falsch."
+  },
+  {
+   "nr": 7,
+   "band": 1,
+   "kennung": "L-parcere",
+   "seite": "B1 S.252 (Anhang Nr.38)",
+   "bestand": "parcere, parcō, pepercī (m. Dat.)",
+   "druck": "parcere (m. Dat.) – parcō – pepercī",
+   "urteil": "gleich",
+   "sicherheit": "sicher. Die Vorgabe 'im Anhang nicht gefunden' war falsch.",
+   "nachtrag": "Nachtrag Band 2: S.264 Nr.70 'parcere (m. Dat.) – parcō – pepercī – –' (PPP '–')."
+  },
+  {
+   "nr": 16,
+   "band": 1,
+   "kennung": "L-mercator, L-senator, L-gladiator, L-clamor, L-dolor, L-amor, L-honor",
+   "seite": "Wortschatz B1 S.154 (L5), S.157 (L7); Anhang B1 S.240",
+   "bestand": "Genitiv fehlt; Stamm -ōr- nur Analogie",
+   "druck": "S.154: 'mercātor m', 'senātor m', 'gladiātor m', 'clāmor m', 'dolor m', 'amor m' – nur Genus, kein Genitiv; S.157: 'honor m' ohne Genitiv; Anhang S.240 (Substantive) hat keine Tabelle mit -or-Substantiv (kons. Dekl.: homō, nōmen, vestis, urbs, mare, vīs)",
+   "urteil": "im Buch nicht angegeben",
+   "sicherheit": "sicher (alle sieben Wortschatzzeilen gesehen). Genitiv -ōris nur aus Regelanalogie ableitbar."
+  },
+  {
+   "nr": 17,
+   "band": 1,
+   "kennung": "L-fur",
+   "seite": "Wortschatz B1 S.154 (L5); Anhang B1 S.240",
+   "bestand": "Genitiv/Stamm fehlt",
+   "druck": "S.154: 'fūr m/f' (der Dieb / die Diebin), kein Genitiv; Anhang S.240 ohne fūr",
+   "urteil": "im Buch nicht angegeben",
+   "sicherheit": "sicher."
+  },
+  {
+   "nr": 18,
+   "band": 1,
+   "kennung": "L-dare",
+   "seite": "Anhang B1 S.247 (nur Tabelle vocāre etc.), S.250 (Stammformen Nr.2); Wortschatz B1 S.156; Lesetext L6 S.41",
+   "bestand": "nur dare, dō; Länge dās/damus nicht im Bestand",
+   "druck": "S.247: keine Präsensformen von dare (reguläre Tabelle mit vocāre/monēre/audīre/agere/capere). S.250: 'dare – dō – dedī'. S.156 Wortschatz: 'dare, dō' ('locum dare'). Nur Lesetext B1 S.41 (Lektion 6, Z.7–12): 'Dāte locum', 'Veniam dāte!', 'veniam dāmus', 'veniam dat', 'locum dant' – im Druck dāte/dāmus mit Makron auf a, dat/dant ohne Zeichen",
+   "urteil": "im Buch nicht angegeben (als Formentabelle); im Lesetext S.41 gedruckt: dāte, dāmus (Makron), dat, dant",
+   "sicherheit": "Lesetext hoch vergrößert gelesen, Makron auf dāte/dāmus eindeutig sichtbar (sicher). Hinweis: klassisch ist a in damus/datis kurz; das ist der Druck, nicht eine Tabelle. dās und datis kamen im gelesenen Ausschnitt nicht vor (nicht gefunden)."
+  },
+  {
+   "nr": 19,
+   "band": 1,
+   "kennung": "L-se",
+   "seite": "Anhang B1 S.241 (3.1 Personalpronomina, Spalte reflexiv); S.223 (L20 G1 S) ohne Formen",
+   "bestand": "nur Nennform sē",
+   "druck": "S.223: Possessivpronomina und Abschnitt 'Reflexivität' ohne Kasusformen von sē. S.241 Tabelle reflexiv: Dat. Sg. 'sibi', Akk. Sg. 'sē', Abl. Sg. 'ā sē/sēcum'; Dat. Pl. 'sibi', Akk. Pl. 'sē', Abl. Pl. 'ā sē/sēcum'; Nom. '–'; kein Genitiv",
+   "urteil": "gefunden: Anhang S.241 (nicht S.223); Genitiv im Buch nicht angegeben",
+   "sicherheit": "sicher (Tabelle vergrößert gelesen)."
+  },
+  {
+   "nr": 22,
+   "band": 1,
+   "kennung": "L-vis",
+   "seite": "Anhang B1 S.240 (kons. Dekl., Ausnahme vīs); Wortschatz B1 S.169 (L17)",
+   "bestand": "Buch-Lücke: nur Nennform, Gen. fehlt",
+   "druck": "Anhang S.240: Nom. Sg. vīs, Gen. Sg. –, Dat. Sg. –, Akk. Sg. vim, Abl. Sg. vī; Nom. Pl. vīrēs, Gen. Pl. vīrium, Dat. Pl. vīribus, Akk. Pl. vīrēs, Abl. Pl. vīribus. Wortschatz L17: 'vīs, –, –, vim, vī f; Pl. vīrēs, vīrium'",
+   "urteil": "Druck liefert: Gen./Dat. Sg. im Buch nicht vorhanden (Strich); übrige Formen siehe 'druck'",
+   "sicherheit": "sicher (Tabelle vergrößert gelesen; Makra auf vīs/vīr- klar)."
+  },
+  {
+   "nr": 15,
+   "band": 1,
+   "kennung": "L-tres",
+   "seite": "Anhang B1 S.243 (4.1); Schritt B1 S.222 (L19 G2 F)",
+   "bestand": "nur Nennform trēs; Deklination ab L19",
+   "druck": "S.222: Nom. trēs (m,f) / tria (n); Gen. trium; Dat. tribus; Akk. trēs (m,f) / tria (n); Abl. tribus. S.243 Anhang 4.1 identisch (m/f zusammengefasst)",
+   "urteil": "gleich (beide Stellen stimmen überein; Deklination vollständig im Druck)",
+   "sicherheit": "sicher."
+  },
+  {
+   "nr": 12,
+   "band": 1,
+   "kennung": "alle Substantive; L-deus",
+   "seite": "Anhang B1 S.240; Wortschatz B1 S.153 (L4)",
+   "bestand": "Vok. Pl. nicht erzeugt; Vok. nur als Regel und Einzelbeispiele",
+   "druck": "S.240: Substantiv- und Adjektivtabellen enthalten nur Nom., Gen., Dat., Akk., Abl. (Sg. und Pl.), keine Vokativ-Zeile. S.153: 'deus m – der Gott' ohne Vokativ",
+   "urteil": "im Buch nicht angegeben",
+   "sicherheit": "sicher (beide Tabellenseiten S.240/S.241 gesehen). Vokativ-Regel L2 G1 F nicht geprüft (nicht Gegenstand)."
+  },
+  {
+   "nr": 14,
+   "band": 1,
+   "kennung": "L-ego, L-tu",
+   "seite": "Anhang B1 S.241 (3.1); Gegenprobe B2 S.244 siehe Band 2",
+   "bestand": "Formen ab L10 erzeugt; Genitiv fehlt im Bestand",
+   "druck": "S.241: ego/tū; Dat. Sg. mihī / tibi; Akk. mē / tē; Abl. ā mē/mēcum, ā tē/tēcum; Nom. Pl. nōs / vōs; Dat. Pl. nōbīs / vōbīs; Akk. Pl. nōs / vōs; Abl. Pl. ā nōbīs/nōbīscum, ā vōbīs/vōbīscum. Keine Genitiv-Zeile (meī, tuī, nostrī, vestrī nicht gedruckt)",
+   "urteil": "Genitiv im Buch (B1) nicht angegeben; übrige Formen siehe 'druck' (B2-Gegenprobe folgt)",
+   "sicherheit": "sicher (vergrößert gelesen).",
+   "nachtrag": "Gegenprobe Band 2 S.244 (3.1): Tabelle wie B1 (Dat. mihi/tibi, Akk. mē/tē, Abl. ā mē/mēcum, ā tē/tēcum; nōs/vōs, nōbīs/vōbīs, ā nōbīs/nōbīscum, ā vōbīs/vōbīscum); ebenfalls KEINE Genitiv-Zeile. Unterschied: B2 druckt 'mihi' ohne Makron, B1 'mihī'."
+  },
+  {
+   "nr": 68,
+   "band": 2,
+   "kennung": "L-remanere",
+   "seite": "B2 S.261 (Anhang Nr.15, s-Perfekt)",
+   "bestand": "remanēre, remaneō, remānsī, –",
+   "druck": "remanēre – remaneō – remānsī – – (4 Spalten: Präsens, Perfekt, PPP '–')",
+   "urteil": "gleich",
+   "sicherheit": "sicher."
+  },
+  {
+   "nr": 70,
+   "band": 2,
+   "kennung": "L-manere",
+   "seite": "B2 S.261 (Anhang Nr.15)",
+   "bestand": "manēre, maneō, mānsī, – (Vorschlag Autor PPP 'mānsum' / Gegenprüfer 'kein PPP')",
+   "druck": "manēre – maneō – mānsī – –",
+   "urteil": "gleich mit Bestand; Druck bestätigt 'kein PPP' (Autor-Vorschlag 'mānsum' steht NICHT im Druck)",
+   "sicherheit": "sicher."
+  },
+  {
+   "nr": 67,
+   "band": 2,
+   "kennung": "L-crescere",
+   "seite": "B2 S.262 (Anhang Nr.32)",
+   "bestand": "crēscere, crēscō, crēvī, –",
+   "druck": "crēscere – crēscō – crēvī – –",
+   "urteil": "gleich",
+   "sicherheit": "sicher."
+  },
+  {
+   "nr": 69,
+   "band": 2,
+   "kennung": "L-cernere",
+   "seite": "B2 S.262 (Anhang Nr.31)",
+   "bestand": "cernere, cernō, –",
+   "druck": "cernere – cernō – – – (Perfekt und PPP beide Strich; Kompositum dēcernere: dēcrēvī, dēcrētum)",
+   "urteil": "gleich (Perfekt und PPP im Druck '–')",
+   "sicherheit": "sicher."
+  },
+  {
+   "nr": 64,
+   "band": 2,
+   "kennung": "L-ignoscere",
+   "seite": "B2 S.263 (Anhang, unter Nr.33)",
+   "bestand": "īgnōscere, īgnōscō, īgnōvī",
+   "druck": "īgnōscere – īgnōscō – īgnōvī – – (Makron auf ī, ō, ō, ī)",
+   "urteil": "gleich",
+   "sicherheit": "sicher (vergrößert gelesen)."
+  },
+  {
+   "nr": 65,
+   "band": 2,
+   "kennung": "L-quiescere",
+   "seite": "B2 S.263 (Anhang Nr.36)",
+   "bestand": "quiēscere, quiēscō, quiēvī, –",
+   "druck": "quiēscere – quiēscō – quiēvī – –",
+   "urteil": "gleich",
+   "sicherheit": "sicher."
+  },
+  {
+   "nr": 71,
+   "band": 2,
+   "kennung": "L-visere",
+   "seite": "B2 S.266 (Anhang Nr.95); Vokabelverzeichnis B2 S.289 (L50)",
+   "bestand": "vīsere, vīsō, vīsī, –",
+   "druck": "Anhang: vīsere – vīsō – vīsī – –; Vokabelverzeichnis: vīsere, vīsō, vīsī, –",
+   "urteil": "gleich",
+   "sicherheit": "sicher."
+  },
+  {
+   "nr": 66,
+   "band": 2,
+   "kennung": "L-volare",
+   "seite": "nicht im Anhang B2 (a-Konj. nur Muster vocāre, dare, stāre, iuvāre u. a., S.261); Vokabelverzeichnis B2 S.289 (L38)",
+   "bestand": "volāre, volō",
+   "druck": "Anhang: nicht im Anhang. Vokabelverzeichnis: 'volāre, volō – fliegen; eilen' (Lektion 38), ohne Perfekt/PPP",
+   "urteil": "im Buch nicht angegeben (Perfekt/PPP)",
+   "sicherheit": "sicher (Anhang B2 S.261–267 durchgesehen, Verzeichnis-Eintrag gesehen)."
+  },
+  {
+   "nr": 81,
+   "band": 2,
+   "kennung": "L-dicere, L-facere (Imperativ)",
+   "seite": "B2 S.239 (L49 G2 F, Imperativ Sg. von dīcere, dūcere, facere, ferre); S.238 enthält nur ferre (fer!, ferte!)",
+   "bestand": "Imperativ nicht erzeugt",
+   "druck": "dīcere → dīc!; dūcere → dūc!; facere → fac!; ferre → fer!. Imperativ Pl.: dīcite!, dūcite!, facite!, ferte!",
+   "urteil": "gefunden (Seite 239, nicht 238): dīc!, fac!, Pl. dīcite!, facite!",
+   "sicherheit": "sicher (vergrößert gelesen; Makron auf dīc, dūc, dīcite, dūcite; fac/facite ohne)."
+  },
+  {
+   "nr": 13,
+   "band": 1,
+   "kennung": "L-quis",
+   "seite": "B2 S.246 (3.5 Interrogativpronomen); B3 S.179 siehe Band 3",
+   "bestand": "nur Nennform 'quis, quid'",
+   "druck": "B2 S.246 Tabelle 'quis, quid (subst.)' nur Singular: Nom. quis? / quid?; Gen. cuius?; Dat. cui?; Akk. quem? / quid?; Abl. ā quō? / quō?. KEIN Plural in der Tabelle; Hinweis: adjektivische Formen wie Relativpronomen (Tabelle 3.4)",
+   "urteil": "gefunden (Singular); Plural im Buch (B2 S.246) nicht angegeben",
+   "sicherheit": "sicher (vergrößert gelesen)."
+  },
+  {
+   "nr": 134,
+   "band": 3,
+   "kennung": "L-sapere",
+   "seite": "B3 S.204 (Anhang Nr.108)",
+   "bestand": "sapere, sapiō, sapīvī, –",
+   "druck": "sapere – sapiō – sapīvī – –",
+   "urteil": "gleich",
+   "sicherheit": "sicher."
+  },
+  {
+   "nr": 128,
+   "band": 3,
+   "kennung": "L-oriri",
+   "seite": "B3 S.205 (Anhang Nr.135)",
+   "bestand": "orīrī, orior, ortus sum",
+   "druck": "orīrī – orior – ortus sum",
+   "urteil": "gleich",
+   "sicherheit": "sicher."
+  },
+  {
+   "nr": 132,
+   "band": 3,
+   "kennung": "L-tueri",
+   "seite": "B3 S.205 (Anhang Nr.131)",
+   "bestand": "tuērī, tueor, – (Autor 'tuitus sum' / Gegenprüfer 'kein Perfekt')",
+   "druck": "tuērī – tueor – – – (Perfekt '–'; Hinweis auf intuērī: intuitus sum)",
+   "urteil": "gleich mit Bestand; Druck gibt kein Perfekt an (Autor-Vorschlag 'tuitus sum' steht nicht im Druck)",
+   "sicherheit": "sicher."
+  },
+  {
+   "nr": 129,
+   "band": 3,
+   "kennung": "L-reverti",
+   "seite": "B3 S.206 (Anhang Nr.151)",
+   "bestand": "revertī, revertor, revertī",
+   "druck": "revertī – revertor – revertī",
+   "urteil": "gleich",
+   "sicherheit": "sicher."
+  },
+  {
+   "nr": 125,
+   "band": 3,
+   "kennung": "L-ambulare",
+   "seite": "B3 S.213 (Vokabelverzeichnis, L52); nicht im Anhang",
+   "bestand": "ambulāre, ambulō (PPP: Autor 'ambulātum' / Gegenprüfer kein PPP)",
+   "druck": "ambulāre, ambulō (ohne Perfekt/PPP)",
+   "urteil": "im Buch nicht angegeben (nicht im Anhang; Vokabelverzeichnis nur Präsens)",
+   "sicherheit": "sicher; Anhang S.198-206 vollständig gelesen."
+  },
+  {
+   "nr": 126,
+   "band": 3,
+   "kennung": "L-vacare",
+   "seite": "B3 S.235 (Vokabelverzeichnis, L56); nicht im Anhang",
+   "bestand": "vacāre, vacō (m. Abl.) (PPP: Autor 'vacātum' / Gegenprüfer kein PPP)",
+   "druck": "vacāre, vacō (m. Abl.) (ohne Perfekt/PPP)",
+   "urteil": "im Buch nicht angegeben",
+   "sicherheit": "sicher."
+  },
+  {
+   "nr": 127,
+   "band": 3,
+   "kennung": "L-apparere",
+   "seite": "B3 S.213 (Vokabelverzeichnis, L56); nicht im Anhang",
+   "bestand": "appārēre, appāreō (PPP: Autor 'appāritum' / Gegenprüfer kein PPP)",
+   "druck": "appārēre, appāreō (ohne Perfekt/PPP)",
+   "urteil": "im Buch nicht angegeben",
+   "sicherheit": "sicher fürs Vokabelverzeichnis; Lektionswortschatz L56 nicht gesondert geprüft."
+  },
+  {
+   "nr": 130,
+   "band": 3,
+   "kennung": "L-splendere",
+   "seite": "B3 S.125 (Wortschatz 62); nicht im Anhang",
+   "bestand": "splendēre, splendeō (Perfekt: Autor 'splenduī' / Gegenprüfer kein Perfekt)",
+   "druck": "splendēre, splendeō (ohne Perfekt)",
+   "urteil": "im Buch nicht angegeben",
+   "sicherheit": "sicher; Suche ergab 3 Treffer, davon 2 gesichtet (S.76 Übung, S.125), dritter nicht angesehen."
+  },
+  {
+   "nr": 131,
+   "band": 3,
+   "kennung": "L-arcere",
+   "seite": "B3 S.213 (Vokabelverzeichnis) und S.125 (Wortschatz 62); nicht im Anhang",
+   "bestand": "arcēre, arceō",
+   "druck": "arcēre, arceō (ohne Perfekt/PPP)",
+   "urteil": "gleich (Lemma/Präsens); Perfekt/PPP im Buch nicht angegeben",
+   "sicherheit": "sicher."
+  },
+  {
+   "nr": 133,
+   "band": 3,
+   "kennung": "L-meminisse",
+   "seite": "B3 S.206 (Anhang Nr.163)",
+   "bestand": "meminisse, meminī (m. Gen./Akk.)",
+   "druck": "meminisse (m. Gen./Akk.) – – – meminī (Präsensspalte '–', Perfekt meminī mit Makron auf ī)",
+   "urteil": "gleich (Anhang-Zeile vorhanden; Listeneintrag 'nicht gefunden' war falsch)",
+   "sicherheit": "sicher."
+  },
+  {
+   "nr": 135,
+   "band": 3,
+   "kennung": "L-saevire",
+   "seite": "B3 S.95 (Wortschatz 66); nicht im Anhang",
+   "bestand": "saevīre, saeviō (PPP: Autor '–' / Gegenprüfer 'saevītum')",
+   "druck": "saevīre, saeviō (ohne Perfekt/PPP)",
+   "urteil": "im Buch nicht angegeben",
+   "sicherheit": "sicher fürs Wortschatz 66; Vokabelverzeichnis nicht gesondert geprüft."
+  },
+  {
+   "nr": 136,
+   "band": 3,
+   "kennung": "L-frui",
+   "seite": "B3 S.205 (Anhang Nr.137)",
+   "bestand": "fruī, fruor, frūctus sum (m. Abl.)",
+   "druck": "fruī (m. Abl.) – fruor – frūctus sum",
+   "urteil": "gleich (Anhang-Zeile vorhanden; Listeneintrag 'nicht gefunden' war falsch)",
+   "sicherheit": "sicher."
+  }
+ ]
+}

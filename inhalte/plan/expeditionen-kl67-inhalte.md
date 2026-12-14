@@ -25,7 +25,7 @@ Alle in `inhalte/expeditionen/`, Klasse `{"gym_by": 6}` bzw. `{"gym_by": 7}`, je
 | 7-sportfest | Sportfest-Auswertung | zahl, luecken, zahl, zahl, auswahl | daten.boxplot:median · daten.boxplot:quartile · daten.kennwerte:mittel_tabelle · daten.darstellen:saeulendiagramm |
 | 7-treffpunkt | Treffpunkt im Park | zahl, zahl, zahl, zahl, auswahl | abbildungen.kongruenz:mittelsenkrechte · geometrie.konstruktion:planfigur · geometrie.kreis:thales · geometrie.kreis:umkreis_inkreis |
 
-Die Voraussetzungen sind die des Konzepts, mit zwei Abweichungen der Konzept-Zeilen, die nicht passten (siehe „Abweichungen vom Konzept“). Jede Expedition ist eine zusammenhängende Geschichte; spätere Teile nennen die Werte früherer Teile im Text selbst (kein Folgefehler-Domino). Die letzten Teile (e) sind Deutung oder Entscheidung als Auswahl mit drei bis vier Antworten; die falschen Antworten sind typische Fehler und im Lösungsweg erklärt („Falsch: …“).
+Die Voraussetzungen sind genau die des Konzepts (4.1 und 4.2). Jede Expedition ist eine zusammenhängende Geschichte; spätere Teile nennen die Werte früherer Teile im Text selbst (kein Folgefehler-Domino). Die letzten Teile (e) sind Deutung oder Entscheidung als Auswahl mit drei bis vier Antworten; die falschen Antworten sind typische Fehler und im Lösungsweg erklärt („Falsch: …“).
 
 ## Antarktis-Stationen (Vorschlag; das Konzept nennt keine Stationen für diese 13)
 
@@ -47,7 +47,7 @@ Gewählt: Stationen, die in `inhalte/reise/aufbau-vorschlag.json` noch nicht vor
 | 7-sportfest | Comandante-Ferraz-Station | Brasilien | −62,085278 | −58,391389 | Wikipedia „Research stations in Antarctica“ (62°05′07″S 58°23′29″W) |
 | 7-treffpunkt | Belgrano-II-Station | Argentinien | −77,874389 | −34,620806 | Wikipedia „Research stations in Antarctica“ |
 
-Gelesen aus Suchergebnis-Auszügen (Wikipedia und Spiegelseiten), **nicht** gegen die COMNAP-Tabelle „Antarctic Facilities“ geprüft, die für die 21 vorhandenen Stationen benutzt wurde. Fünf Stationen liegen auf King George Island (Great Wall, Bellingshausen, King Sejong, Carlini, Ferraz) und würden auf der Karte dicht zusammenstehen; bei Bedarf gegen Stationen wie Troll-Nachbarn oder Neuer Standorte tauschen (Entscheidung der Karten-Gestaltung).
+Gelesen aus Suchergebnis-Auszügen (Wikipedia und Spiegelseiten), **nicht** gegen die COMNAP-Tabelle „Antarctic Facilities“ geprüft, die für die 21 vorhandenen Stationen benutzt wurde. Fünf Stationen liegen auf King George Island (Great Wall, Bellingshausen, King Sejong, Carlini, Ferraz) und würden auf der Karte dicht zusammenstehen; bei Bedarf einzelne gegen weiter verstreute Stationen tauschen (Entscheidung der Karten-Gestaltung).
 
 ## Voraussetzungen gegen die echte Datenbank (nur SELECT, Projekt sdgzwxiqcijxfpcjpydw, 14.12.2026)
 
@@ -72,7 +72,7 @@ Der bestehende Rechner `expedition_k7_nachrechnen.py` (Spielplatz, Preisentwickl
 
 ## Offene Punkte
 
-- Fachliche Gegenprüfung (Zweitmodell/Lehrkraft) steht aus; bei den 21 früheren hatten rund 20 % Textauflagen. Besonders anschauen: Quartil-Verfahren in 7-sportfest (Median wird bei ungerader Anzahl nicht mitgezählt, nach der Schulbuch-Regel), Deutungs-Antworten in 6-sparbuch (e) und 7-taxi_leihrad (e), Satzlängen der Auswahl-Antworten (nur mit `--verrat` geprüft: nicht gelaufen, da dies für Expeditionen nicht vorgesehen ist).
+- Fachliche Gegenprüfung (Zweitmodell/Lehrkraft) steht aus; bei den 21 früheren hatten rund 20 % Textauflagen. Besonders anschauen: Quartil-Verfahren in 7-sportfest (Median wird bei ungerader Anzahl nicht mitgezählt, nach der Schulbuch-Regel), Deutungs-Antworten in 6-sparbuch (e) und 7-taxi_leihrad (e). Die Verrat-Prüfung der Antwortlängen (`--verrat`) gilt für Themen-Dateien und wurde auf Expeditionen nicht angewendet.
 - Keine Grafiken: Figuren und Säulendiagramm (7-sportfest d, 6-teppichboden) sind im Text beschrieben. Falls gewünscht, später `figur` bzw. `saeulen` ergänzen.
 - 7-fliesenornament b beantwortet „1 Symmetrieachse“; Schülerinnen und Schüler können auch 0 oder 2 antworten, der Lösungsweg erklärt es.
 - Stationen eintragen (`aufbau-vorschlag.json`, `tools/ex_stationen.py`, `lernen.js`, Test-Zählung „von 21/24“) und Einspielpakete: erst nach Entscheidung über den Datenbankstand; nichts davon wurde gemacht.

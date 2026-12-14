@@ -5,7 +5,7 @@ Je Paket einen neuen Claude-Chat (Claude Code mit Zugriff auf das Repository `be
 Reihenfolge, falls nicht alle vier gleichzeitig laufen: **Klasse 5 → Klasse 8 → Klasse 6 → Klasse 9**.
 
 
-## Paket Klasse 5 (11 Themen) – Kind A, Klasse 5 – läuft gerade, höchste Priorität
+## Paket Klasse 5 (11 Themen) – läuft gerade, höchste Priorität
 
 ```text
 Du baust Mathe-Lerninhalte für eine Lern-App (Gymnasium Bayern, Klasse 5).
@@ -41,7 +41,7 @@ Arbeite ohne Rückfragen durch. Triff bei Unklarheit die fachlich naheliegende E
 Am Ende: kurze Liste der fertigen Dateien mit Anzahl Lernkarten/Aufgaben und alle "offen"-Punkte.
 ```
 
-## Paket Klasse 8 (14 Themen) – Kind B, Klasse 8 – höchste Priorität
+## Paket Klasse 8 (14 Themen) – höchste Priorität
 
 ```text
 Du baust Mathe-Lerninhalte für eine Lern-App (Gymnasium Bayern, Klasse 8).
@@ -80,7 +80,7 @@ Arbeite ohne Rückfragen durch. Triff bei Unklarheit die fachlich naheliegende E
 Am Ende: kurze Liste der fertigen Dateien mit Anzahl Lernkarten/Aufgaben und alle "offen"-Punkte.
 ```
 
-## Paket Klasse 6 (8 Themen) – Kind A, Klasse 6
+## Paket Klasse 6 (8 Themen)
 
 ```text
 Du baust Mathe-Lerninhalte für eine Lern-App (Gymnasium Bayern, Klasse 6).
@@ -113,7 +113,7 @@ Arbeite ohne Rückfragen durch. Triff bei Unklarheit die fachlich naheliegende E
 Am Ende: kurze Liste der fertigen Dateien mit Anzahl Lernkarten/Aufgaben und alle "offen"-Punkte.
 ```
 
-## Paket Klasse 9 (14 Themen) – Kind B, Klasse 9
+## Paket Klasse 9 (14 Themen)
 
 ```text
 Du baust Mathe-Lerninhalte für eine Lern-App (Gymnasium Bayern, Klasse 9).
@@ -159,7 +159,7 @@ Am Ende: kurze Liste der fertigen Dateien mit Anzahl Lernkarten/Aufgaben und all
 
 Die Pakete Klasse 6, 8 und 9 sind erledigt und eingespielt. Für die neuen Pakete gilt dieselbe Vorgehensweise.
 
-## Paket Klasse 5 Rest (7 Themen) – Kind A, höchste Priorität
+## Paket Klasse 5 Rest (7 Themen), höchste Priorität
 
 ```text
 Du baust Mathe-Lerninhalte für eine Lern-App (Gymnasium Bayern, Klasse 5).
@@ -193,7 +193,7 @@ Arbeite ohne Rückfragen durch. Triff bei Unklarheit die fachlich naheliegende E
 Am Ende: kurze Liste der fertigen Dateien mit Anzahl Lernkarten/Aufgaben und alle "offen"-Punkte.
 ```
 
-## Paket Klasse 7 (6 Themen) – Lücken aus dem Vorjahr von Kind B
+## Paket Klasse 7 (6 Themen) – Lücken aus dem Vorjahr
 
 ```text
 Du baust Mathe-Lerninhalte für eine Lern-App (Gymnasium Bayern, Klasse 7).
@@ -1533,7 +1533,7 @@ Grundlagen: `inhalte/themenliste.json` (Felder `klasse`, `reihenfolge`, `block_i
 4. **Orte:** Für jedes Thema, dessen Ort (`ziel_klasse`) nicht zur Plan-Klasse passt, und für die 24 Themen ohne Gymnasium-Klasse (ihre Orte haben teils keine Klasse): Zielort vorschlagen (bestehender Ort derselben Klasse auf demselben Kontinent oder neuer Ort mit Stadt, Titel, Kontinent, Koordinaten). Kein Ort mit mehr als 4 Flügen.
 5. **Reihenfolge je Klasse** über alle Themen der Plan-Klasse (Vorwissen zuerst), als Zahlenliste.
 6. **Fehlender Realschul-Stoff** (aus `vorschlag-rsib.md`): je neuem Thema Titel, Plan-Klasse, Ort, 5–8 Lernkarten als Stichworte (Zentrische Streckung im Koordinatensystem, Vierecke und Drehung, Trigonometrie-Ergänzung Klasse 10, weitere).
-7. **Folgen für zwei Kinder** (nur als Kind A, Klasse 5, und Kind B, Klasse 8): Wie viele Flüge kommen je Klasse dazu, wie viele liegen bei Kind B dann in schon abgeschlossenen Klassen?
+7. **Folgen für zwei Kinder** (nur als Kind A, und Kind B): Wie viele Flüge kommen je Klasse dazu, wie viele liegen bei Kind B dann in schon abgeschlossenen Klassen?
 Tatsachen, Annahmen und Meinungen trennen; Quellen nennen. Meldung in `inhalte/postfach/plan-mindeststand.md`.
 
 # Bau-Auftrag G (Werkstatt-Wunsch 176): Motivation & Lernerfolg – P1 Punkteregel ohne Minuspunkte, P2 Mischkarten, P3 Expeditionen (Technik)
@@ -1674,7 +1674,7 @@ Voraussetzung erfüllt: Das Format steht in `inhalte/README.md`, Abschnitt „Ex
 4. Für jedes Thema, das bleibt oder verkleinert wird: für wen ist es Pflicht? Realschule alle Zweige · nur Realschule Wahlpflichtgruppe I (mathematischer Zweig) · nur IB (Standard oder Extended) · keines (Zusatz). Mit Lehrplanstelle (LehrplanPLUS Realschule Bayern, Jahrgangsstufe und Lernbereich; IB Mathematics guide/Lehrwerk wie in `vorschlag-rsib.md`). Vorschlag für Plan-Klasse und Ort.
 5. Gegenprobe in die andere Richtung: Gibt es Stoff, den Realschule (alle Zweige) oder IB bis Jahr 4 verlangen und der in **keinem** Flug steht? (Abgleich mit `vorschlag-rsib.md`, Teil 2 und „Was aus dem Framework fehlt“.) Die vier dort vorgeschlagenen neuen Themen ebenso einordnen: wirklich nötig oder als Lernkarten in bestehende Flüge?
 
-**Ergebnisdatei:** Kurzfassung oben (Zahl der Themen je Urteil; Zahl der Flüge, die Kind A und Kind B danach zusätzlich hätten – nur als Kind A, Klasse 5, und Kind B, Klasse 8); Tabelle aller 24 Themen (Urteil, Pflicht für wen, Plan-Klasse); je Thema die Lernkarten-Tabelle mit Gruppe A/B/C und Beleg; Liste „Für den Nutzer zu entscheiden“ (z. B. ob der mathematische Realschul-Zweig abgedeckt werden soll). Tatsachen, Annahmen und Meinungen trennen; sagen, was nicht geprüft wurde. Keine Schulbuch- oder Prüfungsaufgaben wörtlich übernehmen.
+**Ergebnisdatei:** Kurzfassung oben (Zahl der Themen je Urteil; Zahl der Flüge, die Kind A und Kind B danach zusätzlich hätten – nur als Kind A, und Kind B); Tabelle aller 24 Themen (Urteil, Pflicht für wen, Plan-Klasse); je Thema die Lernkarten-Tabelle mit Gruppe A/B/C und Beleg; Liste „Für den Nutzer zu entscheiden“ (z. B. ob der mathematische Realschul-Zweig abgedeckt werden soll). Tatsachen, Annahmen und Meinungen trennen; sagen, was nicht geprüft wurde. Keine Schulbuch- oder Prüfungsaufgaben wörtlich übernehmen.
 
 # Bau-Auftrag H (Werkstatt-Wunsch 176): Befunde aus der Prüfung von ChatGPT zu Teil 1 (Punkteregel) – vier „muss“, drei „sollte“
 

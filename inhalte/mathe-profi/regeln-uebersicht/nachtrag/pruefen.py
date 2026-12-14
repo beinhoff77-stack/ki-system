@@ -20,6 +20,8 @@ Aufruf:  python3 -I inhalte/mathe-profi/regeln-uebersicht/nachtrag/pruefen.py
 Endet mit „OK“, sonst mit Fehlerliste und Exit-Code 1."""
 import ast, copy, json, math, pathlib, re, sys
 from fractions import Fraction as F
+import os
+NAMEN = os.environ.get('KI_NAMEN_SPERRLISTE', '')  # echte Namen stehen nicht im öffentlichen Repo; Liste als a|b|c in der Umgebung setzen
 
 hier = pathlib.Path(__file__).resolve().parent
 uebersicht = hier.parent
@@ -481,9 +483,9 @@ for x in klassen['eintraege']:
 for pfad, t in (('uebersicht.md', ue), ('kurzformen.md', (hier / 'kurzformen.md').read_text(encoding='utf-8'))):
     schreibweise(pfad, t, fehler) if False else None
     for n, z in enumerate(t.split('\n')): kette_pruefen(z, '%s:%d' % (pfad, n + 1), fehler)
-    if re.search(r'(?i)\b(?:Blödorn|Norick|Sebastian)\b', t): fehler.append('%s: echter Personenname' % pfad)
+    if (NAMEN and re.search(r'(?i)\b(?:%s)\b' % NAMEN, t)): fehler.append('%s: echter Personenname' % pfad)
 for pf, t in blaetter(daten) :
-    if re.search(r'(?i)(?:Blödorn|Norick|Sebastian)', t): fehler.append('nachtrag.json: echter Personenname bei %s' % pf)
+    if (NAMEN and re.search(r'(?i)(?:%s)' % NAMEN, t)): fehler.append('nachtrag.json: echter Personenname bei %s' % pf)
 
 # ---------- Negativprüfungen: verdorbene Kopien müssen anschlagen
 def negativ():

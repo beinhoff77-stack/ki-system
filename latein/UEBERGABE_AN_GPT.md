@@ -60,6 +60,16 @@ Repo `beinhoff77-stack/ki-system`, Zweig `latein`, Ordner `latein/`. Nie auf `ma
 | Muster-Schulaufgabe Klasse 6 v2 | liegt vor | ChatGPT; Rückmeldung Sebastian offen |
 
 ## 6. Offene Punkte (einzige Liste)
+
+Übernahme bestätigt am 14.12. in Werkstatt 1842. Nachtrag 1841 berücksichtigt. §11 dokumentiert den ursprünglichen Auftrag. Arbeitsstand seit e10ae25:
+
+- 3 · [F10-Vorschlag](bestand/feinarbeit12_vorschlaege/stamm.json) für alle 219 Verben. Import und Verwendung gesperrt bis Gegenprüfung und kontrolliertem Bau.
+- 4 · [Erstprüfung](plan/formen_erzeugung/formen.md) über 1.772 weitere Formen. Drei Konflikte und fehlendes loca zur unabhängigen Prüfung. Keine Änderung des Generators.
+- 8/9 · [Interaktive Konzept- und Kurzprobe](plan/pilot02/Lateinprobe.html) mit drei Bildschirmansichten, Kurzdiagnose, L1/L2 und Transfer L3. Rahmen zur Wahl. Diese Fassung ersetzt für den Kurzversuch die Papierprobe, ohne R12 oder Buchfigur. B1–B8 erneut prüfen. Keine vollständigen Lektionen. Freitext bleibt unbewertet, keine Datenerfassung. Vor der Kinderprobe sind Fachprüfung, echte Gerätetests und ein Verfahren für die unabhängige Freitextauswertung erforderlich.
+- 14a · [Bestehende Lern-App gesichtet](plan/pilot02/geruest.md). Eigenständige App, kleine fachneutrale Teile selektiv übernehmen. Noch kein Code übernommen.
+- 14b · Externe Bausteine für Wiederholung und unabhängige Formenprüfung vergleichen. Keine Übernahme vor Abgleich von Umfang, Längen, Mehrdeutigkeiten und Nutzungsbedingungen.
+- Technik · Testrest latein-gpt-test noch aktiv laut Übergabe. Rückbau nur nach Freigabe und Gegenkontrolle.
+
 **Mit Frist 8.1.2027 (Buchzugang endet)**
 1. Druckprüfung ist gelesen, aber nicht ausgewertet. Die vier Dateien in `bestand/feinarbeit12_vorschlaege/` (`druckpruefung_f9_ergebnis`, `druckpruefung_block2_ergebnis`, `buchpunkte_sichtung`, `druckpruefung_block3_ergebnis`, je .md und .json) gegenlesen und entscheiden, was vor dem 8.1. noch einmal ans Buch muss: die als „Sicherheit mittel“ markierten Zeichen (Block 3: X1, 87, 89, 142, 149), Punkt 11 (Formentabellen zu quisnam, quisque, quisquam, ambō: in Band 3 nicht gefunden, Band 1 und 2 nur schwach belegt, weil die Reader-Suche rund 20 Sekunden braucht), die fünf unklar formulierten Punkte (Nr. 107, 120, 163, 167, 169) und die 77 Punkte der Gruppe „braucht das Buch nicht“ (das ist eine Einschätzung des Helfers). Weitere Buchleser-Läufe macht Claude auf deine Anweisung, oder du selbst; nie zwei Leser gleichzeitig im Reader.
 2. Aus der Druckprüfung in den Bestand einzuarbeiten (als Vorschlag für Fassung 10): drei Regeltexte fachlich neu prüfen (Block 1, Nr. 9, 20, 21: Buch sagt „immer ein ‚als‘“, „in unmittelbarer Nähe des Sprechers“, „immer im Konjunktiv“); vier Seitenangaben korrigieren; Akute im Buch sind Betonungszeichen, keine Längen (cécidī, óccidī, áccidit, tétigī, intéllegō; Band 2 druckt intellegō ohne Akut); ārdēre ist im Buch uneinheitlich (arsī im Anhang, ārsī im Verzeichnis); Abweichungen aus Block 3: Punkt 27 (nūllo modō), 29 (Glossen in L25: Latein aus dem Buch, Deutsch ergänzt), 43 (kein doppeltes Beispiel), X1 (monuimus), X2 (agĕris: S. 191 Akut, S. 237 Breve), 158 (Druck sagt „kons. Dekl.“); placēre steht im Anhang nur als „mihī placet“.

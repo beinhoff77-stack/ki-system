@@ -1,0 +1,862 @@
+{
+ "stand": "2026-12-14",
+ "auftrag": "helfer-h3-luecken",
+ "hinweis": "Fehlbilder der Übungen der Etappen einheitsrate und strecken (Tranche 2). Jeder Eintrag: antwort und Rechnung c, von zwei unabhängigen Rechnern geprüft (tools/h3_nachweis/nw_fb_t2.py). Quelle: tools/h3_nachweis/fb_t2.py",
+ "teile": {
+  "er": {
+   "etappe": "einheitsrate",
+   "einheit": 67,
+   "aufgaben": [
+    {
+     "platz": 73,
+     "frage": "Ein Radfahrer legt in 5 Stunden 100 km zurück. Wie viele km sind das pro Stunde?",
+     "fehlbilder": [
+      {
+       "antwort": 0.05,
+       "c": "5/100",
+       "beschreibung": "Kann es sein, dass du die Zahlen vertauscht hast? Gefragt ist die Menge pro einer Einheit, geteilt wird durch die Einheit.",
+       "fehlfall": "umgekehrt"
+      },
+      {
+       "antwort": 500,
+       "c": "100*5",
+       "beschreibung": "Kann es sein, dass du die beiden Zahlen malgenommen hast? Eine Rate entsteht durch Teilen.",
+       "fehlfall": "mal"
+      }
+     ]
+    },
+    {
+     "platz": 74,
+     "frage": "4 Hefte kosten zusammen 8,80 €. Wie viel kostet ein Heft?",
+     "fehlbilder": [
+      {
+       "antwort": 35.2,
+       "c": "8.8*4",
+       "beschreibung": "Kann es sein, dass du die beiden Zahlen malgenommen hast? Eine Rate entsteht durch Teilen.",
+       "fehlfall": "mal"
+      },
+      {
+       "antwort": 8.8,
+       "c": "8.8",
+       "beschreibung": "Kann es sein, dass du den Gesamtwert aus der Aufgabe übernommen hast? Er gehört zu mehreren Einheiten.",
+       "fehlfall": "gesamt"
+      }
+     ]
+    },
+    {
+     "platz": 75,
+     "frage": "Ein Zug legt in 4 Stunden 240 km zurück. Wie viele km sind das pro Stunde?",
+     "fehlbilder": [
+      {
+       "antwort": 960,
+       "c": "240*4",
+       "beschreibung": "Kann es sein, dass du die beiden Zahlen malgenommen hast? Eine Rate entsteht durch Teilen.",
+       "fehlfall": "mal"
+      },
+      {
+       "antwort": 240,
+       "c": "240",
+       "beschreibung": "Kann es sein, dass du den Gesamtwert aus der Aufgabe übernommen hast? Er gehört zu mehreren Einheiten.",
+       "fehlfall": "gesamt"
+      }
+     ]
+    },
+    {
+     "platz": 76,
+     "frage": "Ein Radfahrer legt in 5 Stunden 60 km zurück. Wie viele km sind das pro Stunde?",
+     "fehlbilder": [
+      {
+       "antwort": 300,
+       "c": "60*5",
+       "beschreibung": "Kann es sein, dass du die beiden Zahlen malgenommen hast? Eine Rate entsteht durch Teilen.",
+       "fehlfall": "mal"
+      },
+      {
+       "antwort": 60,
+       "c": "60",
+       "beschreibung": "Kann es sein, dass du den Gesamtwert aus der Aufgabe übernommen hast? Er gehört zu mehreren Einheiten.",
+       "fehlfall": "gesamt"
+      }
+     ]
+    },
+    {
+     "platz": 77,
+     "frage": "3 Hefte kosten zusammen 3,30 €. Wie viel kostet ein Heft?",
+     "fehlbilder": [
+      {
+       "antwort": 9.9,
+       "c": "3.3*3",
+       "beschreibung": "Kann es sein, dass du die beiden Zahlen malgenommen hast? Eine Rate entsteht durch Teilen.",
+       "fehlfall": "mal"
+      },
+      {
+       "antwort": 3.3,
+       "c": "3.3",
+       "beschreibung": "Kann es sein, dass du den Gesamtwert aus der Aufgabe übernommen hast? Er gehört zu mehreren Einheiten.",
+       "fehlfall": "gesamt"
+      }
+     ]
+    },
+    {
+     "platz": 78,
+     "frage": "Ein Zug legt in 1,5 Stunden 150 km zurück. Wie viele km sind das pro Stunde?",
+     "fehlbilder": [
+      {
+       "antwort": 0.01,
+       "c": "1.5/150",
+       "beschreibung": "Kann es sein, dass du die Zahlen vertauscht hast? Gefragt ist die Menge pro einer Einheit, geteilt wird durch die Einheit.",
+       "fehlfall": "umgekehrt"
+      },
+      {
+       "antwort": 225,
+       "c": "150*1.5",
+       "beschreibung": "Kann es sein, dass du die beiden Zahlen malgenommen hast? Eine Rate entsteht durch Teilen.",
+       "fehlfall": "mal"
+      }
+     ]
+    },
+    {
+     "platz": 80,
+     "frage": "Kaffee wird angeboten – A: 750 g für 9,15 €, B: 200 g für 3,30 €. Welches Angebot ist am günstigsten?",
+     "fehlbilder": [
+      {
+       "antwort": "Angebot B",
+       "c": "1+(9.15>3.30)",
+       "beschreibung": "Kann es sein, dass du nur die Gesamtpreise verglichen hast? Die Mengen sind verschieden groß; erst auf gleiche Mengen umrechnen.",
+       "fehlfall": "kleinster_preis",
+       "index": 2
+      }
+     ]
+    },
+    {
+     "platz": 81,
+     "frage": "Eine Packung Käse mit 200 g kostet 7,90 €. Wie viel kostet das pro 100 g?",
+     "fehlbilder": [
+      {
+       "antwort": 0.0395,
+       "c": "7.9/200",
+       "beschreibung": "Kann es sein, dass du den Preis pro Gramm ausgerechnet hast? Gefragt ist der Preis pro 100 g.",
+       "fehlfall": "pro_g"
+      },
+      {
+       "antwort": 7.9,
+       "c": "7.9",
+       "beschreibung": "Kann es sein, dass du den Preis der ganzen Packung angegeben hast? Gefragt ist der Preis pro 100 g.",
+       "fehlfall": "gesamt"
+      },
+      {
+       "antwort": 15.8,
+       "c": "7.9*2",
+       "beschreibung": "Kann es sein, dass du mit 2 malgenommen statt geteilt hast? 200 g sind mehr als 100 g, also ist 100 g billiger als die Packung.",
+       "fehlfall": "mal_faktor"
+      }
+     ]
+    },
+    {
+     "platz": 82,
+     "frage": "Kaffee wird angeboten – A: 1 000 g für 8,70 €, B: 250 g für 4 €. Welches Angebot ist am günstigsten?",
+     "fehlbilder": [
+      {
+       "antwort": "Angebot B",
+       "c": "1+(8.70>4)",
+       "beschreibung": "Kann es sein, dass du nur die Gesamtpreise verglichen hast? Die Mengen sind verschieden groß; erst auf gleiche Mengen umrechnen.",
+       "fehlfall": "kleinster_preis",
+       "index": 0
+      }
+     ]
+    },
+    {
+     "platz": 83,
+     "frage": "Kaffee wird angeboten – A: 1 000 g für 17,20 €, B: 500 g für 9,15 €. Welches Angebot ist am günstigsten?",
+     "fehlbilder": [
+      {
+       "antwort": "Angebot B",
+       "c": "1+(17.20>9.15)",
+       "beschreibung": "Kann es sein, dass du nur die Gesamtpreise verglichen hast? Die Mengen sind verschieden groß; erst auf gleiche Mengen umrechnen.",
+       "fehlfall": "kleinster_preis",
+       "index": 0
+      }
+     ]
+    },
+    {
+     "platz": 84,
+     "frage": "Eine Packung Kaffee mit 250 g kostet 8,25 €. Wie viel kostet das pro 100 g?",
+     "fehlbilder": [
+      {
+       "antwort": 0.033,
+       "c": "8.25/250",
+       "beschreibung": "Kann es sein, dass du den Preis pro Gramm ausgerechnet hast? Gefragt ist der Preis pro 100 g.",
+       "fehlfall": "pro_g"
+      },
+      {
+       "antwort": 8.25,
+       "c": "8.25",
+       "beschreibung": "Kann es sein, dass du den Preis der ganzen Packung angegeben hast? Gefragt ist der Preis pro 100 g.",
+       "fehlfall": "gesamt"
+      },
+      {
+       "antwort": 20.625,
+       "c": "8.25*2.5",
+       "beschreibung": "Kann es sein, dass du mit 2,5 malgenommen statt geteilt hast? 100 g sind weniger als die Packung, also billiger.",
+       "fehlfall": "mal_faktor"
+      }
+     ]
+    },
+    {
+     "platz": 85,
+     "frage": "Äpfel kosten 1,50 € pro kg. Wie viel kosten 6 kg?",
+     "fehlbilder": [
+      {
+       "antwort": 0.25,
+       "c": "1.5/6",
+       "beschreibung": "Kann es sein, dass du den Preis durch die Menge geteilt hast? Der Preis gilt für 1 kg, die Menge wird mit ihm malgenommen.",
+       "fehlfall": "durch"
+      },
+      {
+       "antwort": 7.5,
+       "c": "1.5+6",
+       "beschreibung": "Kann es sein, dass du Preis und Menge addiert hast? Preis und Menge werden malgenommen.",
+       "fehlfall": "plus"
+      }
+     ]
+    },
+    {
+     "platz": 86,
+     "frage": "Äpfel kosten 2,40 € pro kg. Wie viel kosten 12 kg?",
+     "fehlbilder": [
+      {
+       "antwort": 0.2,
+       "c": "2.4/12",
+       "beschreibung": "Kann es sein, dass du den Preis durch die Menge geteilt hast? Der Preis gilt für 1 kg, die Menge wird mit ihm malgenommen.",
+       "fehlfall": "durch"
+      },
+      {
+       "antwort": 14.4,
+       "c": "2.4+12",
+       "beschreibung": "Kann es sein, dass du Preis und Menge addiert hast? Preis und Menge werden malgenommen.",
+       "fehlfall": "plus"
+      }
+     ]
+    },
+    {
+     "platz": 87,
+     "frage": "Kaffee wird angeboten – A: 250 g für 3,30 €, B: 750 g für 7,20 €. Welches Angebot ist am günstigsten?",
+     "fehlbilder": [
+      {
+       "antwort": "Angebot A",
+       "c": "1+(3.30>7.20)",
+       "beschreibung": "Kann es sein, dass du nur die Gesamtpreise verglichen hast? Die Mengen sind verschieden groß; erst auf gleiche Mengen umrechnen.",
+       "fehlfall": "kleinster_preis",
+       "index": 0
+      }
+     ]
+    },
+    {
+     "platz": 89,
+     "frage": "Kaffee wird angeboten – A: 1 000 g für 12,30 €, B: 400 g für 6,90 €, C: 500 g für 7,65 €. Welches Angebot ist am günstigsten?",
+     "fehlbilder": [
+      {
+       "antwort": "Angebot B",
+       "c": "1+(12.30>6.90)",
+       "beschreibung": "Kann es sein, dass du nur die Gesamtpreise verglichen hast? Die Mengen sind verschieden groß; erst auf gleiche Mengen umrechnen.",
+       "fehlfall": "kleinster_preis",
+       "index": 1
+      }
+     ]
+    },
+    {
+     "platz": 350,
+     "frage": "Angebot A: 3 Stück für 2,40 €. Angebot B: 5 Stück für 3,75 €. Um wie viel Cent ist ein Stück bei B günstiger?",
+     "fehlbilder": [
+      {
+       "antwort": 135,
+       "c": "375-240",
+       "beschreibung": "Kann es sein, dass du die beiden Gesamtpreise voneinander abgezogen hast? Gefragt ist der Unterschied pro Stück.",
+       "fehlfall": "gesamt_diff"
+      },
+      {
+       "antwort": 80,
+       "c": "240/3",
+       "beschreibung": "Kann es sein, dass du nur den Preis eines Stücks bei A angegeben hast? Gefragt ist der Unterschied zu B.",
+       "fehlfall": "nur_a"
+      },
+      {
+       "antwort": 75,
+       "c": "375/5",
+       "beschreibung": "Kann es sein, dass du nur den Preis eines Stücks bei B angegeben hast? Gefragt ist der Unterschied zu A.",
+       "fehlfall": "nur_b"
+      }
+     ]
+    },
+    {
+     "platz": 351,
+     "frage": "Aktion „4 nehmen, 3 bezahlen“: Ein Stück kostet sonst 1,20 €. Wie viel kostet ein Stück bei der Aktion?",
+     "fehlbilder": [
+      {
+       "antwort": 1.2,
+       "c": "3.6/3",
+       "beschreibung": "Kann es sein, dass du durch die 3 bezahlten Stücke geteilt hast? Die Aktion gilt für alle 4 Stücke, die man mitnimmt.",
+       "fehlfall": "durch_bezahlt"
+      },
+      {
+       "antwort": 3.6,
+       "c": "1.2*3",
+       "beschreibung": "Kann es sein, dass du den Preis für alle Stücke zusammen angegeben hast? Gefragt ist der Preis für ein Stück.",
+       "fehlfall": "gesamt"
+      }
+     ]
+    },
+    {
+     "platz": 352,
+     "frage": "Saft: 1,5 l kosten 1,95 €, 0,75 l kosten 1,05 €. Wie viele Euro spart man pro Liter mit der großen Flasche?",
+     "fehlbilder": [
+      {
+       "antwort": 0.9,
+       "c": "1.95-1.05",
+       "beschreibung": "Kann es sein, dass du die beiden Flaschenpreise voneinander abgezogen hast? Die Flaschen enthalten verschieden viel Saft.",
+       "fehlfall": "diff_preise"
+      },
+      {
+       "antwort": 1.3,
+       "c": "1.95/1.5",
+       "beschreibung": "Kann es sein, dass du nur den Preis pro Liter der großen Flasche angegeben hast? Gefragt ist die Ersparnis.",
+       "fehlfall": "nur_gross"
+      },
+      {
+       "antwort": 1.4,
+       "c": "1.05/0.75",
+       "beschreibung": "Kann es sein, dass du nur den Preis pro Liter der kleinen Flasche angegeben hast? Gefragt ist die Ersparnis.",
+       "fehlfall": "nur_klein"
+      }
+     ]
+    },
+    {
+     "platz": 353,
+     "frage": "Ein Auto verbraucht 6 Liter auf 100 km. Wie weit kommt es mit 45 Litern?",
+     "fehlbilder": [
+      {
+       "antwort": 270,
+       "c": "6*45",
+       "beschreibung": "Kann es sein, dass du die beiden Zahlen malgenommen hast? Eine Rate entsteht durch Teilen.",
+       "fehlfall": "mal"
+      },
+      {
+       "antwort": 7.5,
+       "c": "45/6",
+       "beschreibung": "Kann es sein, dass du 45 durch 6 geteilt hast? Die 6 Liter gehören zu 100 km, nicht zu einem Kilometer.",
+       "fehlfall": "durch"
+      },
+      {
+       "antwort": 27000,
+       "c": "45*6*100",
+       "beschreibung": "Kann es sein, dass du alle drei Zahlen malgenommen hast? Mit mehr Benzin kommt man weiter, aber nicht so weit.",
+       "fehlfall": "mal_alles"
+      }
+     ]
+    },
+    {
+     "platz": 354,
+     "frage": "Ein Drucker druckt 18 Seiten in 45 Sekunden. Wie viele Seiten schafft er pro Minute?",
+     "fehlbilder": [
+      {
+       "antwort": 0.4,
+       "c": "18/45",
+       "beschreibung": "Kann es sein, dass du die Seiten pro Sekunde ausgerechnet hast? Gefragt ist die Zahl pro Minute.",
+       "fehlfall": "pro_sek"
+      },
+      {
+       "antwort": 0.3,
+       "c": "18/60",
+       "beschreibung": "Kann es sein, dass du 18 durch 60 geteilt hast? Erst die Seiten pro Sekunde ausrechnen, dann auf 60 Sekunden hochrechnen.",
+       "fehlfall": "durch_60"
+      },
+      {
+       "antwort": 2.5,
+       "c": "45/18",
+       "beschreibung": "Kann es sein, dass du die Sekunden pro Seite ausgerechnet hast? Gefragt sind die Seiten pro Minute.",
+       "fehlfall": "kehrwert"
+      }
+     ]
+    },
+    {
+     "platz": 355,
+     "frage": "Läuferin A schafft 400 m in 80 s, Läuferin B 1 km in 210 s. Wer ist schneller?",
+     "fehlbilder": [
+      {
+       "antwort": "B",
+       "c": "1+(400<1000)",
+       "beschreibung": "Kann es sein, dass du nur die längere Strecke verglichen hast? Auch die Zeiten sind verschieden; vergleiche die Meter pro Sekunde.",
+       "fehlfall": "weitere_strecke",
+       "index": 0
+      }
+     ]
+    },
+    {
+     "platz": 393,
+     "frage": "Welche Angabe ist eine Einheitsrate?",
+     "fehlbilder": [
+      {
+       "antwort": "3 € für 2 kg",
+       "c": "2",
+       "beschreibung": "Kann es sein, dass du jede Angabe mit Preis und Menge für eine Einheitsrate hältst? Prüfe, ob die Menge genau eine Einheit ist.",
+       "fehlfall": "menge_nicht_eins",
+       "index": 2
+      }
+     ]
+    },
+    {
+     "platz": 394,
+     "frage": "Jemand vergleicht 500 g für 4 € mit 1 kg für 7 € und sagt: „Das erste ist billiger, weil 4 € weniger ist als 7 €.“ Was stimmt?",
+     "fehlbilder": [
+      {
+       "antwort": "Falsch: Das zweite kostet 14 € pro kg.",
+       "c": "7*2",
+       "beschreibung": "Prüfe: Was kostet bei dem zweiten Angebot 1 kg? Rechne die Zahl aus der Aufgabe nicht mit 2 mal.",
+       "fehlfall": "doppelt",
+       "index": 0
+      },
+      {
+       "antwort": "Richtig.",
+       "c": "4<7",
+       "beschreibung": "Prüfe: Sind die Mengen gleich? 500 g und 1 kg lassen sich erst vergleichen, wenn man auf gleiche Mengen umrechnet.",
+       "fehlfall": "nur_preis",
+       "index": 1
+      }
+     ]
+    },
+    {
+     "platz": 395,
+     "frage": "Packung A: 400 g für 5,20 €. Packung B: 600 g für p €. Bei welchem Preis p sind beide gleich günstig?",
+     "fehlbilder": [
+      {
+       "antwort": 5.2,
+       "c": "5.2",
+       "beschreibung": "Kann es sein, dass du den Preis von A übernommen hast? B enthält mehr Gramm, kostet also mehr.",
+       "fehlfall": "gleicher_preis"
+      },
+      {
+       "antwort": 1.3,
+       "c": "5.2/4",
+       "beschreibung": "Kann es sein, dass du den Preis pro 100 g angegeben hast? Gefragt ist der Preis für die ganze Packung B.",
+       "fehlfall": "pro_100"
+      },
+      {
+       "antwort": 0.013,
+       "c": "5.2/400",
+       "beschreibung": "Kann es sein, dass du den Preis pro Gramm angegeben hast? Gefragt ist der Preis für die ganze Packung B.",
+       "fehlfall": "pro_g"
+      }
+     ]
+    },
+    {
+     "platz": 396,
+     "frage": "Saft: einzeln 1 l für 1,20 € oder im 6er-Pack (je 1 l) für 6,30 €. a) Wie viel Cent kostet 1 l im 6er-Pack? b) Wie viel Cent spart man pro Liter?",
+     "fehlbilder": [
+      {
+       "antwort": 630,
+       "c": "6.3*100",
+       "beschreibung": "Kann es sein, dass du den Preis des ganzen 6er-Packs in Cent angegeben hast? Gefragt ist 1 l.",
+       "fehlfall": "gesamtpreis",
+       "luecke": 1
+      },
+      {
+       "antwort": 90,
+       "c": "6*120-630",
+       "beschreibung": "Kann es sein, dass du die Ersparnis für alle 6 Liter berechnet hast? Gefragt ist die Ersparnis pro Liter.",
+       "fehlfall": "gesamt_ersparnis",
+       "luecke": 2
+      }
+     ]
+    }
+   ],
+   "ohne_fehlbild": []
+  },
+  "st": {
+   "etappe": "strecken",
+   "einheit": 19,
+   "aufgaben": [
+    {
+     "platz": 37,
+     "frage": "Berechne den y-Wert von y = 0,25x² an der Stelle x = −2.",
+     "fehlbilder": [
+      {
+       "antwort": -0.5,
+       "c": "0.25*(-2)",
+       "beschreibung": "Kann es sein, dass du x nicht quadriert hast? In y = a · x² wird x erst zum Quadrat genommen.",
+       "fehlfall": "nicht_quadriert"
+      },
+      {
+       "antwort": 0.25,
+       "c": "(0.25*(-2))^2",
+       "beschreibung": "Kann es sein, dass du a mit x zusammen quadriert hast? Quadriert wird nur x.",
+       "fehlfall": "a_quadriert"
+      },
+      {
+       "antwort": -1,
+       "c": "0.25*(-4)",
+       "beschreibung": "Prüfe das Vorzeichen: (−2)² ist das Quadrat von −2 und damit nicht negativ.",
+       "fehlfall": "minus_quadrat"
+      }
+     ]
+    },
+    {
+     "platz": 38,
+     "frage": "Berechne den y-Wert von y = 0,25x² an der Stelle x = 1.",
+     "fehlbilder": [
+      {
+       "antwort": 1.25,
+       "c": "0.25+1",
+       "beschreibung": "Kann es sein, dass du a und x² addiert hast? Die beiden Zahlen werden malgenommen.",
+       "fehlfall": "plus"
+      },
+      {
+       "antwort": 0.5,
+       "c": "0.25*2",
+       "beschreibung": "Kann es sein, dass du x mit 2 malgenommen hast statt zu quadrieren?",
+       "fehlfall": "x_mal_2"
+      },
+      {
+       "antwort": 0.0625,
+       "c": "0.25*0.25",
+       "beschreibung": "Kann es sein, dass du a quadriert hast statt x? Quadriert wird x.",
+       "fehlfall": "a_quadriert"
+      }
+     ]
+    },
+    {
+     "platz": 43,
+     "frage": "Wie sieht die Parabel y = −0,25x² im Vergleich zur Normalparabel aus?",
+     "fehlbilder": [
+      {
+       "antwort": "gestaucht",
+       "c": "(0.25>1)",
+       "beschreibung": "Kann es sein, dass du das Minus vor 0,25 übersehen hast? Es sagt, ob die Parabel nach oben oder unten geöffnet ist.",
+       "fehlfall": "vorzeichen_ignoriert",
+       "index": 0
+      },
+      {
+       "antwort": "nach unten geöffnet, gestreckt",
+       "c": "2+(0.25<1)",
+       "beschreibung": "Prüfe, ob a (ohne Vorzeichen) kleiner oder größer als 1 ist: Kleiner heißt weiter als die Normalparabel.",
+       "fehlfall": "streckung_vertauscht",
+       "index": 3
+      }
+     ]
+    },
+    {
+     "platz": 44,
+     "frage": "Die Parabel y = a · x² geht durch P(−4 | −16). Berechne a.",
+     "fehlbilder": [
+      {
+       "antwort": 4,
+       "c": "-16/-4",
+       "beschreibung": "Kann es sein, dass du a = y : x gerechnet hast? Bei y = a · x² wird durch x² geteilt, nicht durch x.",
+       "fehlfall": "ohne_quadrat"
+      },
+      {
+       "antwort": 2,
+       "c": "-16/(2*-4)",
+       "beschreibung": "Kann es sein, dass du x mit 2 malgenommen hast statt zu quadrieren?",
+       "fehlfall": "x_mal_2"
+      },
+      {
+       "antwort": -256,
+       "c": "-16*16",
+       "beschreibung": "Kann es sein, dass du y mit x² malgenommen hast? Um a zu bekommen, wird durch x² geteilt.",
+       "fehlfall": "mal"
+      }
+     ]
+    },
+    {
+     "platz": 46,
+     "frage": "Die Parabel y = a · x² geht durch P(2 | −12). Berechne a.",
+     "fehlbilder": [
+      {
+       "antwort": -6,
+       "c": "-12/2",
+       "beschreibung": "Kann es sein, dass du a = y : x gerechnet hast? Bei y = a · x² wird durch x² geteilt, nicht durch x.",
+       "fehlfall": "ohne_quadrat"
+      },
+      {
+       "antwort": 3,
+       "c": "12/4",
+       "beschreibung": "Prüfe das Vorzeichen: Der Punkt liegt unterhalb der x-Achse, die Parabel ist nach unten geöffnet.",
+       "fehlfall": "betrag"
+      },
+      {
+       "antwort": -48,
+       "c": "-12*4",
+       "beschreibung": "Kann es sein, dass du y mit x² malgenommen hast? Um a zu bekommen, wird durch x² geteilt.",
+       "fehlfall": "mal"
+      }
+     ]
+    },
+    {
+     "platz": 49,
+     "frage": "Die gezeichnete Parabel hat die Form y = a · x². Lies einen Punkt mit ganzen Koordinaten ab und bestimme a. Gib a als Bruch an.",
+     "fehlbilder": [
+      {
+       "antwort": 4,
+       "c": "1/0.25",
+       "beschreibung": "Kann es sein, dass du x : y statt y : x² gerechnet hast? Der Zähler ist der y-Wert.",
+       "fehlfall": "kehrwert",
+       "luecke": 1
+      },
+      {
+       "antwort": 2,
+       "c": "2",
+       "beschreibung": "Kann es sein, dass du y durch x geteilt hast? Geteilt wird durch x².",
+       "fehlfall": "y_durch_x",
+       "luecke": 2
+      }
+     ]
+    },
+    {
+     "platz": 50,
+     "frage": "Welche Parabel ist enger: y = −x² oder y = 0,5x²?",
+     "fehlbilder": [
+      {
+       "antwort": "y = 0,5x²",
+       "c": "1+(-1<0.5)",
+       "beschreibung": "Kann es sein, dass du die Zahl mit dem Vorzeichen verglichen hast? Es zählt der Betrag von a: Probiere x = 1 aus.",
+       "fehlfall": "groessere_zahl",
+       "index": 1
+      }
+     ]
+    },
+    {
+     "platz": 51,
+     "frage": "Die gezeichnete Parabel hat die Form y = a · x². Lies einen Punkt mit ganzen Koordinaten ab und bestimme a. Gib a als Bruch an.",
+     "fehlbilder": [
+      {
+       "antwort": 2,
+       "c": "1/0.5",
+       "beschreibung": "Kann es sein, dass du x : y statt y : x² gerechnet hast? Der Zähler ist der y-Wert.",
+       "fehlfall": "kehrwert",
+       "luecke": 1
+      },
+      {
+       "antwort": 1,
+       "c": "1",
+       "beschreibung": "Kann es sein, dass du y durch x geteilt hast? Geteilt wird durch x².",
+       "fehlfall": "y_durch_x",
+       "luecke": 2
+      }
+     ]
+    },
+    {
+     "platz": 52,
+     "frage": "Welche Parabel ist enger: y = 1,5x² oder y = 2x²?",
+     "fehlbilder": [
+      {
+       "antwort": "y = 1,5x²",
+       "c": "1+(1.5>2)",
+       "beschreibung": "Kann es sein, dass du die kleinere Zahl für die engere Parabel gehalten hast? Probiere x = 1 aus: Bei welcher Parabel ist y größer?",
+       "fehlfall": "kleinere_zahl",
+       "index": 2
+      }
+     ]
+    },
+    {
+     "platz": 348,
+     "frage": "Ein Brückenbogen hat die Form y = a · x² mit dem Scheitel oben im Ursprung. Er ist 20 m breit und 5 m hoch. Berechne a.",
+     "fehlbilder": [
+      {
+       "antwort": 0.05,
+       "c": "5/100",
+       "beschreibung": "Prüfe das Vorzeichen: Der Bogen öffnet sich nach unten, der Scheitel liegt oben.",
+       "fehlfall": "vorzeichen"
+      },
+      {
+       "antwort": -0.0125,
+       "c": "-5/400",
+       "beschreibung": "Kann es sein, dass du die ganze Breite als x genommen hast? Vom Scheitel bis zum Rand ist es nur die halbe Breite.",
+       "fehlfall": "breite_ganz"
+      },
+      {
+       "antwort": -0.5,
+       "c": "-5/10",
+       "beschreibung": "Kann es sein, dass du durch x statt durch x² geteilt hast?",
+       "fehlfall": "ohne_quadrat"
+      }
+     ]
+    },
+    {
+     "platz": 349,
+     "frage": "Die Parabel y = a · x² geht durch P(2 | 3). Welchen y-Wert hat sie an der Stelle x = −4?",
+     "fehlbilder": [
+      {
+       "antwort": 24,
+       "c": "(3/2)*16",
+       "beschreibung": "Kann es sein, dass du a = y : x gerechnet hast? Bei y = a · x² wird durch x² geteilt.",
+       "fehlfall": "ohne_quadrat"
+      },
+      {
+       "antwort": -12,
+       "c": "0.75*(-16)",
+       "beschreibung": "Prüfe das Vorzeichen: (−4)² ist das Quadrat von −4 und damit nicht negativ.",
+       "fehlfall": "minus_quadrat"
+      },
+      {
+       "antwort": -3,
+       "c": "0.75*(-4)",
+       "beschreibung": "Kann es sein, dass du x nicht quadriert hast? In y = a · x² wird x erst zum Quadrat genommen.",
+       "fehlfall": "nicht_quadriert"
+      }
+     ]
+    },
+    {
+     "platz": 373,
+     "frage": "Jemand sagt: „y = 0,5x² ist enger als die Normalparabel, weil 0,5 kleiner als 1 ist.“ Was stimmt?",
+     "fehlbilder": [
+      {
+       "antwort": "Richtig.",
+       "c": "0.5<1",
+       "beschreibung": "Prüfe: Berechne y für x = 2 bei der Normalparabel und bei y = 0,5x². Welcher Wert ist größer?",
+       "fehlfall": "kleine_zahl_eng",
+       "index": 1
+      },
+      {
+       "antwort": "Falsch: Sie ist nach unten geöffnet.",
+       "c": "1+(0.5<1)",
+       "beschreibung": "Prüfe: Ob die Parabel nach oben oder unten geöffnet ist, sagt das Vorzeichen von a, nicht ob a kleiner als 1 ist.",
+       "fehlfall": "unter_1_negativ",
+       "index": 3
+      }
+     ]
+    },
+    {
+     "platz": 374,
+     "frage": "Für welche a ist y = a · x² nach unten geöffnet und weiter als die Normalparabel?",
+     "fehlbilder": [
+      {
+       "antwort": "für 0 < a < 1",
+       "c": "0",
+       "beschreibung": "Kann es sein, dass du nur an „weiter“ gedacht hast? Nach unten geöffnet heißt: a ist negativ.",
+       "fehlfall": "vorzeichen_ignoriert",
+       "index": 0
+      },
+      {
+       "antwort": "für a < −1",
+       "c": "3",
+       "beschreibung": "Kann es sein, dass du „weiter“ mit „enger“ verwechselt hast? Weiter heißt: der Betrag von a ist kleiner als 1.",
+       "fehlfall": "streckung_vertauscht",
+       "index": 1
+      }
+     ]
+    },
+    {
+     "platz": 375,
+     "frage": "Eine Satellitenschüssel hat im Querschnitt die Form y = a · x² (in cm, tiefster Punkt im Ursprung). Sie ist 60 cm breit und 9 cm tief. Berechne a.",
+     "fehlbilder": [
+      {
+       "antwort": 0.0025,
+       "c": "9/3600",
+       "beschreibung": "Kann es sein, dass du die ganze Breite als x genommen hast? Vom tiefsten Punkt bis zum Rand ist es nur die halbe Breite.",
+       "fehlfall": "breite_ganz"
+      },
+      {
+       "antwort": 0.3,
+       "c": "9/30",
+       "beschreibung": "Kann es sein, dass du durch x statt durch x² geteilt hast?",
+       "fehlfall": "ohne_quadrat"
+      }
+     ]
+    },
+    {
+     "platz": 376,
+     "frage": "Die Parabel y = 2x² und die Gerade y = 8 schneiden sich zweimal. Wie weit liegen die Schnittpunkte auseinander?",
+     "fehlbilder": [
+      {
+       "antwort": 2,
+       "c": "2",
+       "beschreibung": "Kann es sein, dass du nur einen der beiden Schnittpunkte betrachtet hast? Die Parabel ist symmetrisch, gefragt ist der Abstand beider.",
+       "fehlfall": "ein_punkt"
+      },
+      {
+       "antwort": 8,
+       "c": "2*(8/2)",
+       "beschreibung": "Kann es sein, dass du die Wurzel nicht gezogen hast? Gesucht ist die Zahl, die mit sich selbst malgenommen den Wert von x² ergibt.",
+       "fehlfall": "ohne_wurzel"
+      }
+     ]
+    },
+    {
+     "platz": 377,
+     "frage": "Die Parabel y = a · x² geht durch Q(−1 | 0,5). Welchen y-Wert hat sie bei x = 3?",
+     "fehlbilder": [
+      {
+       "antwort": -4.5,
+       "c": "(0.5/-1)*9",
+       "beschreibung": "Kann es sein, dass du a = y : x gerechnet hast? Bei y = a · x² wird durch x² geteilt.",
+       "fehlfall": "ohne_quadrat"
+      },
+      {
+       "antwort": 1.5,
+       "c": "0.5*3",
+       "beschreibung": "Kann es sein, dass du x nicht quadriert hast? In y = a · x² wird x erst zum Quadrat genommen.",
+       "fehlfall": "nicht_quadriert"
+      },
+      {
+       "antwort": 9.5,
+       "c": "0.5+9",
+       "beschreibung": "Kann es sein, dass du a und x² addiert hast? Die beiden Zahlen werden malgenommen.",
+       "fehlfall": "plus"
+      }
+     ]
+    },
+    {
+     "platz": 378,
+     "frage": "Die Parabel y = a · x² geht durch P(4 | −8). a) Gib a als Bruch an (Zähler über Nenner, Vorzeichen in den Zähler). b) Ist sie nach oben (1) oder nach unten (2) geöffnet? c) Welchen y-Wert hat sie bei x = −2?",
+     "fehlbilder": [
+      {
+       "antwort": -2,
+       "c": "-8/4",
+       "beschreibung": "Kann es sein, dass du −8 durch 4 geteilt hast? Geteilt wird durch x², also durch 4 · 4.",
+       "fehlfall": "ohne_quadrat",
+       "luecke": 1
+      },
+      {
+       "antwort": 1,
+       "c": "1",
+       "beschreibung": "Prüfe das Vorzeichen von a: Der Punkt liegt unterhalb der x-Achse.",
+       "fehlfall": "vorzeichen_verloren",
+       "luecke": 1
+      },
+      {
+       "antwort": 4,
+       "c": "4",
+       "beschreibung": "Kann es sein, dass du den Nenner mit x statt mit x² gebildet hast?",
+       "fehlfall": "nenner_x",
+       "luecke": 2
+      },
+      {
+       "antwort": 1,
+       "c": "1",
+       "beschreibung": "Prüfe, ob a positiv oder negativ ist: Das Vorzeichen von a entscheidet über die Öffnungsrichtung.",
+       "fehlfall": "oben",
+       "luecke": 3
+      },
+      {
+       "antwort": 2,
+       "c": "2",
+       "beschreibung": "Prüfe das Vorzeichen: a ist negativ, also ist auch der y-Wert negativ.",
+       "fehlfall": "vorzeichen_verloren_c",
+       "luecke": 4
+      },
+      {
+       "antwort": 1,
+       "c": "(-1/2)*(-2)",
+       "beschreibung": "Kann es sein, dass du x nicht quadriert hast? In y = a · x² wird x erst zum Quadrat genommen.",
+       "fehlfall": "nicht_quadriert",
+       "luecke": 4
+      }
+     ]
+    }
+   ],
+   "ohne_fehlbild": [
+    45
+   ]
+  }
+ }
+}

@@ -1,0 +1,17 @@
+-- Ketten-Probe H3-T2ER (nur mit psql, aus diesem Ordner: psql -X -f h3_luecken_t2er_kette_probe.psql): die fünf EINSPIEL-Dateien nacheinander in EINER Transaktion, am Ende ROLLBACK.
+-- Nichts davon bleibt bestehen. Ein Fehler in einer Stufe beendet psql (ON_ERROR_STOP), die offene Transaktion wird beim Beenden zurückgerollt.
+-- In der Kette überspringen die Pakete die Schreibprüfung per xmin (alle Stufen teilen sich eine Transaktions-ID); Fingerabdrücke, Zustandsketten und Endkontrollen laufen weiter.
+-- Ersetzt NICHT die Einzel-Proben: Ablauf im Betrieb: Probe A, Einspielen A, Probe B, Einspielen B, Probe C, Einspielen C, Probe RF, Einspielen RF, Probe ETAPPE, Einspielen ETAPPE.
+\set ON_ERROR_STOP on
+begin;
+\ir h3_luecken_t2er_auf_a_einspielen.sql
+\ir h3_luecken_t2er_auf_b_einspielen.sql
+\ir h3_luecken_t2er_auf_c_einspielen.sql
+\ir h3_luecken_t2er_rf_einspielen.sql
+\ir h3_luecken_t2er_etappe_einspielen.sql
+do $k$ begin
+  if (select count(*) from schule.aufgabe where einheit_id = 67 and variante_gruppe = 'einheitsrate' and freigegeben) <> 37 then raise exception 'KETTEN-PROBE FEHLER: nicht alle 37 Aufgaben sichtbar'; end if;
+  raise notice 'KETTEN-PROBE: alle fünf Stufen laufen in einer Transaktion durch (Zustand 4)';
+end $k$;
+rollback;
+\echo KETTEN-PROBE bestanden: alles zurückgerollt

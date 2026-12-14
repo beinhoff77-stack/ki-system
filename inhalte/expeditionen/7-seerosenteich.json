@@ -124,7 +124,7 @@
    "o": {
     "index": 0
    },
-   "w": "Gegeben: 8 · 2^n, Ziel mehr als 1 000. Gesucht: kleinstes n. Ansatz: Wochen der Reihe nach einsetzen. Rechnung: n = 6: 8 · 64 = 512; n = 7: 8 · 128 = 1024. Antwort: Nach 7 Wochen (1 024 > 1 000). Falsch: „125 Wochen“ rechnet 1 000 : 8 und behandelt das Wachstum, als käme 2^n nicht vor; „63 Wochen“ liest 2^n als 2 · n (n = 62,5), aber 2^n heißt n-mal die 2 malnehmen.",
+   "w": "Gegeben: 8 · 2^n, Ziel mehr als 1 000. Gesucht: kleinstes n. Ansatz: Wochen der Reihe nach einsetzen. Rechnung: für n = 6 gilt 8 · 64 = 512; für n = 7 gilt 8 · 128 = 1024. Antwort: Nach 7 Wochen (1 024 > 1 000). Falsch: „125 Wochen“ rechnet 1 000 : 8 und behandelt das Wachstum, als käme 2^n nicht vor; „63 Wochen“ liest 2^n als 2 · n (n = 62,5), aber 2^n heißt n-mal die 2 malnehmen.",
    "h": "Setze n = 5, 6, 7 … in 8 · 2^n ein, bis du über 1 000 kommst.",
    "bezug": {
     "thema_schluessel": "terme.potenzgesetze_natuerlich",

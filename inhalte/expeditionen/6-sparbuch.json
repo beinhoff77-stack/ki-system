@@ -36,7 +36,7 @@
     "einheit": "€"
    },
    "c": "340 - 340 * 15 / 100",
-   "w": "Gegeben: Preis 340 €, Rabatt 15 %. Gesucht: neuer Preis. Ansatz: Rabatt ausrechnen und abziehen. Rechnung: 15 % von 340 € = 340 : 100 · 15 = 51 €; 340 − 51 = 289. Antwort: Das Tablet kostet 289 €.",
+   "w": "Gegeben: Preis 340 €, Rabatt 15 %. Gesucht: neuer Preis. Ansatz: Rabatt ausrechnen und abziehen. Rechnung: 15 % von 340 € sind 340 : 100 · 15 = 51 €; 340 − 51 = 289. Antwort: Das Tablet kostet 289 €.",
    "h": "Berechne erst, wie viel Euro 15 % von 340 € sind, und ziehe diesen Betrag vom Preis ab.",
    "bezug": {
     "thema_schluessel": "bruch.prozent",

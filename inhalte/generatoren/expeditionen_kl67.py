@@ -93,7 +93,7 @@ schreibe(6, '6-rezept', 'Rezept für die Klassenfeier',
  'Für die Klassenfeier backt ihr einen großen Blechkuchen und kocht Kartoffelsalat. Das Rezept ist für 4 Personen geschrieben, ihr seid aber 18. '
  'Du rechnest die Mengen um und prüfst, ob das Geld der Klassenkasse reicht.', [BG, BM, DM, DS], [
  luecken('a', 'Für 4 Personen braucht der Kartoffelsalat 7/2 kg Kartoffeln. Schreibe 7/2 als gemischte Zahl.', '□ □/□', 'Trage ganze Zahl, Zähler und Nenner ein, in dieser Reihenfolge', [3, 1, 2], ['3', '1', '2'],
-      '7/2 heißt 7 : 2 = 3 Rest 1. Die ganze Zahl ist 3, der Rest 1 wird zum Zähler, der Nenner bleibt 2. Antwort: 7/2 = 3 1/2. Probe: 3 · 2 + 1 = 7, also 7/2.',
+      '7/2 heißt: 7 geteilt durch 2 ergibt 3 Rest 1. Die ganze Zahl ist 3, der Rest 1 wird zum Zähler, der Nenner bleibt 2. Antwort: 7/2 = 3 1/2. Probe: 3 · 2 + 1 = 7, also 7/2.',
       'Wie oft passt 2 ganz in 7, und was bleibt übrig?', BG),
  zahl('b', 'Der Kuchen braucht für 4 Personen 2/3 kg Zucker. Für 18 Personen wird die Menge mit 18/4 = 9/2 malgenommen. Wie viel Zucker braucht ihr in kg?', 3, '2 / 3 * 9 / 2',
       'Gegeben: 2/3 kg für 4 Personen, Faktor 9/2. Gesucht: Menge für 18 Personen. Ansatz: Bruch mal Bruch, Zähler mal Zähler, Nenner mal Nenner (vorher kürzen). '
@@ -196,7 +196,7 @@ schreibe(6, '6-sparbuch', 'Sparbuch und Sonderangebot',
  'Du möchtest ein Tablet kaufen, das 340 € kostet. Im Laden gibt es gerade ein Sonderangebot, und deine Bank bietet ein Sparbuch an. '
  'Du rechnest nach, was sich besser lohnt.', [RA, JZ, ZS, RU], [
  zahl('a', 'Das Tablet kostet 340 €. Im Sonderangebot gibt es 15 % Rabatt. Wie viel kostet das Tablet im Sonderangebot?', 289, '340 - 340 * 15 / 100',
-      'Gegeben: Preis 340 €, Rabatt 15 %. Gesucht: neuer Preis. Ansatz: Rabatt ausrechnen und abziehen. Rechnung: 15 % von 340 € = 340 : 100 · 15 = 51 €; 340 − 51 = 289. Antwort: Das Tablet kostet 289 €.',
+      'Gegeben: Preis 340 €, Rabatt 15 %. Gesucht: neuer Preis. Ansatz: Rabatt ausrechnen und abziehen. Rechnung: 15 % von 340 € sind 340 : 100 · 15 = 51 €; 340 − 51 = 289. Antwort: Das Tablet kostet 289 €.',
       'Berechne erst, wie viel Euro 15 % von 340 € sind, und ziehe diesen Betrag vom Preis ab.', RA, einheit='€'),
  zahl('b', 'Alternativ legst du die 340 € auf ein Sparbuch mit 2,5 % Zinsen im Jahr. Wie viel Zinsen bekommst du nach einem Jahr?', 8.5, '340 * 2.5 / 100',
       'Gegeben: Kapital 340 €, Zinssatz 2,5 %. Gesucht: Jahreszinsen. Ansatz: Zinsen = Kapital : 100 · Zinssatz. Rechnung: 340 : 100 = 3,40; 3,40 · 2,5 = 8,50. Antwort: Du bekommst 8,50 € Zinsen.',
@@ -257,7 +257,7 @@ schreibe(7, '7-seerosenteich', 'Seerosenteich',
       'Klammere 2^n aus oder denke an 3a + 5a. Was ist 2^4?', ZF),
  auswahl('e', 'Beide Teiche zusammen haben nach n Wochen 8 · 2^n Seerosen (Teil d). Nach wie vielen Wochen sind es zum ersten Mal mehr als 1 000?',
       '7 Wochen: 8 · 2^7 = 8 · 128 = 1 024', ['125 Wochen: 1 000 : 8 = 125', '63 Wochen: 8 · 2n = 1 000 ergibt n = 62,5'],
-      'Gegeben: 8 · 2^n, Ziel mehr als 1 000. Gesucht: kleinstes n. Ansatz: Wochen der Reihe nach einsetzen. Rechnung: n = 6: 8 · 64 = 512; n = 7: 8 · 128 = 1024. Antwort: Nach 7 Wochen (1 024 > 1 000). '
+      'Gegeben: 8 · 2^n, Ziel mehr als 1 000. Gesucht: kleinstes n. Ansatz: Wochen der Reihe nach einsetzen. Rechnung: für n = 6 gilt 8 · 64 = 512; für n = 7 gilt 8 · 128 = 1024. Antwort: Nach 7 Wochen (1 024 > 1 000). '
       'Falsch: „125 Wochen“ rechnet 1 000 : 8 und behandelt das Wachstum, als käme 2^n nicht vor; „63 Wochen“ liest 2^n als 2 · n (n = 62,5), aber 2^n heißt n-mal die 2 malnehmen.',
       'Setze n = 5, 6, 7 … in 8 · 2^n ein, bis du über 1 000 kommst.', PA, pos=0)])
 

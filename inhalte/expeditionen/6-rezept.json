@@ -45,7 +45,7 @@
     "1",
     "2"
    ],
-   "w": "7/2 heißt 7 : 2 = 3 Rest 1. Die ganze Zahl ist 3, der Rest 1 wird zum Zähler, der Nenner bleibt 2. Antwort: 7/2 = 3 1/2. Probe: 3 · 2 + 1 = 7, also 7/2.",
+   "w": "7/2 heißt: 7 geteilt durch 2 ergibt 3 Rest 1. Die ganze Zahl ist 3, der Rest 1 wird zum Zähler, der Nenner bleibt 2. Antwort: 7/2 = 3 1/2. Probe: 3 · 2 + 1 = 7, also 7/2.",
    "h": "Wie oft passt 2 ganz in 7, und was bleibt übrig?",
    "bezug": {
     "thema_schluessel": "bruch.brueche",

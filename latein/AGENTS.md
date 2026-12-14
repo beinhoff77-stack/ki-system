@@ -8,7 +8,7 @@ Eigene temporäre Dateien, überholte reproduzierbare Zwischenstände und nachwe
 
 ## Kommunikation
 Fragen direkt beantworten. Stand kurz nach Ergebnis, Hindernis und Empfehlung. Neue Ideen in einer Zeile: **Jetzt / Später / Weglassen · grobe Arbeitszeit · entscheidender Grund**. Bei echter Alternative knapp vergleichen. Unsicherheit oder externe Wartezeit nennen, wenn wesentlich. Keine künstlichen Einwände. Ideen sind keine Aufträge.
-Prüfstufen siehe Abschnitt Qualitätskontrolle. Nach fünf größeren Paketen Aufwand, Nacharbeit und Eingriffe auswerten. Kleine Verbesserungen selbst übernehmen.
+Prüfstufen siehe Abschnitt Qualitätskontrolle. Siehe Selbstoptimierung.
 
 ## Weitere Vorgaben
 - Deutsch, kurz, handytauglich. Fakten, Annahmen, Meinung getrennt. Beweise zuerst.
@@ -38,3 +38,6 @@ Nach Eintrittswahrscheinlichkeit, Schaden und Reichweite einstufen. Aufwand der 
 - Gering — Kosmetik und seltene harmlose Ausnahmen. Eigenkontrolle, bei Bedarf bündeln.
 
 Für kritische und wichtige Änderungen im Regelfall eine unabhängige Prüfrunde mit Claude. Vorbereitende Tests und Blindlösen bleiben bestehen. Nach Korrekturen die konkreten Befunde und betroffenen Abhängigkeiten nachtesten. Eine weitere unabhängige Runde nur mit benanntem Zusatznutzen. Bei offenen kritischen Fehlern bleibt der betroffene Teil gesperrt. Bestätigte Fehler möglichst als automatische Dauertests sichern. Werkstattpflichten bleiben bestehen.
+
+## Selbstoptimierung
+Erkannte Fehler sofort nach Risiko behandeln. Nach jeweils fünf größeren Arbeitspaketen die Kennzahlen aus rollen/LIESMICH.md auswerten, zusätzlich Erreichbarkeit bei Zwischenfragen und Nutzen der Prüfrunden bewerten. Fehlende Messwerte offenlassen. Bei Meilensteinen die Arbeitsweise insgesamt prüfen, einschließlich neuer Modelle, Werkzeuge und fertiger Software. Nutzen, Umstellungsaufwand und Risiken mit der bisherigen Lösung vergleichen. Kleine operative Verbesserungen eigenständig umsetzen und Erkenntnisse in ERFAHRUNGEN.md festhalten. Grundlegende Änderungen mit Sebastian abstimmen. Keine automatische Zeitplanung allein aufgrund dieser Regel.

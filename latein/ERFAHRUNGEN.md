@@ -7,3 +7,10 @@
 - Stichwort-Einstufungen von Helfern sind grob; vor teuren Läufen sichten lassen.
 - Sebastian wird ungeduldig, wenn der Projektleiter wartet, obwohl unabhängige Arbeit offen ist, und wenn er lange Texte lesen soll.
 - 1848 · Korrektes Latein garantiert keine faire Eingabeprüfung. Auch ganze Sätze und plausible Eingabevarianten testen. Kurze Bedienprobe und Nachweis dauerhaften Lernens unterscheiden.
+
+## Parallelversuch · 14.12.2026 · ac61871
+Zwei Helfer bearbeiteten getrennte Eingabetests. Eine Zwischenfrage wurde vor Eingang der Ergebnisse beantwortet. Keine Messung einer garantierten Antwortzeit und kein Nachweis für unbeaufsichtigten Nachtbetrieb.
+- Q1 · In der Simulation erkannten Zielwort oder vollständiger Mustersatz 18/18 statt 6/18 richtige Antworten. Beide Verfahren lehnten 18/18 falsche ab. Keine bloße Teilwortsuche.
+- Q2 · 6/11 plausible Eingaben erkannt. Zwei Auswahltasten vermeiden unklare Mengenangaben.
+- Q3 · Randzeichen tolerieren ergab 6/6 statt 2/6 positive Treffer, fünf Negativfälle abgelehnt.
+Helferangaben aus Logiktests im Speicher, keine Browserprüfung oder Änderung der Probe. Keine Hochrechnung auf Kinderantworten.

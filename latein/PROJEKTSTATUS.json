@@ -91,7 +91,7 @@
     {
       "id": "Organisation",
       "status": "in Arbeit",
-      "aufgabe": "Punkte 1–5 beschlossen. Punkt 6 Automatisierung und Nachtbetrieb besprechen."
+      "aufgabe": "Punkte 1–5 und 7 beschlossen. Punkt 6: Zwei parallele Helfer und Zwischenfrage erprobt. Eigenständiger Nachtlauf ungetestet, keine Automatisierung aktiv für diesen Versuch."
     },
     {
       "id": "Ansicht",
@@ -111,6 +111,17 @@
       "status": "abgeschlossen",
       "aufgabe": "Zweitagesprobe und unabhängige fachliche Prüfung der Karten. Kinderlauf separat unter 9.",
       "beleg": "Werkstatt 1848"
+    },
+    {
+      "id": "Nachtleitung",
+      "status": "Idee",
+      "ideenstatus": "empfohlen",
+      "aufgabe": "Separaten zeitgesteuerten Arbeitsauftrag tagsüber lesend erproben",
+      "nutzen": "Planungschat bleibt für Gespräche verfügbar",
+      "prioritaet": "hoch",
+      "aufwand": "Grob 15–30 Minuten für den ersten Test bei verfügbarem Projektzugriff",
+      "empfehlung": "Vor einem Nachtlauf testen",
+      "grund": "Projektliste war nicht abrufbar. Zugriff auf Werkstatt und GitHub sowie Helferstart im separaten Lauf ungeprüft."
     }
   ],
   "entscheidungen_offen": [

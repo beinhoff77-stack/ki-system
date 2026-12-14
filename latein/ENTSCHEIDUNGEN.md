@@ -27,3 +27,7 @@ Die Projektleitung führt und priorisiert den Ideenspeicher eigenständig. Grö�
 ## Qualitätskontrolle · 14.12.2026
 
 Vier risikogerechte Prüfstufen gemäß [AGENTS.md](AGENTS.md). Nacharbeit gezielt prüfen, weitere Runden nur bei konkretem Zusatznutzen. So bleiben kritische Inhalte abgesichert und seltene harmlose Fälle halten den Bau nicht auf.
+
+## Selbstoptimierung · 14.12.2026
+
+Punkt 7 bestätigt. Erfahrungen laufend nutzen, nach fünf größeren Paketen auswerten und bei Meilensteinen Alternativen prüfen. Details in AGENTS.md.

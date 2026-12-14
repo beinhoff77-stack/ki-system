@@ -14067,3 +14067,76 @@ test('UEB-ARTEN Mindestzahl: unter 10 Aufgaben nie rot (4 mit 25 %, 9 mit 33 %),
   assert.deepEqual(z, [['Etappenfragen', '4', '25 %', false], ['Bonuskarten', '9', '33 %', false], ['Wiederholung A', '10', '30 %', true], ['Wiederholung B', '41', '29 %', true], ['Tests', '9', '0 %', false], ['Gesamt', '73', '26 %', true]]);
   await page.close();
 });
+
+// ---------- Nachweise K7a vor Stationen und Freigabe (14.12.2026; Plan inhalte/plan/expeditionen-k7a-paket.md) ----------
+// Die Datenbankkarte ist kontounabhängig (reise_karte filtert nach Konto weder Stationen noch Expeditionsstatus; Nachweis: tools/tests/expedition_k7a_nachweis_test.py).
+// Hier also: die ECHTE Stationsliste (LERN_EX_STATIONEN, 24 Stationen mit den Werten aus lernen.js, als Karten-Antwort der Datenbank mit den Stationszeilen) und je Konto
+// (normales Konto = Kind 1, Testkonto = Kind 3) der Stand, den die Datenbank im jeweiligen Zustand liefert (Werte wie im Nachbau-Test). Erfundene Kinderdaten.
+const k7aNachweisStationen = () => { const s = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'); const a = s.indexOf('const LERN_EX_STATIONEN = ['); const b = s.indexOf('// </EX-STATIONEN>');
+  return s.slice(a, b).split('\n').filter((l) => l.trim().startsWith('{')).map((l) => JSON.parse(l.trim().replace(/,$/, ''))).map((x) => ({ name: x.station, betreiber: x.betreiber, breite: x.breite, laenge: x.laenge, expeditionen: [x.schluessel] })); };
+const k7aNachweisKarte = async (t, kid, opt, gestaltung = 'tag') => {
+  const ex = exServer(opt); const srv = rkServer({ basis: ex.anpassen }); srv.daten.antarktis.stationen = k7aNachweisStationen();
+  const { page } = await setup(t, { gestaltung, anpassen: srv.anpassen }); await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto(origin + '/#/reise/' + kid); await page.locator('.rk .rk-pin').first().waitFor();
+  await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).dispatchEvent('click');
+  await page.waitForFunction(() => document.querySelectorAll('.rk-station').length > 0, null, { timeout: 8000 });
+  return { page, ex };
+};
+test('Nachweis A3: Zustand C (Entwürfe + Stationszeilen) – normales Konto: 21 Plätze, 21 Nadeln, keine zusätzlichen; Testkonto mit Antarktis-Karte: 24 Plätze, 24 Nadeln, drei wartende Entwürfe als „bald“ ohne Titel', async (t) => {
+  const bald = ['7-spielplatz', '7-preisentwicklung', '7-pflasterplatz'];
+  for (const [konto, kid, opt, plaetze, nadeln, nBald] of [
+    ['normales Konto', 1, { frei: false, gesamt: 21, staffel: { abstand_lerntage: 15, wartend: [], bald_lerntage: null } }, 21, 21, 0],
+    ['Testkonto', 3, { frei: false, gesamt: 24, staffel: { abstand_lerntage: 15, wartend: bald, bald_lerntage: 1 } }, 24, 24, 3]]) {
+    for (const gestaltung of ['tag', 'nacht']) {
+      const { page } = await k7aNachweisKarte(t, kid, opt, gestaltung);
+      const n = await page.locator('.rk-station').count();
+      assert.equal(n, nadeln, `${konto}: Nadeln`);
+      const titel = await page.locator('.rk-station').evaluateAll((els) => els.map((e) => e.parentElement.querySelector('title')?.textContent || ''));
+      assert.equal(titel.filter((x) => x === 'Kommt bald').length, nBald, `${konto}: Nadeln „Kommt bald“`);
+      const alle = titel.join('|') + '|' + await page.locator('.rk').innerText();
+      if (kid === 1) assert.doesNotMatch(alle, /Concordia|Kunlun|Dome Fuji/, 'normales Konto: nichts von den drei');
+      else assert.doesNotMatch(alle, /Concordia|Kunlun|Dome[- ]Fuji|Spielplatz|Preisentwicklung|Pflasterplatz/, 'Wartende ohne Namen und Titel');
+      assert.equal(await page.locator('.rk-station-frei').count(), 0, 'keine grüne Nadel');
+      assert.doesNotMatch(await page.locator('.rk').innerText(), /undefined|NaN/);
+      await page.screenshot({ path: path.join(root, `test-results/nachweis-a3-nadeln-${kid}-${gestaltung}-360.png`) });
+      await page.goto(origin + '/#/stationen/' + kid); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+      assert.equal(await page.locator('.lr-ex-platz').count(), plaetze, `${konto}: Plätze`);
+      assert.match(await page.locator('.lr-ex-samml-kopf').innerText(), new RegExp(`0 von ${plaetze} Stationen`));
+      assert.equal(await page.locator('.lr-ex-luecke.bald').count(), nBald, `${konto}: Plätze „bald“`);
+      if (nBald) { for (const nr of [22, 23, 24]) assert.equal(await page.locator(`.lr-ex-platz[aria-label="Station ${nr}: kommt bald"]`).count(), 1); }
+      assert.doesNotMatch(await page.locator('main').innerText(), /Concordia|Kunlun|Dome Fuji|Spielplatz|Preisentwicklung|Pflasterplatz/);
+    }
+  }
+});
+
+test('Nachweis B5: kombinierter Stand bis „geschafft“ – Zähler, Sammlung und Nadeln bei wartend, angeboten, begonnen, geschafft (normales Konto und Testkonto, hell/dunkel, 360)', async (t) => {
+  // je Zustand die Antwort der Datenbank (Nachbau-Test): wartend = Staffel hält die Expedition zurück (gesamt 24), danach Angebot, begonnen, geschafft (erledigt 601–603)
+  const faelle = [
+    ['wartend', { sieben: true, frei: false, gesamt: 24, staffel: { abstand_lerntage: 15, wartend: ['7-spielplatz'], bald_lerntage: 7 } }, { kopf: /0 von 24 Stationen/, platz22: /^Station 22: kommt bald$/, frei: 0, nadelnBald: 1, zahl: /0 von 24 Stationen/ }],
+    ['angeboten', { sieben: true, gesamt: 24, zustand: 'angeboten' }, { kopf: /0 von 24 Stationen · 1 freigeschaltet/, platz22: /^Station 22, Concordia: freigeschaltet$/, frei: 1, nadelnBald: 0, zahl: /1 Expedition freigeschaltet/ }],
+    ['begonnen', { sieben: true, gesamt: 24, zustand: 'begonnen' }, { kopf: /0 von 24 Stationen · 1 freigeschaltet/, platz22: /^Station 22, Concordia: begonnen, Teil 1 von 3$/, frei: 1, nadelnBald: 0, zahl: /1 Expedition freigeschaltet/ }],
+    ['geschafft', { sieben: true, gesamt: 24, erledigt: [601, 602, 603], geschafftFertig: 200 }, { kopf: /1 von 24 Stationen/, platz22: /^Station 22, Concordia: geschafft(, fehlerfrei)?$/, frei: 0, nadelnBald: 0, zahl: /1 von 24 Stationen/ }]];
+  for (const [konto, kid] of [['normales Konto', 1], ['Testkonto', 3]]) {
+    for (const [zustand, opt, erw] of faelle) {
+      for (const gestaltung of ['tag', 'nacht']) {
+        const { page } = await k7aNachweisKarte(t, kid, opt, gestaltung);
+        assert.equal(await page.locator('.rk-station').count(), 24, `${konto}/${zustand}: 24 Nadeln`);
+        assert.equal(await page.locator('.rk-station-frei').count(), erw.frei, `${konto}/${zustand}: grüne Nadeln`);
+        assert.equal(await page.locator('.rk-station-gesch').count(), zustand === 'geschafft' ? 1 : 0, `${konto}/${zustand}: Nadel geschafft`);
+        const titel = await page.locator('.rk-station').evaluateAll((els) => els.map((e) => e.parentElement.querySelector('title')?.textContent || ''));
+        assert.equal(titel.filter((x) => x === 'Kommt bald').length, erw.nadelnBald, `${konto}/${zustand}: Nadel „Kommt bald“`);
+        assert.match(await page.locator('.rk-kzahl').evaluateAll((els) => els.map((e) => e.textContent).join(' | ')), erw.zahl, `${konto}/${zustand}: Zähler auf der Karte`);
+        assert.doesNotMatch(await page.locator('.rk').innerText(), /undefined|NaN/);
+        await page.screenshot({ path: path.join(root, `test-results/nachweis-b5-${zustand}-${kid}-${gestaltung}-nadeln-360.png`) });
+        await page.goto(origin + '/#/stationen/' + kid); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+        assert.equal(await page.locator('.lr-ex-platz').count(), 24, `${konto}/${zustand}: 24 Plätze`);
+        assert.match(await page.locator('.lr-ex-samml-kopf').innerText(), erw.kopf, `${konto}/${zustand}: Zähler der Sammlung`);
+        const l22 = await page.locator('.lr-ex-platz[aria-label^="Station 22"]').getAttribute('aria-label'); assert.match(l22, erw.platz22, `${konto}/${zustand}: Platz 22`);
+        if (zustand === 'wartend') assert.doesNotMatch(await page.locator('main').innerText(), /Concordia|Spielplatz/, 'Wartende ohne Namen');
+        assert.deepEqual(await page.locator('.lr-ex-gruppe-kopf').allInnerTexts(), ['KLASSE 5 · 10 STATIONEN', 'KLASSE 7 · 3 STATIONEN', 'KLASSE 8 · 11 STATIONEN']);
+        assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.lr-ex-name')].filter((n) => n.scrollWidth > n.clientWidth + 1).map((n) => n.textContent)), [], 'nichts abgeschnitten');
+        await page.screenshot({ path: path.join(root, `test-results/nachweis-b5-${zustand}-${kid}-${gestaltung}-sammlung-360.png`), fullPage: true });
+      }
+    }
+  }
+});

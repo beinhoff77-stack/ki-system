@@ -1,7 +1,7 @@
 # Expeditionen Klasse 7, erste drei: Spielplatz-Umbau, Preisentwicklung, Pflasterplatz
 
 Zweig `helfer-expeditionen-k7a`. Inhalte: `inhalte/expeditionen/7-*.json` (Erzeuger `inhalte/generatoren/expedition_*.py`, gemeinsame Bausteine `_exp7.py`).
-Pakete: `tools/expedition_paket.py --pakete` schreibt 16 Dateien nach `tools/tests/aus/expedition_k7_*.sql`. Test: `python3 -I -B tools/tests/expedition_paket_test.py`.
+Pakete: `tools/expedition_paket.py --pakete` schreibt 20 Dateien (je Expedition 4, Stationen 4, Freigabe 4) nach `tools/tests/aus/expedition_k7_*.sql`. Tests: `python3 -I -B tools/tests/expedition_paket_test.py` (Zustand A: nur K7a) und `python3 -I -B tools/tests/expedition_k7a_gemeinsam_test.py` (Zustand C: Staffelung + K7a).
 Nachrechnen mit einem zweiten, unabhängigen Rechner: `python3 -I -B tools/tests/expedition_k7_nachrechnen.py` (Rückgabewert 1 bei Abweichung).
 
 ## Reihenfolge beim Einspielen (nur auf ausdrücklichen Satz des Nutzers; im Code erzwungen)
@@ -24,6 +24,52 @@ Abgeleitet aus dem Code (`lernen.js`, `reise_karte`, `expedition_stand`) und den
 | D: freigegeben (nach C) | Kinder mit erfüllten Voraussetzungen: Angebot mit "STATION ? VON 24", Sammlung 21 Plätze aber "von 24"; unschön, nichts bricht | alles vollständig: Station 22 bis 24, 24 Plätze, Klasse-7-Gruppe, Nadeln |
 | E: freigegeben ohne Stationszeilen (verhindert die Reihenfolge) | wie D ohne Nadel | wie D ohne Nadel |
 Empfehlung: neue App (mit Versions- und Cache-Erhöhung durch den Koordinator) vor Schritt 3 ausliefern; Schritte 1 und 2 sind für Kinder mit der alten App harmlos bis auf die grauen Nadeln in C.
+
+## Stand 14.12. nach der Staffelung (Bindungswerte neu gelesen)
+Die echte Datenbank hat die Staffelung (Zustand C) schon; dadurch änderte sich `expedition_zustand` (md5 `896b52f1480397fb59a60eded66f6b43`, vorher `9411b5b3b625d1e475...`). Die übrigen Bindungswerte blieben gleich.
+Neu gelesen mit `tools/expedition_real_lesen.sql` (ein SELECT; liefert nur Zählungen, Prüfsummen und Bezugs-Ids, keine Kinder- oder Lerndaten), neu erzeugt mit `--pakete`. Geändert haben sich nur die vier Freigabe-Pakete.
+Alle 20 Pakete unter 20 000 Byte:
+
+| Datei | Bytes | md5 |
+|---|---|---|
+| `expedition_k7_freigabe_einspielen.sql` | 10292 | `54113e26493c400327383353c1f22867` |
+| `expedition_k7_freigabe_probe.sql` | 10291 | `e7cd982dd8f1c5cf010e82382014fe31` |
+| `expedition_k7_freigabe_ruecknahme.sql` | 10847 | `710c6b1d9efd576e06b345ae6e2abc96` |
+| `expedition_k7_freigabe_ruecknahme_probe.sql` | 10846 | `fb2ac34d4ec7266cb1718027337f56ca` |
+| `expedition_k7_pflasterplatz_einspielen.sql` | 16008 | `3db033d43909139c725d84ac3359c82f` |
+| `expedition_k7_pflasterplatz_probe.sql` | 16007 | `f615415657408dd93d2928ab1b5597ed` |
+| `expedition_k7_pflasterplatz_ruecknahme.sql` | 9002 | `4070c505e0aa2dd6ac57e9180e8bdc96` |
+| `expedition_k7_pflasterplatz_ruecknahme_probe.sql` | 9001 | `4eaa33d67900173c1a2116224ddc9e91` |
+| `expedition_k7_preisentwicklung_einspielen.sql` | 16319 | `55cf2d603be6319ab5f3d68bb547e626` |
+| `expedition_k7_preisentwicklung_probe.sql` | 16318 | `5139ec15dd4586c341e800f63fac6506` |
+| `expedition_k7_preisentwicklung_ruecknahme.sql` | 9011 | `264674f0e50116eb180d3cb41f182f38` |
+| `expedition_k7_preisentwicklung_ruecknahme_probe.sql` | 9010 | `6902f9d742ac75a248046f0c49c2f311` |
+| `expedition_k7_spielplatz_einspielen.sql` | 16983 | `344cc4576140c2c9389cfb39e1253a4d` |
+| `expedition_k7_spielplatz_probe.sql` | 16982 | `54d62ea3af4d6c3cb8f41b4cbf1ada59` |
+| `expedition_k7_spielplatz_ruecknahme.sql` | 8999 | `2fbe2ab7975d9bfd5e7fc7944513e933` |
+| `expedition_k7_spielplatz_ruecknahme_probe.sql` | 8998 | `e5828a7d91c731cc44495d0a81504055` |
+| `expedition_k7_stationen_einspielen.sql` | 10896 | `08d75f7f79a6aafd03e7375d59fee381` |
+| `expedition_k7_stationen_probe.sql` | 10895 | `77a8d85ff96a6ba968deba58a13cda9f` |
+| `expedition_k7_stationen_ruecknahme.sql` | 10109 | `e7b2e63e3944aeffb4b5115a5036a21a` |
+| `expedition_k7_stationen_ruecknahme_probe.sql` | 10108 | `84eead42f2d86bcfdb9186e9296b42c4` |
+
+### Reihenfolge: zuerst die App, dann die Stationszeilen
+1. Neue App ausliefern (Version und Cache vergibt der Koordinator). 2. Entwürfe, 3. Stationen, 4. Freigabe. Grund: sobald die Freigabe durch ist, zählt die Datenbank für JEDES Kind "von 24" (alle sichtbaren Expeditionen),
+auch wenn nichts bereit ist; die alte App zeigt dazu nur 21 Plätze. Die neue App zeigt dann 24 Plätze (22 bis 24 gesperrt, mit den fehlenden Etappen).
+
+### Zwischenzustände im gemeinsamen Stand (Staffelung + K7a), im Nachbau getestet (`expedition_k7a_gemeinsam_test.py`)
+| Zustand | normales Konto | Testkonto |
+|---|---|---|
+| drei Entwürfe, Stationen | Zähler 21, nichts wartend, keine Liste | Zähler 24, drei WARTEND (nicht angeboten: die Staffelung gilt auch hier) |
+| nach der Freigabe, vor jedem Anstoß | Zähler 24 für alle; Kind mit bereiten Expeditionen: wartend (Reihenfolge: am längsten bereit, dann kleinere Nr.), angeboten 0, Anzeige "beim nächsten Lerntag" (bald_lerntage 1); Kind ohne bereite: wartend [] | wie Entwurf: drei wartend, 24 |
+| nach einem Anstoß (Landung oder erster Versuch des Lerntags) | genau eine Wartende wird angeboten, die übrigen warten, bald_lerntage = 15 | gleich |
+| nach 15 Lerntagen ohne Anstoß | die nächste wartet weiter; Anzeige "beim nächsten Lerntag" | gleich |
+| nächster Anstoß | holt nach (Nachholen eines ausgelassenen Anstoßes) | gleich |
+| abgeschlossen | geschafft k von 24 | geschafft 1 von 24 (getestet) |
+App (Playwright-Mock, `EX-App: K7a+Staffel (normales Konto|Testkonto)`): wartend -> Platz "bald" ohne Titel und ohne Stationsnamen (Beschriftung "Station N: kommt bald", Blatt "Kommt bald"), Nadel "Kommt bald";
+kein Angebot und alte Datenbank (21) -> 22 bis 24 nicht gelistet; kein Angebot und neue Datenbank (24) -> gesperrt; mit Angebot -> normale Station; Zähler "von 21/22/24" und Nadelzahl 1/2/4 je Zustand.
+Änderung in `lernExStationenFuer`: wartende Schlüssel zählen als bekannte Stationen (`|| lernExBaldListe(d).includes(s.schluessel)`).
+Rücknahme (getestet, umgekehrte Reihenfolge): Freigabe-Rücknahme bricht ab, sobald ein echtes Kind eine Angebotszeile hat (Zeitanker); ohne Angebote geht sie, danach Stationen, dann Entwürfe; Zähler wieder 21.
 
 ## Eingabewerte und Neuerzeugen
 Alle Werte, die an der echten Datenbank hängen, stehen in `tools/expedition_real.json` (nur gelesen mit dem SELECT `tools/expedition_real_lesen.sql`, den `python3 -I -B tools/expedition_paket.py --real-sql` schreibt).

@@ -200,13 +200,19 @@ def main():
         fs = pg.q("select count(*) || '|' || md5(coalesce(string_agg(md5(t::text), ',' order by t.id), '')) from schule.reise_station t where t.name <> all(array['Concordia-Station','Kunlun-Station','Dome-Fuji-Station'])")
         fse = pg.q("select count(*) || '|' || md5(coalesce(string_agg(md5(t::text), ',' order by t.expedition_id), '')) from schule.reise_station_expedition t")
         PAK.update(P.pakete(fremd_x=fx, fremd_a=fa, fremd_station=fs, fremd_se=fse))
+        # Dieser Test läuft im Zustand A (nur K7a, Funktionen der Migrationen). Die echte Datenbank hat seit der Staffelung (Zustand C) eine andere expedition_zustand;
+        # die ausgelieferten Freigabe-Pakete binden deren md5. Hier wird sie für den Zustand A durch den md5 des Nachbaus ersetzt; der gemeinsame Zustand C steht in expedition_k7a_gemeinsam_test.py.
+        zn = real['funktion']['schule.expedition_zustand(bigint, schule.expedition)']
+        za = pg.q("select md5(pg_get_functiondef('schule.expedition_zustand(bigint, schule.expedition)'::regprocedure))")
+        assert za == F.REAL_FUNKTION_MD5['expedition_zustand'] and za != zn
+        for n in PAK: PAK[n] = PAK[n].replace(zn, za)
         assert fx.split('|')[0] == '21' and fa.split('|')[0] == '90' and fs.split('|')[0] == '21' and fse.split('|')[0] == '21'
         # Zeilenzahlen des Nachbaus = echte Zeilenzahlen aus der Eingabedatei (die Hashes selbst kann der Nachbau nicht gleich haben: andere Zeitstempel/Texte der Bestandszeilen)
         assert [int(x.split('|')[0]) for x in (fx, fa, fs, fse)] == [P.REAL_FREMD_EXPEDITION[0], P.REAL_FREMD_AUFGABE[0], P.REAL_FREMD_STATION[0], P.REAL_FREMD_SE[0]]
         for n, t in PAK.items():
             real = out[n]
             assert t != real or n.startswith('expedition_k7_x') or n.startswith('expedition_k7_stationen')
-            assert t.replace(fx, '%d|%s' % P.REAL_FREMD_EXPEDITION, 1).replace(fa, '%d|%s' % P.REAL_FREMD_AUFGABE, 1).replace(fs, '%d|%s' % P.REAL_FREMD_STATION, 1).replace(fse, '%d|%s' % P.REAL_FREMD_SE, 1) == real, n
+            assert t.replace(za, zn).replace(fx, '%d|%s' % P.REAL_FREMD_EXPEDITION, 1).replace(fa, '%d|%s' % P.REAL_FREMD_AUFGABE, 1).replace(fs, '%d|%s' % P.REAL_FREMD_STATION, 1).replace(fse, '%d|%s' % P.REAL_FREMD_SE, 1) == real, n
         ok('Test-Pakete = ausgelieferte Pakete bis auf die vier Bindungswerte der übrigen Bestands-Zeilen (Expeditionen, Teile, Stationen, Zuordnungen; Nachbau hat andere Zeitstempel/Texte als die echten Zeilen); Zeilenzahlen gleich der Eingabedatei')
         s0 = zustand(pg)
         # 3. Probe ändert nichts, Einspielen = Soll, zweiter Lauf

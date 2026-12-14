@@ -733,7 +733,7 @@ const lernExStation = (x) => LERN_EX_STATIONEN.find((s) => s.schluessel === x?.s
 // oder der Server zählt schon alle Stationen (stationen_gesamt). So stimmt die App mit einer Datenbank OHNE und MIT den Klasse-7-Expeditionen.
 const LERN_EX_ALTBESTAND = 21;
 const lernExStationenFuer = (d) => { const da = new Set((d?.expeditionen || []).map((x) => x.schluessel)); const g = Number(d?.exStand?.stationen_gesamt) || 0;
-  return LERN_EX_STATIONEN.filter((s) => s.nr <= LERN_EX_ALTBESTAND || da.has(s.schluessel) || g >= LERN_EX_STATIONEN.length); };
+  return LERN_EX_STATIONEN.filter((s) => s.nr <= LERN_EX_ALTBESTAND || da.has(s.schluessel) || lernExBaldListe(d).includes(s.schluessel) || g >= LERN_EX_STATIONEN.length); }; // Wartende (Staffelung) zählen als bekannt: Platz „bald“, ohne Titel
 const lernExGesamt = (d) => Number(d?.exStand?.stationen_gesamt) || lernExStationenFuer(d).length;
 const lernExGeschafftZahl = (d) => (d?.exStand ? Number(d.exStand.stationen_geschafft) || 0 : (d?.expeditionen || []).filter((x) => x.zustand === 'geschafft').length);
 const lernExTeile = (x) => Number(x?.teile_gesamt) || (x?.teile || []).length || Number(lernExStation(x)?.teile) || 0;
@@ -1264,7 +1264,7 @@ async function viewStationen(arg) {
       : lernExBaldListe(d).includes(s.schluessel) ? el('span', { class: 'lr-ex-luecke bald' }, el('b', {}, String(s.nr)), el('small', {}, 'bald'))
       : el('span', { class: 'lr-ex-luecke' }, el('b', {}, String(s.nr)), el('small', { 'aria-hidden': 'true' }, '🔒'));
     const wort = { geschafft: 'geschafft' + (x?.fehlerfrei ? ', fehlerfrei' : ''), begonnen: `begonnen, Teil ${kz + 1} von ${n}`, angeboten: 'freigeschaltet', gesperrt: 'gesperrt' }[z];
-    return el('button', { type: 'button', class: 'lr-ex-platz lr-ex-' + z, 'aria-label': z === 'gesperrt' && lernExBaldListe(d).includes(s.schluessel) ? `Station ${s.nr}: kommt bald` : `Station ${s.nr}, ${s.kurz}: ${wort}`, onclick: () => tippen(s, x) }, inhalt, el('span', { class: 'lr-ex-name' }, s.kurz));
+    return el('button', { type: 'button', class: 'lr-ex-platz lr-ex-' + z, 'aria-label': z === 'gesperrt' && lernExBaldListe(d).includes(s.schluessel) ? `Station ${s.nr}: kommt bald` : `Station ${s.nr}, ${s.kurz}: ${wort}`, onclick: () => tippen(s, x) }, inhalt, el('span', { class: 'lr-ex-name' }, z === 'gesperrt' && lernExBaldListe(d).includes(s.schluessel) ? 'Bald' : s.kurz));   // Wartende: ohne Stationsnamen
   };
   const klassen = [...new Set(stationen.map((s) => s.klasse))].sort((a, b) => (a ?? 99) - (b ?? 99));
   lernErsetze(main, lernRahmen(kind, 'reisepass',
@@ -3519,7 +3519,8 @@ function lernReisekarte(d, karte, start) {
       for (const st of (karte.antarktis?.stationen || []).filter((q) => !verborgen.has(q.name))) { const x = (st.expeditionen || []).map((sc) => (d.expeditionen || []).find((e) => e.schluessel === sc)).find(Boolean);
         const zs = d.kontoFehler ? 'unbekannt' : x?.zustand === 'geschafft' ? 'gesch' : lernExOffen(x) ? 'frei' : 'zu'; const p = lernKarteProj(D.proj, st.laenge, st.breite); // App-10: unbekannt statt gesperrt
         const pin = gr(p, zs === 'frei' ? s('circle', { r: 9, class: 'rk-puls rk-puls-gruen' }) : null, s('circle', { r: 5.5, class: 'rk-station rk-station-' + zs }));
-        pin.append(s('title', {}, `${st.name}${zs === 'gesch' ? ' – geschafft' : zs === 'frei' ? ' – freigeschaltet' : zs === 'unbekannt' ? ' – Stand gerade nicht geladen' : ' – gesperrt'}`)); pin.classList.add('rk-klick');
+        const wartet = zs === 'zu' && (st.expeditionen || []).some((sc) => lernExBaldListe(d).includes(sc));
+        pin.append(s('title', {}, wartet ? 'Kommt bald' : `${st.name}${zs === 'gesch' ? ' – geschafft' : zs === 'frei' ? ' – freigeschaltet' : zs === 'unbekannt' ? ' – Stand gerade nicht geladen' : ' – gesperrt'}`)); pin.classList.add('rk-klick');
         pin.addEventListener('click', () => { if (!gezogen) route('stationen', String(kind.id)); }); ebenen.oben.append(pin); }
       // hier bist du
       if (dranStadt) ebenen.oben.append(gr(lernKarteProj(D.proj, dranStadt.laenge, dranStadt.breite), s('circle', { r: 10, class: 'rk-puls' }), s('circle', { r: 5, class: 'rk-hier' })));

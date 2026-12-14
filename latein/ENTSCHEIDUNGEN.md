@@ -19,3 +19,7 @@ Mehrere Helfer derselben Rolle sind ausdrücklich vorgesehen, um unabhängige Ar
 ## Projektübersicht · 14.12.2026
 
 Stand und Ideen zunächst direkt im Chat. Zurückgestellte Ideen bleiben sichtbar. Ein separates Cockpit bleibt eine spätere Option.
+
+## Ideenmanagement · 14.12.2026
+
+Die Projektleitung führt und priorisiert den Ideenspeicher eigenständig. Größere neue Funktionen brauchen Sebastians Entscheidung. Verfahren in [AGENTS.md](AGENTS.md).

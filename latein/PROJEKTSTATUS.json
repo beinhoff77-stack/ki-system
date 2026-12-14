@@ -91,7 +91,7 @@
     {
       "id": "Organisation",
       "status": "in Arbeit",
-      "aufgabe": "Punkte 1–3 beschlossen. Punkt 4 Ideenmanagement besprechen."
+      "aufgabe": "Punkte 1–4 beschlossen. Punkt 5 risikogerechte Qualitätskontrolle besprechen."
     },
     {
       "id": "Ansicht",
@@ -100,7 +100,11 @@
       "empfehlung": "Später",
       "grund": "Die Standansicht im Chat reicht vorerst.",
       "aufwand": "Grob 4–10 Stunden, vor technischer Prüfung",
-      "wiedervorlage": "Wenn mehrere Projekte parallel verfolgt werden oder die Chatansicht zu unübersichtlich wird."
+      "wiedervorlage": "Wenn mehrere Projekte parallel verfolgt werden oder die Chatansicht zu unübersichtlich wird.",
+      "ideenstatus": "zurückgestellt",
+      "nutzen": "Derzeit gering, bei mehreren Projekten höher",
+      "prioritaet": "niedrig",
+      "alternative": "Stand und Ideen im Chat"
     },
     {
       "id": "Pilot03",

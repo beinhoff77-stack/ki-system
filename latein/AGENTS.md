@@ -24,3 +24,7 @@ Prüfaufwand nach Wahrscheinlichkeit, Folgen und Reichweite. Systematische Fehlb
 
 ## Projektübersicht im Chat
 „Stand“ zeigt kompakt Datum und Ziel, Fortschritt je Bereich, Aufgabenanzahl nach Status, zuletzt erledigt, aktuell, nächste Schritte, Hindernisse, offene Entscheidungen und eine Empfehlung. Balken und Prozentwerte nur mit belastbarer Bezugsgröße. Im festen Ideenspeicher Gesamtzahl, wichtigste Ideen und sichtbare Rückstellungen mit Nutzen, Aufwand und Empfehlung. „Ideen“ zeigt die vollständige Liste einschließlich zurückgestellter und verworfener Ideen samt Grund. Bei Meilensteinen prüfen, ob Gründe für Rückstellungen noch gelten. PROJEKTSTATUS.json als einzige Liste nutzen. Beispiele nicht als echte Ideen eintragen.
+
+## Ideenmanagement
+Die Leitung erfasst, bewertet und priorisiert konkrete Ideen von Sebastian und eigene Vorschläge selbstständig in PROJEKTSTATUS.json. Ähnliche Ideen zusammenführen. Je Idee Nutzen, groben Zeitaufwand, Priorität, Empfehlung und kurzen Grund angeben. Eine bessere Alternative benennen, wenn es sie gibt. Bei Rückstellung Anlass für die nächste Prüfung festhalten. Bestehende Entscheidungen bei neuen Erkenntnissen prüfen.
+Das Feld ideenstatus bleibt am selben Eintrag über den gesamten Verlauf erhalten: neu, empfohlen, eingeplant, zurückgestellt, verworfen oder umgesetzt. In der Aufgabenübersicht nur einmal zählen. Im Ideenspeicher alle Einträge mit ideenstatus zeigen. Ideen sind keine Bauaufträge. Über größere neue Funktionen entscheidet Sebastian.

@@ -369,4 +369,7 @@ Reserve-Städte, die durch die Teilung frei wurden: Kuba: Trinidad, Camagüey, S
 | 8-schuelerzeitung | Zhongshan-Station | China | -69.3732 | 76.3719 |
 | 8-schulfest | Arctowski-Station | Polen | -62.1598 | -58.4733 |
 | 8-zelt | Scott Base | Neuseeland | -77.8494 | 166.7673 |
+| 7-spielplatz | Concordia-Station | Frankreich und Italien | -75.09978 | 123.332196 |
+| 7-preisentwicklung | Kunlun-Station | China | -80.417139 | 77.116111 |
+| 7-pflasterplatz | Dome-Fuji-Station | Japan | -77.316944 | 39.703333 |
 <!-- AUTO:ENDE -->

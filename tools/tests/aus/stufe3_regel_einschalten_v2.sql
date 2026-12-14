@@ -1,3 +1,4 @@
+-- ÜBERHOLT durch stufe3_regel_einschalten_v3.sql (feste Prüfung auf 380 Zeilen bricht nach der Etappe aufteilen ab: nichts geändert).
 -- STUFE3-REGEL EINSCHALTEN v2 – Schalter stufe3_nicht_schwer_an 0 -> 1 und Textkorrektur dieser EINEN Katalogzeile (Stand 12.12.2026). EINSPIELEN (v_probe := false). Der Probelauf ist dieselbe Datei mit v_probe := true.
 -- Erzeugt von tools/tests/stufe3_einschalten_v2.py. Ersetzt stufe3_regel_einschalten.sql (Bindung karte_buchen 28265ece... bricht seit EINST-WDH2). NUR NACH: App mit schwer_zaehlt live.
 -- Bindungen und Ablauf: inhalte/plan/stufe3-einschalten-v2.md. Kern: karte_buchen 090da56f..., einheit_lesen_intern dbd307dd... (Stelle genau einmal), Helfer, Tabelle 380 Zeilen, Auslöser regel_einst_revision, Katalogzeile wie live.

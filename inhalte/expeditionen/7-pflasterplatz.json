@@ -1,0 +1,130 @@
+{
+ "schluessel": "7-pflasterplatz",
+ "klasse": {
+  "gym_by": 7
+ },
+ "titel": "Pflasterplatz",
+ "autor": "Claude (Auftrag Expeditionen Klasse 7)",
+ "einleitung": "Im Park soll ein neuer Platz entstehen. Er hat die Form eines regelmäßigen Sechsecks und wird in sechs gleiche Dreiecke geteilt, die alle in der Mitte des Platzes zusammenstoßen. Du hilfst der Planerin bei den Winkeln, der Fläche und den Kosten.",
+ "voraussetzungen": [
+  {
+   "thema_schluessel": "geometrie.winkelsaetze",
+   "lernziel": "innenwinkelsumme"
+  },
+  {
+   "thema_schluessel": "geometrie.winkelsaetze",
+   "lernziel": "vieleck"
+  },
+  {
+   "thema_schluessel": "messen.flaechen_vielecke",
+   "lernziel": "zusammengesetzt"
+  },
+  {
+   "thema_schluessel": "bruch.prozent",
+   "lernziel": "rabatt_aufschlag"
+  }
+ ],
+ "teile": [
+  {
+   "k": "a",
+   "y": "zahl",
+   "f": {
+    "text": "Die sechs gleichen Dreiecke füllen den vollen Winkel in der Mitte aus. Jedes Dreieck hat dort einen Winkel von 60°. Die beiden anderen Winkel eines Dreiecks sind gleich groß. Wie groß ist einer dieser beiden Winkel?"
+   },
+   "o": {
+    "wert": 60,
+    "einheit": "°"
+   },
+   "c": "(180 - 60) / 2",
+   "w": "Gegeben: Mittenwinkel 60°, die beiden anderen Winkel sind gleich. Gesucht: einer dieser Winkel. Ansatz: Winkelsumme im Dreieck 180°. Rechnung: 180° − 60° = 120°; 120° : 2 = 60°. Antwort: Jeder der beiden Winkel ist 60° groß, das Dreieck ist gleichseitig.",
+   "h": "Die drei Winkel eines Dreiecks ergeben zusammen 180°.",
+   "bezug": {
+    "thema_schluessel": "geometrie.winkelsaetze",
+    "lernziel": "innenwinkelsumme"
+   }
+  },
+  {
+   "k": "b",
+   "y": "luecken",
+   "f": {
+    "text": "Zum Vergleich ein Blick auf das Sechseck allein, ohne den Mittelpunkt: Zeichne von einer Ecke aus die drei Diagonalen zu den Ecken, die nicht neben dieser Ecke liegen. Das Sechseck wird dadurch in Dreiecke zerlegt.",
+    "schablone": "Von einer Ecke aus entstehen □ Dreiecke. Die Innenwinkelsumme beträgt □°.",
+    "hinweis": "Trage zuerst die Anzahl der Dreiecke ein, dann die Winkelsumme in Grad"
+   },
+   "o": {
+    "werte": [
+     4,
+     720
+    ]
+   },
+   "c": [
+    "4",
+    "720"
+   ],
+   "w": "Von einer Ecke aus gibt es zu den nicht benachbarten Ecken drei Diagonalen; sie zerlegen das Sechseck in 4 Dreiecke (allgemein n − 2 Dreiecke). Jedes Dreieck hat 180°: 4 · 180° = 720°. Gegenprobe mit den sechs Dreiecken aus Teil a: 6 · 180° = 1 080°; davon gehören 360° zum vollen Winkel in der Mitte, bleibt 1 080° − 360° = 720°.",
+   "h": "Ein Dreieck hat die Winkelsumme 180°. Zähle die Dreiecke in deiner Zerlegung.",
+   "bezug": {
+    "thema_schluessel": "geometrie.winkelsaetze",
+    "lernziel": "vieleck"
+   }
+  },
+  {
+   "k": "c",
+   "y": "zahl",
+   "f": {
+    "text": "Zurück zu den sechs Dreiecken um den Mittelpunkt: Jedes der sechs Dreiecke hat eine Grundseite von 4 m und eine Höhe von 3,5 m (auf eine Nachkommastelle gerundet, rechne mit diesem Wert). Wie groß ist die Fläche des ganzen Platzes?"
+   },
+   "o": {
+    "wert": 42,
+    "einheit": "m²"
+   },
+   "c": "6 * (4 * 3.5 / 2)",
+   "w": "Gegeben: 6 gleiche Dreiecke, Grundseite 4 m, Höhe 3,5 m. Gesucht: Fläche des Platzes. Ansatz: Platz = 6 Dreiecke, Dreieck = Grundseite · Höhe : 2. Rechnung: 4 · 3,5 : 2 = 7; 6 · 7 = 42. Antwort: Der Platz hat 42 m².",
+   "h": "Berechne zuerst ein Dreieck, dann das Ganze.",
+   "bezug": {
+    "thema_schluessel": "messen.flaechen_vielecke",
+    "lernziel": "zusammengesetzt"
+   }
+  },
+  {
+   "k": "d",
+   "y": "zahl",
+   "f": {
+    "text": "Das Pflaster kostet 40 € pro Quadratmeter. Wegen Verschnitt wird 10 % mehr bestellt als die Fläche von 42 m². Auf den gesamten Preis gibt es 15 % Rabatt. Was kostet das Pflaster? Runde auf Cent."
+   },
+   "o": {
+    "wert": 1570.8,
+    "einheit": "€"
+   },
+   "c": "42 * 1.1 * 40 * 0.85",
+   "w": "Gegeben: 42 m², 10 % Verschnitt, 40 € je m², 15 % Rabatt auf den Gesamtpreis. Gesucht: Preis. Ansatz: bestellte Fläche · Preis je m² · 0,85. Rechnung: 42 · 1,1 = 46,2 m²; 46,2 · 40 = 1 848 €; 1 848 · 0,85 = 1 570,80. Antwort: Das Pflaster kostet 1 570,80 €.",
+   "h": "Zuschlag: mal 1,1. Rabatt: mal 0,85. Beides hintereinander.",
+   "bezug": {
+    "thema_schluessel": "bruch.prozent",
+    "lernziel": "rabatt_aufschlag"
+   }
+  },
+  {
+   "k": "e",
+   "y": "auswahl",
+   "f": {
+    "text": "Ein zweiter Platz hat die Form eines regelmäßigen Achtecks. Wie groß ist ein Innenwinkel des Achtecks?"
+   },
+   "a": [
+    "45°",
+    "1 080°",
+    "135°",
+    "120°"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Winkelsumme im Achteck: (8 − 2) · 180° = 1 080°. Alle 8 Innenwinkel sind gleich: 1 080° : 8 = 135°. Falsch: 45° ist 360° : 8, der Winkel in der Mitte, kein Innenwinkel; 1 080° ist die ganze Winkelsumme, nicht ein Winkel; 120° ist der Innenwinkel im Sechseck.",
+   "h": "Erst die Winkelsumme bestimmen, dann durch die Zahl der Ecken teilen.",
+   "bezug": {
+    "thema_schluessel": "geometrie.winkelsaetze",
+    "lernziel": "vieleck"
+   }
+  }
+ ]
+}

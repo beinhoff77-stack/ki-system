@@ -422,11 +422,44 @@ def _themenliste():
     except Exception: return {}  # noqa: BLE001
 
 
+def _basis(schl):
+    """Teil-Themen (`<thema>_teil2`, `_teil3`) gehören zur Familie ihres Stamm-Themas (wie schule.thema_familie / teil_stamm)."""
+    return re.sub(r'_teil\d+$', '', schl or '')
+
+
+PLAN_PFAD = WURZEL / 'inhalte' / 'plan' / 'rollend-einheiten.json'
+
+
+class PlanFehler(ValueError):
+    """Zuordnung der Teil-Themen fehlt oder ist defekt: nie stillschweigend auf alle Lernziele des Stamms zurückfallen."""
+
+
+def _teile_plan():
+    try: pl = json.loads(PLAN_PFAD.read_text(encoding='utf-8')).get('einheiten')
+    except Exception as e: raise PlanFehler(f'Teil-Zuordnung inhalte/plan/rollend-einheiten.json fehlt oder ist defekt ({type(e).__name__})') from e  # noqa: BLE001
+    if not isinstance(pl, dict) or not pl: raise PlanFehler('Teil-Zuordnung inhalte/plan/rollend-einheiten.json fehlt oder ist leer')
+    return pl
+
+
 def _lernziele(schl, liste):
-    t = liste.get(schl)
-    pfad = WURZEL / (t.get('datei') or f'inhalte/themen/{schl}.json') if t else WURZEL / 'inhalte' / 'themen' / f'{schl}.json'
-    try: return {e.get('lernziel') for e in json.loads(pfad.read_text(encoding='utf-8'))['inhalt']['etappen']}
+    """Lernziele, die zu diesem Thema-Schlüssel gehören. Teil-Themen: die Datei des Stamm-Themas (Familie) liefert alle Etappen; wie beim Einspielen
+    (`schule.expedition_importieren` sucht die Lernkarte im Thema des Schlüssels selbst) zählen nur die Lernziele dieses Teils (`lz` in
+    inhalte/plan/rollend-einheiten.json). Ein `_teilN`-Schlüssel ohne Eintrag mit `lz` in der Zuordnung, oder eine fehlende/defekte Zuordnung,
+    ist ein Fehler (PlanFehler), kein Rückfall auf alle Lernziele des Stamms."""
+    b = _basis(schl)
+    t = liste.get(b)
+    pfad = WURZEL / (t.get('datei') or f'inhalte/themen/{b}.json') if t else WURZEL / 'inhalte' / 'themen' / f'{b}.json'
+    try: alle = {e.get('lernziel') for e in json.loads(pfad.read_text(encoding='utf-8'))['inhalt']['etappen']}
     except Exception: return None  # noqa: BLE001
+    plan = _teile_plan()
+    teil = plan.get(schl)
+    if b != schl:
+        if not isinstance(teil, dict) or not teil.get('lz') or not isinstance(teil['lz'], list):
+            raise PlanFehler(f'Teil-Thema {schl} ist in der Teil-Zuordnung nicht eingetragen (oder ohne lz)')
+        return alle & set(teil['lz'])
+    if isinstance(teil, dict) and teil.get('lz') and teil.get('tf') and set(teil['tf']) != set(teil['lz']):
+        return alle & set(teil['lz'])
+    return alle
 
 
 def pruefe_antwort(wo, a, F, W):
@@ -498,10 +531,11 @@ def pruefe_expedition(pfad):
         schl, lz = (v or {}).get('thema_schluessel'), (v or {}).get('lernziel')
         if (schl, lz) in vs: F(f'Voraussetzung doppelt: {schl}/{lz}')
         vs.add((schl, lz))
-        lzs = _lernziele(schl, liste)
+        try: lzs = _lernziele(schl, liste)
+        except PlanFehler as e: F(f'Voraussetzung {schl}/{lz}: {e}'); continue
         if lzs is None: F(f'Voraussetzung {schl}: Thema gibt es nicht in inhalte/themen'); continue
         if lz not in lzs: F(f'Voraussetzung {schl}/{lz}: Lernkarte gibt es in diesem Thema nicht')
-        tk = (liste.get(schl) or {}).get('klasse') or {}
+        tk = (liste.get(schl) or liste.get(_basis(schl)) or {}).get('klasse') or {}
         for sa, k in kl.items():
             if sa not in tk: W(f'Voraussetzung {schl}: keine Klasse für {sa} in der Themenliste')
             elif tk[sa] > k: F(f'Voraussetzung {schl}: Plan-Klasse {sa} {tk[sa]} liegt über der Klasse der Expedition ({k})')

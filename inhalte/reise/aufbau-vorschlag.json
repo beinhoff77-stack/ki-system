@@ -11053,6 +11053,27 @@
    "betreiber": "Neuseeland",
    "breite": -77.849437,
    "laenge": 166.767281
+  },
+  {
+   "expedition": "7-spielplatz",
+   "station": "Concordia-Station",
+   "betreiber": "Frankreich und Italien",
+   "breite": -75.09978,
+   "laenge": 123.332196
+  },
+  {
+   "expedition": "7-preisentwicklung",
+   "station": "Kunlun-Station",
+   "betreiber": "China",
+   "breite": -80.417139,
+   "laenge": 77.116111
+  },
+  {
+   "expedition": "7-pflasterplatz",
+   "station": "Dome-Fuji-Station",
+   "betreiber": "Japan",
+   "breite": -77.316944,
+   "laenge": 39.703333
   }
  ],
  "quellen": {
@@ -11278,7 +11299,7 @@
    "Australien (nach Bundesstaaten) und Ozeanien": 4,
    "Pazifik": 3
   },
-  "expeditionen": 21,
+  "expeditionen": 24,
   "geonames_nicht_gefunden": [],
   "hauptstadt_name_nicht_in_geonames": [
    "US: „Washington, D.C.“ nicht unter den GeoNames-Namen von Washington",

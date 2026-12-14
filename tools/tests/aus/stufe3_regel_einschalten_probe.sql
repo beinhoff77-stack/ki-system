@@ -1,3 +1,4 @@
+-- ÜBERHOLT durch stufe3_regel_einschalten_v3.sql (Einschalten) – diese Datei prüft die Liste fest auf 380 Zeilen und bricht nach der Etappe aufteilen (383 Zeilen) ab: nichts geändert.
 -- STUFE3-REGEL EINSCHALTEN – Schalter stufe3_nicht_schwer_an 0 -> 1 (Probelauf – rollt am Ende ALLES zurück).
 -- Erzeugt von tools/tests/stufe3_regel_einspielen.py. NUR NACH: STUFE3-REGEL eingespielt (Schalter 0) UND App mit schwer_zaehlt live (Urteil 1391).
 -- Voraussetzung hart geprüft: Tabelle mit 380 Einträgen, schule.aufgabe_schwer_zaehlt(schule.aufgabe) md5 c8c707366e80947727af5009f51aea27, schule.stufe3_uebungen_markieren(jsonb) md5 078031833c786be696294455eaf76959,

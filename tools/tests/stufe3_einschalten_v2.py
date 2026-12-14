@@ -88,7 +88,8 @@ def sql_einschalten(probe, n=None):
     if n:
         st['n'] = n
     f, fm = E.FUNKTION[0], E.MARKIEREN[0]
-    kopf = f"""-- STUFE3-REGEL EINSCHALTEN v2 – Schalter {KEY} 0 -> 1 und Textkorrektur dieser EINEN Katalogzeile (Stand 12.12.2026). {'PROBELAUF: Datei mit v_probe := true, rollt am Ende ALLES zurück.' if probe else 'EINSPIELEN (v_probe := false). Der Probelauf ist dieselbe Datei mit v_probe := true.'}
+    kopf = f"""-- ÜBERHOLT durch stufe3_regel_einschalten_v3.sql (feste Prüfung auf 380 Zeilen bricht nach der Etappe aufteilen ab: nichts geändert).
+-- STUFE3-REGEL EINSCHALTEN v2 – Schalter {KEY} 0 -> 1 und Textkorrektur dieser EINEN Katalogzeile (Stand 12.12.2026). {'PROBELAUF: Datei mit v_probe := true, rollt am Ende ALLES zurück.' if probe else 'EINSPIELEN (v_probe := false). Der Probelauf ist dieselbe Datei mit v_probe := true.'}
 -- Erzeugt von tools/tests/stufe3_einschalten_v2.py. Ersetzt stufe3_regel_einschalten.sql (Bindung karte_buchen 28265ece... bricht seit EINST-WDH2). NUR NACH: App mit schwer_zaehlt live.
 -- Bindungen und Ablauf: inhalte/plan/stufe3-einschalten-v2.md. Kern: karte_buchen {KB_MD5[:8]}..., einheit_lesen_intern {EL_MD5[:8]}... (Stelle genau einmal), Helfer, Tabelle {st['n']} Zeilen, Auslöser regel_einst_revision, Katalogzeile wie live.
 -- Weiche: Wert 0 -> 1 (Revision +1, Katalogtext korrigiert); Wert 1 und Text neu -> nichts geändert; sonst Abbruch. Rücknahme: stufe3_regel_zuruecksetzen_v2.sql.

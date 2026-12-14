@@ -1,0 +1,132 @@
+{
+ "schluessel": "7-preisentwicklung",
+ "klasse": {
+  "gym_by": 7
+ },
+ "titel": "Preisentwicklung",
+ "autor": "Claude (Auftrag Expeditionen Klasse 7)",
+ "einleitung": "Du sparst auf ein Fahrrad. Im Laden kostet es 480 €. Doch Preise bleiben nicht das ganze Jahr gleich, und auch dein Erspartes auf dem Konto verändert sich. Du rechnest nach, was wirklich passiert.",
+ "voraussetzungen": [
+  {
+   "thema_schluessel": "bruch.prozent_grundwert",
+   "lernziel": "zurueck"
+  },
+  {
+   "thema_schluessel": "bruch.prozent_grundwert",
+   "lernziel": "mehrfach"
+  },
+  {
+   "thema_schluessel": "bruch.prozent",
+   "lernziel": "rabatt_aufschlag"
+  },
+  {
+   "thema_schluessel": "finanzen.zinsen",
+   "lernziel": "zinssatz"
+  }
+ ],
+ "teile": [
+  {
+   "k": "a",
+   "y": "zahl",
+   "f": {
+    "text": "Im Frühjahr wird dein Wunschfahrrad um 10 % teurer. Vorher kostete es 480 €. Was kostet es jetzt?"
+   },
+   "o": {
+    "wert": 528,
+    "einheit": "€"
+   },
+   "c": "480 * 1.1",
+   "w": "Gegeben: alter Preis 480 €, Aufschlag 10 %. Gesucht: neuer Preis. Ansatz: neuer Preis = 110 % vom alten Preis = 480 · 1,1. Rechnung: 480 · 1,1 = 528. Antwort: Das Fahrrad kostet jetzt 528 €.",
+   "h": "10 % mehr bedeutet: 110 % des alten Preises, also mal 1,1.",
+   "bezug": {
+    "thema_schluessel": "bruch.prozent",
+    "lernziel": "rabatt_aufschlag"
+   }
+  },
+  {
+   "k": "b",
+   "y": "luecken",
+   "f": {
+    "text": "Im Sommer gibt es auf den Preis von 528 € einen Rabatt von 20 %. Wie viel Prozent des Preises von 480 € zahlst du dann insgesamt? Rechne in zwei Schritten: Der Preis im Frühjahr ist ein Anteil des alten Preises, der Preis im Sommer ein Anteil des Frühjahrspreises.",
+    "schablone": "Frühjahr: □ % des alten Preises. Sommer: □ % des Frühjahrspreises. Zusammen: □ % von 480 €.",
+    "hinweis": "Trage drei ganze Zahlen ein, in dieser Reihenfolge: Prozentsatz Frühjahr, Prozentsatz Sommer, Prozentsatz insgesamt"
+   },
+   "o": {
+    "werte": [
+     110,
+     80,
+     88
+    ]
+   },
+   "c": [
+    "100 + 10",
+    "100 - 20",
+    "(100 + 10) * (100 - 20) / 100"
+   ],
+   "w": "Plus 10 % bedeutet 110 % des alten Preises, minus 20 % bedeutet 80 % des Preises davor. Der Rabatt bezieht sich auf den schon erhöhten Preis, deshalb werden die Anteile multipliziert: 1,1 · 0,8 = 0,88, also 88 % von 480 € (das sind 422,40 €). Die Prozentsätze dürfen nicht einfach addiert werden: +10 und −20 wären −10 %, das stimmt nicht.",
+   "h": "Zuschlag: 100 % plus Prozentsatz. Rabatt: 100 % minus Prozentsatz. Für den Gesamtanteil multiplizierst du die beiden Anteile.",
+   "bezug": {
+    "thema_schluessel": "bruch.prozent_grundwert",
+    "lernziel": "mehrfach"
+   }
+  },
+  {
+   "k": "c",
+   "y": "zahl",
+   "f": {
+    "text": "Dein Freund spart auf ein anderes Fahrrad. Das wurde um 10 % teurer und kostet jetzt 330 €. Was hat es vor der Preiserhöhung gekostet?"
+   },
+   "o": {
+    "wert": 300,
+    "einheit": "€"
+   },
+   "c": "330 / 1.1",
+   "w": "Gegeben: neuer Preis 330 €, das sind 110 % des alten Preises. Gesucht: alter Preis (Grundwert). Ansatz: alter Preis = 330 : 1,1. Rechnung: 330 : 1,1 = 300. Antwort: Es kostete vorher 300 €. Probe: 300 · 1,1 = 330.",
+   "h": "Die 330 € sind 110 %, nicht 100 %. Du suchst die 100 %.",
+   "bezug": {
+    "thema_schluessel": "bruch.prozent_grundwert",
+    "lernziel": "zurueck"
+   }
+  },
+  {
+   "k": "d",
+   "y": "zahl",
+   "f": {
+    "text": "Dein Freund hätte die 300 € aus Teil c vor einem Jahr aufs Sparbuch legen können. Dort hätte er nach einem Jahr 9 € Zinsen bekommen. Wie hoch ist der Zinssatz pro Jahr? Gib ihn in Prozent an."
+   },
+   "o": {
+    "wert": 3,
+    "einheit": "%"
+   },
+   "c": "9 / 300 * 100",
+   "w": "Gegeben: Kapital 300 € (der frühere Preis aus Teil c), Zinsen 9 € in einem Jahr. Gesucht: Zinssatz in Prozent. Ansatz: Zinssatz = Zinsen : Kapital. Rechnung: 9 : 300 = 0,03 = 3 %. Antwort: Der Zinssatz beträgt 3 %. Zum Vergleich: Mit den Zinsen hätte er 309 €, das reicht noch nicht für den neuen Preis von 330 €.",
+   "h": "Zinssatz = Zinsen geteilt durch Kapital, dann als Prozent schreiben. Das Kapital kennst du aus Teil c.",
+   "bezug": {
+    "thema_schluessel": "finanzen.zinsen",
+    "lernziel": "zinssatz"
+   }
+  },
+  {
+   "k": "e",
+   "y": "auswahl",
+   "f": {
+    "text": "Ein Laden wirbt: „Erst 10 % teurer, dann 10 % Rabatt – am Ende kostet es wieder so viel wie am Anfang!“ Stimmt das?"
+   },
+   "a": [
+    "Ja, +10 % und −10 % heben sich auf.",
+    "Nein, du zahlst 1 % weniger als am Anfang, denn 1,1 · 0,9 = 0,99.",
+    "Nein, du zahlst 1 % mehr als am Anfang, denn 1,1 · 0,9 = 1,01.",
+    "Nein, du zahlst 10 % weniger als am Anfang, denn nur der Rabatt zählt."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Beide Änderungen verwenden verschiedene Grundwerte: Der Aufschlag bezieht sich auf den alten Preis, der Rabatt auf den schon erhöhten Preis. Gesamtfaktor 1,1 · 0,9 = 0,99, also 99 % vom Anfangspreis, das ist 1 % weniger. Beispiel: 100 € → 110 € → 99 €. Falsch: „heben sich auf“ addiert die Prozente (+10 − 10 = 0); 1,01 ist ein Rechenfehler; „10 % weniger“ vergisst den Aufschlag.",
+   "h": "Probiere es mit 100 € aus: erst plus 10 %, dann vom neuen Preis minus 10 %.",
+   "bezug": {
+    "thema_schluessel": "bruch.prozent_grundwert",
+    "lernziel": "mehrfach"
+   }
+  }
+ ]
+}

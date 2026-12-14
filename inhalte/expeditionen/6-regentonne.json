@@ -1,0 +1,133 @@
+{
+ "schluessel": "6-regentonne",
+ "klasse": {
+  "gym_by": 6
+ },
+ "titel": "Regentonne",
+ "autor": "Claude (Auftrag Expeditionen Klasse 6 und 7)",
+ "einleitung": "Im Schulgarten steht eine quaderförmige Regentonne. Sie sammelt das Regenwasser vom Dach, mit dem die Beete gegossen werden. Du berechnest, wie viel hineinpasst, wie lange sie sich füllt und ob das Wasser für die Beete reicht.",
+ "voraussetzungen": [
+  {
+   "thema_schluessel": "messen.volumen",
+   "lernziel": "liter"
+  },
+  {
+   "thema_schluessel": "messen.volumen",
+   "lernziel": "zusammengesetzt"
+  },
+  {
+   "thema_schluessel": "messen.flaechen_vielecke",
+   "lernziel": "oberflaeche"
+  },
+  {
+   "thema_schluessel": "groessen.einheiten",
+   "lernziel": "zeit"
+  }
+ ],
+ "teile": [
+  {
+   "k": "a",
+   "y": "zahl",
+   "f": {
+    "text": "Die Regentonne ist innen 12 dm lang, 5 dm breit und 8 dm hoch. Wie viele Liter passen hinein, wenn sie ganz gefüllt wird? (1 dm³ = 1 Liter)"
+   },
+   "o": {
+    "wert": 480,
+    "einheit": "l"
+   },
+   "c": "12 * 5 * 8",
+   "w": "Gegeben: 12 dm · 5 dm · 8 dm. Gesucht: Volumen in Liter. Ansatz: V = Länge · Breite · Höhe; 1 dm³ sind 1 l. Rechnung: 12 · 5 = 60; 60 · 8 = 480 dm³ = 480 l. Antwort: Es passen 480 Liter hinein.",
+   "h": "Volumen eines Quaders: Länge mal Breite mal Höhe. Ein Würfel mit 1 dm Kantenlänge fasst genau 1 Liter.",
+   "bezug": {
+    "thema_schluessel": "messen.volumen",
+    "lernziel": "liter"
+   }
+  },
+  {
+   "k": "b",
+   "y": "zahl",
+   "f": {
+    "text": "Neben die Tonne (480 l, Teil a) wird ein zweiter Behälter gestellt: ein Quader mit 5 dm Länge, 5 dm Breite und 8 dm Höhe. Wie viele Liter fassen beide Behälter zusammen?"
+   },
+   "o": {
+    "wert": 680,
+    "einheit": "l"
+   },
+   "c": "12 * 5 * 8 + 5 * 5 * 8",
+   "w": "Gegeben: Tonne 12 · 5 · 8 dm, Behälter 5 · 5 · 8 dm. Gesucht: Gesamtvolumen in Liter. Ansatz: beide Quader einzeln berechnen und addieren. Rechnung: 12 · 5 · 8 = 480; 5 · 5 · 8 = 200; 480 + 200 = 680. Antwort: Zusammen fassen sie 680 Liter.",
+   "h": "Berechne beide Quader einzeln und zähle die Volumen zusammen.",
+   "bezug": {
+    "thema_schluessel": "messen.volumen",
+    "lernziel": "zusammengesetzt"
+   }
+  },
+  {
+   "k": "c",
+   "y": "luecken",
+   "f": {
+    "text": "Die Tonne (12 dm lang, 5 dm breit, 8 dm hoch) soll innen mit Folie ausgekleidet werden, oben bleibt sie offen. Berechne die Fläche des Bodens, der beiden langen Wände, der beiden kurzen Wände und die Gesamtfläche.",
+    "schablone": "Boden □ dm², lange Wände □ dm², kurze Wände □ dm², zusammen □ dm²",
+    "hinweis": "Trage die vier Zahlen in dieser Reihenfolge ein"
+   },
+   "o": {
+    "werte": [
+     60,
+     192,
+     80,
+     332
+    ]
+   },
+   "c": [
+    "12 * 5",
+    "2 * 12 * 8",
+    "2 * 5 * 8",
+    "12 * 5 + 2 * 12 * 8 + 2 * 5 * 8"
+   ],
+   "w": "Boden: 12 · 5 = 60. Lange Wände (2 Stück, 12 dm breit, 8 dm hoch): 2 · 12 · 8 = 192. Kurze Wände (2 Stück, 5 dm breit, 8 dm hoch): 2 · 5 · 8 = 80. Zusammen: 60 + 192 + 80 = 332. Ohne Deckel gehört keine Deckelfläche dazu.",
+   "h": "Eine offene Quader-Kiste hat einen Boden und vier Wände, aber keinen Deckel.",
+   "bezug": {
+    "thema_schluessel": "messen.flaechen_vielecke",
+    "lernziel": "oberflaeche"
+   }
+  },
+  {
+   "k": "d",
+   "y": "zahl",
+   "f": {
+    "text": "Die Tonne fasst 480 l (Teil a). Es regnet, und die Dachrinne bringt 64 Liter pro Stunde hinein. Nach wie vielen Minuten ist die leere Tonne voll?"
+   },
+   "o": {
+    "wert": 450,
+    "einheit": "min"
+   },
+   "c": "480 / 64 * 60",
+   "w": "Gegeben: 480 l, 64 l je Stunde. Gesucht: Zeit in Minuten. Ansatz: Stunden berechnen, dann in Minuten umrechnen (1 h = 60 min). Rechnung: 480 : 64 = 7,5 h; 7,5 · 60 = 450 min. Antwort: Nach 450 Minuten (7 Stunden 30 Minuten) ist die Tonne voll.",
+   "h": "Rechne zuerst in Stunden. 0,5 Stunden sind wie viele Minuten?",
+   "bezug": {
+    "thema_schluessel": "groessen.einheiten",
+    "lernziel": "zeit"
+   }
+  },
+  {
+   "k": "e",
+   "y": "auswahl",
+   "f": {
+    "text": "Mit einer Gießkanne (12 Liter) werden jeden Tag 3 Kannen gegossen. Die Tonne ist voll mit 480 Litern (Teil a). Reicht das Wasser für 14 Tage?"
+   },
+   "a": [
+    "Nein: 14 Tage brauchen 14 · 36 l = 504 l, das ist mehr als 480 l; es reicht nur für 13 volle Tage",
+    "Ja: 480 l : 36 l = 14 Tage, es reicht genau",
+    "Ja: 36 l · 14 = 480 l, das passt genau in die Tonne"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Gegeben: 3 Kannen · 12 l am Tag, 480 l Vorrat, 14 Tage. Gesucht: Reicht das Wasser? Ansatz: Tagesverbrauch, dann Bedarf für 14 Tage. Rechnung: 3 · 12 = 36 l je Tag; 36 · 14 = 504 l; 480 : 36 ≈ 13,3. Antwort: 504 l sind mehr als 480 l, es reicht nur für 13 volle Tage (13 · 36 = 468 l). Falsch: „480 : 36 = 14“ ist falsch gerundet (es sind etwa 13,3); „36 · 14 = 480“ ist ein Rechenfehler (richtig 504).",
+   "h": "Rechne aus, wie viel Wasser 14 Tage brauchen, und vergleiche mit 480 l.",
+   "bezug": {
+    "thema_schluessel": "messen.volumen",
+    "lernziel": "liter"
+   }
+  }
+ ]
+}

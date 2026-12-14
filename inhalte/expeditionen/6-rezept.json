@@ -1,0 +1,131 @@
+{
+ "schluessel": "6-rezept",
+ "klasse": {
+  "gym_by": 6
+ },
+ "titel": "Rezept für die Klassenfeier",
+ "autor": "Claude (Auftrag Expeditionen Klasse 6 und 7)",
+ "einleitung": "Für die Klassenfeier backt ihr einen großen Blechkuchen und kocht Kartoffelsalat. Das Rezept ist für 4 Personen geschrieben, ihr seid aber 18. Du rechnest die Mengen um und prüfst, ob das Geld der Klassenkasse reicht.",
+ "voraussetzungen": [
+  {
+   "thema_schluessel": "bruch.brueche",
+   "lernziel": "gemischte_zahlen"
+  },
+  {
+   "thema_schluessel": "bruch.rechnen",
+   "lernziel": "brueche_mal"
+  },
+  {
+   "thema_schluessel": "bruch.rechnen",
+   "lernziel": "dezimal_mal"
+  },
+  {
+   "thema_schluessel": "groessen.proportional",
+   "lernziel": "dreisatz"
+  }
+ ],
+ "teile": [
+  {
+   "k": "a",
+   "y": "luecken",
+   "f": {
+    "text": "Für 4 Personen braucht der Kartoffelsalat 7/2 kg Kartoffeln. Schreibe 7/2 als gemischte Zahl.",
+    "schablone": "□ □/□",
+    "hinweis": "Trage ganze Zahl, Zähler und Nenner ein, in dieser Reihenfolge"
+   },
+   "o": {
+    "werte": [
+     3,
+     1,
+     2
+    ]
+   },
+   "c": [
+    "3",
+    "1",
+    "2"
+   ],
+   "w": "7/2 heißt 7 : 2 = 3 Rest 1. Die ganze Zahl ist 3, der Rest 1 wird zum Zähler, der Nenner bleibt 2. Antwort: 7/2 = 3 1/2. Probe: 3 · 2 + 1 = 7, also 7/2.",
+   "h": "Wie oft passt 2 ganz in 7, und was bleibt übrig?",
+   "bezug": {
+    "thema_schluessel": "bruch.brueche",
+    "lernziel": "gemischte_zahlen"
+   }
+  },
+  {
+   "k": "b",
+   "y": "zahl",
+   "f": {
+    "text": "Der Kuchen braucht für 4 Personen 2/3 kg Zucker. Für 18 Personen wird die Menge mit 18/4 = 9/2 malgenommen. Wie viel Zucker braucht ihr in kg?"
+   },
+   "o": {
+    "wert": 3,
+    "einheit": "kg"
+   },
+   "c": "2 / 3 * 9 / 2",
+   "w": "Gegeben: 2/3 kg für 4 Personen, Faktor 9/2. Gesucht: Menge für 18 Personen. Ansatz: Bruch mal Bruch, Zähler mal Zähler, Nenner mal Nenner (vorher kürzen). Rechnung: 2/3 · 9/2 = 18/6 = 3 (kürzen: die 2 gegen die 2, die 9 durch 3 und die 3 durch 3). Antwort: Ihr braucht 3 kg Zucker.",
+   "h": "Multipliziere die Zähler und die Nenner und kürze das Ergebnis.",
+   "bezug": {
+    "thema_schluessel": "bruch.rechnen",
+    "lernziel": "brueche_mal"
+   }
+  },
+  {
+   "k": "c",
+   "y": "zahl",
+   "f": {
+    "text": "Der Zucker kostet 1,35 € je kg. Ihr braucht 3 kg Zucker (Teil b). Wie viel kostet der Zucker?"
+   },
+   "o": {
+    "wert": 4.05,
+    "einheit": "€"
+   },
+   "c": "3 * 1.35",
+   "w": "Gegeben: 3 kg, 1,35 € je kg. Gesucht: Preis. Ansatz: Menge mal Preis je kg. Rechnung: 3 · 1,35 = 4,05. Antwort: Der Zucker kostet 4,05 €.",
+   "h": "Du multiplizierst 3 mit der Dezimalzahl 1,35.",
+   "bezug": {
+    "thema_schluessel": "bruch.rechnen",
+    "lernziel": "dezimal_mal"
+   }
+  },
+  {
+   "k": "d",
+   "y": "zahl",
+   "f": {
+    "text": "Für 4 Personen braucht der Kartoffelsalat 3,5 kg Kartoffeln (Teil a). Wie viele kg Kartoffeln braucht ihr für 18 Personen?"
+   },
+   "o": {
+    "wert": 15.75,
+    "einheit": "kg"
+   },
+   "c": "3.5 / 4 * 18",
+   "w": "Gegeben: 4 Personen brauchen 3,5 kg. Gesucht: Menge für 18 Personen. Ansatz: Dreisatz über eine Person. Rechnung: 3,5 kg : 4 = 0,875 kg für 1 Person; 0,875 · 18 = 15,75. Antwort: Ihr braucht 15,75 kg Kartoffeln.",
+   "h": "Berechne zuerst die Menge für eine einzige Person.",
+   "bezug": {
+    "thema_schluessel": "groessen.proportional",
+    "lernziel": "dreisatz"
+   }
+  },
+  {
+   "k": "e",
+   "y": "auswahl",
+   "f": {
+    "text": "Die Kartoffeln (15,75 kg, Teil d) kosten 1,20 € je kg, der Zucker kostet 4,05 € (Teil c). In der Klassenkasse sind 25 €. Welche Aussage stimmt?"
+   },
+   "a": [
+    "Es reicht: Die Kosten sind 22,95 €, es bleiben 2,05 € übrig",
+    "Es reicht nicht: 15,75 · 1,20 = 189 €, das ist schon viel mehr als 25 €",
+    "Es reicht: 15,75 € + 1,20 € + 4,05 € = 21 €, es bleiben 4 € übrig"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Gegeben: 15,75 kg zu 1,20 € je kg, Zucker 4,05 €, Kasse 25 €. Gesucht: Reicht das Geld? Ansatz: Kartoffelpreis mit Dezimal-Multiplikation, dazu den Zucker, von 25 € abziehen. Rechnung: 15,75 · 1,20 = 18,90; 18,90 + 4,05 = 22,95; 25 − 22,95 = 2,05. Antwort: Es reicht, 2,05 € bleiben übrig. Falsch: 189 € entsteht, wenn man das Komma falsch setzt (Kommastellen zählen: 1575 · 120 = 189000, beide Faktoren haben zusammen 4 Nachkommastellen, also 18,9000 = 18,90); 15,75 + 1,20 + 4,05 addiert die Preise je kg mit den Kilogramm, statt mit der Menge zu multiplizieren.",
+   "h": "Rechne den Kartoffelpreis mit Menge mal Preis je kg. Zähle beim Komma die Nachkommastellen beider Faktoren.",
+   "bezug": {
+    "thema_schluessel": "bruch.rechnen",
+    "lernziel": "dezimal_mal"
+   }
+  }
+ ]
+}

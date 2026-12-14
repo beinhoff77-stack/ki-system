@@ -1,0 +1,136 @@
+{
+ "schluessel": "6-groessenordnungen",
+ "klasse": {
+  "gym_by": 6
+ },
+ "titel": "Größenordnungen",
+ "autor": "Claude (Auftrag Expeditionen Klasse 6 und 7)",
+ "einleitung": "Vom Menschenhaar bis zum Mond: In der Wissenschaft schreibt man sehr große und sehr kleine Zahlen mit Zehnerpotenzen. Du rechnest mit der Entfernung zum Mond, der Dicke eines Haares und der Geschwindigkeit des Lichts.",
+ "voraussetzungen": [
+  {
+   "thema_schluessel": "zahlen.potenzen_zehner",
+   "lernziel": "gross_wissenschaftlich"
+  },
+  {
+   "thema_schluessel": "zahlen.potenzen_zehner",
+   "lernziel": "klein_wissenschaftlich"
+  },
+  {
+   "thema_schluessel": "terme.potenzgesetze",
+   "lernziel": "negativer_exponent"
+  },
+  {
+   "thema_schluessel": "zahlen.potenzen_basis",
+   "lernziel": "zehner"
+  }
+ ],
+ "teile": [
+  {
+   "k": "a",
+   "y": "luecken",
+   "f": {
+    "text": "Der Mond ist im Mittel 384 000 km von der Erde entfernt. Schreibe die Zahl in der Form (Zahl zwischen 1 und 10) · 10^(Hochzahl).",
+    "schablone": "384 000 km = □ · 10^□ km",
+    "hinweis": "Trage zuerst die Zahl vor dem Malpunkt, dann die Hochzahl ein"
+   },
+   "o": {
+    "werte": [
+     3.84,
+     5
+    ]
+   },
+   "c": [
+    "3.84",
+    "5"
+   ],
+   "w": "Das Komma wandert von hinten so weit nach vorn, bis genau eine Stelle vor dem Komma steht: 384 000 = 3,84 · 100 000. Das Komma springt 5 Stellen, also ist die Hochzahl 5. Antwort: 3,84 · 10^5 km. Probe: 3,84 · 100 000 = 384 000.",
+   "h": "Wie viele Stellen musst du das Komma nach links schieben, damit nur noch eine Ziffer vor dem Komma steht?",
+   "bezug": {
+    "thema_schluessel": "zahlen.potenzen_zehner",
+    "lernziel": "gross_wissenschaftlich"
+   }
+  },
+  {
+   "k": "b",
+   "y": "luecken",
+   "f": {
+    "text": "Ein Menschenhaar ist etwa 0,00005 m dick. Schreibe die Zahl in der Form (Zahl zwischen 1 und 10) · 10^(−Hochzahl).",
+    "schablone": "0,00005 m = □ · 10^(−□) m",
+    "hinweis": "Trage zuerst die Zahl vor dem Malpunkt, dann die Hochzahl ohne Minuszeichen ein"
+   },
+   "o": {
+    "werte": [
+     5,
+     5
+    ]
+   },
+   "c": [
+    "5",
+    "5"
+   ],
+   "w": "Das Komma wandert von 0,00005 nach rechts, bis die erste von null verschiedene Ziffer vor dem Komma steht: 5 Stellen. Antwort: 5 · 10^(−5) m. Probe: 5 : 100 000 = 0,00005.",
+   "h": "Wie viele Stellen schiebst du das Komma nach rechts, bis es hinter der 5 steht?",
+   "bezug": {
+    "thema_schluessel": "zahlen.potenzen_zehner",
+    "lernziel": "klein_wissenschaftlich"
+   }
+  },
+  {
+   "k": "c",
+   "y": "zahl",
+   "f": {
+    "text": "In 1 mm = 10^(−3) m sollen Haare nebeneinanderliegen. Ein Haar ist 5 · 10^(−5) m dick (Teil b). Wie viele Haare passen in 1 mm?"
+   },
+   "o": {
+    "wert": 20,
+    "einheit": "Haare"
+   },
+   "c": "(1 / 10 ** 3) / (5 / 10 ** 5)",
+   "w": "Gegeben: 1 mm = 10^(−3) m, Haardicke 5 · 10^(−5) m. Gesucht: Anzahl Haare. Ansatz: 10^(−3) m geteilt durch 5 · 10^(−5) m. Rechnung: 10^(−3) = 0,001 und 5 · 10^(−5) = 0,00005; 0,001 : 0,00005 = 20. Mit Potenzen: 10^(−3) : 10^(−5) = 10^(−3 − (−5)) = 10^2 = 100; 100 : 5 = 20. Antwort: 20 Haare.",
+   "h": "Beim Teilen von Zehnerpotenzen subtrahierst du die Hochzahlen. −3 minus −5 ist …?",
+   "bezug": {
+    "thema_schluessel": "terme.potenzgesetze",
+    "lernziel": "negativer_exponent"
+   }
+  },
+  {
+   "k": "d",
+   "y": "zahl",
+   "f": {
+    "text": "Licht legt 3 · 10^5 km in jeder Sekunde zurück. Der Mond ist 3,84 · 10^5 km entfernt (Teil a). Wie viele Sekunden braucht das Licht bis zum Mond?"
+   },
+   "o": {
+    "wert": 1.28,
+    "einheit": "s"
+   },
+   "c": "3.84 * 10 ** 5 / (3 * 10 ** 5)",
+   "w": "Gegeben: Strecke 3,84 · 10^5 km, Geschwindigkeit 3 · 10^5 km je Sekunde. Gesucht: Zeit. Ansatz: Zeit = Strecke : Geschwindigkeit. Rechnung: (3,84 · 10^5) : (3 · 10^5) = 3,84 : 3 = 1,28, denn 10^5 : 10^5 = 1. Antwort: Das Licht braucht 1,28 Sekunden.",
+   "h": "Beide Zahlen haben 10^5. Was passiert beim Teilen mit den Zehnerpotenzen?",
+   "bezug": {
+    "thema_schluessel": "zahlen.potenzen_basis",
+    "lernziel": "zehner"
+   }
+  },
+  {
+   "k": "e",
+   "y": "auswahl",
+   "f": {
+    "text": "Ein Sandkorn ist 4 · 10^(−4) m dick, ein Haar 5 · 10^(−5) m (Teil b). Welche Aussage stimmt?"
+   },
+   "a": [
+    "Das Sandkorn ist 8-mal so dick wie das Haar, denn 4 · 10^(−4) = 40 · 10^(−5) und 40 : 5 = 8",
+    "Das Haar ist dicker, denn 5 ist größer als 4",
+    "Das Sandkorn ist 80-mal so dick, denn 4 : 5 = 0,8 und 10^(−4) : 10^(−5) = 100"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Gegeben: Sandkorn 4 · 10^(−4) m, Haar 5 · 10^(−5) m. Gesucht: Vergleich. Ansatz: beide mit der gleichen Zehnerpotenz schreiben. Rechnung: 4 · 10^(−4) = 40 · 10^(−5); 40 · 10^(−5) : 5 · 10^(−5) = 8. Antwort: 8-mal so dick. Probe: 0,0004 : 0,00005 = 8. Falsch: „5 ist größer als 4“ übersieht die Hochzahlen (10^(−5) ist zehnmal kleiner als 10^(−4)); 10^(−4) : 10^(−5) ist nicht 100, sondern 10^(−4 − (−5)) = 10^1 = 10 (dann 0,8 · 10 = 8).",
+   "h": "Schreibe beide Dicken mit der gleichen Zehnerpotenz, dann kannst du die Zahlen vor dem Malpunkt vergleichen.",
+   "bezug": {
+    "thema_schluessel": "terme.potenzgesetze",
+    "lernziel": "negativer_exponent"
+   }
+  }
+ ]
+}

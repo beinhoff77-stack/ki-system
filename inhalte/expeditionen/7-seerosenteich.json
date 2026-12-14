@@ -1,0 +1,135 @@
+{
+ "schluessel": "7-seerosenteich",
+ "klasse": {
+  "gym_by": 7
+ },
+ "titel": "Seerosenteich",
+ "autor": "Claude (Auftrag Expeditionen Klasse 6 und 7)",
+ "einleitung": "Im Schulteich schwimmen am Anfang 3 Seerosen. Der Hausmeister hat beobachtet: Jede Woche verdoppelt sich die Zahl der Pflanzen. Du beschreibst das Wachstum mit Termen und Potenzen und rechnest damit voraus.",
+ "voraussetzungen": [
+  {
+   "thema_schluessel": "terme.aufstellen",
+   "lernziel": "sachsituation"
+  },
+  {
+   "thema_schluessel": "terme.aufstellen",
+   "lernziel": "muster"
+  },
+  {
+   "thema_schluessel": "terme.potenzgesetze_natuerlich",
+   "lernziel": "anwenden"
+  },
+  {
+   "thema_schluessel": "terme.umformen",
+   "lernziel": "zusammenfassen"
+  }
+ ],
+ "teile": [
+  {
+   "k": "a",
+   "y": "luecken",
+   "f": {
+    "text": "Anfangs sind es 3 Seerosen, jede Woche doppelt so viele: nach 1 Woche 6, nach 2 Wochen 12, nach 3 Wochen 24. Gib die Anzahl N der Seerosen nach n Wochen als Term an.",
+    "schablone": "N = □ · □^n",
+    "hinweis": "Trage die Anfangszahl und die Zahl ein, die in jeder Woche mit sich malgenommen wird"
+   },
+   "o": {
+    "werte": [
+     3,
+     2
+    ]
+   },
+   "c": [
+    "3",
+    "2"
+   ],
+   "w": "Das Muster: 3, 3 · 2, 3 · 2 · 2, 3 · 2 · 2 · 2. Nach n Wochen wurde n-mal mit 2 multipliziert, also 3 · 2^n. Probe für n = 3: 3 · 2^3 = 3 · 8 = 24.",
+   "h": "Welche Zahl steht am Anfang, und womit wird in jedem Schritt malgenommen? Wie oft passiert das nach n Wochen?",
+   "bezug": {
+    "thema_schluessel": "terme.aufstellen",
+    "lernziel": "muster"
+   }
+  },
+  {
+   "k": "b",
+   "y": "zahl",
+   "f": {
+    "text": "Nach n Wochen gibt es 3 · 2^n Seerosen. Jede Pflanze bedeckt 0,5 m² Wasserfläche. Wie viel Quadratmeter sind nach 6 Wochen bedeckt?"
+   },
+   "o": {
+    "wert": 96,
+    "einheit": "m²"
+   },
+   "c": "3 * 2 ** 6 * 0.5",
+   "w": "Gegeben: Anzahl 3 · 2^n, Fläche je Pflanze 0,5 m², n = 6. Gesucht: bedeckte Fläche. Ansatz: Fläche = Anzahl · 0,5. Rechnung: 2^6 = 64; 3 · 64 = 192 Pflanzen; 192 · 0,5 = 96. Antwort: Nach 6 Wochen sind 96 m² bedeckt.",
+   "h": "Rechne zuerst die Anzahl der Pflanzen in Woche 6 aus, dann die Fläche.",
+   "bezug": {
+    "thema_schluessel": "terme.aufstellen",
+    "lernziel": "sachsituation"
+   }
+  },
+  {
+   "k": "c",
+   "y": "zahl",
+   "f": {
+    "text": "Nach 3 Wochen gibt es 3 · 2^3 Pflanzen, nach 7 Wochen 3 · 2^7. Wie viel mal so viele Pflanzen sind es nach 7 Wochen im Vergleich zu 3 Wochen? Rechne mit Potenzgesetzen."
+   },
+   "o": {
+    "wert": 16
+   },
+   "c": "2 ** 7 / 2 ** 3",
+   "w": "Gegeben: 3 · 2^7 und 3 · 2^3. Gesucht: Verhältnis. Ansatz: teilen; die 3 kürzt sich, Potenzen gleicher Basis werden mit Subtraktion der Hochzahlen geteilt. Rechnung: 2^7 : 2^3 = 2^(7−3) = 2^4 = 16. Probe: 3 · 128 = 384 und 3 · 8 = 24; 384 : 24 = 16. Antwort: 16-mal so viele.",
+   "h": "Bei gleicher Basis werden beim Teilen die Hochzahlen voneinander abgezogen.",
+   "bezug": {
+    "thema_schluessel": "terme.potenzgesetze_natuerlich",
+    "lernziel": "anwenden"
+   }
+  },
+  {
+   "k": "d",
+   "y": "luecken",
+   "f": {
+    "text": "Im Teich A gibt es 3 · 2^n Seerosen, im Teich B 5 · 2^n. Fasse beide Teiche zusammen und berechne die Anzahl für n = 4 Wochen.",
+    "schablone": "Zusammen □ · 2^n, nach 4 Wochen □ Seerosen",
+    "hinweis": "Trage zuerst die Zahl vor 2^n, dann die Anzahl nach 4 Wochen ein"
+   },
+   "o": {
+    "werte": [
+     8,
+     128
+    ]
+   },
+   "c": [
+    "3 + 5",
+    "(3 + 5) * 2 ** 4"
+   ],
+   "w": "3 · 2^n + 5 · 2^n = (3 + 5) · 2^n = 8 · 2^n, denn gleiche Terme (hier 2^n) darf man zusammenfassen wie 3a + 5a = 8a. Für n = 4: 2^4 = 16; 8 · 16 = 128. Probe: 3 · 16 + 5 · 16 = 48 + 80 = 128.",
+   "h": "Klammere 2^n aus oder denke an 3a + 5a. Was ist 2^4?",
+   "bezug": {
+    "thema_schluessel": "terme.umformen",
+    "lernziel": "zusammenfassen"
+   }
+  },
+  {
+   "k": "e",
+   "y": "auswahl",
+   "f": {
+    "text": "Beide Teiche zusammen haben nach n Wochen 8 · 2^n Seerosen (Teil d). Nach wie vielen Wochen sind es zum ersten Mal mehr als 1 000?"
+   },
+   "a": [
+    "7 Wochen: 8 · 2^7 = 8 · 128 = 1 024",
+    "125 Wochen: 1 000 : 8 = 125",
+    "63 Wochen: 8 · 2n = 1 000 ergibt n = 62,5"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Gegeben: 8 · 2^n, Ziel mehr als 1 000. Gesucht: kleinstes n. Ansatz: Wochen der Reihe nach einsetzen. Rechnung: n = 6: 8 · 64 = 512; n = 7: 8 · 128 = 1024. Antwort: Nach 7 Wochen (1 024 > 1 000). Falsch: „125 Wochen“ rechnet 1 000 : 8 und behandelt das Wachstum, als käme 2^n nicht vor; „63 Wochen“ liest 2^n als 2 · n (n = 62,5), aber 2^n heißt n-mal die 2 malnehmen.",
+   "h": "Setze n = 5, 6, 7 … in 8 · 2^n ein, bis du über 1 000 kommst.",
+   "bezug": {
+    "thema_schluessel": "terme.potenzgesetze_natuerlich",
+    "lernziel": "anwenden"
+   }
+  }
+ ]
+}

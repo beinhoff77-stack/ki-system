@@ -15,3 +15,7 @@ Stufe C beschlossen, damit der Auftraggeber nicht jedes Arbeitspaket anstoßen m
 ## Helfereinsatz · 14.12.2026
 
 Mehrere Helfer derselben Rolle sind ausdrücklich vorgesehen, um unabhängige Arbeit zu beschleunigen. Für größere Bauaufträge sind zwei Entwickler der Regelfall. Breite Recherchen auf mehrere Sucher verteilen. Einzelheiten in [Helferrollen](rollen/LIESMICH.md).
+
+## Projektübersicht · 14.12.2026
+
+Stand und Ideen zunächst direkt im Chat. Zurückgestellte Ideen bleiben sichtbar. Ein separates Cockpit bleibt eine spätere Option.

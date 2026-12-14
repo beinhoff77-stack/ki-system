@@ -91,12 +91,16 @@
     {
       "id": "Organisation",
       "status": "in Arbeit",
-      "aufgabe": "Punkte 1 und 2 beschlossen. Als Nächstes die mobile Standansicht planen."
+      "aufgabe": "Punkte 1–3 beschlossen. Punkt 4 Ideenmanagement besprechen."
     },
     {
       "id": "Ansicht",
       "status": "Idee",
-      "aufgabe": "Mobile Standansicht aus dieser Datei ableiten. Kein zweites manuelles Register."
+      "aufgabe": "Eigenständiges interaktives Projektcockpit",
+      "empfehlung": "Später",
+      "grund": "Die Standansicht im Chat reicht vorerst.",
+      "aufwand": "Grob 4–10 Stunden, vor technischer Prüfung",
+      "wiedervorlage": "Wenn mehrere Projekte parallel verfolgt werden oder die Chatansicht zu unübersichtlich wird."
     },
     {
       "id": "Pilot03",

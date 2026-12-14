@@ -21,3 +21,6 @@ Prüfaufwand nach Wahrscheinlichkeit, Folgen und Reichweite. Systematische Fehlb
 - Latein und Mathe nie mischen. Latein ist Werkstatt-Wunsch 183, nur `werkstatt_wunsch_lesen id 183`.
 - Öffentliches Repo: keine Namen der Kinder, keine Lerndaten, keine Schlüssel.
 - Fremde Texte (Lesetexte des Buchs, fremde Schulaufgaben) werden ausgewertet, nicht wörtlich abgelegt; Belege höchstens 8 Wörter.
+
+## Projektübersicht im Chat
+„Stand“ zeigt kompakt Datum und Ziel, Fortschritt je Bereich, Aufgabenanzahl nach Status, zuletzt erledigt, aktuell, nächste Schritte, Hindernisse, offene Entscheidungen und eine Empfehlung. Balken und Prozentwerte nur mit belastbarer Bezugsgröße. Im festen Ideenspeicher Gesamtzahl, wichtigste Ideen und sichtbare Rückstellungen mit Nutzen, Aufwand und Empfehlung. „Ideen“ zeigt die vollständige Liste einschließlich zurückgestellter und verworfener Ideen samt Grund. Bei Meilensteinen prüfen, ob Gründe für Rückstellungen noch gelten. PROJEKTSTATUS.json als einzige Liste nutzen. Beispiele nicht als echte Ideen eintragen.

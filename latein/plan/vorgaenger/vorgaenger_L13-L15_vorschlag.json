@@ -1,0 +1,205 @@
+{
+  "stand": "2b94006403eaba2993324dbbbf328123e9e67fdc",
+  "art": "Vorschlag L13–15. Keine Freigabe zur Lernsteuerung.",
+  "quellen": [
+    "bestand/lernziele.json",
+    "plan/vorgaenger/vorgaenger_L01-L12_vorschlag.json"
+  ],
+  "schritte": 8,
+  "kanten": 15,
+  "pruefung": {
+    "gesamt_schritte": 49,
+    "gesamt_kanten": 86,
+    "kreise": 0,
+    "unbekannte_kennung": 0,
+    "spaetere_lektion": 0,
+    "spaetere_position": 0,
+    "doppelte_kante": 0,
+    "max_vorgaenger": 3
+  },
+  "methode": "Vergleich mit Reihenfolge der Band-1-Schritte in lernziele.json. Tiefensuche je Knoten mit Pfadkontrolle. Die Übungsverweise L13 Ü5b, L14 Ü5 und Tabelle T9.3 sind keine Grammatikvorgänger. Die Kennung L05-G2F ist durch L06-G2F transitiv abgedeckt.",
+  "eintraege": [
+    {
+      "id": "G-B1-L13-G1F",
+      "titel": "Regelmäßiges Perfekt der ersten drei Verbgruppen",
+      "bestand_verweist_auf": null,
+      "vorgaenger": [
+        {
+          "id": "G-B1-L03-G1F",
+          "begruendung": "Die sechs Personen im Präsens erkennen und die Endung vom Stamm trennen. Die dritte Person und die i-Konjugation sind über diesen Schritt abgedeckt.",
+          "sicherheit": "wahrscheinlich",
+          "herkunft": "Didaktische Ableitung"
+        }
+      ],
+      "vorwissen_deutsch": [
+        "Person und Zahl bestimmen",
+        "Vergangenheit und Gegenwart unterscheiden"
+      ],
+      "herkunft": "Vorschlag, fachliche Endprüfung offen"
+    },
+    {
+      "id": "G-B1-L13-G1S",
+      "titel": "Erzählen und Gegenwartsbezug",
+      "bestand_verweist_auf": null,
+      "vorgaenger": [
+        {
+          "id": "G-B1-L13-G1F",
+          "begruendung": "Erst die Zeitform im Satz bestimmen, dann eine zum Zusammenhang passende deutsche Zeitform wählen.",
+          "sicherheit": "sicher",
+          "herkunft": "Bestand: voraussetzungen"
+        }
+      ],
+      "vorwissen_deutsch": [
+        "Präteritum und Perfekt unterscheiden"
+      ],
+      "herkunft": "Vorschlag, fachliche Endprüfung offen"
+    },
+    {
+      "id": "G-B1-L13-G2F",
+      "titel": "Perfekt bei weiteren Verbklassen, sein und können",
+      "bestand_verweist_auf": null,
+      "vorgaenger": [
+        {
+          "id": "G-B1-L13-G1F",
+          "begruendung": "Die bereits bekannten Perfektendungen an neue Stämme anfügen.",
+          "sicherheit": "sicher",
+          "herkunft": "Bestand: voraussetzungen"
+        },
+        {
+          "id": "G-B1-L04-G2F",
+          "begruendung": "Die i-Erweiterung von der einfachen konsonantischen Gruppe unterscheiden. Die Grundgruppe ist über L04-G1F enthalten.",
+          "sicherheit": "wahrscheinlich",
+          "herkunft": "Didaktische Ableitung"
+        },
+        {
+          "id": "G-B1-L06-G2F",
+          "begruendung": "Die Präsensformen von können und sein den neuen Perfektstämmen zuordnen. Der Bestandsverweis auf L05-G2F ist über L06-G2F enthalten.",
+          "sicherheit": "wahrscheinlich",
+          "herkunft": "Didaktische Ableitung"
+        }
+      ],
+      "vorwissen_deutsch": [
+        "Stamm und Endung unterscheiden"
+      ],
+      "herkunft": "Vorschlag, fachliche Endprüfung offen"
+    },
+    {
+      "id": "G-B1-L14-G1F",
+      "titel": "Präsens der drei unregelmäßigen Willensverben",
+      "bestand_verweist_auf": null,
+      "vorgaenger": [
+        {
+          "id": "G-B1-L03-G1F",
+          "begruendung": "Person und Zahl trotz wechselndem Stamm an bekannten Endungen erkennen.",
+          "sicherheit": "wahrscheinlich",
+          "herkunft": "Didaktische Ableitung"
+        }
+      ],
+      "vorwissen_deutsch": [
+        "Wollen, Ablehnen und Vorziehen unterscheiden"
+      ],
+      "herkunft": "Vorschlag, fachliche Endprüfung offen"
+    },
+    {
+      "id": "G-B1-L14-G2S",
+      "titel": "Ein Verbot ausdrücken",
+      "bestand_verweist_auf": null,
+      "vorgaenger": [
+        {
+          "id": "G-B1-L14-G1F",
+          "begruendung": "Das verneinte Willensverb im neuen Gebrauch wiedererkennen.",
+          "sicherheit": "sicher",
+          "herkunft": "Bestand: voraussetzungen"
+        },
+        {
+          "id": "G-B1-L02-G2F",
+          "begruendung": "Die Zahl der Angesprochenen bestimmt die Befehlsform.",
+          "sicherheit": "wahrscheinlich",
+          "herkunft": "Didaktische Ableitung"
+        },
+        {
+          "id": "G-B1-L01-G1F",
+          "begruendung": "Die verbotene Handlung steht in der Grundform.",
+          "sicherheit": "wahrscheinlich",
+          "herkunft": "Didaktische Ableitung"
+        }
+      ],
+      "vorwissen_deutsch": [
+        "Befehle an eine oder mehrere Personen unterscheiden"
+      ],
+      "herkunft": "Vorschlag, fachliche Endprüfung offen"
+    },
+    {
+      "id": "G-B1-L14-G2F",
+      "titel": "Perfekt der drei Willensverben",
+      "bestand_verweist_auf": null,
+      "vorgaenger": [
+        {
+          "id": "G-B1-L13-G1F",
+          "begruendung": "Die Bildung mit u und die passenden Personalendungen anwenden.",
+          "sicherheit": "sicher",
+          "herkunft": "Bestand: voraussetzungen"
+        },
+        {
+          "id": "G-B1-L14-G1F",
+          "begruendung": "Den drei Perfektstämmen das passende Willensverb zuordnen.",
+          "sicherheit": "wahrscheinlich",
+          "herkunft": "Didaktische Ableitung"
+        }
+      ],
+      "vorwissen_deutsch": [
+        "Vergangenheit ausdrücken"
+      ],
+      "herkunft": "Vorschlag, fachliche Endprüfung offen"
+    },
+    {
+      "id": "G-B1-L15-G1F",
+      "titel": "Perfektstämme mit Verdopplung oder s",
+      "bestand_verweist_auf": [
+        "G-B1-L13-G1F",
+        "G-B1-L13-G2F"
+      ],
+      "vorgaenger": [
+        {
+          "id": "G-B1-L13-G1F",
+          "begruendung": "Stammwechsel von gleichbleibenden Perfektendungen unterscheiden.",
+          "sicherheit": "sicher",
+          "herkunft": "Bestand: voraussetzungen"
+        },
+        {
+          "id": "G-B1-L13-G2F",
+          "begruendung": "Anhand der Stammformen verschiedene Vergangenheitsstämme vergleichen.",
+          "sicherheit": "sicher",
+          "herkunft": "Bestand: voraussetzungen"
+        }
+      ],
+      "vorwissen_deutsch": [
+        "Silben und Laute auseinanderhalten"
+      ],
+      "herkunft": "Vorschlag, fachliche Endprüfung offen"
+    },
+    {
+      "id": "G-B1-L15-G2F",
+      "titel": "Vokaldehnung und gleichbleibender Stamm",
+      "bestand_verweist_auf": null,
+      "vorgaenger": [
+        {
+          "id": "G-B1-L15-G1F",
+          "begruendung": "Neue Muster den bereits eingeführten Stammveränderungen gegenüberstellen.",
+          "sicherheit": "sicher",
+          "herkunft": "Bestand: voraussetzungen"
+        },
+        {
+          "id": "G-B1-L13-G2F",
+          "begruendung": "Aus der Stammformenreihe erkennen, ob der Präsensstamm im Perfekt bestehen bleibt.",
+          "sicherheit": "wahrscheinlich",
+          "herkunft": "Didaktische Ableitung"
+        }
+      ],
+      "vorwissen_deutsch": [
+        "Lange und kurze Vokale unterscheiden"
+      ],
+      "herkunft": "Vorschlag, fachliche Endprüfung offen"
+    }
+  ]
+}

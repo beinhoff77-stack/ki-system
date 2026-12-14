@@ -1,0 +1,267 @@
+{
+  "status": "Vorschlag, keine fachliche Freigabe und keine Änderung des Bestands",
+  "basis": "2b94006403eaba2993324dbbbf328123e9e67fdc",
+  "quellen": [
+    {
+      "datei": "latein/bestand/lernziele.json",
+      "blob": "139098f0a443da3da33b35fc0aa1432592b6b6d5"
+    },
+    {
+      "datei": "latein/bestand/korrekturen_offen.md",
+      "blob": "7fcbf850bd3e2fa664f727eea8eeaa1177b8ba5f"
+    }
+  ],
+  "lesart": "Nach id suchen, nr ist die Teilkartennummer ab 1. Tabellen über id/formen/Index ab 0. Leere Listen bedeuten, dass der Vorschlag aus dem Teilkartentext zu bilden ist. Quellen nur als Prüfbeleg, keine ungeprüfte Ausgabe. Wortzählung nach Leerraum. L38 als unmarkierter Überblick nach Karte 3.",
+  "kontrolle": {
+    "schritte": 205,
+    "teilkarten": 86,
+    "markiert": 20,
+    "schritte_markiert": 15,
+    "schritte_mit_L38": 16,
+    "mit_tabellenbezug": 17,
+    "ueber90": 3,
+    "weitere_schritte": 3
+  },
+  "zuordnung": [
+    {
+      "id": "G-B1-L04-G2F",
+      "nr": 3,
+      "markiert": true,
+      "tabellen": [
+        "G-B1-L04-G2F/formen/3"
+      ],
+      "vorschlag": "Vier Lernformen als Vergleich. Beschriftung der kurzen i-Erweiterung vor Anzeige fachlich klären."
+    },
+    {
+      "id": "G-B1-L13-G2F",
+      "nr": 2,
+      "markiert": true,
+      "tabellen": [],
+      "vorschlag": "Aus der Teilkarte eigene Spalten für Infinitiv, Präsens, Perfekt, Stamm und Bedeutung bilden."
+    },
+    {
+      "id": "G-B1-L13-G2F",
+      "nr": 3,
+      "markiert": true,
+      "tabellen": [
+        "G-B1-L13-G2F/formen/0",
+        "G-B1-L13-G2F/formen/1"
+      ],
+      "vorschlag": "Tabellen nebeneinander, Stamm markieren."
+    },
+    {
+      "id": "G-B1-L15-G2F",
+      "nr": 3,
+      "markiert": true,
+      "tabellen": [
+        "G-B1-L15-G2F/formen/2"
+      ],
+      "vorschlag": "Entgegen Altvermerk sechs Beispielpaare vorhanden. Beide Reihen nach sechs Perfektarten transponieren."
+    },
+    {
+      "id": "G-B1-L19-G1F",
+      "nr": 1,
+      "markiert": true,
+      "tabellen": [
+        "G-B1-L19-G1F/formen/0",
+        "G-B1-L19-G1F/formen/2",
+        "G-B1-L19-G1F/formen/4"
+      ],
+      "vorschlag": "Nur Nom. Sg. der drei Gruppen für m/f/n nebeneinander."
+    },
+    {
+      "id": "G-B1-L22-G1F",
+      "nr": 3,
+      "markiert": true,
+      "tabellen": [],
+      "vorschlag": "Vier Sechserreihen aus Teilkarte, jeweils mit deutscher Bedeutung der ersten Person."
+    },
+    {
+      "id": "G-B1-L23-G1F",
+      "nr": 2,
+      "markiert": true,
+      "tabellen": [
+        "G-B1-L23-G1F/formen/1",
+        "G-B1-L23-G1F/formen/2"
+      ],
+      "vorschlag": "Je sechs Formen einzeln anzeigen. Tabellenkopf zur i-Erweiterung prüfen."
+    },
+    {
+      "id": "G-B1-L23-G1F",
+      "nr": 3,
+      "markiert": true,
+      "tabellen": [
+        "G-B1-L23-G1F/formen/3",
+        "G-B1-L23-G1F/formen/4"
+      ],
+      "vorschlag": "Je Person und Zahl gegenüberstellen."
+    },
+    {
+      "id": "G-B1-L23-G1F",
+      "nr": 4,
+      "markiert": true,
+      "tabellen": [
+        "G-B1-L23-G1F/formen/5",
+        "G-B1-L23-G1F/formen/6"
+      ],
+      "vorschlag": "Vier Sechserreihen nach Person aufteilen."
+    },
+    {
+      "id": "G-B1-L24-G1S",
+      "nr": 2,
+      "markiert": true,
+      "tabellen": [
+        "G-B1-L24-G1S/formen/1"
+      ],
+      "vorschlag": "Vier Sinnrichtungen mit Subjunktionen verbinden."
+    },
+    {
+      "id": "G-B1-L24-G2S",
+      "nr": 2,
+      "markiert": true,
+      "tabellen": [
+        "G-B1-L24-G2S/formen/0"
+      ],
+      "vorschlag": "Zeilen 1–3 als Tempusvergleich, Infinitive aus Zeile 4 absetzen. Verwendung separat prüfen."
+    },
+    {
+      "id": "G-B2-L27-G2F",
+      "nr": 3,
+      "markiert": true,
+      "tabellen": [
+        "G-B2-L27-G2F/formen/3",
+        "G-B2-L27-G1F/formen/2",
+        "G-B2-L27-G1F/formen/3",
+        "G-B2-L27-G1F/formen/4"
+      ],
+      "vorschlag": "Futurzeilen 2 bis 4 mit Präsens aus Vorgängerschritt paaren. Vokallängen getrennt kontrollieren."
+    },
+    {
+      "id": "G-B2-L29-G2F",
+      "nr": 1,
+      "markiert": true,
+      "tabellen": [
+        "G-B2-L29-G2F/formen/0"
+      ],
+      "vorschlag": "Grundzahl und Ordnungszahl gegenüberstellen."
+    },
+    {
+      "id": "G-B2-L29-G2F",
+      "nr": 2,
+      "markiert": true,
+      "tabellen": [
+        "G-B2-L29-G2F/formen/1"
+      ],
+      "vorschlag": "Auf Zehner 20 bis 90 begrenzen."
+    },
+    {
+      "id": "G-B2-L30-G1F",
+      "nr": 3,
+      "markiert": true,
+      "tabellen": [],
+      "vorschlag": "Drei Beispiele direkt aus der Teilkarte nach Bezugswort, PPP und Genus strukturieren."
+    },
+    {
+      "id": "G-B2-L34-G2S",
+      "nr": 3,
+      "markiert": true,
+      "tabellen": [
+        "G-B2-L34-G2S/formen/0"
+      ],
+      "vorschlag": "Drei Zeilen als Fundstelle. Für die App eigene geprüfte Beispiele verwenden."
+    },
+    {
+      "id": "G-B2-L35-WHF",
+      "nr": 1,
+      "markiert": true,
+      "tabellen": [
+        "G-B2-L35-WHF/formen/0"
+      ],
+      "vorschlag": "Nach Konjugation und Zeit ordnen."
+    },
+    {
+      "id": "G-B2-L35-WHF",
+      "nr": 3,
+      "markiert": true,
+      "tabellen": [
+        "G-B2-L35-WHF/formen/2"
+      ],
+      "vorschlag": "Tempus der Hilfsform und Ergebnis zuordnen."
+    },
+    {
+      "id": "G-B2-L38-G1S",
+      "nr": 3,
+      "markiert": false,
+      "tabellen": [],
+      "vorschlag": "Nach Teilkarte 3 die drei Satzarten als positive und negative Paare aus den drei Teilkarten erstellen. Fragment vorher prüfen."
+    },
+    {
+      "id": "G-B3-L51-G1F",
+      "nr": 3,
+      "markiert": true,
+      "tabellen": [
+        "G-B3-L51-G1F/formen/0",
+        "G-B3-L51-G1F/formen/2"
+      ],
+      "vorschlag": "Singularreihen sind Teilbeleg. Vergleich mit alternativer Superlativbildung aus Teilkarte ergänzen."
+    },
+    {
+      "id": "G-B3-L53-WHS",
+      "nr": 1,
+      "markiert": true,
+      "tabellen": [
+        "G-B3-L53-WHS/formen/0"
+      ],
+      "vorschlag": "Sechs Zeilen. Zeiten und Modi ausschreiben, Infinitiv absetzen."
+    }
+  ],
+  "teilung": [
+    {
+      "id": "G-B1-L19-G1F",
+      "nr": 2,
+      "woerter": 92,
+      "teilen_nach_wort": 28,
+      "neue_laengen": [
+        28,
+        64
+      ]
+    },
+    {
+      "id": "G-B2-L34-G2S",
+      "nr": 1,
+      "woerter": 100,
+      "teilen_nach_wort": 31,
+      "neue_laengen": [
+        31,
+        69
+      ]
+    },
+    {
+      "id": "G-B3-L68-G2S",
+      "nr": 2,
+      "woerter": 97,
+      "teilen_nach_wort": 29,
+      "neue_laengen": [
+        29,
+        68
+      ]
+    }
+  ],
+  "weitere_hinweise": [
+    {
+      "id": "G-B3-L52-G1F",
+      "tabelle": "G-B3-L52-G1F/formen/1",
+      "vorschlag": "Adverbien ihren Grundformen zuordnen und Sternchenverweise prüfen."
+    },
+    {
+      "id": "G-B3-L54-G3S",
+      "tabelle": "G-B3-L54-G3S/formen/0",
+      "vorschlag": "Zeitfolge verknüpfen."
+    },
+    {
+      "id": "G-B3-L61-WHS",
+      "tabelle": "G-B3-L61-WHS/formen/1",
+      "vorschlag": "Ablativfunktionen mit eigenen Beispielen wiederholen."
+    }
+  ]
+}

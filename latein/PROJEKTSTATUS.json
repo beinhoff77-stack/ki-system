@@ -1,12 +1,13 @@
 {
   "stand": "2026-12-14",
-  "werkstatt": 1848,
+  "werkstatt": 1850,
   "frist": "Buchzugang bis 2027-01-08",
   "aufgaben": [
     {
       "id": 1,
       "status": "geplant",
-      "aufgabe": "Druckprüfung ist gelesen, aber nicht ausgewertet. Die vier Dateien in `bestand/feinarbeit12_vorschlaege/` (`druckpruefung_f9_ergebnis`, `druckpruefung_block2_ergebnis`, `buchpunkte_sichtung`, `druckpruefung_block3_ergebnis`, je .md und .json) gegenlesen und entscheiden, was vor dem 8.1. noch einmal ans Buch muss: die als „Sicherheit mittel“ markierten Zeichen (Block 3: X1, 87, 89, 142, 149), Punkt 11 (Formentabellen zu quisnam, quisque, quisquam, ambō: in Band 3 nicht gefunden, Band 1 und 2 nur schwach belegt, weil die Reader-Suche rund 20 Sekunden braucht), die fünf unklar formulierten Punkte (Nr. 107, 120, 163, 167, 169) und die 77 Punkte der Gruppe „braucht das Buch nicht“ (das ist eine Einschätzung des Helfers). Weitere Buchleser-Läufe macht Claude auf deine Anweisung, oder du selbst; nie zwei Leser gleichzeitig im Reader."
+      "aufgabe": "Vor dem 8. Januar 2027 acht gezielte Buchprüfungen bündeln. Kein erneuter Reader-Lauf erfolgt.",
+      "beleg": "bestand/feinarbeit12_vorschlaege/druck.md"
     },
     {
       "id": 2,
@@ -22,18 +23,20 @@
     {
       "id": 4,
       "status": "geplant",
-      "aufgabe": "R2 Vokallängen unabhängig prüfen. Benotung gesperrt. Lücken schließen (Stamm bei quis, quaesō, licet, nihil, fūr; Genitiv bei amor, dolor, clāmor, honor, senātor, gladiātor, mercātor; Vokativ Plural; dīc/fac; Gen. Pl. -ium); dann L13–25 (braucht die Stammformen aus Nr. 3).",
-      "beleg": "Werkstatt 1848"
+      "aufgabe": "R2: 959 Formen noch ohne diesen externen Längentest, 4 Testfälle mit Rōmānus erneut prüfen. Benotung gesperrt. Lücken schließen (Stamm bei quis, quaesō, licet, nihil, fūr; Genitiv bei amor, dolor, clāmor, honor, senātor, gladiātor, mercātor; Vokativ Plural; dīc/fac; Gen. Pl. -ium); dann L13–25 (braucht die Stammformen aus Nr. 3).",
+      "beleg": "Werkstatt 1848 und 1850, plan/formen_erzeugung/Fremdcode_1850.md"
     },
     {
       "id": 5,
       "status": "geplant",
-      "aufgabe": "Vorgänger-Kennungen für L13–68; Fehlerkatalog ab L4; fünf Fehlformen aus dem Fehlerkatalog prüfen."
+      "aufgabe": "Vorschlag L13–15 fachlich gegenprüfen. Voraussetzungen L16–68 ergänzen. Fehlerkatalog ab L4 und fünf Fehlformen prüfen.",
+      "beleg": "plan/vorgaenger/vorgaenger_L13-L15_vorschlag.json"
     },
     {
       "id": 6,
       "status": "geplant",
-      "aufgabe": "Regelkarten: 16 Schritte brauchen eine Tabelle, 3 Teilkarten über 90 Wörter (`bestand/korrekturen_offen.md`). Zusatzziele: Kennung Wortbildung Band 3."
+      "aufgabe": "Tabellenzuordnung und Teilungsvorschläge für drei lange Karten prüfen. 17/21 Ansichten mit Verweisen, vier zu gestalten. Drei weitere Hinweise prüfen. Wortbildung Band 3 kennzeichnen.",
+      "beleg": "bestand/feinarbeit12_vorschlaege/karten.json"
     },
     {
       "id": 7,
@@ -80,8 +83,9 @@
     },
     {
       "id": "14b",
-      "status": "geplant",
-      "aufgabe": "Wiederholungsplaner vergleichen. Externer Formenabgleich siehe plan/pilot03/Stand.md."
+      "status": "abgeschlossen",
+      "aufgabe": "Drei Bausteine von Claude getestet. Eigene Wiederholungsleiter für Pilot beibehalten, Formenwerkzeuge als Gegenprobe. Rest siehe 4.",
+      "beleg": "Werkstatt 1850, plan/formen_erzeugung/Fremdcode_1850.md"
     },
     {
       "id": "Testrest",

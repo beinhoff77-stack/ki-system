@@ -560,11 +560,15 @@ begin
         else "  raise notice 'STUFE3-REGEL ZURÜCKSETZEN %', v_kurz;\n") + 'end $s3z$;\n'
 
 
+VERMERK = '-- ÜBERHOLT durch stufe3_regel_einschalten_v3.sql (Einschalten) – diese Datei prüft die Liste fest auf 380 Zeilen und bricht nach der Etappe aufteilen (383 Zeilen) ab: nichts geändert.\n'
+
+
 def dateien(liste=None, kb_md5=KB_LIVE_MD5, el_md5=EL_LIVE_MD5):
     e = paket(False, liste, kb_md5, el_md5)
+    vm = lambda t: VERMERK + t   # Kopfvermerk (13.12.): die feste Prüfung auf 380 Zeilen bricht nach der Etappe aufteilen ab; Einschalten jetzt über v3
     return {MIGRATION: e, AUS / 'stufe3_regel_einspielen.sql': e, AUS / 'stufe3_regel_probe.sql': paket(True, liste, kb_md5, el_md5),
-            AUS / 'stufe3_regel_einschalten.sql': einschalten(False, liste, kb_md5, el_md5),
-            AUS / 'stufe3_regel_einschalten_probe.sql': einschalten(True, liste, kb_md5, el_md5),
+            AUS / 'stufe3_regel_einschalten.sql': vm(einschalten(False, liste, kb_md5, el_md5)),
+            AUS / 'stufe3_regel_einschalten_probe.sql': vm(einschalten(True, liste, kb_md5, el_md5)),
             AUS / 'stufe3_regel_einheit_lesen.sql': lesen_einheit(),
             AUS / 'stufe3_regel_zuordnung_lesen.sql': lesen_zuordnung(liste), AUS / 'stufe3_regel_etappen_lesen.sql': lesen_etappen(liste),
             AUS / 'stufe3_regel_karten_lesen.sql': lesen_karten(liste), AUS / 'stufe3_regel_zuruecksetzen.sql': zuruecksetzen(False),

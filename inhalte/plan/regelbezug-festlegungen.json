@@ -92,6 +92,13 @@
    "regel": "id.zahlen.zahlengerade",
    "weitere": [],
    "begruendung": "Die Karte lehrt Brüche und negative Brüche am Zahlenstrahl: weiter links ist kleiner."
+  },
+  "aufteilen": {
+   "regel": "rr.verhaeltnis",
+   "weitere": [
+    "id.verhaeltnisse.wert_fuer_eins"
+   ],
+   "begruendung": "Aufteilen im Verhältnis: erst auf einen Teil (Wert für eins), dann auf viele; passt zur Regel „Erst auf eins, dann auf viele“."
   }
  },
  "bruch.dezimal": {

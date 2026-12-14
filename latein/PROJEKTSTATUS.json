@@ -1,0 +1,115 @@
+{
+  "stand": "2026-12-14",
+  "werkstatt": 1848,
+  "frist": "Buchzugang bis 2027-01-08",
+  "aufgaben": [
+    {
+      "id": 1,
+      "status": "geplant",
+      "aufgabe": "Druckprüfung ist gelesen, aber nicht ausgewertet. Die vier Dateien in `bestand/feinarbeit12_vorschlaege/` (`druckpruefung_f9_ergebnis`, `druckpruefung_block2_ergebnis`, `buchpunkte_sichtung`, `druckpruefung_block3_ergebnis`, je .md und .json) gegenlesen und entscheiden, was vor dem 8.1. noch einmal ans Buch muss: die als „Sicherheit mittel“ markierten Zeichen (Block 3: X1, 87, 89, 142, 149), Punkt 11 (Formentabellen zu quisnam, quisque, quisquam, ambō: in Band 3 nicht gefunden, Band 1 und 2 nur schwach belegt, weil die Reader-Suche rund 20 Sekunden braucht), die fünf unklar formulierten Punkte (Nr. 107, 120, 163, 167, 169) und die 77 Punkte der Gruppe „braucht das Buch nicht“ (das ist eine Einschätzung des Helfers). Weitere Buchleser-Läufe macht Claude auf deine Anweisung, oder du selbst; nie zwei Leser gleichzeitig im Reader."
+    },
+    {
+      "id": 2,
+      "status": "geplant",
+      "aufgabe": "Aus der Druckprüfung in den Bestand einzuarbeiten (als Vorschlag für Fassung 10): drei Regeltexte fachlich neu prüfen (Block 1, Nr. 9, 20, 21: Buch sagt „immer ein ‚als‘“, „in unmittelbarer Nähe des Sprechers“, „immer im Konjunktiv“); vier Seitenangaben korrigieren; Akute im Buch sind Betonungszeichen, keine Längen (cécidī, óccidī, áccidit, tétigī, intéllegō; Band 2 druckt intellegō ohne Akut); ārdēre ist im Buch uneinheitlich (arsī im Anhang, ārsī im Verzeichnis); Abweichungen aus Block 3: Punkt 27 (nūllo modō), 29 (Glossen in L25: Latein aus dem Buch, Deutsch ergänzt), 43 (kein doppeltes Beispiel), X1 (monuimus), X2 (agĕris: S. 191 Akut, S. 237 Breve), 158 (Druck sagt „kons. Dekl.“); placēre steht im Anhang nur als „mihī placet“."
+    },
+    {
+      "id": 3,
+      "status": "geplant",
+      "aufgabe": "F10-Vorschlag mit 219 Verben liegt vor. R1 Quellen zu Verbpaaren klären. Import bleibt gesperrt.",
+      "beleg": "Werkstatt 1848"
+    },
+    {
+      "id": 4,
+      "status": "geplant",
+      "aufgabe": "R2 Vokallängen unabhängig prüfen. Benotung gesperrt. Lücken schließen (Stamm bei quis, quaesō, licet, nihil, fūr; Genitiv bei amor, dolor, clāmor, honor, senātor, gladiātor, mercātor; Vokativ Plural; dīc/fac; Gen. Pl. -ium); dann L13–25 (braucht die Stammformen aus Nr. 3).",
+      "beleg": "Werkstatt 1848"
+    },
+    {
+      "id": 5,
+      "status": "geplant",
+      "aufgabe": "Vorgänger-Kennungen für L13–68; Fehlerkatalog ab L4; fünf Fehlformen aus dem Fehlerkatalog prüfen."
+    },
+    {
+      "id": 6,
+      "status": "geplant",
+      "aufgabe": "Regelkarten: 16 Schritte brauchen eine Tabelle, 3 Teilkarten über 90 Wörter (`bestand/korrekturen_offen.md`). Zusatzziele: Kennung Wortbildung Band 3."
+    },
+    {
+      "id": 7,
+      "status": "geplant",
+      "aufgabe": "In `plan/aufbau_vorbereitung/aufgabenformen/empfehlung.md` die Zahl der Modell-Anfragen neu rechnen (Vermerk am Dateiende); neuer Wert laut Lernweg: 0,5 bis 2,5 je Kind und Lerntag."
+    },
+    {
+      "id": 8,
+      "status": "geplant",
+      "aufgabe": "Q5 Entscheiden, wie die reagierende Bühne in der Lernprobe erprobt wird. Die bisherige Probe testet Regelvermittlung.",
+      "beleg": "Werkstatt 1848"
+    },
+    {
+      "id": 9,
+      "status": "blockiert",
+      "aufgabe": "Vor Kinderlauf Q1 ganze Sätze, Q2 deutsche Auswahl, Q4 Zugang und Auswertung klären. Q3 Zeichensetzung mitnehmen. Q6 Übersetzung als Diagnose, Q7 Belastung beobachten.",
+      "beleg": "Werkstatt 1848"
+    },
+    {
+      "id": 10,
+      "status": "geplant",
+      "aufgabe": "Eigene lateinische Sätze: Bedarf laut Lernweg 189–289 für L1–L3, hochgerechnet 4.200–6.100 bei herkömmlicher Bauweise; die Konzepte rechnen mit 800–1.800 bei Mehrfachnutzung. Verfahren: schreiben, Skript prüft Wortschatz- und Stoffgrenze, blindes Gegenlösen, Endprüfung durch den Prüfer."
+    },
+    {
+      "id": 11,
+      "status": "geplant",
+      "aufgabe": "Tests vor dem App-Bau: Stimmen Fehlerart und Hinweis der Modell-Bewertung? Kann das Modell in einem 60-Wörter-Text Fehler zählen? Mit echten Kinderantworten wiederholen."
+    },
+    {
+      "id": 12,
+      "status": "geplant",
+      "aufgabe": "Schulaufgaben: amtliche Fehlerwertung Bayern beschaffen; Muster „Schulaufgabe nach Lektion X“; wie der Aufgabenteil bekannte Buchtexte abfragt, ohne sie abzulegen."
+    },
+    {
+      "id": 13,
+      "status": "geplant",
+      "aufgabe": "Aufbau-Entwurf vom 11.12. (claude.ai-Projekt, nicht im Repo) ist durch Lernweg und Konzept überholt; Etappengrößen neu festlegen."
+    },
+    {
+      "id": "14a",
+      "status": "abgeschlossen",
+      "aufgabe": "Übernahme fachneutraler Teile geprüft",
+      "beleg": "plan/pilot02/geruest.md"
+    },
+    {
+      "id": "14b",
+      "status": "geplant",
+      "aufgabe": "Wiederholungsplaner vergleichen. Externer Formenabgleich siehe plan/pilot03/Stand.md."
+    },
+    {
+      "id": "Testrest",
+      "status": "wartet",
+      "aufgabe": "latein-gpt-test nur nach Freigabe zurückbauen und kontrollieren."
+    },
+    {
+      "id": "Organisation",
+      "status": "in Arbeit",
+      "aufgabe": "Punkt 1 beschlossen. Als Nächstes Helfereinsatz analysieren."
+    },
+    {
+      "id": "Ansicht",
+      "status": "Idee",
+      "aufgabe": "Mobile Standansicht aus dieser Datei ableiten. Kein zweites manuelles Register."
+    },
+    {
+      "id": "Pilot03",
+      "status": "abgeschlossen",
+      "aufgabe": "Zweitagesprobe und unabhängige fachliche Prüfung der Karten. Kinderlauf separat unter 9.",
+      "beleg": "Werkstatt 1848"
+    }
+  ],
+  "entscheidungen_offen": [
+    "Welches Gesamtkonzept bzw. welcher Rahmen (Theater, Werkstatt, Maschine, Stadt, Chronik). Er hat die fünf Volltexte nicht gelesen. Einschätzung von Claude (befangen): Kern „Umstecken und vorhersagen“ aus Konzept A, Strenge aus E, Geschichte als Rahmen.",
+    "Rückmeldung zur anklickbaren Probe `plan/probe_l1/` (fühlt sich „selbst entdecken“ so richtig an?).",
+    "Muster-Schulaufgabe Klasse 6 v2: Notengrenze Aufgabenteil, Gewichtung von Auslassungen.",
+    "Soll das Kind Längenzeichen eingeben können oder müssen?"
+  ],
+  "zurueckgestellt": "Klasse 9/10; Datenbank-Ablage; Catlux; zweiter Englisch-Durchgang; 298 Formvarianten und Eigennamen (bewusst offen)."
+}

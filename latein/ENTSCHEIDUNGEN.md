@@ -1,0 +1,13 @@
+# Entscheidungen · 14.12.2026
+
+Stufe C beschlossen, damit der Auftraggeber nicht jedes Arbeitspaket anstoßen muss. Grenzen und Aufräumregel in AGENTS.md. Eigenständige App, fachneutrale Teile nach Prüfung wiederverwenden (1841).
+
+- Ziel: Zwei Kinder (11 und 14), beide bei null, bringen sich mit der App selbst Latein bei. Stoff vorerst Klasse 6–8 (Adeamus C Band 1–3 als Datenbasis und Messlatte); Klasse 9/10 später. Eigenes System, folgt dem Buch nicht blind; Lernstand je Buchlektion messbar.
+- Wortkarten dreisprachig (Latein, Deutsch als Hauptbedeutung, Englisch als Zugabe). Wortschatz Latein/Deutsch exakt wie im Buch.
+- Keine festen Tagesminuten. „Gekonnt“ geht nie automatisch verloren. Eigener Wiederholungsmodus.
+- KI in der App nur, wo unbedingt nötig: Bewertung frei getippter Übersetzungen durch ein Modell (getestet: GPT-6 Luna mit kurzem Nachdenken, Ersatz Claude Haiku 5.5). Variantenlisten ohne KI sind verworfen. Alles andere prüft die App selbst.
+- Prüfung der Inhalte durch ChatGPT und Claude, keine automatische Zweitprüfung über OpenRouter-Modelle.
+- Schulaufgaben nach bayerischem Muster sind nötig; vorerst ohne das Bezahlportal Catlux. Englisch: kein zweiter Prüfdurchgang vorerst.
+- Probelauf mit den Kindern startet bei Lektion 1 und 2, Transfer in Lektion 3.
+- Er will kreative Ideen und anschauliche Erklärungen (wieso, wie, warum), Skizzen und etwas zum Anfassen. Lange Texte liest er nicht. Seine eigene Idee (kein Muss): durchlaufende Abenteuer-Geschichte mit Cliffhangern, Spezialeffekten, Schnellraterunden, Übungsplatz.
+- Zum Gesamtkonzept hat er noch NICHT entschieden (siehe PROJEKTSTATUS.json).

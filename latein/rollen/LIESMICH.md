@@ -1,6 +1,6 @@
 # Helfer-Rollen Latein-App (Stand 14.12.2026)
 
-Verbindliche Rollen laut Wunsch 183, Übergabe 1840 und Bestätigung 1842. Sebastian entscheidet. ChatGPT leitet mit eigenen Helfern, Claude prüft unabhängig. Die Latein-App bleibt eigenständig. Einzige Aufgabenliste in UEBERGABE_AN_GPT.md §6. Keine Namen, Lerndaten oder Schlüssel im Repo. Freigaben gelten nur im genannten Umfang. Keine bezahlten Aktionen, Veröffentlichungen oder Datenbankänderungen ohne ausdrückliche Freigabe.
+Verbindliche Rollen laut Wunsch 183, Übergabe 1840 und Bestätigung 1842. Sebastian entscheidet. ChatGPT leitet mit eigenen Helfern, Claude prüft unabhängig. Die Latein-App bleibt eigenständig. Einzige Aufgabenliste in PROJEKTSTATUS.json. Keine Namen, Lerndaten oder Schlüssel im Repo. Freigaben gelten nur im genannten Umfang. Keine bezahlten Aktionen, Veröffentlichungen oder Datenbankänderungen ohne ausdrückliche Freigabe.
 
 Grundsatz von Sebastian: so gut wie noetig, so billig wie moeglich. Der Projektleiter denkt, entscheidet und delegiert; er liest keine Rohdaten und baut nichts selbst. Jeder Auftrag nennt nur: Rolle (Datei hier), Aufgabe, Eingangsdateien, Ausgabedatei. Die Rolle steht in der Datei, nicht im Auftrag.
 
@@ -32,7 +32,7 @@ Regeln fuer alle Helfer
 3. Pruefkette fuer eigenes Latein und Aufgaben: Autor -> Skript (Lemma, Form, Konstruktion, Stoffgrenze je Lektion) -> blindes Loesen durch einen zweiten Helfer OHNE Loesungsschluessel, dann Sollvergleich und gezielte Gegenbeispiele -> Endpruefung durch Claude. Uneinigkeit oder fehlender Beleg: Einzelfall sperren.
 4. Entscheidung Sebastian 13.12.: Geprueft wird weiter von ChatGPT und Claude, KEINE automatische Zweitpruefung ueber OpenRouter-Modelle. Die OpenRouter-Modelle bleiben dem Bewerten von Schuelerantworten in der App vorbehalten (und Tests dazu).
 5. Pruefpakete fuer Claude: eine Fragestellung, 20-40 kurze Aufgaben oder 1-2 Texte; Paket-Kennung, feste Commit-Kennung, direkter Dateilink, Abnahmekriterien; nur Aenderungen plus noetigen Kontext; Soll und Begruendung getrennt fuer den zweiten Durchgang. Rueckgabe je Befund: Kennung, Schwere, Beleg, Korrektur, Testfall.
-6. Tagespakete: 3-5 Pakete mit Rolle, Eingang, Ausgabe, Abnahmetest; nur unabhaengige parallel; EINE Freigabe von Sebastian mit Umfang, Kostenobergrenze und Stopps. Bericht an ihn nur an Meilensteinen, bei Budgetgrenze oder echtem Blocker.
+6. Leitung gemäß AGENTS.md Stufe C. Nur unabhängige Aufgaben parallel, Umfang nach Nutzen. Keine neue Freigabe je Tagespaket. An Meilensteinen, bei Budgetgrenzen oder echten Hindernissen berichten.
 7. Erst schmal: zwei aufeinander aufbauende Lektionen plus eine Transferaufgabe in einer dritten bis zum Probelauf mit beiden Kindern; dann in die Breite.
 8. Qualitaet messen: je Aufgabenart ein zurueckgehaltener, fachlich bestaetigter Testsatz; Fehlannahmen und Fehlablehnungen getrennt zaehlen; im Probelauf jede neue Vorlage pruefen, danach 10 % Stichprobe je Typ (mindestens 5); jeder bestaetigte Fehler wird ein Dauertest; bei Modell- oder Anweisungswechsel den ganzen Testsatz neu laufen lassen.
 9. Kosten messen: je Paket Anstöße, Helferläufe, Tokens, API-Kosten, Wartezeit und Nacharbeit festhalten (eine Woche lang), dann nachsteuern.

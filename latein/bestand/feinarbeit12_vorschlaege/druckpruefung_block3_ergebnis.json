@@ -1,0 +1,467 @@
+{
+ "meta": {
+  "gruppe1": 38,
+  "punkte_bearbeitet": 38,
+  "eintraege": 44,
+  "zaehlung": {
+   "nicht gefunden": 1,
+   "gefunden: Perfekt licuit im Anhang; weitere Formen im Buch nicht angegeben": 1,
+   "gleich": 33,
+   "Druck weicht ab": 5,
+   "Beleg zu Punkt 142": 1,
+   "Beleg für Punkt 149": 1,
+   "gefunden: Tabellen 3.4 und 3.5 stehen beide auf B3 S.179, 3.4 vor 3.5": 1,
+   "gleich für S.237": 1
+  },
+  "abweichend": [
+   "23-B2",
+   "27",
+   "29",
+   "43",
+   "X1"
+  ],
+  "unbearbeiteter_rest": []
+ },
+ "punkte": [
+  {
+   "nr": "11",
+   "kennung": "L-quisnam, L-ambo, L-quisque, L-quisquis, L-quisquam",
+   "band": 3,
+   "stelle": "B3 Tabellenteil S.178-180 (3.1-3.6.3) und S.167 (L66 G1F), S.211 (Register); B1/B2 nur Suche",
+   "bestand": "laut Sichtung am Buch zu prüfen: Formentabellen zu diesen Pronomen",
+   "druck": "B3 Tabellenteil Pronomina: 3.1 Personal-, 3.2 Possessiv-, 3.3 Demonstrativpronomina (S.179 u.a. is/idem/ipse), 3.4 Relativ- (quī, quaecumque), 3.5 Interrogativ- (quis?, quid?), 3.6.1 aliquis, 3.6.2 quīdam, 3.6.3 nēmō/nūllus: keine Tabelle zu quisnam, quisque, quisquam, ambō. quisquis steht nur in B3 S.167 (L66 G1F) als Regel/Merkkasten \"quis-quis, quis-quis, quid-quid\" und im Register S.211, keine Formentabelle. B1: Suche quisque/quisquam/quisnam/quisquis 0 Treffer, ambo nur andere Wörter; B2: Suche quisq 0 Treffer",
+   "urteil": "nicht gefunden (keine Formentabelle zu quisnam, quisque, quisquam, ambō; quisquis nur als Regel in L66)",
+   "sicherheit": "B3 sicher (Tabellenseiten gelesen); B1/B2 nur Reader-Suche, deren Trefferzähler erst nach 10-20 s steht, daher B1/B2-Nullen mittel bis niedrig"
+  },
+  {
+   "nr": "20",
+   "kennung": "L-licet",
+   "band": 1,
+   "stelle": "B1 S.253 Anhang Nr.60; Wortschatz S.158 (L8)",
+   "bestand": "nur Nennform licet (m. Dat. und Inf.)",
+   "druck": "Anhang: (licēre) – licet – licuit (ohne PPP-Feld), Bedeutung \"es ist möglich (, zu tun); es ist erlaubt (, zu tun)\"; Wortschatz L8: licet (m. Dat. und Inf.) nur Nennform",
+   "urteil": "gefunden: Perfekt licuit im Anhang; weitere Formen im Buch nicht angegeben",
+   "sicherheit": "sicher; Makron auf dem ē der Klammerform (licēre) als Makron gelesen (mittel)"
+  },
+  {
+   "nr": "23",
+   "kennung": "L-intellegere",
+   "band": 1,
+   "stelle": "B1 S.157 Wortschatz L7",
+   "bestand": "intellegere, intéllegō",
+   "druck": "intellegere, intéllegō (Akut auf dem zweiten e der Personalform, Makron auf ō; Nennform ohne Zeichen)",
+   "urteil": "gleich (Bestätigung Wortschatz B1 L7; B2 L32 S.161 folgt in Band 2)",
+   "sicherheit": "sicher; Akut klar von Makron unterscheidbar"
+  },
+  {
+   "nr": "23-B2",
+   "kennung": "Ergänzung zu 23",
+   "band": 2,
+   "stelle": "B2 S.161 Wortschatz L32 (Kasten)",
+   "bestand": "B1: intéllegō mit Akut",
+   "druck": "intellegere, intellegō, intellēxī, intellēctum und neglegere, neglegō, neglēxī, neglēctum jeweils ohne Akut; in derselben Box occidere, óccidō, óccidī mit Akut auf dem ersten o",
+   "urteil": "Druck weicht ab (B2 druckt intellegō ohne Akut, B1 mit Akut)",
+   "sicherheit": "sicher"
+  },
+  {
+   "nr": "24",
+   "kennung": "L-tangere",
+   "band": 1,
+   "stelle": "B1 S.166 (Wortschatz 15), B1 S.252 Anhang Nr.40, B2 S.168 (Wortschatz 38)",
+   "bestand": "tétigī (Akut) in B1 Wortschatz und Anhang; tetigī (Länge) in B2 L38",
+   "druck": "B1 S.166: tangere, tangō, tétigī (Akut auf e, Makron auf ī); B1 S.252 Nr.40: tangere, tangō, tétigī (Akut auf e, Makron auf ī); B2 S.168: tangere, tangō, tetigī, tāctum (kein Akut, Makron auf ī)",
+   "urteil": "gleich (Akut in B1 an beiden Stellen, B2 ohne Akut)",
+   "sicherheit": "sicher"
+  },
+  {
+   "nr": "24-B2",
+   "kennung": "L-tangere",
+   "band": 2,
+   "stelle": "B2 S.168 Wortschatz L38",
+   "bestand": "tetigī (Länge, kein Akut)",
+   "druck": "tangere, tangō, tetigī, tāctum: tetigī mit Makron auf ī, kein Akut; B1-Teil folgt (S.166 / S.252)",
+   "urteil": "gleich (B2-Teil)",
+   "sicherheit": "sicher (Zoom)"
+  },
+  {
+   "nr": "25",
+   "kennung": "L-fingere",
+   "band": 1,
+   "stelle": "B1 S.168 Wortschatz L16",
+   "bestand": "fingere, fingō, fīnxī",
+   "druck": "fingere, fingō, fīnxī (Makron auf ī in fīnxī)",
+   "urteil": "gleich (B1-Teil; B2 L37 folgt in Band 2)",
+   "sicherheit": "sicher (Zoom)"
+  },
+  {
+   "nr": "25-B2",
+   "kennung": "Ergänzung zu 25",
+   "band": 2,
+   "stelle": "B2 S.167 Wortschatz L37",
+   "bestand": "fīnxī mit Makron",
+   "druck": "fingere, fingō, fīnxī, fictum (Makron auf ī); in derselben Tabelle exstinguere, exstinguō, exstīnxī, exstīnctum",
+   "urteil": "gleich",
+   "sicherheit": "sicher"
+  },
+  {
+   "nr": "26",
+   "kennung": "L-sinere",
+   "band": 1,
+   "stelle": "B1 S.173 Wortschatz L21",
+   "bestand": "sinere, sinō, sīvī",
+   "druck": "sinere, sinō, sīvī (Makron nur in sīvī)",
+   "urteil": "gleich (B1-Teil; B2 L36 folgt in Band 2)",
+   "sicherheit": "sicher (Zoom)"
+  },
+  {
+   "nr": "26-B2",
+   "kennung": "Ergänzung zu 26",
+   "band": 2,
+   "stelle": "B2 S.166 Wortschatz L36",
+   "bestand": "sivi ohne Länge",
+   "druck": "sinere, sino, sivi, situm: weder sino noch sivi tragen ein Zeichen (anders als B1: sinō, sīvī); in derselben Tabelle dēsinō mit Makron",
+   "urteil": "gleich (B2 ohne Längenzeichen)",
+   "sicherheit": "sicher (Zoom)"
+  },
+  {
+   "nr": "27",
+   "kennung": "W-B1-L22-18",
+   "band": 1,
+   "stelle": "B1 S.175 Wortschatz L22",
+   "bestand": "Normalform nūllō modō; Quelle nūllo modō",
+   "druck": "nūllo modō (ū mit Makron, zweites o ohne Zeichen, modō mit Makron)",
+   "urteil": "Druck weicht ab (gedruckt ist nūllo ohne Makron auf dem zweiten o)",
+   "sicherheit": "mittel-hoch (Zoom, kursive kleine Schrift)"
+  },
+  {
+   "nr": "29",
+   "kennung": "W-B1-L25-01..04",
+   "band": 1,
+   "stelle": "B1 S.144 (Lektion 25, Sachinformation)",
+   "bestand": "nūbēs, cinis, avunculus, liber: ergänzt, steht nicht im Buch",
+   "druck": "im Fließtext als Glossen gedruckt: (nūbēs, -is), (cinis, -eris), (avunculus), (liber, librī); keine deutschen Bedeutungen daneben",
+   "urteil": "Druck weicht ab (die lateinischen Angaben stehen im Buch; nur die deutsche Bedeutung ist ergänzt)",
+   "sicherheit": "sicher"
+  },
+  {
+   "nr": "35",
+   "kennung": "G-B1-L04-G1F",
+   "band": 1,
+   "stelle": "B1 S.188",
+   "bestand": "colĕre (Breve) im Infinitiv",
+   "druck": "Tabellentitel \"Kons. Konj.: colĕre – verehren\" und Bausteinkasten \"-ĕ-\": Breve (rundes Kürzezeichen); col-ō mit Makron",
+   "urteil": "gleich",
+   "sicherheit": "sicher (starker Zoom, Breve rund, kein Makron)"
+  },
+  {
+   "nr": "42",
+   "kennung": "G-B1-L11-G2F",
+   "band": 1,
+   "stelle": "B1 S.205",
+   "bestand": "Nom. Sg. magister als magist-e-r getrennt, Längenzeichen nicht sicher",
+   "druck": "Tabelle: Nom. puer / magist-e-r (e ohne Zeichen) ; magistr-ī, magistr-ōrum, magistr-ō, magistr-īs, magistr-ōs; puer-ī, puer-ōrum, puer-ō, puer-īs, puer-ōs; Adjektive miser / pulch-e-r mit -ī, -ae, -ō, -ārum, -ōrum",
+   "urteil": "gleich (magist-e-r mit Trennstrichen, kein Zeichen auf dem e)",
+   "sicherheit": "sicher (Tabellen gut lesbar)"
+  },
+  {
+   "nr": "43",
+   "kennung": "G-B1-L12-G+S",
+   "band": 1,
+   "stelle": "B1 S.207",
+   "bestand": "Regeltext mit Dopplung \"Videō ea. bedeutet dann … Ich sehe dies\"",
+   "druck": "Punkt 1: nur ein Beispiel \"Videō ea. – Ich sehe dies.\" (kein \"bedeutet dann\"); Punkt 2: multa – vieles/viele Dinge; Punkt 3: multa, quae / ea, quae",
+   "urteil": "Druck weicht ab (im Druck steht das Beispiel nur einmal, keine Dopplung)",
+   "sicherheit": "sicher"
+  },
+  {
+   "nr": "47",
+   "kennung": "G-B1-L16-G1S",
+   "band": 1,
+   "stelle": "B1 S.215",
+   "bestand": "zwei Sätze zum Präteritum nebeneinander",
+   "druck": "Punkt 4: Hominēs diū timēbant. – Die Menschen fürchteten sich lange.; Punkt 5: Hominēs diū timēbant, tum Promētheus eīs dōnum dedit. – Die Menschen fürchteten sich lange, dann gab Prometheus ihnen ein Geschenk. (zwei getrennte Kästen)",
+   "urteil": "gleich (zwei Sätze, der zweite wiederholt den ersten)",
+   "sicherheit": "sicher"
+  },
+  {
+   "nr": "56",
+   "kennung": "G-B1-L21-G1F",
+   "band": 1,
+   "stelle": "B1 S.226",
+   "bestand": "Präsens 3. Sg. i-t, Länge unsicher",
+   "druck": "Präsenstabelle: e-ō, ī-s, i-t, ī-mus, ī-tis, e-u-nt; i-t ohne Längenzeichen",
+   "urteil": "gleich (i-t ohne Makron)",
+   "sicherheit": "sicher (Zoom auf die Tabelle)"
+  },
+  {
+   "nr": "72",
+   "kennung": "ohne Kennung",
+   "band": 2,
+   "stelle": "B2 S.242 Grammatikalische Grundbegriffe, Nebensatzarten",
+   "bestand": "\"NG-Kongruenz\" (nicht KNG)",
+   "druck": "\"eingeleitet mit Relativpronomen quī, quae, quod in NG-Kongruenz zu seinem Bezugswort\"",
+   "urteil": "gleich (Druck \"NG-Kongruenz\")",
+   "sicherheit": "sicher"
+  },
+  {
+   "nr": "76",
+   "kennung": "ohne Kennung",
+   "band": 2,
+   "stelle": "B2 S.261 (10.3 Stammformen, e-Konjugation, s-Perfekt, Nr.14)",
+   "bestand": "iūssī (Makron auf u) und iussum",
+   "druck": "14. iubēre (m. Akk.), iubeō, iūssī, iussum: Makron auf dem u von iūssī, iussum ohne Zeichen",
+   "urteil": "gleich",
+   "sicherheit": "sicher"
+  },
+  {
+   "nr": "82",
+   "kennung": "W-B2-L28-09",
+   "band": 2,
+   "stelle": "B2 S.156 Wortschatz L28; Gegenprobe B2 S.167 (L37)",
+   "bestand": "parĕre, pariō, peperī (Breve)",
+   "druck": "S.156: parĕre, pariō, peperī mit rundem Breve (kein Makron, kein Caron); S.167 (L37): parere, pariō, peperī, partum ohne Zeichen auf dem e der Nennform",
+   "urteil": "gleich (Breve in L28; in L37 steht an derselben Stelle kein Zeichen)",
+   "sicherheit": "sicher (hoher Zoom)"
+  },
+  {
+   "nr": "84",
+   "kennung": "W-B2-L30-24",
+   "band": 2,
+   "stelle": "B2 S.158 Wortschatz L30",
+   "bestand": "relinquere, relinquō, relīquī, relictum; Unterstreichung ī bzw. ct",
+   "druck": "relinquere, relinquō, relīquī, relictum; Unterstreichung unter dem ī von relīquī und unter \"ct\" von relictum",
+   "urteil": "gleich",
+   "sicherheit": "sicher"
+  },
+  {
+   "nr": "86",
+   "kennung": "W-B2-L32-21",
+   "band": 2,
+   "stelle": "B2 S.161 Wortschatz L32",
+   "bestand": "frangere, frangō, frēgī, frāctum; Unterstreichung auf ganzem frēgī",
+   "druck": "frangere, frangō, frēgī, frāctum; Unterstreichung unter dem ganzen Wort frēgī (ē mit Makron); frāctum mit Makron auf ā",
+   "urteil": "gleich",
+   "sicherheit": "sicher"
+  },
+  {
+   "nr": "87",
+   "kennung": "L-ire",
+   "band": 2,
+   "stelle": "B2 S.164 Wortschatz L35 (Kasten)",
+   "bestand": "Wortschatz īre, eō, iī, ītum; Anhang/Kasten itum",
+   "druck": "Wortschatz L35: īre, eō, iī(Makron auf zweitem i), ītum (Makron auf ī); Anhang B2 S.267 in diesem Lauf nicht erneut gelesen (laut Runde 6/AUF-B09: itum)",
+   "urteil": "gleich (Wortschatz druckt ītum mit Makron); Abweichung zum Anhang laut AUF-B09 nicht neu geprüft",
+   "sicherheit": "sicher für den Wortschatz (Zoom); Anhang nur aus Vorlauf"
+  },
+  {
+   "nr": "88",
+   "kennung": "W-B2-L35-02..09",
+   "band": 2,
+   "stelle": "B2 S.164 Wortschatz L35 (Kasten, 8 Zeilen)",
+   "bestand": "zweites i in iī jeweils mit Makron",
+   "druck": "alle acht Zeilen: eō, iī (īre); abeō, abiī; adeō, adiī; ineō, iniī; praetereō, praeteriī; redeō, rediī; subeō, subiī; trānseō, trānsiī: zweites i überall mit Makron; PPP abitum, aditum, initum, praeteritum, reditum, subitum, trānsitum ohne Makron, nur īre: ītum mit Makron",
+   "urteil": "gleich",
+   "sicherheit": "sicher (Zoom je Zeile)"
+  },
+  {
+   "nr": "89",
+   "kennung": "W-B2-L36-02",
+   "band": 2,
+   "stelle": "B2 S.166 Wortschatz L36",
+   "bestand": "dēsiī, Unterstreichung auf ii",
+   "druck": "dēsinere, dēsinō, dēsiī, dēsitum; Unterstreichung läuft unter beiden i von \"ii\"; zweites i mit Makron gelesen",
+   "urteil": "gleich (Unterstreichung deckt beide i)",
+   "sicherheit": "mittel-hoch: Unterstreichung sicher; Makron auf dem zweiten i im Zoom erkennbar, Strich dünn"
+  },
+  {
+   "nr": "90",
+   "kennung": "W-B2-L36-21",
+   "band": 2,
+   "stelle": "B2 S.166 Wortschatz L36",
+   "bestand": "reppulī, Unterstreichung auf \"pp\" oder auf zweitem p",
+   "druck": "repellere, repellō, reppulī, repulsum; Unterstreichung unter beiden p (pp) von reppulī; ī mit Makron",
+   "urteil": "gleich (Unterstreichung unter pp, nicht nur zweitem p)",
+   "sicherheit": "sicher"
+  },
+  {
+   "nr": "92",
+   "kennung": "W-B2-L42-05",
+   "band": 2,
+   "stelle": "B2 S.173 Wortschatz L42",
+   "bestand": "reperīre, reperiō, répperī, repertum; Makron klein",
+   "druck": "reperīre (Makron auf ī), reperiō, répperī (Akut auf e, Unterstreichung unter \"pp\", ī mit Makron), repertum",
+   "urteil": "gleich (Makron auf ī in reperīre gut sichtbar; Akut auf é in répperī)",
+   "sicherheit": "sicher"
+  },
+  {
+   "nr": "142-B2",
+   "kennung": "Hinweis zu 142",
+   "band": 2,
+   "stelle": "B2 S.166 Wortschatz L36 (Lektion 36, Seitenrand S.68)",
+   "bestand": "cómperī mit Akut",
+   "druck": "comperīre, comperiō, cómperī, compertum (Akut auf dem ersten o von cómperī); der Beleg für 142 selbst liegt in Band 3 S.199",
+   "urteil": "Beleg zu Punkt 142 (B2-Teil)",
+   "sicherheit": "sicher"
+  },
+  {
+   "nr": "142",
+   "kennung": "ohne Kennung",
+   "band": 3,
+   "stelle": "B3 S.199 Anhang Nr.31",
+   "bestand": "cómperī, répperī mit Akut",
+   "druck": "Nr.31: comperīre*, comperiō, cómperī, compertum; reperīre*, reperiō, répperī, repertum (Akut auf o bzw. e, Makron auf ī)",
+   "urteil": "gleich",
+   "sicherheit": "mittel-hoch (Seite in Normalgröße gelesen, Zeichen klein, Akut deutlich)"
+  },
+  {
+   "nr": "149-B1",
+   "kennung": "Hinweis zu 149",
+   "band": 1,
+   "stelle": "B1 S.252 Anhang",
+   "bestand": "(Fachbegriff Kons. Konjugation (ĭ))",
+   "druck": "Überschrift im Anhang B1 S.252: \"Kons. Konjugation (ĭ)\" mit Breve",
+   "urteil": "Beleg für Punkt 149 (B1-Teil)",
+   "sicherheit": "sicher"
+  },
+  {
+   "nr": "149",
+   "kennung": "ohne Kennung",
+   "band": 3,
+   "stelle": "B3 S.204 Anhang; B1 S.252; B2 S.237",
+   "bestand": "Überschrift \"Kons. Konjugation (ĭ)\" mit Breve",
+   "druck": "B3 S.204: Überschrift \"Kons. Konjugation (ĭ)\" (Breve auf i, kleines Zeichen); B1 S.252: gleiche Überschrift mit Breve; B2 S.237: \"kons. (ĭ) Konjugation\" im Fließtext. Untergruppen v-Perfekt, u-Perfekt, s-Perfekt, Reduplikationsperfekt als Zwischenüberschriften",
+   "urteil": "gleich",
+   "sicherheit": "B3 mittel-hoch (Zoom bei normaler Größe, Breve rund erkennbar); B1 und B2 sicher"
+  },
+  {
+   "nr": "158",
+   "kennung": "G-B3-L51-G1F",
+   "band": 3,
+   "stelle": "B3 S.136 (Lektion 51, Komparation)",
+   "bestand": "Frage: \"dritte Deklination\" oder \"konsonantisch\" im Druck?",
+   "druck": "Randkasten: \"Die Adjektive aller Deklinationen gehören im Komparativ zur kons. Dekl.: longus → longior\"; \"Positiv der Adj. der kons. Dekl.: Abl. Sg. auf -ī\"; Superlativ-Kasten: \"a-/o-Dekl.\"; die Formulierung \"dritte Deklination\" kommt auf S.136 nicht vor",
+   "urteil": "gleich (im Druck steht \"kons. Dekl.\", nicht \"dritte Deklination\")",
+   "sicherheit": "sicher"
+  },
+  {
+   "nr": "171",
+   "kennung": "G-B3-L60-G2F, G-B3-L66-G1F, G-B2-L47-G1F",
+   "band": 3,
+   "stelle": "B3 Tabellenteil S.178-180",
+   "bestand": "T3.4/T3.5: Seite und Tabellen am Original",
+   "druck": "S.178: 3.1 Personalpronomina, 3.2 Possessivpronomina; S.179: 3.3.2 is/idem/ipse, 3.4 Relativpronomina quī, quae, quod / quīcumque (eigene Tabelle), 3.5 Interrogativpronomen quis?, quid? (Tabelle nur Singular, Hinweis \"Formen ... entsprechen ... Relativpronomens (→ Tabelle 3.4)\"); S.180: 3.6.1 aliquis, 3.6.2 quīdam, 3.6.3 nēmō/nūllus",
+   "urteil": "gefunden: Tabellen 3.4 und 3.5 stehen beide auf B3 S.179, 3.4 vor 3.5",
+   "sicherheit": "sicher"
+  },
+  {
+   "nr": "176",
+   "kennung": "G-B3-L60-G2S",
+   "band": 3,
+   "stelle": "B3 S.155 (Lektion 60, Pronomen quīdam)",
+   "bestand": "Verweis \"→ L60 Ü5a\"; quīdam-Übersetzung",
+   "druck": "Überschrift \"Pronomen: Indefinitpronomen quīdam, quaedam, quoddam\"; Punkt 1: quīdam – „ein gewisser“; Punkt 2: „eine Art von“, „geradezu“, im Plural „einige, manche“ (→ L60 Ü5a)",
+   "urteil": "gleich (Verweis \"→ L60 Ü5a\" gedruckt; Übersetzung \"ein gewisser\", weitere Bedeutungen \"eine Art von\", \"geradezu\", \"einige, manche\")",
+   "sicherheit": "sicher"
+  },
+  {
+   "nr": "X1",
+   "kennung": "f9 Nr.3 monuimus",
+   "band": 1,
+   "stelle": "B1 S.208 Kasten \"Beachte die Betonung!\"",
+   "bestand": "monuimus (f9: Akzent unsicher, u ohne Zeichen angenommen)",
+   "druck": "vocāvimus, audīvimus, monuimus, vocāvērunt, audīvērunt, monuērunt: der betonte (fette) Vokal trägt Akut; bei vocā-, audī-, monu- und -ērunt wirkt das Zeichen als Akut MIT darunterliegendem Querstrich (Makron); also auch monūimus mit Strich und Akut auf dem u",
+   "urteil": "Druck weicht ab (u in monuimus trägt Zeichen: Akut, darunter ein Querstrich)",
+   "sicherheit": "mittel: höchster Zoom; Querstrich unter dem Akut auf u gesehen, kann Teil der Betonungsmarke sein (alle betonten Vokale tragen ihn, auch das kurze u)"
+  },
+  {
+   "nr": "X2",
+   "kennung": "f9 Nr.8 agĕris",
+   "band": 2,
+   "stelle": "B2 S.191 (Lektion 40, Futur Passiv) und S.237 (Kasten)",
+   "bestand": "ágĕris ↔ agēris (Breve auf ĕ)",
+   "druck": "S.237 Kasten: ágĕris ↔ agēris, darunter \"kurzes ĕ → Präs.\" und \"langes ē → Fut. I\": ĕ mit rundem Breve, ē mit Makron, a mit Akut. S.191: agéris, agétur, agémur: das e trägt Akut über Querstrich (Betonungsmarke), kein Breve",
+   "urteil": "gleich für S.237 (Breve auf ĕ, Makron auf ē, Akut auf ágĕris); S.191 enthält kein Breve, dort steht Akut über Querstrich auf dem e der Futurformen",
+   "sicherheit": "S.237 sicher; S.191 mittel-hoch (Strich unter dem Akut gesehen)"
+  },
+  {
+   "nr": "X3",
+   "kennung": "f9 Nr.10 mīlle",
+   "band": 2,
+   "stelle": "B2 S.197 (Lektion 29)",
+   "bestand": "mīlle (Makron auf i)",
+   "druck": "Punkt 6: \"mīlle – 1000\", \"cum mīlle mīlitibus\", Tabelle: mīlle, duo mīlia, mīllēsimus: Makron auf dem ersten i überall",
+   "urteil": "gleich (Makron auf i)",
+   "sicherheit": "sicher (Zoom)"
+  },
+  {
+   "nr": "X4",
+   "kennung": "block2 Nr.18 dāte/dāmus",
+   "band": 1,
+   "stelle": "B1 S.41 Lesetext L6, Z.7, 10, 11",
+   "bestand": "dāte, dāmus (Makron)",
+   "druck": "Dāte locum dominae!; Veniam dāte!; veniam dāmus (Makron auf a); dat ohne Zeichen",
+   "urteil": "gleich (Makron auf a in dāte und dāmus)",
+   "sicherheit": "sicher (Zoom)"
+  },
+  {
+   "nr": "X5",
+   "kennung": "block2 Nr.5 bibī",
+   "band": 1,
+   "stelle": "B1 S.252 Anhang Nr.45",
+   "bestand": "bibere, bibō, bibī",
+   "druck": "bibere – bibō – bibī (Makron auf ī, gleiche Strichstärke wie bei comprehendī in der Nachbarzeile)",
+   "urteil": "gleich (Makron bestätigt)",
+   "sicherheit": "sicher (starker Zoom)"
+  },
+  {
+   "nr": "X6",
+   "kennung": "block2 Nr.10 ruī",
+   "band": 1,
+   "stelle": "B1 S.252 Anhang Nr.51",
+   "bestand": "ruere, ruō, ruī",
+   "druck": "ruere – ruō – ruī (Makron auf ī); Zeile 51",
+   "urteil": "gleich (Makron bestätigt)",
+   "sicherheit": "sicher (starker Zoom)"
+  },
+  {
+   "nr": "X7",
+   "kennung": "block2 apparere",
+   "band": 3,
+   "stelle": "B3 S.118 Wortschatz 56 (S.38)",
+   "bestand": "appārēre, appāreō (Makron-Frage)",
+   "druck": "Wortschatz 56: appārēre, appāreō: Makron auf beiden ā, auf dem ē der Nennform und auf ō",
+   "urteil": "gleich (Makron auf ā in beiden Formen, ē und ō mit Makron)",
+   "sicherheit": "sicher (hoher Zoom)"
+  },
+  {
+   "nr": "X8",
+   "kennung": "block2 saevīre",
+   "band": 3,
+   "stelle": "B3 S.231 Lateinisch-deutsches Vokabelverzeichnis S",
+   "bestand": "saevīre, saeviō (Makron auf ī)",
+   "druck": "saevīre, saeviō: ī mit Makron in der Nennform, ō mit Makron",
+   "urteil": "gleich (ī mit Makron)",
+   "sicherheit": "sicher (Zoom auf die Zeile)"
+  },
+  {
+   "nr": "X9",
+   "kennung": "block2 splendēre",
+   "band": 3,
+   "stelle": "B3 S.125 Wortschatz (S.70, Lektion 62) und B3 S.232 Vokabelverzeichnis",
+   "bestand": "splendēre, splendeō",
+   "druck": "S.125: splendēre, splendeō (ē mit Makron, ō mit Makron); S.232: splendēre, splendeō, Lektion 62 (dritter Suchtreffer von sechs für \"splende\": gefunden im Vokabelverzeichnis)",
+   "urteil": "gleich (Makron auf ē und ō an beiden Stellen)",
+   "sicherheit": "sicher (Zoom)"
+  },
+  {
+   "nr": "X10",
+   "kennung": "f9 Z1 ārdēre",
+   "band": 1,
+   "stelle": "B1 S.175 Wortschatz L22 (Einführungslektion)",
+   "bestand": "ārdēre, ārdeō, ārsī (Anhang arsī)",
+   "druck": "ārdēre, ārdeō, ārsī: Makron auf allen ā und auf ē; Unterbeispiele amōre ārdēre, īrā ārdēre",
+   "urteil": "gleich (Lektionswortschatz druckt ārsī mit Makron; Anhang B1 S.250 laut Runde 6 arsī ohne)",
+   "sicherheit": "sicher (Zoom)"
+  }
+ ]
+}

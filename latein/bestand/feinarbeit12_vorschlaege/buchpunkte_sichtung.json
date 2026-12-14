@@ -1,0 +1,1623 @@
+{
+ "stand": "2026-12-14",
+ "rolle": "buchleser",
+ "offene_BC": 167,
+ "zaehlung_je_gruppe_alle": {
+  "2": 57,
+  "1": 38,
+  "3": 77,
+  "4": 5
+ },
+ "zaehlung_je_gruppe_nur_BC": {
+  "2": 57,
+  "1": 28,
+  "3": 77,
+  "4": 5
+ },
+ "zusatz_aufgenommen": 10,
+ "punkte": [
+  {
+   "nr": 2,
+   "kennung": "L-effugere",
+   "band": 1,
+   "lektion": 5,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.2: gleich (Anhang S.253)"
+  },
+  {
+   "nr": 4,
+   "kennung": "L-fugere",
+   "band": 1,
+   "lektion": 6,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.4: gleich"
+  },
+  {
+   "nr": 6,
+   "kennung": "L-pergere",
+   "band": 1,
+   "lektion": 13,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.6: gleich"
+  },
+  {
+   "nr": 7,
+   "kennung": "L-parcere",
+   "band": 1,
+   "lektion": 14,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.7: gleich"
+  },
+  {
+   "nr": 8,
+   "kennung": "L-placere",
+   "band": 1,
+   "lektion": 14,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.8: Anhang weicht ab (nur mihī placet), Wortschatz gleich"
+  },
+  {
+   "nr": 9,
+   "kennung": "L-vivere",
+   "band": 1,
+   "lektion": 16,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.9: gleich"
+  },
+  {
+   "nr": 11,
+   "kennung": "L-quisnam, L-ambo, L-quisque, L-quisquis, L-quisquam",
+   "band": 1,
+   "lektion": null,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "Formentabelle quisnam/ambō/quisque/quisquis/quisquam im Buch? Formen-Erzeugung"
+  },
+  {
+   "nr": 20,
+   "kennung": "L-licet",
+   "band": 1,
+   "lektion": 8,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "licet: Formen/Perfekt im Anhang B1 (unpersönliche Ausdrücke) und Wortschatz L8 offen; Formen-Erzeugung"
+  },
+  {
+   "nr": 21,
+   "kennung": "L-nihil",
+   "band": 1,
+   "lektion": 10,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "nihil ist unveränderlich: Fachfrage, Lateinprüfer ohne Buch"
+  },
+  {
+   "nr": 23,
+   "kennung": "L-intellegere",
+   "band": 1,
+   "lektion": 7,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "intellegere/intéllegō: nur B1 L7 S.157 und B2 L32 S.161 am Druck ungeprüft (übrige Stellen sicher, AUF-B07)"
+  },
+  {
+   "nr": 24,
+   "kennung": "L-tangere",
+   "band": 1,
+   "lektion": 15,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "tangere: nur Wortschatz B2 L38 tetigī ungeprüft (B1 und Anhänge sicher tétigī, AUF-B06)"
+  },
+  {
+   "nr": 25,
+   "kennung": "L-fingere",
+   "band": 1,
+   "lektion": 16,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "fingere fīnxī: Anhang B1/B2 geklärt (feinarbeit5); Wortschatz B1 L16 und B2 L37 offen"
+  },
+  {
+   "nr": 26,
+   "kennung": "L-sinere",
+   "band": 1,
+   "lektion": 21,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "sinere sīvī: Wortschatz B1 L21 und B2 L36 am Druck ungeprüft (Anhang sicher, AUF-B08)"
+  },
+  {
+   "nr": 27,
+   "kennung": "W-B1-L22-18, W-B1-L22-19, W-B1-L22-20, W-B1-L22-21, W-B1-L22-22, W-B1-L22-23",
+   "band": 1,
+   "lektion": 22,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "nūllō modō: Makron im Wortschatz B1 L22 am Druck? (Zuordnung der Wendungen schon in lemmata.json)"
+  },
+  {
+   "nr": 28,
+   "kennung": "W-B1-L23-17",
+   "band": 1,
+   "lektion": 23,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Zuordnung bereits entschieden (feinarbeit5: iūrāre war falsch, korrigiert)"
+  },
+  {
+   "nr": 29,
+   "kennung": "W-B1-L25-01, W-B1-L25-02, W-B1-L25-03, W-B1-L25-04",
+   "band": 1,
+   "lektion": 25,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "L25-Wortangabe: stehen nūbēs, cinis, avunculus, liber im Buch? Wortkarten-Herkunft"
+  },
+  {
+   "nr": 30,
+   "kennung": "E-B1-L25 / W-B1-L25-*",
+   "band": 1,
+   "lektion": 25,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "reine Seitenzahl/Symbol"
+  },
+  {
+   "nr": 31,
+   "kennung": "G-B1-L01-G3Fa / G3Fb",
+   "band": 1,
+   "lektion": 1,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "reine Seitenaufteilung"
+  },
+  {
+   "nr": 32,
+   "kennung": "G-B1-L01-G3S, G-B1-L01-G4F",
+   "band": 1,
+   "lektion": 1,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk nennt selbst S.182 (G3 S) vor S.183 (G4 F); Abhängigkeit im Lernweg ist Fachentscheidung"
+  },
+  {
+   "nr": 33,
+   "kennung": "G-B1-L01-G4F",
+   "band": 1,
+   "lektion": 1,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Seitenende"
+  },
+  {
+   "nr": 34,
+   "kennung": "G-B1-L03-G1F",
+   "band": 1,
+   "lektion": 3,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: am Buch nachgeprüft, Längenzeichen bestätigt"
+  },
+  {
+   "nr": 35,
+   "kennung": "G-B1-L04-G1F",
+   "band": 1,
+   "lektion": 4,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "colĕre: Breve oder Makron im Bausteinkasten B1 S.188; Formen-Erzeugung"
+  },
+  {
+   "nr": 36,
+   "kennung": "G-B1-L06-G2F",
+   "band": 1,
+   "lektion": 6,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Seitenende"
+  },
+  {
+   "nr": 37,
+   "kennung": "G-B1-L07-G2F",
+   "band": 1,
+   "lektion": 7,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Seitenende"
+  },
+  {
+   "nr": 38,
+   "kennung": "G-B1-L08-G+F",
+   "band": 1,
+   "lektion": 8,
+   "W": "C",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: Runde 5, corpor-ī mit Längenzeichen, sicher"
+  },
+  {
+   "nr": 39,
+   "kennung": "G-B1-L09-G2S",
+   "band": 1,
+   "lektion": 9,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Zuordnung der Präpositionstabelle: Fachfrage"
+  },
+  {
+   "nr": 40,
+   "kennung": "G-B1-L10-G1F",
+   "band": 1,
+   "lektion": 10,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.14: tibi/tibi ohne Längenzeichen im Druck (B1 S.241, B2 S.244)"
+  },
+  {
+   "nr": 41,
+   "kennung": "G-B1-L10-G2F",
+   "band": 1,
+   "lektion": 10,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: Runde 5, eī (iī), eīs (iīs), sicher"
+  },
+  {
+   "nr": 42,
+   "kennung": "G-B1-L11-G2F",
+   "band": 1,
+   "lektion": 11,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "magister/ager-Tabelle B1 S.205: Längenzeichen nicht in jedem Fall sicher"
+  },
+  {
+   "nr": 43,
+   "kennung": "G-B1-L12-G+S",
+   "band": 1,
+   "lektion": 12,
+   "W": "C",
+   "gruppe": 1,
+   "kurzgrund": "Regelkarte: Dopplung \"Videō ea.\" Wortlaut im Druck (Feinarbeit 11 nicht geklärt)"
+  },
+  {
+   "nr": 44,
+   "kennung": "G-B1-L13-G2F",
+   "band": 1,
+   "lektion": 13,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Buch-Tabelle übernehmen: Abschreiben nicht zulässig (Regel 6), Autor formuliert eigen"
+  },
+  {
+   "nr": 45,
+   "kennung": "G-B1-L14-G2F",
+   "band": 1,
+   "lektion": 14,
+   "W": "C",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: gedruckt ist G2"
+  },
+  {
+   "nr": 46,
+   "kennung": "G-B1-L15-G2F",
+   "band": 1,
+   "lektion": 15,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Zuordnung/Überschrift: eigene Entscheidung"
+  },
+  {
+   "nr": 47,
+   "kennung": "G-B1-L16-G1S",
+   "band": 1,
+   "lektion": 16,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "Regelkarte: Wortlaut der zwei Präteritum-Sätze B1 S.215 (Feinarbeit 11 nicht geklärt)"
+  },
+  {
+   "nr": 48,
+   "kennung": "G-B1-L16-G2F",
+   "band": 1,
+   "lektion": 16,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "regelmäßige Form pot-erant, Prüfer"
+  },
+  {
+   "nr": 49,
+   "kennung": "G-B1-L17-G1S",
+   "band": 1,
+   "lektion": 17,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Kennungszuordnung eigene Entscheidung"
+  },
+  {
+   "nr": 50,
+   "kennung": "G-B1-L17-G2S",
+   "band": 1,
+   "lektion": 17,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: Runde 7, māgnus bestätigt, sicher"
+  },
+  {
+   "nr": 51,
+   "kennung": "G-B1-L18-G1S",
+   "band": 1,
+   "lektion": 18,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Zuordnung Geschafft-Kasten"
+  },
+  {
+   "nr": 52,
+   "kennung": "G-B1-L19-G1F",
+   "band": 1,
+   "lektion": 19,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "-ia im Nom. Pl. n ist regelmäßig, Prüfer"
+  },
+  {
+   "nr": 53,
+   "kennung": "G-B1-L19-G2F",
+   "band": 1,
+   "lektion": 19,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Längen duōrum/quārtus usw. regelmäßig, Prüfer"
+  },
+  {
+   "nr": 54,
+   "kennung": "G-B1-L20-G1S",
+   "band": 1,
+   "lektion": 20,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Seite/Zuordnung"
+  },
+  {
+   "nr": 55,
+   "kennung": "G-B1-L20-G2S",
+   "band": 1,
+   "lektion": 20,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Seite/Zuordnung"
+  },
+  {
+   "nr": 56,
+   "kennung": "G-B1-L21-G1F",
+   "band": 1,
+   "lektion": 21,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "īre Präsens 3. Sg. i-t: Länge in der Tabelle B1 S.226 nicht sicher"
+  },
+  {
+   "nr": 57,
+   "kennung": "G-B1-L21-G3S",
+   "band": 1,
+   "lektion": 21,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "zusätzliches Beispiel, max. 3: eigene Entscheidung"
+  },
+  {
+   "nr": 58,
+   "kennung": "G-B1-L22-G1F",
+   "band": 1,
+   "lektion": 22,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "ēgeram/mīseram regelmäßig, Prüfer; Tabelle nicht abschreiben"
+  },
+  {
+   "nr": 59,
+   "kennung": "G-B1-L22-G3S",
+   "band": 1,
+   "lektion": 22,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Zuordnung Geschafft-Kasten"
+  },
+  {
+   "nr": 60,
+   "kennung": "G-B1-L23-G3S",
+   "band": 1,
+   "lektion": 23,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: Beispiele schon wörtlich gelesen und notiert"
+  },
+  {
+   "nr": 61,
+   "kennung": "G-B1-L24-G1S",
+   "band": 1,
+   "lektion": 24,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: Runde 8, cōnspēxit am Druck bestätigt; Dīdōnem-Länge ist Fachfrage (Dīdō mit ī) für den Prüfer"
+  },
+  {
+   "nr": 62,
+   "kennung": "G-B1-L24-G2F",
+   "band": 1,
+   "lektion": 24,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "regelmäßige Futur-II-Formen, Prüfer"
+  },
+  {
+   "nr": 63,
+   "kennung": "G-B1-L24-G2S",
+   "band": 1,
+   "lektion": 24,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Trennstriche normalisiert: eigene Entscheidung"
+  },
+  {
+   "nr": 64,
+   "kennung": "L-ignoscere",
+   "band": 2,
+   "lektion": 27,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.64: gleich"
+  },
+  {
+   "nr": 65,
+   "kennung": "L-quiescere",
+   "band": 2,
+   "lektion": 37,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.65: gleich"
+  },
+  {
+   "nr": 67,
+   "kennung": "L-crescere",
+   "band": 2,
+   "lektion": 38,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.67: gleich"
+  },
+  {
+   "nr": 68,
+   "kennung": "L-remanere",
+   "band": 2,
+   "lektion": 39,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.68: gleich"
+  },
+  {
+   "nr": 69,
+   "kennung": "L-cernere",
+   "band": 2,
+   "lektion": 40,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.69: gleich"
+  },
+  {
+   "nr": 71,
+   "kennung": "L-visere",
+   "band": 2,
+   "lektion": 50,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.71: gleich"
+  },
+  {
+   "nr": 72,
+   "kennung": "-",
+   "band": 2,
+   "lektion": null,
+   "W": "C",
+   "gruppe": 1,
+   "kurzgrund": "Fachbegriff \"NG-Kongruenz\" oder KNG im Anhang B2 S.242 für Regelkarten"
+  },
+  {
+   "nr": 73,
+   "kennung": "-",
+   "band": 2,
+   "lektion": null,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: per Zoom bestätigt"
+  },
+  {
+   "nr": 74,
+   "kennung": "-",
+   "band": 2,
+   "lektion": null,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "buch_auffaelligkeiten AUF-A13: Gruppenüberschrift druckt \"ne\" ohne Strich, am Druck sicher"
+  },
+  {
+   "nr": 75,
+   "kennung": "-",
+   "band": 2,
+   "lektion": null,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "buch_auffaelligkeiten AUF-A01: Druck \"ich wurde gerufen\" in B2 S.253 und B3 S.189, sicher; Fehlerdeutung ist Fachfrage"
+  },
+  {
+   "nr": 76,
+   "kennung": "-",
+   "band": 2,
+   "lektion": null,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "iubēre: iūssī (Länge auf u) und iussum im Anhang B2 S.261; Stammformen"
+  },
+  {
+   "nr": 77,
+   "kennung": "-",
+   "band": 2,
+   "lektion": null,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Gruppenzuordnung aus Reihenfolge erschlossen: Fachfrage/Layout"
+  },
+  {
+   "nr": 78,
+   "kennung": "-",
+   "band": 2,
+   "lektion": null,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Gruppenzuordnung erschlossen"
+  },
+  {
+   "nr": 79,
+   "kennung": "-",
+   "band": 2,
+   "lektion": null,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "f9 Z5 und block2 Nr.8: unpersönliche Ausdrücke ohne PPP, áccidit mit Akut"
+  },
+  {
+   "nr": 80,
+   "kennung": "-",
+   "band": 2,
+   "lektion": null,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "reine Seitenzahl"
+  },
+  {
+   "nr": 82,
+   "kennung": "W-B2-L28-09",
+   "band": 2,
+   "lektion": 28,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "parĕre B2 L28: Breve gegen Caron nur \"ziemlich sicher\"; parere B2 L37 S.167 ungeprüft"
+  },
+  {
+   "nr": 83,
+   "kennung": "W-B2-L29-26",
+   "band": 2,
+   "lektion": 29,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Unterzeile \"vī superāre\": Entscheidung \"ein Eintrag\" getroffen, eigene Entscheidung"
+  },
+  {
+   "nr": 84,
+   "kennung": "W-B2-L30-24",
+   "band": 2,
+   "lektion": 30,
+   "W": "C",
+   "gruppe": 1,
+   "kurzgrund": "Unterstreichung (Merkstelle) im Wortschatz am Druck nur einmal gelesen; niedrige Priorität"
+  },
+  {
+   "nr": 85,
+   "kennung": "W-B2-L30-30",
+   "band": 2,
+   "lektion": 30,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Form des Anführungszeichens, unwichtig"
+  },
+  {
+   "nr": 86,
+   "kennung": "W-B2-L32-21",
+   "band": 2,
+   "lektion": 32,
+   "W": "C",
+   "gruppe": 1,
+   "kurzgrund": "Unterstreichung (Merkstelle) im Wortschatz am Druck nur einmal gelesen; niedrige Priorität"
+  },
+  {
+   "nr": 87,
+   "kennung": "L-ire",
+   "band": 2,
+   "lektion": 35,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "īre PPP ītum im Wortschatz B2 L35 S.164 ungeprüft (Anhang itum, AUF-B09)"
+  },
+  {
+   "nr": 88,
+   "kennung": "W-B2-L35-02, W-B2-L35-03, W-B2-L35-04, W-B2-L35-05, W-B2-L35-06, W-B2-L35-07, W-B2-L35-08, W-B2-L35-09",
+   "band": 2,
+   "lektion": 35,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "B2 L35 S.164: Länge des zweiten i in iī/abiī/adiī usw. (acht Zeilen)"
+  },
+  {
+   "nr": 89,
+   "kennung": "W-B2-L36-02",
+   "band": 2,
+   "lektion": 36,
+   "W": "C",
+   "gruppe": 1,
+   "kurzgrund": "Unterstreichung (Merkstelle) im Wortschatz am Druck nur einmal gelesen; niedrige Priorität"
+  },
+  {
+   "nr": 90,
+   "kennung": "W-B2-L36-21",
+   "band": 2,
+   "lektion": 36,
+   "W": "C",
+   "gruppe": 1,
+   "kurzgrund": "Unterstreichung (Merkstelle) im Wortschatz am Druck nur einmal gelesen; niedrige Priorität"
+  },
+  {
+   "nr": 91,
+   "kennung": "W-B2-L41-14",
+   "band": 2,
+   "lektion": 41,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "AcI/Acl: Fachbegriff, Prüfer"
+  },
+  {
+   "nr": 92,
+   "kennung": "W-B2-L42-05",
+   "band": 2,
+   "lektion": 42,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "reperīre/répperī B2 L42 S.173: Akut und Längenzeichen sehr klein"
+  },
+  {
+   "nr": 93,
+   "kennung": "W-B2-L44-11",
+   "band": 2,
+   "lektion": 44,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "AcI/Acl: Fachbegriff, Prüfer"
+  },
+  {
+   "nr": 94,
+   "kennung": "G-B2-L27-G1Sa",
+   "band": 2,
+   "lektion": 27,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Vermerk ohne Frage (Beispielsätze deutsch)"
+  },
+  {
+   "nr": 95,
+   "kennung": "G-B2-L27-G1Sa / G1Sb",
+   "band": 2,
+   "lektion": 27,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Seitenzahl"
+  },
+  {
+   "nr": 96,
+   "kennung": "G-B2-L27-G1Sb",
+   "band": 2,
+   "lektion": 27,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: Druck nennt den Ablativ nicht ausdrücklich (gelesen)"
+  },
+  {
+   "nr": 97,
+   "kennung": "G-B2-L28-G2F",
+   "band": 2,
+   "lektion": 28,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: wie gedruckt gelesen (hoc/illud, haec/illa)"
+  },
+  {
+   "nr": 98,
+   "kennung": "G-B2-L28-G+S",
+   "band": 2,
+   "lektion": 28,
+   "W": "C",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: Kennung \"G+ S\" gedruckt"
+  },
+  {
+   "nr": 99,
+   "kennung": "G-B2-L30-G1F",
+   "band": 2,
+   "lektion": 30,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: Beispielzeile occidere … ohne Längenzeichen gedruckt"
+  },
+  {
+   "nr": 100,
+   "kennung": "G-B2-L30-G2F",
+   "band": 2,
+   "lektion": 30,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Seitenverteilung"
+  },
+  {
+   "nr": 101,
+   "kennung": "G-B2-L31-G2F",
+   "band": 2,
+   "lektion": 31,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Vermerk ohne Frage"
+  },
+  {
+   "nr": 102,
+   "kennung": "G-B2-L32-G1S",
+   "band": 2,
+   "lektion": 32,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: Druck nennt PPP (nicht PPA); AUF-A12"
+  },
+  {
+   "nr": 103,
+   "kennung": "G-B2-L33-G1F",
+   "band": 2,
+   "lektion": 33,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "voca-nt- kurz, vocā-ns lang: regelmäßig, Prüfer"
+  },
+  {
+   "nr": 104,
+   "kennung": "G-B2-L33-G1S",
+   "band": 2,
+   "lektion": 33,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Nummerierung"
+  },
+  {
+   "nr": 105,
+   "kennung": "G-B2-L33-G2S",
+   "band": 2,
+   "lektion": 33,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: stimmt mit Buch überein"
+  },
+  {
+   "nr": 106,
+   "kennung": "G-B2-L34-G2S",
+   "band": 2,
+   "lektion": 34,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Seitenzuordnung"
+  },
+  {
+   "nr": 107,
+   "kennung": "G-B2-L35-WHF",
+   "band": 2,
+   "lektion": 35,
+   "W": "B",
+   "gruppe": 4,
+   "kurzgrund": "Vermerk beschreibt nur Layout (Bausteinübersicht); keine konkrete Frage"
+  },
+  {
+   "nr": 108,
+   "kennung": "G-B2-L35-GS",
+   "band": 2,
+   "lektion": 35,
+   "W": "C",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: Kennung \"G S\" gedruckt"
+  },
+  {
+   "nr": 109,
+   "kennung": "G-B2-L36-G2F",
+   "band": 2,
+   "lektion": 36,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "essēs regelmäßig, Prüfer"
+  },
+  {
+   "nr": 110,
+   "kennung": "G-B2-L37-GESCHAFFT",
+   "band": 2,
+   "lektion": 37,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: wie gedruckt"
+  },
+  {
+   "nr": 111,
+   "kennung": "G-B2-L38-GESCHAFFTa / GESCHAFFTb",
+   "band": 2,
+   "lektion": 38,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Zuordnung Geschafft-Kästen"
+  },
+  {
+   "nr": 112,
+   "kennung": "G-B2-L39-G2S",
+   "band": 2,
+   "lektion": 39,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Zuordnung Geschafft-Kasten"
+  },
+  {
+   "nr": 113,
+   "kennung": "G-B2-L40-G1F",
+   "band": 2,
+   "lektion": 40,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Herkunft eines Satzes, eigene Entscheidung"
+  },
+  {
+   "nr": 114,
+   "kennung": "G-B2-L40-G2S",
+   "band": 2,
+   "lektion": 40,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Voraussetzung im Lernweg: eigene Entscheidung"
+  },
+  {
+   "nr": 115,
+   "kennung": "G-B2-L41-G1F",
+   "band": 2,
+   "lektion": 41,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "īdem/idem regelmäßig, Prüfer"
+  },
+  {
+   "nr": 116,
+   "kennung": "G-B2-L41-G2S",
+   "band": 2,
+   "lektion": 41,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Nummerierung"
+  },
+  {
+   "nr": 117,
+   "kennung": "G-B2-L43-WHF",
+   "band": 2,
+   "lektion": 43,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Vermerk ohne Frage"
+  },
+  {
+   "nr": 118,
+   "kennung": "G-B2-L44-GESCHAFFT",
+   "band": 2,
+   "lektion": 44,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Kommasetzung im Druck: unwichtig"
+  },
+  {
+   "nr": 119,
+   "kennung": "G-B2-L45-G1F",
+   "band": 2,
+   "lektion": 45,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "mone-a-t kurz regelmäßig, Prüfer"
+  },
+  {
+   "nr": 120,
+   "kennung": "G-B2-L45-G2Sb",
+   "band": 2,
+   "lektion": 45,
+   "W": "C",
+   "gruppe": 4,
+   "kurzgrund": "Kennung \"S\" oder \"G2 S\": Vermerk \"ggf. gegenprüfen\" ohne klare Frage"
+  },
+  {
+   "nr": 121,
+   "kennung": "G-B2-L47-G1F",
+   "band": 2,
+   "lektion": 47,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: wie gedruckt (durch wen/was?)"
+  },
+  {
+   "nr": 122,
+   "kennung": "G-B2-L49-G1F",
+   "band": 2,
+   "lektion": 49,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: wie gedruckt"
+  },
+  {
+   "nr": 123,
+   "kennung": "G-B2-L50-WH1F",
+   "band": 2,
+   "lektion": 50,
+   "W": "C",
+   "gruppe": 2,
+   "kurzgrund": "AUF-A05: \"Di meisten\" gedruckt, sicher"
+  },
+  {
+   "nr": 124,
+   "kennung": "G-B2-L50-WH2S",
+   "band": 2,
+   "lektion": 50,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Absatzzählung"
+  },
+  {
+   "nr": 128,
+   "kennung": "L-oriri",
+   "band": 3,
+   "lektion": 59,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.128: gleich"
+  },
+  {
+   "nr": 129,
+   "kennung": "L-reverti",
+   "band": 3,
+   "lektion": 60,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.129: gleich"
+  },
+  {
+   "nr": 131,
+   "kennung": "L-arcere",
+   "band": 3,
+   "lektion": 62,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.131: gleich (kein Perfekt/PPP im Buch)"
+  },
+  {
+   "nr": 134,
+   "kennung": "L-sapere",
+   "band": 3,
+   "lektion": 65,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.134: gleich"
+  },
+  {
+   "nr": 136,
+   "kennung": "L-frui",
+   "band": 3,
+   "lektion": 67,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "block2 Nr.136: gleich"
+  },
+  {
+   "nr": 137,
+   "kennung": "-",
+   "band": 3,
+   "lektion": null,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "ūsque: Länge ist Fachfrage (ūsque ad), Prüfer"
+  },
+  {
+   "nr": 138,
+   "kennung": "-",
+   "band": 3,
+   "lektion": null,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "AUF-A13/C02: Überschrift \"ne\" ohne Strich gedruckt"
+  },
+  {
+   "nr": 139,
+   "kennung": "-",
+   "band": 3,
+   "lektion": null,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "AUF-A01: B3 S.189 \"ich wurde gerufen\" gedruckt, sicher"
+  },
+  {
+   "nr": 140,
+   "kennung": "-",
+   "band": 3,
+   "lektion": null,
+   "W": "C",
+   "gruppe": 2,
+   "kurzgrund": "AUF-A06: \"enstehen\" gedruckt, sicher"
+  },
+  {
+   "nr": 141,
+   "kennung": "-",
+   "band": 3,
+   "lektion": null,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "docuī: regelmäßig, Prüfer"
+  },
+  {
+   "nr": 142,
+   "kennung": "-",
+   "band": 3,
+   "lektion": null,
+   "W": "C",
+   "gruppe": 1,
+   "kurzgrund": "Anhang B3 S.199 Nr.31: cómperī/répperī mit Akut bestätigen"
+  },
+  {
+   "nr": 143,
+   "kennung": "-",
+   "band": 3,
+   "lektion": null,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Gruppenzuordnung aus Reihenfolge"
+  },
+  {
+   "nr": 144,
+   "kennung": "-",
+   "band": 3,
+   "lektion": null,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "cōnsuēvī/cōnsuētum regelmäßig, Prüfer"
+  },
+  {
+   "nr": 145,
+   "kennung": "-",
+   "band": 3,
+   "lektion": null,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "conquīrō/conquīsīvī regelmäßig, Prüfer"
+  },
+  {
+   "nr": 146,
+   "kennung": "-",
+   "band": 3,
+   "lektion": null,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "AUF-B07: intéllegō/néglegō mit Akut in B1 S.251, B2 S.263, B3 S.201 (sicher)"
+  },
+  {
+   "nr": 147,
+   "kennung": "-",
+   "band": 3,
+   "lektion": null,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "f9 Z3/Z4: Akut bei cécidī/óccidō/óccidī; tétigī AUF-B06"
+  },
+  {
+   "nr": 148,
+   "kennung": "-",
+   "band": 3,
+   "lektion": null,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Zuordnung eingerückter Zeilen"
+  },
+  {
+   "nr": 149,
+   "kennung": "-",
+   "band": 3,
+   "lektion": null,
+   "W": "C",
+   "gruppe": 1,
+   "kurzgrund": "Fachbegriff \"Kons. Konjugation (ĭ)\" mit Breve im Anhang B3 S.204 (B1/B2 drucken (ī))"
+  },
+  {
+   "nr": 150,
+   "kennung": "-",
+   "band": 3,
+   "lektion": null,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Zuordnung eingerückter Zeile"
+  },
+  {
+   "nr": 151,
+   "kennung": "-",
+   "band": 3,
+   "lektion": null,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Gruppenzuordnung"
+  },
+  {
+   "nr": 152,
+   "kennung": "W-B3-L60-13",
+   "band": 3,
+   "lektion": 60,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "cōnfīdere: ī lang, Prüfer"
+  },
+  {
+   "nr": 153,
+   "kennung": "L-praecipere",
+   "band": 3,
+   "lektion": 62,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "AUF-A02: Anhang praecēpi, Wortschatz praecēpī, beides gedruckt (sicher)"
+  },
+  {
+   "nr": 154,
+   "kennung": "W-B3-L62-12",
+   "band": 3,
+   "lektion": 62,
+   "W": "C",
+   "gruppe": 2,
+   "kurzgrund": "AUF-A09: \"olumna\" gedruckt, sicher"
+  },
+  {
+   "nr": 155,
+   "kennung": "W-B3-L66-02",
+   "band": 3,
+   "lektion": 66,
+   "W": "C",
+   "gruppe": 2,
+   "kurzgrund": "AUF-A10: \"lucundi\" gedruckt, sicher"
+  },
+  {
+   "nr": 156,
+   "kennung": "W-B3-L66-04",
+   "band": 3,
+   "lektion": 66,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Interpunktion im Druck, unwichtig"
+  },
+  {
+   "nr": 157,
+   "kennung": "W-B3-L66-22",
+   "band": 3,
+   "lektion": 66,
+   "W": "C",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk in woerter.json: gehört im Druck zu W-B3-L66-21 (Runde 6)"
+  },
+  {
+   "nr": 158,
+   "kennung": "G-B3-L51-G1F",
+   "band": 3,
+   "lektion": 51,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "Regelkarte: Überschrift B3 S.136 \"dritte Deklination\" oder \"konsonantisch\""
+  },
+  {
+   "nr": 159,
+   "kennung": "G-B3-L51-G2Fa",
+   "band": 3,
+   "lektion": 51,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Tabellenzeile selbst gebildet: Fachentscheidung"
+  },
+  {
+   "nr": 160,
+   "kennung": "G-B3-L51-G2Fb",
+   "band": 3,
+   "lektion": 51,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Kennung/Fachfrage"
+  },
+  {
+   "nr": 161,
+   "kennung": "G-B3-L52-G1F",
+   "band": 3,
+   "lektion": 52,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Spaltenüberschrift leer, Tabelle nicht abschreiben"
+  },
+  {
+   "nr": 162,
+   "kennung": "G-B3-L53-GS-F",
+   "band": 3,
+   "lektion": 53,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: Runde 7, Kennungen und Seite 141 bestätigt"
+  },
+  {
+   "nr": 163,
+   "kennung": "G-B3-L53-WHS",
+   "band": 3,
+   "lektion": 53,
+   "W": "B",
+   "gruppe": 4,
+   "kurzgrund": "Klammern-Zuordnung: Frage nicht formuliert"
+  },
+  {
+   "nr": 164,
+   "kennung": "G-B3-L54-G1S",
+   "band": 3,
+   "lektion": 54,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: wie gedruckt gelesen"
+  },
+  {
+   "nr": 165,
+   "kennung": "G-B3-L54-G2F",
+   "band": 3,
+   "lektion": 54,
+   "W": "C",
+   "gruppe": 2,
+   "kurzgrund": "AUF-A08: \"August sagt\" gedruckt, sicher"
+  },
+  {
+   "nr": 166,
+   "kennung": "G-B3-L54-G3S",
+   "band": 3,
+   "lektion": 54,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Zeitfolge-Tabelle anzeigen: Abschreiben nicht zulässig"
+  },
+  {
+   "nr": 167,
+   "kennung": "G-B3-L55-G1F",
+   "band": 3,
+   "lektion": 55,
+   "W": "B",
+   "gruppe": 4,
+   "kurzgrund": "\"nur verkürzt wiedergegeben\": keine konkrete Frage"
+  },
+  {
+   "nr": 168,
+   "kennung": "G-B3-L55-G1S",
+   "band": 3,
+   "lektion": 55,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Beispiel verkürzt, eigene Entscheidung"
+  },
+  {
+   "nr": 169,
+   "kennung": "G-B3-L56-G1S",
+   "band": 3,
+   "lektion": 56,
+   "W": "C",
+   "gruppe": 4,
+   "kurzgrund": "\"genaue Anordnung nur grob\": keine konkrete Frage"
+  },
+  {
+   "nr": 170,
+   "kennung": "G-B3-L57-G1S",
+   "band": 3,
+   "lektion": 57,
+   "W": "B",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: wie gedruckt"
+  },
+  {
+   "nr": 171,
+   "kennung": "G-B3-L60-G2F, G-B3-L66-G1F, G-B2-L47-G1F (Z-Einträge)",
+   "band": 3,
+   "lektion": 57,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "Tabellen T3.4/T3.5 (Relativ-, Interrogativpronomen) Seite und Längen; Formen-Erzeugung"
+  },
+  {
+   "nr": 172,
+   "kennung": "G-B3-L58-G1F",
+   "band": 3,
+   "lektion": 58,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "pollicēor/pollicentur regelmäßig, Prüfer"
+  },
+  {
+   "nr": 173,
+   "kennung": "G-B3-L58-G2F",
+   "band": 3,
+   "lektion": 58,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Vermerk ohne Frage"
+  },
+  {
+   "nr": 174,
+   "kennung": "G-B3-L59-G2F",
+   "band": 3,
+   "lektion": 59,
+   "W": "C",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: Runde 8, cōnfīrmāvit mit ī gelesen"
+  },
+  {
+   "nr": 175,
+   "kennung": "G-B3-L60-G1F",
+   "band": 3,
+   "lektion": 60,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Auswahl wiedergegeben, eigene Entscheidung"
+  },
+  {
+   "nr": 176,
+   "kennung": "G-B3-L60-G2S",
+   "band": 3,
+   "lektion": 60,
+   "W": "B",
+   "gruppe": 1,
+   "kurzgrund": "Regelkarte: Buch-Übersetzung von quīdam B3 S.155 weicht von buchbeispiele ab"
+  },
+  {
+   "nr": 177,
+   "kennung": "G-B3-L60-G2F",
+   "band": 3,
+   "lektion": 60,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "quīdam regelmäßig, Prüfer"
+  },
+  {
+   "nr": 178,
+   "kennung": "G-B3-L61-WHS",
+   "band": 3,
+   "lektion": 61,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Beispiele übernehmen: Abschreiben nicht zulässig"
+  },
+  {
+   "nr": 179,
+   "kennung": "G-B3-L62-WHF",
+   "band": 3,
+   "lektion": 62,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "Seite/Zuordnung"
+  },
+  {
+   "nr": 180,
+   "kennung": "G-B3-L62-WHS",
+   "band": 3,
+   "lektion": 62,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Übersetzung sinngemäß, eigene Entscheidung"
+  },
+  {
+   "nr": 181,
+   "kennung": "G-B3-L62-GF",
+   "band": 3,
+   "lektion": 62,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Seitenverteilung"
+  },
+  {
+   "nr": 182,
+   "kennung": "G-B3-L63-G1S",
+   "band": 3,
+   "lektion": 63,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Vermerk ohne Frage"
+  },
+  {
+   "nr": 183,
+   "kennung": "G-B3-L63-GESCHAFFT",
+   "band": 3,
+   "lektion": 63,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Zuordnung Geschafft-Kasten"
+  },
+  {
+   "nr": 184,
+   "kennung": "G-B3-L64-G1F",
+   "band": 3,
+   "lektion": 64,
+   "W": "B",
+   "gruppe": 3,
+   "kurzgrund": "fīēbam usw. regelmäßig, Prüfer"
+  },
+  {
+   "nr": 185,
+   "kennung": "G-B3-L65-G2S",
+   "band": 3,
+   "lektion": 65,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Verweis Ü6"
+  },
+  {
+   "nr": 186,
+   "kennung": "G-B3-L66-G1F",
+   "band": 3,
+   "lektion": 66,
+   "W": "C",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: gedruckt quis-quis, quis-quis, quid-quid"
+  },
+  {
+   "nr": 187,
+   "kennung": "G-B3-L66-G2S",
+   "band": 3,
+   "lektion": 66,
+   "W": "C",
+   "gruppe": 2,
+   "kurzgrund": "Vermerk: wie gedruckt"
+  },
+  {
+   "nr": 188,
+   "kennung": "G-B3-L67-G2S",
+   "band": 3,
+   "lektion": 67,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Verweise"
+  },
+  {
+   "nr": 189,
+   "kennung": "G-B3-L67-GESCHAFFT",
+   "band": 3,
+   "lektion": 67,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "neglēxeritis regelmäßig, Prüfer"
+  },
+  {
+   "nr": 190,
+   "kennung": "G-B3-L68-G2S",
+   "band": 3,
+   "lektion": 68,
+   "W": "C",
+   "gruppe": 3,
+   "kurzgrund": "Zwischenüberschriften ohne Kennung"
+  },
+  {
+   "nr": "X1",
+   "kennung": "(zusätzlich)",
+   "band": 1,
+   "lektion": null,
+   "W": "-",
+   "gruppe": 1,
+   "kurzgrund": "f9 Nr.3: monuimus (B1 S.208) Längenzeichen auf u? höchster Zoom",
+   "seite": 208
+  },
+  {
+   "nr": "X2",
+   "kennung": "(zusätzlich)",
+   "band": 2,
+   "lektion": null,
+   "W": "-",
+   "gruppe": 1,
+   "kurzgrund": "f9 Nr.8: agĕris, Zeichen über e: Breve oder Hatschek (B2 S.191, S.237)",
+   "seite": 191
+  },
+  {
+   "nr": "X3",
+   "kennung": "(zusätzlich)",
+   "band": 2,
+   "lektion": null,
+   "W": "-",
+   "gruppe": 1,
+   "kurzgrund": "f9 Nr.10: mīlle (B2 S.197) Makron auf i? höchster Zoom",
+   "seite": 197
+  },
+  {
+   "nr": "X4",
+   "kennung": "(zusätzlich)",
+   "band": 1,
+   "lektion": null,
+   "W": "-",
+   "gruppe": 1,
+   "kurzgrund": "block2 Nr.18: dāte/dāmus B1 S.41, Makron oder Breve auf a",
+   "seite": 41
+  },
+  {
+   "nr": "X5",
+   "kennung": "(zusätzlich)",
+   "band": 1,
+   "lektion": null,
+   "W": "-",
+   "gruppe": 1,
+   "kurzgrund": "block2 Nr.5: Makron auf bibī in B1 S.252 (Anhang)",
+   "seite": 252
+  },
+  {
+   "nr": "X6",
+   "kennung": "(zusätzlich)",
+   "band": 1,
+   "lektion": null,
+   "W": "-",
+   "gruppe": 1,
+   "kurzgrund": "block2 Nr.10: Makron auf ruī in B1 S.252 (Anhang)",
+   "seite": 252
+  },
+  {
+   "nr": "X7",
+   "kennung": "(zusätzlich)",
+   "band": 3,
+   "lektion": null,
+   "W": "-",
+   "gruppe": 1,
+   "kurzgrund": "block2 Nr.127: apparere im Lektionswortschatz L56 (B3 S.118)",
+   "seite": 118
+  },
+  {
+   "nr": "X8",
+   "kennung": "(zusätzlich)",
+   "band": 3,
+   "lektion": null,
+   "W": "-",
+   "gruppe": 1,
+   "kurzgrund": "block2 Nr.135: saevīre im Vokabelverzeichnis B3",
+   "seite": null
+  },
+  {
+   "nr": "X9",
+   "kennung": "(zusätzlich)",
+   "band": 3,
+   "lektion": null,
+   "W": "-",
+   "gruppe": 1,
+   "kurzgrund": "block2 Nr.130: splendēre, dritter Suchtreffer B3",
+   "seite": null
+  },
+  {
+   "nr": "X10",
+   "kennung": "(zusätzlich)",
+   "band": 1,
+   "lektion": null,
+   "W": "-",
+   "gruppe": 1,
+   "kurzgrund": "f9 Z1: ārdēre/ārsī im Lektionswortschatz L22 (B1 S.175)",
+   "seite": 175
+  }
+ ]
+}

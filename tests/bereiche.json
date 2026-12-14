@@ -281,6 +281,7 @@
     "^Schutz-Rückfrage\\s*[:(]"
    ],
    "namen": [
+    "STUFE3-Lehreransicht: Lehrplan-Seite und Info „Stufen“ nennen Aufgabenstufe 3 „Stufe 3“ statt „schwer“ (mit und ohne schwer_zaehlt); Kind-Ansicht unverändert",
     "Lehrplan (LM, früher LA-7): Inhaltsstand, Aufträge, Lernstand je Kind, Inhalte ansehen und Bauen lassen im Detail der Matrix",
     "Kinderplan: Schulart und Klasse setzen",
     "Lernen-Seite: Lehrer meldet sich mit Code an, ordnet den Fahrplan im Reiter „Lehrplan“ (speichert sofort, Rückgängig) und schreibt Rückmeldungen",

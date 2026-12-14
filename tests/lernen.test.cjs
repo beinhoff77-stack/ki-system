@@ -1570,6 +1570,27 @@ test('F: Knobeln des Tages abgeschaltet (Entscheidung des Nutzers), Knobel-Stern
   assert.match(await zeilen.last().locator('td').first().innerText(), /★ Knobel\s*freiwillig/);
 });
 
+// STUFE3-DARSTELLUNG: Lehrer-/Eltern-Ansicht nennt die Aufgabenstufe 3 „Stufe 3“, nie „schwer“ (egal ob der Server schwer_zaehlt liefert); die Kind-Ansicht bleibt bei „schwer“
+test('STUFE3-Lehreransicht: Lehrplan-Seite und Info „Stufen“ nennen Aufgabenstufe 3 „Stufe 3“ statt „schwer“ (mit und ohne schwer_zaehlt); Kind-Ansicht unverändert', async (t) => {
+  for (const sz of [undefined, true, false]) {
+    const anpassen = (aktion, e) => { if (aktion === 'schule_inhalt_lesen' && e.aufgaben?.length) { const x = structuredClone(e);
+        x.aufgaben[0] = { ...x.aufgaben[0], pool: 'uebung', stufe: 3, typ: 'begruenden', ...(sz === undefined ? {} : { schwer_zaehlt: sz }) }; return x; }
+      return null; };
+    const { page } = await setup(t, { anpassen });
+    await page.goto(origin + '/#/inhalte/1'); await page.locator('details.lp-karte summary').first().click();
+    const zelle = await page.locator('details.lp-karte').first().locator('.lp-tabelle tbody tr').first().locator('td').first().innerText();
+    assert.match(zelle, /^Stufe 3\s/, `schwer_zaehlt=${sz}: ${zelle}`); assert.doesNotMatch(zelle, /schwer/i);
+    assert.doesNotMatch(await page.locator('details.lp-karte').first().locator('.lp-tabelle thead').innerText(), /schwer/i);
+    await page.close(); }
+  const { page } = await setup(t); await page.goto(origin + '/#/info/stufen'); await page.locator('#info-stufen[open]').waitFor();
+  const txt = await page.locator('#info-stufen').innerText();
+  assert.match(txt, /Stufe 3: ein anderer Gedanke/); assert.doesNotMatch(txt, /Schwer: ein anderer Gedanke/);
+  assert.match(txt, /„Stufe 3“, wenn sie für die Landung nicht als schwere Bordkarte zählt/);
+  // Kind-Ansicht (Stufenzeichen) bleibt: ohne Feld und mit schwer_zaehlt wahr „schwer“, mit falsch „Stufe 3“
+  const k = await page.evaluate(() => [lernStufeZeichen({ stufe: 3 }), lernStufeZeichen({ stufe: 3, schwer_zaehlt: true }), lernStufeZeichen({ stufe: 3, schwer_zaehlt: false })].map((x) => x.getAttribute('aria-label')));
+  assert.deepEqual(k, ['Stufe: schwer', 'Stufe: schwer', 'Stufe: Stufe 3']);
+});
+
 // ---------- Zusatz 1 zu Bau-Auftrag F: „Lernstand“ öffnet die Klassen-Übersicht des Kindes ----------
 test('LA-1/LW-1: Seite des Kindes mit 3 Reitern; alte Adressen leiten um; Reiter „Lehrplan“ in der Schulart des Kindes', async (t) => {
   const { page } = await setup(t, { anpassen: standAnpassen() });

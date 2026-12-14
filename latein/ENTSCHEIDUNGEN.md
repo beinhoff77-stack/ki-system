@@ -11,3 +11,7 @@ Stufe C beschlossen, damit der Auftraggeber nicht jedes Arbeitspaket anstoßen m
 - Probelauf mit den Kindern startet bei Lektion 1 und 2, Transfer in Lektion 3.
 - Er will kreative Ideen und anschauliche Erklärungen (wieso, wie, warum), Skizzen und etwas zum Anfassen. Lange Texte liest er nicht. Seine eigene Idee (kein Muss): durchlaufende Abenteuer-Geschichte mit Cliffhangern, Spezialeffekten, Schnellraterunden, Übungsplatz.
 - Zum Gesamtkonzept hat er noch NICHT entschieden (siehe PROJEKTSTATUS.json).
+
+## Helfereinsatz · 14.12.2026
+
+Mehrere Helfer derselben Rolle sind ausdrücklich vorgesehen, um unabhängige Arbeit zu beschleunigen. Für größere Bauaufträge sind zwei Entwickler der Regelfall. Breite Recherchen auf mehrere Sucher verteilen. Einzelheiten in [Helferrollen](rollen/LIESMICH.md).

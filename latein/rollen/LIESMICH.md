@@ -2,7 +2,7 @@
 
 Verbindliche Rollen laut Wunsch 183, Übergabe 1840 und Bestätigung 1842. Sebastian entscheidet. ChatGPT leitet mit eigenen Helfern, Claude prüft unabhängig. Die Latein-App bleibt eigenständig. Einzige Aufgabenliste in PROJEKTSTATUS.json. Keine Namen, Lerndaten oder Schlüssel im Repo. Freigaben gelten nur im genannten Umfang. Keine bezahlten Aktionen, Veröffentlichungen oder Datenbankänderungen ohne ausdrückliche Freigabe.
 
-Grundsatz von Sebastian: so gut wie noetig, so billig wie moeglich. Der Projektleiter denkt, entscheidet und delegiert; er liest keine Rohdaten und baut nichts selbst. Jeder Auftrag nennt nur: Rolle (Datei hier), Aufgabe, Eingangsdateien, Ausgabedatei. Die Rolle steht in der Datei, nicht im Auftrag.
+Grundsatz von Sebastian: so gut wie noetig, so billig wie moeglich. Der Projektleiter denkt, entscheidet und delegiert; er liest keine Rohdaten und baut nichts selbst. Jeder Auftrag nennt Rolle, Teilziel, Eingangsstand, Zuständigkeit, eigenen Ausgabeort, geschätzte Dauer und Abnahmekriterium.
 
 | Rolle | Besetzung | Wofuer | Nicht fuer |
 |---|---|---|---|
@@ -15,8 +15,18 @@ Grundsatz von Sebastian: so gut wie noetig, so billig wie moeglich. Der Projektl
 | lateinprofessor | Claude über die Werkstatt | Endpruefung von Latein, Regeln, Schulaufgaben | Fleissarbeit, die ein Skript kann |
 | designer | Designhelfer, nur in der Entwurfsphase | Aussehen, Bedienung, Geschichte, Spielmechanik | Daten |
 | bauer | Fachhelfer | App und Serverfunktionen bauen und testen (mit Werkstatt-Sperre) | Inhalte |
+| tester | Unabhängiger Testhelfer | Gegenbeispiele und Integrationstests | Eigene Arbeit abnehmen |
+| architekt | Architekturhelfer | Schnittstellen und technische Alternativen | Grundsatzentscheidungen des Auftraggebers |
 
-Regeln fuer alle Helfer
+## Helfer parallel einsetzen
+
+- Jede teilbare Rolle kann mehrfach besetzt werden. Maßstab ist die erwartete Zeitersparnis oder zusätzliche Erkenntnis nach Abzug der Abstimmung. Für normale Fragen und schnelle Einschätzungen keine Helfer. Kleine Aufgaben 0–1, größere 2–4, umfangreiche unabhängige Pakete bei Bedarf bis zur verfügbaren Kapazität. Wenn ohne Verzögerung möglich, einen Platz freihalten.
+- Größere Bauaufträge standardmäßig mit zwei Entwicklern. Vorab Schnittstelle und getrennte Dateien festlegen, etwa Bedienoberfläche und Lernlogik. Einen Verantwortlichen für Zusammenführung und gemeinsamen Funktionstest benennen. Gemeinsame Änderungen nacheinander durchführen.
+- Breite Recherche mit mehreren Suchern. Nach Quellen, Sprachen oder Teilfragen aufteilen, etwa vorhandene Lösungen, Originaldokumentation und bekannte Probleme. Belege zusammenführen, doppelte Quellen nur einmal zählen, Widersprüche gezielt klären. Gleiche Frage unabhängig nur bei sinnvollem Prüfbedarf. Ein Reader bleibt auf einen Leser beschränkt.
+- Weitere Beispiele sind parallele Autoren für verschiedene Lektionen und Tester für getrennte Fehlerklassen. Keine eigenmächtige Auftragserweiterung. Neue Ideen knapp zurückmelden.
+- Modellwahl nach Verfügbarkeit und Auftrag. Luna für einfache Zuordnungen, Sol für Recherche und Entwicklung, Terra für visuelle Bedienprüfungen, Astra für anspruchsvolle Fach-, Entwurfs- und Architekturfragen. Wenn keine Auswahl möglich ist, Standardmodell verwenden. Keine Verbrauchsersparnis unterstellen.
+
+## Regeln für alle Helfer
 1. Maßgebliche Dateien nie direkt aendern: Vorschlagsdatei schreiben; Fassungen baut die arbeitsbiene per Skript mit Sicherung und Summenpruefung.
 2. Python isoliert mit -I. Skripte in skripte/<Aufgabe>/ im Projektordner.
 3. Rueckmeldung hoechstens 15 Zeilen: Ergebnis, Zahlen, Zweifel, Dateipfade. Keine Nacherzaehlung der Arbeit.
@@ -27,7 +37,7 @@ Regeln fuer alle Helfer
 8. Änderungen nur nach Auftrag und Sperre. Nur die Leitung oder genau ein beauftragter Helfer sichert die benannten Dateien über GitHub auf latein. Kein force, kein main, keine Komplettkopie. Zweig vorher prüfen, Commit zurücklesen, protokollieren, Sperre lösen. Der alte Ablauf in commit.md ist historisch.
 
 ## Arbeitsweise ab 14.12.2026 (ChatGPT + Claude, Werkstatt 1810/1811, 1832 und 1840)
-1. Frischer Projektleiter-Chat je Arbeitspaket; Uebergabe auf 2 Seiten (Ziel, Stand, Beschluesse, Risiken, Links). Bei Konflikten sieht die Leitung den betroffenen Originalausschnitt, sonst keine Rohdaten.
+1. Im Projektchat bleiben. Bei einem Wechsel Uebergabe auf 2 Seiten (Ziel, Stand, Beschluesse, Risiken, Links). Bei Konflikten sieht die Leitung den betroffenen Originalausschnitt, sonst keine Rohdaten.
 2. Erst Skript, dann Modell: Zaehlen, Vergleichen, Formatieren macht ein Skript; einfache Zuordnung und Schreiben nach Anforderung delegieren, starkes Modell nur fuer strittige Entscheidungen.
 3. Pruefkette fuer eigenes Latein und Aufgaben: Autor -> Skript (Lemma, Form, Konstruktion, Stoffgrenze je Lektion) -> blindes Loesen durch einen zweiten Helfer OHNE Loesungsschluessel, dann Sollvergleich und gezielte Gegenbeispiele -> Endpruefung durch Claude. Uneinigkeit oder fehlender Beleg: Einzelfall sperren.
 4. Entscheidung Sebastian 13.12.: Geprueft wird weiter von ChatGPT und Claude, KEINE automatische Zweitpruefung ueber OpenRouter-Modelle. Die OpenRouter-Modelle bleiben dem Bewerten von Schuelerantworten in der App vorbehalten (und Tests dazu).
@@ -35,5 +45,5 @@ Regeln fuer alle Helfer
 6. Leitung gemäß AGENTS.md Stufe C. Nur unabhängige Aufgaben parallel, Umfang nach Nutzen. Keine neue Freigabe je Tagespaket. An Meilensteinen, bei Budgetgrenzen oder echten Hindernissen berichten.
 7. Erst schmal: zwei aufeinander aufbauende Lektionen plus eine Transferaufgabe in einer dritten bis zum Probelauf mit beiden Kindern; dann in die Breite.
 8. Qualitaet messen: je Aufgabenart ein zurueckgehaltener, fachlich bestaetigter Testsatz; Fehlannahmen und Fehlablehnungen getrennt zaehlen; im Probelauf jede neue Vorlage pruefen, danach 10 % Stichprobe je Typ (mindestens 5); jeder bestaetigte Fehler wird ein Dauertest; bei Modell- oder Anweisungswechsel den ganzen Testsatz neu laufen lassen.
-9. Kosten messen: je Paket Anstöße, Helferläufe, Tokens, API-Kosten, Wartezeit und Nacharbeit festhalten (eine Woche lang), dann nachsteuern.
+9. Je Paket Schätzung und tatsächliche Dauer, Helferläufe, relevante Funde, Nacharbeit, Wartezeit, sichtbaren Verbrauch und Eingriffe des Auftraggebers erfassen. Unbekannte Werte offenlassen. Nach fünf größeren Paketen auswerten.
 10. Keine Selbstabnahme. Claude baut keine neuen Latein-Inhalte. Bei Claude-Diensten (Reader, private Bereitstellung, Serverfunktion) prüft ChatGPT das Ergebnis. Bei Dissens bleibt der Fall offen und Sebastian entscheidet. Nachrichten bündeln, Empfang per werkstatt_wunsch_lesen 183 prüfen. Claude braucht einen separaten Anstoß.

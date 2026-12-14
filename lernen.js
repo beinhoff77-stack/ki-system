@@ -723,10 +723,18 @@ const LERN_EX_STATIONEN = [
   {"schluessel":"8-schuelerzeitung","nr":19,"station":"Zhongshan-Station","kurz":"Zhongshan","betreiber":"China","breite":-69.3732,"laenge":76.3719,"titel":"Schülerzeitung","klasse":8,"teile":4,"vor":[{"thema":31,"lernziel":"termwert","etappe":"Werte von Bruchtermen berechnen","flug":"Bruchterme"},{"thema":5,"lernziel":"ein_bruch","etappe":"Bruchgleichungen mit einem Bruch","flug":"Bruch- und Verhältnisgleichungen"},{"thema":34,"lernziel":"asymptoten","etappe":"Asymptoten bestimmen","flug":"Gebrochen-rationale Funktionen"},{"thema":33,"lernziel":"schnittpunkte","etappe":"Schnittpunkte berechnen","flug":"Lineare Funktionen"}]},
   {"schluessel":"8-schulfest","nr":20,"station":"Arctowski-Station","kurz":"Arctowski","betreiber":"Polen","breite":-62.1598,"laenge":-58.4733,"titel":"Schulfest","klasse":8,"teile":4,"vor":[{"thema":61,"lernziel":"laplace","etappe":"Laplace-Wahrscheinlichkeit","flug":"Zufall und Laplace"},{"thema":61,"lernziel":"grosse_zahlen","etappe":"Gesetz der großen Zahlen","flug":"Zufall und Laplace"},{"thema":6,"lernziel":"sachaufgabe","etappe":"Sachaufgaben mit zwei Unbekannten","flug":"Gleichungssysteme mit 2 Unbekannten"},{"thema":3,"lernziel":"sachaufgabe","etappe":"Sachaufgaben mit Ungleichungen","flug":"Lineare Ungleichungen"}]},
   {"schluessel":"8-zelt","nr":21,"station":"Scott Base","kurz":"Scott Base","betreiber":"Neuseeland","breite":-77.8494,"laenge":166.7673,"titel":"Zelt","klasse":8,"teile":4,"vor":[{"thema":52,"lernziel":"prisma","etappe":"Prismen: Ecken, Kanten, Flächen","flug":"Körper darstellen"},{"thema":101,"lernziel":"prisma_volumen","etappe":"Volumen eines Prismas","flug":"Prismen und Zylinder"},{"thema":101,"lernziel":"prisma_oberflaeche","etappe":"Oberfläche eines Prismas","flug":"Prismen und Zylinder"},{"thema":3,"lernziel":"sachaufgabe","etappe":"Sachaufgaben mit Ungleichungen","flug":"Lineare Ungleichungen"}]},
+  {"schluessel":"7-spielplatz","nr":22,"station":"Concordia-Station","kurz":"Concordia","betreiber":"Frankreich und Italien","breite":-75.0998,"laenge":123.3322,"titel":"Spielplatz-Umbau","klasse":7,"teile":5,"vor":[{"thema":29,"lernziel":"ausmultiplizieren","etappe":"Ausmultiplizieren","flug":"Terme umformen"},{"thema":29,"lernziel":"summe_mal_summe","etappe":"Summe mal Summe","flug":"Terme umformen"},{"thema":29,"lernziel":"ausklammern","etappe":"Gemeinsamen Faktor ausklammern","flug":"Terme umformen"},{"thema":99,"lernziel":"zusammengesetzt","etappe":"Zusammengesetzte Flächen","flug":"Flächen von Parallelogramm, Dreieck und Trapez"}]},
+  {"schluessel":"7-preisentwicklung","nr":23,"station":"Kunlun-Station","kurz":"Kunlun","betreiber":"China","breite":-80.4171,"laenge":77.1161,"titel":"Preisentwicklung","klasse":7,"teile":5,"vor":[{"thema":94,"lernziel":"zurueck","etappe":"Zurück zum Grundwert","flug":"Vermehrter und verminderter Grundwert"},{"thema":94,"lernziel":"mehrfach","etappe":"Mehrere Änderungen nacheinander","flug":"Vermehrter und verminderter Grundwert"},{"thema":24,"lernziel":"rabatt_aufschlag","etappe":"Rabatt und Aufschlag","flug":"Prozent- und Zinsrechnung"},{"thema":71,"lernziel":"zinssatz","etappe":"Zinssatz finden","flug":"Zinsen"}]},
+  {"schluessel":"7-pflasterplatz","nr":24,"station":"Dome-Fuji-Station","kurz":"Dome Fuji","betreiber":"Japan","breite":-77.3169,"laenge":39.7033,"titel":"Pflasterplatz","klasse":7,"teile":5,"vor":[{"thema":98,"lernziel":"innenwinkelsumme","etappe":"Winkelsumme im Dreieck begründen","flug":"Winkelsätze"},{"thema":98,"lernziel":"vieleck","etappe":"Winkelsumme im Vieleck","flug":"Winkelsätze"},{"thema":99,"lernziel":"zusammengesetzt","etappe":"Zusammengesetzte Flächen","flug":"Flächen von Parallelogramm, Dreieck und Trapez"},{"thema":24,"lernziel":"rabatt_aufschlag","etappe":"Rabatt und Aufschlag","flug":"Prozent- und Zinsrechnung"}]},
 ];
 // </EX-STATIONEN>
 const lernExStation = (x) => LERN_EX_STATIONEN.find((s) => s.schluessel === x?.schluessel) || null;
-const lernExGesamt = (d) => Number(d?.exStand?.stationen_gesamt) || LERN_EX_STATIONEN.length;
+// Stationen 1–21 kennt jeder Server. Die späteren (Klasse 7, Nr. 22 ff.) zeigt die Sammlung erst, wenn der Server die Expedition kennt: sie steht in der Liste des Kindes
+// oder der Server zählt schon alle Stationen (stationen_gesamt). So stimmt die App mit einer Datenbank OHNE und MIT den Klasse-7-Expeditionen.
+const LERN_EX_ALTBESTAND = 21;
+const lernExStationenFuer = (d) => { const da = new Set((d?.expeditionen || []).map((x) => x.schluessel)); const g = Number(d?.exStand?.stationen_gesamt) || 0;
+  return LERN_EX_STATIONEN.filter((s) => s.nr <= LERN_EX_ALTBESTAND || da.has(s.schluessel) || lernExBaldListe(d).includes(s.schluessel) || g >= LERN_EX_STATIONEN.length); }; // Wartende (Staffelung) zählen als bekannt: Platz „bald“, ohne Titel
+const lernExGesamt = (d) => Number(d?.exStand?.stationen_gesamt) || lernExStationenFuer(d).length;
 const lernExGeschafftZahl = (d) => (d?.exStand ? Number(d.exStand.stationen_geschafft) || 0 : (d?.expeditionen || []).filter((x) => x.zustand === 'geschafft').length);
 const lernExTeile = (x) => Number(x?.teile_gesamt) || (x?.teile || []).length || Number(lernExStation(x)?.teile) || 0;
 const lernExBuchstabe = (i) => String.fromCharCode(97 + Math.max(0, i));
@@ -827,12 +835,21 @@ function lernExVorKnopf(knopf, warten) {
   return knopf;
 }
 // Ansicht 2 – oberste, größte Karte der Abflugtafel; 2b – nach „Später“ ein Chip bis Lerntag-Ende
+// Staffelung: wartende Expeditionen (Voraussetzungen erfüllt, noch nicht freigegeben) – ohne Titel und Inhalt. Fehlen die Felder (alte Datenbank): null, alles wie bisher.
+const lernExBaldListe = (d) => (Array.isArray(d?.exStand?.wartend) ? d.exStand.wartend : []);
+function lernExBaldText(d) {
+  if (!lernExBaldListe(d).length) return null;
+  const n = Math.floor(Number(d.exStand.bald_lerntage));
+  return n >= 2 ? `Nächste Expedition in etwa ${n} Lerntagen` : 'Nächste Expedition: beim nächsten Lerntag';
+}
 function lernExKarte(d) {
   const x = lernExOben(d); const kindId = d.kind.id;
   if (!x) {
-    const w = lernExWartet(d); if (!w) return null;
-    return el('button', { type: 'button', class: 'lr-ex-wartet', onclick: () => lernExFreiZeigen(d, w, { bewegt: false, spaeterRufen: false }) },
+    const w = lernExWartet(d); const t = lernExBaldText(d);
+    if (!w) return t ? el('a', { class: 'lr-ex-bald', href: `#/stationen/${kindId}` }, el('span', { 'aria-hidden': 'true' }, '⛯ '), t, ' ›') : null;
+    const chip = el('button', { type: 'button', class: 'lr-ex-wartet', onclick: () => lernExFreiZeigen(d, w, { bewegt: false, spaeterRufen: false }) },
       el('span', { 'aria-hidden': 'true' }, '⛯ '), 'Expedition wartet: ', el('b', {}, w.titel), ' ›');
+    return t ? el('div', { class: 'lr-ex-wartet-block' }, chip, el('a', { class: 'lr-ex-bald-zeile', href: `#/stationen/${kindId}` }, t)) : chip;   // nach „Später“ bleibt der Hinweis sichtbar
   }
   const s = lernExStation(x); const n = lernExTeile(x); const k = lernExTeilK(x); const begonnen = x.zustand === 'begonnen';
   const heute = d.exStand?.heute; const neu = !begonnen && heute && lernOrtTag(x.angeboten_am || '') === String(heute).slice(0, 10); // App-13: Ortszeit
@@ -851,7 +868,8 @@ function lernExKarte(d) {
       mitLohn ? el('div', { class: 'lr-ex-karte-lohn' }, el('b', {}, `★ ${lernZahl(g)}`), ff ? el('small', {}, `★ ${lernZahl(f)} ohne Fehler`) : null) : null),
     el('a', { class: 'lr-ex-knopf', href: ziel }, el('span', {}, el('b', {}, begonnen ? `Weiter mit Teil ${lernExBuchstabe(k)}` : 'Expedition starten'),
       n ? el('small', {}, `Teil ${lernExBuchstabe(k)} von ${n} · ${lernExMinuten(Math.max(1, n - k))}`) : null), el('span', { 'aria-hidden': 'true' }, '›')),
-    weitere ? el('a', { class: 'lr-ex-mehr', href: `#/stationen/${kindId}` }, `+${weitere} weitere ${weitere === 1 ? 'wartet' : 'warten'} im Reisepass`) : null);
+    weitere ? el('a', { class: 'lr-ex-mehr', href: `#/stationen/${kindId}` }, `+${weitere} weitere ${weitere === 1 ? 'wartet' : 'warten'} im Reisepass`) : null,
+    lernExBaldText(d) ? el('a', { class: 'lr-ex-mehr', href: `#/stationen/${kindId}` }, lernExBaldText(d)) : null);   // auch bei mehreren offenen: beide Zeilen
 }
 // Ansicht 3 – nach geschaffter Expedition (3a 150 ★, 3b fehlerfrei 200 ★). Sterne kommen vom Server.
 function lernExGeschafftAnsicht({ d, x, sterne, fehlerfrei }) {
@@ -1196,8 +1214,9 @@ async function viewStationen(arg) {
   const gesamt = lernExGesamt(d); const k = lernExGeschafftZahl(d);
   const zuX = new Map((d.expeditionen || []).map((x) => [x.schluessel, x]));
   const frei = (d.expeditionen || []).filter(lernExOffen).length;
-  const stationen = LERN_EX_STATIONEN.slice();
+  const stationen = lernExStationenFuer(d).slice();
   for (const x of d.expeditionen || []) if (!lernExStation(x)) stationen.push({ schluessel: x.schluessel, nr: stationen.length + 1, station: x.titel, kurz: x.titel, titel: x.titel, klasse: Number(Object.values(x.klasse || {})[0]) || null, vor: [] });
+  for (const key of lernExBaldListe(d)) if (!stationen.some((s) => s.schluessel === key)) stationen.push({ schluessel: key, nr: stationen.length + 1, station: 'Bald', kurz: 'Bald', titel: 'Bald', klasse: Number(String(key).split('-')[0]) || null, vor: [] });   // Staffelung: Wartende ohne bekannte Station, ohne Titel
   const blatt = el('dialog', { class: 'lr-blatt lr-ex-blatt-info', 'aria-label': 'Station' });
   blatt.addEventListener('click', (ev) => { if (ev.target === blatt) blatt.close(); });
   const zeigeBlatt = (...inhalt) => { lernErsetze(blatt, el('div', { class: 'lr-ex-info' }, ...inhalt, el('button', { type: 'button', class: 'lr-blatt-zu', onclick: () => blatt.close() }, 'Schließen'))); blatt.showModal(); };
@@ -1208,6 +1227,15 @@ async function viewStationen(arg) {
         el('div', { class: 'lr-ex-info-stempel' }, lernExStempel(s, { gross: true, ff: x.fehlerfrei === true })),
         el('p', {}, 'Geschafft', x.fehlerfrei ? ' · fehlerfrei' : '', x.sterne ? ` · ★ ${lernZahl(x.sterne)}` : ''),
         el('a', { class: 'lr-textlink', href: `#/expedition/${kind.id}-${x.id}` }, 'Expedition ansehen'));
+      return;
+    }
+    const bald = lernExBaldListe(d).indexOf(s.schluessel);
+    if (bald >= 0) {
+      const n = Math.floor(Number(d.exStand.bald_lerntage)); const ab = Number(d.exStand.abstand_lerntage) || 0;
+      zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr} VON ${gesamt} · BALD`), el('h2', {}, 'Kommt bald'),
+        el('p', {}, bald === 0 ? (n >= 2 ? `Diese Expedition ist in etwa ${n} Lerntagen frei.` : 'Diese Expedition ist beim nächsten Lerntag frei.')
+          : `Danach, etwa ${ab ? `alle ${ab} Lerntage` : 'bald'}, kommt die nächste.`),
+        el('p', { class: 'lr-leise' }, 'Du hast alle Etappen dafür geschafft. Es kommt immer nur eine Expedition auf einmal.'));
       return;
     }
     const abKlasse = s.klasse && kind.klasse && s.klasse > kind.klasse;
@@ -1233,9 +1261,10 @@ async function viewStationen(arg) {
     const inhalt = z === 'geschafft' ? lernExStempel(s, { klein: true, ff: x.fehlerfrei === true })
       : z === 'begonnen' ? el('span', { class: 'lr-ex-luecke frei' }, el('b', {}, String(s.nr)), el('small', {}, `Teil ${kz + 1}/${n}`))
       : z === 'angeboten' ? el('span', { class: 'lr-ex-luecke frei puls' }, el('b', {}, String(s.nr)), el('small', {}, 'frei'))
+      : lernExBaldListe(d).includes(s.schluessel) ? el('span', { class: 'lr-ex-luecke bald' }, el('b', {}, String(s.nr)), el('small', {}, 'bald'))
       : el('span', { class: 'lr-ex-luecke' }, el('b', {}, String(s.nr)), el('small', { 'aria-hidden': 'true' }, '🔒'));
     const wort = { geschafft: 'geschafft' + (x?.fehlerfrei ? ', fehlerfrei' : ''), begonnen: `begonnen, Teil ${kz + 1} von ${n}`, angeboten: 'freigeschaltet', gesperrt: 'gesperrt' }[z];
-    return el('button', { type: 'button', class: 'lr-ex-platz lr-ex-' + z, 'aria-label': `Station ${s.nr}, ${s.kurz}: ${wort}`, onclick: () => tippen(s, x) }, inhalt, el('span', { class: 'lr-ex-name' }, s.kurz));
+    return el('button', { type: 'button', class: 'lr-ex-platz lr-ex-' + z, 'aria-label': z === 'gesperrt' && lernExBaldListe(d).includes(s.schluessel) ? `Station ${s.nr}: kommt bald` : `Station ${s.nr}, ${s.kurz}: ${wort}`, onclick: () => tippen(s, x) }, inhalt, el('span', { class: 'lr-ex-name' }, z === 'gesperrt' && lernExBaldListe(d).includes(s.schluessel) ? 'Bald' : s.kurz));   // Wartende: ohne Stationsnamen
   };
   const klassen = [...new Set(stationen.map((s) => s.klasse))].sort((a, b) => (a ?? 99) - (b ?? 99));
   lernErsetze(main, lernRahmen(kind, 'reisepass',
@@ -3485,10 +3514,13 @@ function lernReisekarte(d, karte, start) {
       const stand = lernExGeschafftZahl(d), gesamt = lernExGesamt(d); const frei2 = (d.expeditionen || []).filter(lernExOffen).length;
       if (D.antarktis) { const t = gr(D.antarktis.mitte, s('text', { class: 'rk-kname rk-ant-name', y: -2 }, 'ANTARKTIS'), s('text', { class: 'rk-kzahl', y: 15 }, d.kontoFehler ? 'Expeditionen · Stand gerade nicht geladen' : frei2 ? `⛯ ${frei2} ${frei2 === 1 ? 'Expedition' : 'Expeditionen'} freigeschaltet` : `Expeditionen · ${stand} von ${gesamt} Stationen`)); // App-10: nie „0 von n“ bei Ladefehler
         t.classList.add('rk-klick'); t.addEventListener('click', () => { if (!gezogen) route('stationen', String(kind.id)); }); ebenen.oben.append(t); }
-      for (const st of karte.antarktis?.stationen || []) { const x = (st.expeditionen || []).map((sc) => (d.expeditionen || []).find((e) => e.schluessel === sc)).find(Boolean);
+      // Stationen 22 und höher (Neubestand) erscheinen auf der Karte erst, wenn ihre Expedition für das Kind sichtbar ist (Server zählt sie) – so passen Nadeln, Zähler und Sammlung zusammen
+      const verborgen = new Set(LERN_EX_STATIONEN.filter((x) => !lernExStationenFuer(d).includes(x)).map((x) => x.station));
+      for (const st of (karte.antarktis?.stationen || []).filter((q) => !verborgen.has(q.name))) { const x = (st.expeditionen || []).map((sc) => (d.expeditionen || []).find((e) => e.schluessel === sc)).find(Boolean);
         const zs = d.kontoFehler ? 'unbekannt' : x?.zustand === 'geschafft' ? 'gesch' : lernExOffen(x) ? 'frei' : 'zu'; const p = lernKarteProj(D.proj, st.laenge, st.breite); // App-10: unbekannt statt gesperrt
         const pin = gr(p, zs === 'frei' ? s('circle', { r: 9, class: 'rk-puls rk-puls-gruen' }) : null, s('circle', { r: 5.5, class: 'rk-station rk-station-' + zs }));
-        pin.append(s('title', {}, `${st.name}${zs === 'gesch' ? ' – geschafft' : zs === 'frei' ? ' – freigeschaltet' : zs === 'unbekannt' ? ' – Stand gerade nicht geladen' : ' – gesperrt'}`)); pin.classList.add('rk-klick');
+        const wartet = zs === 'zu' && (st.expeditionen || []).some((sc) => lernExBaldListe(d).includes(sc));
+        pin.append(s('title', {}, wartet ? 'Kommt bald' : `${st.name}${zs === 'gesch' ? ' – geschafft' : zs === 'frei' ? ' – freigeschaltet' : zs === 'unbekannt' ? ' – Stand gerade nicht geladen' : ' – gesperrt'}`)); pin.classList.add('rk-klick');
         pin.addEventListener('click', () => { if (!gezogen) route('stationen', String(kind.id)); }); ebenen.oben.append(pin); }
       // hier bist du
       if (dranStadt) ebenen.oben.append(gr(lernKarteProj(D.proj, dranStadt.laenge, dranStadt.breite), s('circle', { r: 10, class: 'rk-puls' }), s('circle', { r: 5, class: 'rk-hier' })));
@@ -5353,14 +5385,14 @@ function lernTbEtappen(offene, etappen) {
   return liste.sort((a, b) => (a.nr || 1e9) - (b.nr || 1e9));
 }
 // „Erst ‹Titel› landen, dann geht der Flugtest auf.“ – Titel antippbar zur Etappe (bei wieder geöffneten: nachbessern)
-function lernTestOffenBox(ctx, offene, etappen, { nachtrag = false, karte = false } = {}) {
+function lernTestOffenBox(ctx, offene, etappen, { nachtrag = false, karte = false, hier = null } = {}) { // hier = Lernziel der Etappe, auf der das Kind gerade steht: dort kein Link auf sich selbst
   const liste = lernTbEtappen(offene, etappen); if (!liste.length) return null;
   const erste = liste[0]; const verb = erste.wieder_offen ? 'nachbessern' : 'landen';
-  const link = (o) => (o.nr ? el('a', { class: 'lr-test-offen-link', href: `${ctx.basis}-${o.nr}` }, o.titel) : el('b', {}, o.titel));
+  const link = (o) => (o.nr && o.lernziel !== hier ? el('a', { class: 'lr-test-offen-link', href: `${ctx.basis}-${o.nr}` }, o.titel) : el('b', {}, o.titel));
   const satz = nachtrag ? 'dann kommt der Test zu den neuen Etappen.' : 'dann geht der Flugtest auf.';
   return el(karte ? 'div' : 'section', { class: (karte ? 'card ' : 'lr-karte-box ') + 'lr-test-offen', 'data-grund': 'etappen_offen' },
-    el('p', { class: 'lr-test-offen-satz' }, lernIcon('M6 11h12v10H6z|M9 11V8a3 3 0 0 1 6 0v3', 20), el('span', {}, `Erst ${liste.length === 1 ? `Etappe „${erste.titel}“` : `noch ${liste.length} Etappen`} ${verb}, ${satz}`)),
-    el('ul', { class: 'lr-test-offen-liste' }, ...liste.map((o) => el('li', {}, link(o), o.wieder_offen ? el('small', { class: 'lr-leise' }, ' · nachbessern') : o.pflicht === false ? el('small', { class: 'lr-leise' }, ' · Zusatz-Etappe') : null))));
+    el('p', { class: 'lr-test-offen-satz' }, lernIcon('M6 11h12v10H6z|M9 11V8a3 3 0 0 1 6 0v3', 20), el('span', {}, liste.length === 1 && hier && erste.lernziel === hier ? `Diese Etappe noch ${verb}, ${satz}` : `Erst ${liste.length === 1 ? `Etappe „${erste.titel}“` : `noch ${liste.length} Etappen`} ${verb}, ${satz}`)),
+    liste.length === 1 && hier && erste.lernziel === hier ? null : el('ul', { class: 'lr-test-offen-liste' }, ...liste.map((o) => el('li', {}, link(o), o.lernziel === hier ? el('small', { class: 'lr-leise' }, ' · hier bist du') : o.wieder_offen ? el('small', { class: 'lr-leise' }, ' · nachbessern') : o.pflicht === false ? el('small', { class: 'lr-leise' }, ' · gehört zu deinem Plan') : null))));
 }
 function lernTestFaellig(daten, etappen) {
   const tb = daten?.testBereit;
@@ -5393,7 +5425,7 @@ function lernTestAufforderung(ctx, tf) {
 }
 const lernTestZeile = (ctx, daten) => el('a', { class: 'lr-zeile', href: `${ctx.basis}-test` }, el('span', { class: 'lr-zeile-icon' }, lernIcon(LI.stempel, 22)),
   el('span', { class: 'lr-zeile-text' }, el('b', {}, 'Test, Verbessern und Nachtests'), el('small', {}, daten.nachtest?.grund === 'faellig' ? 'Ein Nachtest ist jetzt dran.' : 'Hier siehst du, was als Nächstes kommt.')), lernIcon(LI.pfeil, 20));
-function lernTestTeil(ctx, etappen) {
+function lernTestTeil(ctx, etappen, hier = null) {
   const { daten } = ctx;
   const pflicht = etappen.filter((e) => !e.extra);
   const offen = pflicht.filter((e) => !e.fertig).length;
@@ -5401,7 +5433,7 @@ function lernTestTeil(ctx, etappen) {
   if (daten.laufender_test || daten.testBereit?.laeuft) return el('a', { class: 'lr-knopf', href: `${ctx.basis}-test` }, 'Angefangenen Test weitermachen');
   { const tb = daten.testBereit; const off = lernTbOffene(daten); // FT-A
     if (tb?.ohne_test) return null;
-    if (off.length) return lernTestOffenBox(ctx, off, etappen, { nachtrag: !!daten.blocktest_fertig || tb.test_art === 'nachtrag' });
+    if (off.length) return lernTestOffenBox(ctx, off, etappen, { nachtrag: !!daten.blocktest_fertig || tb.test_art === 'nachtrag', hier });
     if (tb?.test_bereit) return el('a', { class: 'lr-knopf', href: `${ctx.basis}-test` }, tb.test_art === 'nachtrag' ? 'Test zu den neuen Etappen' : 'Alle Etappen sitzen – Test starten');
     // 1357 (b): Mit Auskunft gilt nur sie – kein Startangebot aus dem (evtl. veralteten) Lernzielstand; nach dem Flugtest bleibt der Weg zu Verbessern/Nachtests
     if (tb) return tb.blocktest_fertig || daten.blocktest_fertig ? lernTestZeile(ctx, daten) : null; }
@@ -5468,7 +5500,7 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
           onclick: () => { offeneKarte = k; adresse(k, true); zeichneErklaeren(); window.scrollTo(0, 0); } },
           el('span', { class: 'lr-kachel-kopf' }, el('b', {}, `${k.nr} · ${k.titel}`), el('span', { class: 'lr-lk-status' }, lernPunkte(k), el('small', {}, lernKartenStatus(k)))),
           k.regel ? el('span', { class: 'lr-kachel-kurz' }, el('small', {}, 'Kurz gesagt: '), lernMathe(lernKurzGesagt(k.regel))) : null))))),
-        lernTestTeil(ctx, etappen),
+        lernTestTeil(ctx, etappen, (karteNr && etappen[karteNr - 1]?.lernziel) || null),
         ctx.leitung ? lernAendern({ einheit_id: ctx.einheit, lernender_id: ctx.kind }, { bezug: 'flug', wo: `Flug „${ctx.titelKurz}“` }) : null);
       return;
     }
@@ -5552,7 +5584,7 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
         el('p', {}, el('b', {}, 'Hier bist du fertig ✓')), weiterKnopf,
         weiterueben ? null : el('button', { type: 'button', class: 'lr-textlink lr-trotzdem', onclick: () => { weiterueben = true; zeichneUeben(); } }, 'Trotzdem weiterüben')));
       if (!weiterueben) { flaeche.remove(); chipsStufe?.remove(); return; }
-    } else if (!pflicht.some((x) => !x.fertig) && !e.faellig && lernTbOffene(ctx.daten).length) panels.ueben.prepend(lernTestTeil(ctx, etappen)); // FT-A: Zusatz-Etappe noch offen
+    } else if (!pflicht.some((x) => !x.fertig) && !e.faellig && lernTbOffene(ctx.daten).length) panels.ueben.prepend(lernTestTeil(ctx, etappen, e.lernziel)); // FT-A: Zusatz-Etappe noch offen – auf der Etappe selbst ohne Link
     else if (!pflicht.some((x) => !x.fertig) && !e.faellig) // alle Etappen sitzen: nicht endlos weiterüben lassen, sondern den Test anbieten
       panels.ueben.prepend(el('div', { class: 'lr-karte-box lr-testbereit' }, el('p', {}, el('b', {}, 'Alle Etappen dieses Flugs sitzen. '), 'Du musst hier nicht weiterüben – als Nächstes kommt der Test.'), lernTestTeil(ctx, etappen)));
     const pool = e.aufgaben.filter((a) => !stufe || a.stufe === stufe);

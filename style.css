@@ -5486,6 +5486,10 @@ body.lw-kopf-schlank .lern-abmelden { min-height: 30px; font-size: 12px; padding
 .lr-ex-mehr { display: block; margin: 8px 0 0; text-align: center; font-size: 13.5px; color: #BFE0EA; }
 .lr-ex-wartet { display: block; width: 100%; text-align: left; margin: 0 0 10px; min-height: 44px; border-radius: 99px; border: 1.5px dashed #2FB9D6; background: #E9FAFC; color: #0A2540; font: inherit; font-size: 15px; padding: 8px 16px; cursor: pointer; }
 .lr-nacht .lr-ex-wartet { background: #0E2B3F; color: #EAF8FB; }
+.lr-ex-bald { display: block; margin: 0 0 10px; min-height: 44px; box-sizing: border-box; border-radius: 99px; border: 1.5px dashed #2FB9D6; background: #E9FAFC; color: #0A2540; font-size: 15px; padding: 10px 16px; text-decoration: none; }
+.lr-nacht .lr-ex-bald { background: #0E2B3F; color: #EAF8FB; }
+.lr-ex-wartet-block { margin: 0 0 10px; } .lr-ex-wartet-block .lr-ex-wartet { margin-bottom: 4px; } .lr-ex-bald-zeile { display: block; text-align: center; font-size: 13.5px; color: inherit; opacity: .8; }
+.lr-ex-bald:focus-visible { outline: 3px solid #4BE3A6; outline-offset: 2px; }
 .lr-ex-pass-zeile { display: block; text-decoration: underline; color: inherit; }
 /* Ansicht 4: Stempel-Sammlung */
 .lr-ex-samml-zahl { margin: 4px 0 8px; font-size: 17px; }
@@ -5497,6 +5501,7 @@ body.lw-kopf-schlank .lern-abmelden { min-height: 30px; font-size: 12px; padding
 .lr-ex-name { font-size: 12.5px; line-height: 1.15; text-align: center; overflow-wrap: normal; word-break: normal; hyphens: manual; }
 .lr-ex-geschafft .lr-ex-name, .lr-ex-angeboten .lr-ex-name, .lr-ex-begonnen .lr-ex-name { font-weight: 800; } .lr-ex-gesperrt .lr-ex-name { color: var(--lr-leise); }
 .lr-ex-luecke { width: 52px; height: 52px; border-radius: 50%; border: 2px dashed #A9B6BD; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; color: var(--lr-leise); }
+.lr-ex-luecke.bald { border-color: #2FB9D6; color: #0A6A80; } .lr-nacht .lr-ex-luecke.bald { color: #7FE3F0; }
 .lr-ex-luecke b { font-size: 12px; } .lr-ex-luecke small { font-size: 11px; }
 .lr-ex-luecke.frei { border-color: #0E9F6E; color: #0E7A55; background: #4BE3A61f; } .lr-nacht .lr-ex-luecke.frei { color: #4BE3A6; }
 .lr-ex-info { padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); }

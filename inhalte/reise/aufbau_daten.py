@@ -259,6 +259,7 @@ HAUPTSTADT_HINWEIS = {
  "WF": "französisches Überseegebiet, Hauptort Mata-Utu", "TV": "Hauptstadt Funafuti (Atoll); Regierungssitz Vaiaku",
 }
 
+# Stand 13.12.: nr 22-24 (Klasse 7) angehängt; Koordinaten dieser drei aus Wikipedia/Betreiber-Angaben (Concordia, Kunlun: Wikipedia; Dome Fuji: Nationales Polarforschungsinstitut Japan), nicht aus der COMNAP-Tabelle gelesen
 # Antarktis = Heimat der Expeditionen: je Expedition eine echte Forschungsstation (Betreiberland in Klammern)
 EXPEDITIONEN = {
  # Expedition: (Station, Betreiber, Breite, Länge) – Koordinaten aus COMNAP Antarctic Facilities (Stand 2024; frei für Bildung/nicht kommerziell, Quelle „COMNAP 2024“)
@@ -283,4 +284,7 @@ EXPEDITIONEN = {
  "8-schuelerzeitung": ("Zhongshan-Station", "China", -69.373206, 76.371871),
  "8-schulfest": ("Arctowski-Station", "Polen", -62.159773, -58.473322),
  "8-zelt": ("Scott Base", "Neuseeland", -77.849437, 166.767281),
+ "7-spielplatz": ("Concordia-Station", "Frankreich und Italien", -75.09978, 123.332196),
+ "7-preisentwicklung": ("Kunlun-Station", "China", -80.417139, 77.116111),
+ "7-pflasterplatz": ("Dome-Fuji-Station", "Japan", -77.316944, 39.703333),
 }

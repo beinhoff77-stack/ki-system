@@ -372,7 +372,8 @@
    "deckt": "Expeditionen auf der Abflugtafel, Ansichten, Stempel-Sammlung, Elternansicht",
    "dateien": [],
    "muster": [
-    "^EX-App\\s*[:(]"
+    "^EX-App\\s*[:(]",
+    "^EX-Staffel:"
    ],
    "namen": [
     "W176 T4: Expedition – Angebot auf der Abflugtafel, Teil falsch → 2. Versuch → Lösung → nächster Teil, am Ende geschafft mit Sternen",

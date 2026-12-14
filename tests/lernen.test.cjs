@@ -4657,12 +4657,12 @@ test('LW-3b: Info-Seite – „Lehrplan von:“ statt „Einordnen“', async (t
 // Nachgestellter Server wie EX-S (lernen-api 0.9.3): expeditionen[] mit angeboten_am/ausgeblendet/sterne_*, expeditionen_stand, schule_expedition_spaeter, schule_reise_karte.
 // Erfundene Daten: Kind A (Klasse 5), Expedition 7 = „Die Wetterstation“ (5-wetterstation, Station 9 Neumayer-Station III).
 const EX_HEUTE = '2026-11-23';
-function exServer({ zustand = 'angeboten', frei = true, erledigt = [], angebotenAm = EX_HEUTE + 'T08:00:00Z', ausgeblendet = false, geschafftFertig = null, nachLandung = false } = {}) {
+function exServer({ sieben = false, gesamt = 21, zustand = 'angeboten', frei = true, erledigt = [], angebotenAm = EX_HEUTE + 'T08:00:00Z', ausgeblendet = false, geschafftFertig = null, nachLandung = false, staffel = null } = {}) {
   const st = { frei: frei && !nachLandung, ausgeblendet, erledigt: [...erledigt], spaeter: 0, karte: 0, geschafft: null };
   const x = () => {
     const fertig = st.erledigt.length === 3;
     const z = fertig ? 'geschafft' : st.erledigt.length ? 'begonnen' : zustand;
-    return { id: 7, schluessel: '5-wetterstation', titel: 'Die Wetterstation', klasse: { gym_by: 5 }, einleitung: 'Auf deiner Reise besuchst du eine Wetterstation.', zustand: z,
+    return { id: sieben ? 25 : 7, schluessel: sieben ? '7-spielplatz' : '5-wetterstation', titel: sieben ? 'Spielplatz-Umbau' : 'Die Wetterstation', klasse: { gym_by: sieben ? 7 : 5 }, einleitung: 'Auf deiner Reise besuchst du eine Wetterstation.', zustand: z,
       teile_gesamt: 3, teile_erledigt: st.erledigt.length,
       teile: [601, 602, 603].map((id) => ({ ...zeig(AUFG[id]), k: AUFG[id].k, erledigt: st.erledigt.includes(id), richtig_erst: st.erledigt.includes(id) && (st.richtig?.[id] ?? false),
         ...(st.erledigt.includes(id) ? { loesung: AUFG[id].loesung, loesungsweg: 'So wird gerechnet.' } : {}) })),
@@ -4673,8 +4673,8 @@ function exServer({ zustand = 'angeboten', frei = true, erledigt = [], angeboten
     if (aktion === 'schule_konto') { const k = structuredClone(e); const xs = st.frei ? [x()] : [];
       const offen = xs.filter((y) => ['angeboten', 'begonnen'].includes(y.zustand));
       k.expeditionen = xs;
-      k.expeditionen_stand = { stationen_gesamt: 21, stationen_geschafft: xs.filter((y) => y.zustand === 'geschafft').length, angeboten: offen.length, vorn: offen.filter((y) => !y.ausgeblendet).length,
-        oben_id: offen.find((y) => !y.ausgeblendet)?.id ?? null, heute: EX_HEUTE, angebote: [] };
+      k.expeditionen_stand = { stationen_gesamt: gesamt, stationen_geschafft: xs.filter((y) => y.zustand === 'geschafft').length, angeboten: offen.length, vorn: offen.filter((y) => !y.ausgeblendet).length,
+        oben_id: offen.find((y) => !y.ausgeblendet)?.id ?? null, heute: EX_HEUTE, angebote: [], ...(staffel || {}) }; // staffel: neue Felder der Datenbank (abstand_lerntage, wartend, bald_lerntage); ohne = alte Datenbank
       return k; }
     if (aktion === 'schule_uebung_pruefen') {
       if (e?.landung && nachLandung) st.frei = true; // Auslöser auf karte_stand.sitzt: die Landung schaltet frei
@@ -4846,6 +4846,42 @@ test('EX-App: Ansicht 3 nach geschaffter Expedition – 3b fehlerfrei 200 ★, 3
   }
 });
 
+test('EX-App: Stationen 22 bis 24 (Klasse 7) – Datenbank OHNE die drei: alles wie bisher (21 Plätze, „von 21“); MIT den drei: „Station 22 von 24“, 24 Plätze, Klasse-7-Gruppe, Ansicht 1 und Sammlung (360)', async (t) => {
+  // ohne: Server kennt nur 21 Stationen (gesamt 21), Expedition 7 = Wetterstation → keine der drei erscheint
+  { const ex = exServer({ gesamt: 21 });
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen });
+    await page.addInitScript(() => localStorage.setItem('lern.exfrei.1.7', '1'));
+    await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(origin + '/#/stationen/1'); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+    assert.equal(await page.locator('.lr-ex-platz').count(), 21);
+    assert.deepEqual(await page.locator('.lr-ex-gruppe-kopf').allInnerTexts(), ['KLASSE 5 · 10 STATIONEN', 'KLASSE 8 · 11 STATIONEN']);
+    assert.match(await page.locator('.lr-ex-samml-zahl').innerText(), /0 von 21 Stationen/);
+    assert.doesNotMatch(await page.locator('main').innerText(), /Concordia|Kunlun|Dome Fuji|Station 2[234]/);
+  }
+  // mit: gesamt 24, die Expedition 7-spielplatz ist freigeschaltet (Station 22, Concordia)
+  for (const gestaltung of ['tag', 'nacht']) {
+    const ex = exServer({ sieben: true, gesamt: 24 });
+    const { page } = await setup(t, { gestaltung, anpassen: ex.anpassen });
+    page._ohneKarte = true;
+    await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(origin + '/#/reise/1');
+    const a = page.locator('.lr-abschluss .lr-ex-frei'); await a.waitFor();
+    const txt = await a.innerText();
+    assert.match(txt, /ANTARKTIS · STATION 22 VON 24/);
+    assert.match(txt, /Spielplatz-Umbau an der Concordia-Station/);
+    await page.waitForTimeout(1900);
+    await page.screenshot({ path: path.join(root, `test-results/ex-s22-ansicht1-360-${gestaltung}.png`) });
+    await page.goto(origin + '/#/stationen/1'); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+    assert.equal(await page.locator('.lr-ex-platz').count(), 24);
+    assert.deepEqual(await page.locator('.lr-ex-gruppe-kopf').allInnerTexts(), ['KLASSE 5 · 10 STATIONEN', 'KLASSE 7 · 3 STATIONEN', 'KLASSE 8 · 11 STATIONEN']);
+    assert.match(await page.locator('.lr-ex-samml-kopf').innerText(), /0 von 24 Stationen/);
+    for (const n of [22, 23, 24]) assert.equal(await page.getByRole('button', { name: new RegExp('Station ' + n + ',') }).count(), 1, 'Station ' + n);
+    const abgeschnitten = await page.evaluate(() => [...document.querySelectorAll('.lr-ex-name')].filter((n) => n.scrollWidth > n.clientWidth + 1).map((n) => n.textContent));
+    assert.deepEqual(abgeschnitten, []);
+    await page.screenshot({ path: path.join(root, `test-results/ex-s22-sammlung-360-${gestaltung}.png`), fullPage: true });
+  }
+});
+
 test('EX-App: Stempel-Sammlung „k von 21 Stationen“ – je Station ein Platz, gesperrte zeigen die fehlenden Etappen (Stand aus schule_reise_karte), Reisepass-Zeile führt hin (400/820)', async (t) => {
   for (const [w, h] of [[400, 780], [820, 1180]]) {
     const ex = exServer({ zustand: 'angeboten' });
@@ -4886,6 +4922,95 @@ test('EX-App: Stempel-Sammlung „k von 21 Stationen“ – je Station ein Platz
     await page.locator('.lr-abschluss.lr-ab-fertig .lr-ex-frei').waitFor();
     assert.doesNotMatch(await page.locator('main').innerText(), /freiwillig/i);
   }
+});
+
+// Staffelung (inhalte/plan/expeditionen-staffelung.md): wartende Expeditionen als „bald“, ohne Titel; alte Datenbank (ohne die neuen Felder) wie bisher
+test('EX-Staffel: wartende Expedition zeigt „Nächste Expedition in etwa N Lerntagen“ (kein Titel), Reisepass „bald“; hell und dunkel, 360 px', async (t) => {
+  for (const gestaltung of ['tag', 'nacht']) {
+    const ex = exServer({ frei: false, staffel: { abstand_lerntage: 15, wartend: ['5-wetterstation', '5-kettennachricht'], bald_lerntage: 6 } });
+    const { page } = await setup(t, { gestaltung, anpassen: ex.anpassen });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto(origin + '/#/reise/1');
+    const chip = page.locator('.lr-ex-bald'); await chip.waitFor();
+    assert.equal((await chip.innerText()).replace(/\s+/g, ' ').trim(), '⛯ Nächste Expedition in etwa 6 Lerntagen ›');
+    assert.doesNotMatch(await page.locator('main').innerText(), /Wetterstation|Kettennachricht/);
+    assert.equal(await page.locator('.lr-ex-karte').count(), 0);
+    const b = await chip.boundingBox(); assert.ok(b.height >= 44 && b.x >= 0 && b.x + b.width <= 360, 'Chip passt in 360 px und ist groß genug');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'kein Querscrollen');
+    await page.screenshot({ path: path.join(root, `test-results/ex-staffel-chip-${gestaltung}-360.png`) });
+    await chip.click(); await page.waitForURL(/#\/stationen\/1$/);
+    await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+    assert.equal(await page.locator('.lr-ex-luecke.bald').count(), 2);
+    assert.equal(await page.locator('.lr-ex-platz[aria-label$="kommt bald"]').count(), 2);
+    assert.equal(await page.locator('.lr-ex-platz.lr-ex-gesperrt:not([aria-label$="kommt bald"])').count(), 19, 'übrige bleiben gesperrt');
+    const abgeschnitten = await page.evaluate(() => [...document.querySelectorAll('.lr-ex-name')].filter((n) => n.scrollWidth > n.clientWidth + 1).map((n) => n.textContent));
+    assert.deepEqual(abgeschnitten, []);
+    await page.screenshot({ path: path.join(root, `test-results/ex-staffel-sammlung-${gestaltung}-360.png`), fullPage: true });
+    const texte = [];
+    for (const nr of [0, 1]) {
+      await page.locator('.lr-ex-platz[aria-label$="kommt bald"]').nth(nr).click();
+      const bl = page.locator('.lr-ex-blatt-info'); await bl.waitFor();
+      const bt = await bl.innerText(); assert.match(bt, /BALD[\s\S]*Kommt bald/); assert.doesNotMatch(bt, /Wetterstation|Kettennachricht/); texte.push(bt);
+      if (nr === 0) await page.screenshot({ path: path.join(root, `test-results/ex-staffel-blatt-${gestaltung}-360.png`) });
+      await bl.getByRole('button', { name: 'Schließen' }).click();
+    }
+    assert.equal(texte.filter((x) => /in etwa 6 Lerntagen frei/.test(x)).length, 1, 'genau eine ist die nächste');
+    assert.equal(texte.filter((x) => /Danach, etwa alle 15 Lerntage, kommt die nächste/.test(x)).length, 1);
+  }
+});
+
+test('EX-Staffel: Verträglichkeit – alte Datenbank (ohne neue Felder) zeigt nichts Neues; neue Datenbank ohne Wartende ebenso; sichtbare Karte mit Wartenden zeigt Zeile', async (t) => {
+  for (const [name, staffel, frei] of [['alt', null, false], ['neu, nichts wartet', { abstand_lerntage: 15, wartend: [], bald_lerntage: null }, false], ['alt, offene Karte', null, true]]) {
+    const ex = exServer({ frei, staffel });
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen });
+    await page.addInitScript(() => { localStorage.setItem('lern.exfrei.1.7', '1'); }); page._ohneKarte = true;
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto(origin + '/#/reise/1');
+    await page.locator('main').waitFor(); await page.waitForTimeout(400);
+    assert.equal(await page.locator('.lr-ex-bald').count(), 0, name);
+    assert.equal(await page.locator('.lr-ex-karte').count(), frei ? 1 : 0, name);
+    assert.doesNotMatch(await page.locator('main').innerText(), /Nächste Expedition/, name);
+  }
+  const ex = exServer({ frei: true, staffel: { abstand_lerntage: 15, wartend: ['5-kettennachricht'], bald_lerntage: 1 } });
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen });
+  await page.addInitScript(() => { localStorage.setItem('lern.exfrei.1.7', '1'); }); page._ohneKarte = true;
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(origin + '/#/reise/1');
+  await page.locator('.lr-ex-karte').waitFor();
+  assert.match(await page.locator('.lr-ex-karte .lr-ex-mehr').innerText(), /Nächste Expedition: beim nächsten Lerntag/);
+  await page.screenshot({ path: path.join(root, 'test-results/ex-staffel-karte-360.png') });
+});
+
+test('EX-Staffel: Hinweis „bald“ bleibt sichtbar bei „später“ und bei mehreren offenen; unbekannte Wartende ohne Titel; Beschriftung verrät nichts', async (t) => {
+  // (1) offene Expedition nach „Später“ (Chip) + Wartende: Chip und Zeile „Nächste Expedition …“
+  let ex = exServer({ ausgeblendet: true, staffel: { abstand_lerntage: 15, wartend: ['5-kettennachricht'], bald_lerntage: 4 } });
+  let { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen });
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(origin + '/#/reise/1');
+  await page.locator('.lr-ex-wartet').waitFor();
+  assert.match(await page.locator('.lr-ex-wartet-block').innerText(), /Expedition wartet: Die Wetterstation[\s\S]*Nächste Expedition in etwa 4 Lerntagen/);
+  await page.screenshot({ path: path.join(root, 'test-results/ex-staffel-spaeter-360.png') });
+  // (2) mehrere offene: „+2 weitere“ und „bald“ beide da
+  ex = exServer({ staffel: { abstand_lerntage: 15, wartend: ['5-kettennachricht'], bald_lerntage: 9 } });
+  const mehr = (aktion, e, d) => { const r = ex.anpassen(aktion, e, d); if (aktion === 'schule_konto' && r?.expeditionen_stand) r.expeditionen_stand.angeboten = 3; return r; }; mehr.neueAktionen = true;
+  ({ page } = await setup(t, { gestaltung: 'nacht', anpassen: mehr }));
+  await page.addInitScript(() => { localStorage.setItem('lern.exfrei.1.7', '1'); }); page._ohneKarte = true;
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(origin + '/#/reise/1');
+  const k = page.locator('.lr-ex-karte'); await k.waitFor();
+  const txt = await k.innerText(); assert.match(txt, /\+2 weitere warten im Reisepass/); assert.match(txt, /Nächste Expedition in etwa 9 Lerntagen/);
+  await page.screenshot({ path: path.join(root, 'test-results/ex-staffel-mehrere-nacht-360.png') });
+  // (3) Reisepass: Wartende ohne bekannte Station (neue Expedition) -> namenloser Platz in der richtigen Klasse; Beschriftung ohne Namen
+  ex = exServer({ frei: false, staffel: { abstand_lerntage: 15, wartend: ['7-geheim', '5-kettennachricht'], bald_lerntage: 2 } });
+  ({ page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen }));
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto(origin + '/#/stationen/1'); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+  assert.equal(await page.locator('.lr-ex-platz').count(), 22);
+  assert.ok((await page.locator('.lr-ex-gruppe-kopf').allInnerTexts()).includes('KLASSE 7 · 1 STATIONEN'));
+  const labels = await page.locator('.lr-ex-platz[aria-label$="kommt bald"]').evaluateAll((ns) => ns.map((n) => n.getAttribute('aria-label')));
+  assert.equal(labels.length, 2); for (const l of labels) assert.match(l, /^Station \d+: kommt bald$/);
+  assert.doesNotMatch(await page.locator('main').innerText(), /geheim/i);
+  await page.screenshot({ path: path.join(root, 'test-results/ex-staffel-unbekannt-360.png'), fullPage: true });
 });
 
 // ---------- LZ-App + Kopf (0.91.1): Ladezeit, flüssiges Umschalten, größerer Kopf ----------
@@ -5129,7 +5254,7 @@ test('RK-App: Land antippen → Blatt → „Städte in Italien ansehen“ → S
     const namen = await page.locator('.rk-kname').allTextContents();
     assert.equal(namen.length, srv.daten.kontinente.length + 1, 'alle Kontinente aus den Daten + Antarktis'); assert.ok(namen.includes('EUROPA') && namen.includes('ANTARKTIS'));
     assert.ok((await page.locator('.rk-kzahl').allTextContents()).includes('Expeditionen · 0 von 21 Stationen'));
-    assert.equal(await page.locator('.rk-station').count(), srv.daten.antarktis.stationen.length, 'Stationen nach Breite/Länge');
+    assert.equal(await page.locator('.rk-station').count(), srv.daten.antarktis.stationen.length - 3, 'Stationen nach Breite/Länge (die drei Klasse-7-Stationen 22–24 zeigt die Karte erst, wenn ihre Expedition sichtbar ist)');
     await page.screenshot({ path: path.join(root, `test-results/rk-welt-${b}.png`) });
     // Kontinent antippen → Kontinent
     await page.locator('.rk-kname', { hasText: 'AFRIKA' }).dispatchEvent('click'); await page.locator('.rk-pfad-teil.an', { hasText: 'Afrika' }).waitFor(); // Handy: Afrika liegt evtl. außerhalb des Ausschnitts (S5)
@@ -5366,6 +5491,109 @@ test('RK-App: Verschieben und Zoomen mit Maus und Finger, + / − / ⤢; Beschri
     assert.equal(await page.locator('.rk-blatt:not([hidden]), .rk-seite-blatt').count(), 0);
   }
 });
+
+test('EX-App: Antarktis-Karte – Nadeln der Stationen 22 bis 24 erscheinen nur, wenn ihre Expedition sichtbar ist (DB-Zeilen vorhanden, Expedition noch Entwurf = keine Nadel; freigegeben = Nadel); 360 px hell/dunkel', async (t) => {
+  const stationen = [
+    { name: 'Scott Base', betreiber: 'Neuseeland', breite: -77.84944, laenge: 166.76728, expeditionen: ['8-zelt'] },
+    { name: 'Concordia-Station', betreiber: 'Frankreich und Italien', breite: -75.09978, laenge: 123.3322, expeditionen: ['7-spielplatz'] },
+    { name: 'Kunlun-Station', betreiber: 'China', breite: -80.41714, laenge: 77.11611, expeditionen: ['7-preisentwicklung'] },
+    { name: 'Dome-Fuji-Station', betreiber: 'Japan', breite: -77.31694, laenge: 39.70333, expeditionen: ['7-pflasterplatz'] }];
+  for (const [mit, gestaltung] of [[false, 'tag'], [true, 'tag'], [true, 'nacht']]) {
+    const ex = exServer({ sieben: mit, gesamt: mit ? 24 : 21 }); const srv = rkServer({ basis: ex.anpassen });
+    srv.daten.antarktis.stationen = stationen;   // die Datenbank hat die Stationszeilen in beiden Fällen
+    const { page } = await setup(t, { gestaltung, anpassen: srv.anpassen }); await page.setViewportSize({ width: 360, height: 780 });
+    await page.addInitScript(() => localStorage.setItem('lern.exfrei.1.7', '1'));
+    await page.goto(origin + '/#/reise/1'); await page.locator('.rk .rk-pin').first().waitFor();
+    await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).dispatchEvent('click');
+    await page.waitForFunction(() => document.querySelectorAll('.rk-station').length > 0, null, { timeout: 8000 });
+    const n = await page.locator('.rk-station').count();
+    assert.equal(n, mit ? 4 : 1, `Nadeln ${mit ? 'mit' : 'ohne'} sichtbare Expeditionen 22–24`);
+    await page.screenshot({ path: path.join(root, `test-results/ex-s22-karte-360-${mit ? 'mit' : 'ohne'}-${gestaltung}.png`) });
+    const txt = await page.locator('.rk').innerText();
+    assert.doesNotMatch(txt, /undefined|NaN/);
+  }
+});
+
+// K7a + Staffelung am gemeinsamen Stand (Plan inhalte/plan/expeditionen-k7a-paket.md, Abschnitt „Zwischenzustände“): Sammlung, Zähler und Nadeln bei
+// wartenden, angebotenen und noch unsichtbaren Expeditionen 22–24; normales Konto (Kind 1) und Testkonto (Kind 3, ist_test). Erfundene Daten.
+const k7aStationen = [
+  { name: 'Scott Base', betreiber: 'Neuseeland', breite: -77.84944, laenge: 166.76728, expeditionen: ['8-zelt'] },
+  { name: 'Concordia-Station', betreiber: 'Frankreich und Italien', breite: -75.09978, laenge: 123.3322, expeditionen: ['7-spielplatz'] },
+  { name: 'Kunlun-Station', betreiber: 'China', breite: -80.41714, laenge: 77.11611, expeditionen: ['7-preisentwicklung'] },
+  { name: 'Dome-Fuji-Station', betreiber: 'Japan', breite: -77.31694, laenge: 39.70333, expeditionen: ['7-pflasterplatz'] }];
+for (const [konto, kid] of [['normales Konto', 1], ['Testkonto', 3]]) {
+  test(`EX-App: K7a+Staffel (${konto}): wartend → Platz „bald“ ohne Namen; ohne Angebot → gesperrt oder nicht gelistet; mit Angebot → normale Station; Zähler und Nadeln`, async (t) => {
+    const pruefeOhneNamen = async (page) => assert.doesNotMatch(await page.locator('main').innerText(), /Spielplatz|Concordia/, 'kein Titel, kein Stationsname der wartenden Expedition');
+    const zeigeSammlung = async (page) => { await page.goto(origin + '/#/stationen/' + kid); await page.getByRole('heading', { name: 'Antarktis' }).waitFor(); };
+    // (a) wartend, Datenbank zählt 22 (nur 7-spielplatz sichtbar): Platz 22 „bald“, Zähler „von 22“, 23 und 24 fehlen
+    for (const gestaltung of ['tag', 'nacht']) {
+      const ex = exServer({ frei: false, gesamt: 22, staffel: { abstand_lerntage: 15, wartend: ['7-spielplatz'], bald_lerntage: 6 } });
+      const { page } = await setup(t, { gestaltung, anpassen: ex.anpassen }); await page.setViewportSize({ width: 360, height: 780 });
+      await zeigeSammlung(page);
+      assert.equal(await page.locator('.lr-ex-platz').count(), 22);
+      assert.match(await page.locator('.lr-ex-samml-kopf').innerText(), /0 von 22 Stationen/);
+      assert.equal(await page.locator('.lr-ex-platz[aria-label="Station 22: kommt bald"]').count(), 1);
+      assert.equal(await page.locator('.lr-ex-platz[aria-label*="Station 23"], .lr-ex-platz[aria-label*="Station 24"]').count(), 0);
+      assert.equal(await page.locator('.lr-ex-luecke.bald').count(), 1);
+      await pruefeOhneNamen(page);
+      await page.locator('.lr-ex-platz[aria-label="Station 22: kommt bald"]').click();
+      const b = page.locator('.lr-ex-blatt-info'); await b.waitFor(); const bt = await b.innerText();
+      assert.match(bt, /STATION 22 VON 22 · BALD[\s\S]*Kommt bald[\s\S]*in etwa 6 Lerntagen/); assert.doesNotMatch(bt, /Spielplatz|Concordia/);
+      await page.screenshot({ path: path.join(root, `test-results/ex-k7a-wartend-${kid}-${gestaltung}-360.png`), fullPage: true });
+      await page.goto(origin + '/#/reise/' + kid); await page.waitForTimeout(400);
+      const hinweis = await page.locator('.lr-ex-bald').count(); assert.ok(hinweis <= 1);
+      if (hinweis) assert.match(await page.locator('.lr-ex-bald').innerText(), /Nächste Expedition in etwa 6 Lerntagen/);
+      await pruefeOhneNamen(page);
+    }
+    // (a2) alle drei wartend, Datenbank zählt 24: 24 Plätze, drei „bald“, Zähler „von 24“
+    { const ex = exServer({ frei: false, gesamt: 24, staffel: { abstand_lerntage: 15, wartend: ['7-spielplatz', '7-preisentwicklung', '7-pflasterplatz'], bald_lerntage: 2 } });
+      const { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen }); await page.setViewportSize({ width: 360, height: 780 });
+      await zeigeSammlung(page);
+      assert.equal(await page.locator('.lr-ex-platz').count(), 24); assert.match(await page.locator('.lr-ex-samml-kopf').innerText(), /0 von 24 Stationen/);
+      assert.equal(await page.locator('.lr-ex-luecke.bald').count(), 3);
+      assert.deepEqual(await page.locator('.lr-ex-gruppe-kopf').allInnerTexts(), ['KLASSE 5 · 10 STATIONEN', 'KLASSE 7 · 3 STATIONEN', 'KLASSE 8 · 11 STATIONEN']);
+      await pruefeOhneNamen(page); }
+    // (b1) kein Angebot, Voraussetzungen offen, ALTE Datenbank (21): 22–24 nicht gelistet
+    { const ex = exServer({ gesamt: 21, frei: false, staffel: { abstand_lerntage: 15, wartend: [], bald_lerntage: null } });
+      const { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen }); await zeigeSammlung(page);
+      assert.equal(await page.locator('.lr-ex-platz').count(), 21); assert.match(await page.locator('.lr-ex-samml-kopf').innerText(), /0 von 21 Stationen/);
+      assert.doesNotMatch(await page.locator('main').innerText(), /Concordia|Kunlun|Dome Fuji|Station 2[234]/); }
+    // (b2) kein Angebot, Voraussetzungen offen, NEUE Datenbank (24 gezählt): 22–24 gesperrt mit Blatt „Noch … Etappen“
+    { const ex = exServer({ gesamt: 24, frei: false, staffel: { abstand_lerntage: 15, wartend: [], bald_lerntage: null } });
+      const { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen }); await zeigeSammlung(page);
+      assert.equal(await page.locator('.lr-ex-platz').count(), 24); assert.equal(await page.locator('.lr-ex-luecke.bald').count(), 0);
+      await page.getByRole('button', { name: /Station 22, Concordia: gesperrt/ }).click();
+      const b = page.locator('.lr-ex-blatt-info'); await b.waitFor(); assert.match(await b.innerText(), /STATION 22 VON 24 · GESPERRT[\s\S]*Spielplatz-Umbau/); }
+    // (c) mit Angebot: normale Station 22 (freigeschaltet), Zähler „von 24“ / „von 22“; daneben wartet 23
+    { const ex = exServer({ sieben: true, gesamt: 24, staffel: { abstand_lerntage: 15, wartend: ['7-preisentwicklung'], bald_lerntage: 9 } });
+      const { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen }); await page.addInitScript(() => localStorage.setItem('lern.exfrei.1.25', '1')); await zeigeSammlung(page);
+      assert.equal(await page.locator('.lr-ex-platz').count(), 24); assert.match(await page.locator('.lr-ex-samml-kopf').innerText(), /0 von 24 Stationen · 1 freigeschaltet/);
+      assert.equal(await page.getByRole('button', { name: /Station 22, Concordia: freigeschaltet/ }).count(), 1);
+      assert.equal(await page.locator('.lr-ex-platz[aria-label="Station 23: kommt bald"]').count(), 1);
+      assert.doesNotMatch(await page.locator('main').innerText(), /Kunlun|Preisentwicklung/);
+      await page.screenshot({ path: path.join(root, `test-results/ex-k7a-angebot-${kid}-360.png`), fullPage: true }); }
+    { const ex = exServer({ sieben: true, gesamt: 22, staffel: { abstand_lerntage: 15, wartend: [], bald_lerntage: null } });
+      const { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen }); await zeigeSammlung(page);
+      assert.equal(await page.locator('.lr-ex-platz').count(), 22); assert.match(await page.locator('.lr-ex-samml-kopf').innerText(), /0 von 22 Stationen/);
+      assert.equal(await page.getByRole('button', { name: /Station 22, Concordia: freigeschaltet/ }).count(), 1); }
+    // Nadeln auf der Antarktis-Karte: gesehen werden sie nur für das Kind 1 (die Karte wird für das Testkonto im Mock nicht geliefert) – hier die Zwischenzustände
+    if (kid === 1) for (const [name, opt, erwartet] of [
+      ['alte Datenbank', { frei: false, gesamt: 21 }, 1],
+      ['wartend (22 gezählt)', { frei: false, gesamt: 22, staffel: { abstand_lerntage: 15, wartend: ['7-spielplatz'], bald_lerntage: 5 } }, 2],
+      ['angeboten (24 gezählt)', { sieben: true, gesamt: 24 }, 4],
+      ['alle wartend (24 gezählt)', { frei: false, gesamt: 24, staffel: { abstand_lerntage: 15, wartend: ['7-spielplatz', '7-preisentwicklung', '7-pflasterplatz'], bald_lerntage: 5 } }, 4]]) {
+      const ex = exServer(opt); const srv = rkServer({ basis: ex.anpassen }); srv.daten.antarktis.stationen = k7aStationen;
+      const { page } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen }); await page.setViewportSize({ width: 360, height: 780 });
+      await page.goto(origin + '/#/reise/1'); await page.locator('.rk .rk-pin').first().waitFor();
+      await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).dispatchEvent('click');
+      await page.waitForFunction(() => document.querySelectorAll('.rk-station').length > 0, null, { timeout: 8000 });
+      assert.equal(await page.locator('.rk-station').count(), erwartet, `Nadeln: ${name}`);
+      if (name.startsWith('wartend')) { const titel = await page.locator('.rk-station title, .rk-klick title').allTextContents(); assert.ok(titel.includes('Kommt bald'), 'Nadel der Wartenden heißt „Kommt bald“'); assert.ok(!titel.join('|').includes('Concordia'), 'kein Stationsname bei Wartenden'); }
+      assert.doesNotMatch(await page.locator('.rk').innerText(), /undefined|NaN/);
+      await page.screenshot({ path: path.join(root, `test-results/ex-k7a-nadeln-${name.replace(/[^a-z0-9]+/gi, '-')}-360.png`) });
+    }
+  });
+}
 
 test('RK-App: Schalter „Abflugtafel“ (bis zur Freigabe) und zurück; Start, Check-in, Flug-Test und Expedition aus der Karte erreichbar; Karte einmal je Sitzung', async (t) => {
   const ex = exServer(); const srv = rkServer({ basis: ex.anpassen });

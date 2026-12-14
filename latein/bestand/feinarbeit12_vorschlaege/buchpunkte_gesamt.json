@@ -1,0 +1,4018 @@
+{
+ "stand": "2026-12-14",
+ "rolle": "arbeitsbiene",
+ "anzahl": 190,
+ "je_wichtigkeit": {
+  "A": 23,
+  "B": 109,
+  "C": 58
+ },
+ "je_band": {
+  "1": 63,
+  "2": 61,
+  "3": 66
+ },
+ "seiten_distinkt": 146,
+ "seiten_je_band": {
+  "1": 52,
+  "2": 48,
+  "3": 46
+ },
+ "punkte": [
+  {
+   "block": "stamm",
+   "band": 1,
+   "lektion": 2,
+   "ort": "im Anhang Stammformen nicht gefunden",
+   "seite": "",
+   "pages": [],
+   "kennung": "L-cessare",
+   "nennform": "cessāre",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Verb im Anhang suchen, Perfekt/PPP oder \"–\" abschreiben",
+   "bestand": "ppp: Autor 'cessātum' / Gegenprüfer 'kein PPP'. Angabe Bestand: 'cessāre'. Autor wahrscheinlich, Gegenpruefer wahrscheinlich. Anhang-Status: -",
+   "quelle": "plan/formen_erzeugung/stammformen_vergleich_kurz.json",
+   "W": "A",
+   "status": "offen",
+   "nr": 1
+  },
+  {
+   "block": "stamm",
+   "band": 1,
+   "lektion": 5,
+   "ort": "im Anhang Stammformen nicht gefunden",
+   "seite": "",
+   "pages": [],
+   "kennung": "L-effugere",
+   "nennform": "effugere",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Verb im Anhang suchen, Perfekt/PPP oder \"–\" abschreiben",
+   "bestand": "keine Abweichung, nur Unsicherheit. Angabe Bestand: 'effugere, effugiō, effūgī (m. Akk.)'. Autor wahrscheinlich, Gegenpruefer wahrscheinlich. Anhang-Status: -",
+   "quelle": "plan/formen_erzeugung/stammformen_einordnung.json (liste_nicht_per_regel) + stammformen_vorschlag_autor.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 2
+  },
+  {
+   "block": "stamm",
+   "band": 1,
+   "lektion": 6,
+   "ort": "im Anhang Stammformen nicht gefunden",
+   "seite": "",
+   "pages": [],
+   "kennung": "L-appropinquare",
+   "nennform": "appropinquāre",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Verb im Anhang suchen, Perfekt/PPP oder \"–\" abschreiben",
+   "bestand": "ppp: Autor 'appropinquātum' / Gegenprüfer 'kein PPP'. Angabe Bestand: 'appropinquāre, appropinquō'. Autor wahrscheinlich, Gegenpruefer wahrscheinlich. Anhang-Status: -",
+   "quelle": "plan/formen_erzeugung/stammformen_vergleich_kurz.json",
+   "W": "A",
+   "status": "offen",
+   "nr": 3
+  },
+  {
+   "block": "stamm",
+   "band": 1,
+   "lektion": 6,
+   "ort": "im Anhang Stammformen nicht gefunden",
+   "seite": "",
+   "pages": [],
+   "kennung": "L-fugere",
+   "nennform": "fugere",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Verb im Anhang suchen, Perfekt/PPP oder \"–\" abschreiben",
+   "bestand": "keine Abweichung, nur Unsicherheit. Angabe Bestand: 'fugere, fugiō, fūgī (m. Akk.)'. Autor wahrscheinlich, Gegenpruefer wahrscheinlich. Anhang-Status: -",
+   "quelle": "plan/formen_erzeugung/stammformen_einordnung.json (liste_nicht_per_regel) + stammformen_vorschlag_autor.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 4
+  },
+  {
+   "block": "stamm",
+   "band": 1,
+   "lektion": 12,
+   "ort": "Anhang B1 S.252 (auch B2 S.265, B3 S.203)",
+   "seite": "252",
+   "pages": [
+    [
+     1,
+     252
+    ]
+   ],
+   "kennung": "L-bibere",
+   "nennform": "bibere",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Anhang-Zeile vorhanden, Form/PPP bestätigen",
+   "bestand": "ppp: Autor 'bibitum' / Gegenprüfer 'kein PPP'. Angabe Bestand: 'bibere, bibō, bibī'. Autor wahrscheinlich, Gegenpruefer wahrscheinlich. Anhang-Status: beide_gleich",
+   "quelle": "plan/formen_erzeugung/stammformen_vergleich_kurz.json",
+   "W": "A",
+   "status": "offen",
+   "nr": 5
+  },
+  {
+   "block": "stamm",
+   "band": 1,
+   "lektion": 13,
+   "ort": "Anhang B1 S.251 (auch B2 S.264, B3 S.202)",
+   "seite": "251",
+   "pages": [
+    [
+     1,
+     251
+    ]
+   ],
+   "kennung": "L-pergere",
+   "nennform": "pergere",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Anhang-Zeile vorhanden, Form/PPP bestätigen",
+   "bestand": "keine Abweichung, nur Unsicherheit. Angabe Bestand: 'pergere, pergō, perrēxī'. Autor wahrscheinlich, Gegenpruefer wahrscheinlich. Anhang-Status: beide_gleich",
+   "quelle": "plan/formen_erzeugung/stammformen_einordnung.json (liste_nicht_per_regel) + stammformen_vorschlag_autor.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 6
+  },
+  {
+   "block": "stamm",
+   "band": 1,
+   "lektion": 14,
+   "ort": "im Anhang Stammformen nicht gefunden",
+   "seite": "",
+   "pages": [],
+   "kennung": "L-parcere",
+   "nennform": "parcere",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Verb im Anhang suchen, Perfekt/PPP oder \"–\" abschreiben",
+   "bestand": "keine Abweichung, nur Unsicherheit. Angabe Bestand: 'parcere, parcō, pepercī (m. Dat.)'. Autor wahrscheinlich, Gegenpruefer wahrscheinlich. Anhang-Status: -",
+   "quelle": "plan/formen_erzeugung/stammformen_einordnung.json (liste_nicht_per_regel) + stammformen_vorschlag_autor.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 7
+  },
+  {
+   "block": "stamm",
+   "band": 1,
+   "lektion": 14,
+   "ort": "Anhang B1 S.253 (auch B2 S.267, B3 S.206)",
+   "seite": "253",
+   "pages": [
+    [
+     1,
+     253
+    ]
+   ],
+   "kennung": "L-placere",
+   "nennform": "placēre",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Anhang-Zeile vorhanden, Form/PPP bestätigen",
+   "bestand": "keine Abweichung, nur Unsicherheit. Angabe Bestand: 'placēre, placeō'. Autor wahrscheinlich, Gegenpruefer sicher. Anhang-Status: beide_gleich",
+   "quelle": "plan/formen_erzeugung/stammformen_einordnung.json (liste_nicht_per_regel) + stammformen_vorschlag_autor.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 8
+  },
+  {
+   "block": "stamm",
+   "band": 1,
+   "lektion": 16,
+   "ort": "Anhang B1 S.251 (auch B2 S.264, B3 S.202)",
+   "seite": "251",
+   "pages": [
+    [
+     1,
+     251
+    ]
+   ],
+   "kennung": "L-vivere",
+   "nennform": "vīvere",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Anhang-Zeile vorhanden, Form/PPP bestätigen",
+   "bestand": "keine Abweichung, nur Unsicherheit. Angabe Bestand: 'vīvere, vīvō, vīxī'. Autor wahrscheinlich, Gegenpruefer wahrscheinlich. Anhang-Status: beide_gleich",
+   "quelle": "plan/formen_erzeugung/stammformen_einordnung.json (liste_nicht_per_regel) + stammformen_vorschlag_autor.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 9
+  },
+  {
+   "block": "stamm",
+   "band": 1,
+   "lektion": 20,
+   "ort": "Anhang B1 S.252 (auch B2 S.265, B3 S.203)",
+   "seite": "252",
+   "pages": [
+    [
+     1,
+     252
+    ]
+   ],
+   "kennung": "L-ruere",
+   "nennform": "ruere",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Anhang-Zeile vorhanden, Form/PPP bestätigen",
+   "bestand": "ppp: Autor 'rutum' / Gegenprüfer 'kein PPP'. Angabe Bestand: 'ruere, ruō, ruī'. Autor unsicher, Gegenpruefer wahrscheinlich. Anhang-Status: beide_gleich",
+   "quelle": "plan/formen_erzeugung/stammformen_vergleich_kurz.json",
+   "W": "A",
+   "status": "offen",
+   "nr": 10
+  },
+  {
+   "block": "anhang",
+   "band": 1,
+   "lektion": null,
+   "ort": "Anhang B1 S.240–249 (Pronomen/Numeralia ohne Buchtabelle)",
+   "seite": "",
+   "pages": [],
+   "kennung": "L-quisnam, L-ambo, L-quisque, L-quisquis, L-quisquam",
+   "nennform": "",
+   "frage": "Steht im Buch eine Formentabelle zu quisnam, ambō, quisque, quisquis, quisquam? Wenn ja, Seite nennen.",
+   "bestand": "keine Buchtabelle gefunden (von 35 Pronomen/Numeralia 30 gefunden, 5 nicht).",
+   "quelle": "plan/formen_erzeugung/bericht.md §4",
+   "W": "B",
+   "status": "offen",
+   "nr": 11
+  },
+  {
+   "block": "anhang",
+   "band": 1,
+   "lektion": 2,
+   "ort": "Anhang B1 S.240 (Vokativ-Zeilen der Substantiv-Tabellen)",
+   "seite": "240",
+   "pages": [
+    [
+     1,
+     240
+    ]
+   ],
+   "kennung": "alle Substantive; L-deus",
+   "nennform": "",
+   "frage": "Vokativ Plural der Substantive und Adjektive aus den Tabellen abschreiben; Vokativ Sg. von deus (W-B1-L04-03, S.153) prüfen.",
+   "bestand": "Vok. Pl. nicht erzeugt; Vok. nur als Regel (L2 G1 F) und Einzelbeispiele.",
+   "quelle": "plan/formen_erzeugung/bericht_L01-L12.md §3; lernweg_L01_L02.md §8",
+   "W": "A",
+   "status": "offen",
+   "nr": 12
+  },
+  {
+   "block": "anhang",
+   "band": 1,
+   "lektion": 2,
+   "ort": "Anhang B2 S.246 (3.5) und B3 S.179 (3.5); B1 Wortschatz L2/L3",
+   "seite": "246 / 179",
+   "pages": [
+    [
+     2,
+     246
+    ],
+    [
+     3,
+     179
+    ]
+   ],
+   "kennung": "L-quis",
+   "nennform": "",
+   "frage": "Kasusformen quis/quid (Nom. bis Abl., Sg. und Pl.) aus der Interrogativ-Tabelle abschreiben.",
+   "bestand": "nur Nennform „quis, quid“ in L1–L3 (Kasus nicht eingeführt); Erzeugung ohne Formen.",
+   "quelle": "plan/formen_erzeugung/bericht.md §3; bericht_L01-L12.md §3",
+   "W": "A",
+   "status": "offen",
+   "nr": 13
+  },
+  {
+   "block": "anhang",
+   "band": 1,
+   "lektion": 3,
+   "ort": "Anhang B1 S.241 (3.1 Personalpronomina); Gegenprobe B2 S.244 (3.1)",
+   "seite": "241",
+   "pages": [
+    [
+     1,
+     241
+    ],
+    [
+     2,
+     244
+    ]
+   ],
+   "kennung": "L-ego, L-tu",
+   "nennform": "",
+   "frage": "Kasusformen von ego und tū (Nom., Gen., Dat., Akk., Abl., Pl.) abschreiben; Genitiv (meī, tuī, nostrī, vestrī) besonders prüfen.",
+   "bestand": "Formen ab L10 erzeugt; Genitiv der Personalpronomen fehlt im Bestand („selten“).",
+   "quelle": "plan/formen_erzeugung/bericht.md §3; bericht_L01-L12.md §3",
+   "W": "A",
+   "status": "offen",
+   "nr": 14
+  },
+  {
+   "block": "anhang",
+   "band": 1,
+   "lektion": 4,
+   "ort": "Anhang B1 S.243 (4.1) und Schritt G-B1-L19-G2F S.222 (Deklination)",
+   "seite": "243 / 222",
+   "pages": [
+    [
+     1,
+     243
+    ],
+    [
+     1,
+     222
+    ]
+   ],
+   "kennung": "L-tres",
+   "nennform": "",
+   "frage": "Deklination von trēs (Gen. trium usw.) aus Anhang/Schritt abschreiben.",
+   "bestand": "nur Nennform trēs bis L18; Deklination erst ab L19 (G-B1-L19-G2F).",
+   "quelle": "plan/formen_erzeugung/bericht_L01-L12.md §3",
+   "W": "A",
+   "status": "offen",
+   "nr": 15
+  },
+  {
+   "block": "anhang",
+   "band": 1,
+   "lektion": 5,
+   "ort": "Wortschatz B1 L5 (mercātor, senātor, gladiātor, clāmor, dolor, amor) und L7 (honor)",
+   "seite": "154 / 157",
+   "pages": [
+    [
+     1,
+     154
+    ],
+    [
+     1,
+     157
+    ]
+   ],
+   "kennung": "L-mercator, L-senator, L-gladiator, L-clamor, L-dolor, L-amor, L-honor",
+   "nennform": "",
+   "frage": "Genitiv Sg. dieser sieben Substantive im Buch abschreiben (bei amor steht nur ein Beispielsatz).",
+   "bestand": "Genitiv fehlt; Stamm -ōr- nur aus Wortschatz-Analogie (Regel L5, ohne Beleg).",
+   "quelle": "plan/formen_erzeugung/bericht_L01-L12.md §3; stammformen_luecke.md §4",
+   "W": "A",
+   "status": "offen",
+   "nr": 16
+  },
+  {
+   "block": "anhang",
+   "band": 1,
+   "lektion": 5,
+   "ort": "Wortschatz W-B1-L05-10 (fūr) und Anhang B1 S.240 (kons. Dekl.)",
+   "seite": "154 / 240",
+   "pages": [
+    [
+     1,
+     154
+    ],
+    [
+     1,
+     240
+    ]
+   ],
+   "kennung": "L-fur",
+   "nennform": "",
+   "frage": "Genitiv von fūr (Form und Stamm) aus dem Buch abschreiben.",
+   "bestand": "Genitiv/Stamm fehlt; kein -ūr-Muster ableitbar.",
+   "quelle": "plan/formen_erzeugung/bericht_L01-L12.md §3; stammformen_luecke.md §4",
+   "W": "A",
+   "status": "offen",
+   "nr": 17
+  },
+  {
+   "block": "anhang",
+   "band": 1,
+   "lektion": 6,
+   "ort": "Anhang B1 S.247 (9.1 reguläre Verben); Wortschatz W-B1-L06-08",
+   "seite": "247",
+   "pages": [
+    [
+     1,
+     247
+    ],
+    [
+     1,
+     156
+    ]
+   ],
+   "kennung": "L-dare",
+   "nennform": "",
+   "frage": "Präsensformen von dare mit Längen (dō, dās, dat, damus, datis, dant) aus dem Buch abschreiben.",
+   "bestand": "nur dare, dō; Länge dās/damus nicht im Bestand.",
+   "quelle": "plan/formen_erzeugung/bericht_L01-L12.md §3",
+   "W": "A",
+   "status": "offen",
+   "nr": 18
+  },
+  {
+   "block": "anhang",
+   "band": 1,
+   "lektion": 8,
+   "ort": "Schritt G-B1-L20-G1S S.223 (Reflexivität); Wortschatz W-B1-L08-12",
+   "seite": "223 / 158",
+   "pages": [
+    [
+     1,
+     223
+    ],
+    [
+     1,
+     158
+    ]
+   ],
+   "kennung": "L-se",
+   "nennform": "",
+   "frage": "Kasusformen von sē (sibi, sē, sē …) aus der Buchtabelle oder dem Reflexiv-Abschnitt abschreiben.",
+   "bestand": "nur Nennform sē; Formenlehre erst ab L20.",
+   "quelle": "plan/formen_erzeugung/bericht_L01-L12.md §3",
+   "W": "A",
+   "status": "offen",
+   "nr": 19
+  },
+  {
+   "block": "anhang",
+   "band": 1,
+   "lektion": 8,
+   "ort": "Anhang B1 S.253 (licēre); Wortschatz W-B1-L08-18",
+   "seite": "253 / 158",
+   "pages": [
+    [
+     1,
+     253
+    ],
+    [
+     1,
+     158
+    ]
+   ],
+   "kennung": "L-licet",
+   "nennform": "",
+   "frage": "Formen von licēre/licet (Präsens, Perfekt „licuit“ usw.) aus dem Anhang abschreiben.",
+   "bestand": "nur Nennform „licet (m. Dat. und Inf.)“; Defektiv ohne Klasse.",
+   "quelle": "plan/formen_erzeugung/bericht.md §3; stammformen_luecke.md §2",
+   "W": "B",
+   "status": "offen",
+   "nr": 20
+  },
+  {
+   "block": "anhang",
+   "band": 1,
+   "lektion": 10,
+   "ort": "Wortschatz W-B1-L10-07",
+   "seite": "160",
+   "pages": [
+    [
+     1,
+     160
+    ]
+   ],
+   "kennung": "L-nihil",
+   "nennform": "",
+   "frage": "Gibt das Buch weitere Formen zu nihil an? Wenn nein, unveränderlich lassen.",
+   "bestand": "nur Nennform „nihil“.",
+   "quelle": "plan/formen_erzeugung/bericht_L01-L12.md §3",
+   "W": "B",
+   "status": "offen",
+   "nr": 21
+  },
+  {
+   "block": "anhang",
+   "band": 1,
+   "lektion": 17,
+   "ort": "Anhang B1 S.240 (kons. Dekl. mit Ausnahme vīs); Wortschatz W-B1-L17-13",
+   "seite": "240 / 169",
+   "pages": [
+    [
+     1,
+     240
+    ],
+    [
+     1,
+     169
+    ]
+   ],
+   "kennung": "L-vis",
+   "nennform": "",
+   "frage": "Genitiv, Dativ und Pluralformen von vīs aus dem Buch abschreiben.",
+   "bestand": "Buch-Lücke: nur Nennform, Gen. fehlt.",
+   "quelle": "plan/formen_erzeugung/stammformen_luecke.md §4",
+   "W": "A",
+   "status": "offen",
+   "nr": 22
+  },
+  {
+   "block": "wort",
+   "band": 1,
+   "lektion": 7,
+   "ort": "Wortschatz B1 L7 S.157",
+   "seite": "157",
+   "pages": [
+    [
+     1,
+     157
+    ]
+   ],
+   "kennung": "L-intellegere",
+   "nennform": "intellegere, intéllegō",
+   "frage": "Steht im Buch Akzent (intéllegō) oder Länge? Druckbild prüfen; Akzente sind keine Längenzeichen.",
+   "bestand": "Druckakzent „intéllegō“ im Wortschatz B1 L7; Anhang B1 S.251 ohne Akzent-Zeichen; B1 L16 „intéllegō“.",
+   "quelle": "plan/formen_erzeugung/stammformen_luecke.md §3; bestand/woerter.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 23
+  },
+  {
+   "block": "wort",
+   "band": 1,
+   "lektion": 15,
+   "ort": "Wortschatz B1 L15 S.166",
+   "seite": "166",
+   "pages": [
+    [
+     1,
+     166
+    ]
+   ],
+   "kennung": "L-tangere",
+   "nennform": "tangere, tangō, tétigī",
+   "frage": "Perfekt von tangere: Akzent (tétigī) oder Länge (tetigī)? Im Buch an beiden Stellen prüfen.",
+   "bestand": "tétigī (Akzent) im Wortschatz B1 L15; im Anhang B1 S.252 „tétigī“; Wortschatz B2 L38 „tetigī“ (Länge abweichend).",
+   "quelle": "plan/formen_erzeugung/stammformen_luecke.md §3; bestand/woerter.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 24
+  },
+  {
+   "block": "wort",
+   "band": 1,
+   "lektion": 16,
+   "ort": "Wortschatz B1 L16 S.168",
+   "seite": "168",
+   "pages": [
+    [
+     1,
+     168
+    ]
+   ],
+   "kennung": "L-fingere",
+   "nennform": "fingere, fingō, fīnxī",
+   "frage": "Perfekt von fingere: fīnxī mit Längenzeichen? Stelle B2 L37 und Anhang B2 S.263 vergleichen.",
+   "bestand": "fīnxī im Wortschatz B1 L16 und Anhang; finxī (ohne Länge) an anderer Stelle.",
+   "quelle": "plan/formen_erzeugung/stammformen_luecke.md §3; bestand/woerter.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 25
+  },
+  {
+   "block": "wort",
+   "band": 1,
+   "lektion": 21,
+   "ort": "Wortschatz B1 L21 S.173",
+   "seite": "173",
+   "pages": [
+    [
+     1,
+     173
+    ]
+   ],
+   "kennung": "L-sinere",
+   "nennform": "sinere, sinō, sīvī",
+   "frage": "Perfekt von sinere: sīvī oder sivi? Buch an beiden Stellen prüfen.",
+   "bestand": "sīvī im Wortschatz B1 L21 und Anhang; sivi (ohne Länge) in B2 L36.",
+   "quelle": "plan/formen_erzeugung/stammformen_luecke.md §3; bestand/woerter.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 26
+  },
+  {
+   "block": "wort",
+   "band": 1,
+   "lektion": 22,
+   "ort": "Wortschatz B1 L22 S.175",
+   "seite": "175",
+   "pages": [
+    [
+     1,
+     175
+    ]
+   ],
+   "kennung": "W-B1-L22-18, W-B1-L22-19, W-B1-L22-20, W-B1-L22-21, W-B1-L22-22, W-B1-L22-23",
+   "nennform": "Wendungen ohne Stichwort: nūllo modō, meī -ōrum, et … et …, ex eō tempore, dē vītā dēcēder",
+   "frage": "Zu welchem Stichwort gehört jede Wendung im Buch? Außerdem nūllō modō mit Längenzeichen (ō) prüfen.",
+   "bestand": "Bestand: gehoert_zu leer; „nūllo modō“ ohne Makron in v3 (1775 Normalform nūllō modō).",
+   "quelle": "bestand/BERICHT.md §3; korrekturen_offen.md (Feinarbeit 9, 1775)",
+   "W": "B",
+   "status": "offen",
+   "nr": 27
+  },
+  {
+   "block": "wort",
+   "band": 1,
+   "lektion": 23,
+   "ort": "Wortschatz B1 L23 S.176",
+   "seite": "176",
+   "pages": [
+    [
+     1,
+     176
+    ]
+   ],
+   "kennung": "W-B1-L23-17",
+   "nennform": "lacrimās tenēre",
+   "frage": "Unter welchem Stichwort steht „lacrimās tenēre“ im Buch (iūrāre oder Lacrima-Gruppe)?",
+   "bestand": "Bestand: in Quelle B unter iūrāre zugeordnet; v4 übernommen.",
+   "quelle": "bestand/BERICHT.md §3",
+   "W": "C",
+   "status": "offen",
+   "nr": 28
+  },
+  {
+   "block": "wort",
+   "band": 1,
+   "lektion": 25,
+   "ort": "Wortschatz B1 L25 S.144",
+   "seite": "144",
+   "pages": [
+    [
+     1,
+     144
+    ]
+   ],
+   "kennung": "W-B1-L25-01, W-B1-L25-02, W-B1-L25-03, W-B1-L25-04",
+   "nennform": "nūbēs, cinis, avunculus, liber (4 Einträge)",
+   "frage": "Stehen nūbēs, cinis, avunculus, liber in der Wortangabe L25 (S.144/146/147) im Buch? Wenn nein, Ergänzung bestätigen.",
+   "bestand": "Bestand: ergaenzt_nicht_im_buch = true (Herkunft „ergänzt, steht nicht im Buch“).",
+   "quelle": "bestand/BERICHT.md §3 („ergaenzt_nicht_im_buch“)",
+   "W": "B",
+   "status": "offen",
+   "nr": 29
+  },
+  {
+   "block": "wort",
+   "band": 1,
+   "lektion": 25,
+   "ort": "Band 1 Lektion 25 (Einstieg/Lesetext S.144–147)",
+   "seite": "144 / 146 / 147",
+   "pages": [
+    [
+     1,
+     144
+    ],
+    [
+     1,
+     146
+    ],
+    [
+     1,
+     147
+    ]
+   ],
+   "kennung": "E-B1-L25 / W-B1-L25-*",
+   "nennform": "",
+   "frage": "Seitenangaben der L25-Wortangabe (Lesetext) bestätigen; Symbole der Quelle sind römisch I, II, III statt W/G: Zuordnung prüfen.",
+   "bestand": "Seiten laut Auftrag; Symbolfeld „unklar“; keine Grammatikschritte.",
+   "quelle": "bestand/BERICHT.md §3; woerter.json seite",
+   "W": "C",
+   "status": "offen",
+   "nr": 30
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 1,
+   "ort": "Schritt G-B1-L01-G3Fa / G3Fb S.181–182 / 183",
+   "seite": "181–182 / 183",
+   "pages": [
+    [
+     1,
+     181
+    ],
+    [
+     1,
+     182
+    ],
+    [
+     1,
+     183
+    ]
+   ],
+   "kennung": "G-B1-L01-G3Fa / G3Fb",
+   "nennform": "",
+   "frage": "Zwei Schritte mit gleicher Kennung G3 F (a: a-/e-Konj., b: esse): Seitenaufteilung im Druck bestätigen.",
+   "bestand": "doppelte Kennung (Suffix a/b vergeben)",
+   "quelle": "bestand/BERICHT.md §3",
+   "W": "B",
+   "status": "offen",
+   "nr": 31
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 1,
+   "ort": "Schritte G-B1-L01-G3S (S.182) und G-B1-L01-G4F (S.183)",
+   "seite": "182 / 183",
+   "pages": [
+    [
+     1,
+     182
+    ],
+    [
+     1,
+     183
+    ]
+   ],
+   "kennung": "G-B1-L01-G3S, G-B1-L01-G4F",
+   "nennform": "",
+   "frage": "Steht G 3 S „Subjekt und Prädikat“ (S.182) im Buch vor G 4 F „Nom. Pl.“ (S.183)? Die Kongruenz im Numerus braucht den Nom. Pl.",
+   "bestand": "Lernweg: Kante G4F→G3S nicht eingetragen, Reihenfolge zu klären.",
+   "quelle": "plan/vorgaenger/vorgaenger_L01-L12_vorschlag.md (Zeile L01-G3S)",
+   "W": "B",
+   "status": "offen",
+   "nr": 32
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 1,
+   "ort": "Schritt G-B1-L01-G4F S.183",
+   "seite": "183",
+   "pages": [
+    [
+     1,
+     183
+    ]
+   ],
+   "kennung": "G-B1-L01-G4F",
+   "nennform": "G4 F",
+   "frage": "Druckbild: Ende von Lektion 1: S.183 unterer Teil leer (Lektion 2 beginnt S.184).",
+   "bestand": "Substantiv: Nominativ Plural (a-/o-Deklination)",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L01-12_neu.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 33
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 3,
+   "ort": "Schritt G-B1-L03-G1F S.186",
+   "seite": "186",
+   "pages": [
+    [
+     1,
+     186
+    ]
+   ],
+   "kennung": "G-B1-L03-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Verbtabellen S.186 am Buch nachgeprüft (Längenzeichen bestätigt).",
+   "bestand": "Verb: 1. und 2. Person (a-/e-/i-Konjugation)",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L01-12_neu.json)",
+   "W": "B",
+   "status": "pruefen",
+   "nr": 34
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 4,
+   "ort": "Schritt G-B1-L04-G1F S.188",
+   "seite": "188",
+   "pages": [
+    [
+     1,
+     188
+    ]
+   ],
+   "kennung": "G-B1-L04-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Längenzeichen über dem Bindevokal im Infinitiv (colĕre) im Druck klein: als kurz gelesen.",
+   "bestand": "Verb: Konsonantische Konjugation",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L01-12_neu.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 35
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 6,
+   "ort": "Schritt G-B1-L06-G2F S.193",
+   "seite": "193",
+   "pages": [
+    [
+     1,
+     193
+    ]
+   ],
+   "kennung": "G-B1-L06-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Ende Lektion 6 auf S.193; Rest der Seite leer.",
+   "bestand": "Verb: Sonderkonjugation des Verbs posse",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L01-12_neu.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 36
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 7,
+   "ort": "Schritt G-B1-L07-G2F S.195",
+   "seite": "195",
+   "pages": [
+    [
+     1,
+     195
+    ]
+   ],
+   "kennung": "G-B1-L07-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Ende Lektion 7 auf S.195.",
+   "bestand": "Substantiv: Der Basisteil in der kons. Deklination (Stamm)",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L01-12_neu.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 37
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 8,
+   "ort": "Schritt G-B1-L08-G+F S.199",
+   "seite": "199",
+   "pages": [
+    [
+     1,
+     199
+    ]
+   ],
+   "kennung": "G-B1-L08-G+F",
+   "nennform": "G+ F",
+   "frage": "Druckbild: Dat. Sg. im Druck 'corpor-i' (Längenzeichen nicht erkennbar; vermutlich corpor-ī). Ende L8 S.199. [Runde 5 (9.12.2026, Buch S.199): Dat. Sg. corpor-ī MIT Längenzeichen, s",
+   "bestand": "Substantiv: Neutra der kons. Deklination",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L01-12_neu.json)",
+   "W": "C",
+   "status": "pruefen",
+   "nr": 38
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 9,
+   "ort": "Schritt G-B1-L09-G2S S.200",
+   "seite": "200",
+   "pages": [
+    [
+     1,
+     200
+    ]
+   ],
+   "kennung": "G-B1-L09-G2S",
+   "nennform": "G2 S",
+   "frage": "Druckbild: Ende Lektion 9 (nur S.200); Zeilenzuordnung der Präpositionstabelle (Geschafft!) in Spalten übernommen.",
+   "bestand": "Präposition: in und sub",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L01-12_neu.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 39
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 10,
+   "ort": "Schritt G-B1-L10-G1F S.201",
+   "seite": "201",
+   "pages": [
+    [
+     1,
+     201
+    ]
+   ],
+   "kennung": "G-B1-L10-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: tibi in der Tabelle ohne Längenzeichen gedruckt.",
+   "bestand": "Pronomen: Personalpronomina der 1. und 2. Person",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L01-12_neu.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 40
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 10,
+   "ort": "Schritt G-B1-L10-G2F S.201",
+   "seite": "201",
+   "pages": [
+    [
+     1,
+     201
+    ]
+   ],
+   "kennung": "G-B1-L10-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Plural-Nom. m im Druck als 'eī (ii)' gelesen; in der Randnotiz 'ii, iīs'. [Runde 5 (9.12.2026, Buch S.201): Nom. Pl. m „eī (iī)“, Dat./Abl. Pl. „eīs (iīs)“, sicher; ‚ii‘ ",
+   "bestand": "Pronomen: Demonstrativpronomen is, ea, id",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L01-12_neu.json)",
+   "W": "B",
+   "status": "pruefen",
+   "nr": 41
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 11,
+   "ort": "Schritt G-B1-L11-G2F S.205",
+   "seite": "205",
+   "pages": [
+    [
+     1,
+     205
+    ]
+   ],
+   "kennung": "G-B1-L11-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Nom. Sg. magister im Druck als 'magist-e-r' getrennt gelesen; Längenzeichen nicht in jedem Fall sicher.",
+   "bestand": "Substantive und Adjektive auf -(e)r (o-Deklination)",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L01-12_neu.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 42
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 12,
+   "ort": "Schritt G-B1-L12-G+S S.207",
+   "seite": "207",
+   "pages": [
+    [
+     1,
+     207
+    ]
+   ],
+   "kennung": "G-B1-L12-G+S",
+   "nennform": "G+ S",
+   "frage": "Druckbild: Ende Lektion 12 auf S.207; Lektion 13 beginnt S.208. | Dopplung im Regeltext „Videō ea.“ (Ich sehe dies) am Druck prüfen (Feinarbeit 11: nicht geklärt).",
+   "bestand": "Das substantivierte Neutrum Plural",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L01-12_neu.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 43
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 13,
+   "ort": "Schritt G-B1-L13-G2F S.209",
+   "seite": "209",
+   "pages": [
+    [
+     1,
+     209
+    ]
+   ],
+   "kennung": "G-B1-L13-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Langzeichen in Fließtext der Seite 209/210 teils klein gedruckt. [11.12.: Regeltext neu formuliert, Umlaute/ß wiederhergestellt, Längenzeichen nur nach Beleg; früherer Wo | Buch-Tabelle/Beispiel übernehmen: Stammformen: Tabelle mit Infinitiv, Präsens, Perfekt, Stamm und Bedeutung (1785).",
+   "bestand": "Verb: v- und u-Perfekt (kons. Konjugation), Perfekt der Verben esse und posse",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 44
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 14,
+   "ort": "Schritt G-B1-L14-G2F S.211",
+   "seite": "211",
+   "pages": [
+    [
+     1,
+     211
+    ]
+   ],
+   "kennung": "G-B1-L14-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Kennung im Buch als G2 gedruckt (zweites Kästchen mit F); könnte als G3 gemeint sein, gedruckt ist G2.",
+   "bestand": "Verb: Sonderkonjugation der Verben velle, nōlle und mālle (Perfekt)",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 45
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 15,
+   "ort": "Schritt G-B1-L15-G2F S.212",
+   "seite": "212",
+   "pages": [
+    [
+     1,
+     212
+    ]
+   ],
+   "kennung": "G-B1-L15-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Die Überschrift des Teils auf S.213 ('Perfekt ohne Veränderung des Stammes') ist im Buch keine eigene G-Kennung; dem G2 F zugeordnet. | Buch-Tabelle/Beispiel übernehmen: Übersicht aller sechs Perfektarten mit je einem Beispiel (1785).",
+   "bestand": "Dehnungsperfekt; Perfekt ohne Veränderung des Stammes",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 46
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 16,
+   "ort": "Schritt G-B1-L16-G1S S.215",
+   "seite": "215",
+   "pages": [
+    [
+     1,
+     215
+    ]
+   ],
+   "kennung": "G-B1-L16-G1S",
+   "nennform": "G1 S",
+   "frage": "Zwei Sätze zum Präteritum nebeneinander im Druck (Beispiele Imperfekt/Perfekt): Wortlaut bestätigen.",
+   "bestand": "Verwendung von Imperfekt und Perfekt",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 47
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 16,
+   "ort": "Schritt G-B1-L16-G2F S.215",
+   "seite": "215",
+   "pages": [
+    [
+     1,
+     215
+    ]
+   ],
+   "kennung": "G-B1-L16-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Zeile pot-erant (3. Pl.) in der Tabelle vom Mauszeiger leicht verdeckt, gelesen als pot-erant.",
+   "bestand": "Verb: Sonderkonjugation der Verben esse, posse, velle, nōlle und mālle (Imperfekt)",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 48
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 17,
+   "ort": "Schritt G-B1-L17-G1S S.216",
+   "seite": "216",
+   "pages": [
+    [
+     1,
+     216
+    ]
+   ],
+   "kennung": "G-B1-L17-G1S",
+   "nennform": "G1 S",
+   "frage": "Druckbild: Im Buch sind Satzschemata grafisch (Pfeile) dargestellt; Beispiel 'Sciō Sisyphum labōrāre' ist in der deutschen Wiedergabe 'Ich weiß, dass Sisyphus leidet'. Ein F-Schritt",
+   "bestand": "Accusativus cum Infinitivo (AcI) mit Zeitverhältnis im AcI: Gleichzeitigkeit",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 49
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 17,
+   "ort": "Schritt G-B1-L17-G2S S.217",
+   "seite": "217",
+   "pages": [
+    [
+     1,
+     217
+    ]
+   ],
+   "kennung": "G-B1-L17-G2S",
+   "nennform": "G2 S",
+   "frage": "Druckbild: Beispiel im Buch: 'Promētheō māgnus animus est.'; Längenzeichen von 'magnus' in der Vorlage nicht sicher. Runde 7 (S.217, Druckbild, zwei Anläufe): māgnus bestätigt, Läng",
+   "bestand": "Dativ des Besitzers (Dativus possessivus)",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "B",
+   "status": "pruefen",
+   "nr": 50
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 18,
+   "ort": "Schritt G-B1-L18-G1S S.218",
+   "seite": "218",
+   "pages": [
+    [
+     1,
+     218
+    ]
+   ],
+   "kennung": "G-B1-L18-G1S",
+   "nennform": "G1 S",
+   "frage": "Druckbild: Der Kasten 'Geschafft!' steht auf S.219 ohne eigene G-Kennung; dem G1 S zugeordnet.",
+   "bestand": "Zeitverhältnis im AcI: Vorzeitigkeit",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 51
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 19,
+   "ort": "Schritt G-B1-L19-G1F S.220",
+   "seite": "220",
+   "pages": [
+    [
+     1,
+     220
+    ]
+   ],
+   "kennung": "G-B1-L19-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Plural-Tabellen: Adjektivformen in der Plural-Tabelle der Zweiendigen und Dreiendigen als mortāl-ia / celer-ia gedruckt gelesen (im Zoom: -ia); Pluralformen sonst sicher. | Buch-Tabelle/Beispiel übernehmen: Tabelle mit den drei Geschlechtern (1785).",
+   "bestand": "Adjektiv (kons. Deklination): ein-, zwei- und dreiendig",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 52
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 19,
+   "ort": "Schritt G-B1-L19-G2F S.222",
+   "seite": "222",
+   "pages": [
+    [
+     1,
+     222
+    ]
+   ],
+   "kennung": "G-B1-L19-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Langzeichen bei duōrum/duārum und in quārtus/quīntus/octāvus/nōnus aus Bildschirmschrift gelesen; sonst gut lesbar.",
+   "bestand": "Numeralia 1–12",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 53
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 20,
+   "ort": "Schritt G-B1-L20-G1S S.223",
+   "seite": "223",
+   "pages": [
+    [
+     1,
+     223
+    ]
+   ],
+   "kennung": "G-B1-L20-G1S",
+   "nennform": "G1 S",
+   "frage": "Druckbild: S.224-Absätze 7 und 8 stehen ohne eigenes G-Kästchen am Seitenanfang; dem G1 S (Reflexivität) zugeordnet. Seitenzahl daher auch 224.",
+   "bestand": "Verwendung des Possessivpronomens (mit Reflexivität)",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 54
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 20,
+   "ort": "Schritt G-B1-L20-G2S S.224",
+   "seite": "224",
+   "pages": [
+    [
+     1,
+     224
+    ]
+   ],
+   "kennung": "G-B1-L20-G2S",
+   "nennform": "G2 S",
+   "frage": "Druckbild: Absatz 4 steht auf S.225 und gehört zu G2 S.",
+   "bestand": "Verwendung des reflexiven Personalpronomens",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 55
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 21,
+   "ort": "Schritt G-B1-L21-G1F S.226",
+   "seite": "226",
+   "pages": [
+    [
+     1,
+     226
+    ]
+   ],
+   "kennung": "G-B1-L21-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Präsens 3. P. Sg. im Buch 'i-t' (Längenzeichen über i bei diesem Wort auf dem Bildschirm nicht sicher erkennbar).",
+   "bestand": "Verb: Sonderkonjugation des Verbs īre (Tempora mit dem Präsensstamm)",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 56
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 21,
+   "ort": "Schritt G-B1-L21-G3S S.227",
+   "seite": "227",
+   "pages": [
+    [
+     1,
+     227
+    ]
+   ],
+   "kennung": "G-B1-L21-G3S",
+   "nennform": "G3 S",
+   "frage": "Druckbild: Ein weiteres Beispiel (Māgnī animī est perīcula subīre – Es ist ein Zeichen großen Mutes, Gefahren auf sich zu nehmen) nicht in buchbeispiele_kurz (max. 3).",
+   "bestand": "Genitiv der Zugehörigkeit (Genitivus possessivus)",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 57
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 22,
+   "ort": "Schritt G-B1-L22-G1F S.228",
+   "seite": "228",
+   "pages": [
+    [
+     1,
+     228
+    ]
+   ],
+   "kennung": "G-B1-L22-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Tabellenzeile mit '…' in der Mehrverb-Tabelle bedeutet im Buch Auslassung; Langzeichen bei 'ēg-era-m' und 'mīs-era-m' so gelesen. Satz 'Bildung ist immer gleich' ist Absa | Buch-Tabelle/Beispiel übernehmen: Vier Formenreihen als echte Tabelle mit Übersetzung (1785).",
+   "bestand": "Verb: Plusquamperfekt",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 58
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 22,
+   "ort": "Schritt G-B1-L22-G3S S.230",
+   "seite": "230",
+   "pages": [
+    [
+     1,
+     230
+    ]
+   ],
+   "kennung": "G-B1-L22-G3S",
+   "nennform": "G3 S",
+   "frage": "Druckbild: Kasten 'Geschafft!' gehört zum G3 S.",
+   "bestand": "Ablativ der Zeit (Ablativus temporis)",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 59
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 23,
+   "ort": "Schritt G-B1-L23-G3S S.233",
+   "seite": "233",
+   "pages": [
+    [
+     1,
+     233
+    ]
+   ],
+   "kennung": "G-B1-L23-G3S",
+   "nennform": "G3 S",
+   "frage": "Druckbild: Weitere Beispiele auf der Seite: Num patriam novam vidēs? (Siehst du etwa die neue Heimat?), Ubī es? (Wo bist du?), Aussagesatz Mihī crēditis. (Ihr glaubt mir.), Aufforde",
+   "bestand": "Fragesätze (Interrogativsätze)",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 60
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 24,
+   "ort": "Schritt G-B1-L24-G1S S.234",
+   "seite": "234",
+   "pages": [
+    [
+     1,
+     234
+    ]
+   ],
+   "kennung": "G-B1-L24-G1S",
+   "nennform": "G1 S",
+   "frage": "Druckbild: Kleine Kästen am Rand teilweise nur grob gelesen; Beispiel dum umbrās spectat… sinngemäß korrekt. Runde 8 (S.235, Druckbild, zwei Lesungen): Der Satz mit cōnspēxit steht  | Buch-Tabelle/Beispiel übernehmen: Vier Sinnrichtungen als Tabelle (1785).",
+   "bestand": "Adverbialsätze (kausal, konditional, konzessiv, temporal)",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "B",
+   "status": "pruefen",
+   "nr": 61
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 24,
+   "ort": "Schritt G-B1-L24-G2F S.236",
+   "seite": "236",
+   "pages": [
+    [
+     1,
+     236
+    ]
+   ],
+   "kennung": "G-B1-L24-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Tabellenzeile 3. P. Pl. 'vocāv-eri-nt'; 3. P. Pl. 'fuerint' u. a. aus Kleindruck.",
+   "bestand": "Verb: Futur II",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 62
+  },
+  {
+   "block": "gramm",
+   "band": 1,
+   "lektion": 24,
+   "ort": "Schritt G-B1-L24-G2S S.237",
+   "seite": "237",
+   "pages": [
+    [
+     1,
+     237
+    ]
+   ],
+   "kennung": "G-B1-L24-G2S",
+   "nennform": "G2 S",
+   "frage": "Druckbild: In der Geschafft-Tabelle sind die Präsensstamm-Formen im Buch als voc-ō, vocā-ba-m, vocā-b-ō, vocā-re (mit Trennstrichen) gedruckt; hier ohne Trennstriche normalisiert. | Buch-Tabelle/Beispiel übernehmen: Übersicht der sechs Zeiten mit Stamm und Verwendung, Infinitive gesondert (1785).",
+   "bestand": "Verwendung des Futur II",
+   "quelle": "bestand/lernziele.json (band1_grammatik_L13-24_neu.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 63
+  },
+  {
+   "block": "stamm",
+   "band": 2,
+   "lektion": 27,
+   "ort": "Anhang B2 S.263 (auch B3 S.200)",
+   "seite": "263",
+   "pages": [
+    [
+     2,
+     263
+    ]
+   ],
+   "kennung": "L-ignoscere",
+   "nennform": "īgnōscere",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Anhang-Zeile vorhanden, Form/PPP bestätigen",
+   "bestand": "keine Abweichung, nur Unsicherheit. Angabe Bestand: 'īgnōscere, īgnōscō, īgnōvī'. Autor wahrscheinlich, Gegenpruefer sicher. Anhang-Status: beide_gleich",
+   "quelle": "plan/formen_erzeugung/stammformen_einordnung.json (liste_nicht_per_regel) + stammformen_vorschlag_autor.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 64
+  },
+  {
+   "block": "stamm",
+   "band": 2,
+   "lektion": 37,
+   "ort": "Anhang B2 S.263 (auch B3 S.200)",
+   "seite": "263",
+   "pages": [
+    [
+     2,
+     263
+    ]
+   ],
+   "kennung": "L-quiescere",
+   "nennform": "quiēscere",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Anhang-Zeile vorhanden, Form/PPP bestätigen",
+   "bestand": "keine Abweichung, nur Unsicherheit. Angabe Bestand: 'quiēscere, quiēscō, quiēvī, –'. Autor wahrscheinlich, Gegenpruefer sicher. Anhang-Status: beide_gleich",
+   "quelle": "plan/formen_erzeugung/stammformen_einordnung.json (liste_nicht_per_regel) + stammformen_vorschlag_autor.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 65
+  },
+  {
+   "block": "stamm",
+   "band": 2,
+   "lektion": 38,
+   "ort": "im Anhang Stammformen nicht gefunden",
+   "seite": "",
+   "pages": [],
+   "kennung": "L-volare",
+   "nennform": "volāre",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Verb im Anhang suchen, Perfekt/PPP oder \"–\" abschreiben",
+   "bestand": "ppp: Autor 'volātum' / Gegenprüfer 'kein PPP'. Angabe Bestand: 'volāre, volō'. Autor wahrscheinlich, Gegenpruefer wahrscheinlich. Anhang-Status: -",
+   "quelle": "plan/formen_erzeugung/stammformen_vergleich_kurz.json",
+   "W": "A",
+   "status": "offen",
+   "nr": 66
+  },
+  {
+   "block": "stamm",
+   "band": 2,
+   "lektion": 38,
+   "ort": "Anhang B2 S.262 (auch B3 S.200)",
+   "seite": "262",
+   "pages": [
+    [
+     2,
+     262
+    ]
+   ],
+   "kennung": "L-crescere",
+   "nennform": "crēscere",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Anhang-Zeile vorhanden, Form/PPP bestätigen",
+   "bestand": "keine Abweichung, nur Unsicherheit. Angabe Bestand: 'crēscere, crēscō, crēvī, –'. Autor wahrscheinlich, Gegenpruefer sicher. Anhang-Status: beide_gleich",
+   "quelle": "plan/formen_erzeugung/stammformen_einordnung.json (liste_nicht_per_regel) + stammformen_vorschlag_autor.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 67
+  },
+  {
+   "block": "stamm",
+   "band": 2,
+   "lektion": 39,
+   "ort": "Anhang B2 S.261 (auch B3 S.199)",
+   "seite": "261",
+   "pages": [
+    [
+     2,
+     261
+    ]
+   ],
+   "kennung": "L-remanere",
+   "nennform": "remanēre",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Anhang-Zeile vorhanden, Form/PPP bestätigen",
+   "bestand": "keine Abweichung, nur Unsicherheit. Angabe Bestand: 'remanēre, remaneō, remānsī, –'. Autor wahrscheinlich, Gegenpruefer sicher. Anhang-Status: beide_gleich",
+   "quelle": "plan/formen_erzeugung/stammformen_einordnung.json (liste_nicht_per_regel) + stammformen_vorschlag_autor.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 68
+  },
+  {
+   "block": "stamm",
+   "band": 2,
+   "lektion": 40,
+   "ort": "Anhang B2 S.262 (auch B3 S.200)",
+   "seite": "262",
+   "pages": [
+    [
+     2,
+     262
+    ]
+   ],
+   "kennung": "L-cernere",
+   "nennform": "cernere",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Anhang-Zeile vorhanden, Form/PPP bestätigen",
+   "bestand": "keine Abweichung, nur Unsicherheit. Angabe Bestand: 'cernere, cernō, –'. Autor unsicher, Gegenpruefer unsicher. Anhang-Status: beide_gleich",
+   "quelle": "plan/formen_erzeugung/stammformen_einordnung.json (liste_nicht_per_regel) + stammformen_vorschlag_autor.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 69
+  },
+  {
+   "block": "stamm",
+   "band": 2,
+   "lektion": 41,
+   "ort": "Anhang B2 S.261 (auch B3 S.199)",
+   "seite": "261",
+   "pages": [
+    [
+     2,
+     261
+    ]
+   ],
+   "kennung": "L-manere",
+   "nennform": "manēre",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Anhang-Zeile vorhanden, Form/PPP bestätigen",
+   "bestand": "ppp: Autor 'mānsum' / Gegenprüfer 'kein PPP'. Angabe Bestand: 'manēre, maneō, mānsī, –'. Autor wahrscheinlich, Gegenpruefer sicher. Anhang-Status: beide_gleich",
+   "quelle": "plan/formen_erzeugung/stammformen_vergleich_kurz.json",
+   "W": "A",
+   "status": "offen",
+   "nr": 70
+  },
+  {
+   "block": "stamm",
+   "band": 2,
+   "lektion": 50,
+   "ort": "Anhang B2 S.266 (auch B3 S.203)",
+   "seite": "266",
+   "pages": [
+    [
+     2,
+     266
+    ]
+   ],
+   "kennung": "L-visere",
+   "nennform": "vīsere",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Anhang-Zeile vorhanden, Form/PPP bestätigen",
+   "bestand": "keine Abweichung, nur Unsicherheit. Angabe Bestand: 'vīsere, vīsō, vīsī, –'. Autor wahrscheinlich, Gegenpruefer sicher. Anhang-Status: entschieden",
+   "quelle": "plan/formen_erzeugung/stammformen_einordnung.json (liste_nicht_per_regel) + stammformen_vorschlag_autor.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 71
+  },
+  {
+   "block": "anhang",
+   "band": 2,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B2 S.242",
+   "seite": "242",
+   "pages": [
+    [
+     2,
+     242
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "Druck „NG-Kongruenz“ (nicht KNG) bestätigen.",
+   "bestand": "S.242 Relativsatz: Buch druckt 'NG-Kongruenz' (nicht KNG); wörtlich übernommen",
+   "quelle": "band2/formen/band2_formen_buch_konsens.json (unsicher_A)",
+   "W": "C",
+   "status": "offen",
+   "nr": 72
+  },
+  {
+   "block": "anhang",
+   "band": 2,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B2 S.243",
+   "seite": "243",
+   "pages": [
+    [
+     2,
+     243
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "Zelle Abl. Sg. n „bon-ō“ im Druck nur per Zoom bestätigt; Druckbild prüfen.",
+   "bestand": "S.243 Substantive: Zelle Abl.Sg. n bon-ō beim Lesen kurz vom Mauszeiger verdeckt, per Zoom bestätigt",
+   "quelle": "band2/formen/band2_formen_buch_konsens.json (unsicher_A)",
+   "W": "B",
+   "status": "offen",
+   "nr": 73
+  },
+  {
+   "block": "anhang",
+   "band": 2,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B2 S.251",
+   "seite": "251",
+   "pages": [
+    [
+     2,
+     251
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "Gruppenüberschrift „nē“ oder „ne“ (Makron) im Druck prüfen; Regeltext „nē … quidem“.",
+   "bestand": "S.251 Gruppenüberschrift 'nē' bei normaler Auflösung als 'ne' gelesen; Makron aus Zeile 'nē … quidem' und Kontext übernommen (bitte prüfen)",
+   "quelle": "band2/formen/band2_formen_buch_konsens.json (unsicher_A)",
+   "W": "B",
+   "status": "offen",
+   "nr": 74
+  },
+  {
+   "block": "anhang",
+   "band": 2,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B2 S.253",
+   "seite": "253",
+   "pages": [
+    [
+     2,
+     253
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "Starkes Passiv Perf. „ich wurde gerufen …“ (Präteritum-Form) wörtlich: Druckfehler oder Buchform?",
+   "bestand": "S.253 starkes Passiv Perf.: im Druck 'ich wurde gerufen, du wurdest gerufen, ...' (Präteritumform statt 'bin gerufen worden'); wörtlich übernommen, evtl. Druckf",
+   "quelle": "band2/formen/band2_formen_buch_konsens.json (unsicher_A)",
+   "W": "B",
+   "status": "offen",
+   "nr": 75
+  },
+  {
+   "block": "anhang",
+   "band": 2,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B2 S.261",
+   "seite": "261",
+   "pages": [
+    [
+     2,
+     261
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "Stammform 14 „iūssī“ (Längenzeichen auf u) und PPP „iussum“ im Druck prüfen.",
+   "bestand": "S.261 Stammform 14 'iūssī' (mit Längenzeichen auf u) so im Druck gelesen, PPP 'iussum' ohne Längenzeichen",
+   "quelle": "band2/formen/band2_formen_buch_konsens.json (unsicher_A)",
+   "W": "B",
+   "status": "offen",
+   "nr": 76
+  },
+  {
+   "block": "anhang",
+   "band": 2,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B2 S.264",
+   "seite": "264",
+   "pages": [
+    [
+     2,
+     264
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "S.264–266: Zwischenüberschriften fehlen im Druck; Gruppenzuordnung der ersten Zeilen prüfen.",
+   "bestand": "S.264/265/266 Zwischenüberschriften am Seitenanfang fehlen im Druck; Gruppenzuordnung der ersten Zeilen aus Reihenfolge erschlossen (siehe hinweis je Zeile)",
+   "quelle": "band2/formen/band2_formen_buch_konsens.json (unsicher_A)",
+   "W": "B",
+   "status": "offen",
+   "nr": 77
+  },
+  {
+   "block": "anhang",
+   "band": 2,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B2 S.266",
+   "seite": "266",
+   "pages": [
+    [
+     2,
+     266
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "Nr. 95 visere: keine Gruppenüberschrift gedruckt; Zuordnung prüfen.",
+   "bestand": "S.266 Nr. 95 visere: keine eigene Gruppenüberschrift gedruckt, Zuordnung erschlossen",
+   "quelle": "band2/formen/band2_formen_buch_konsens.json (unsicher_A)",
+   "W": "C",
+   "status": "offen",
+   "nr": 78
+  },
+  {
+   "block": "anhang",
+   "band": 2,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B2 S.267",
+   "seite": "267",
+   "pages": [
+    [
+     2,
+     267
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "S.267: PPP-Spalte bei unpersönlichen Ausdrücken leer gedruckt? (Akut-Teil accidere läuft).",
+   "bestand": "S.267 Unpersönliche Ausdrücke: PPP-Spalte leer gedruckt; Nr. 104 'áccidit' mit Akut gedruckt",
+   "quelle": "band2/formen/band2_formen_buch_konsens.json (unsicher_A)",
+   "W": "B",
+   "status": "offen",
+   "nr": 79
+  },
+  {
+   "block": "anhang",
+   "band": 2,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B2 S.268",
+   "seite": "268",
+   "pages": [
+    [
+     2,
+     268
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "Ende des Anhangs „Stammformen“ auf S.267 bestätigen (Seitenzahl).",
+   "bestand": "S.268: Beginn Stammformenverzeichnis (alphabetisches Register mit Nummern); außerhalb des Auftrags 243-267, nicht erfasst. Ende des Anhangs 'Stammformen' liegt ",
+   "quelle": "band2/formen/band2_formen_buch_konsens.json (unsicher_A)",
+   "W": "C",
+   "status": "offen",
+   "nr": 80
+  },
+  {
+   "block": "anhang",
+   "band": 2,
+   "lektion": 49,
+   "ort": "Schritt G-B2-L49-G1F S.238 (Bestand: Imperativ L49); Anhang B2 Verben",
+   "seite": "238",
+   "pages": [
+    [
+     2,
+     238
+    ]
+   ],
+   "kennung": "L-dicere, L-facere (Imperativ)",
+   "nennform": "",
+   "frage": "Imperativ Sg. und Pl. von dīc! und fac! aus dem Buch abschreiben; Imperativ kons. Konjugation (Längen) prüfen.",
+   "bestand": "nicht erzeugt; Imperativ der kons. Konjugation nur aus Regeltext L4 und Anhang.",
+   "quelle": "plan/formen_erzeugung/bericht_L01-L12.md §3, §5",
+   "W": "A",
+   "status": "offen",
+   "nr": 81
+  },
+  {
+   "block": "wort",
+   "band": 2,
+   "lektion": 28,
+   "ort": "Wortschatz B2 L28 S.156",
+   "seite": "156",
+   "pages": [
+    [
+     2,
+     156
+    ]
+   ],
+   "kennung": "W-B2-L28-09",
+   "nennform": "1 Zeile(n)",
+   "frage": "Druckbild prüfen: Breve über e im Druck sichtbar, nicht als Längenzeichen",
+   "bestand": "Zeilen: W-B2-L28-09 „parĕre, pariō, peperī“",
+   "quelle": "bestand/woerter.json (Feld unsicher)",
+   "W": "B",
+   "status": "offen",
+   "nr": 82
+  },
+  {
+   "block": "wort",
+   "band": 2,
+   "lektion": 29,
+   "ort": "Wortschatz B2 L29 S.157",
+   "seite": "157",
+   "pages": [
+    [
+     2,
+     157
+    ]
+   ],
+   "kennung": "W-B2-L29-26",
+   "nennform": "superāre (m. Abl.) / vī superāre",
+   "frage": "Gehört „vī superāre“ im Buch zu superāre (Zeile 26) oder ist es eine eigene Zeile?",
+   "bestand": "Bestand: Zuordnung unsicher (gehoert_zu W-B1-L15-33).",
+   "quelle": "bestand/BERICHT.md §3",
+   "W": "C",
+   "status": "offen",
+   "nr": 83
+  },
+  {
+   "block": "wort",
+   "band": 2,
+   "lektion": 30,
+   "ort": "Wortschatz B2 L30 S.158",
+   "seite": "158",
+   "pages": [
+    [
+     2,
+     158
+    ]
+   ],
+   "kennung": "W-B2-L30-24",
+   "nennform": "1 Zeile(n)",
+   "frage": "Druckbild prüfen: Lage der Unterstreichung (ī bzw. ct) im Druck gelesen, nicht doppelt geprüft",
+   "bestand": "Zeilen: W-B2-L30-24 „relinquere, relinquō, relīquī, relictum“",
+   "quelle": "bestand/woerter.json (Feld unsicher)",
+   "W": "C",
+   "status": "offen",
+   "nr": 84
+  },
+  {
+   "block": "wort",
+   "band": 2,
+   "lektion": 30,
+   "ort": "Wortschatz B2 L30 S.158",
+   "seite": "158",
+   "pages": [
+    [
+     2,
+     158
+    ]
+   ],
+   "kennung": "W-B2-L30-30",
+   "nennform": "1 Zeile(n)",
+   "frage": "Druckbild prüfen: Form des schließenden Anführungszeichens",
+   "bestand": "Zeilen: W-B2-L30-30 „exemplum, -ī n“",
+   "quelle": "bestand/woerter.json (Feld unsicher)",
+   "W": "C",
+   "status": "offen",
+   "nr": 85
+  },
+  {
+   "block": "wort",
+   "band": 2,
+   "lektion": 32,
+   "ort": "Wortschatz B2 L32 S.161",
+   "seite": "161",
+   "pages": [
+    [
+     2,
+     161
+    ]
+   ],
+   "kennung": "W-B2-L32-21",
+   "nennform": "1 Zeile(n)",
+   "frage": "Druckbild prüfen: Unterstreichung wurde auf frēgī (ganzes Wort) gelesen",
+   "bestand": "Zeilen: W-B2-L32-21 „frangere, frangō, frēgī, frāctum“",
+   "quelle": "bestand/woerter.json (Feld unsicher)",
+   "W": "C",
+   "status": "offen",
+   "nr": 86
+  },
+  {
+   "block": "wort",
+   "band": 2,
+   "lektion": 35,
+   "ort": "Wortschatz B2 L35 S.164",
+   "seite": "164",
+   "pages": [
+    [
+     2,
+     164
+    ]
+   ],
+   "kennung": "L-ire",
+   "nennform": "īre, eō, iī, ītum",
+   "frage": "PPP von īre: ītum oder itum? Anhang und Wortschatz prüfen (Längenzeichen).",
+   "bestand": "Wortschatz „īre, eō, iī, ītum“ (ītum); Anhang/Kasten „itum“ (ohne Länge).",
+   "quelle": "plan/formen_erzeugung/stammformen_luecke.md §3; bestand/woerter.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 87
+  },
+  {
+   "block": "wort",
+   "band": 2,
+   "lektion": 35,
+   "ort": "Wortschatz B2 L35 S.164",
+   "seite": "164",
+   "pages": [
+    [
+     2,
+     164
+    ]
+   ],
+   "kennung": "W-B2-L35-02, W-B2-L35-03, W-B2-L35-04, W-B2-L35-05, W-B2-L35-06, W-B2-L35-07, W-B2-L35-08, W-B2-L35-09",
+   "nennform": "8 Zeile(n)",
+   "frage": "Druckbild prüfen: Länge des zweiten i in der Form mit ii (gedruckt iī) im kleinen Druck schwer sicher zu erkennen",
+   "bestand": "Zeilen: W-B2-L35-02 „īre, eō, iī, ītum“; W-B2-L35-03 „abīre, abeō, abiī, abitum“; W-B2-L35-04 „adīre, adeō, adiī, aditum“; W-B2-L35-05 „inīre, ineō, iniī, initum“; W-B2-L35-06 „praeterīre, praetereō, ",
+   "quelle": "bestand/woerter.json (Feld unsicher)",
+   "W": "B",
+   "status": "offen",
+   "nr": 88
+  },
+  {
+   "block": "wort",
+   "band": 2,
+   "lektion": 36,
+   "ort": "Wortschatz B2 L36 S.166",
+   "seite": "166",
+   "pages": [
+    [
+     2,
+     166
+    ]
+   ],
+   "kennung": "W-B2-L36-02",
+   "nennform": "1 Zeile(n)",
+   "frage": "Druckbild prüfen: genaue Ausdehnung der Unterstreichung (ii) im Druck gelesen",
+   "bestand": "Zeilen: W-B2-L36-02 „dēsinere, dēsinō, dēsiī, dēsitum“",
+   "quelle": "bestand/woerter.json (Feld unsicher)",
+   "W": "C",
+   "status": "offen",
+   "nr": 89
+  },
+  {
+   "block": "wort",
+   "band": 2,
+   "lektion": 36,
+   "ort": "Wortschatz B2 L36 S.166",
+   "seite": "166",
+   "pages": [
+    [
+     2,
+     166
+    ]
+   ],
+   "kennung": "W-B2-L36-21",
+   "nennform": "1 Zeile(n)",
+   "frage": "Druckbild prüfen: genaue Ausdehnung der Unterstreichung in reppulī (zweites p oder pp)",
+   "bestand": "Zeilen: W-B2-L36-21 „repellere, repellō, reppulī, repulsum“",
+   "quelle": "bestand/woerter.json (Feld unsicher)",
+   "W": "C",
+   "status": "offen",
+   "nr": 90
+  },
+  {
+   "block": "wort",
+   "band": 2,
+   "lektion": 41,
+   "ort": "Wortschatz B2 L41 S.172",
+   "seite": "172",
+   "pages": [
+    [
+     2,
+     172
+    ]
+   ],
+   "kennung": "W-B2-L41-14",
+   "nennform": "1 Zeile(n)",
+   "frage": "Druckbild prüfen: Schreibung AcI (großes I oder kleines l) im Druck nicht eindeutig unterscheidbar",
+   "bestand": "Zeilen: W-B2-L41-14 „persuādēre, persuādeō, persuāsī, persuās“",
+   "quelle": "bestand/woerter.json (Feld unsicher)",
+   "W": "B",
+   "status": "offen",
+   "nr": 91
+  },
+  {
+   "block": "wort",
+   "band": 2,
+   "lektion": 42,
+   "ort": "Wortschatz B2 L42 S.173",
+   "seite": "173",
+   "pages": [
+    [
+     2,
+     173
+    ]
+   ],
+   "kennung": "W-B2-L42-05",
+   "nennform": "1 Zeile(n)",
+   "frage": "Druckbild prüfen: Längenzeichen über dem i von reperīre im Druck sehr klein",
+   "bestand": "Zeilen: W-B2-L42-05 „reperīre, reperiō, répperī, repertum“",
+   "quelle": "bestand/woerter.json (Feld unsicher)",
+   "W": "B",
+   "status": "offen",
+   "nr": 92
+  },
+  {
+   "block": "wort",
+   "band": 2,
+   "lektion": 44,
+   "ort": "Wortschatz B2 L44 S.176",
+   "seite": "176",
+   "pages": [
+    [
+     2,
+     176
+    ]
+   ],
+   "kennung": "W-B2-L44-11",
+   "nennform": "1 Zeile(n)",
+   "frage": "Druckbild prüfen: Schreibung AcI (großes I oder kleines l) nicht eindeutig unterscheidbar",
+   "bestand": "Zeilen: W-B2-L44-11 „contendere, contendō, contendī, contentu“",
+   "quelle": "bestand/woerter.json (Feld unsicher)",
+   "W": "B",
+   "status": "offen",
+   "nr": 93
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 27,
+   "ort": "Schritt G-B2-L27-G1Sa S.188",
+   "seite": "188",
+   "pages": [
+    [
+     2,
+     188
+    ]
+   ],
+   "kennung": "G-B2-L27-G1Sa",
+   "nennform": "G1 S",
+   "frage": "Druckbild: Beispielsätze im Buch deutsch; kein lateinischer Satz an dieser Stelle",
+   "bestand": "Verb: Passiv",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L26-37_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 94
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 27,
+   "ort": "Schritt G-B2-L27-G1Sa / G1Sb S.188 / 189",
+   "seite": "188 / 189",
+   "pages": [
+    [
+     2,
+     188
+    ],
+    [
+     2,
+     189
+    ]
+   ],
+   "kennung": "G-B2-L27-G1Sa / G1Sb",
+   "nennform": "",
+   "frage": "Zwei Schritte G1 S (Passiv / Angabe des Urhebers): Druckseiten 188/189 bestätigen.",
+   "bestand": "doppelte Kennung (Suffix a/b vergeben)",
+   "quelle": "bestand/BERICHT.md §3",
+   "W": "B",
+   "status": "offen",
+   "nr": 95
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 27,
+   "ort": "Schritt G-B2-L27-G1Sb S.189",
+   "seite": "189",
+   "pages": [
+    [
+     2,
+     189
+    ]
+   ],
+   "kennung": "G-B2-L27-G1Sb",
+   "nennform": "G1 S",
+   "frage": "Druckbild: Satz 10 ('Sachen u.ä. ... ohne Präposition') nennt den Ablativ nicht ausdrücklich",
+   "bestand": "Angabe des Urhebers",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L26-37_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 96
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 28,
+   "ort": "Schritt G-B2-L28-G2F S.192",
+   "seite": "192",
+   "pages": [
+    [
+     2,
+     192
+    ]
+   ],
+   "kennung": "G-B2-L28-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Randhinweis im Buch nennt 'hoc/illud' und 'haec/illa' (hic-Form als Beispiel); wie gedruckt. Die Inhaltsdatei nennt G2 als 'F/S'; die Formenlehre steht auf S.192, die Ver",
+   "bestand": "Pronomen: Demonstrativpronomen ille, illa, illud",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L26-37_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 97
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 28,
+   "ort": "Schritt G-B2-L28-G+S S.194",
+   "seite": "194",
+   "pages": [
+    [
+     2,
+     194
+    ]
+   ],
+   "kennung": "G-B2-L28-G+S",
+   "nennform": "G+ S",
+   "frage": "Druckbild: Kennung im Buch 'G+ S'; 'Geschafft' in L28 nicht vorhanden",
+   "bestand": "Besonderheiten bei der Übersetzung des Passivs: Reflexive Übersetzung",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L26-37_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 98
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 30,
+   "ort": "Schritt G-B2-L30-G1F S.198",
+   "seite": "198",
+   "pages": [
+    [
+     2,
+     198
+    ]
+   ],
+   "kennung": "G-B2-L30-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Randhinweis zu occīdere – occīdō, occīdī, occīsum im Buch als Beispielzeile 'occidere, occidō, occidī, occisum' ohne Längenzeichen gedruckt; Rest der Buchzeile teils klei | Buch-Tabelle/Beispiel übernehmen: Drei Beispiele als Tabelle mit Geschlecht (1786).",
+   "bestand": "Partizip Perfekt Passiv (Partizip der Vorzeitigkeit)",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L26-37_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 99
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 30,
+   "ort": "Schritt G-B2-L30-G2F S.198",
+   "seite": "198",
+   "pages": [
+    [
+     2,
+     198
+    ]
+   ],
+   "kennung": "G-B2-L30-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Im Buch steht das Perfekt Passiv auf S.198, Plusquamperfekt und Futur II Passiv auf S.199 (alle zu G2 F gehörig).",
+   "bestand": "Verb: Perfekt, Plusquamperfekt, Futur II Passiv (Perfekt Passiv; Plusquamperfekt Passiv; F",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L26-37_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 100
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 31,
+   "ort": "Schritt G-B2-L31-G2F S.201",
+   "seite": "201",
+   "pages": [
+    [
+     2,
+     201
+    ]
+   ],
+   "kennung": "G-B2-L31-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Die drei Beispiele im Buch haben keine deutsche Wiedergabe; Einträge 'de' leer. Im Singular-Plural-Tabellenkopf der Quelle lauten Zeilen wie gedruckt (Bindestriche zwisch",
+   "bestand": "Adjektiv: dīves, pauper, vetus (Kons. Deklination)",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L26-37_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 101
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 32,
+   "ort": "Schritt G-B2-L32-G1S S.202",
+   "seite": "202",
+   "pages": [
+    [
+     2,
+     202
+    ]
+   ],
+   "kennung": "G-B2-L32-G1S",
+   "nennform": "G1 S",
+   "frage": "Druckbild: Inhaltsverzeichnis nennt für G1 S 'Verwendung des PPA als PC: Attribut', im Buch steht jedoch 'Verwendung des PPP als Participium coniunctum (PC): Attribut' (PPP, nicht P",
+   "bestand": "Verwendung des PPP als Participium coniunctum (PC): Attribut",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L26-37_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 102
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 33,
+   "ort": "Schritt G-B2-L33-G1F S.205",
+   "seite": "205",
+   "pages": [
+    [
+     2,
+     205
+    ]
+   ],
+   "kennung": "G-B2-L33-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Im Buch teils ohne Längenzeichen über a in 'voca-nt-…' gedruckt (nur 'vocā-ns' mit Makron); wie gedruckt übernommen. Die Beispiele 'cum ōrātōre vocante' und 'dominī vocan",
+   "bestand": "Partizip Präsens Aktiv (Partizip der Gleichzeitigkeit)",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L26-37_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 103
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 33,
+   "ort": "Schritt G-B2-L33-G1S S.206",
+   "seite": "206",
+   "pages": [
+    [
+     2,
+     206
+    ]
+   ],
+   "kennung": "G-B2-L33-G1S",
+   "nennform": "G1 S",
+   "frage": "Druckbild: Nummerierung im Buch beginnt hier bei 6 (Fortsetzung der Zählung von G1 F).",
+   "bestand": "Verwendung des PPA als PC: Attribut",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L26-37_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 104
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 33,
+   "ort": "Schritt G-B2-L33-G2S S.206",
+   "seite": "206",
+   "pages": [
+    [
+     2,
+     206
+    ]
+   ],
+   "kennung": "G-B2-L33-G2S",
+   "nennform": "G2 S",
+   "frage": "Druckbild: Inhaltsdatei nennt für L33 G1 S und G2 S 'PPA'; stimmt mit dem Buch überein. Das Inhaltsverzeichnis für L32 nennt dagegen ebenfalls 'PPA' (Abweichung dort, siehe L32).",
+   "bestand": "Verwendung des PPA als PC: Adverbiale (Sinnrichtungen)",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L26-37_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 105
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 34,
+   "ort": "Schritt G-B2-L34-G2S S.207",
+   "seite": "207",
+   "pages": [
+    [
+     2,
+     207
+    ]
+   ],
+   "kennung": "G-B2-L34-G2S",
+   "nennform": "G2 S",
+   "frage": "Druckbild: Im Buch beginnt der Abschnitt Präpositionalausdruck auf S.208 (Beispiel 'Mīlitēs urbem dēfendentēs ...', Punkte 4-6) – hier mit zu G2 S zusammengefasst. | Buch-Tabelle/Beispiel übernehmen: Weitere Beispiele (Ablativ der Empfindung) als Tabelle (1786).",
+   "bestand": "Verwendung des PC als Adverbiale: Übersetzungsmöglichkeiten (Beiordnung; Präpositionalausd",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L26-37_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 106
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 35,
+   "ort": "Schritt G-B2-L35-WHF S.209",
+   "seite": "209",
+   "pages": [
+    [
+     2,
+     209
+    ]
+   ],
+   "kennung": "G-B2-L35-WHF",
+   "nennform": "WH F",
+   "frage": "Druckbild: Bausteinübersicht ist grafisch (Würfel/Bausteine); Spaltenzuordnung der Personalendungen (Perf. vs. übrige Tempora) aus dem Layout erschlossen. Auf S.209 steht der Aktiv- | Buch-Tabelle/Beispiel übernehmen: Tabelle Konjugation × Tempus; Tabelle Zeit von esse → Ergebnis (1786).",
+   "bestand": "Verb: Konjugation",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L26-37_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 107
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 35,
+   "ort": "Schritt G-B2-L35-GS S.210",
+   "seite": "210",
+   "pages": [
+    [
+     2,
+     210
+    ]
+   ],
+   "kennung": "G-B2-L35-GS",
+   "nennform": "G S",
+   "frage": "Druckbild: Kennung im Buch 'G S' (ohne Ziffer) – so übernommen.",
+   "bestand": "Subjekts- und Objektsgenitiv (Genitivus subiectivus und obiectivus)",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L26-37_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 108
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 36,
+   "ort": "Schritt G-B2-L36-G2F S.213",
+   "seite": "213",
+   "pages": [
+    [
+     2,
+     213
+    ]
+   ],
+   "kennung": "G-B2-L36-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Passiv-Tabelle 2. P. Sg. im Buch mit unklarem Längenzeichen gedruckt ('essēs' bzw. 'essës'); als 'essēs' übernommen. Die Perfektarten-Tabelle zeigt je Spalte nur ein Beis",
+   "bestand": "Verb: Konjunktiv Plusquamperfekt (Aktiv; Sonderkonjugationen; Passiv)",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L26-37_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 109
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 37,
+   "ort": "Schritt G-B2-L37-GESCHAFFT S.216",
+   "seite": "216",
+   "pages": [
+    [
+     2,
+     216
+    ]
+   ],
+   "kennung": "G-B2-L37-GESCHAFFT",
+   "nennform": "Geschafft",
+   "frage": "Druckbild: Das Buch gibt dum 'solange; (m. Ind. Präs.) während' mit Anführungszeichen so an – wie gedruckt.",
+   "bestand": "Geschafft! Vier Sinnrichtungen für Adverbialsätze und die lateinischen Subjunktionen",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L26-37_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 110
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 38,
+   "ort": "Schritt G-B2-L38-GESCHAFFTa / GESCHAFFTb S.218",
+   "seite": "218",
+   "pages": [
+    [
+     2,
+     218
+    ]
+   ],
+   "kennung": "G-B2-L38-GESCHAFFTa / GESCHAFFTb",
+   "nennform": "",
+   "frage": "Zwei „Geschafft!“-Kästen (ut / nē) auf S.218: Zuordnung bestätigen.",
+   "bestand": "doppelte Kennung (Suffix a/b vergeben)",
+   "quelle": "bestand/BERICHT.md §3",
+   "W": "B",
+   "status": "offen",
+   "nr": 111
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 39,
+   "ort": "Schritt G-B2-L39-G2S S.219",
+   "seite": "219",
+   "pages": [
+    [
+     2,
+     219
+    ]
+   ],
+   "kennung": "G-B2-L39-G2S",
+   "nennform": "G2 S",
+   "frage": "Druckbild: Das Geschafft!-Kästchen steht in G2 S und wurde diesem Schritt zugeordnet.",
+   "bestand": "cum als Präposition und Subjunktion",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L38-50_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 112
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 40,
+   "ort": "Schritt G-B2-L40-G1F S.220",
+   "seite": "220",
+   "pages": [
+    [
+     2,
+     220
+    ]
+   ],
+   "kennung": "G-B2-L40-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Der Satz „Im Nom. Sg. m steht ipse“ stammt nicht aus dem Buchtext, sondern aus der Tabelle; im Lerntipp steht nur der Hinweis zu Nom./Akk. Sg. n.",
+   "bestand": "Formen (ipse, ipsa, ipsum)",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L38-50_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 113
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 40,
+   "ort": "Schritt G-B2-L40-G2S S.221",
+   "seite": "221",
+   "pages": [
+    [
+     2,
+     221
+    ]
+   ],
+   "kennung": "G-B2-L40-G2S",
+   "nennform": "G2 S",
+   "frage": "Druckbild: Voraussetzung L29 G1 S ist nicht im Buchtext genannt, nur sachlich nahe (Prädikativum); ggf. streichen.",
+   "bestand": "Doppelter Akkusativ und doppelter Nominativ",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L38-50_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 114
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 41,
+   "ort": "Schritt G-B2-L41-G1F S.222",
+   "seite": "222",
+   "pages": [
+    [
+     2,
+     222
+    ]
+   ],
+   "kennung": "G-B2-L41-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Nom. Sg. m „ī-dem“ mit Längenzeichen, Nom. Sg. n und Akk. Sg. n „i-dem“ kurz, wie gedruckt.",
+   "bestand": "Pronomen: Demonstrativpronomen īdem, eadem, idem",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L38-50_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 115
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 41,
+   "ort": "Schritt G-B2-L41-G2S S.222",
+   "seite": "222",
+   "pages": [
+    [
+     2,
+     222
+    ]
+   ],
+   "kennung": "G-B2-L41-G2S",
+   "nennform": "G2 S",
+   "frage": "Druckbild: Die Nummerierung im Druck springt von 6 zu 7 (domus: „7. domus, -ūs (f)“ auf S. 224); Nummer 3–4 sind zusätzlich unter Unterüberschriften gedruckt (Richtung/Aufenthaltsor | Buch-Zeile „Nur streichen“ ist gedeutet: bitte im Druck gegenlesen.",
+   "bestand": "Ortsangaben: Ablativ und Akkusativ",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L38-50_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 116
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 43,
+   "ort": "Schritt G-B2-L43-WHF S.227",
+   "seite": "227",
+   "pages": [
+    [
+     2,
+     227
+    ]
+   ],
+   "kennung": "G-B2-L43-WHF",
+   "nennform": "WH F",
+   "frage": "Druckbild: Die Formenbeispiele im Druck haben keine deutsche Wiedergabe; „de“ in buchbeispiele_kurz ist ein Hinweis, keine Übersetzung.",
+   "bestand": "Partizipien",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L38-50_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 117
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 44,
+   "ort": "Schritt G-B2-L44-GESCHAFFT S.230",
+   "seite": "230",
+   "pages": [
+    [
+     2,
+     230
+    ]
+   ],
+   "kennung": "G-B2-L44-GESCHAFFT",
+   "nennform": "Geschafft",
+   "frage": "Druckbild: Die Beiordnungs-Übersetzung des Abl. abs. im Druck: „Laios befahl es und deshalb brachten die Sklaven seinen Sohn weg.“ (wie gedruckt, Kommasetzung fehlt).",
+   "bestand": "Geschafft! Die beiden Partizipialkonstruktionen (PC und Abl. abs.)",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L38-50_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 118
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 45,
+   "ort": "Schritt G-B2-L45-G1F S.231",
+   "seite": "231",
+   "pages": [
+    [
+     2,
+     231
+    ]
+   ],
+   "kennung": "G-B2-L45-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Beim Stammformen-Schema ist in der e-Konj. 3. P. Sg. „mone-a-t“ und 3. P. Pl. „mone-a-nt“ kurz gedruckt (wie gedruckt).",
+   "bestand": "Verb: Bildung des Konjunktiv Präsens",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L38-50_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 119
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 45,
+   "ort": "Schritt G-B2-L45-G2Sb S.233",
+   "seite": "233",
+   "pages": [
+    [
+     2,
+     233
+    ]
+   ],
+   "kennung": "G-B2-L45-G2Sb",
+   "nennform": "G2 S (Zeitenfolge)",
+   "frage": "Druckbild: Im Inhaltsverzeichnis nur als Kennung „S“ geführt; im Druck steht neben der Überschrift eine Kennzeichnung G2 S (Lektion hat G2 S auch für Konjunktiv Perfekt) – Kennung g",
+   "bestand": "Zeitenfolge (Consecutio temporum)",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L38-50_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 120
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 47,
+   "ort": "Schritt G-B2-L47-G1F S.235",
+   "seite": "235",
+   "pages": [
+    [
+     2,
+     235
+    ]
+   ],
+   "kennung": "G-B2-L47-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Beim substantivischen Pronomen ist im Abl. Sg. n im Druck „durch wen/was?“ (m/f: „von wem/was?“) – wie gedruckt übernommen.",
+   "bestand": "Formen (Interrogativpronomina)",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L38-50_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 121
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 49,
+   "ort": "Schritt G-B2-L49-G1F S.238",
+   "seite": "238",
+   "pages": [
+    [
+     2,
+     238
+    ]
+   ],
+   "kennung": "G-B2-L49-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Im Passiv-Perfektfeld steht im Druck „lātus,-a, -um essem“ ohne Leerzeichen nach dem ersten Komma (wie gedruckt). Die Komposita-Tabelle steht auf S. 239.",
+   "bestand": "Verb: Sonderkonjugation des Verbs ferre",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L38-50_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 122
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 50,
+   "ort": "Schritt G-B2-L50-WH1F S.240",
+   "seite": "240",
+   "pages": [
+    [
+     2,
+     240
+    ]
+   ],
+   "kennung": "G-B2-L50-WH1F",
+   "nennform": "WH1 F",
+   "frage": "Druckbild: so gedruckt, vermutlicher Druckfehler: Punkt 4 „Di meisten“ statt „Die meisten“ (Runde 5, 9.12.2026); in der Regel wie gedruckt belassen.",
+   "bestand": "Adjektive",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L38-50_A.json)",
+   "W": "C",
+   "status": "pruefen",
+   "nr": 123
+  },
+  {
+   "block": "gramm",
+   "band": 2,
+   "lektion": 50,
+   "ort": "Schritt G-B2-L50-WH2S S.240",
+   "seite": "240",
+   "pages": [
+    [
+     2,
+     240
+    ]
+   ],
+   "kennung": "G-B2-L50-WH2S",
+   "nennform": "WH2 S",
+   "frage": "Druckbild: Die Zählung der Absätze: Punkt 3 steht unter WH2 S; die Punkte 1–2 gehören zu WH2 F. Das Inhaltsverzeichnis nennt für L50 die Kennungen WH1 F, WH2 F, S; im Druck steht be",
+   "bestand": "Kongruenz von Adjektiven",
+   "quelle": "bestand/lernziele.json (band2_grammatik_L38-50_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 124
+  },
+  {
+   "block": "stamm",
+   "band": 3,
+   "lektion": 52,
+   "ort": "im Anhang Stammformen nicht gefunden",
+   "seite": "",
+   "pages": [],
+   "kennung": "L-ambulare",
+   "nennform": "ambulāre",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Verb im Anhang suchen, Perfekt/PPP oder \"–\" abschreiben",
+   "bestand": "ppp: Autor 'ambulātum' / Gegenprüfer 'kein PPP'. Angabe Bestand: 'ambulāre, ambulō'. Autor wahrscheinlich, Gegenpruefer wahrscheinlich. Anhang-Status: -",
+   "quelle": "plan/formen_erzeugung/stammformen_vergleich_kurz.json",
+   "W": "A",
+   "status": "offen",
+   "nr": 125
+  },
+  {
+   "block": "stamm",
+   "band": 3,
+   "lektion": 56,
+   "ort": "im Anhang Stammformen nicht gefunden",
+   "seite": "",
+   "pages": [],
+   "kennung": "L-vacare",
+   "nennform": "vacāre",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Verb im Anhang suchen, Perfekt/PPP oder \"–\" abschreiben",
+   "bestand": "ppp: Autor 'vacātum' / Gegenprüfer 'kein PPP'. Angabe Bestand: 'vacāre, vacō (m. Abl.)'. Autor wahrscheinlich, Gegenpruefer wahrscheinlich. Anhang-Status: -",
+   "quelle": "plan/formen_erzeugung/stammformen_vergleich_kurz.json",
+   "W": "A",
+   "status": "offen",
+   "nr": 126
+  },
+  {
+   "block": "stamm",
+   "band": 3,
+   "lektion": 56,
+   "ort": "im Anhang Stammformen nicht gefunden",
+   "seite": "",
+   "pages": [],
+   "kennung": "L-apparere",
+   "nennform": "appārēre",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Verb im Anhang suchen, Perfekt/PPP oder \"–\" abschreiben",
+   "bestand": "ppp: Autor 'appāritum' / Gegenprüfer 'kein PPP'. Angabe Bestand: 'appārēre, appāreō'. Autor wahrscheinlich, Gegenpruefer wahrscheinlich. Anhang-Status: -",
+   "quelle": "plan/formen_erzeugung/stammformen_vergleich_kurz.json",
+   "W": "A",
+   "status": "offen",
+   "nr": 127
+  },
+  {
+   "block": "stamm",
+   "band": 3,
+   "lektion": 59,
+   "ort": "Anhang B3 S.205",
+   "seite": "205",
+   "pages": [
+    [
+     3,
+     205
+    ]
+   ],
+   "kennung": "L-oriri",
+   "nennform": "orīrī",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Anhang-Zeile vorhanden, Form/PPP bestätigen",
+   "bestand": "keine Abweichung, nur Unsicherheit. Angabe Bestand: 'orīrī, orior, ortus sum'. Autor wahrscheinlich, Gegenpruefer sicher. Anhang-Status: beide_gleich",
+   "quelle": "plan/formen_erzeugung/stammformen_einordnung.json (liste_nicht_per_regel) + stammformen_vorschlag_autor.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 128
+  },
+  {
+   "block": "stamm",
+   "band": 3,
+   "lektion": 60,
+   "ort": "Anhang B3 S.206",
+   "seite": "206",
+   "pages": [
+    [
+     3,
+     206
+    ]
+   ],
+   "kennung": "L-reverti",
+   "nennform": "revertī",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Anhang-Zeile vorhanden, Form/PPP bestätigen",
+   "bestand": "keine Abweichung, nur Unsicherheit. Angabe Bestand: 'revertī, revertor, revertī'. Autor wahrscheinlich, Gegenpruefer sicher. Anhang-Status: beide_gleich",
+   "quelle": "plan/formen_erzeugung/stammformen_einordnung.json (liste_nicht_per_regel) + stammformen_vorschlag_autor.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 129
+  },
+  {
+   "block": "stamm",
+   "band": 3,
+   "lektion": 62,
+   "ort": "im Anhang Stammformen nicht gefunden",
+   "seite": "",
+   "pages": [],
+   "kennung": "L-splendere",
+   "nennform": "splendēre",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Verb im Anhang suchen, Perfekt/PPP oder \"–\" abschreiben",
+   "bestand": "perf: Autor 'splenduī' / Gegenprüfer 'kein Perfekt'. Angabe Bestand: 'splendēre, splendeō'. Autor sicher, Gegenpruefer wahrscheinlich. Anhang-Status: -",
+   "quelle": "plan/formen_erzeugung/stammformen_vergleich_kurz.json",
+   "W": "A",
+   "status": "offen",
+   "nr": 130
+  },
+  {
+   "block": "stamm",
+   "band": 3,
+   "lektion": 62,
+   "ort": "im Anhang Stammformen nicht gefunden",
+   "seite": "",
+   "pages": [],
+   "kennung": "L-arcere",
+   "nennform": "arcēre",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Verb im Anhang suchen, Perfekt/PPP oder \"–\" abschreiben",
+   "bestand": "keine Abweichung, nur Unsicherheit. Angabe Bestand: 'arcēre, arceō'. Autor wahrscheinlich, Gegenpruefer sicher. Anhang-Status: -",
+   "quelle": "plan/formen_erzeugung/stammformen_einordnung.json (liste_nicht_per_regel) + stammformen_vorschlag_autor.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 131
+  },
+  {
+   "block": "stamm",
+   "band": 3,
+   "lektion": 63,
+   "ort": "Anhang B3 S.205",
+   "seite": "205",
+   "pages": [
+    [
+     3,
+     205
+    ]
+   ],
+   "kennung": "L-tueri",
+   "nennform": "tuērī",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Anhang-Zeile vorhanden, Form/PPP bestätigen",
+   "bestand": "perf: Autor 'tuitus sum' / Gegenprüfer 'kein Perfekt'. Angabe Bestand: 'tuērī, tueor, –'. Autor unsicher, Gegenpruefer unsicher. Anhang-Status: beide_gleich",
+   "quelle": "plan/formen_erzeugung/stammformen_vergleich_kurz.json",
+   "W": "A",
+   "status": "offen",
+   "nr": 132
+  },
+  {
+   "block": "stamm",
+   "band": 3,
+   "lektion": 65,
+   "ort": "im Anhang Stammformen nicht gefunden",
+   "seite": "",
+   "pages": [],
+   "kennung": "L-meminisse",
+   "nennform": "meminisse",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Verb im Anhang suchen, Perfekt/PPP oder \"–\" abschreiben",
+   "bestand": "praes: Autor 'meminī' / Gegenprüfer '–'. Angabe Bestand: 'meminisse, meminī (m. Gen./Akk.)'. Autor sicher, Gegenpruefer sicher. Anhang-Status: -",
+   "quelle": "plan/formen_erzeugung/stammformen_vergleich_kurz.json",
+   "W": "A",
+   "status": "offen",
+   "nr": 133
+  },
+  {
+   "block": "stamm",
+   "band": 3,
+   "lektion": 65,
+   "ort": "Anhang B3 S.204",
+   "seite": "204",
+   "pages": [
+    [
+     3,
+     204
+    ]
+   ],
+   "kennung": "L-sapere",
+   "nennform": "sapere",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Anhang-Zeile vorhanden, Form/PPP bestätigen",
+   "bestand": "keine Abweichung, nur Unsicherheit. Angabe Bestand: 'sapere, sapiō, sapīvī, –'. Autor wahrscheinlich, Gegenpruefer sicher. Anhang-Status: beide_gleich",
+   "quelle": "plan/formen_erzeugung/stammformen_einordnung.json (liste_nicht_per_regel) + stammformen_vorschlag_autor.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 134
+  },
+  {
+   "block": "stamm",
+   "band": 3,
+   "lektion": 66,
+   "ort": "im Anhang Stammformen nicht gefunden",
+   "seite": "",
+   "pages": [],
+   "kennung": "L-saevire",
+   "nennform": "saevīre",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Verb im Anhang suchen, Perfekt/PPP oder \"–\" abschreiben",
+   "bestand": "ppp: Autor '–' / Gegenprüfer 'saevītum'. Angabe Bestand: 'saevīre, saeviō'. Autor unsicher, Gegenpruefer wahrscheinlich. Anhang-Status: -",
+   "quelle": "plan/formen_erzeugung/stammformen_vergleich_kurz.json",
+   "W": "A",
+   "status": "offen",
+   "nr": 135
+  },
+  {
+   "block": "stamm",
+   "band": 3,
+   "lektion": 67,
+   "ort": "im Anhang Stammformen nicht gefunden",
+   "seite": "",
+   "pages": [],
+   "kennung": "L-frui",
+   "nennform": "fruī",
+   "frage": "Stammformen (Perfekt, PPP) im Buch nachsehen: Verb im Anhang suchen, Perfekt/PPP oder \"–\" abschreiben",
+   "bestand": "keine Abweichung, nur Unsicherheit. Angabe Bestand: 'fruī, fruor, frūctus sum (m. Abl.)'. Autor unsicher, Gegenpruefer sicher. Anhang-Status: -",
+   "quelle": "plan/formen_erzeugung/stammformen_einordnung.json (liste_nicht_per_regel) + stammformen_vorschlag_autor.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 136
+  },
+  {
+   "block": "anhang",
+   "band": 3,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B3 S.183",
+   "seite": "183",
+   "pages": [
+    [
+     3,
+     183
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "„ūsque ad“: erstes Zeichen als ū (Längenstrich) oder ü? Druckbild prüfen.",
+   "bestand": "Erstes Zeichen als „ū“ (Längenstrich) gelesen; bei der Bildschirmauflösung auch als „ü“-artig erkennbar, nicht eindeutig.",
+   "quelle": "band3/formen/band3_formen_buch_konsens.json (unsicher_A)",
+   "W": "B",
+   "status": "offen",
+   "nr": 137
+  },
+  {
+   "block": "anhang",
+   "band": 3,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B3 S.187",
+   "seite": "187",
+   "pages": [
+    [
+     3,
+     187
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "S.187 Kopfzeile „ne“: Längenstrich auf e (nē?) prüfen.",
+   "bestand": "Kopfzeile im Buch als fett-kursives „ne“ gelesen, Längenstrich auf dem e nicht erkennbar (gemeint wohl nē; Zeilen darunter nennen „nē … quidem“).",
+   "quelle": "band3/formen/band3_formen_buch_konsens.json (unsicher_A)",
+   "W": "B",
+   "status": "offen",
+   "nr": 138
+  },
+  {
+   "block": "anhang",
+   "band": 3,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B3 S.189",
+   "seite": "189",
+   "pages": [
+    [
+     3,
+     189
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "S.189 starkes Perf. Passiv (rufen): Druck „ich wurde gerufen“ oder „bin gerufen worden“?",
+   "bestand": "Im Buch steht dort „ich wurde gerufen … sie wurden gerufen“ (wie Präteritum), nicht „ich bin gerufen worden“; so abgeschrieben (mögliche Buchvorlage-Unstimmigke",
+   "quelle": "band3/formen/band3_formen_buch_konsens.json (unsicher_A)",
+   "W": "B",
+   "status": "offen",
+   "nr": 139
+  },
+  {
+   "block": "anhang",
+   "band": 3,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B3 S.197",
+   "seite": "197",
+   "pages": [
+    [
+     3,
+     197
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "S.197 Überschrift „enstehen“ (ohne t) im Druck bestätigen.",
+   "bestand": "Im Buch steht „enstehen“ (ohne t) statt „entstehen“; zeichengetreu übernommen.",
+   "quelle": "band3/formen/band3_formen_buch_konsens.json (unsicher_A)",
+   "W": "C",
+   "status": "offen",
+   "nr": 140
+  },
+  {
+   "block": "anhang",
+   "band": 3,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B3 S.198",
+   "seite": "198",
+   "pages": [
+    [
+     3,
+     198
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "S.198 Nr. 12 docēre, Perfekt: „docuī“ mit Längenstrich auf ī? Mauszeiger verdeckte Ende.",
+   "bestand": "Mauszeiger verdeckte das Ende; als „docuī“ gelesen (Längenstrich auf ī nicht sicher bestätigt, im Muster -uī wie bei den übrigen).",
+   "quelle": "band3/formen/band3_formen_buch_konsens.json (unsicher_A)",
+   "W": "B",
+   "status": "offen",
+   "nr": 141
+  },
+  {
+   "block": "anhang",
+   "band": 3,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B3 S.199",
+   "seite": "199",
+   "pages": [
+    [
+     3,
+     199
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "S.199 Nr. 31 comperī/reperī: Akut gedruckt (cómperī, répperī) bestätigen.",
+   "bestand": "Im Buch mit Akut gedruckt (cómperī, répperī) – so übernommen.",
+   "quelle": "band3/formen/band3_formen_buch_konsens.json (unsicher_A)",
+   "W": "C",
+   "status": "offen",
+   "nr": 142
+  },
+  {
+   "block": "anhang",
+   "band": 3,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B3 S.199",
+   "seite": "199",
+   "pages": [
+    [
+     3,
+     199
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "S.199 Nr. 15–21: Gruppenüberschrift fehlt im Druck; Zuordnung zu s-Perfekt prüfen.",
+   "bestand": "Oben auf S.199 steht keine neue Gruppenüberschrift; Zuordnung zu „s-Perfekt“ (S.198) abgeleitet aus der Reihenfolge, nicht gedruckt.",
+   "quelle": "band3/formen/band3_formen_buch_konsens.json (unsicher_A)",
+   "W": "C",
+   "status": "offen",
+   "nr": 143
+  },
+  {
+   "block": "anhang",
+   "band": 3,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B3 S.200",
+   "seite": "200",
+   "pages": [
+    [
+     3,
+     200
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "S.200 Nr. 35 cōnsuēscere: Längenzeichen in Perf./PPP im Detail prüfen.",
+   "bestand": "Zeile nur im Gesamtbild und am Rand eines Teilausschnitts gelesen (Längenzeichen cōnsuēscere/cōnsuēscō/cōnsuēvī/cōnsuētum nicht per Detailansicht bestätigt).",
+   "quelle": "band3/formen/band3_formen_buch_konsens.json (unsicher_A)",
+   "W": "B",
+   "status": "offen",
+   "nr": 144
+  },
+  {
+   "block": "anhang",
+   "band": 3,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B3 S.200",
+   "seite": "200",
+   "pages": [
+    [
+     3,
+     200
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "S.200 Nr. 39 conquīrere: Längenstrich auf ī im Druck prüfen (Perfekt conquīsīvī sicher).",
+   "bestand": "Längenstrich auf dem ī von conquīrere/conquīrō bei der Auflösung nicht ganz sicher (in der Perfektform conquīsīvī sicher).",
+   "quelle": "band3/formen/band3_formen_buch_konsens.json (unsicher_A)",
+   "W": "B",
+   "status": "offen",
+   "nr": 145
+  },
+  {
+   "block": "anhang",
+   "band": 3,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B3 S.201",
+   "seite": "201",
+   "pages": [
+    [
+     3,
+     201
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "S.201 Nr. 50–64: Gruppenzuordnung; Nr. 54 intéllegō/néglegō mit Akut gedruckt bestätigen.",
+   "bestand": "Es steht keine neue Gruppenüberschrift auf S.201; Zuordnung zu „s-Perfekt“ (Überschrift S.200 vor Nr. 49) abgeleitet. Bei Nr. 54 sind intéllegō und néglegō im B",
+   "quelle": "band3/formen/band3_formen_buch_konsens.json (unsicher_A)",
+   "W": "B",
+   "status": "offen",
+   "nr": 146
+  },
+  {
+   "block": "anhang",
+   "band": 3,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B3 S.202",
+   "seite": "202",
+   "pages": [
+    [
+     3,
+     202
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "S.202 Nr. 65–71 Gruppe; Akut-Schreibung cécidī/óccidō (cadere/occidere: Teil läuft), Zuordnung prüfen.",
+   "bestand": "Keine Überschrift oben auf S.202; Zuordnung zur Gruppe von S.200/201 abgeleitet. Mit Akut gedruckt: cécidī, óccidō, óccidī (Nr. 73), tétigī (Nr. 82).",
+   "quelle": "band3/formen/band3_formen_buch_konsens.json (unsicher_A)",
+   "W": "B",
+   "status": "offen",
+   "nr": 147
+  },
+  {
+   "block": "anhang",
+   "band": 3,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B3 S.203",
+   "seite": "203",
+   "pages": [
+    [
+     3,
+     203
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "S.203 attingere/contingere (eingerückte Zeilen am Seitenanfang): Zuordnung zu Nr. 82 prüfen.",
+   "bestand": "Zwei eingerückte Zeilen ohne Nummer am Seitenanfang; sie gehören laut Anordnung zu Nr. 82 tangere (S.202), Zuordnung abgeleitet, gruppe daher auf Reduplikations",
+   "quelle": "band3/formen/band3_formen_buch_konsens.json (unsicher_A)",
+   "W": "C",
+   "status": "offen",
+   "nr": 148
+  },
+  {
+   "block": "anhang",
+   "band": 3,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B3 S.204",
+   "seite": "204",
+   "pages": [
+    [
+     3,
+     204
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "S.204 Überschrift „Kons. Konjugation (ĭ)“ (mit Breve) im Druck bestätigen; Untergruppen als Zwischenüberschriften.",
+   "bestand": "Überschrift im Buch als „Kons. Konjugation (ĭ)“ (mit Breve) gedruckt; Untergruppen v-/u-/s-Perfekt, Reduplikations- und Dehnungsperfekt stehen als Zwischenübers",
+   "quelle": "band3/formen/band3_formen_buch_konsens.json (unsicher_A)",
+   "W": "C",
+   "status": "offen",
+   "nr": 149
+  },
+  {
+   "block": "anhang",
+   "band": 3,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B3 S.205",
+   "seite": "205",
+   "pages": [
+    [
+     3,
+     205
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "S.205 perficere (eingerückte Zeile am Seitenanfang): Zuordnung zu Nr. 114 prüfen.",
+   "bestand": "Eingerückte Zeile ohne Nummer am Seitenanfang, gehört nach Anordnung zu Nr. 114 facere (S.204); Zuordnung abgeleitet.",
+   "quelle": "band3/formen/band3_formen_buch_konsens.json (unsicher_A)",
+   "W": "C",
+   "status": "offen",
+   "nr": 150
+  },
+  {
+   "block": "anhang",
+   "band": 3,
+   "lektion": null,
+   "ort": "Anhang Formentabellen B3 S.206",
+   "seite": "206",
+   "pages": [
+    [
+     3,
+     206
+    ]
+   ],
+   "kennung": "-",
+   "nennform": "",
+   "frage": "S.206 Nr. 143–146: Zwischenüberschriften fehlen im Druck; Gruppenzuordnung prüfen.",
+   "bestand": "Auf S.206 oben steht keine Überschrift für Nr. 143–144; Zuordnung zu Deponentien / Kons. Konjugation aus S.205 abgeleitet. Nr. 145–146 stehen unter der gedruckt",
+   "quelle": "band3/formen/band3_formen_buch_konsens.json (unsicher_A)",
+   "W": "C",
+   "status": "offen",
+   "nr": 151
+  },
+  {
+   "block": "wort",
+   "band": 3,
+   "lektion": 60,
+   "ort": "Wortschatz B3 L60 S.123",
+   "seite": "123",
+   "pages": [
+    [
+     3,
+     123
+    ]
+   ],
+   "kennung": "W-B3-L60-13",
+   "nennform": "1 Zeile(n)",
+   "frage": "Druckbild prüfen: erstes Wort im Druck evtl. \"cōnfidere\" ohne Längenzeichen auf i (Zoom nicht eindeutig)",
+   "bestand": "Zeilen: W-B3-L60-13 „cōnfīdere, cōnfīdō, cōnfīsus sum (m. Dat“",
+   "quelle": "bestand/woerter.json (Feld unsicher)",
+   "W": "B",
+   "status": "offen",
+   "nr": 152
+  },
+  {
+   "block": "wort",
+   "band": 3,
+   "lektion": 62,
+   "ort": "Wortschatz B3 L62 S.125",
+   "seite": "125",
+   "pages": [
+    [
+     3,
+     125
+    ]
+   ],
+   "kennung": "L-praecipere",
+   "nennform": "praecipere, praecipiō, praecēpī, praeceptum",
+   "frage": "Perfekt von praecipere: praecēpī oder praecēpi? Anhang-Zeile und Wortschatzzeile vergleichen.",
+   "bestand": "praecēpī im Wortschatz B3 L62; Anhang B3 S.204 „praecēpi“.",
+   "quelle": "plan/formen_erzeugung/stammformen_luecke.md §3; bestand/woerter.json",
+   "W": "B",
+   "status": "offen",
+   "nr": 153
+  },
+  {
+   "block": "wort",
+   "band": 3,
+   "lektion": 62,
+   "ort": "Wortschatz B3 L62 S.125",
+   "seite": "125",
+   "pages": [
+    [
+     3,
+     125
+    ]
+   ],
+   "kennung": "W-B3-L62-12",
+   "nennform": "1 Zeile(n)",
+   "frage": "Druckbild prüfen: im Druck steht eindeutig \"span. olumna\" (ohne c), vermutlich Druckfehler im Buch, hier wie gedruckt übernommen",
+   "bestand": "Zeilen: W-B3-L62-12 „columna, -ae f“",
+   "quelle": "bestand/woerter.json (Feld unsicher)",
+   "W": "C",
+   "status": "offen",
+   "nr": 154
+  },
+  {
+   "block": "wort",
+   "band": 3,
+   "lektion": 66,
+   "ort": "Wortschatz B3 L66 S.130",
+   "seite": "130",
+   "pages": [
+    [
+     3,
+     130
+    ]
+   ],
+   "kennung": "W-B3-L66-02",
+   "nennform": "1 Zeile(n)",
+   "frage": "Druckbild prüfen: Spruch beginnt im Druck mit \"lucundi\" (ohne i davor, evtl. Druckbild/Druckfehler) - so gelesen",
+   "bestand": "Zeilen: W-B3-L66-02 „iūcundus, -a, -um“",
+   "quelle": "bestand/woerter.json (Feld unsicher)",
+   "W": "C",
+   "status": "offen",
+   "nr": 155
+  },
+  {
+   "block": "wort",
+   "band": 3,
+   "lektion": 66,
+   "ort": "Wortschatz B3 L66 S.130",
+   "seite": "130",
+   "pages": [
+    [
+     3,
+     130
+    ]
+   ],
+   "kennung": "W-B3-L66-04",
+   "nennform": "1 Zeile(n)",
+   "frage": "Druckbild prüfen: \"sententiae.,\" - Punkt vor Komma so gedruckt gelesen",
+   "bestand": "Zeilen: W-B3-L66-04 „sententia, -ae f“",
+   "quelle": "bestand/woerter.json (Feld unsicher)",
+   "W": "C",
+   "status": "offen",
+   "nr": 156
+  },
+  {
+   "block": "wort",
+   "band": 3,
+   "lektion": 66,
+   "ort": "Wortschatz B3 L66 S.130",
+   "seite": "130",
+   "pages": [
+    [
+     3,
+     130
+    ]
+   ],
+   "kennung": "W-B3-L66-22",
+   "nennform": "Zusatzzeile „(im Relativsatz im Konj.)“",
+   "frage": "Gehört die Zusatzzeile im Buch zur Zeile W-B3-L66-21 (quippe quī …)? Bedeutung steht im Druck wo?",
+   "bestand": "Bestand: buch_deutsch und stichwort leer (bewusst).",
+   "quelle": "bestand/BERICHT.md §3 (Leere Pflichtfelder)",
+   "W": "C",
+   "status": "offen",
+   "nr": 157
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 51,
+   "ort": "Schritt G-B3-L51-G1F S.136",
+   "seite": "136",
+   "pages": [
+    [
+     3,
+     136
+    ]
+   ],
+   "kennung": "G-B3-L51-G1F",
+   "nennform": "G1 F",
+   "frage": "Buch-Tabelle/Beispiel übernehmen: Vergleichstabelle -ior/-ius, -issimus, -rimus (1786). | Im Buch „dritte Deklination“ oder „konsonantisch“? Wortlaut der Überschrift prüfen.",
+   "bestand": "Adjektiv: Steigerung (Komparation)",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L51-59_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 158
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 51,
+   "ort": "Schritt G-B3-L51-G2Fa S.138",
+   "seite": "138",
+   "pages": [
+    [
+     3,
+     138
+    ]
+   ],
+   "kennung": "G-B3-L51-G2Fa",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Das Beispiel dīligēns -> dīligent-er steht im Buch nur als Fließtext, nicht als Tabellenzeile; die Tabellenzeile ist von mir daraus gebildet.",
+   "bestand": "Adverb",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L51-59_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 159
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 51,
+   "ort": "Schritt G-B3-L51-G2Fb S.138",
+   "seite": "138",
+   "pages": [
+    [
+     3,
+     138
+    ]
+   ],
+   "kennung": "G-B3-L51-G2Fb",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Im Buch trägt dieser Abschnitt ebenfalls das Kürzel G2 F (Überschrift 'Komparation'); im Inhaltsverzeichnis 'G2 F Adverb; F Komparation'. Form ācer-rim-ē wie gedruckt.",
+   "bestand": "Komparation (der Adverbien)",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L51-59_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 160
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 52,
+   "ort": "Schritt G-B3-L52-G1F S.139",
+   "seite": "139",
+   "pages": [
+    [
+     3,
+     139
+    ]
+   ],
+   "kennung": "G-B3-L52-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Im Buch ist Spalte 'Bedeutung' ohne Überschrift; Zeile 'plūrēs, plūra Gen. plūrium' wie gedruckt. Überschriften der Bedeutungsspalten leer. | Buch-Tabelle/Beispiel übernehmen: 1758/1768: Sternchenwörter (māgnopere, valdē, paulum) verweisen auf die Buchtabelle; eigene beschriftete Steigerungstabelle einbetten und die drei Adv",
+   "bestand": "Adjektiv und Adverb: Unregelmäßige Komparation",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L51-59_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 161
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 53,
+   "ort": "Schritt G-B3-L53-GS-F S.141",
+   "seite": "141",
+   "pages": [
+    [
+     3,
+     141
+    ]
+   ],
+   "kennung": "G-B3-L53-GS-F",
+   "nennform": "G S/F",
+   "frage": "Druckbild: Im Buch zwei Überschriften mit Kennung G (S) 'Partizip Futur Aktiv (Partizip der Nachzeitigkeit)' und G (F) 'Bildung des PFA'; hier in einem Eintrag 'G S/F' wie im Inhalt | Kennung im Druck „G (S)“ und „G (F)“ in einem Schritt: als zwei Schritte oder einer? (art_des_schritts leer)",
+   "bestand": "Partizip Futur Aktiv (Partizip der Nachzeitigkeit) / Bildung des PFA",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L51-59_A.json)",
+   "W": "B",
+   "status": "pruefen",
+   "nr": 162
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 53,
+   "ort": "Schritt G-B3-L53-WHS S.142",
+   "seite": "142",
+   "pages": [
+    [
+     3,
+     142
+    ]
+   ],
+   "kennung": "G-B3-L53-WHS",
+   "nennform": "WH S",
+   "frage": "Druckbild: Zuordnung der seitlichen Klammern: Attribut -> PC; Beiordnung/Adverbialsatz/Präpositionalausdruck -> 'PC und Abl. abs.'; Infinitiv-Konstruktion -> 'PC' (so am Seitenrand  | Buch-Tabelle/Beispiel übernehmen: Passivformen als Tabelle mit ausgeschriebenen Zeiten und Modi (1785).",
+   "bestand": "Partizipien: Funktionen und Übersetzungsmöglichkeiten",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L51-59_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 163
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 54,
+   "ort": "Schritt G-B3-L54-G1S S.143",
+   "seite": "143",
+   "pages": [
+    [
+     3,
+     143
+    ]
+   ],
+   "kennung": "G-B3-L54-G1S",
+   "nennform": "G1 S",
+   "frage": "Druckbild: Beispielsatz 2 im Buch Cōnstābat Augustum ... (Lesart 'Cōnstābat'); Cōnstat/Cōnstābat wie gedruckt gelesen.",
+   "bestand": "Zeitverhältnis im AcI: Nachzeitigkeit",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L51-59_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 164
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 54,
+   "ort": "Schritt G-B3-L54-G2F S.144",
+   "seite": "144",
+   "pages": [
+    [
+     3,
+     144
+    ]
+   ],
+   "kennung": "G-B3-L54-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Im Beispielkasten steht deutsch 'August sagt' (wohl Druckfehler für 'Augustus sagt'); Rest wie gedruckt.",
+   "bestand": "Verb: PFA mit einer Form von esse",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L51-59_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 165
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 54,
+   "ort": "Schritt G-B3-L54-G3S S.144",
+   "seite": "144",
+   "pages": [
+    [
+     3,
+     144
+    ]
+   ],
+   "kennung": "G-B3-L54-G3S",
+   "nennform": "G3 S",
+   "frage": "Buch-Tabelle/Beispiel übernehmen: 1768: Zeitfolge-Tabelle (Consecutio temporum) daneben anzeigen",
+   "bestand": "Konjunktiv im Nebensatz: Nachzeitigkeit",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L51-59_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 166
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 55,
+   "ort": "Schritt G-B3-L55-G1F S.145",
+   "seite": "145",
+   "pages": [
+    [
+     3,
+     145
+    ]
+   ],
+   "kennung": "G-B3-L55-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Die zwei Kopfbeispiele a-c des Buchs sind hier nur verkürzt wiedergegeben. In der Gerundium-Tabelle sind (vocāre) und (vocāre)/ad voca-ndum wie gedruckt, mit Klammern.",
+   "bestand": "nd-Form: Gerundium",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L51-59_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 167
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 55,
+   "ort": "Schritt G-B3-L55-G1S S.146",
+   "seite": "146",
+   "pages": [
+    [
+     3,
+     146
+    ]
+   ],
+   "kennung": "G-B3-L55-G1S",
+   "nennform": "G1 S",
+   "frage": "Druckbild: In der Tabelle steht bei Ablativ 'currendō sē exercēre' bzw. 'in currendō dē victōriā cōgitāre' (Infinitive, in den Beispielsätzen davor 'exercent'); vermutlich verkürzt ",
+   "bestand": "Verwendung des Gerundiums",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L51-59_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 168
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 56,
+   "ort": "Schritt G-B3-L56-G1S S.147",
+   "seite": "147",
+   "pages": [
+    [
+     3,
+     147
+    ]
+   ],
+   "kennung": "G-B3-L56-G1S",
+   "nennform": "G1 S",
+   "frage": "Druckbild: Beispielkasten teils mit zusammengesetzten Zeilen (utinam nē / nōllem als Einleitung); genaue Anordnung der Einleitungswörter nur grob wiedergegeben.",
+   "bestand": "Konjunktiv im Hauptsatz: Unerfüllbarer Wunsch (Optativ)",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L51-59_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 169
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 57,
+   "ort": "Schritt G-B3-L57-G1S S.149",
+   "seite": "149",
+   "pages": [
+    [
+     3,
+     149
+    ]
+   ],
+   "kennung": "G-B3-L57-G1S",
+   "nennform": "G1 S",
+   "frage": "Druckbild: Die Geschafft!-Übersicht steht auf S.150 oben, hier dem Schritt zugeordnet. Das Beispiel '(Utinam) Omnia bene ēveniant!' wie gedruckt (Tabelle zeigt auf S.150 für Irreali",
+   "bestand": "Konjunktiv im Hauptsatz: Aufforderungen (Hortativ, Iussiv, Prohibitiv)",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L51-59_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 170
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 57,
+   "ort": "Tabellenteil B3 T3.4 / T3.5 (Verweise aus Regeltexten)",
+   "seite": "156, 167, 235 (Stellen der Verweise)",
+   "pages": [
+    [
+     3,
+     156
+    ],
+    [
+     3,
+     167
+    ],
+    [
+     2,
+     235
+    ]
+   ],
+   "kennung": "G-B3-L60-G2F, G-B3-L66-G1F, G-B2-L47-G1F (Z-Einträge)",
+   "nennform": "",
+   "frage": "T3.4/T3.5 (Tabellenteil B3): Seite und Drucklängen der Tabellen am Original prüfen; Verweise waren in Regeltexten, sind nun gestrichen (ChatGPT hat nicht am Original geprüft).",
+   "bestand": "Verweise in Regeltexten gestrichen (kein Ersatzlink).",
+   "quelle": "bestand/korrekturen_offen.md (Feinarbeit 11, T3.4/T3.5)",
+   "W": "B",
+   "status": "offen",
+   "nr": 171
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 58,
+   "ort": "Schritt G-B3-L58-G1F S.152",
+   "seite": "152",
+   "pages": [
+    [
+     3,
+     152
+    ]
+   ],
+   "kennung": "G-B3-L58-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Im Buch sind die 1. P. Sg. pollice-or und 3. P. Pl. pollice-ntur ohne Längenzeichen, die übrigen mit ē gedruckt (wie in der Passiv-Vorlage). Die Tabelle der übrigen Tempo",
+   "bestand": "Verb: Deponentien der a-/e-Konjugation (Tempora mit dem Präsensstamm)",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L51-59_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 172
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 58,
+   "ort": "Schritt G-B3-L58-G2F S.152",
+   "seite": "152",
+   "pages": [
+    [
+     3,
+     152
+    ]
+   ],
+   "kennung": "G-B3-L58-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Buchbeispiel hat keine deutsche Wiedergabe in diesem Kasten; deutsche Zuordnung stammt aus dem Lerntipp (pollicitus sum – 'versprechen').",
+   "bestand": "Verb: Deponentien der a-/e-Konjugation (Tempora mit dem Perfektstamm)",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L51-59_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 173
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 59,
+   "ort": "Schritt G-B3-L59-G2F S.153",
+   "seite": "153",
+   "pages": [
+    [
+     3,
+     153
+    ]
+   ],
+   "kennung": "G-B3-L59-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Der Beispielsatz 3 steht im Buch mit Dativ 'Claudiō ... pollicitō' (Lesart 'Claudiō') und PPP-Form 'pollicitō' wie gelesen. Der Kasten zu PPP-Gleichzeitigkeit steht auf S",
+   "bestand": "Verb: Partizipien der Deponentien",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L51-59_A.json)",
+   "W": "C",
+   "status": "pruefen",
+   "nr": 174
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 60,
+   "ort": "Schritt G-B3-L60-G1F S.155",
+   "seite": "155",
+   "pages": [
+    [
+     3,
+     155
+    ]
+   ],
+   "kennung": "G-B3-L60-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Das Beispiel im Kasten 'Geschafft!' (monēre ... / verērī ... / solēre ...) ist als Auswahl wiedergegeben; Verweis '→ L60 Ü3' im Text.",
+   "bestand": "Verb: Semideponentien",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L60-68_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 175
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 60,
+   "ort": "Schritt G-B3-L60-G2S S.155",
+   "seite": "155",
+   "pages": [
+    [
+     3,
+     155
+    ]
+   ],
+   "kennung": "G-B3-L60-G2S",
+   "nennform": "G2 S",
+   "frage": "Druckbild: Verweis '→ L60 Ü5a' gelesen. | Buch-Übersetzung von quīdam weicht von buchbeispiele ab (Druck prüfen).",
+   "bestand": "Pronomen: Indefinitpronomen quīdam, quaedam, quoddam",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L60-68_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 176
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 60,
+   "ort": "Schritt G-B3-L60-G2F S.156",
+   "seite": "156",
+   "pages": [
+    [
+     3,
+     156
+    ]
+   ],
+   "kennung": "G-B3-L60-G2F",
+   "nennform": "G2 F",
+   "frage": "Druckbild: Nom. Pl. n. 'quaedam' und m. 'quīdam' wie gedruckt; Längenzeichen in Kleinschrift im Zoom gelesen, 'quīdam' im Nom. m. könnte als 'quidam' (ohne Strich) gedruckt sein.",
+   "bestand": "Formen (quīdam, quaedam, quoddam)",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L60-68_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 177
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 61,
+   "ort": "Schritt G-B3-L61-WHS S.157",
+   "seite": "157",
+   "pages": [
+    [
+     3,
+     157
+    ]
+   ],
+   "kennung": "G-B3-L61-WHS",
+   "nennform": "WH S",
+   "frage": "Druckbild: Zeile 'Athēnīs venīre' und Längenzeichen in der Beispielspalte im Zoom gelesen. | Buch-Tabelle/Beispiel übernehmen: 1758: Beispiele zu den Ablativfunktionen fehlen; als aufklappbare Wiederholung mit je einem Beispiel zeigen",
+   "bestand": "Funktionen des Genitivs und des Ablativs",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L60-68_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 178
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 62,
+   "ort": "Schritt G-B3-L62-WHF S.159",
+   "seite": "159",
+   "pages": [
+    [
+     3,
+     159
+    ]
+   ],
+   "kennung": "G-B3-L62-WHF",
+   "nennform": "WH F",
+   "frage": "Druckbild: Als Wiederholung (WH) gekennzeichnet; Gerundium wurde in L55 eingeführt (laut Inhaltsverzeichnis, S.145).",
+   "bestand": "nd-Form: Gerundium",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L60-68_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 179
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 62,
+   "ort": "Schritt G-B3-L62-WHS S.159",
+   "seite": "159",
+   "pages": [
+    [
+     3,
+     159
+    ]
+   ],
+   "kennung": "G-B3-L62-WHS",
+   "nennform": "WH S",
+   "frage": "Druckbild: Satz 'Fortiter hostēs arcendō urbem dēfendō' stammt aus dem Schema im Kasten; Übersetzung sinngemäß wie gedruckt.",
+   "bestand": "Verwendung des Gerundiums",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L60-68_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 180
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 62,
+   "ort": "Schritt G-B3-L62-GF S.159-160",
+   "seite": "159-160",
+   "pages": [
+    [
+     3,
+     159
+    ],
+    [
+     3,
+     160
+    ]
+   ],
+   "kennung": "G-B3-L62-GF",
+   "nennform": "G F",
+   "frage": "Druckbild: Das Gerundivum-Kapitel beginnt auf S.159 (Schema, Punkt 1) und setzt sich auf S.160 fort (Punkte 2-3, Liste der Bildungsbeispiele, Randkasten zu -nd-/-nt-). Die Beschrift",
+   "bestand": "nd-Form: Gerundivum",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L60-68_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 181
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 63,
+   "ort": "Schritt G-B3-L63-G1S S.161",
+   "seite": "161",
+   "pages": [
+    [
+     3,
+     161
+    ]
+   ],
+   "kennung": "G-B3-L63-G1S",
+   "nennform": "G1 S",
+   "frage": "Druckbild: Beispiel 'Litterīs studendum est' im Kasten (Man muss sich um die Wissenschaft bemühen) wie gelesen.",
+   "bestand": "Gerundivum mit esse",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L60-68_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 182
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 63,
+   "ort": "Schritt G-B3-L63-GESCHAFFT S.162",
+   "seite": "162",
+   "pages": [
+    [
+     3,
+     162
+    ]
+   ],
+   "kennung": "G-B3-L63-GESCHAFFT",
+   "nennform": "Geschafft",
+   "frage": "Druckbild: Zusammenfassungskasten ohne eigene Schrittkennung (Kasten 'Geschafft!').",
+   "bestand": "Geschafft! – Funktionen des Dativs",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L60-68_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 183
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 64,
+   "ort": "Schritt G-B3-L64-G1F S.163",
+   "seite": "163",
+   "pages": [
+    [
+     3,
+     163
+    ]
+   ],
+   "kennung": "G-B3-L64-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Längenzeichen in den Formenlisten im Zoom gelesen (fīēbam usw.); Konj. Imperf. fierem, fierēs, fieret, fierēmus, fierētis, fierent wie gelesen.",
+   "bestand": "Verb: Sonderkonjugation des Verbs fierī",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L60-68_A.json)",
+   "W": "B",
+   "status": "offen",
+   "nr": 184
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 65,
+   "ort": "Schritt G-B3-L65-G2S S.165",
+   "seite": "165",
+   "pages": [
+    [
+     3,
+     165
+    ]
+   ],
+   "kennung": "G-B3-L65-G2S",
+   "nennform": "G2 S",
+   "frage": "Druckbild: Verweis '→ L65 Ü6' bei den Verben gelesen.",
+   "bestand": "NcI (Nominativus cum Infinitivo)",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L60-68_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 185
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 66,
+   "ort": "Schritt G-B3-L66-G1F S.167",
+   "seite": "167",
+   "pages": [
+    [
+     3,
+     167
+    ]
+   ],
+   "kennung": "G-B3-L66-G1F",
+   "nennform": "G1 F",
+   "frage": "Druckbild: Bei quisquis lautet die gedruckte Zeile 'quis-quis, quis-quis, quid-quid'; Verweise T3.4/T3.5 und 'L66 Ü4a' gelesen.",
+   "bestand": "Pronomen: Relativpronomina quisquis, quidquid und quīcumque, quaecumque, quodcumque",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L60-68_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 186
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 66,
+   "ort": "Schritt G-B3-L66-G2S S.168",
+   "seite": "168",
+   "pages": [
+    [
+     3,
+     168
+    ]
+   ],
+   "kennung": "G-B3-L66-G2S",
+   "nennform": "G2 S",
+   "frage": "Druckbild: Beispiel 'Librī Senecae ita clārī sunt, quī adhūc legantur' wie gedruckt (quī); Beispiel 'Librī Senecae dīgnī sunt, quī legantur' im Kasten am Seitenende.",
+   "bestand": "Konjunktiv im Nebensatz: Relativsätze",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L60-68_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 187
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 67,
+   "ort": "Schritt G-B3-L67-G2S S.169",
+   "seite": "169",
+   "pages": [
+    [
+     3,
+     169
+    ]
+   ],
+   "kennung": "G-B3-L67-G2S",
+   "nennform": "G2 S",
+   "frage": "Druckbild: Verweise '→ L67 Ü4a/Ü4b' gelesen; 'Epicūrō crēderemne?' im zweiten Kasten.",
+   "bestand": "Konjunktiv im Hauptsatz: Überlegung (Deliberativ)",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L60-68_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 188
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 67,
+   "ort": "Schritt G-B3-L67-GESCHAFFT S.170",
+   "seite": "170",
+   "pages": [
+    [
+     3,
+     170
+    ]
+   ],
+   "kennung": "G-B3-L67-GESCHAFFT",
+   "nennform": "Geschafft",
+   "frage": "Druckbild: Zeilen mit Tempusüberschrift (Konj. Präs. usw.) sind im Buch grüne Kopfzeilen mit leerer zweiter Spalte; 'Nē amīcōs neglēxeritis' wie gelesen (neglēxeritis).",
+   "bestand": "Geschafft! – Funktionen des Konjunktivs im Hauptsatz",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L60-68_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 189
+  },
+  {
+   "block": "gramm",
+   "band": 3,
+   "lektion": 68,
+   "ort": "Schritt G-B3-L68-G2S S.171-173",
+   "seite": "171-173",
+   "pages": [
+    [
+     3,
+     171
+    ],
+    [
+     3,
+     172
+    ],
+    [
+     3,
+     173
+    ]
+   ],
+   "kennung": "G-B3-L68-G2S",
+   "nennform": "G2 S",
+   "frage": "Druckbild: Seite 172/173: Die Zwischenüberschriften 'Verschränkung mit einem Abl. abs.' und 'Relativpronomina als Ablativ des Vergleichs' sind ohne Kennung gedruckt und hier unter G",
+   "bestand": "Verschränkte Relativsätze",
+   "quelle": "bestand/lernziele.json (band3_grammatik_L60-68_A.json)",
+   "W": "C",
+   "status": "offen",
+   "nr": 190
+  }
+ ]
+}

@@ -5385,14 +5385,14 @@ function lernTbEtappen(offene, etappen) {
   return liste.sort((a, b) => (a.nr || 1e9) - (b.nr || 1e9));
 }
 // „Erst ‹Titel› landen, dann geht der Flugtest auf.“ – Titel antippbar zur Etappe (bei wieder geöffneten: nachbessern)
-function lernTestOffenBox(ctx, offene, etappen, { nachtrag = false, karte = false } = {}) {
+function lernTestOffenBox(ctx, offene, etappen, { nachtrag = false, karte = false, hier = null } = {}) { // hier = Lernziel der Etappe, auf der das Kind gerade steht: dort kein Link auf sich selbst
   const liste = lernTbEtappen(offene, etappen); if (!liste.length) return null;
   const erste = liste[0]; const verb = erste.wieder_offen ? 'nachbessern' : 'landen';
-  const link = (o) => (o.nr ? el('a', { class: 'lr-test-offen-link', href: `${ctx.basis}-${o.nr}` }, o.titel) : el('b', {}, o.titel));
+  const link = (o) => (o.nr && o.lernziel !== hier ? el('a', { class: 'lr-test-offen-link', href: `${ctx.basis}-${o.nr}` }, o.titel) : el('b', {}, o.titel));
   const satz = nachtrag ? 'dann kommt der Test zu den neuen Etappen.' : 'dann geht der Flugtest auf.';
   return el(karte ? 'div' : 'section', { class: (karte ? 'card ' : 'lr-karte-box ') + 'lr-test-offen', 'data-grund': 'etappen_offen' },
-    el('p', { class: 'lr-test-offen-satz' }, lernIcon('M6 11h12v10H6z|M9 11V8a3 3 0 0 1 6 0v3', 20), el('span', {}, `Erst ${liste.length === 1 ? `Etappe „${erste.titel}“` : `noch ${liste.length} Etappen`} ${verb}, ${satz}`)),
-    el('ul', { class: 'lr-test-offen-liste' }, ...liste.map((o) => el('li', {}, link(o), o.wieder_offen ? el('small', { class: 'lr-leise' }, ' · nachbessern') : o.pflicht === false ? el('small', { class: 'lr-leise' }, ' · Zusatz-Etappe') : null))));
+    el('p', { class: 'lr-test-offen-satz' }, lernIcon('M6 11h12v10H6z|M9 11V8a3 3 0 0 1 6 0v3', 20), el('span', {}, liste.length === 1 && hier && erste.lernziel === hier ? `Diese Etappe noch ${verb}, ${satz}` : `Erst ${liste.length === 1 ? `Etappe „${erste.titel}“` : `noch ${liste.length} Etappen`} ${verb}, ${satz}`)),
+    liste.length === 1 && hier && erste.lernziel === hier ? null : el('ul', { class: 'lr-test-offen-liste' }, ...liste.map((o) => el('li', {}, link(o), o.lernziel === hier ? el('small', { class: 'lr-leise' }, ' · hier bist du') : o.wieder_offen ? el('small', { class: 'lr-leise' }, ' · nachbessern') : o.pflicht === false ? el('small', { class: 'lr-leise' }, ' · gehört zu deinem Plan') : null))));
 }
 function lernTestFaellig(daten, etappen) {
   const tb = daten?.testBereit;
@@ -5425,7 +5425,7 @@ function lernTestAufforderung(ctx, tf) {
 }
 const lernTestZeile = (ctx, daten) => el('a', { class: 'lr-zeile', href: `${ctx.basis}-test` }, el('span', { class: 'lr-zeile-icon' }, lernIcon(LI.stempel, 22)),
   el('span', { class: 'lr-zeile-text' }, el('b', {}, 'Test, Verbessern und Nachtests'), el('small', {}, daten.nachtest?.grund === 'faellig' ? 'Ein Nachtest ist jetzt dran.' : 'Hier siehst du, was als Nächstes kommt.')), lernIcon(LI.pfeil, 20));
-function lernTestTeil(ctx, etappen) {
+function lernTestTeil(ctx, etappen, hier = null) {
   const { daten } = ctx;
   const pflicht = etappen.filter((e) => !e.extra);
   const offen = pflicht.filter((e) => !e.fertig).length;
@@ -5433,7 +5433,7 @@ function lernTestTeil(ctx, etappen) {
   if (daten.laufender_test || daten.testBereit?.laeuft) return el('a', { class: 'lr-knopf', href: `${ctx.basis}-test` }, 'Angefangenen Test weitermachen');
   { const tb = daten.testBereit; const off = lernTbOffene(daten); // FT-A
     if (tb?.ohne_test) return null;
-    if (off.length) return lernTestOffenBox(ctx, off, etappen, { nachtrag: !!daten.blocktest_fertig || tb.test_art === 'nachtrag' });
+    if (off.length) return lernTestOffenBox(ctx, off, etappen, { nachtrag: !!daten.blocktest_fertig || tb.test_art === 'nachtrag', hier });
     if (tb?.test_bereit) return el('a', { class: 'lr-knopf', href: `${ctx.basis}-test` }, tb.test_art === 'nachtrag' ? 'Test zu den neuen Etappen' : 'Alle Etappen sitzen – Test starten');
     // 1357 (b): Mit Auskunft gilt nur sie – kein Startangebot aus dem (evtl. veralteten) Lernzielstand; nach dem Flugtest bleibt der Weg zu Verbessern/Nachtests
     if (tb) return tb.blocktest_fertig || daten.blocktest_fertig ? lernTestZeile(ctx, daten) : null; }
@@ -5500,7 +5500,7 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
           onclick: () => { offeneKarte = k; adresse(k, true); zeichneErklaeren(); window.scrollTo(0, 0); } },
           el('span', { class: 'lr-kachel-kopf' }, el('b', {}, `${k.nr} · ${k.titel}`), el('span', { class: 'lr-lk-status' }, lernPunkte(k), el('small', {}, lernKartenStatus(k)))),
           k.regel ? el('span', { class: 'lr-kachel-kurz' }, el('small', {}, 'Kurz gesagt: '), lernMathe(lernKurzGesagt(k.regel))) : null))))),
-        lernTestTeil(ctx, etappen),
+        lernTestTeil(ctx, etappen, (karteNr && etappen[karteNr - 1]?.lernziel) || null),
         ctx.leitung ? lernAendern({ einheit_id: ctx.einheit, lernender_id: ctx.kind }, { bezug: 'flug', wo: `Flug „${ctx.titelKurz}“` }) : null);
       return;
     }
@@ -5584,7 +5584,7 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
         el('p', {}, el('b', {}, 'Hier bist du fertig ✓')), weiterKnopf,
         weiterueben ? null : el('button', { type: 'button', class: 'lr-textlink lr-trotzdem', onclick: () => { weiterueben = true; zeichneUeben(); } }, 'Trotzdem weiterüben')));
       if (!weiterueben) { flaeche.remove(); chipsStufe?.remove(); return; }
-    } else if (!pflicht.some((x) => !x.fertig) && !e.faellig && lernTbOffene(ctx.daten).length) panels.ueben.prepend(lernTestTeil(ctx, etappen)); // FT-A: Zusatz-Etappe noch offen
+    } else if (!pflicht.some((x) => !x.fertig) && !e.faellig && lernTbOffene(ctx.daten).length) panels.ueben.prepend(lernTestTeil(ctx, etappen, e.lernziel)); // FT-A: Zusatz-Etappe noch offen – auf der Etappe selbst ohne Link
     else if (!pflicht.some((x) => !x.fertig) && !e.faellig) // alle Etappen sitzen: nicht endlos weiterüben lassen, sondern den Test anbieten
       panels.ueben.prepend(el('div', { class: 'lr-karte-box lr-testbereit' }, el('p', {}, el('b', {}, 'Alle Etappen dieses Flugs sitzen. '), 'Du musst hier nicht weiterüben – als Nächstes kommt der Test.'), lernTestTeil(ctx, etappen)));
     const pool = e.aufgaben.filter((a) => !stufe || a.stufe === stufe);

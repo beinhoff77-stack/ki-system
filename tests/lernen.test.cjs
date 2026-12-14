@@ -10519,12 +10519,14 @@ test('FT-A: Etappen offen (Kür) – statt Startknopf „Erst Etappe … landen,
     assert.equal(calls.filter((c) => c.aktion === 'schule_test_starten').length, 0, 'kein Start'); assert.ok(calls.bereit?.length >= 1, 'Auskunft gefragt');
     for (const x of [box.locator('.lr-test-offen-satz span'), box.getByRole('link', { name: 'Binomische Formeln' }), box.locator('small')]) { const k = await kontrastVon(x); assert.ok(k.kontrast >= 4.5, `${g} ${b}: Kontrast ${k.kontrast.toFixed(2)} (${k.fg} auf ${k.bg})`); }
     await page.screenshot({ path: `${FTA_FOTOS}/fta-etappen-offen-${g === 'tag' ? 'hell' : 'dunkel'}-${b}x${h}.png` });
-    if (g === 'tag' && b === 360) { await box.getByRole('link', { name: 'Binomische Formeln' }).click(); await page.locator('.lr-lk-kopf', { hasText: 'Binomische Formeln' }).waitFor(); }
+    if (g === 'tag' && b === 360) { await box.getByRole('link', { name: 'Binomische Formeln' }).click(); await page.locator('.lr-lk-kopf', { hasText: 'Binomische Formeln' }).waitFor();
+      const selbst = page.locator('.lr-test-offen'); await selbst.first().waitFor({ state: 'attached' }); // auf der Etappe selbst: kein Link auf sich selbst, kein Wort „Zusatz“
+      assert.equal(((await selbst.first().locator('.lr-test-offen-satz').textContent()) || '').trim(), 'Diese Etappe noch landen, dann geht der Flugtest auf.'); assert.equal(await selbst.first().locator('a').count(), 0, 'kein Link auf die eigene Etappe'); assert.equal(await selbst.first().locator('li').count(), 0); }
     await page.close(); }
   { const { page } = await setup(t, { anpassen: FTA_ALLE_PFLICHT, testBereit: FTA_TB({ offene_etappen: [{ lernziel: 'strahl', titel: 'Zahlenstrahl', pflicht: true, wieder_offen: true }, ...offen] }) });
     await page.goto(origin + '/#/lerneinheit/1-1-test'); const box = page.locator('.lr-test-offen'); await box.waitFor();
     assert.equal((await box.locator('.lr-test-offen-satz').innerText()).trim(), 'Erst noch 2 Etappen nachbessern, dann geht der Flugtest auf.');
-    assert.deepEqual((await box.locator('li').allTextContents()).map((x) => x.replace(/\s+/g, ' ').trim()), ['Zahlenstrahl · nachbessern', 'Binomische Formeln · Zusatz-Etappe']); await page.close(); }
+    assert.deepEqual((await box.locator('li').allTextContents()).map((x) => x.replace(/\s+/g, ' ').trim()), ['Zahlenstrahl · nachbessern', 'Binomische Formeln · gehört zu deinem Plan']); await page.close(); }
   // Flug-Seite: Pflicht fertig, Kür offen → keine Test-Aufforderung, der Hinweis mit der offenen Etappe
   { const { page } = await setup(t, { gestaltung: 'tag', anpassen: FTA_ALLE_PFLICHT, testBereit: FTA_TB({ offene_etappen: offen }) }); await page.goto(origin + '/#/lerneinheit/1-1');
     await page.waitForTimeout(800); assert.equal(await page.getByText('Jetzt kommt der Test', { exact: false }).count(), 0, 'keine Test-Aufforderung');
@@ -10539,7 +10541,7 @@ test('FT-A: test_bereit → Startknopf; laufende Sitzung → Weitermachen; Nacht
   { const { page } = await setup(t, { testBereit: FTA_TB({ test_bereit: false, test_art: null, blocktest_fertig: true }), anpassen: (a, e) => (a === 'schule_einheit_lesen' ? { ...e, blocktest_fertig: true, stand: ETAPPEN.map((x) => ({ lernziel: x.lernziel, pflicht: true, status: 'offen' })) } : null) });
     await page.goto(origin + '/#/lerneinheit/1-1-test'); await page.locator('.lern-test .card').first().waitFor(); await page.waitForTimeout(200);
     assert.equal(await page.getByRole('button', { name: /Test zu den neuen Etappen starten|Test starten/ }).count(), 0, 'Auskunft: kein Test dran → kein Knopf (auch wenn stand alt „offen“ sagt)'); await page.close(); }
-  for (const [antwort, text] of [[{ ok: false, grund: 'etappen_offen', test_art: 'blocktest', offene_etappen: [{ lernziel: 'binomisch', titel: 'Binomische Formeln', pflicht: false }], vorrat_erschoepft: [], noch_nicht_faellig: [] }, /^Erst Etappe „Binomische Formeln“ landen, dann geht der Flugtest auf\. Binomische Formeln · Zusatz-Etappe$/],
+  for (const [antwort, text] of [[{ ok: false, grund: 'etappen_offen', test_art: 'blocktest', offene_etappen: [{ lernziel: 'binomisch', titel: 'Binomische Formeln', pflicht: false }], vorrat_erschoepft: [], noch_nicht_faellig: [] }, /^Erst Etappe „Binomische Formeln“ landen, dann geht der Flugtest auf\. Binomische Formeln · gehört zu deinem Plan$/],
     [{ ok: false, grund: 'vorrat_erschoepft', vorrat_erschoepft: ['strahl'] }, /gibt es gerade keine neue Bordkarte/]]) {
     for (const tb of [FTA_TB({ test_bereit: true }), null]) {
       const { page } = await setup(t, { testBereit: tb, anpassen: (a, e) => (a === 'schule_test_starten' ? antwort : null) }); await page.goto(origin + '/#/lerneinheit/1-1-test');

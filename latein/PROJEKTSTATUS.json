@@ -41,8 +41,9 @@
     },
     {
       "id": 7,
-      "status": "geplant",
-      "aufgabe": "In `plan/aufbau_vorbereitung/aufgabenformen/empfehlung.md` die Zahl der Modell-Anfragen neu rechnen (Vermerk am Dateiende); neuer Wert laut Lernweg: 0,5 bis 2,5 je Kind und Lerntag."
+      "status": "abgeschlossen",
+      "aufgabe": "Anfragezahl anhand Lernweg Abschnitt 6 korrigiert, 0,5–2,5 pro Lerntag und Kind als Schätzung.",
+      "beleg": "plan/aufbau_vorbereitung/aufgabenformen/empfehlung.md"
     },
     {
       "id": 8,
@@ -59,8 +60,8 @@
     {
       "id": 9,
       "status": "blockiert",
-      "aufgabe": "Vor Kinderlauf Q1 ganze Sätze, Q2 deutsche Auswahl, Q4 Zugang und Auswertung klären. Q3 Zeichensetzung mitnehmen. Q6 Übersetzung als Diagnose, Q7 Belastung beobachten.",
-      "beleg": "Werkstatt 1848"
+      "aufgabe": "Probe04 Q1–Q3 im Entwurf korrigiert. Geräteprüfung und Q4 Zugang und Auswertung vor Kinderlauf offen. Q6 nur Diagnose, Q7 beobachten.",
+      "beleg": "plan/pruefung14/pilot14.md"
     },
     {
       "id": 10,
@@ -145,6 +146,12 @@
       "empfehlung": "Stufe V2 erhalten, Merkhilfe getrennt von Lösungen führen.",
       "grund": "Auftrag 14.12.",
       "beleg": "plan/pruefung14/merk14.md"
+    },
+    {
+      "id": "Etappe01",
+      "status": "in Arbeit",
+      "aufgabe": "Unterrichtsentwurf L1/R1 mit acht Wörtern und 25 Aufgaben. Blindlösung vor letzter Präzisierung. Fachabnahme und interaktive Umsetzung offen.",
+      "beleg": "plan/etappe01/Etappe01.md"
     }
   ],
   "entscheidungen_offen": [

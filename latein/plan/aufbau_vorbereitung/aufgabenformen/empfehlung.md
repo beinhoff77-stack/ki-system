@@ -8,7 +8,7 @@ Stand 13.12.2026. **[gezählt]** = aus Daten und Versuchen, **[Urteil]** = meine
 2. Auch **Teil B der Schulaufgabe** (ein Viertel der Note) geht ohne Sprachmodell: Beim amtlichen Test für Klasse 6 sind 37 von 45 Punkten mit reinen System-Aufgaben und 8 mit Aufgaben mit kleiner Lösungsliste abgedeckt, keiner braucht ein Modell. [gezählt nach der Aufgabenliste, Zuordnung von mir]
 3. Das Modell braucht man **nur für die freie Übersetzung** von Sätzen und Texten (Teil A, drei Viertel der Note) und für freie Begründungen. Freie Übersetzungen gehen direkt an das Modell zur Bewertung; eine Variantenliste davor entfällt (verworfen). [Urteil]
 4. Ohne Modell erkennt die App nur, was sie vorher kennt: Die Variantenliste nahm nur 51 von 120 richtigen Übersetzungen an. Die Baustein-Übersetzung (deutsche Bausteine anklicken, darunter gezielte Fehlerbausteine) nahm 24 von 24 wortnahen, aber nur 2 von 24 freien Formulierungen an und winkte keinen falschen Satz durch. [gezählt]
-5. Das Modell wird je Kind und Tag im Schnitt etwa 3 bis 4 Mal gefragt (0 bis 10), Kosten weit unter einem Cent am Tag. [Annahme, Punkt 3]
+5. Das Modell wird je Kind und Lerntag im Schnitt etwa **0,5 bis 2,5 Mal** gefragt (Mitte etwa 1). [Annahme, Lernwegrechnung, Abschnitt 6]
 
 ## 1. Lernweg je Lernziel
 
@@ -30,9 +30,11 @@ Von 886 Übungen sind 214 reine System-Aufgaben, 162 mit kleiner Lösungsliste, 
 
 Nur für **(a)** freie Übersetzung, wenn die App die Antwort nicht selbst erkennt, und **(b)** freie Begründungen, falls solche Aufgaben vorkommen (der amtliche Test hat keine). Zusätzlich möglich: beim *Erstellen* der Aufgaben Vorschläge für Fehlerbausteine holen und von Hand prüfen, keine Prüfung im Betrieb.
 
-**Annahmen** [Annahme]: 5 Lerntage je Woche; an 3 Tagen ein Text mit 6 Sätzen, jeder Satz eine Anfrage; die App erledigt davon etwa ein Drittel selbst (im Versuch erkannte sie 43 % der richtigen Antworten); alle drei Wochen eine Probe-Schulaufgabe (6 Sätze); freie Begründungen höchstens 2 am Tag. Ergebnis: Tage ohne Text 0 bis 2 Anfragen, Tage mit Text 4 bis 6, Probe-Tag 6 bis 8, **im Schnitt 3 bis 4 je Kind und Tag**.
+**Anfragen [Annahme, neu gerechnet]:** Der Lernweg `plan/lernweg_entwurf/lernweg_L01_L02.md`, Abschnitt 6, rechnet ohne Variantenliste und mit Zwischenspeicher. Er setzt nur freie Übersetzungen A12/A13 an. Für den Gesamtstoff von 68 Wochen/340 Lerntagen je Kind: sparsam 163–190 Anfragen bei 136 freien Sätzen, also 0,5–0,6 je Lerntag; mittel 307–358 bei 256 Sätzen, also 0,9–1,1; hoch 720–840 bei 600 Sätzen, also 2,1–2,5. Daher die Planungsspanne **0,5 bis 2,5 je Kind und Lerntag**, Mitte ungefähr 1. Die L1/L2-Empfehlungsvariante B selbst enthält 4 freie Sätze und etwa 5 Anfragen je Kind; L1/L2 allein braucht keine Modellanfrage. Identische normalisierte Antworten auf denselben Satz werden zwischengespeichert, auch zwischen den beiden Kindern (geschätzte Trefferquote Kind 2: 10–30 %). Fehlerquoten: 40 % bei ersten Transfersätzen, 15 % bei Wiederholungen; ein Fehler kann eine zusätzliche Anfrage auslösen. Modellgüte für Fehlerart und Hinweis ist noch nicht ausgewertet.
 
-**Kosten:** 240 Test-Anfragen kosteten 0,022 $ (GPT-6 Luna, Denken „low“, 1,7 s Wartezeit im Mittel) [gezählt]; bei 4 Anfragen am Tag unter 0,001 $, auch bei fünffach längeren Anfragen unter einem Cent [Annahme]. **Güte:** Luna nahm 112 von 120 richtigen an und lehnte alle 120 falschen ab; Haiku 5.5 „low“ nahm 113 an, winkte 2 falsche durch; ohne Denkmodus winkten Modelle 6 bis 24 falsche durch [gezählt]. Ob Fehlerart und Hinweis für das Kind stimmen, wurde nicht geprüft; die Testantworten sind künstlich.
+**Kosten:** Frühere Schätzung: etwa 0,0001 US-Dollar je Anfrage. Der Lernweg rechnet damit bei hohem Szenario mit weniger als 0,10 US-Dollar je Kind und Jahr. Historische Annahme, kein aktueller Tarifbeleg; vor Bau erneut prüfen. Keine kostenpflichtige Anfrage wurde für diese Neuberechnung ausgelöst.
+
+**Güte:** Frühere synthetische Prüfung meldete bei Luna 112/120 richtige Antworten angenommen und 120/120 falsche abgelehnt; Haiku 5.5 „low“ nahm 113/120 richtige an und ließ 2/120 falsche durch. Das belegt keine pädagogisch passende Fehlerdiagnose. Fehlerart und Hinweis müssen vor Einsatz separat geprüft werden; echte Kinderantworten wurden hier nicht verwendet.
 
 ## 4. Was ohne Internet geht
 
@@ -52,4 +54,4 @@ Nur für **(a)** freie Übersetzung, wenn die App die Antwort nicht selbst erken
 2. **Fehlerbausteine automatisch erzeugen?** Für Fälle, Zeiten, Zahlen ja, wenn einmal eine Liste deutscher Wortformen für die 1 300 Lernwörter angelegt wird; Vokabelverwechslungen und Gegenbegriffe nur von Hand oder mit Modell-Vorschlag beim Erstellen.
 3. **Erst echte Kinderantworten sammeln**, bevor Stufen und Schwellen feststehen. Alle Versuchszahlen beruhen auf künstlichen Antworten.
 
-Vermerk 14.12.: Die Schätzung der Modell-Anfragen je Kind und Tag (Zeilen 5, 33, 35) beruht auf der Annahme, dass die verworfene Variantenliste rund 43 % selbst erledigt. Zahl ist neu zu rechnen.
+Vermerk 14.12.: Die Lernweg-Rechnung in `plan/lernweg_entwurf/lernweg_L01_L02.md`, Abschnitt 6, ersetzt die frühere Schätzung „3 bis 4 Anfragen je Kind und Tag“. Sie rechnet ohne Variantenliste, mit Zwischenspeicher und ergibt 0,5–2,5 je Lerntag.

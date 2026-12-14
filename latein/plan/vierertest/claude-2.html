@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip irrt sich</title>
+<style>
+:root{
+  --bg:#EFEBFF; --ink:#2A1F8F; --deep:#1B1464; --soft:#5F58A8; --note:#FFE45C; --pip:#FF8A3D;
+  --ok:#12A871; --okbg:#D2F6E6; --no:#E8336F; --nobg:#FFDCE7; --white:#fff;
+  --ui:ui-rounded,"SF Pro Rounded","Nunito","Varela Round","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --hand:"Bradley Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--ui);color:var(--deep);background:var(--bg);font-size:18px;line-height:1.45;-webkit-text-size-adjust:100%}
+#wrap{max-width:540px;margin:0 auto;padding:12px 16px 44px}
+#dots{display:flex;gap:5px;margin:4px 0 12px}
+#dots i{flex:1;height:7px;border-radius:7px;background:#D6CFFB;transition:background .3s}
+#dots i.on{background:var(--ink)}
+#note{display:none;position:relative;background:var(--note);padding:16px 14px 10px;margin:8px 4px 16px;transform:rotate(-1.2deg);box-shadow:0 8px 16px rgba(42,31,143,.18);font-family:var(--hand);font-size:1.02rem;line-height:1.3}
+#note.on{display:block}
+#note::before{content:"";position:absolute;top:-9px;left:50%;width:84px;height:20px;margin-left:-42px;background:rgba(255,255,255,.65);border:1px solid rgba(0,0,0,.05);transform:rotate(2deg)}
+#note h2{font:800 .78rem var(--ui);margin:0 0 4px;color:#7A6500}
+#note p{margin:0 0 4px}
+#note p.x{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--no);opacity:.6;font-size:.92rem}
+#note p.new{animation:write .6s ease both}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.screen{outline:none;animation:in .28s ease both}
+@keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+h1{font-size:1.45rem;line-height:1.2;margin:0 0 10px;color:var(--ink)}
+p{margin:0 0 12px}
+.q{font-weight:800;font-size:1.14rem;margin:8px 0 12px}
+.small{font-size:.92rem;color:var(--soft)}
+.lat{font-weight:800;color:var(--ink);background:#fff;border-radius:8px;padding:0 6px;white-space:nowrap}
+.talk{display:flex;align-items:flex-end;gap:6px;margin:4px 0 14px}
+.talk svg{flex:0 0 112px;width:112px;height:auto}
+.bub{position:relative;background:#fff;border-radius:20px 20px 20px 4px;padding:12px 14px;font-weight:700;box-shadow:0 5px 0 #D6CFFB;margin-bottom:26px}
+.bub em{font-style:normal;color:var(--no)}
+.scene{display:block;width:min(210px,58%);margin:0 auto 4px}
+.word{background:#fff;border-radius:22px;padding:14px 12px;text-align:center;box-shadow:0 6px 0 #D6CFFB;margin:8px 0 12px;animation:pop .3s ease both}
+.word .w{font-weight:800;font-size:clamp(2.3rem,12vw,3.1rem);line-height:1.1;color:var(--ink)}
+.word .m{font-weight:800;font-size:1.25rem}
+.word .e{font-size:.92rem;color:var(--soft)}
+.word .h{margin:10px 0 0;padding-top:10px;border-top:2px dashed #D6CFFB;font-size:1rem;text-align:left}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.opts{display:grid;gap:10px;margin:6px 0}
+.opts.two{grid-template-columns:1fr 1fr}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opt{min-height:56px;padding:12px 14px;border-radius:18px;border:3px solid var(--ink);background:#fff;font-weight:800;font-size:1.06rem;color:var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.opt:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:#0A5F40;box-shadow:0 5px 0 var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no);color:#8E1840;box-shadow:none;transform:translateY(4px)}
+.opt.dim{opacity:.4;box-shadow:none;transform:translateY(4px)}
+.opt:disabled{cursor:default}
+.opt .cut{display:block;font-size:1.25rem;letter-spacing:.02em}
+.opt .cut i{font-style:normal;background:var(--note);border-radius:5px;padding:0 3px;margin-left:5px}
+.go{display:block;width:100%;min-height:58px;margin-top:16px;border:0;border-radius:18px;background:var(--ink);color:#fff;font-weight:800;font-size:1.12rem;box-shadow:0 6px 0 var(--deep);animation:pop .25s ease both}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--deep)}
+:focus-visible{outline:4px solid #FF8A3D;outline-offset:3px}
+.fb{display:none;margin:14px 0 0;padding:12px 14px;border-radius:16px}
+.fb.on{display:block;animation:pop .2s ease both}
+.fb.good{background:var(--okbg)}.fb.bad{background:var(--nobg)}
+.fb b:first-child{display:block}
+.three{display:grid;gap:6px;margin:10px 0 0;font-weight:800;font-size:1.25rem}
+.three span{background:#fff;border-radius:12px;padding:6px 12px}
+.three span i{font-style:normal;background:var(--note);border-radius:5px;padding:0 3px}
+.three span.none{background:var(--ink);color:#fff}
+.three small{font-weight:600;font-size:.85rem;opacity:.75;margin-left:8px}
+.stack{width:max-content;margin:6px auto 12px;text-align:right;font-weight:800;font-size:clamp(2rem,10vw,2.6rem);line-height:1.15;color:var(--ink)}
+.slots{display:flex;justify-content:center;gap:8px;margin:12px 0}
+.slot{min-width:104px;min-height:62px;border:3px dashed #B4ABEF;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.8rem;color:var(--ink);background:#fff;padding:0 8px}
+.slot.full{border-style:solid;border-color:var(--ink)}
+.pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{min-height:54px;min-width:74px;padding:6px 14px;border:3px solid var(--ink);border-radius:14px;background:var(--note);font-weight:800;font-size:1.4rem;color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.tile:disabled{opacity:.3;box-shadow:none;transform:translateY(4px)}
+.flip{display:block;width:100%;min-height:118px;border:3px solid var(--ink);border-radius:22px;background:#fff;box-shadow:0 6px 0 var(--ink);margin:10px 0;padding:14px;text-align:center;color:var(--ink)}
+.flip .w{display:block;font-weight:800;font-size:2.5rem;line-height:1.1}
+.flip.open{background:var(--deep);color:#fff;box-shadow:0 2px 0 #000;animation:turn .45s ease}
+.flip.open .m{font-weight:800;font-size:1.3rem;color:var(--note)}
+@keyframes turn{0%{transform:rotateY(90deg)}100%{transform:none}}
+.count{font-size:.9rem;color:var(--soft);font-weight:800;margin:0 0 8px}
+.sum{list-style:none;padding:0;margin:10px 0 0}
+.sum li{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.sum .dot{flex:0 0 28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.sum .dot.again{background:var(--note);color:var(--deep)}
+.sum small{display:block;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="dots" role="progressbar" aria-label="Fortschritt"></div>
+  <aside id="note" aria-live="polite"></aside>
+  <main id="stage"></main>
+</div>
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const h=html=>{const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild};
+const stage=$('#stage'),dots=$('#dots'),note=$('#note');
+let idx=0,rules=[];
+
+/* ---------- Pip ---------- */
+function pip(m,cls){
+  const beak=m==='shout'?'<path d="M92 60l40-12-40-10z" fill="#FFC53D"/><path d="M92 62l34 14-34 6z" fill="#F2A900"/><path d="M92 60h18l-18 14z" fill="#7A1F1F"/>':m==='oops'?'<path d="M92 58l26 6-26 2z" fill="#FFC53D"/><ellipse cx="97" cy="70" rx="5" ry="6" fill="#7A1F1F"/>':'<path d="M92 56l28 8-28 8z" fill="#FFC53D"/>';
+  const eye=m==='oops'?'<circle cx="74" cy="48" r="13" fill="#fff"/><circle cx="76" cy="48" r="5" fill="#1B1464"/><path d="M58 30l22 4" stroke="#1B1464" stroke-width="4" stroke-linecap="round"/><path d="M40 34c-5 8-5 14 0 16 5-2 5-8 0-16z" fill="#7CC4FF"/>':m==='happy'?'<path d="M62 50c6-10 18-10 24 0" stroke="#1B1464" stroke-width="5" fill="none" stroke-linecap="round"/>':'<circle cx="74" cy="48" r="12" fill="#fff"/><circle cx="78" cy="49" r="5.5" fill="#1B1464"/><circle cx="80" cy="47" r="1.8" fill="#fff"/>';
+  const waves=m==='shout'?'<g fill="none" stroke="#2A1F8F" stroke-width="5" stroke-linecap="round"><path d="M142 46c6 8 6 20 0 28"/><path d="M156 36c12 16 12 34 0 48"/><path d="M170 26c18 24 18 46 0 68"/></g>':'';
+  const legs=m==='sit'?'<path d="M56 120h46M102 120v6" stroke="#F2A900" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="22" y="124" width="76" height="12" rx="6" fill="#2A1F8F"/><path d="M32 136v40M88 136v40" stroke="#2A1F8F" stroke-width="8" stroke-linecap="round"/>':'<path d="M54 122v20m-8 0h14M76 122v20m-8 0h14" stroke="#F2A900" stroke-width="6" stroke-linecap="round" fill="none"/>';
+  const vb=m==='shout'?'0 0 190 150':m==='sit'?'0 0 140 182':'0 0 140 150';
+  return `<svg class="${cls||''}" viewBox="${vb}" role="img" aria-label="${m==='shout'?'Pip ruft laut':m==='sit'?'Pip sitzt auf einem Hocker':'Pip, ein kleiner Vogel'}"><path d="M40 20c-6-10 0-18 8-14 2-8 12-8 14 0" fill="none" stroke="#FF8A3D" stroke-width="7" stroke-linecap="round"/>${legs}<ellipse cx="62" cy="76" rx="48" ry="52" fill="#FF8A3D"/><ellipse cx="54" cy="94" rx="26" ry="28" fill="#FFD0A6"/><path d="M22 80c-14 10-14 28 2 34 8-8 8-22-2-34z" fill="#E86F1F"/>${eye}${beak}${waves}</svg>`;
+}
+const talk=(m,t)=>`<div class="talk">${pip(m)}<div class="bub">${t}</div></div>`;
+
+/* ---------- Regelzettel ---------- */
+function drawNote(newest){
+  if(!rules.length){note.className='';return}
+  note.className='on';
+  note.innerHTML='<h2>Pips Regelzettel</h2>'+rules.map((r,i)=>`<p class="${r.x?'x':''} ${i===newest?'new':''}">${r.t}</p>`).join('');
+}
+function addRule(t){rules.push({t});drawNote(rules.length-1)}
+function strike(i){rules[i].x=true;drawNote(-1)}
+
+/* ---------- Bausteine ---------- */
+function fbBox(el){const b=h('<div class="fb" aria-live="polite"></div>');el.append(b);return (good,html)=>{b.className='fb on '+(good?'good':'bad');b.innerHTML=html;b.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+function goBtn(el,fn,label){const b=h(`<button class="go">${label||'Weiter'}</button>`);b.onclick=fn;el.append(b);setTimeout(()=>b.scrollIntoView({block:'nearest',behavior:'smooth'}),60);return b}
+function choice(el,o,done){
+  const box=h(`<div class="opts ${o.two?'two':''}"></div>`);el.append(box);const say=fbBox(el);let first=true;
+  o.opts.forEach(op=>{const b=h(`<button class="opt">${op.t}</button>`);b._ok=!!op.ok;
+    b.onclick=()=>{
+      if(op.ok){b.classList.add('right');[...box.children].forEach(x=>{x.disabled=true;if(x!==b&&!x.classList.contains('wrong'))x.classList.add('dim')});say(true,'<b>'+(o.yes||'Genau.')+'</b>'+(op.fb||o.why||''));done(first)}
+      else{b.classList.add('wrong');b.disabled=true;
+        if(o.once){[...box.children].forEach(x=>{x.disabled=true;if(x._ok)x.classList.add('right');else if(x!==b)x.classList.add('dim')});say(false,'<b>Das stimmt noch nicht.</b>'+(op.fb||'')+' '+(o.why||''));done(false)}
+        else{first=false;say(false,'<b>Das stimmt noch nicht.</b>'+(op.fb||'Überleg noch einmal.'))}}
+    };box.append(b)});
+}
+function builder(el,pool,want,meaning,o,done){
+  const slots=h('<div class="slots"><div class="slot" aria-label="Stamm"></div><div class="slot" aria-label="Endung"></div></div>'),p=h('<div class="pool"></div>');
+  el.append(slots,p);const say=fbBox(el);let got=[],first=true;
+  pool.forEach(t=>{const b=h(`<button class="tile">${t}</button>`);b.onclick=()=>{if(got.length>1)return;got.push(t);b.disabled=true;const s=slots.children[got.length-1];s.textContent=t;s.classList.add('full');if(got.length===2)check()};p.append(b)});
+  function reset(){got=[];[...slots.children].forEach(s=>{s.textContent='';s.classList.remove('full')});[...p.children].forEach(b=>b.disabled=false)}
+  function check(){
+    if(got[0]===want[0]&&got[1]===want[1]){[...p.children].forEach(b=>b.disabled=true);say(true,`<b>Genau.</b><span class="lat">${want[0]}${want[1]}</span> heißt ${meaning}.`);return done(first)}
+    let why;
+    if(got.includes('en'))why='<span class="lat">-en</span> ist die deutsche Endung. Die lateinische Grundform endet hier auf <span class="lat">-re</span>.';
+    else if(got[0]==='re')why='Erst kommt der Stamm, dann die Endung.';
+    else if(got[0]==='ruf'||got[0]==='sitz')why='Das ist der deutsche Stamm. Gesucht ist das lateinische Wort.';
+    else if(got[1]!=='re')why='Hinten fehlt die Endung <span class="lat">-re</span>.';
+    else why=`<span class="lat">${got[0]}re</span> ist das andere Wort. Gesucht ist: ${meaning}.`;
+    if(o.once){slots.children[0].textContent=want[0];slots.children[1].textContent=want[1];[...p.children].forEach(b=>b.disabled=true);say(false,'<b>Das stimmt noch nicht.</b>'+why+` Richtig ist <span class="lat">${want[0]}${want[1]}</span>.`);return done(false)}
+    first=false;say(false,'<b>Das stimmt noch nicht.</b>'+why+' Versuch es noch einmal.');setTimeout(reset,900)
+  }
+}
+function flipCard(el,w,m,then){const c=h(`<button class="flip"><span class="w">${w}</span><span class="small">Karte umdrehen</span></button>`);el.append(c);c.onclick=()=>{if(c._o)return;c._o=1;c.disabled=true;c.classList.add('open');c.innerHTML=`<span class="w">${w}</span><span class="m">${m}</span>`;then()}}
+const wordCard=(w,m,e,say,hook)=>h(`<div class="word"><div class="w">${w}</div><div class="m">${m}</div><div class="e">Englisch: ${e} · sprich: ${say}</div><div class="h">${hook}</div></div>`);
+const STIMMT=(okIsNo,fbYes,fbNo)=>okIsNo?[{t:'Stimmt',fb:fbYes},{t:'Stimmt nicht',ok:1,fb:fbNo}]:[{t:'Stimmt',ok:1,fb:fbYes},{t:'Stimmt nicht',fb:fbNo}];
+
+/* ---------- Lernweg ---------- */
+const steps=[
+el=>{el.innerHTML=talk('idle','Hallo! Ich bin Pip. Ich lerne Latein. Und ich bin mir immer <em>sofort ganz sicher</em>.')+`<h1>Pip irrt sich ziemlich oft.</h1><p>Du passt auf, was wirklich stimmt. Dabei lernst du zwei lateinische Wörter und eine Regel, die Pip erst falsch aufschreibt.</p>`;goBtn(el,next,'Pip aufpassen')},
+
+el=>{el.innerHTML=pip('shout','scene')+`<p class="q">Pip macht ein lateinisches Wort vor: <span class="lat">clāmāre</span>. Was könnte es heißen?</p>`;
+  choice(el,{yes:'Gut geraten.',opts:[{t:'sitzen',fb:'Schau auf Pips Schnabel und die Schallwellen.'},{t:'schlafen',fb:'Dafür ist Pip viel zu laut.'},{t:'laut rufen',ok:1}]},()=>{el.append(wordCard('clāmāre','laut rufen','to shout','kla-MAA-re','Merkhilfe: Wer etwas <b>reklamiert</b>, ruft laut „Das stimmt nicht!“. Der Strich über <b>ā</b> heißt: lang sprechen.'));goBtn(el,next)})},
+
+el=>{el.innerHTML=pip('sit','scene')+`<p class="q">Nächstes Wort: <span class="lat">sedēre</span>. Was tut Pip?</p>`;
+  choice(el,{yes:'Richtig gesehen.',opts:[{t:'sitzen',ok:1},{t:'laut rufen',fb:'Pips Schnabel ist zu. Schau auf den Hocker.'},{t:'arbeiten',fb:'Pip tut gerade gar nichts. Schau auf den Hocker.'}]},()=>{el.append(wordCard('sedēre','sitzen','to sit','se-DEE-re','Merkhilfe: <b>s</b>edēre, <b>s</b>itzen, <b>s</b>it. Die drei Wörter sind verwandt und fangen alle mit <b>s</b> an.'));goBtn(el,next)})},
+
+el=>{el.innerHTML=pip('shout','scene')+`<p class="q">Kurz geprüft: Welches Wort passt jetzt?</p>`;
+  choice(el,{two:1,opts:[{t:'sedēre',fb:'<span class="lat">sedēre</span> ist sitzen. Pip ruft laut.'},{t:'clāmāre',ok:1,fb:'<span class="lat">clāmāre</span> heißt laut rufen.'}]},()=>goBtn(el,next))},
+
+el=>{el.innerHTML=talk('idle','Ich kenne schon drei <em>Verben</em>: rufen, sitzen und Stuhl!')+`<p>Ein Verb sagt, was jemand tut oder was geschieht.</p><p class="q">Eines von Pips Wörtern ist kein Verb. Welches?</p>`;
+  choice(el,{opts:[{t:'rufen',fb:'Rufen kann man tun. Das ist ein Verb.'},{t:'sitzen',fb:'Sitzen kann man tun. Das ist ein Verb.'},{t:'Stuhl',ok:1,fb:'Einen Stuhl kann man nicht tun. Er ist ein Ding, kein Verb.'}]},()=>goBtn(el,next))},
+
+el=>{el.innerHTML=talk('idle','Im Wörterbuch steht „rufen“. Das heißt: <em>Ich</em> rufe!')+`<p class="q">Stimmt das?</p>`;
+  choice(el,{two:1,yes:'Gut aufgepasst.',opts:STIMMT(true,'Schau genau hin: Steht in „rufen“ irgendwo, wer ruft?','')},()=>{
+    el.append(h('<div class="three"><span>ich ruf<i>e</i><small>eine Person</small></span><span>du ruf<i>st</i><small>eine Person</small></span><span>Pip ruf<i>t</i><small>eine Person</small></span><span class="none">ruf<i style="color:#1B1464">en</i><small>niemand genannt</small></span></div>'));
+    el.append(h('<p style="margin-top:12px">„rufen“ sagt nur, <b>was</b> getan wird. <b>Wer</b> es tut, bleibt offen. Diese Form heißt <b>Grundform</b> oder <b>Infinitiv</b>.</p>'));
+    addRule('Grundform (Infinitiv): sagt, was man tut. Nicht, wer.');goBtn(el,next)})},
+
+el=>{el.innerHTML=talk('idle','Deutsch ist leicht: ruf‑en, sitz‑en. Vorne der <em>Stamm</em>, hinten die <em>Endung</em>. Für Latein habe ich drei Ideen!')+`<div class="stack">clāmāre<br>sedēre</div><p class="q">Die Endung ist das längste Stück am Ende, das bei beiden Wörtern gleich ist. Welche Idee passt?</p>`;
+  choice(el,{yes:'Das ist es.',opts:[
+    {t:'<span class="cut">clāmār<i>e</i></span><span class="cut">sedēr<i>e</i></span>',fb:'Gleich, aber zu kurz: Auch das <b>r</b> davor ist bei beiden gleich.'},
+    {t:'<span class="cut">clām<i>āre</i></span><span class="cut">sed<i>ēre</i></span>',fb:'<b>ā</b> und <b>ē</b> sind verschieden. Das kann nicht dieselbe Endung sein.'},
+    {t:'<span class="cut">clāmā<i>re</i></span><span class="cut">sedē<i>re</i></span>',ok:1,fb:'Stamm <span class="lat">clāmā-</span> und <span class="lat">sedē-</span>, Endung <span class="lat">-re</span>. Der Stamm trägt die Bedeutung.'}]},()=>goBtn(el,next))},
+
+el=>{el.innerHTML=talk('idle','Und <em>-re</em> heißt bestimmt: Ich bin es, der ruft!')+`<div class="stack" style="font-size:1.9rem">ruf-en<br>clāmā-re</div><p class="q">Stimmt das?</p>`;
+  choice(el,{two:1,yes:'Gut aufgepasst.',opts:STIMMT(true,'Vergleiche mit „ruf-en“. Nennt die Grundform eine Person?','<span class="lat">-re</span> zeigt hier die Grundform, so wie <b>‑en</b> bei „rufen“. Eine Person nennt es nicht.')},()=>{
+    el.append(h(talk('happy','Dann schreibe ich mir das auf. Aber gleich für alle Wörter!')));addRule('Latein: Alles, was auf -re endet, ist ein Verb!');goBtn(el,next)})},
+
+el=>{el.innerHTML=talk('oops','Wie hieß „sitzen“ noch mal auf Latein? Ich hab’s vergessen!')+`<p class="q">Hilf Pip. Baue das Wort: erst den Stamm, dann die Endung.</p>`;
+  builder(el,['clāmā','en','re','sitz','sedē'],['sedē','re'],'sitzen',{},()=>goBtn(el,next))},
+
+el=>{el.innerHTML=`<div class="word"><div class="w">labōrāre</div><div class="m">arbeiten</div><div class="e">ein neues Wort, nur zum Ausprobieren</div></div>`+talk('idle','Kenn ich nicht, kann ich trotzdem! Der Stamm ist <em>labō</em>.')+`<p class="q">Was ist wirklich der Stamm?</p>`;
+  choice(el,{yes:'Genau.',opts:[{t:'labō-',fb:'Dann wäre die Endung „-rāre“. Die Endung ist aber nur <span class="lat">-re</span>.'},{t:'labōrār-',fb:'Das <b>r</b> gehört zur Endung <span class="lat">-re</span>.'},{t:'labōrā-',ok:1,fb:'<span class="lat">labōrā-re</span>: Stamm und Endung, wie bei <span class="lat">clāmā-re</span>. Das klappt auch bei einem neuen Wort.'}]},()=>goBtn(el,next))},
+
+el=>{el.innerHTML=talk('idle','Noch ein Wort auf -re! Steht ja auf meinem Zettel: <em>ein Verb</em>.')+`<p class="q">Dreh die Karte um und lies, was das Wort bedeutet.</p>`;
+  flipCard(el,'mare','das Meer',()=>{el.append(h('<p class="q">Das Meer ist ein Ding. Man kann es nicht tun. Was heißt das für Pips Regel?</p>'));
+    choice(el,{two:1,yes:'Richtig.',opts:[{t:'Sie hält',fb:'<span class="lat">mare</span> endet auf -re und ist trotzdem kein Verb.'},{t:'Sie ist kaputt',ok:1,fb:'<span class="lat">mare</span> endet auf -re und ist kein Verb. Die letzten Buchstaben allein reichen nicht.'}]},()=>{strike(1);addRule('mare = Meer. Endet auf -re, ist kein Verb.');goBtn(el,next)})})},
+
+el=>{el.innerHTML=talk('oops','Na gut. Dann eben andersherum: <em>Jedes Verb endet auf -re!</em>')+`<p class="q">Dreh auch diese Karte um.</p>`;
+  flipCard(el,'esse','sein · ich bin, du bist',()=>{el.append(h('<p class="q">„Sein“ ist ein Verb, und <span class="lat">esse</span> ist seine Grundform. Stimmt Pips neuer Satz?</p>'));
+    choice(el,{two:1,yes:'Richtig.',opts:STIMMT(true,'<span class="lat">esse</span> ist ein Verb und endet nicht auf -re.','<span class="lat">esse</span> ist ein Verb ohne -re. Auch dieser Satz ist zu schnell.')},()=>{addRule('esse = sein. Ein Verb ohne -re.');addRule('Also: -re ist ein Hinweis, kein Beweis. Die Bedeutung entscheidet.');el.append(h(talk('happy','Jetzt stimmt mein Zettel. Danke!')));goBtn(el,next,'Jetzt ohne Pip')})})},
+
+el=>runTest(el),
+];
+
+/* ---------- Abschlussrunde ---------- */
+const GOALS={
+ w1:['clāmāre = laut rufen','Wort und Bedeutung'],w2:['sedēre = sitzen','Wort und Bedeutung'],
+ abruf:['Ein Wort ohne Vorlage bauen','aus Stamm und Endung'],inf:['Grundform erkennen','Infinitiv: noch ohne Person'],
+ schnitt:['Stamm und Endung trennen','auch bei einem neuen Wort'],mare:['Nicht jedes Wort auf -re ist ein Verb','Beispiel: mare, das Meer'],
+ esse:['Nicht jedes Verb endet auf -re','Beispiel: esse, sein']
+};
+const T=o=>({once:true,...o});const Q=(el,t)=>el.insertAdjacentHTML('beforeend',t);
+const ITEMS=[
+ {g:'w1',v:[
+  (el,d)=>{Q(el,'<div class="word"><div class="w">clāmāre</div></div><p class="q">Was heißt das?</p>');choice(el,T({opts:[{t:'sitzen'},{t:'laut rufen',ok:1},{t:'arbeiten'}],why:'<span class="lat">clāmāre</span> heißt laut rufen. Merke: re<b>klam</b>ieren.'}),d)},
+  (el,d)=>{Q(el,pip('shout','scene')+'<p class="q">Wie heißt das auf Latein?</p>');choice(el,T({opts:[{t:'clāmāre',ok:1},{t:'labōrāre'},{t:'sedēre'}],why:'<span class="lat">clāmāre</span> heißt laut rufen. Merke: re<b>klam</b>ieren.'}),d)}]},
+ {g:'inf',v:[
+  (el,d)=>{Q(el,'<p class="q">Welche Form ist die Grundform (Infinitiv) und nennt noch keine Person?</p>');choice(el,T({opts:[{t:'er sitzt'},{t:'wir sitzen heute'},{t:'sitzen',ok:1}],why:'Die Grundform sagt nur, was getan wird. So steht das Wort im Wörterbuch.'}),d)},
+  (el,d)=>{Q(el,'<p class="q">„Die Grundform ‚rufen‘ sagt schon, wer ruft.“</p>');choice(el,T({two:1,opts:STIMMT(true,'',''),why:'Die Grundform (Infinitiv) nennt keine Person. Erst „ich rufe“ oder „du rufst“ sagt, wer.'}),d)}]},
+ {g:'w2',v:[
+  (el,d)=>{Q(el,pip('sit','scene')+'<p class="q">Wie heißt das auf Latein?</p>');choice(el,T({opts:[{t:'labōrāre'},{t:'sedēre',ok:1},{t:'clāmāre'}],why:'<span class="lat">sedēre</span> heißt sitzen. Merke: <b>s</b>edēre, <b>s</b>itzen.'}),d)},
+  (el,d)=>{Q(el,'<div class="word"><div class="w">sedēre</div></div><p class="q">Was heißt das?</p>');choice(el,T({opts:[{t:'laut rufen'},{t:'arbeiten'},{t:'sitzen',ok:1}],why:'<span class="lat">sedēre</span> heißt sitzen. Merke: <b>s</b>edēre, <b>s</b>itzen.'}),d)}]},
+ {g:'mare',v:[
+  (el,d)=>{Q(el,'<p class="q">„<span class="lat">mare</span> endet auf -re, also ist es ein Verb.“</p>');choice(el,T({two:1,opts:STIMMT(true,'',''),why:'<span class="lat">mare</span> heißt Meer. Das ist ein Ding, kein Verb. Die letzten Buchstaben allein entscheiden nicht.'}),d)},
+  (el,d)=>{Q(el,'<p class="q">Du triffst ein unbekanntes Wort auf -re. Was machst du, bevor du „Verb“ sagst?</p>');choice(el,T({opts:[{t:'Nichts, -re genügt'},{t:'Ich schaue nach, was es bedeutet',ok:1}],why:'<span class="lat">mare</span> endet auf -re und heißt Meer. Erst die Bedeutung macht dich sicher.'}),d)}]},
+ {g:'schnitt',v:[
+  (el,d)=>{Q(el,'<p class="q">Was ist der Stamm von <span class="lat">labōrāre</span> (arbeiten)?</p>');choice(el,T({opts:[{t:'labōrār-'},{t:'labōrā-',ok:1},{t:'lab-'}],why:'Die Endung ist <span class="lat">-re</span>. Davor steht der Stamm: <span class="lat">labōrā-</span>.'}),d)},
+  (el,d)=>{Q(el,'<p class="q">Welches Stück ist bei <span class="lat">sedēre</span> die Endung?</p>');choice(el,T({opts:[{t:'-re',ok:1},{t:'-ēre'},{t:'-e'}],why:'Stamm <span class="lat">sedē-</span>, Endung <span class="lat">-re</span>. Die Endung zeigt hier die Grundform.'}),d)},
+  (el,d)=>{Q(el,'<p class="q">Was ist der Stamm von <span class="lat">clāmāre</span>?</p>');choice(el,T({opts:[{t:'clām-'},{t:'clāmār-'},{t:'clāmā-',ok:1}],why:'Die Endung ist <span class="lat">-re</span>. Davor steht der Stamm: <span class="lat">clāmā-</span>.'}),d)}]},
+ {g:'abruf',v:[
+  (el,d)=>{Q(el,'<p class="q">Baue das lateinische Wort für „laut rufen“.</p>');builder(el,['sedē','re','ruf','clāmā','en'],['clāmā','re'],'laut rufen',{once:true},d)},
+  (el,d)=>{Q(el,'<p class="q">Baue das lateinische Wort für „sitzen“.</p>');builder(el,['en','clāmā','sedē','sitz','re'],['sedē','re'],'sitzen',{once:true},d)}]},
+ {g:'esse',v:[
+  (el,d)=>{Q(el,'<p class="q">„Ein lateinisches Verb ohne -re am Ende gibt es nicht.“</p>');choice(el,T({two:1,opts:STIMMT(true,'',''),why:'<span class="lat">esse</span> heißt sein. Es ist ein Verb und seine Grundform endet nicht auf -re.'}),d)},
+  (el,d)=>{Q(el,'<p class="q">Welches dieser beiden Wörter ist ein Verb?</p>');choice(el,T({two:1,opts:[{t:'esse',ok:1},{t:'mare'}],why:'<span class="lat">esse</span> heißt sein und ist ein Verb. <span class="lat">mare</span> heißt Meer und ist keins.'}),d)}]},
+];
+function runTest(el){
+  rules=[];drawNote(-1);
+  const queue=ITEMS.map(x=>({...x,n:0})),res={};let asked=0;
+  (function ask(){
+    if(!queue.length)return summary(el,res);
+    const it=queue.shift();asked++;el.innerHTML='';window.scrollTo(0,0);
+    el.append(h(`<p class="count">${it.n?'Noch einmal üben':'Ohne Pip · Frage '+Math.min(asked,ITEMS.length)+' von '+ITEMS.length}</p>`));
+    it.v[it.n%it.v.length](el,ok=>{if(res[it.g]===undefined)res[it.g]=ok;if(!ok){it.n++;queue.push(it);el.append(h('<p class="small" style="margin-top:10px">Das kommt gleich noch einmal dran, etwas anders gefragt.</p>'))}goBtn(el,ask)});
+  })();
+}
+function summary(el,res){
+  paint(steps.length);el.innerHTML=talk('happy','Ohne dich hätte ich lauter Unsinn aufgeschrieben!')+'<h1>Geschafft.</h1><p>Das hast du ohne Pip gezeigt:</p>';
+  const ul=h('<ul class="sum"></ul>');
+  Object.keys(GOALS).forEach(g=>{const ok=res[g];ul.append(h(`<li><span class="dot ${ok?'':'again'}">${ok?'✓':'↻'}</span><span><b>${GOALS[g][0]}</b><small>${ok?'auf Anhieb gewusst':'nach einer Erklärung gekonnt'} · ${GOALS[g][1]}</small></span></li>`))});
+  el.append(ul);rules=[{t:'Grundform (Infinitiv): sagt, was man tut. Nicht, wer.'},{t:'clāmā-re, sedē-re: Stamm + Endung -re.'},{t:'-re ist ein Hinweis, kein Beweis. Die Bedeutung entscheidet.'}];drawNote(-1);
+  goBtn(el,()=>{rules=[];drawNote(-1);show(0)},'Noch einmal von vorn');
+}
+
+/* ---------- Ablauf ---------- */
+function paint(i){dots.innerHTML='';for(let k=0;k<steps.length;k++)dots.append(h(`<i class="${k<i?'on':''}"></i>`))}
+function show(i){idx=i;paint(i);stage.innerHTML='';const el=h('<section class="screen" tabindex="-1"></section>');stage.append(el);steps[i](el);window.scrollTo(0,0)}
+function next(){if(idx<steps.length-1)show(idx+1)}
+show(0);
+</script>
+</body>
+</html>

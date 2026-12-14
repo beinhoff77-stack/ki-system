@@ -31,3 +31,7 @@ Vier risikogerechte Prüfstufen gemäß [AGENTS.md](AGENTS.md). Nacharbeit gezie
 ## Selbstoptimierung · 14.12.2026
 
 Punkt 7 bestätigt. Erfahrungen laufend nutzen, nach fünf größeren Paketen auswerten und bei Meilensteinen Alternativen prüfen. Details in AGENTS.md.
+
+## Schwerpunkt 14.12.2026
+
+Etappen und eigenständiges Vokabeltraining haben Vorrang. Abenteuer und Story sind zurückgestellt. Keine Freischaltung von Etappen an eine Geschichte binden. Wortfamilien, sinnvolle Grundwortbezüge und deutsche bzw. englische Merkhilfen als Vorschlag ausarbeiten. Bestehende Wichtigkeitsstufen sowie Buchzuordnung erhalten. Die konkrete Begrenzung des Vorauslernens bleibt offen.

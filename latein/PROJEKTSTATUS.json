@@ -1,6 +1,6 @@
 {
   "stand": "2026-12-14",
-  "werkstatt": 1850,
+  "werkstatt": 1855,
   "frist": "Buchzugang bis 2027-01-08",
   "aufgaben": [
     {
@@ -45,9 +45,15 @@
     },
     {
       "id": 8,
-      "status": "geplant",
-      "aufgabe": "Q5 Entscheiden, wie die reagierende Bühne in der Lernprobe erprobt wird. Die bisherige Probe testet Regelvermittlung.",
-      "beleg": "Werkstatt 1848"
+      "status": "zurückgestellt",
+      "aufgabe": "Abenteuer, Story und reagierende Bühne vorerst zurückgestellt. Q5 nach dem Etappen- und Vokabelpilot erneut bewerten. Bestehende Probe aufbewahren.",
+      "beleg": "Werkstatt 1848",
+      "ideenstatus": "zurückgestellt",
+      "nutzen": "Übersetzen in einer Geschichte anwenden",
+      "prioritaet": "später",
+      "aufwand": "4–8 h für eine technische Probe",
+      "empfehlung": "Nach dem Lernpilot neu bewerten",
+      "grund": "Vorgabe 14.12. – Vorrang für Etappen und Vokabeln."
     },
     {
       "id": 9,
@@ -126,6 +132,18 @@
       "aufwand": "Grob 15–30 Minuten für den ersten Test bei verfügbarem Projektzugriff",
       "empfehlung": "Vor einem Nachtlauf testen",
       "grund": "Projektliste war nicht abrufbar. Zugriff auf Werkstatt und GitHub sowie Helferstart im separaten Lauf ungeprüft."
+    },
+    {
+      "id": "Wortfamilien01",
+      "status": "in Arbeit",
+      "ideenstatus": "eingeplant",
+      "aufgabe": "1.272 Wörter gesichtet, 1272 neue Merkhilfen als Entwurf, 151 mögliche Wortbezüge. Fachprüfung und didaktische Auswahl offen. Zuerst 70 Wörter L1–3 und Verwechslungsgefahren prüfen.",
+      "prioritaet": "hoch",
+      "nutzen": "Bekannte Wörter nutzen, ohne spätere Inhalte vorauszusetzen.",
+      "aufwand": "14–25 h erste Gesamtschätzung, nach L1–3 neu bewerten",
+      "empfehlung": "Stufe V2 erhalten, Merkhilfe getrennt von Lösungen führen.",
+      "grund": "Auftrag 14.12.",
+      "beleg": "plan/wortfamilien/README.md"
     }
   ],
   "entscheidungen_offen": [

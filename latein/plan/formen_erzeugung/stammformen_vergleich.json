@@ -1,0 +1,3178 @@
+{
+ "gleich": 122,
+ "nur_laenge": [
+  [
+   "L-coercere",
+   [
+    [
+     "perf",
+     "coërcuī",
+     "coercuī"
+    ],
+    [
+     "ppp",
+     "coërcitum",
+     "coercitum"
+    ]
+   ]
+  ]
+ ],
+ "verschieden": [
+  [
+   "L-gaudere",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-cessare",
+   [
+    [
+     "ppp",
+     "cessātum",
+     "kein PPP"
+    ]
+   ],
+   "wahrscheinlich",
+   "wahrscheinlich"
+  ],
+  [
+   "L-timere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-poscere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-effugere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "wahrscheinlich",
+   "wahrscheinlich"
+  ],
+  [
+   "L-adesse",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-abesse",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-fugere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "wahrscheinlich",
+   "wahrscheinlich"
+  ],
+  [
+   "L-appropinquare",
+   [
+    [
+     "ppp",
+     "appropinquātum",
+     "kein PPP"
+    ]
+   ],
+   "wahrscheinlich",
+   "wahrscheinlich"
+  ],
+  [
+   "L-posse",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-resistere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-studere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-carere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-stare",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "wahrscheinlich",
+   "wahrscheinlich"
+  ],
+  [
+   "L-prodesse",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-iacere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-bibere",
+   [
+    [
+     "ppp",
+     "bibitum",
+     "kein PPP"
+    ]
+   ],
+   "wahrscheinlich",
+   "wahrscheinlich"
+  ],
+  [
+   "L-velle",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-nolle",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-malle",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-parcere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "wahrscheinlich",
+   "wahrscheinlich"
+  ],
+  [
+   "L-consistere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-instare",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-ruere",
+   [
+    [
+     "ppp",
+     "rutum",
+     "kein PPP"
+    ]
+   ],
+   "wahrscheinlich",
+   "unsicher"
+  ],
+  [
+   "L-valere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-ardere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "wahrscheinlich"
+  ],
+  [
+   "L-praeesse",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-discere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-occidere-2",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "wahrscheinlich"
+  ],
+  [
+   "L-metuere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-praestare",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "wahrscheinlich",
+   "wahrscheinlich"
+  ],
+  [
+   "L-solere",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-quiescere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "wahrscheinlich"
+  ],
+  [
+   "L-crescere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "wahrscheinlich"
+  ],
+  [
+   "L-volare",
+   [
+    [
+     "ppp",
+     "volātum",
+     "kein PPP"
+    ]
+   ],
+   "wahrscheinlich",
+   "wahrscheinlich"
+  ],
+  [
+   "L-cadere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "wahrscheinlich"
+  ],
+  [
+   "L-remanere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "wahrscheinlich"
+  ],
+  [
+   "L-interesse",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-manere",
+   [
+    [
+     "ppp",
+     "mānsum",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "wahrscheinlich"
+  ],
+  [
+   "L-accidere",
+   [
+    [
+     "praes",
+     "áccidit",
+     "accidō"
+    ],
+    [
+     "perf",
+     "áccidit",
+     "accidī"
+    ],
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "wahrscheinlich",
+   "wahrscheinlich"
+  ],
+  [
+   "L-restare",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-deesse",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-visere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "wahrscheinlich"
+  ],
+  [
+   "L-ambulare",
+   [
+    [
+     "ppp",
+     "ambulātum",
+     "kein PPP"
+    ]
+   ],
+   "wahrscheinlich",
+   "wahrscheinlich"
+  ],
+  [
+   "L-superesse",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-apparere",
+   [
+    [
+     "ppp",
+     "appāritum",
+     "kein PPP"
+    ]
+   ],
+   "wahrscheinlich",
+   "wahrscheinlich"
+  ],
+  [
+   "L-convalescere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-dolere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-vacare",
+   [
+    [
+     "ppp",
+     "vacātum",
+     "kein PPP"
+    ]
+   ],
+   "wahrscheinlich",
+   "wahrscheinlich"
+  ],
+  [
+   "L-vereri",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-intueri",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-polliceri",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-arbitrari",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-precari",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-versari",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-opinari",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-fateri",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-conari",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-mirari",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-loqui",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-reri",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-proficisci",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-queri",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-oriri",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "wahrscheinlich"
+  ],
+  [
+   "L-uti",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-consequi",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-venerari",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-minari",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-mori",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-confiteri",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-audere",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-confidere",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-reverti",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "wahrscheinlich"
+  ],
+  [
+   "L-videri",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-hortari",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-experiri",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-morari",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-arcere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "wahrscheinlich"
+  ],
+  [
+   "L-sequi",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-splendere",
+   [
+    [
+     "perf",
+     "splenduī",
+     "kein Perfekt"
+    ],
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "wahrscheinlich",
+   "sicher"
+  ],
+  [
+   "L-tueri",
+   [
+    [
+     "perf",
+     "tuitus sum",
+     "kein Perfekt"
+    ],
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "unsicher",
+   "unsicher"
+  ],
+  [
+   "L-pati",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-philosophari",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-fieri",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-irasci",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-sapere",
+   [
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "wahrscheinlich"
+  ],
+  [
+   "L-meminisse",
+   [
+    [
+     "praes",
+     "meminī",
+     "–"
+    ],
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-odisse",
+   [
+    [
+     "praes",
+     "ōdī",
+     "–"
+    ],
+    [
+     "ppp",
+     "",
+     "kein PPP"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-saevire",
+   [
+    [
+     "ppp",
+     "",
+     "saevītum"
+    ]
+   ],
+   "wahrscheinlich",
+   "unsicher"
+  ],
+  [
+   "L-adipisci",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-frui",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "unsicher"
+  ],
+  [
+   "L-insequi",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-nasci",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-contemplari",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-admirari",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ],
+  [
+   "L-alloqui",
+   [
+    [
+     "ppp",
+     "",
+     "–"
+    ]
+   ],
+   "sicher",
+   "sicher"
+  ]
+ ],
+ "fehlt": [],
+ "gpt": {
+  "L-properare": [
+   "L-properare",
+   "properō",
+   "properāre",
+   "properāvī",
+   "properātum",
+   "wahrscheinlich",
+   "Bei intransitivem Gebrauch kein persönliches Passiv."
+  ],
+  "L-laborare": [
+   "L-laborare",
+   "labōrō",
+   "labōrāre",
+   "labōrāvī",
+   "labōrātum",
+   "wahrscheinlich",
+   "labōrātum v. a. unpersönlich."
+  ],
+  "L-clamare": [
+   "L-clamare",
+   "clāmō",
+   "clāmāre",
+   "clāmāvī",
+   "clāmātum",
+   "sicher",
+   "Auch transitiv."
+  ],
+  "L-gaudere": [
+   "L-gaudere",
+   "gaudeō",
+   "gaudēre",
+   "gāvīsus sum",
+   "–",
+   "sicher",
+   "Semideponens."
+  ],
+  "L-debere": [
+   "L-debere",
+   "dēbeō",
+   "dēbēre",
+   "dēbuī",
+   "dēbitum",
+   "sicher",
+   ""
+  ],
+  "L-cenare": [
+   "L-cenare",
+   "cēnō",
+   "cēnāre",
+   "cēnāvī",
+   "cēnātum",
+   "wahrscheinlich",
+   "cēnātum auch unpersönlich."
+  ],
+  "L-imperare": [
+   "L-imperare",
+   "imperō",
+   "imperāre",
+   "imperāvī",
+   "imperātum",
+   "sicher",
+   "Persönlich nur mit Sachobjekt."
+  ],
+  "L-cessare": [
+   "L-cessare",
+   "cessō",
+   "cessāre",
+   "cessāvī",
+   "kein PPP",
+   "wahrscheinlich",
+   "Kein übliches persönliches PPP."
+  ],
+  "L-salutare": [
+   "L-salutare",
+   "salūtō",
+   "salūtāre",
+   "salūtāvī",
+   "salūtātum",
+   "sicher",
+   ""
+  ],
+  "L-dormire": [
+   "L-dormire",
+   "dormiō",
+   "dormīre",
+   "dormīvī",
+   "dormītum",
+   "wahrscheinlich",
+   "Nur unpersönlich, auch Supin. Kein persönliches PPP."
+  ],
+  "L-desperare": [
+   "L-desperare",
+   "dēspērō",
+   "dēspērāre",
+   "dēspērāvī",
+   "dēspērātum",
+   "sicher",
+   "PPP bei transitivem Gebrauch."
+  ],
+  "L-intrare": [
+   "L-intrare",
+   "intrō",
+   "intrāre",
+   "intrāvī",
+   "intrātum",
+   "sicher",
+   ""
+  ],
+  "L-tacere": [
+   "L-tacere",
+   "taceō",
+   "tacēre",
+   "tacuī",
+   "tacitum",
+   "sicher",
+   "tacitum bei verschweigen."
+  ],
+  "L-rogare": [
+   "L-rogare",
+   "rogō",
+   "rogāre",
+   "rogāvī",
+   "rogātum",
+   "sicher",
+   ""
+  ],
+  "L-laudare": [
+   "L-laudare",
+   "laudō",
+   "laudāre",
+   "laudāvī",
+   "laudātum",
+   "sicher",
+   ""
+  ],
+  "L-amare": [
+   "L-amare",
+   "amō",
+   "amāre",
+   "amāvī",
+   "amātum",
+   "sicher",
+   ""
+  ],
+  "L-curare": [
+   "L-curare",
+   "cūrō",
+   "cūrāre",
+   "cūrāvī",
+   "cūrātum",
+   "sicher",
+   ""
+  ],
+  "L-spectare": [
+   "L-spectare",
+   "spectō",
+   "spectāre",
+   "spectāvī",
+   "spectātum",
+   "sicher",
+   ""
+  ],
+  "L-narrare": [
+   "L-narrare",
+   "nārrō",
+   "nārrāre",
+   "nārrāvī",
+   "nārrātum",
+   "sicher",
+   ""
+  ],
+  "L-ignorare": [
+   "L-ignorare",
+   "īgnōrō",
+   "īgnōrāre",
+   "īgnōrāvī",
+   "īgnōrātum",
+   "sicher",
+   ""
+  ],
+  "L-habere": [
+   "L-habere",
+   "habeō",
+   "habēre",
+   "habuī",
+   "habitum",
+   "sicher",
+   ""
+  ],
+  "L-timere": [
+   "L-timere",
+   "timeō",
+   "timēre",
+   "timuī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-poscere": [
+   "L-poscere",
+   "pōscō",
+   "pōscere",
+   "popōscī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-effugere": [
+   "L-effugere",
+   "effugiō",
+   "effugere",
+   "effūgī",
+   "kein PPP",
+   "wahrscheinlich",
+   "PFA effugitūrus."
+  ],
+  "L-adesse": [
+   "L-adesse",
+   "adsum",
+   "adesse",
+   "affuī",
+   "kein PPP",
+   "sicher",
+   "PFA adfutūrus."
+  ],
+  "L-abesse": [
+   "L-abesse",
+   "absum",
+   "abesse",
+   "āfuī",
+   "kein PPP",
+   "sicher",
+   "PFA āfutūrus."
+  ],
+  "L-fugere": [
+   "L-fugere",
+   "fugiō",
+   "fugere",
+   "fūgī",
+   "kein PPP",
+   "wahrscheinlich",
+   "PFA fugitūrus. Supin ist kein persönliches PPP."
+  ],
+  "L-appropinquare": [
+   "L-appropinquare",
+   "appropinquō",
+   "appropinquāre",
+   "appropinquāvī",
+   "kein PPP",
+   "wahrscheinlich",
+   "Kein übliches persönliches PPP."
+  ],
+  "L-posse": [
+   "L-posse",
+   "possum",
+   "posse",
+   "potuī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-exspectare": [
+   "L-exspectare",
+   "exspectō",
+   "exspectāre",
+   "exspectāvī",
+   "exspectātum",
+   "sicher",
+   ""
+  ],
+  "L-resistere": [
+   "L-resistere",
+   "resistō",
+   "resistere",
+   "restitī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-explicare": [
+   "L-explicare",
+   "explicō",
+   "explicāre",
+   "explicāvī",
+   "explicātum",
+   "sicher",
+   "Regelmäßige Reihe für erklären."
+  ],
+  "L-studere": [
+   "L-studere",
+   "studeō",
+   "studēre",
+   "studuī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-servare": [
+   "L-servare",
+   "servō",
+   "servāre",
+   "servāvī",
+   "servātum",
+   "sicher",
+   ""
+  ],
+  "L-sollicitare": [
+   "L-sollicitare",
+   "sollicitō",
+   "sollicitāre",
+   "sollicitāvī",
+   "sollicitātum",
+   "sicher",
+   ""
+  ],
+  "L-exercere": [
+   "L-exercere",
+   "exerceō",
+   "exercēre",
+   "exercuī",
+   "exercitum",
+   "sicher",
+   ""
+  ],
+  "L-carere": [
+   "L-carere",
+   "careō",
+   "carēre",
+   "caruī",
+   "kein PPP",
+   "sicher",
+   "PFA caritūrus."
+  ],
+  "L-liberare": [
+   "L-liberare",
+   "līberō",
+   "līberāre",
+   "līberāvī",
+   "līberātum",
+   "sicher",
+   ""
+  ],
+  "L-recreare": [
+   "L-recreare",
+   "recreō",
+   "recreāre",
+   "recreāvī",
+   "recreātum",
+   "sicher",
+   ""
+  ],
+  "L-habitare": [
+   "L-habitare",
+   "habitō",
+   "habitāre",
+   "habitāvī",
+   "habitātum",
+   "sicher",
+   "habitātum bei bewohnen."
+  ],
+  "L-stare": [
+   "L-stare",
+   "stō",
+   "stāre",
+   "stetī",
+   "kein PPP",
+   "wahrscheinlich",
+   "Supin statum, PFA statūrus."
+  ],
+  "L-mutare": [
+   "L-mutare",
+   "mūtō",
+   "mūtāre",
+   "mūtāvī",
+   "mūtātum",
+   "sicher",
+   ""
+  ],
+  "L-prodesse": [
+   "L-prodesse",
+   "prōsum",
+   "prōdesse",
+   "prōfuī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-iacere": [
+   "L-iacere",
+   "iaceō",
+   "iacēre",
+   "iacuī",
+   "kein PPP",
+   "sicher",
+   "Liegen, nicht werfen."
+  ],
+  "L-bibere": [
+   "L-bibere",
+   "bibō",
+   "bibere",
+   "bibī",
+   "kein PPP",
+   "wahrscheinlich",
+   "pōtum gehört zu pōtāre. Kein reguläres Schul-PPP angesetzt."
+  ],
+  "L-parare": [
+   "L-parare",
+   "parō",
+   "parāre",
+   "parāvī",
+   "parātum",
+   "sicher",
+   ""
+  ],
+  "L-pugnare": [
+   "L-pugnare",
+   "pūgnō",
+   "pūgnāre",
+   "pūgnāvī",
+   "pūgnātum",
+   "sicher",
+   "Nur unpersönlich pūgnātum est."
+  ],
+  "L-scire": [
+   "L-scire",
+   "sciō",
+   "scīre",
+   "scīvī",
+   "scītum",
+   "sicher",
+   ""
+  ],
+  "L-pergere": [
+   "L-pergere",
+   "pergō",
+   "pergere",
+   "perrēxī",
+   "perrēctum",
+   "wahrscheinlich",
+   "Weg fortsetzen transitiv, bei weitergehen kein persönliches PPP."
+  ],
+  "L-placere": [
+   "L-placere",
+   "placeō",
+   "placēre",
+   "placuī",
+   "placitum",
+   "sicher",
+   "placitum est unpersönlich."
+  ],
+  "L-velle": [
+   "L-velle",
+   "volō",
+   "velle",
+   "voluī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-nolle": [
+   "L-nolle",
+   "nōlō",
+   "nōlle",
+   "nōluī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-malle": [
+   "L-malle",
+   "mālō",
+   "mālle",
+   "māluī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-parcere": [
+   "L-parcere",
+   "parcō",
+   "parcere",
+   "pepercī",
+   "kein PPP",
+   "wahrscheinlich",
+   "Dativergänzung. Allenfalls unpersönlich parsum est."
+  ],
+  "L-superare": [
+   "L-superare",
+   "superō",
+   "superāre",
+   "superāvī",
+   "superātum",
+   "sicher",
+   ""
+  ],
+  "L-consistere": [
+   "L-consistere",
+   "cōnsistō",
+   "cōnsistere",
+   "cōnstitī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-terrere": [
+   "L-terrere",
+   "terreō",
+   "terrēre",
+   "terruī",
+   "territum",
+   "sicher",
+   ""
+  ],
+  "L-nescire": [
+   "L-nescire",
+   "nesciō",
+   "nescīre",
+   "nescīvī",
+   "nescītum",
+   "sicher",
+   ""
+  ],
+  "L-vivere": [
+   "L-vivere",
+   "vīvō",
+   "vīvere",
+   "vīxī",
+   "vīctum",
+   "wahrscheinlich",
+   "vīctum est unpersönlich, PFA vīctūrus."
+  ],
+  "L-tenere": [
+   "L-tenere",
+   "teneō",
+   "tenēre",
+   "tenuī",
+   "tentum",
+   "sicher",
+   ""
+  ],
+  "L-servire": [
+   "L-servire",
+   "serviō",
+   "servīre",
+   "servīvī",
+   "servītum",
+   "wahrscheinlich",
+   "servītum est unpersönlich."
+  ],
+  "L-negare": [
+   "L-negare",
+   "negō",
+   "negāre",
+   "negāvī",
+   "negātum",
+   "sicher",
+   ""
+  ],
+  "L-putare": [
+   "L-putare",
+   "putō",
+   "putāre",
+   "putāvī",
+   "putātum",
+   "sicher",
+   ""
+  ],
+  "L-instare": [
+   "L-instare",
+   "īnstō",
+   "īnstāre",
+   "īnstitī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-necare": [
+   "L-necare",
+   "necō",
+   "necāre",
+   "necāvī",
+   "necātum",
+   "sicher",
+   ""
+  ],
+  "L-custodire": [
+   "L-custodire",
+   "custōdiō",
+   "custōdīre",
+   "custōdīvī",
+   "custōdītum",
+   "sicher",
+   ""
+  ],
+  "L-ruere": [
+   "L-ruere",
+   "ruō",
+   "ruere",
+   "ruī",
+   "kein PPP",
+   "wahrscheinlich",
+   "PFA ruitūrus. rutum nur bei anderer transitiver Verwendung."
+  ],
+  "L-valere": [
+   "L-valere",
+   "valeō",
+   "valēre",
+   "valuī",
+   "kein PPP",
+   "sicher",
+   "PFA valitūrus."
+  ],
+  "L-violare": [
+   "L-violare",
+   "violō",
+   "violāre",
+   "violāvī",
+   "violātum",
+   "sicher",
+   ""
+  ],
+  "L-prohibere": [
+   "L-prohibere",
+   "prohibeō",
+   "prohibēre",
+   "prohibuī",
+   "prohibitum",
+   "sicher",
+   ""
+  ],
+  "L-delectare": [
+   "L-delectare",
+   "dēlectō",
+   "dēlectāre",
+   "dēlectāvī",
+   "dēlectātum",
+   "sicher",
+   ""
+  ],
+  "L-praebere": [
+   "L-praebere",
+   "praebeō",
+   "praebēre",
+   "praebuī",
+   "praebitum",
+   "sicher",
+   ""
+  ],
+  "L-ardere": [
+   "L-ardere",
+   "ārdeō",
+   "ārdēre",
+   "ārsī",
+   "kein PPP",
+   "sicher",
+   "PFA ārsūrus."
+  ],
+  "L-errare": [
+   "L-errare",
+   "errō",
+   "errāre",
+   "errāvī",
+   "errātum",
+   "wahrscheinlich",
+   "errātum est unpersönlich."
+  ],
+  "L-iurare": [
+   "L-iurare",
+   "iūrō",
+   "iūrāre",
+   "iūrāvī",
+   "iūrātum",
+   "sicher",
+   ""
+  ],
+  "L-orare": [
+   "L-orare",
+   "ōrō",
+   "ōrāre",
+   "ōrāvī",
+   "ōrātum",
+   "sicher",
+   ""
+  ],
+  "L-indicare": [
+   "L-indicare",
+   "indicō",
+   "indicāre",
+   "indicāvī",
+   "indicātum",
+   "sicher",
+   ""
+  ],
+  "L-creare": [
+   "L-creare",
+   "creō",
+   "creāre",
+   "creāvī",
+   "creātum",
+   "sicher",
+   ""
+  ],
+  "L-sperare": [
+   "L-sperare",
+   "spērō",
+   "spērāre",
+   "spērāvī",
+   "spērātum",
+   "sicher",
+   ""
+  ],
+  "L-fallere": [
+   "L-fallere",
+   "fallō",
+   "fallere",
+   "fefellī",
+   "falsum",
+   "sicher",
+   ""
+  ],
+  "L-ignoscere": [
+   "L-ignoscere",
+   "īgnōscō",
+   "īgnōscere",
+   "īgnōvī",
+   "īgnōtum",
+   "sicher",
+   "Bei Personen im Dativ kein persönliches Passiv."
+  ],
+  "L-mandare": [
+   "L-mandare",
+   "mandō",
+   "mandāre",
+   "mandāvī",
+   "mandātum",
+   "sicher",
+   ""
+  ],
+  "L-nuntiare": [
+   "L-nuntiare",
+   "nūntiō",
+   "nūntiāre",
+   "nūntiāvī",
+   "nūntiātum",
+   "sicher",
+   ""
+  ],
+  "L-portare": [
+   "L-portare",
+   "portō",
+   "portāre",
+   "portāvī",
+   "portātum",
+   "sicher",
+   ""
+  ],
+  "L-excitare": [
+   "L-excitare",
+   "excitō",
+   "excitāre",
+   "excitāvī",
+   "excitātum",
+   "sicher",
+   ""
+  ],
+  "L-perterrere": [
+   "L-perterrere",
+   "perterreō",
+   "perterrēre",
+   "perterruī",
+   "perterritum",
+   "sicher",
+   ""
+  ],
+  "L-praeesse": [
+   "L-praeesse",
+   "praesum",
+   "praeesse",
+   "praefuī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-accusare": [
+   "L-accusare",
+   "accūsō",
+   "accūsāre",
+   "accūsāvī",
+   "accūsātum",
+   "sicher",
+   ""
+  ],
+  "L-aedificare": [
+   "L-aedificare",
+   "aedificō",
+   "aedificāre",
+   "aedificāvī",
+   "aedificātum",
+   "sicher",
+   ""
+  ],
+  "L-discere": [
+   "L-discere",
+   "discō",
+   "discere",
+   "didicī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-donare": [
+   "L-donare",
+   "dōnō",
+   "dōnāre",
+   "dōnāvī",
+   "dōnātum",
+   "sicher",
+   ""
+  ],
+  "L-spoliare": [
+   "L-spoliare",
+   "spoliō",
+   "spoliāre",
+   "spoliāvī",
+   "spoliātum",
+   "sicher",
+   ""
+  ],
+  "L-occidere-2": [
+   "L-occidere-2",
+   "óccidō",
+   "occidere",
+   "óccidī",
+   "kein PPP",
+   "sicher",
+   "Zugrunde gehen, PFA occāsūrus. Akzente übernommen."
+  ],
+  "L-perturbare": [
+   "L-perturbare",
+   "perturbō",
+   "perturbāre",
+   "perturbāvī",
+   "perturbātum",
+   "sicher",
+   ""
+  ],
+  "L-damnare": [
+   "L-damnare",
+   "damnō",
+   "damnāre",
+   "damnāvī",
+   "damnātum",
+   "sicher",
+   ""
+  ],
+  "L-temperare": [
+   "L-temperare",
+   "temperō",
+   "temperāre",
+   "temperāvī",
+   "temperātum",
+   "sicher",
+   ""
+  ],
+  "L-occupare": [
+   "L-occupare",
+   "occupō",
+   "occupāre",
+   "occupāvī",
+   "occupātum",
+   "sicher",
+   ""
+  ],
+  "L-obsecrare": [
+   "L-obsecrare",
+   "obsecrō",
+   "obsecrāre",
+   "obsecrāvī",
+   "obsecrātum",
+   "sicher",
+   ""
+  ],
+  "L-turbare": [
+   "L-turbare",
+   "turbō",
+   "turbāre",
+   "turbāvī",
+   "turbātum",
+   "sicher",
+   ""
+  ],
+  "L-ornare": [
+   "L-ornare",
+   "ōrnō",
+   "ōrnāre",
+   "ōrnāvī",
+   "ōrnātum",
+   "sicher",
+   ""
+  ],
+  "L-dubitare": [
+   "L-dubitare",
+   "dubitō",
+   "dubitāre",
+   "dubitāvī",
+   "dubitātum",
+   "sicher",
+   ""
+  ],
+  "L-vindicare": [
+   "L-vindicare",
+   "vindicō",
+   "vindicāre",
+   "vindicāvī",
+   "vindicātum",
+   "sicher",
+   ""
+  ],
+  "L-confirmare": [
+   "L-confirmare",
+   "cōnfīrmō",
+   "cōnfīrmāre",
+   "cōnfīrmāvī",
+   "cōnfīrmātum",
+   "sicher",
+   ""
+  ],
+  "L-metuere": [
+   "L-metuere",
+   "metuō",
+   "metuere",
+   "metuī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-praestare": [
+   "L-praestare",
+   "praestō",
+   "praestāre",
+   "praestitī",
+   "kein PPP",
+   "wahrscheinlich",
+   "Strich laut Bestand. Transitiv auch praestitum."
+  ],
+  "L-aestimare": [
+   "L-aestimare",
+   "aestimō",
+   "aestimāre",
+   "aestimāvī",
+   "aestimātum",
+   "sicher",
+   ""
+  ],
+  "L-solere": [
+   "L-solere",
+   "soleō",
+   "solēre",
+   "solitus sum",
+   "–",
+   "sicher",
+   "Semideponens."
+  ],
+  "L-cogitare": [
+   "L-cogitare",
+   "cōgitō",
+   "cōgitāre",
+   "cōgitāvī",
+   "cōgitātum",
+   "sicher",
+   ""
+  ],
+  "L-quiescere": [
+   "L-quiescere",
+   "quiēscō",
+   "quiēscere",
+   "quiēvī",
+   "kein PPP",
+   "sicher",
+   "quiētum auch adjektivisch."
+  ],
+  "L-crescere": [
+   "L-crescere",
+   "crēscō",
+   "crēscere",
+   "crēvī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-impedire": [
+   "L-impedire",
+   "impediō",
+   "impedīre",
+   "impedīvī",
+   "impedītum",
+   "sicher",
+   ""
+  ],
+  "L-desiderare": [
+   "L-desiderare",
+   "dēsīderō",
+   "dēsīderāre",
+   "dēsīderāvī",
+   "dēsīderātum",
+   "sicher",
+   ""
+  ],
+  "L-volare": [
+   "L-volare",
+   "volō",
+   "volāre",
+   "volāvī",
+   "kein PPP",
+   "wahrscheinlich",
+   "PFA volātūrus."
+  ],
+  "L-cadere": [
+   "L-cadere",
+   "cadō",
+   "cadere",
+   "cécidī",
+   "kein PPP",
+   "sicher",
+   "PFA cāsūrus."
+  ],
+  "L-cantare": [
+   "L-cantare",
+   "cantō",
+   "cantāre",
+   "cantāvī",
+   "cantātum",
+   "sicher",
+   ""
+  ],
+  "L-temptare": [
+   "L-temptare",
+   "temptō",
+   "temptāre",
+   "temptāvī",
+   "temptātum",
+   "sicher",
+   ""
+  ],
+  "L-remanere": [
+   "L-remanere",
+   "remaneō",
+   "remanēre",
+   "remānsī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-cernere": [
+   "L-cernere",
+   "cernō",
+   "cernere",
+   "crēvī",
+   "crētum",
+   "unsicher",
+   "Bestand zweifelhaft: Bedeutung prüfen. crēvī, crētum für scheiden, entscheiden. Bei sehen keine automatische Ergänzung gegen den Strich im Bestand."
+  ],
+  "L-privare": [
+   "L-privare",
+   "prīvō",
+   "prīvāre",
+   "prīvāvī",
+   "prīvātum",
+   "sicher",
+   ""
+  ],
+  "L-navigare": [
+   "L-navigare",
+   "nāvigō",
+   "nāvigāre",
+   "nāvigāvī",
+   "nāvigātum",
+   "sicher",
+   "nāvigātum auch transitiv bei ein Meer befahren."
+  ],
+  "L-interesse": [
+   "L-interesse",
+   "intersum",
+   "interesse",
+   "interfuī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-appellare": [
+   "L-appellare",
+   "appellō",
+   "appellāre",
+   "appellāvī",
+   "appellātum",
+   "sicher",
+   ""
+  ],
+  "L-manere": [
+   "L-manere",
+   "maneō",
+   "manēre",
+   "mānsī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-vitare": [
+   "L-vitare",
+   "vītō",
+   "vītāre",
+   "vītāvī",
+   "vītātum",
+   "sicher",
+   ""
+  ],
+  "L-oppugnare": [
+   "L-oppugnare",
+   "oppūgnō",
+   "oppūgnāre",
+   "oppūgnāvī",
+   "oppūgnātum",
+   "sicher",
+   ""
+  ],
+  "L-praedicare": [
+   "L-praedicare",
+   "praedicō",
+   "praedicāre",
+   "praedicāvī",
+   "praedicātum",
+   "sicher",
+   ""
+  ],
+  "L-interrogare": [
+   "L-interrogare",
+   "interrogō",
+   "interrogāre",
+   "interrogāvī",
+   "interrogātum",
+   "sicher",
+   ""
+  ],
+  "L-accidere": [
+   "L-accidere",
+   "accidō",
+   "accidere",
+   "accidī",
+   "kein PPP",
+   "wahrscheinlich",
+   "Bestand gibt zweimal 3. Sg. áccidit. Formal auf 1. Sg. umgesetzt. Für geschehen nur 3. Person üben."
+  ],
+  "L-restare": [
+   "L-restare",
+   "restō",
+   "restāre",
+   "restitī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-demonstrare": [
+   "L-demonstrare",
+   "dēmōnstrō",
+   "dēmōnstrāre",
+   "dēmōnstrāvī",
+   "dēmōnstrātum",
+   "sicher",
+   ""
+  ],
+  "L-memorare": [
+   "L-memorare",
+   "memorō",
+   "memorāre",
+   "memorāvī",
+   "memorātum",
+   "sicher",
+   ""
+  ],
+  "L-deesse": [
+   "L-deesse",
+   "dēsum",
+   "dēesse",
+   "dēfuī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-probare": [
+   "L-probare",
+   "probō",
+   "probāre",
+   "probāvī",
+   "probātum",
+   "sicher",
+   ""
+  ],
+  "L-visere": [
+   "L-visere",
+   "vīsō",
+   "vīsere",
+   "vīsī",
+   "kein PPP",
+   "sicher",
+   "Strich im Bestand beibehalten."
+  ],
+  "L-nominare": [
+   "L-nominare",
+   "nōminō",
+   "nōmināre",
+   "nōmināvī",
+   "nōminātum",
+   "sicher",
+   ""
+  ],
+  "L-iudicare": [
+   "L-iudicare",
+   "iūdicō",
+   "iūdicāre",
+   "iūdicāvī",
+   "iūdicātum",
+   "sicher",
+   ""
+  ],
+  "L-coercere": [
+   "L-coercere",
+   "coerceō",
+   "coërcēre",
+   "coercuī",
+   "coercitum",
+   "sicher",
+   "Trema wie vorgegeben nur im Infinitiv."
+  ],
+  "L-punire": [
+   "L-punire",
+   "pūniō",
+   "pūnīre",
+   "pūnīvī",
+   "pūnītum",
+   "sicher",
+   ""
+  ],
+  "L-disputare": [
+   "L-disputare",
+   "disputō",
+   "disputāre",
+   "disputāvī",
+   "disputātum",
+   "sicher",
+   "disputātum auch unpersönlich."
+  ],
+  "L-ambulare": [
+   "L-ambulare",
+   "ambulō",
+   "ambulāre",
+   "ambulāvī",
+   "kein PPP",
+   "wahrscheinlich",
+   "Kein übliches persönliches PPP."
+  ],
+  "L-convocare": [
+   "L-convocare",
+   "convocō",
+   "convocāre",
+   "convocāvī",
+   "convocātum",
+   "sicher",
+   ""
+  ],
+  "L-finire": [
+   "L-finire",
+   "fīniō",
+   "fīnīre",
+   "fīnīvī",
+   "fīnītum",
+   "sicher",
+   ""
+  ],
+  "L-incitare": [
+   "L-incitare",
+   "incitō",
+   "incitāre",
+   "incitāvī",
+   "incitātum",
+   "sicher",
+   ""
+  ],
+  "L-vastare": [
+   "L-vastare",
+   "vāstō",
+   "vāstāre",
+   "vāstāvī",
+   "vāstātum",
+   "sicher",
+   ""
+  ],
+  "L-superesse": [
+   "L-superesse",
+   "supersum",
+   "superesse",
+   "superfuī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-optare": [
+   "L-optare",
+   "optō",
+   "optāre",
+   "optāvī",
+   "optātum",
+   "sicher",
+   ""
+  ],
+  "L-existimare": [
+   "L-existimare",
+   "exīstimō",
+   "exīstimāre",
+   "exīstimāvī",
+   "exīstimātum",
+   "sicher",
+   ""
+  ],
+  "L-apparere": [
+   "L-apparere",
+   "appāreō",
+   "appārēre",
+   "appāruī",
+   "kein PPP",
+   "wahrscheinlich",
+   "Erscheinen, kein persönliches PPP."
+  ],
+  "L-convalescere": [
+   "L-convalescere",
+   "convalēscō",
+   "convalēscere",
+   "convaluī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-sanare": [
+   "L-sanare",
+   "sānō",
+   "sānāre",
+   "sānāvī",
+   "sānātum",
+   "sicher",
+   ""
+  ],
+  "L-dolere": [
+   "L-dolere",
+   "doleō",
+   "dolēre",
+   "doluī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-festinare": [
+   "L-festinare",
+   "festīnō",
+   "festīnāre",
+   "festīnāvī",
+   "festīnātum",
+   "wahrscheinlich",
+   "festīnātum bei transitivem Gebrauch."
+  ],
+  "L-vacare": [
+   "L-vacare",
+   "vacō",
+   "vacāre",
+   "vacāvī",
+   "kein PPP",
+   "wahrscheinlich",
+   "PFA vacātūrus."
+  ],
+  "L-deterrere": [
+   "L-deterrere",
+   "dēterreō",
+   "dēterrēre",
+   "dēterruī",
+   "dēterritum",
+   "sicher",
+   ""
+  ],
+  "L-collocare": [
+   "L-collocare",
+   "collocō",
+   "collocāre",
+   "collocāvī",
+   "collocātum",
+   "sicher",
+   ""
+  ],
+  "L-destinare": [
+   "L-destinare",
+   "dēstinō",
+   "dēstināre",
+   "dēstināvī",
+   "dēstinātum",
+   "sicher",
+   ""
+  ],
+  "L-conservare": [
+   "L-conservare",
+   "cōnservō",
+   "cōnservāre",
+   "cōnservāvī",
+   "cōnservātum",
+   "sicher",
+   ""
+  ],
+  "L-conciliare": [
+   "L-conciliare",
+   "conciliō",
+   "conciliāre",
+   "conciliāvī",
+   "conciliātum",
+   "sicher",
+   ""
+  ],
+  "L-vereri": [
+   "L-vereri",
+   "vereor",
+   "verērī",
+   "veritus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-intueri": [
+   "L-intueri",
+   "intueor",
+   "intuērī",
+   "intuitus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-polliceri": [
+   "L-polliceri",
+   "polliceor",
+   "pollicērī",
+   "pollicitus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-arbitrari": [
+   "L-arbitrari",
+   "arbitror",
+   "arbitrārī",
+   "arbitrātus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-precari": [
+   "L-precari",
+   "precor",
+   "precārī",
+   "precātus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-versari": [
+   "L-versari",
+   "versor",
+   "versārī",
+   "versātus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-opinari": [
+   "L-opinari",
+   "opīnor",
+   "opīnārī",
+   "opīnātus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-fateri": [
+   "L-fateri",
+   "fateor",
+   "fatērī",
+   "fassus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-recusare": [
+   "L-recusare",
+   "recūsō",
+   "recūsāre",
+   "recūsāvī",
+   "recūsātum",
+   "sicher",
+   ""
+  ],
+  "L-conari": [
+   "L-conari",
+   "cōnor",
+   "cōnārī",
+   "cōnātus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-mirari": [
+   "L-mirari",
+   "mīror",
+   "mīrārī",
+   "mīrātus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-expugnare": [
+   "L-expugnare",
+   "expūgnō",
+   "expūgnāre",
+   "expūgnāvī",
+   "expūgnātum",
+   "sicher",
+   ""
+  ],
+  "L-loqui": [
+   "L-loqui",
+   "loquor",
+   "loquī",
+   "locūtus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-reri": [
+   "L-reri",
+   "reor",
+   "rērī",
+   "ratus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-proficisci": [
+   "L-proficisci",
+   "proficīscor",
+   "proficīscī",
+   "profectus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-queri": [
+   "L-queri",
+   "queror",
+   "querī",
+   "questus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-oriri": [
+   "L-oriri",
+   "orior",
+   "orīrī",
+   "ortus sum",
+   "–",
+   "sicher",
+   "PFA oritūrus."
+  ],
+  "L-uti": [
+   "L-uti",
+   "ūtor",
+   "ūtī",
+   "ūsus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-consequi": [
+   "L-consequi",
+   "cōnsequor",
+   "cōnsequī",
+   "cōnsecūtus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-postulare": [
+   "L-postulare",
+   "pōstulō",
+   "pōstulāre",
+   "pōstulāvī",
+   "pōstulātum",
+   "sicher",
+   ""
+  ],
+  "L-venerari": [
+   "L-venerari",
+   "veneror",
+   "venerārī",
+   "venerātus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-minari": [
+   "L-minari",
+   "minor",
+   "minārī",
+   "minātus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-mori": [
+   "L-mori",
+   "morior",
+   "morī",
+   "mortuus sum",
+   "–",
+   "sicher",
+   "PFA moritūrus."
+  ],
+  "L-confiteri": [
+   "L-confiteri",
+   "cōnfiteor",
+   "cōnfitērī",
+   "cōnfessus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-impetrare": [
+   "L-impetrare",
+   "impetrō",
+   "impetrāre",
+   "impetrāvī",
+   "impetrātum",
+   "sicher",
+   ""
+  ],
+  "L-audere": [
+   "L-audere",
+   "audeō",
+   "audēre",
+   "ausus sum",
+   "–",
+   "sicher",
+   "Semideponens."
+  ],
+  "L-confidere": [
+   "L-confidere",
+   "cōnfīdō",
+   "cōnfīdere",
+   "cōnfīsus sum",
+   "–",
+   "sicher",
+   "Semideponens."
+  ],
+  "L-reverti": [
+   "L-reverti",
+   "revertor",
+   "revertī",
+   "revertī",
+   "–",
+   "sicher",
+   "Klassisch aktives Perfekt revertī, kein sum ergänzen."
+  ],
+  "L-videri": [
+   "L-videri",
+   "videor",
+   "vidērī",
+   "vīsus sum",
+   "–",
+   "sicher",
+   "Passiv von vidēre in der Bedeutung scheinen. Kein separates PPP angesetzt."
+  ],
+  "L-supplicare": [
+   "L-supplicare",
+   "supplicō",
+   "supplicāre",
+   "supplicāvī",
+   "supplicātum",
+   "wahrscheinlich",
+   "supplicātum est unpersönlich."
+  ],
+  "L-hortari": [
+   "L-hortari",
+   "hortor",
+   "hortārī",
+   "hortātus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-experiri": [
+   "L-experiri",
+   "experior",
+   "experīrī",
+   "expertus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-morari": [
+   "L-morari",
+   "moror",
+   "morārī",
+   "morātus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-captare": [
+   "L-captare",
+   "captō",
+   "captāre",
+   "captāvī",
+   "captātum",
+   "sicher",
+   ""
+  ],
+  "L-arcere": [
+   "L-arcere",
+   "arceō",
+   "arcēre",
+   "arcuī",
+   "kein PPP",
+   "sicher",
+   ""
+  ],
+  "L-sequi": [
+   "L-sequi",
+   "sequor",
+   "sequī",
+   "secūtus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-merere": [
+   "L-merere",
+   "mereō",
+   "merēre",
+   "meruī",
+   "meritum",
+   "sicher",
+   "Aktives merēre."
+  ],
+  "L-deliberare": [
+   "L-deliberare",
+   "dēlīberō",
+   "dēlīberāre",
+   "dēlīberāvī",
+   "dēlīberātum",
+   "sicher",
+   ""
+  ],
+  "L-splendere": [
+   "L-splendere",
+   "splendeō",
+   "splendēre",
+   "kein Perfekt",
+   "kein PPP",
+   "wahrscheinlich",
+   "splenduī spät, kein klassisches Schulperfekt."
+  ],
+  "L-tueri": [
+   "L-tueri",
+   "tueor",
+   "tuērī",
+   "kein Perfekt",
+   "–",
+   "unsicher",
+   "Strich im Bestand. tuitus sum selten, nicht als Pflichtform."
+  ],
+  "L-pati": [
+   "L-pati",
+   "patior",
+   "patī",
+   "passus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-philosophari": [
+   "L-philosophari",
+   "philosophor",
+   "philosophārī",
+   "philosophātus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-fieri": [
+   "L-fieri",
+   "fīō",
+   "fierī",
+   "factus sum",
+   "kein PPP",
+   "sicher",
+   "Bei werden kein eigenes PPP. factum als PPP zu facere."
+  ],
+  "L-irasci": [
+   "L-irasci",
+   "īrāscor",
+   "īrāscī",
+   "īrātus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-sapere": [
+   "L-sapere",
+   "sapiō",
+   "sapere",
+   "sapīvī",
+   "kein PPP",
+   "sicher",
+   "sapīvī nach Bestand."
+  ],
+  "L-meminisse": [
+   "L-meminisse",
+   "–",
+   "meminisse",
+   "meminī",
+   "kein PPP",
+   "sicher",
+   "Perfekt mit Präsensbedeutung. meminī formal Perfekt, keine Präsensform."
+  ],
+  "L-odisse": [
+   "L-odisse",
+   "–",
+   "ōdisse",
+   "ōdī",
+   "kein PPP",
+   "sicher",
+   "Perfekt mit Präsensbedeutung. ōdī formal Perfekt, keine Präsensform. PFA ōsūrus."
+  ],
+  "L-recitare": [
+   "L-recitare",
+   "recitō",
+   "recitāre",
+   "recitāvī",
+   "recitātum",
+   "sicher",
+   ""
+  ],
+  "L-vexare": [
+   "L-vexare",
+   "vexō",
+   "vexāre",
+   "vexāvī",
+   "vexātum",
+   "sicher",
+   ""
+  ],
+  "L-saevire": [
+   "L-saevire",
+   "saeviō",
+   "saevīre",
+   "saevīvī",
+   "saevītum",
+   "wahrscheinlich",
+   "saevītum est nur unpersönlich."
+  ],
+  "L-iactare": [
+   "L-iactare",
+   "iactō",
+   "iactāre",
+   "iactāvī",
+   "iactātum",
+   "sicher",
+   ""
+  ],
+  "L-gubernare": [
+   "L-gubernare",
+   "gubernō",
+   "gubernāre",
+   "gubernāvī",
+   "gubernātum",
+   "sicher",
+   ""
+  ],
+  "L-formare": [
+   "L-formare",
+   "fōrmō",
+   "fōrmāre",
+   "fōrmāvī",
+   "fōrmātum",
+   "sicher",
+   ""
+  ],
+  "L-adipisci": [
+   "L-adipisci",
+   "adipīscor",
+   "adipīscī",
+   "adeptus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-frui": [
+   "L-frui",
+   "fruor",
+   "fruī",
+   "frūctus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-insequi": [
+   "L-insequi",
+   "īnsequor",
+   "īnsequī",
+   "īnsecūtus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-monstrare": [
+   "L-monstrare",
+   "mōnstrō",
+   "mōnstrāre",
+   "mōnstrāvī",
+   "mōnstrātum",
+   "sicher",
+   ""
+  ],
+  "L-nasci": [
+   "L-nasci",
+   "nāscor",
+   "nāscī",
+   "nātus sum",
+   "–",
+   "sicher",
+   "PFA nāscitūrus."
+  ],
+  "L-contemplari": [
+   "L-contemplari",
+   "contemplor",
+   "contemplārī",
+   "contemplātus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-admirari": [
+   "L-admirari",
+   "admīror",
+   "admīrārī",
+   "admīrātus sum",
+   "–",
+   "sicher",
+   ""
+  ],
+  "L-alloqui": [
+   "L-alloqui",
+   "alloquor",
+   "alloquī",
+   "allocūtus sum",
+   "–",
+   "sicher",
+   ""
+  ]
+ }
+}

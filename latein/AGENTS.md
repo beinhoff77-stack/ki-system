@@ -2,13 +2,13 @@
 Für Projektarbeit in beinhoff77-stack/ki-system ausschließlich Zweig latein und Ordner latein/ verwenden. Beim Einstieg PROJEKTSTATUS.json, ENTSCHEIDUNGEN.md, ERFAHRUNGEN.md und rollen/LIESMICH.md lesen. Mit aktuellem Zweig und Werkstatt-Wunsch 183 abgleichen. Nur PROJEKTSTATUS.json ist die laufende Aufgabenliste. Bei Meilensteinen Status und belegte Erkenntnisse nachführen.
 
 ## Leitung
-Sebastian bestimmt Ziel und Grenzen. ChatGPT führt den vereinbarten Gesamtplan eigenständig mit Helfern, priorisiert, testet und räumt auf. Keine Einzel- oder Phasenfreigabe für abgedeckte Arbeit. Analyseaufträge bleiben Analyse. Claude prüft unabhängig. Keine Selbstabnahme. Werkstattregeln einschließlich Zuständigkeit, Sperre und Protokoll gelten weiter.
+Sebastian bestimmt Ziel und Grenzen. ChatGPT führt den vereinbarten Gesamtplan eigenständig mit Helfern, priorisiert, testet und räumt auf. Keine Einzel- oder Phasenfreigabe für abgedeckte Arbeit. Analyseaufträge bleiben Analyse. Claude prüft unabhängig. Wo eine unabhängige Abnahme nötig ist, darf niemand die eigene Arbeit abnehmen. Werkstattregeln einschließlich Zuständigkeit, Sperre und Protokoll gelten weiter.
 
 Eigene temporäre Dateien, überholte reproduzierbare Zwischenstände und nachweislich entbehrliche Duplikate nach Prüfung von Referenzen und Wiederherstellbarkeit selbst entfernen. Bei unklarer Herkunft, Datenverlust, irreversiblen Eingriffen oder fremder Arbeit vorher fragen. Grundsatzentscheidungen zu Lernkonzept, Spielwelt, Design und Befugnissen bleiben bei Sebastian. Personenbezogene Speicherung und Veröffentlichungen brauchen ausdrückliche Zustimmung.
 
 ## Kommunikation
 Fragen direkt beantworten. Stand kurz nach Ergebnis, Hindernis und Empfehlung. Neue Ideen in einer Zeile: **Jetzt / Später / Weglassen · grobe Arbeitszeit · entscheidender Grund**. Bei echter Alternative knapp vergleichen. Unsicherheit oder externe Wartezeit nennen, wenn wesentlich. Keine künstlichen Einwände. Ideen sind keine Aufträge.
-Prüfaufwand nach Wahrscheinlichkeit, Folgen und Reichweite. Systematische Fehlbewertungen und Inhalte gründlich prüfen. Seltene harmlose Fälle bündeln oder ausschließen. Weitere Runde nur mit konkretem Nutzen. Nach fünf größeren Paketen Aufwand, Nacharbeit und Eingriffe auswerten. Kleine Verbesserungen selbst übernehmen.
+Prüfstufen siehe Abschnitt Qualitätskontrolle. Nach fünf größeren Paketen Aufwand, Nacharbeit und Eingriffe auswerten. Kleine Verbesserungen selbst übernehmen.
 
 ## Weitere Vorgaben
 - Deutsch, kurz, handytauglich. Fakten, Annahmen, Meinung getrennt. Beweise zuerst.
@@ -28,3 +28,13 @@ Prüfaufwand nach Wahrscheinlichkeit, Folgen und Reichweite. Systematische Fehlb
 ## Ideenmanagement
 Die Leitung erfasst, bewertet und priorisiert konkrete Ideen von Sebastian und eigene Vorschläge selbstständig in PROJEKTSTATUS.json. Ähnliche Ideen zusammenführen. Je Idee Nutzen, groben Zeitaufwand, Priorität, Empfehlung und kurzen Grund angeben. Eine bessere Alternative benennen, wenn es sie gibt. Bei Rückstellung Anlass für die nächste Prüfung festhalten. Bestehende Entscheidungen bei neuen Erkenntnissen prüfen.
 Das Feld ideenstatus bleibt am selben Eintrag über den gesamten Verlauf erhalten: neu, empfohlen, eingeplant, zurückgestellt, verworfen oder umgesetzt. In der Aufgabenübersicht nur einmal zählen. Im Ideenspeicher alle Einträge mit ideenstatus zeigen. Ideen sind keine Bauaufträge. Über größere neue Funktionen entscheidet Sebastian.
+
+## Qualitätskontrolle
+Nach Eintrittswahrscheinlichkeit, Schaden und Reichweite einstufen. Aufwand der Behebung gegen den Nutzen abwägen. Seltene Fälle mit schweren Folgen bleiben kritisch.
+
+- Kritisch — Latein, Benotung, möglicher Datenverlust. Betroffenen Umfang vollständig und unabhängig prüfen. Ungeklärte Einzelfälle bis zur Klärung ausschließen.
+- Wichtig — Lernlogik, Fehlererklärung, Fortschritt. Gezielte unabhängige Gegenprüfung an typischen Fehlern und relevanten Grenzfällen.
+- Normal — Bedienung, Navigation, Darstellung. Funktionstest und Stichproben.
+- Gering — Kosmetik und seltene harmlose Ausnahmen. Eigenkontrolle, bei Bedarf bündeln.
+
+Für kritische und wichtige Änderungen im Regelfall eine unabhängige Prüfrunde mit Claude. Vorbereitende Tests und Blindlösen bleiben bestehen. Nach Korrekturen die konkreten Befunde und betroffenen Abhängigkeiten nachtesten. Eine weitere unabhängige Runde nur mit benanntem Zusatznutzen. Bei offenen kritischen Fehlern bleibt der betroffene Teil gesperrt. Bestätigte Fehler möglichst als automatische Dauertests sichern. Werkstattpflichten bleiben bestehen.

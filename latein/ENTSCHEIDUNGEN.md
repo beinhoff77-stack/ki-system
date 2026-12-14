@@ -23,3 +23,7 @@ Stand und Ideen zunächst direkt im Chat. Zurückgestellte Ideen bleiben sichtba
 ## Ideenmanagement · 14.12.2026
 
 Die Projektleitung führt und priorisiert den Ideenspeicher eigenständig. Größere neue Funktionen brauchen Sebastians Entscheidung. Verfahren in [AGENTS.md](AGENTS.md).
+
+## Qualitätskontrolle · 14.12.2026
+
+Vier risikogerechte Prüfstufen gemäß [AGENTS.md](AGENTS.md). Nacharbeit gezielt prüfen, weitere Runden nur bei konkretem Zusatznutzen. So bleiben kritische Inhalte abgesichert und seltene harmlose Fälle halten den Bau nicht auf.

@@ -61,7 +61,12 @@ Repo `beinhoff77-stack/ki-system`, Zweig `latein`, Ordner `latein/`. Nie auf `ma
 
 ## 6. Offene Punkte (einzige Liste)
 
-Übernahme bestätigt am 14.12. in Werkstatt 1842. Nachtrag 1841 berücksichtigt. §11 dokumentiert den ursprünglichen Auftrag. Arbeitsstand seit e10ae25:
+Übernahme bestätigt am 14.12. in Werkstatt 1842. Nachtrag 1841 berücksichtigt. §11 dokumentiert den ursprünglichen Auftrag. Aktuell nach 1845 · 14.12.2026 · [Prüfbericht](plan/pilot03/Stand.md)
+- 8/9 · [Zweitagesprobe](plan/pilot03/Probe03.html) ersetzt Pilot 02. P1–P7 bearbeitet. Unabhängige Prüfung der neuen Karten und Kinderlauf offen. Kein Versand oder Speichern von Antworten.
+- 3/4 · F10-Vorschlag stamm03.json und Formenfilter formen03.py getrennt vom Bestand. Außenabgleich durchgeführt, keine generelle Freigabe zur Benotung. Punkt 14b Teil Formen erprobt, Wiederholungsplaner offen.
+- 1/2 · Buchnachprüfung und spätere Übernahme getrennt beibehalten.
+
+Vorstand bis 100a95b (historisch):
 
 - 3 · [F10-Vorschlag](bestand/feinarbeit12_vorschlaege/stamm.json) für alle 219 Verben. Import und Verwendung gesperrt bis Gegenprüfung und kontrolliertem Bau.
 - 4 · [Erstprüfung](plan/formen_erzeugung/formen.md) über 1.772 weitere Formen. Drei Konflikte und fehlendes loca zur unabhängigen Prüfung. Keine Änderung des Generators.

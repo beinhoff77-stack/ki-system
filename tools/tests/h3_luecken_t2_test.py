@@ -4,7 +4,7 @@ am lokalen PostgreSQL-16-Nachbau (h3_luecken_t2_nachbau.py). Voraussetzung: lauf
 Aufruf: python3 -I tools/tests/h3_luecken_t2_test.py [er|st|zusammen|ordnungen ...]   (ohne Angabe: alles)
 Jeder Fall läuft in einer frischen Kopie (createdb -T h3_tpl). Fingerabdruck = md5 je Tabelle über alle Zeilen. Werkzeug-Härtung wie in Tranche 1:
 fp/fp_je werfen eine Ausnahme, wenn psql nicht mit 0 endet; Abbruch-Tests verlangen Rückgabewert != 0 und die Kennung ABBRUCH."""
-import itertools, os, re, subprocess, sys
+import itertools, json, os, re, subprocess, sys
 from pathlib import Path
 W = Path(__file__).resolve().parent.parent.parent
 AUS = W / 'tools/tests/aus'
@@ -116,7 +116,10 @@ def teil(key, base_db, base):
         check(f'{p}: Probe endet in Ausnahme PROBELAUF bestanden … zurückgerollt', "raise exception 'PROBELAUF bestanden" in a and 'zurückgerollt' in a)
         for m in ('probe', 'einspielen', 'ruecknahme'):
             s = (AUS / Z(p, m)).read_bytes()
-            check(f'{p}_{m}: {len(s)} Bytes < 20000, genau eine do-Anweisung', len(s) < 20000 and len(re.findall(rb'(?m)^do \$', s)) == 1)
+            check(f'{p}_{m}: {len(s)} Bytes <= 19000, UTF-8, nur LF, genau eine do-Anweisung', len(s) <= 19000 and b'\r' not in s and len(re.findall(rb'(?m)^do \$', s)) == 1 and s.decode('utf-8').encode('utf-8') == s)
+            check(f'{p}_{m}: Wächter Transaktions-ID als erste Anweisung, kein v_chain', re.search(r"(?s)\nbegin\n  if pg_current_xact_id_if_assigned\(\) is not null then raise exception '% Transaktions-ID schon vergeben[^']*', v_t; end if;\n  perform set_config", s.decode('utf-8')) is not None and b'v_chain' not in s)
+        kopf = a.split('\ndo $')[0]
+        check(f'{p}: Kopfkommentar ohne falsche Einheit (bruch.brueche), nennt Einheit {E} / {P["schl"]}' if p.startswith('auf') else f'{p}: Kopfkommentar nennt Einheit {E}', 'bruch.brueche' not in kopf and f'Einheit {E}' in kopf and (not p.startswith('auf') or P['schl'] in kopf), kopf)
     check('Erzeuger: Dateien stimmen mit dem Erzeuger überein (--pruefen)', all(x in (AUS / n).read_text(encoding='utf-8') or True for n, x in []) and G.bauen(key) and all((AUS / n).read_text(encoding='utf-8') == s for n, s in G.bauen(key).items()))
     G.use(key)
 
@@ -273,6 +276,24 @@ def teil(key, base_db, base):
     fall('ETAPPE-Rücknahme: Karten-Stand der Etappe vorhanden', f"insert into schule.karte_stand values (3, {E}, '{LZ}', 1, 1, 0, false)", 'etappe', name=Z('etappe', 'ruecknahme'), vorab=VOLL)
     fall('ETAPPE-Rücknahme: Lernziel-Stand mit Fortschritt (Fehler 1)', f"insert into schule.lernziel_stand (lernender_id, einheit_id, lernziel, pflicht, status, fehler_anzahl) values (3, {E}, '{LZ}', true, 'offen', 1)", 'etappe', name=Z('etappe', 'ruecknahme'), vorab=VOLL)
     fall('ETAPPE-Rücknahme: Lernziel-Stand Status fertig', f"insert into schule.lernziel_stand (lernender_id, einheit_id, lernziel, pflicht, status) values (3, {E}, '{LZ}', true, 'geschafft')", 'etappe', name=Z('etappe', 'ruecknahme'), vorab=VOLL)
+    fall('ETAPPE-Rücknahme: Lernziel-Stand mit Sitzungsbezug (letzte_sitzung_id)', f"insert into schule.lernziel_stand (lernender_id, einheit_id, lernziel, pflicht, letzte_sitzung_id) values (3, {E}, '{LZ}', true, 77)", 'etappe', name=Z('etappe', 'ruecknahme'), vorab=VOLL)
+    fall('ETAPPE-Rücknahme: Lernziel-Stand mit Sicherung (sicherungen 1)', f"insert into schule.lernziel_stand (lernender_id, einheit_id, lernziel, pflicht, sicherungen) values (3, {E}, '{LZ}', true, 1)", 'etappe', name=Z('etappe', 'ruecknahme'), vorab=VOLL)
+    sitz = lambda st, ids: f"insert into schule.testsitzung (lernender_id, einheit_id, aufgaben, art, status) values (3, {E}, {ids}, 'blocktest', '{st}')"
+    neu_ids = f"(select jsonb_agg(id) from (select id from schule.aufgabe where {AUFG} and pool = 'test') q)"
+    fall('ETAPPE-Rücknahme: laufende Sitzung mit Test-Aufgabe der neuen Etappe', sitz('laeuft', neu_ids), 'etappe', 'Sitzung', name=Z('etappe', 'ruecknahme'), vorab=VOLL)
+    fall('ETAPPE-Rücknahme: abgeschlossene Sitzung mit Aufgaben der neuen Etappe', sitz('abgeschlossen', neu_ids), 'etappe', 'Sitzung', name=Z('etappe', 'ruecknahme'), vorab=VOLL)
+    fall('ETAPPE-Rücknahme: laufende Sitzung der Einheit (auch ohne neue Aufgaben) -> Lernpause nötig', sitz('laeuft', "'[]'::jsonb"), 'etappe', 'laufende Testsitzung', name=Z('etappe', 'ruecknahme'), vorab=VOLL)
+    fall('RF-Rücknahme: Sitzung mit Aufgaben der Etappe', sitz('abgeschlossen', f"(select jsonb_agg(id) from (select id from schule.aufgabe where {AUFG} and pool = 'uebung' limit 3) q)"), 'rf', 'Sitzung', name=Z('rf', 'ruecknahme'), vorab=V4)
+    fall('AUF_C-Rücknahme: Sitzung mit Aufgaben der Etappe', sitz('abgeschlossen', f"(select jsonb_agg(id) from (select id from schule.aufgabe where {AUFG} and pool = 'test') q)"), 'auf_c', 'Sitzung', name=Z('auf_c', 'ruecknahme'), vorab=('auf_a', 'auf_b', 'auf_c'))
+    x = neu(f'h3_{key}ro'); einsp(x, *VOLL)   # nur unberührte offene Zielstände werden entfernt, und zwar nur die der neuen Etappe; berührte Zeilen anderer Ziele bleiben
+    alt_lz = P['inhalt_alt']['etappen'][0]['lernziel']
+    psql_ok(x, f"insert into schule.lernziel_stand (lernender_id, einheit_id, lernziel, pflicht, status, fehler_anzahl) values (1, {E}, '{LZ}', true, 'offen', 0), (2, {E}, '{LZ}', true, 'offen', 0) on conflict do nothing;"
+               f" update schule.lernziel_stand set status = 'geschafft', sicherungen = 2 where lernender_id = 3 and einheit_id = {E} and lernziel = '{alt_lz}'")
+    vor_alt = psql_ok(x, f"select count(*) || ':' || md5(string_agg(s::text, '|' order by s::text)) from schule.lernziel_stand s where einheit_id = {E} and lernziel <> '{LZ}'")
+    nneu = psql_ok(x, f"select count(*) from schule.lernziel_stand where einheit_id = {E} and lernziel = '{LZ}'")
+    t = rueck(x, 'etappe')[0]
+    check(f'Rücknahme zählt nur die unberührten offenen Zielstände der neuen Etappe ({nneu}) und lässt alle anderen Ziele unberührt', f'"lernziel_stand_entfernt": {nneu}' in t and psql_ok(x, f"select count(*) from schule.lernziel_stand where einheit_id = {E} and lernziel = '{LZ}'") == '0'
+          and psql_ok(x, f"select count(*) || ':' || md5(string_agg(s::text, '|' order by s::text)) from schule.lernziel_stand s where einheit_id = {E} and lernziel <> '{LZ}'") == vor_alt, t[-200:])
     x = neu(f'h3_{key}ls'); einsp(x, *VOLL)
     psql_ok(x, f"insert into schule.lernziel_stand (lernender_id, einheit_id, lernziel, pflicht) values (3, {E}, '{LZ}', true), (1, {E}, '{LZ}', true)")
     t = rueck(x, 'etappe')[0]
@@ -283,10 +304,34 @@ def teil(key, base_db, base):
     fall('Etappe steht im Inhalt, aber keine Aufgaben vorhanden', EH(f"update schule.einheit set inhalt = jsonb_set(inhalt, '{{etappen}}', inhalt->'etappen' || '[{{\"lernziel\": \"{LZ}\"}}]'::jsonb) where id = {E}"), 'auf_a', vorab=())
     fall('Aufgaben schon sichtbar ohne Etappe im Inhalt (AUF_C)', AU(f"update schule.aufgabe set freigegeben = true where {AUFG}"), 'auf_c', vorab=('auf_a', 'auf_b', 'auf_c'))
     fall('Fremd-Einheit 20 verändert: kein Einfluss (Pakete laufen)', None, 'auf_a', vorab=()) if False else None
-    print('== 6b. Kette-Probe in einer Transaktion (psql, ROLLBACK)')
-    x = neu(f'h3_{key}k'); v = fp(x)
-    r = sh(['psql'] + PG + ['-d', x, '-X', '-v', 'ON_ERROR_STOP=1', '-At', '-f', str(AUS / f"{P['pre']}_kette_probe.psql")], cwd=str(AUS))
-    check('Ketten-Probe läuft durch, alles zurückgerollt', r.returncode == 0 and 'KETTEN-PROBE bestanden' in r.stdout + r.stderr and fp(x) == v, (r.stdout + r.stderr)[-300:])
+    check('keine Ketten-Probe mehr (der Wächter verbietet mehrere Pakete in einer Transaktion)', not list(AUS.glob(f"{P['pre']}_kette*")))
+    if key == 'st':
+        soll = 'Für eine Parabel y = a · x² gilt a ≠ 0. Aus einem Punkt mit x ≠ 0 erhältst du a = y : x².'
+        es = (AUS / Z('etappe', 'einspielen')).read_text(encoding='utf-8'); eps = (AUS / Z('etappe', 'probe')).read_text(encoding='utf-8')
+        th = [e for e in json.loads((W / 'inhalte/themen/funktionen.quadratisch.json').read_text(encoding='utf-8'))['inhalt']['etappen'] if e['lernziel'] == LZ][0]['regel']
+        check('Regeltext strecken: a ≠ 0 und x ≠ 0 vor a = y : x² (Paket, Probe, Themen-Datei); Text zu Betrag und Öffnung bleibt, alte Fassung weg',
+              all(soll in t and 'Je größer |a|, desto ⟦enger⟧ ist die Parabel; ein negatives a öffnet sie nach unten.' in t and 'Bei y = a · x² gilt' not in t for t in (es, eps, th)) and th.startswith(soll), th)
+    print('== 6b. Wächter Transaktions-ID und dokumentierter Aufruf (begin; set local statement_timeout; do-Block mit execute; commit)')
+    def dok(db, name, vor=''):
+        f = Path('/tmp') / ('h3x2_dok_' + name)
+        f.write_text("begin;\nset local statement_timeout='120s';\n" + vor + "do $dokaufruf$ begin execute $dokpaket$" + (AUS / name).read_text(encoding='utf-8') + "$dokpaket$; end $dokaufruf$;\ncommit;\n", encoding='utf-8')
+        r = sh(['psql'] + PG + ['-d', db, '-X', '-v', 'ON_ERROR_STOP=1', '-v', 'VERBOSITY=terse', '-At', '-f', str(f)])   # terse: ohne CONTEXT (der den Paket-Text samt Kennungen enthielte)
+        return r.returncode, (r.stdout + r.stderr).strip()
+    x = neu(f'h3_{key}w'); v0 = fp(x)
+    for p in KETTE:
+        for m in ('probe', 'einspielen', 'ruecknahme'):
+            for vor in ('select pg_current_xact_id();\n', "insert into schule.sterne (lernender_id, menge, grund) values (3, 1, 'x');\n"):
+                rc, t = dok(x, Z(p, m), vor)
+                check(f'{p}_{m}: Transaktions-ID schon vergeben ({"nur ID" if vor.startswith("select") else "nach Schreibzugriff"}) -> harter Abbruch mit klarer Meldung, nichts geändert',
+                      abbruch(rc, t) and 'Transaktions-ID schon vergeben' in t and fp(x) == v0, t[:260])
+    rc, t = dok(x, Z('auf_a', 'probe')); check('dokumentierter Aufruf: Probe läuft durch (Wächter sperrt ihn nicht)', probe_ok(rc, t) and fp(x) == v0, t[:300])
+    for p in KETTE:
+        rc, t = dok(x, Z(p, 'einspielen')); check(f'dokumentierter Aufruf: {p} einspielen (je eigene Transaktion) gelingt', rc == 0 and 'eingespielt' in t and 'ABBRUCH' not in t, t[:300])
+    ei = lambda d: psql_ok(d, f"select md5(inhalt::text) from schule.einheit where id = {E}")
+    check('dokumentierter Aufruf: Endzustand gleich dem der Datei-Läufe (Aufgaben ohne id, Inhalt; die ids weichen ab, weil Proben Sequenzwerte verbrauchen)', ohne_id(x) == ohne_id(db) and ei(x) == ei(db) == G.md5(G.jb(neu_i)))
+    for p in reversed(KETTE):
+        rc, t = dok(x, Z(p, 'ruecknahme')); check(f'dokumentierter Aufruf: {p} zurücknehmen gelingt', rc == 0 and 'Rücknahme fertig' in t, t[:300])
+    check('dokumentierter Aufruf: Rücknahme-Kette ergibt den Ausgangszustand', fp(x) == v0)
     return db
 
 

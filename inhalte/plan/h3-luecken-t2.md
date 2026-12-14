@@ -21,42 +21,43 @@ Bindungswerte aus reinen SELECT-Abfragen am 14.12.2026: `tools/h3_nachweis/t2_st
 
 Plätze: drei (er) bzw. acht (st) Entwurfs-Aufgaben sind in der Datenbank gesperrt und fehlen absichtlich. Eine Etappe wurde fachlich nicht umgeschrieben (`text_neu` ist die Identität); `strecken` überschneidet sich teilweise mit der Etappe parameter, die Karte wurde auf "Streckfaktor a bestimmen und vergleichen" zugeschnitten, einheitsrate teilweise mit sach/aenderung.
 
-## Pakete (je Teil 15 Dateien, je Datei eine do-Anweisung unter 20000 Bytes; Probe und Einspielen nur in der Zeile v_probe verschieden)
+## Pakete (je Teil 15 Dateien, je Datei eine do-Anweisung, höchstens 19000 Bytes, UTF-8, LF; Probe und Einspielen nur in der Zeile v_probe verschieden)
 Teil er (Dateipräfix `h3_luecken_t2er_`)
 
 | Datei | Bytes | md5 (Anfang) |
 |---|---|---|
-| auf_a probe / einspielen / ruecknahme | 13718 / 13719 / 13890 | 7bfd1b07 / a00818e4 / 6807c696 |
-| auf_b probe / einspielen / ruecknahme | 13359 / 13360 / 13537 | e2dd6f0e / 3a61fd5a / d399cb9d |
-| auf_c probe / einspielen / ruecknahme | 12903 / 12904 / 13096 | 5aff660e / d84369a1 / 26b0fa13 |
-| rf probe / einspielen / ruecknahme | 17756 / 17757 / 16958 | dde1215d / 7896cc37 / 343bb6cd |
-| etappe probe / einspielen / ruecknahme | 19934 / 19935 / 18677 | bfd82d14 / 43459242 / a2a973b8 |
+| auf_a probe / einspielen / ruecknahme | 13228 / 13229 / 13320 | 13570c4c / 1586be4a / f394af63 |
+| auf_b probe / einspielen / ruecknahme | 12869 / 12870 / 12967 | 4b8531b9 / 72ebbbea / 2e4893c3 |
+| auf_c probe / einspielen / ruecknahme | 12413 / 12414 / 12526 | 94bca006 / 5ab840a3 / fa6230c6 |
+| rf probe / einspielen / ruecknahme | 17362 / 17363 / 16450 | de3258b9 / 60ce87a4 / 64faf169 |
+| etappe probe / einspielen / ruecknahme | 18907 / 18908 / 17922 | 07b5c339 / fdf4f21f / 36011356 |
 
 Teil st (Dateipräfix `h3_luecken_t2st_`)
 
 | Datei | Bytes | md5 (Anfang) |
 |---|---|---|
-| auf_a probe / einspielen / ruecknahme | 12870 / 12871 / 13054 | ef5ac7ed / 7ce75812 / 08b9d465 |
-| auf_b probe / einspielen / ruecknahme | 12398 / 12399 / 12587 | 6963b773 / bef18fba / 8a07a614 |
-| auf_c probe / einspielen / ruecknahme | 12634 / 12635 / 12839 | 8b5b18de / c9635c3c / 13674dc1 |
-| rf probe / einspielen / ruecknahme | 16060 / 16061 / 15264 | 2bfaea20 / c45bcc73 / af847c98 |
-| etappe probe / einspielen / ruecknahme | 19947 / 19948 / 18326 | 3ce3c962 / a7cc2643 / e26d21f5 |
+| auf_a probe / einspielen / ruecknahme | 12377 / 12378 / 12484 | 84ecf79b / b153afb3 / b5c16395 |
+| auf_b probe / einspielen / ruecknahme | 11905 / 11906 / 12017 | 86a2ce4a / 8655646f / a9a21314 |
+| auf_c probe / einspielen / ruecknahme | 12141 / 12142 / 12269 | 097e2e19 / 3a140951 / 981953ee |
+| rf probe / einspielen / ruecknahme | 15666 / 15667 / 14756 | 3d1f043e / 80265059 / 9fcdbba5 |
+| etappe probe / einspielen / ruecknahme | 18989 / 18990 / 17571 | e26a04f6 / 821e9ffa / 18d410a6 |
 
-Dazu je Teil `..._kette_probe.psql` (Ketten-Probe in einer Transaktion mit ROLLBACK): er 1315 Bytes / daddab0b, st 1311 Bytes / f0ff6c0f. Die Etappe-Pakete haben wenig Luft (19,9 KB); Kommentare im SQL entfallen deshalb, die Meldungen heißen "ABBRUCH, unverändert".
+Die Ketten-Probe (`..._kette_probe.psql`) entfällt: Jedes Paket bricht gleich zu Beginn mit einer Ausnahme ab, wenn `pg_current_xact_id_if_assigned()` nicht NULL ist (Transaktions-ID schon vergeben), weil sonst die Schreibprüfung per xmin wirkungslos wäre. Mehrere Pakete in einer Transaktion gehen damit nicht mehr; der dokumentierte Aufruf (`begin; set local statement_timeout='120s'; do-Block mit execute des Textes; commit`) bleibt möglich (getestet). Die Abbruchmeldungen teilen sich die Vorsilbe in der Konstante `v_t`; Kommentare im SQL-Text entfallen, ebenso nicht benutzte Variablen. Die ETAPPE-Pakete haben damit rund 1 KB Reserve unter 20000 Bytes. Die AUF-Köpfe nennen Einheit und Etappe (nicht mehr "bruch.brueche").
 
 ## Einspielreihenfolge (je Teil, die Teile sind voneinander unabhängig)
 Probe A, Einspielen A, Probe B, Einspielen B, Probe C, Einspielen C, Probe RF, Einspielen RF, Probe ETAPPE, Einspielen ETAPPE.
-AUF_A, AUF_B, AUF_C fügen die Aufgaben UNSICHTBAR ein, RF setzt Regel und Fehlbilder, ETAPPE schaltet in EINER Transaktion alles sichtbar (Aufgaben, Inhalt mit Pflicht, Kann-Satz, Stadt, nicht-schwer-Kennzeichnung). Reihenfolge erzwungen über fünf Zustände (md5 der kanonischen Aufgabenzeilen). Härtung wie Tranche 1: Trigger-Hash `1f900da7cccc361d207f1dce89c849a0` (6 Trigger auf 8 Tabellen), Pflichtfunktionen, Eintrittszustand freigegeben/Version 1 mit Inhalt-md5 (er `2c4df8c5...`, st `0416ac22...`), Fingerabdrücke von 34 Tabellen, Schreibprüfung, 3 s Sperr-Timeout, kurzer Statuswechsel freigegeben/geprueft/freigegeben (Ausnahme-Freigabe durch den Nutzer steht aus, wie in Tranche 1). Die Stadtprüfung betrachtet nur art = etappe (Kuba hat Reserve-Städte).
+AUF_A, AUF_B, AUF_C fügen die Aufgaben UNSICHTBAR ein, RF setzt Regel und Fehlbilder, ETAPPE schaltet in EINER Transaktion alles sichtbar (Aufgaben, Inhalt mit Pflicht, Kann-Satz, Stadt, nicht-schwer-Kennzeichnung). Reihenfolge erzwungen über fünf Zustände (md5 der kanonischen Aufgabenzeilen). Härtung wie Tranche 1 (neu: Wächter gegen schon vergebene Transaktions-ID): Trigger-Hash `1f900da7cccc361d207f1dce89c849a0` (6 Trigger auf 8 Tabellen), Pflichtfunktionen, Eintrittszustand freigegeben/Version 1 mit Inhalt-md5 (er `2c4df8c5...`, st `0416ac22...`), Fingerabdrücke von 34 Tabellen, Schreibprüfung, 3 s Sperr-Timeout, kurzer Statuswechsel freigegeben/geprueft/freigegeben (Ausnahme-Freigabe durch den Nutzer steht aus, wie in Tranche 1). Die Stadtprüfung betrachtet nur art = etappe (Kuba hat Reserve-Städte).
 
 ## Rücknahme
-Umgekehrt: ETAPPE, RF, AUF_C, AUF_B, AUF_A. Nur in einer Lernpause; bricht ab bei Versuchen, Karten-Stand oder Lernfortschritt an den Aufgaben; unberührte lernziel_stand-Zeilen werden entfernt. Endzustand ist md5-gleich zum Ausgangszustand.
+Umgekehrt: ETAPPE, RF, AUF_C, AUF_B, AUF_A. Nur in einer Lernpause; die ETAPPE-Rücknahme bricht VOR jeder Änderung ab bei Versuchen und anderen Verweisen auf die Aufgaben, Karten-Stand zur Etappe, Lernfortschritt (Zielstand nicht offen, Fehler, Sicherungen oder Sitzungsbezug), Testsitzungen mit Aufgaben der Etappe und jeder laufenden Testsitzung der Einheit; nur unberührte offene lernziel_stand-Zeilen der neuen Etappe werden entfernt (gezählt, Abweichung = Abbruch). AUF- und RF-Rücknahme brechen bei Verweisen und Sitzungen ab. Endzustand ist md5-gleich zum Ausgangszustand.
 
 ## Nachrechnen und Tests
 - `tools/h3_nachweis/nw_t2.py`: alle 67 Aufgaben von zwei Rechnern (Brüche / Decimal mit Gegenweg) neu gerechnet, 0 Abweichungen.
 - `tools/h3_nachweis/fb_t2.py` (Quelle), `nw_fb_t2.py`: 93 Fehlbilder, je Fehlbild zwei Rechner, 0 Abweichungen; Texte nur als Prüfaufträge. Ausgabe: `inhalte/plan/h3-luecken-t2-fehlbilder.json`.
-- `tools/tests/h3_luecken_t2_test.py` gegen lokales PostgreSQL 16 (Nachbau `h3_luecken_t2_nachbau.py` mit den echten Triggerfunktionen und den gelesenen Zeilen, übrige Daten synthetisch): 511 OK, 0 Fehler. Enthalten: Probe ändert nichts, alle 120 Reihenfolgen je Teil, Zweitlauf, Rücknahme-Kette bis zum Ausgangszustand, Wiedereinspielen, Abbruchfälle (Inhalt, Status, Aufgaben, Trigger, Funktionen, Stadt, Kinderdaten), beide Teile zusammen in drei Reihenfolgen, alle Fehlbilder von fehlbild_finden erkannt, alle Lösungen von antwort_bewerten richtig gewertet.
+- `tools/tests/h3_luecken_t2_test.py` gegen lokales PostgreSQL 16 (Nachbau `h3_luecken_t2_nachbau.py`; Server und Vorlage h3_tpl wie im Kopf der Datei, PGHOST/PGPORT/PGUSER): 668 OK, 0 Fehler. Neu: Größe/LF/Wächter je Datei, Regeltext, Wächter-Abbruch bei vergebener Transaktions-ID (alle 30 Pakete, mit und ohne Schreibzugriff), dokumentierter Aufruf einspielen und zurücknehmen, Rücknahme-Sperren (Sitzungsbezug, Sicherung, Sitzungen), nur neue unberührte Zielstände entfernt.
+- `tools/tests/h3_luecken_t2_wirkung_test.py` (eigener temporärer PostgreSQL, echte Texte von lernziele_anlegen, pflicht_*, test_starten_intern, test_bereit; Stände VTEST-S und FT-A; Einheit 67 für alle 5 Gruppen, Einheit 19 für 2): 235 OK, 0 Fehler. Fälle je Einheit: (a) Blocktest schon abgeschlossen: alte Erfolge unverändert, neue Etappe offen; (b) genau ein Nachtrag mit der Test-Aufgabe der Etappe; (c) nach Bestehen keiner mehr; (d) Erstflug; (e) laufender Test unverändert. Nachgestellt, nicht echt: die Wirkung des ETAPPE-Pakets auf Inhalt und Sichtbarkeit (die Pakete selbst laufen im anderen Test), Abschluss einer Sitzung und Landung. `einheit_lesen_intern` läuft nicht (hängt an Funktionen/Tabellen, die das Gerüst nicht hat); getestet ist sein einziger Schreibaufruf `lernziele_anlegen`. Enthalten: Probe ändert nichts, alle 120 Reihenfolgen je Teil, Zweitlauf, Rücknahme-Kette bis zum Ausgangszustand, Wiedereinspielen, Abbruchfälle (Inhalt, Status, Aufgaben, Trigger, Funktionen, Stadt, Kinderdaten), beide Teile zusammen in drei Reihenfolgen, alle Fehlbilder von fehlbild_finden erkannt, alle Lösungen von antwort_bewerten richtig gewertet.
 
 ## Offen / ungeprüft
-- Nie gegen die echte Datenbank gelaufen (dort nur SELECT). Echte einheit_lesen_intern und test_starten_intern nicht ausgeführt; antwort_bewerten und fehlbild_finden im Nachbau sind Abschriften.
+- Nie gegen die echte Datenbank gelaufen (dort nur SELECT). Echte einheit_lesen_intern nicht ausgeführt, test_starten_intern/test_bereit nur in den Repo-Fassungen (unbekannt, welcher Stand live ist); antwort_bewerten und fehlbild_finden im Nachbau sind Abschriften.
 - Entscheidungen des Nutzers: Pflicht oder Vertiefung (gebaut: Pflicht wie Tranche 1); Position; Städte Bayamo und Kirkuk statt Reserve-Städte; Regel-Zuordnung (er: wert_fuer_eins, st: gleichung_form); nicht-schwer-Kennzeichnungen; Stichprobe der Entwurfsaufgaben wegen Überschneidung mit sach, aenderung und parameter.
 - Release: `daten/regelbezug.json`, `inhalte/themen/groessen.proportional.json`, `inhalte/themen/funktionen.quadratisch.json` und der Lernkarten-Eintrag sind betroffen; keine Versions- oder Cache-Nummer wurde geändert. Die Themen-Dateien sind schon nachgezogen (`--themen`), nach dem Einspielen sind sie deckungsgleich mit der Datenbank bis auf `quellen`.

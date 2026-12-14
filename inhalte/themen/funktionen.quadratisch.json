@@ -229,7 +229,7 @@
    {
     "lernziel": "strecken",
     "titel": "Der Streckfaktor a",
-    "regel": "Bei y = a · x² gilt a = y : x². Je größer |a|, desto ⟦enger⟧ ist die Parabel; ein negatives a öffnet sie nach unten.",
+    "regel": "Für eine Parabel y = a · x² gilt a ≠ 0. Aus einem Punkt mit x ≠ 0 erhältst du a = y : x². Je größer |a|, desto ⟦enger⟧ ist die Parabel; ein negatives a öffnet sie nach unten.",
     "bild": {
      "typ": "koordinaten",
      "x": [

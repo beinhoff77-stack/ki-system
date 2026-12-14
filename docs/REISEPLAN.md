@@ -5,7 +5,7 @@ Vor jeder Änderung: Werkstatt-Ablauf W1–W7 (Wunsch → `werkstatt_sperre` →
 
 ## 1. Grundsätze
 
-- Im Reiseplan steht **nur tatsächlich Gebuchtes** (Quelle: Buchungsmails im Gmail-Konto hofftour@). Pläne/Ideen nur mit `status = 'geplant'`.
+- Im Reiseplan steht **nur tatsächlich Gebuchtes** (Quelle: Buchungsmails des Nutzers). Pläne/Ideen nur mit `status = 'geplant'`.
 - Preise immer in **Euro**; Fremdwährung wird automatisch zum Kurs umgerechnet (siehe 4). Unterkünfte: Gesamt + Ø pro Nacht.
 - Schätzpreise (z. B. Mietwagen ohne Beleg, RTW) mit `preis_ca = true` → App zeigt „ca.“.
 - In jede Notiz: Buchungscode, was bezahlt ist, Storno, **Link zur Bestätigungsmail**. Offene Punkte ausdrücklich als „offen“ markieren.
@@ -15,7 +15,7 @@ Vor jeder Änderung: Werkstatt-Ablauf W1–W7 (Wunsch → `werkstatt_sperre` →
 
 | Was | Tabelle | Wie anlegen |
 |---|---|---|
-| Reise (z. B. „Weltreise“, id 1) | `reise` | `api.unterkunft_reise_speichern` |
+| Reise (id 1) | `reise` | `api.unterkunft_reise_speichern` |
 | **Unterkunft** (Hotel, Airbnb …) | `etappe` mit `status='gebucht'` + `buchung` (jsonb) | `api.unterkunft_etappe_speichern` (App: „Buchung nachtragen“) |
 | **Flug, Mietwagen, Zug, Fähre, Ticket** | `reise_posten` | derzeit **nur per SQL** (keine API-Funktion, kein Council-Befehl) |
 | Fotos zum Aufenthalt (max. 3) | Storage-Bucket `aufenthalt-fotos` | nur über die App (Upload verkleinert auf 1200 px, JPEG 0,72) |
@@ -46,13 +46,13 @@ Spalten: `reise_id`, `art` (`flug|mietwagen|zug|faehre|tauchen|sonstiges`), `sta
 
 Flug-Segment (Zeiten = **Ortszeit**, Format `YYYY-MM-DDTHH:MM`):
 ```json
-{"nr":"JL 773","airline":"Japan Airlines","von":"NRT","von_name":"Tokio","von_land":"Japan",
- "ab":"2026-11-10T17:40","nach":"MEL","nach_name":"Melbourne","nach_land":"Australien",
- "an":"2026-11-11T05:40","klasse":"Business","sitze":"07H, 07C"}
+{"nr":"XX 123","airline":"Beispiel Air","von":"AAA","von_name":"Stadt A","von_land":"Land A",
+ "ab":"2030-01-10T17:40","nach":"BBB","nach_name":"Stadt B","nach_land":"Land B",
+ "an":"2030-01-11T05:40","klasse":"Economy","sitze":"12A, 12B"}
 ```
 Mietwagen-/Transport-Segment (ohne Uhrzeit nur Datum `YYYY-MM-DD` → App zeigt „bis TT.MM. · N Tage“):
 ```json
-{"ab":"2026-10-27","an":"2026-11-10","ort":"Tokio","land":"Japan","fahrzeug":"…","vermieter":"…"}
+{"ab":"2030-01-12","an":"2030-01-26","ort":"Stadt B","land":"Land B","fahrzeug":"…","vermieter":"…"}
 ```
 `land` bzw. `von_land`/`nach_land` immer setzen (Abschnitte/Flaggen).
 
@@ -73,30 +73,28 @@ values (1,'flug','gebucht','Qantas Sydney – Auckland','Qantas','ABC123',1234.5
 **Ein Posten = ein Tauchtag bei einem Anbieter** (ein Preis), genau ein Segment. Preis in Originalwährung (`JPY` usw.), `preis_ca = true` bei Hochrechnung aus Angebot; Euro rechnet der Trigger.
 Pflicht: `taucher` (Vornamen, wer getaucht ist), `tauchgaenge`, `gebiet` (genaues Tauchgebiet; unbekannt → nur `ort`). Log-Werte aus dem Tauchcomputer (UDDF) je Tauchgang in `tg`.
 ```json
-{"ab":"2026-10-05T09:19","an":"2026-10-05T11:21","ort":"Ishigaki","land":"Japan",
- "gebiet":"Westküste vor der Sakieda-Halbinsel","taucher":["Anna","Ben","Cleo","Dan"],
+{"ab":"2030-02-05T09:00","an":"2030-02-05T11:00","ort":"Ort","land":"Land",
+ "gebiet":"Beispielbucht","taucher":["Anna","Ben"],
  "tauchgaenge":2,"modus":"Gerät (Luft)",
- "tg":[{"nr":1,"start":"09:19","dauer_min":44,"max_tiefe_m":16.7,"temp_c":28.2,"lat":24.4196,"lon":124.0791,"gebiet":"vor Sakieda"}]}
+ "tg":[{"nr":1,"start":"09:00","dauer_min":40,"max_tiefe_m":15.0,"temp_c":27.0,"lat":0.0,"lon":0.0,"gebiet":"Beispielbucht"}]}
 ```
 UDDF-Hinweise: Temperatur steht in Kelvin (− 273,15), Tiefe in m, Dauer in s. Zeitstempel sind Ortszeit (Oceanic-Export schreibt fälschlich `+00:09`). `divemode apnoe` = Computer falsch eingestellt → nur Maximaltiefe, Dauer ungenau, im `modus` vermerken. Gebiet aus GPS ableiten und in der Notiz als „nicht vom Anbieter bestätigt“ kennzeichnen.
 App: eigene Farbe (petrol), Filter „Tauchen“ (nur wenn vorhanden), Summe „Tauchen“ in der Gesamtzeile, Details mit Kartenlink je Tauchgang.
 
 ### 2d. Nebenkosten vor Ort (`reise_ausgabe`, seit W142)
 
-Kreditkartenbuchungen (Wio, alle Karten) ab Reisebeginn, **eine Zeile je Buchung** – Quelle sind die Monatsabrechnungen (PDF). Felder: `datum`, `anbieter` (bereinigter Name), `text_original`, `karte_endung`, `waehrung_karte`, `betrag_aed`, `betrag_eur` (Tageskurs AED→EUR aus `wechselkurs`), `gebuehr_eur` (2 % Auslandseinsatzgebühr), `land`, `quelle_ref` (`wio:<n>`, eindeutig).
+Kartenbuchungen des Nutzers ab Reisebeginn, **eine Zeile je Buchung** – Quelle sind die Monatsabrechnungen (PDF). Felder: `datum`, `anbieter` (bereinigter Name), `text_original`, `karte_endung`, `waehrung_karte`, `betrag_aed`, `betrag_eur` (Tageskurs AED→EUR aus `wechselkurs`), `gebuehr_eur` (2 % Auslandseinsatzgebühr), `land`, `quelle_ref` (`wio:<n>`, eindeutig).
 - `status`: `reise` = Nebenkosten (zählt), `privat` = nicht zählen, `plan` = steckt schon in `etappe`/`reise_posten` (nie doppelt zählen).
 - `kategorie`: `essen` (Restaurants, Supermarkt, Konbini, Lieferdienst), `erleben` (Aktivitäten, Eintritte, Onsen, Massage), `unterwegs` (Taxi/Uber/Careem, Tanken, Parken, Flug-Nebenkosten), `sonst` (Shopping, Telefon/eSIM, Apps, Apotheke, Unklares).
-- Regeln je Anbieter hat der Nutzer in der Seite „Reisekasse Weltreise“ gesetzt (privat u. a.: KI-Abos, Apple, Behörden Dubai, Etisalat/du, Noon, Spas Dubai, Hoka). Neue Abrechnung: gleiche Regeln anwenden, nur neue Anbieter fragen.
+- Regeln je Anbieter hat der Nutzer in der Seite „Reisekasse Weltreise“ gesetzt. Neue Abrechnung: gleiche Regeln anwenden, nur neue Anbieter fragen.
 - Gebühr zählt bei `status <> 'privat'` unter Sonstiges (auch für Plan-Buchungen).
 - Plan-Buchungen auf der Karte: Plan-Wert = Kartenbetrag ohne Gebühr (Etappen: `waehrung` AED, `preis_buchung` = Originalpreis).
 - `unterkunft.nebenkosten_json(reise)` fasst je Monat zusammen; `api.unterkunft_etappen_lesen` liefert sie als `nebenkosten`. App: Zeile „Nebenkosten <Monat>“ am Monatsende (rosé, Filter „Nebenkosten“), Summe in der Gesamtzeile.
 - `unterkunft.ausgaben_tage_json(reise)` liefert dieselben Nebenkosten je Tag (`ausgaben_tage` in der API). App (W144): oben Kacheln (Unterkünfte mit Ø/Nacht, Flüge, Transport, Tauchen, Nebenkosten, Essen Ø/Tag); Abschnittssumme je Land = Unterkünfte + Posten (≤ 3 Segmente) + Nebenkosten der Tage im Abschnitt, darunter Hotel Ø/Nacht · Essen Ø/Tag · Nebenkosten. Startseite zeigt die aktuelle Reise (Tag, jetzige Unterkunft, nächster Flug/Unterkunft) mit Link.
 
-## 3. Bestand Weltreise (reise_id 1), Stand 07.11.2026
+## 3. Bestand
 
-Posten: 1 Emirates IDN6RJ · 2 Tigerair W75GXP · 3 Klook-Mietwagen Ishigaki · 4 oneworld-RTW YNGQBK (11 Flüge, ca. 24.490 €) · 5 ANA NH 90 · 6 Mietwagen Japan-Rundreise 27.10.–10.11. (ca. 1.200 €) · 7–10 Tauchtage Ishigaki 02./03./05./13.10. (Euro Divers, 3× Aqua-no-jikan; je 2 TG, alle 4; ca. 1.992 €).
-Unterkünfte gebucht bis 09.11.2026 (Kyoto). Danach Lücken – die App zeigt sie automatisch mit „Suchen“.
-Offen (Nutzer liefert): Emirates-Sitzplatzpreis, ob Mondial-Servicegebühr in 24.490 € enthalten, Kinderaufschlag Taipei.
+Der Bestand (Buchungen, Codes, Preise, Termine) steht ausschließlich in der Datenbank und gehört nicht in dieses öffentliche Repo. Abfragen über `api.unterkunft_etappen_lesen`.
 
 ## 4. Automatik – nichts davon von Hand machen
 

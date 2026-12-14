@@ -36,7 +36,7 @@
     "einheit": "kg"
    },
    "c": "3 * 850 / 1000",
-   "w": "Gegeben: 3 Tüten zu je 850 g. Gesucht: Gesamtgewicht in kg. Ansatz: erst in g, dann in kg umrechnen (1 kg = 1000 g). Rechnung: 3 · 850 = 2550; 2550 g : 1000 = 2,55 kg. Antwort: Die Äpfel wiegen 2,55 kg.",
+   "w": "Gegeben: 3 Tüten zu je 850 g. Gesucht: Gesamtgewicht in kg. Ansatz: erst in g, dann in kg umrechnen (1 kg = 1000 g). Rechnung: 3 · 850 = 2550; 2550 g = (2550 : 1000) kg = 2,55 kg. Antwort: Die Äpfel wiegen 2,55 kg.",
    "h": "Rechne erst alles in Gramm zusammen. Wie viele Gramm sind 1 kg?",
    "bezug": {
     "thema_schluessel": "groessen.einheiten",

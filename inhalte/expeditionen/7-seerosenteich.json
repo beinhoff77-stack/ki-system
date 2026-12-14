@@ -31,7 +31,7 @@
    "f": {
     "text": "Anfangs sind es 3 Seerosen, jede Woche doppelt so viele: nach 1 Woche 6, nach 2 Wochen 12, nach 3 Wochen 24. Gib die Anzahl N der Seerosen nach n Wochen als Term an.",
     "schablone": "N = □ · □^n",
-    "hinweis": "Trage die Anfangszahl und die Zahl ein, die in jeder Woche mit sich malgenommen wird"
+    "hinweis": "Trage die Startzahl und den Faktor ein, mit dem du die Pflanzenzahl jede Woche multiplizierst."
    },
    "o": {
     "werte": [
@@ -54,7 +54,7 @@
    "k": "b",
    "y": "zahl",
    "f": {
-    "text": "Nach n Wochen gibt es 3 · 2^n Seerosen. Jede Pflanze bedeckt 0,5 m² Wasserfläche. Wie viel Quadratmeter sind nach 6 Wochen bedeckt?"
+    "text": "Nach n Wochen gibt es 3 · 2^n Seerosen. Jede Pflanze bedeckt 0,5 m² Wasserfläche. Die bedeckten Flächen überlappen sich nicht. Wie viel Quadratmeter sind nach 6 Wochen bedeckt?"
    },
    "o": {
     "wert": 96,
@@ -72,14 +72,14 @@
    "k": "c",
    "y": "zahl",
    "f": {
-    "text": "Nach 3 Wochen gibt es 3 · 2^3 Pflanzen, nach 7 Wochen 3 · 2^7. Wie viel mal so viele Pflanzen sind es nach 7 Wochen im Vergleich zu 3 Wochen? Rechne mit Potenzgesetzen."
+    "text": "Nach 3 Wochen gibt es 3 · 2^3 Pflanzen, nach 7 Wochen 3 · 2^7. Gib nur den Faktor an, mit dem du die Anzahl aus Woche 3 multiplizierst, um die Anzahl aus Woche 7 zu erhalten."
    },
    "o": {
     "wert": 16
    },
-   "c": "2 ** 7 / 2 ** 3",
-   "w": "Gegeben: 3 · 2^7 und 3 · 2^3. Gesucht: Verhältnis. Ansatz: teilen; die 3 kürzt sich, Potenzen gleicher Basis werden mit Subtraktion der Hochzahlen geteilt. Rechnung: 2^7 : 2^3 = 2^(7−3) = 2^4 = 16. Probe: 3 · 128 = 384 und 3 · 8 = 24; 384 : 24 = 16. Antwort: 16-mal so viele.",
-   "h": "Bei gleicher Basis werden beim Teilen die Hochzahlen voneinander abgezogen.",
+   "c": "2 ** 4",
+   "w": "Gegeben: 3 · 2^7 und 3 · 2^3. Gesucht: Faktor von Woche 3 zu Woche 7. Ansatz: Von Woche 3 bis Woche 7 vergehen 4 Wochen, in jeder verdoppelt sich die Zahl. Rechnung: 2 · 2 · 2 · 2 = 16. Mit Potenzen: 2^7 = 2^3 · 2^4, der Faktor ist 2^4 = 16. Probe: 24 · 16 = 384 = 3 · 128. Antwort: Der Faktor ist 16.",
+   "h": "Wie oft verdoppelt sich die Zahl der Pflanzen von Woche 3 bis Woche 7?",
    "bezug": {
     "thema_schluessel": "terme.potenzgesetze_natuerlich",
     "lernziel": "anwenden"
@@ -117,12 +117,12 @@
     "text": "Beide Teiche zusammen haben nach n Wochen 8 · 2^n Seerosen (Teil d). Nach wie vielen Wochen sind es zum ersten Mal mehr als 1 000?"
    },
    "a": [
-    "7 Wochen: 8 · 2^7 = 8 · 128 = 1 024",
     "125 Wochen: 1 000 : 8 = 125",
-    "63 Wochen: 8 · 2n = 1 000 ergibt n = 62,5"
+    "63 Wochen: 8 · 2n = 1 000 ergibt n = 62,5",
+    "7 Wochen: 8 · 2^7 = 8 · 128 = 1 024"
    ],
    "o": {
-    "index": 0
+    "index": 2
    },
    "w": "Gegeben: 8 · 2^n, Ziel mehr als 1 000. Gesucht: kleinstes n. Ansatz: Wochen der Reihe nach einsetzen. Rechnung: für n = 6 gilt 8 · 64 = 512; für n = 7 gilt 8 · 128 = 1024. Antwort: Nach 7 Wochen (1 024 > 1 000). Falsch: „125 Wochen“ rechnet 1 000 : 8 und behandelt das Wachstum, als käme 2^n nicht vor; „63 Wochen“ liest 2^n als 2 · n (n = 62,5), aber 2^n heißt n-mal die 2 malnehmen.",
    "h": "Setze n = 5, 6, 7 … in 8 · 2^n ein, bis du über 1 000 kommst.",

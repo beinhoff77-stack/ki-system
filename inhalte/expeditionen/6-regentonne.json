@@ -112,17 +112,17 @@
    "k": "e",
    "y": "auswahl",
    "f": {
-    "text": "Mit einer Gießkanne (12 Liter) werden jeden Tag 3 Kannen gegossen. Die Tonne ist voll mit 480 Litern (Teil a). Reicht das Wasser für 14 Tage?"
+    "text": "Du gießt täglich drei volle Kannen zu je 12 Litern aus der ersten Tonne. Es kommt kein Wasser nach. Die Tonne ist voll mit 480 Litern (Teil a). Reicht das Wasser für 14 Tage?"
    },
    "a": [
-    "Nein: 14 Tage brauchen 14 · 36 l = 504 l, das ist mehr als 480 l; es reicht nur für 13 volle Tage",
-    "Ja: 480 l : 36 l = 14 Tage, es reicht genau",
-    "Ja: 36 l · 14 = 480 l, das passt genau in die Tonne"
+    "Ja, rund 13,3 Tage runde ich auf 14 volle Tage auf",
+    "Ja: 36 l · 14 = 480 l, das passt genau in die Tonne",
+    "Nein: 14 Tage brauchen 14 · 36 l = 504 l, das ist mehr als 480 l; es reicht nur für 13 volle Tage"
    ],
    "o": {
-    "index": 0
+    "index": 2
    },
-   "w": "Gegeben: 3 Kannen · 12 l am Tag, 480 l Vorrat, 14 Tage. Gesucht: Reicht das Wasser? Ansatz: Tagesverbrauch, dann Bedarf für 14 Tage. Rechnung: 3 · 12 = 36 l je Tag; 36 · 14 = 504 l; 480 : 36 ≈ 13,3. Antwort: 504 l sind mehr als 480 l, es reicht nur für 13 volle Tage (13 · 36 = 468 l). Falsch: „480 : 36 = 14“ ist falsch gerundet (es sind etwa 13,3); „36 · 14 = 480“ ist ein Rechenfehler (richtig 504).",
+   "w": "Gegeben: 3 Kannen · 12 l am Tag, 480 l Vorrat, 14 Tage. Gesucht: Reicht das Wasser? Ansatz: Tagesverbrauch, dann Bedarf für 14 Tage. Rechnung: 3 · 12 = 36 l je Tag; 36 · 14 = 504 l; 480 : 36 ≈ 13,3. Antwort: 504 l sind mehr als 480 l, es reicht nur für 13 volle Tage (13 · 36 = 468 l). Falsch: „13,3 Tage auf 14 aufrunden“ geht nicht, denn nach 13 Tagen sind erst 468 l verbraucht und nur noch 12 l übrig, für den 14. Tag fehlen 24 l (man darf hier nur abrunden); „36 · 14 = 480“ ist ein Rechenfehler (richtig 504).",
    "h": "Rechne aus, wie viel Wasser 14 Tage brauchen, und vergleiche mit 480 l.",
    "bezug": {
     "thema_schluessel": "messen.volumen",

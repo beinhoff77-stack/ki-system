@@ -47,17 +47,17 @@
    "k": "b",
    "y": "auswahl",
    "f": {
-    "text": "Gruppe A isst 3/8 der 24 Stücke (Teil a), Gruppe B isst 5/12 und Gruppe C isst 7/24. Wie lautet die Reihenfolge von klein nach groß?"
+    "text": "Gruppe A isst 3/8 der 24 Stücke (Teil a), Gruppe B isst 5/12 und Gruppe C die übrigen 5/24. Ordne die Anteile von klein nach groß."
    },
    "a": [
-    "7/24 < 3/8 < 5/12",
-    "3/8 < 5/12 < 7/24",
-    "7/24 < 5/12 < 3/8"
+    "3/8 < 5/24 < 5/12",
+    "5/24 < 5/12 < 3/8",
+    "5/24 < 3/8 < 5/12"
    ],
    "o": {
-    "index": 0
+    "index": 2
    },
-   "w": "Gegeben: 3/8, 5/12, 7/24. Gesucht: Reihenfolge. Ansatz: auf den gemeinsamen Nenner 24 erweitern. Rechnung: 3/8 = 9/24; 5/12 = 10/24; 7/24 bleibt. Antwort: 7/24 < 9/24 < 10/24, also 7/24 < 3/8 < 5/12. Probe in Stücken: 7 < 9 < 10. Falsch: 3/8 < 5/12 < 7/24 vergleicht nur die Zähler (3 < 5 < 7); 7/24 < 5/12 < 3/8 vergleicht nur die Nenner und denkt „größerer Nenner = kleinerer Bruch“ (24 > 12 > 8), ohne die Zähler zu beachten.",
+   "w": "Gegeben: 3/8, 5/12, 5/24 (zusammen alle 24 Stücke). Gesucht: Anteile der Größe nach ordnen. Ansatz: auf den gemeinsamen Nenner 24 erweitern. Rechnung: 3/8 = 9/24; 5/12 = 10/24; 5/24 bleibt. Antwort: 5/24 < 9/24 < 10/24, also 5/24 < 3/8 < 5/12. Probe in Stücken: 5 < 9 < 10, und 5 + 9 + 10 = 24. Falsch: 3/8 < 5/24 < 5/12 vergleicht nur die Zähler (3 < 5 = 5) und erweitert nicht auf einen gemeinsamen Nenner; 5/24 < 5/12 < 3/8 vergleicht nur die Nenner und denkt „größerer Nenner = kleinerer Bruch“ (24 > 12 > 8), ohne die Zähler zu beachten.",
    "h": "Bringe alle drei Brüche auf denselben Nenner, dann kannst du die Zähler vergleichen.",
    "bezug": {
     "thema_schluessel": "bruch.brueche",
@@ -86,14 +86,14 @@
    "k": "d",
    "y": "zahl",
    "f": {
-    "text": "Beim nächsten Fest gibt es auch Blechpizza: Eine Pizza hat 8 Stücke, ein Blech hat 12 Stücke. Wie viele Stücke braucht man mindestens, damit die Stücke genau aus ganzen Pizzen und auch genau aus ganzen Blechen bestehen können?"
+    "text": "Beim nächsten Fest gibt es auch Blechpizza: Eine Pizza hat 8 Stücke, ein Blech hat 12 Stücke. Welche kleinste positive Stückzahl kannst du entweder mit ganzen Pizzen oder mit ganzen Blechen bestellen?"
    },
    "o": {
     "wert": 24,
     "einheit": "Stücke"
    },
    "c": "24",
-   "w": "Gegeben: Pizza 8 Stücke, Blech 12 Stücke. Gesucht: kleinste Stückzahl, die in beiden Zahlen aufgeht (kleinstes gemeinsames Vielfaches). Ansatz: Vielfache aufschreiben. Rechnung: Vielfache von 8: 8, 16, 24, 32; Vielfache von 12: 12, 24, 36. Die erste Zahl in beiden Reihen ist 24. Antwort: Mindestens 24 Stücke (3 Pizzen oder 2 Bleche).",
+   "w": "Gegeben: Pizza 8 Stücke, Blech 12 Stücke. Gesucht: kleinste positive Stückzahl, die sich mit ganzen Pizzen und auch mit ganzen Blechen bestellen lässt (kleinstes gemeinsames Vielfaches). Ansatz: Vielfache aufschreiben. Rechnung: Vielfache von 8: 8, 16, 24, 32; Vielfache von 12: 12, 24, 36. Die erste Zahl in beiden Reihen ist 24. Antwort: Die kleinste Stückzahl ist 24 (3 Pizzen oder 2 Bleche).",
    "h": "Schreibe die Vielfachen von 8 und die Vielfachen von 12 nebeneinander und suche die erste gemeinsame Zahl.",
    "bezug": {
     "thema_schluessel": "zahlen.teilbarkeit",
@@ -104,17 +104,17 @@
    "k": "e",
    "y": "auswahl",
    "f": {
-    "text": "Zwei Angebote: Die Pizza hat 8 Stücke und kostet 12 €. Das Blech hat 12 Stücke (Teil d) und kostet 16,80 €. Welche Aussage stimmt?"
+    "text": "Zwei Angebote: Die Pizza hat 8 Stücke und kostet 12 €. Das Blech hat 12 Stücke (Teil d) und kostet 16,80 €. Welches Angebot kostet je Stück weniger?"
    },
    "a": [
-    "Die Pizza ist günstiger, weil 1,50 € je Stück mehr ist als 1,40 € je Stück",
-    "Das Blech ist günstiger: 1,40 € je Stück, bei der Pizza sind es 1,50 € je Stück",
-    "Die Pizza ist günstiger, weil 12 € weniger ist als 16,80 €"
+    "Das Blech kostet je Stück weniger: 1,40 € je Stück, bei der Pizza sind es 1,50 € je Stück",
+    "Die Pizza kostet je Stück weniger, weil 1,50 € je Stück die größere Zahl ist",
+    "Die Pizza kostet je Stück weniger, weil 12 € weniger ist als 16,80 €"
    ],
    "o": {
-    "index": 1
+    "index": 0
    },
-   "w": "Gegeben: Pizza 8 Stücke für 12 €, Blech 12 Stücke für 16,80 €. Gesucht: Preis je Stück vergleichen. Ansatz: Preis durch Stückzahl. Rechnung: 12 € : 8 = 1,50 €; 16,80 € : 12 = 1,40 €. Antwort: Das Blech ist je Stück günstiger. Falsch: „1,50 € ist mehr als 1,40 €“ ist richtig gerechnet, aber falsch gedeutet (der kleinere Preis je Stück ist der bessere); „12 € ist weniger als 16,80 €“ vergleicht Gesamtpreise für verschiedene Mengen.",
+   "w": "Gegeben: Pizza 8 Stücke für 12 €, Blech 12 Stücke für 16,80 €. Gesucht: Preis je Stück vergleichen. Ansatz: Preis durch Stückzahl. Rechnung: 12 € : 8 = 1,50 €; 16,80 € : 12 = 1,40 €. Antwort: Das Blech kostet je Stück weniger. Falsch: „1,50 € je Stück ist die größere Zahl“ ist richtig gerechnet, aber falsch gedeutet (gefragt ist, was je Stück weniger kostet, also der kleinere Preis); „12 € ist weniger als 16,80 €“ vergleicht Gesamtpreise für verschiedene Mengen, nicht den Preis je Stück.",
    "h": "Verschiedene Mengen vergleichst du fair über den Preis für ein Stück.",
    "bezug": {
     "thema_schluessel": "groessen.proportional",

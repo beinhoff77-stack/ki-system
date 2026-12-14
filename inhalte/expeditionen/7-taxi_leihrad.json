@@ -118,15 +118,15 @@
     "text": "Beide Angebote kosten bei 6 km gleich viel (Teil c). Für welche Strecken ist das Leihrad (10 + 0,5x) günstiger als das Taxi (4 + 1,5x)?"
    },
    "a": [
-    "Für Strecken über 6 km: z. B. bei 10 km kostet das Leihrad 15 €, das Taxi 19 €",
     "Für Strecken unter 6 km, weil das Leihrad den kleineren Preis je Kilometer hat",
+    "Für Strecken über 6 km: Ab dort kostet jeder weitere Kilometer beim Taxi 1 € mehr als beim Leihrad",
     "Für jede Strecke, weil 0,50 € je Kilometer weniger ist als 1,50 € je Kilometer"
    ],
    "o": {
-    "index": 0
+    "index": 1
    },
-   "w": "Gegeben: Gleichstand bei 6 km, Taxi 4 + 1,5x, Rad 10 + 0,5x. Gesucht: Bereich, in dem das Rad günstiger ist. Ansatz: eine Strecke unter 6 km und eine über 6 km einsetzen. Rechnung: x = 2: Taxi 4 + 3 = 7, Rad 10 + 1 = 11 (Taxi günstiger). x = 10: Taxi 4 + 15 = 19, Rad 10 + 5 = 15 (Rad günstiger). Antwort: Über 6 km. Falsch: „unter 6 km“ vertauscht die Bereiche; „für jede Strecke“ vergisst die höhere Grundgebühr von 10 €, die sich erst bei längerer Strecke ausgleicht.",
-   "h": "Setze eine kurze und eine lange Strecke in beide Terme ein und vergleiche.",
+   "w": "Gegeben: Gleichstand bei 6 km, Taxi 4 + 1,5x, Rad 10 + 0,5x. Gesucht: Bereich, in dem das Rad günstiger ist. Ansatz: Gleichstand bei 6 km nutzen und fragen, wie sich der Abstand der Preise pro Kilometer ändert. Rechnung: Bei 6 km sind beide gleich teuer. Jeder weitere Kilometer kostet beim Taxi 1 € mehr (1,50 € − 0,50 €). Deshalb ist das Rad genau für Strecken über 6 km günstiger. Antwort: Über 6 km. Falsch: „unter 6 km“ vertauscht die Bereiche, denn vor dem Gleichstand ist die höhere Grundgebühr des Rads (6 € mehr) noch nicht ausgeglichen; „für jede Strecke“ vergisst diese höhere Grundgebühr von 10 €.",
+   "h": "Bei welcher Strecke sind beide gleich teuer, und was ändert sich danach mit jedem weiteren Kilometer?",
    "bezug": {
     "thema_schluessel": "gleichungen.linear",
     "lernziel": "beide_seiten"

@@ -60,8 +60,8 @@
     "wert": 1
    },
    "c": "1",
-   "w": "Gegeben: Dreieck ABC mit drei verschieden langen Seiten (AB = 3, AC und BC verschieden) und sein Spiegelbild an der y-Achse. Gesucht: Anzahl der Symmetrieachsen der Gesamtfigur. Ansatz: Die Figur geht durch Spiegeln an der y-Achse in sich über; jede weitere Achse müsste das Dreieck auf sich oder auf sein Bild abbilden. Rechnung: Die x-Achse und alle anderen Geraden führen zu Bildern, die nicht auf der Figur liegen (die Fliese liegt nur oberhalb der x-Achse und rechts der y-Achse). Antwort: Die Gesamtfigur hat genau 1 Symmetrieachse, die y-Achse.",
-   "h": "Ein Dreieck mit drei verschiedenen Seiten hat keine eigene Symmetrie. Welche Gerade vertauscht Fliese und Spiegelbild?",
+   "w": "Gegeben: Dreieck ABC mit drei verschieden langen Seiten (AB = 3, AC = √5, BC = √8) und sein Spiegelbild A′B′C′ an der y-Achse. Gesucht: Anzahl der Symmetrieachsen der Gesamtfigur. Ansatz: Eine Symmetrieachse bildet die Gesamtfigur auf sich selbst ab. Rechnung: Die Seiten sind verschieden lang. Darum kann keine Spiegelung ABC auf sich selbst abbilden. Sie müsste also die Dreiecke tauschen. B muss zu B′, weil dort dieselben beiden Seitenlängen zusammenstoßen (3 und √8). Die Mittelsenkrechte von BB′ ist die y-Achse. Nur sie kommt infrage, und sie passt: Sie bildet auch A auf A′ und C auf C′ ab. Antwort: Die Gesamtfigur hat genau 1 Symmetrieachse, die y-Achse.",
+   "h": "Ein Dreieck mit drei verschiedenen Seiten hat keine eigene Symmetrie. Welche Gerade vertauscht Fliese und Spiegelbild? Achte darauf, welcher Punkt auf B′ fallen muss.",
    "bezug": {
     "thema_schluessel": "abbildungen.kongruenz",
     "lernziel": "symmetrie"
@@ -117,13 +117,13 @@
     "text": "Der Punkt C(2|3) wird zuerst um 6 nach rechts und 4 nach unten verschoben und dann an der y-Achse gespiegelt. Wo landet er?"
    },
    "a": [
-    "(−8|−1)",
     "(4|−1)",
     "(8|1)",
-    "(8|−1)"
+    "(8|−1)",
+    "(−8|−1)"
    ],
    "o": {
-    "index": 0
+    "index": 3
    },
    "w": "Gegeben: C(2|3), Verschiebung (6 nach rechts, 4 nach unten), dann Spiegelung an der y-Achse. Gesucht: Endpunkt. Ansatz: Schritt für Schritt in der angegebenen Reihenfolge. Rechnung: Verschieben: (2 + 6|3 − 4) = (8|−1); Spiegeln an der y-Achse: x wechselt das Vorzeichen, (−8|−1). Antwort: (−8|−1). Falsch: (4|−1) entsteht, wenn man zuerst spiegelt (−2|3) und dann verschiebt, die Reihenfolge ist aber vorgegeben; (8|1) spiegelt an der x-Achse statt an der y-Achse (y wechselt das Vorzeichen); (8|−1) vergisst die Spiegelung.",
    "h": "Führe die beiden Abbildungen genau in der genannten Reihenfolge aus und notiere nach jedem Schritt den Punkt.",

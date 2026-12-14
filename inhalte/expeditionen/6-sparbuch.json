@@ -101,18 +101,18 @@
    "k": "e",
    "y": "auswahl",
    "f": {
-    "text": "Was bringt mehr: Der Rabatt von 15 % auf das Tablet (340 €, Teil a) oder die Zinsen, wenn du 340 € ein Jahr zu 2,75 % anlegst (Teil c)?"
+    "text": "Der Rabatt von 15 % auf das Tablet (340 €, Teil a) und die Zinsen, wenn du 340 € ein Jahr zu 2,75 % anlegst (Teil c), sind zwei Eurobeträge. Welcher Eurobetrag ist größer?"
    },
    "a": [
-    "Der Rabatt: Er spart 51 €, die Zinsen auf 340 € zu 2,75 % betragen nur 9,35 €",
     "Die Zinsen: 340 € · 2,75 = 935 €, das ist mehr als der Rabatt",
-    "Das Sparbuch: 9,35 € Zinsen sind mehr als 15 % Rabatt, denn 9,35 ist größer als 2,75"
+    "Die Zinsen, denn 9,35 € sind mehr als 5,10 € Rabatt",
+    "Der Rabatt: Er spart 51 €, die Zinsen auf 340 € zu 2,75 % betragen nur 9,35 €"
    ],
    "o": {
-    "index": 0
+    "index": 2
    },
-   "w": "Gegeben: 340 €, Rabatt 15 %, Zinssatz 2,75 %. Gesucht: Rabatt in € und Zinsen in € vergleichen. Ansatz: beide als Prozentwert von 340 € berechnen. Rechnung: 340 : 100 · 15 = 51 €; 340 : 100 · 2,75 = 9,35 €. Antwort: 51 € ist mehr als 9,35 €. Falsch: 340 · 2,75 = 935 vergisst das Teilen durch 100; „9,35 ist größer als 2,75“ vergleicht den Eurobetrag mit dem Prozentsatz statt mit dem Rabatt von 51 €.",
-   "h": "Rechne beide Prozentwerte in Euro aus, dann kannst du sie vergleichen.",
+   "w": "Gegeben: 340 €, Rabatt 15 %, Zinssatz 2,75 %. Gesucht: Rabatt in € und Zinsen in € vergleichen. Ansatz: beide als Prozentwert von 340 € berechnen. Rechnung: 340 : 100 · 15 = 51 €; 340 : 100 · 2,75 = 9,35 €. Antwort: 51 € ist mehr als 9,35 €. Falsch: 340 · 2,75 = 935 vergisst das Teilen durch 100; „5,10 € Rabatt“ entsteht, wenn man 1,5 % statt 15 % von 340 € nimmt (340 : 100 · 1,5 = 5,10); der Rabatt beträgt aber 15 %, also 51 €.",
+   "h": "Rechne beide Prozentwerte in Euro aus, dann kannst du sie vergleichen. Achte auf das Komma beim Rabatt: 15 % sind nicht 1,5 %, denn 1,5 % von 340 € wären nur 5,10 €.",
    "bezug": {
     "thema_schluessel": "bruch.prozent",
     "lernziel": "rabatt_aufschlag"

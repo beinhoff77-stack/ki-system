@@ -86,8 +86,8 @@
     "einheit": "Haare"
    },
    "c": "(1 / 10 ** 3) / (5 / 10 ** 5)",
-   "w": "Gegeben: 1 mm = 10^(−3) m, Haardicke 5 · 10^(−5) m. Gesucht: Anzahl Haare. Ansatz: 10^(−3) m geteilt durch 5 · 10^(−5) m. Rechnung: 10^(−3) = 0,001 und 5 · 10^(−5) = 0,00005; 0,001 : 0,00005 = 20. Mit Potenzen: 10^(−3) : 10^(−5) = 10^(−3 − (−5)) = 10^2 = 100; 100 : 5 = 20. Antwort: 20 Haare.",
-   "h": "Beim Teilen von Zehnerpotenzen subtrahierst du die Hochzahlen. −3 minus −5 ist …?",
+   "w": "Gegeben: 1 mm = 10^(−3) m, Haardicke 5 · 10^(−5) m. Gesucht: Anzahl Haare. Ansatz: 10^(−3) m geteilt durch 5 · 10^(−5) m. Rechnung: 10^(−3) = 0,001 und 5 · 10^(−5) = 0,00005; 0,001 : 0,00005 = 20. Antwort: 20 Haare. Probe: 20 · 0,00005 = 0,001.",
+   "h": "Schreibe beide Längen als Dezimalzahl: 10^(−3) m = 0,001 m und 5 · 10^(−5) m = 0,00005 m. Wie oft passt die kleine Zahl in die große?",
    "bezug": {
     "thema_schluessel": "terme.potenzgesetze",
     "lernziel": "negativer_exponent"
@@ -118,14 +118,14 @@
     "text": "Ein Sandkorn ist 4 · 10^(−4) m dick, ein Haar 5 · 10^(−5) m (Teil b). Welche Aussage stimmt?"
    },
    "a": [
-    "Das Sandkorn ist 8-mal so dick wie das Haar, denn 4 · 10^(−4) = 40 · 10^(−5) und 40 : 5 = 8",
     "Das Haar ist dicker, denn 5 ist größer als 4",
+    "Das Sandkorn ist 8-mal so dick wie das Haar, denn 4 · 10^(−4) = 40 · 10^(−5) und 40 : 5 = 8",
     "Das Sandkorn ist 80-mal so dick, denn 4 : 5 = 0,8 und 10^(−4) : 10^(−5) = 100"
    ],
    "o": {
-    "index": 0
+    "index": 1
    },
-   "w": "Gegeben: Sandkorn 4 · 10^(−4) m, Haar 5 · 10^(−5) m. Gesucht: Vergleich. Ansatz: beide mit der gleichen Zehnerpotenz schreiben. Rechnung: 4 · 10^(−4) = 40 · 10^(−5); 40 · 10^(−5) : 5 · 10^(−5) = 8. Antwort: 8-mal so dick. Probe: 0,0004 : 0,00005 = 8. Falsch: „5 ist größer als 4“ übersieht die Hochzahlen (10^(−5) ist zehnmal kleiner als 10^(−4)); 10^(−4) : 10^(−5) ist nicht 100, sondern 10^(−4 − (−5)) = 10^1 = 10 (dann 0,8 · 10 = 8).",
+   "w": "Gegeben: Sandkorn 4 · 10^(−4) m, Haar 5 · 10^(−5) m. Gesucht: Vergleich. Ansatz: beide mit der gleichen Zehnerpotenz schreiben. Rechnung: 4 · 10^(−4) = 40 · 10^(−5); (40 · 10^(−5)) : (5 · 10^(−5)) = 40 : 5 = 8. Antwort: 8-mal so dick. Probe: 0,0004 : 0,00005 = 8. Falsch: „5 ist größer als 4“ übersieht die Hochzahlen (10^(−5) ist zehnmal kleiner als 10^(−4)); 10^(−4) : 10^(−5) ist nicht 100, sondern 0,0001 : 0,00001 = 10 (dann 0,8 · 10 = 8).",
    "h": "Schreibe beide Dicken mit der gleichen Zehnerpotenz, dann kannst du die Zahlen vor dem Malpunkt vergleichen.",
    "bezug": {
     "thema_schluessel": "terme.potenzgesetze",

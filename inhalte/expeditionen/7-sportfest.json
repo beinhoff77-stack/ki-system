@@ -5,7 +5,7 @@
  },
  "titel": "Sportfest-Auswertung",
  "autor": "Claude (Auftrag Expeditionen Klasse 6 und 7)",
- "einleitung": "Beim Sportfest laufen die Klassen 7a und 7b die 60 Meter. Alle Zeiten werden notiert. Du wertest sie aus und entscheidest, welche Klasse insgesamt schneller war.",
+ "einleitung": "Beim Sportfest laufen die Klassen 7a und 7b die 60 Meter. Alle Zeiten werden notiert. Du wertest sie aus und entscheidest, welche Klasse gemessen am Median schneller war.",
  "voraussetzungen": [
   {
    "thema_schluessel": "daten.boxplot",
@@ -90,15 +90,15 @@
    "k": "d",
    "y": "zahl",
    "f": {
-    "text": "Ein Säulendiagramm der 7b zeigt die Zahl der Kinder je Zeit: Die Säule bei 9,8 s ist 2 hoch, bei 10,2 s ist sie 4 hoch, bei 10,6 s ist sie 3 hoch und bei 11,2 s ist sie 1 hoch. Wie viel Prozent der Klasse sind schneller als 10,5 s?"
+    "text": "Von den 10 Kindern der 7b (Teil c) sind 2 Kinder in 9,8 s, 4 Kinder in 10,2 s, 3 Kinder in 10,6 s und 1 Kind in 11,2 s gelaufen. Wie viel Prozent der Klasse sind schneller als 10,5 s?"
    },
    "o": {
     "wert": 60,
     "einheit": "%"
    },
    "c": "(2 + 4) / 10 * 100",
-   "w": "Gegeben: Säulenhöhen 2, 4, 3, 1 (zusammen 10 Kinder). Gesucht: Anteil derer mit Zeit unter 10,5 s in Prozent. Ansatz: Säulen bei 9,8 s und 10,2 s addieren, durch 10 teilen. Rechnung: 2 + 4 = 6; 6 : 10 = 0,6 = 60 %. Antwort: 60 % der Klasse.",
-   "h": "Welche Säulen gehören zu Zeiten unter 10,5 s? Addiere ihre Höhen.",
+   "w": "Gegeben: Häufigkeiten 2, 4, 3, 1 (zusammen 10 Kinder). Gesucht: Anteil derer mit Zeit unter 10,5 s in Prozent. Ansatz: Häufigkeiten bei 9,8 s und 10,2 s addieren, durch 10 teilen. Rechnung: 2 + 4 = 6; 6 : 10 = 0,6 = 60 %. Antwort: 60 % der Klasse.",
+   "h": "Welche Zeiten sind kleiner als 10,5 s? Addiere die Zahl der Kinder dazu.",
    "bezug": {
     "thema_schluessel": "daten.darstellen",
     "lernziel": "saeulendiagramm"
@@ -108,7 +108,7 @@
    "k": "e",
    "y": "auswahl",
    "f": {
-    "text": "Median der Klasse 7a: 10,3 s (Teil a). Die geordneten Zeiten der 7b sind 9,8; 9,8; 10,2; 10,2; 10,2; 10,2; 10,6; 10,6; 10,6; 11,2. Welche Klasse war insgesamt schneller?"
+    "text": "Median der Klasse 7a: 10,3 s (Teil a). Die geordneten Zeiten der 7b sind 9,8; 9,8; 10,2; 10,2; 10,2; 10,2; 10,6; 10,6; 10,6; 11,2. Welche Klasse war gemessen am Median schneller?"
    },
    "a": [
     "Klasse 7b: Ihr Median 10,2 s (Mittel aus 5. und 6. Wert) ist kleiner als 10,3 s",
@@ -118,7 +118,7 @@
    "o": {
     "index": 0
    },
-   "w": "Gegeben: 7a-Median 10,3 s; 7b-Zeiten (10 Werte). Gesucht: Welche Klasse ist insgesamt schneller? Ansatz: Median der 7b bestimmen, bei gerader Anzahl Mittel der beiden mittleren Werte. Rechnung: 5. Wert 10,2; 6. Wert 10,2; (10,2 + 10,2) : 2 = 10,2. 10,2 < 10,3. Antwort: Die 7b war insgesamt schneller. Falsch: Die Bestzeit sagt nur etwas über ein Kind, nicht über die Klasse; beim Laufen ist eine kleinere Zeit besser, „größer ist besser“ gilt hier nicht.",
+   "w": "Gegeben: 7a-Median 10,3 s; 7b-Zeiten (10 Werte). Gesucht: Welche Klasse ist gemessen am Median schneller? Ansatz: Median der 7b bestimmen, bei gerader Anzahl Mittel der beiden mittleren Werte. Rechnung: 5. Wert 10,2; 6. Wert 10,2; (10,2 + 10,2) : 2 = 10,2. 10,2 < 10,3. Antwort: Die 7b war gemessen am Median schneller (10,2 s). Falsch: Die Bestzeit sagt nur etwas über ein Kind, nicht über die Klasse; beim Laufen ist eine kleinere Zeit besser, „größer ist besser“ gilt hier nicht.",
    "h": "Berechne den Median der 7b. Bei Laufzeiten ist die kleinere Zahl die bessere.",
    "bezug": {
     "thema_schluessel": "daten.boxplot",

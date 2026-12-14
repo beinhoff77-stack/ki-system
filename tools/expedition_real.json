@@ -1,8 +1,54 @@
 {
- "bezug": {"bruch.prozent": [24, 11], "terme.umformen": [29, 3], "finanzen.zinsen": [71, 2], "terme.umformen_teil2": [277, 305], "geometrie.winkelsaetze": [98, 92], "bruch.prozent_grundwert": [94, 55], "messen.flaechen_vielecke": [99, 93]},
- "funktion": {"schule.expedition_importieren(jsonb, text)": "b0f7bee5497d43a77b6755a2ba2f5a78", "schule.expedition_zustand(bigint, schule.expedition)": "9411b5b3b625d1e475fd192a78d9f5b9", "schule.expedition_sichtbar(bigint, schule.expedition)": "0b18870ac9f50d3fe2e512c5c2ed02db", "schule.expedition_voraussetzungen_ok(bigint, schule.expedition)": "fa925b82cd798e1121d98bde982a39a4"},
- "fremd_aufgabe": [90, "e6f522b20895f4f4786e80a2c0a1c845"],
- "fremd_station": [21, "717561dd4c35b6d6e7d693ad17c81dd9"],
- "fremd_expedition": [21, "0d448da52001514e04ee2c8e8875e4c0"],
- "fremd_station_expedition": [21, "75c444046d9cae583b9dd88e7336187f"]
+ "bezug": {
+  "bruch.prozent": [
+   24,
+   11
+  ],
+  "terme.umformen": [
+   29,
+   3
+  ],
+  "finanzen.zinsen": [
+   71,
+   2
+  ],
+  "terme.umformen_teil2": [
+   277,
+   305
+  ],
+  "geometrie.winkelsaetze": [
+   98,
+   92
+  ],
+  "bruch.prozent_grundwert": [
+   94,
+   55
+  ],
+  "messen.flaechen_vielecke": [
+   99,
+   93
+  ]
+ },
+ "funktion": {
+  "schule.expedition_importieren(jsonb, text)": "b0f7bee5497d43a77b6755a2ba2f5a78",
+  "schule.expedition_zustand(bigint, schule.expedition)": "896b52f1480397fb59a60eded66f6b43",
+  "schule.expedition_sichtbar(bigint, schule.expedition)": "0b18870ac9f50d3fe2e512c5c2ed02db",
+  "schule.expedition_voraussetzungen_ok(bigint, schule.expedition)": "fa925b82cd798e1121d98bde982a39a4"
+ },
+ "fremd_aufgabe": [
+  90,
+  "e6f522b20895f4f4786e80a2c0a1c845"
+ ],
+ "fremd_station": [
+  21,
+  "717561dd4c35b6d6e7d693ad17c81dd9"
+ ],
+ "fremd_expedition": [
+  21,
+  "0d448da52001514e04ee2c8e8875e4c0"
+ ],
+ "fremd_station_expedition": [
+  21,
+  "75c444046d9cae583b9dd88e7336187f"
+ ]
 }

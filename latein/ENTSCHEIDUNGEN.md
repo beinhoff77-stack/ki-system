@@ -59,3 +59,9 @@ Vor der Vorlage einer Etappe müssen mindestens zwei am Entwurf unbeteiligte Pr�
 - Prüfen. Für jedes Kernziel eine eigenständige Leistung ohne verratende Hinweise verlangen. Geprüft wird auch an unbekannten Beispielen. Blindes Raten, Wiedererkennen derselben Lösungen und das Ansammeln von Zufallstreffern gezielt testen. Erfolg mit Hilfe getrennt ausweisen.
 
 Beide Prüfberichte nennen Fassung, konkrete Aufgaben, Testwege, Befunde und ein Ja oder Nein je Bereich. Ein Nein oder eine fehlende Prüfung verhindert die Freigabe. Geänderte Teile und ihre Abhängigkeiten erneut prüfen lassen. Die Projektleitung spielt die Fassung vor der Vorlage selbst auf kleinem Bildschirm durch. Technische Selbsttests allein reichen nicht.
+
+## Vorwissen und Comicbilder · 15.12.2026
+
+Beide Prüfer kontrollieren für jede Aufgabe, wo das Kind die nötigen Wörter, Regeln und deutschen Fachbegriffe gelernt hat. Was noch unbekannt ist, vorher verständlich einführen oder als Hilfe mitgeben, sofern es kein Prüfziel ist. Ein freiwilliges Entdeckungsrätsel darf zum Vermuten einladen. Es zählt nicht als Nachweis. Etappe 0 endet nach der Schriftrolle. Die Grundform und sedēre gehören in den Unterricht von Etappe 1.
+
+Comics dürfen den Einstieg gestalten. Auf weiteren Unterrichtskarten nur einsetzen, wenn sie etwas erklären, eine Beobachtung ermöglichen oder als Merkhilfe dienen. Bei Aufgaben darf das Bild die Lösung nicht verraten. Gegebenenfalls erst bei der Auflösung zeigen. Beide Prüfer achten darauf. Die Gestaltung der Sammelkarten bleibt davon unberührt.

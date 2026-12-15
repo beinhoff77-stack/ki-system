@@ -1,0 +1,129 @@
+{
+ "schluessel": "6-preisschilder",
+ "klasse": {
+  "gym_by": 6
+ },
+ "titel": "Preisschilder",
+ "autor": "Claude (Auftrag Expeditionen Klasse 6 und 7)",
+ "einleitung": "Auf dem Wochenmarkt stehen Preise pro Kilogramm auf den Schildern, die Waren werden in Gramm abgewogen. Du rechnest um, rundest die Preise auf Cent und vergleichst Gewichte, die mal als Bruch und mal als Dezimalzahl angegeben sind.",
+ "voraussetzungen": [
+  {
+   "thema_schluessel": "groessen.einheiten",
+   "lernziel": "masse"
+  },
+  {
+   "thema_schluessel": "bruch.dezimal",
+   "lernziel": "runden"
+  },
+  {
+   "thema_schluessel": "bruch.dezimal",
+   "lernziel": "dezimal_zu_bruch"
+  },
+  {
+   "thema_schluessel": "bruch.brueche",
+   "lernziel": "vergleichen"
+  }
+ ],
+ "teile": [
+  {
+   "k": "a",
+   "y": "zahl",
+   "f": {
+    "text": "Am Obststand kaufst du 3 Tüten Äpfel mit je 850 g. Wie viel wiegen die Äpfel zusammen in Kilogramm?"
+   },
+   "o": {
+    "wert": 2.55,
+    "einheit": "kg"
+   },
+   "c": "3 * 850 / 1000",
+   "w": "Gegeben: 3 Tüten zu je 850 g. Gesucht: Gesamtgewicht in kg. Ansatz: erst in g, dann in kg umrechnen (1 kg = 1000 g). Rechnung: 3 · 850 = 2550; 2550 g = (2550 : 1000) kg = 2,55 kg. Antwort: Die Äpfel wiegen 2,55 kg.",
+   "h": "Rechne erst alles in Gramm zusammen. Wie viele Gramm sind 1 kg?",
+   "bezug": {
+    "thema_schluessel": "groessen.einheiten",
+    "lernziel": "masse"
+   }
+  },
+  {
+   "k": "b",
+   "y": "zahl",
+   "f": {
+    "text": "Das Schild nennt 2,48 € je Kilogramm. Die Äpfel wiegen 2,55 kg (Teil a). Wie viel kosten sie, auf Cent gerundet?"
+   },
+   "o": {
+    "wert": 6.32,
+    "einheit": "€"
+   },
+   "c": "round(2.55 * 2.48, 2)",
+   "w": "Gegeben: 2,55 kg, Preis 2,48 € je kg. Gesucht: Preis, auf Cent (zwei Stellen) gerundet. Ansatz: Gewicht mal Kilopreis. Rechnung: 2,55 · 2,48 = 6,324; die dritte Stelle ist 4, also abrunden: 6,32. Antwort: Die Äpfel kosten 6,32 €.",
+   "h": "Multipliziere die beiden Dezimalzahlen und runde dann auf zwei Stellen nach dem Komma.",
+   "bezug": {
+    "thema_schluessel": "bruch.dezimal",
+    "lernziel": "runden"
+   }
+  },
+  {
+   "k": "c",
+   "y": "luecken",
+   "f": {
+    "text": "Eine Tüte Kirschen wiegt 0,375 kg. Schreibe 0,375 als vollständig gekürzten Bruch von 1 kg.",
+    "schablone": "□/□",
+    "hinweis": "Trage zuerst den Zähler, dann den Nenner ein"
+   },
+   "o": {
+    "werte": [
+     3,
+     8
+    ]
+   },
+   "c": [
+    "3",
+    "8"
+   ],
+   "w": "0,375 sind 375 Tausendstel: 375/1000. Kürzen mit 125: 375 : 125 = 3 und 1000 : 125 = 8. Antwort: 0,375 = 3/8. Probe: 3 : 8 = 0,375.",
+   "h": "Die letzte Stelle von 0,375 sind Tausendstel. Welche Zahl teilt 375 und 1000 gleichzeitig?",
+   "bezug": {
+    "thema_schluessel": "bruch.dezimal",
+    "lernziel": "dezimal_zu_bruch"
+   }
+  },
+  {
+   "k": "d",
+   "y": "auswahl",
+   "f": {
+    "text": "Drei Tüten Beeren: Die erste wiegt 3/8 kg (Teil c), die zweite 0,38 kg, die dritte 37/100 kg. Wie lautet die Reihenfolge von leicht nach schwer?"
+   },
+   "a": [
+    "0,38 < 3/8 < 37/100",
+    "37/100 < 3/8 < 0,38",
+    "3/8 < 37/100 < 0,38"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Gegeben: 3/8, 0,38, 37/100. Gesucht: Reihenfolge von leicht nach schwer. Ansatz: alles als Dezimalzahl schreiben. Rechnung: 3/8 = 3 : 8 = 0,375; 37/100 = 0,37; 0,38 bleibt. Antwort: 0,37 < 0,375 < 0,38, also 37/100 < 3/8 < 0,38. Falsch: 0,38 < 3/8 < 37/100 ist die umgekehrte Reihenfolge (von schwer nach leicht); 3/8 < 37/100 < 0,38 entsteht, wenn man 3/8 mit 0,3 ansetzt und die Teilung 3 : 8 nicht ausführt.",
+   "h": "Teile bei 3/8 den Zähler durch den Nenner und vergleiche dann alle drei Dezimalzahlen stellenweise.",
+   "bezug": {
+    "thema_schluessel": "bruch.brueche",
+    "lernziel": "vergleichen"
+   }
+  },
+  {
+   "k": "e",
+   "y": "zahl",
+   "f": {
+    "text": "Du kaufst die Äpfel für 6,32 € (Teil b) und eine Tüte mit 0,375 kg Kirschen zu 7,90 € je kg. Der Preis der Kirschen wird auf Cent gerundet. Du zahlst mit einem 20-€-Schein. Wie viel Rückgeld bekommst du?"
+   },
+   "o": {
+    "wert": 10.72,
+    "einheit": "€"
+   },
+   "c": "20 - 6.32 - round(0.375 * 7.9, 2)",
+   "w": "Gegeben: Äpfel 6,32 €, Kirschen 0,375 kg zu 7,90 € je kg, gezahlt 20 €. Gesucht: Rückgeld. Ansatz: Kirschenpreis gerundet, dann Summe von 20 € abziehen. Rechnung: 0,375 · 7,90 = 2,9625; gerundet 2,96 €. 6,32 + 2,96 = 9,28; 20 − 9,28 = 10,72. Antwort: Du bekommst 10,72 € zurück.",
+   "h": "Runde den Kirschenpreis zuerst auf Cent. Dann ziehst du beide Preise vom Schein ab.",
+   "bezug": {
+    "thema_schluessel": "bruch.dezimal",
+    "lernziel": "runden"
+   }
+  }
+ ]
+}

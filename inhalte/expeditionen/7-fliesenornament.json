@@ -1,0 +1,136 @@
+{
+ "schluessel": "7-fliesenornament",
+ "klasse": {
+  "gym_by": 7
+ },
+ "titel": "Fliesenornament",
+ "autor": "Claude (Auftrag Expeditionen Klasse 6 und 7)",
+ "einleitung": "Ein Fliesenleger entwirft ein Ornament für den Schulflur. Eine dreieckige Fliese hat die Ecken A(1|1), B(4|1) und C(2|3) in einem Koordinatensystem; eine Längeneinheit entspricht 10 cm. Das Muster entsteht durch Spiegeln und Verschieben.",
+ "voraussetzungen": [
+  {
+   "thema_schluessel": "abbildungen.kongruenz",
+   "lernziel": "achsenspiegelung"
+  },
+  {
+   "thema_schluessel": "abbildungen.kongruenz",
+   "lernziel": "symmetrie"
+  },
+  {
+   "thema_schluessel": "abbildungen.kongruenz_teil2",
+   "lernziel": "verschiebung"
+  },
+  {
+   "thema_schluessel": "geometrie.grundbegriffe",
+   "lernziel": "koordinaten"
+  }
+ ],
+ "teile": [
+  {
+   "k": "a",
+   "y": "luecken",
+   "f": {
+    "text": "Die Fliese ABC wird an der y-Achse gespiegelt. Gib die Koordinaten des Bildpunkts von C(2|3) an.",
+    "schablone": "C′(□|□)",
+    "hinweis": "Trage zuerst die x-, dann die y-Koordinate ein"
+   },
+   "o": {
+    "werte": [
+     -2,
+     3
+    ]
+   },
+   "c": [
+    "-2",
+    "3"
+   ],
+   "w": "Bei der Spiegelung an der y-Achse bleibt die y-Koordinate gleich, und die x-Koordinate wechselt das Vorzeichen. Aus (2|3) wird (−2|3). Probe: C und C′ haben von der y-Achse jeweils den Abstand 2.",
+   "h": "Die y-Achse ist die senkrechte Achse. Welcher Wert ändert sich beim Spiegeln an ihr?",
+   "bezug": {
+    "thema_schluessel": "abbildungen.kongruenz",
+    "lernziel": "achsenspiegelung"
+   }
+  },
+  {
+   "k": "b",
+   "y": "zahl",
+   "f": {
+    "text": "Fliese ABC (A(1|1), B(4|1), C(2|3)) und ihr Spiegelbild A′B′C′ an der y-Achse (Teil a) bilden zusammen eine Figur. Das Dreieck ABC selbst hat keine Symmetrie, weil alle drei Seiten verschieden lang sind. Wie viele Symmetrieachsen hat die Gesamtfigur?"
+   },
+   "o": {
+    "wert": 1
+   },
+   "c": "1",
+   "w": "Gegeben: Dreieck ABC mit drei verschieden langen Seiten (AB = 3, AC = √5, BC = √8) und sein Spiegelbild A′B′C′ an der y-Achse. Gesucht: Anzahl der Symmetrieachsen der Gesamtfigur. Ansatz: Eine Symmetrieachse bildet die Gesamtfigur auf sich selbst ab. Rechnung: Die Seiten sind verschieden lang. Darum kann keine Spiegelung ABC auf sich selbst abbilden. Sie müsste also die Dreiecke tauschen. B muss zu B′, weil dort dieselben beiden Seitenlängen zusammenstoßen (3 und √8). Die Mittelsenkrechte von BB′ ist die y-Achse. Nur sie kommt infrage, und sie passt: Sie bildet auch A auf A′ und C auf C′ ab. Antwort: Die Gesamtfigur hat genau 1 Symmetrieachse, die y-Achse.",
+   "h": "Ein Dreieck mit drei verschiedenen Seiten hat keine eigene Symmetrie. Welche Gerade vertauscht Fliese und Spiegelbild? Achte darauf, welcher Punkt auf B′ fallen muss.",
+   "bezug": {
+    "thema_schluessel": "abbildungen.kongruenz",
+    "lernziel": "symmetrie"
+   }
+  },
+  {
+   "k": "c",
+   "y": "luecken",
+   "f": {
+    "text": "Das ganze Muster (Teil b) wird um 6 Einheiten nach rechts und um 4 Einheiten nach unten verschoben. Der Punkt B′(−4|1) wird dabei auf einen Bildpunkt abgebildet. Gib dessen Koordinaten an.",
+    "schablone": "B″(□|□)",
+    "hinweis": "Trage zuerst die x-, dann die y-Koordinate ein"
+   },
+   "o": {
+    "werte": [
+     2,
+     -3
+    ]
+   },
+   "c": [
+    "-4 + 6",
+    "1 - 4"
+   ],
+   "w": "Nach rechts heißt: x-Koordinate plus 6. Nach unten heißt: y-Koordinate minus 4. Rechnung: −4 + 6 = 2; 1 − 4 = −3. Antwort: B″(2|−3).",
+   "h": "Nach rechts erhöht die x-Koordinate, nach unten verkleinert die y-Koordinate.",
+   "bezug": {
+    "thema_schluessel": "abbildungen.kongruenz_teil2",
+    "lernziel": "verschiebung"
+   }
+  },
+  {
+   "k": "d",
+   "y": "zahl",
+   "f": {
+    "text": "Der Punkt B(4|1) und sein Spiegelpunkt B′(−4|1) liegen auf einer waagerechten Linie. Eine Längeneinheit sind 10 cm. Wie viele Zentimeter ist B von B′ entfernt?"
+   },
+   "o": {
+    "wert": 80,
+    "einheit": "cm"
+   },
+   "c": "(4 - (-4)) * 10",
+   "w": "Gegeben: B(4|1), B′(−4|1), 1 Einheit = 10 cm. Gesucht: Abstand in cm. Ansatz: gleiche y-Koordinate, also Unterschied der x-Koordinaten. Rechnung: 4 − (−4) = 8 Einheiten; 8 · 10 cm = 80 cm. Antwort: 80 cm.",
+   "h": "Punkte mit gleicher y-Koordinate: Zähle die Einheiten auf der x-Achse zwischen 4 und −4.",
+   "bezug": {
+    "thema_schluessel": "geometrie.grundbegriffe",
+    "lernziel": "koordinaten"
+   }
+  },
+  {
+   "k": "e",
+   "y": "auswahl",
+   "f": {
+    "text": "Der Punkt C(2|3) wird zuerst um 6 nach rechts und 4 nach unten verschoben und dann an der y-Achse gespiegelt. Wo landet er?"
+   },
+   "a": [
+    "(4|−1)",
+    "(8|1)",
+    "(8|−1)",
+    "(−8|−1)"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Gegeben: C(2|3), Verschiebung (6 nach rechts, 4 nach unten), dann Spiegelung an der y-Achse. Gesucht: Endpunkt. Ansatz: Schritt für Schritt in der angegebenen Reihenfolge. Rechnung: Verschieben: (2 + 6|3 − 4) = (8|−1); Spiegeln an der y-Achse: x wechselt das Vorzeichen, (−8|−1). Antwort: (−8|−1). Falsch: (4|−1) entsteht, wenn man zuerst spiegelt (−2|3) und dann verschiebt, die Reihenfolge ist aber vorgegeben; (8|1) spiegelt an der x-Achse statt an der y-Achse (y wechselt das Vorzeichen); (8|−1) vergisst die Spiegelung.",
+   "h": "Führe die beiden Abbildungen genau in der genannten Reihenfolge aus und notiere nach jedem Schritt den Punkt.",
+   "bezug": {
+    "thema_schluessel": "geometrie.grundbegriffe",
+    "lernziel": "koordinaten"
+   }
+  }
+ ]
+}

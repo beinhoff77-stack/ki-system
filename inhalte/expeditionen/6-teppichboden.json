@@ -1,0 +1,123 @@
+{
+ "schluessel": "6-teppichboden",
+ "klasse": {
+  "gym_by": 6
+ },
+ "titel": "Teppichboden",
+ "autor": "Claude (Auftrag Expeditionen Klasse 6 und 7)",
+ "einleitung": "Dein Zimmer bekommt einen neuen Teppichboden. Es ist ein Rechteck mit einem trapezförmigen Erker, und ein Einbauschrank steht fest im Raum. Du berechnest die Fläche, die wirklich belegt wird, und den Preis.",
+ "voraussetzungen": [
+  {
+   "thema_schluessel": "messen.flaechen_vielecke",
+   "lernziel": "trapez"
+  },
+  {
+   "thema_schluessel": "messen.flaechen_vielecke",
+   "lernziel": "zusammengesetzt"
+  },
+  {
+   "thema_schluessel": "messen.flaechen",
+   "lernziel": "rechteck"
+  },
+  {
+   "thema_schluessel": "bruch.rechnen",
+   "lernziel": "dezimal_mal"
+  }
+ ],
+ "teile": [
+  {
+   "k": "a",
+   "y": "zahl",
+   "f": {
+    "text": "Das Zimmer ist 6 m lang und 4,5 m breit. Wie groß ist die Grundfläche des Rechtecks?"
+   },
+   "o": {
+    "wert": 27,
+    "einheit": "m²"
+   },
+   "c": "6 * 4.5",
+   "w": "Gegeben: Länge 6 m, Breite 4,5 m. Gesucht: Flächeninhalt. Ansatz: Länge mal Breite. Rechnung: 6 · 4,5 = 27. Antwort: Das Zimmer hat 27 m².",
+   "h": "Rechteck: Länge mal Breite.",
+   "bezug": {
+    "thema_schluessel": "messen.flaechen",
+    "lernziel": "rechteck"
+   }
+  },
+  {
+   "k": "b",
+   "y": "zahl",
+   "f": {
+    "text": "Der Erker ist ein Trapez. Die beiden parallelen Seiten sind 4 m und 2 m lang, der Abstand zwischen ihnen (die Höhe) beträgt 1,5 m. Wie groß ist die Fläche des Erkers?"
+   },
+   "o": {
+    "wert": 4.5,
+    "einheit": "m²"
+   },
+   "c": "(4 + 2) / 2 * 1.5",
+   "w": "Gegeben: parallele Seiten a = 4 m, c = 2 m, Höhe h = 1,5 m. Gesucht: Trapezfläche. Ansatz: A = (a + c) : 2 · h. Rechnung: (4 + 2) : 2 = 3; 3 · 1,5 = 4,5. Antwort: Der Erker hat 4,5 m².",
+   "h": "Beim Trapez nimmst du den Mittelwert der beiden parallelen Seiten mal die Höhe.",
+   "bezug": {
+    "thema_schluessel": "messen.flaechen_vielecke",
+    "lernziel": "trapez"
+   }
+  },
+  {
+   "k": "c",
+   "y": "zahl",
+   "f": {
+    "text": "Das Zimmer hat 27 m² (Teil a), der Erker 4,5 m² (Teil b). Der Einbauschrank ist 2 m lang und 0,6 m breit und bekommt keinen Teppich. Wie viel Quadratmeter Teppich werden gebraucht?"
+   },
+   "o": {
+    "wert": 30.3,
+    "einheit": "m²"
+   },
+   "c": "27 + 4.5 - 2 * 0.6",
+   "w": "Gegeben: Zimmer 27 m², Erker 4,5 m², Schrank 2 m · 0,6 m. Gesucht: Teppichfläche. Ansatz: Zimmer + Erker − Schrankfläche. Rechnung: 2 · 0,6 = 1,2; 27 + 4,5 − 1,2 = 30,3. Antwort: Es werden 30,3 m² gebraucht.",
+   "h": "Rechne die Fläche des Schranks aus und ziehe sie von der Summe aus Zimmer und Erker ab.",
+   "bezug": {
+    "thema_schluessel": "messen.flaechen_vielecke",
+    "lernziel": "zusammengesetzt"
+   }
+  },
+  {
+   "k": "d",
+   "y": "zahl",
+   "f": {
+    "text": "Der Teppich kostet 14,50 € je Quadratmeter. Gebraucht werden 30,3 m² (Teil c). Wie viel kostet der Teppich?"
+   },
+   "o": {
+    "wert": 439.35,
+    "einheit": "€"
+   },
+   "c": "30.3 * 14.5",
+   "w": "Gegeben: 30,3 m², 14,50 € je m². Gesucht: Gesamtpreis. Ansatz: Fläche mal Preis je m². Rechnung: 30,3 · 14,5 = 439,35. Antwort: Der Teppich kostet 439,35 €.",
+   "h": "Multipliziere die beiden Dezimalzahlen und achte auf die Nachkommastellen (1 + 1 = 2).",
+   "bezug": {
+    "thema_schluessel": "bruch.rechnen",
+    "lernziel": "dezimal_mal"
+   }
+  },
+  {
+   "k": "e",
+   "y": "auswahl",
+   "f": {
+    "text": "Ein Freund rechnet dein Zimmer nach, macht aber einen Fehler. Welche Rechnung ergibt die richtige Teppichfläche (Zimmer 27 m², Erker (4 m + 2 m) : 2 · 1,5 m, Schrank 2 m · 0,6 m)?"
+   },
+   "a": [
+    "27 + 6 − 1,2 = 31,8",
+    "27 + 4,5 + 1,2 = 32,7",
+    "27 + 4,5 − 1,2 = 30,3",
+    "27 + 4,5 − 2 − 0,6 = 28,9"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Gegeben: Zimmer 27 m², Erker 4,5 m², Schrank 1,2 m². Gesucht: richtige Gesamtfläche. Ansatz: Zimmer plus Erker minus Schrank. Rechnung: 27 + 4,5 = 31,5; 31,5 − 1,2 = 30,3. Antwort: 27 + 4,5 − 1,2 = 30,3. Falsch: 27 + 6 − 1,2 rechnet den Erker als Rechteck 4 m · 1,5 m = 6 m² (Trapez nicht gemittelt); 27 + 4,5 + 1,2 addiert den Schrank statt ihn abzuziehen; 27 + 4,5 − 2 − 0,6 zieht Länge und Breite des Schranks einzeln ab statt seiner Fläche 1,2 m².",
+   "h": "Prüfe bei jeder Rechnung: Ist der Erker ein Trapez? Wird der Schrank als Fläche abgezogen?",
+   "bezug": {
+    "thema_schluessel": "messen.flaechen_vielecke",
+    "lernziel": "zusammengesetzt"
+   }
+  }
+ ]
+}

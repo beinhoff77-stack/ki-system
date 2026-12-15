@@ -372,4 +372,17 @@ Reserve-Städte, die durch die Teilung frei wurden: Kuba: Trinidad, Camagüey, S
 | 7-spielplatz | Concordia-Station | Frankreich und Italien | -75.09978 | 123.332196 |
 | 7-preisentwicklung | Kunlun-Station | China | -80.417139 | 77.116111 |
 | 7-pflasterplatz | Dome-Fuji-Station | Japan | -77.316944 | 39.703333 |
+| 6-pizzaabend | Orcadas-Station | Argentinien | -60.73796 | -44.73789 |
+| 6-preisschilder | Mirny-Station | Russland | -66.55312 | 93.00972 |
+| 6-rezept | Matienzo-Station | Argentinien | -64.97566 | -60.0715 |
+| 6-teppichboden | Taishan-Station | China | -73.86389 | 76.97417 |
+| 6-regentonne | Aboa-Station | Finnland | -73.04228 | -13.40735 |
+| 6-groessenordnungen | SANAE IV | Südafrika | -71.67361 | -2.82861 |
+| 6-sparbuch | Molodjoschnaja-Station (Molodyozhnaya) | Russland | -67.6659 | 45.84114 |
+| 6-klassenumfrage | Tor-Station | Norwegen | -71.88948 | 5.15955 |
+| 7-seerosenteich | Svea-Station | Schweden | -74.58333 | -11.21667 |
+| 7-fliesenornament | Fossil-Bluff-Station | Vereinigtes Königreich | -71.33333 | -68.28333 |
+| 7-taxi_leihrad | Gabriel-de-Castilla-Station | Spanien | -62.97695 | -60.67531 |
+| 7-sportfest | Sky-Blu-Station | Vereinigtes Königreich | -74.85634 | -71.58682 |
+| 7-treffpunkt | Belgrano-II-Station | Argentinien | -77.8737 | -34.62759 |
 <!-- AUTO:ENDE -->

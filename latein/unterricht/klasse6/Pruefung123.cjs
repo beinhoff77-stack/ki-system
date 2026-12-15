@@ -12,6 +12,8 @@ const de=new Set('ab aber achte alle allein alles als also am an anders angabe a
 for(const x of 'male bestimmten artikel hausherr jeweils hauses sächlich neutrum vertritt verbinden zeigst gegensatz erklärst sitze froh glücklich fröhlich erfreut deutschen ausdruck wortstellung genügt verbzahl seiten endungen leidet'.split(' ')) de.add(x)
 for(const x of 'schuften abmühen unter plagen anstrengen wollen je rolle ändern möchtest aufgaben machen brauchen'.split(' '))de.add(x)
 de.add('springst').add('springen')
+// R4/R6 · Geprüfte deutsche Ergänzungen. a und um nur im benannten Kontext.
+for(const x of 'sitz versuche ähnlichen formen konjugation bus erreichen bist spät dran schnell wenig hast beeilen szene bäcker brot geholt bezahlst morgen bekommt schuld schuldest geld freust substantive geschäft einzahlform satzenden ganz hinten andere richtiges übst verbindung erklärt'.split(' '))de.add(x)
 const wrong=new Set()
 const chunks=['re āre ēre ā ē','a ae us ī domin amīc serv','um t nt clāma negōti ōti'].map(s=>s.split(' '))
 const forms=new Map(), latin=new Set(), errors=[],manual=[],distractors=[]
@@ -33,6 +35,7 @@ function check(s,i,where,allowError=false){
       if(forms.get(x)>i)errors.push(where+' Vorgriff '+x)
       else latin.add(x)
     }else if(chunks.slice(0,i+1).flat().includes(x)||de.has(x)||(x==='um'&&s.includes('geht es um mehrere Gruppen'))) continue
+    else if(i===0&&((x==='a'&&s.includes('a-Konjugation'))||(x==='um'&&(s.includes('um den Bus')||s.includes('um eine Schuld')))))continue
     else if(i===0&&where.includes('Erklärung')&&s.includes('mare heißt „das Meer“')&&s.includes('posse heißt „können“')&&['posse','mare'].includes(x))continue
     else if(allowError&&wrong.has(x))distractors.push(where+' '+x)
     else if(i===0 && ['mare','velle'].includes(x) && tasks[i].some((a,j)=>
@@ -102,7 +105,7 @@ function test(){
  while(!state.done&&n++<95){
  last=i+':'+state.at+' '+step?.frage
  verify(document.documentElement.scrollWidth<=innerWidth+1,'overflow')
- if(!step||step.phase==='karte'||step.phase==='regel'){tap('.next');continue}
+ if(!step||step.phase==='karte'||step.phase==='regel'||step.phase==='pause'){tap('.next');continue}
  seen++
  if(!ok)tap('.reset:last-child')
  else if(step.typ==='tippen'){

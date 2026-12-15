@@ -79,7 +79,7 @@ const DATA=[
     ],
     "hinweis": "Im Labor arbeiten Menschen. Unter großer Hitze können sie leiden. Beides passt je nach Situation.",
     "szene": "Wir arbeiten gemeinsam an einem Modell von Rom.",
-    "frage": "arbeiten (Grundform, kann auch „leiden“ heißen)"
+    "frage": "arbeiten (Grundform)"
    },
    {
     "id": "W-B1-L01-16",
@@ -153,19 +153,19 @@ const DATA=[
     "title": "Vom Sitzen zum Verb",
     "body": "„Sie sitzt.“ Das Wort „sitzt“ sagt, was sie tut. Ein solches Wort heißt Verb. In der Wortliste suchst du seine Grundform. Sie heißt auch Infinitiv.",
     "example": "Sie sitzt. → Ich möchte auch sitzen.",
-    "why": "Hinter „Ich möchte auch …“ passt die Grundform. „Sitzen“ allein verrät noch nicht, wer sitzt."
+    "why": "Hinter „Ich möchte auch …“ passt die Grundform. „Sitzen“ allein verrät noch nicht, wer sitzt. Bei „Ich versuche zu sitzen“ steht vor dem Infinitiv noch „zu“."
    },
    {
     "title": "Ein Wort, zwei Teile",
     "body": "Vergleiche die deutsche und die lateinische Grundform. Der Strich zeigt, wo die Endung beginnt.",
-    "example": "ruf | en   ↔   clāmā | re",
+    "example": "ruf | en   ↔   clāmā | re   ·   sitz | en   ↔   sedē | re",
     "why": "Hier zeigen -en und -re die Grundform an. clāmāre bedeutet „rufen“. Wer ruft, bleibt offen."
    },
    {
     "title": "Der lange Laut gehört dazu",
-    "body": "Den Teil vor der Endung nennen wir Stamm. Er trägt die Bedeutung. Bei deinen Verben auf -āre und -ēre nimmst du nur -re weg.",
+    "body": "Den Teil vor der Endung nennen wir Stamm. Er trägt die Bedeutung. Bei deinen Verben auf -āre und -ēre nimmst du nur -re weg. Verben mit ähnlichen Formen gehören zu einer Gruppe, einer Konjugation.",
     "example": "sedē | re → sedē-   ·   labōrā | re → labōrā-",
-    "why": "Der kleine Strich über dem Vokal zeigt, dass du ihn lang aussprichst. Das ē von sedēre und das ā von labōrāre bleiben im Stamm."
+    "why": "Der Strich über einem Vokal wie a oder e zeigt dir, dass du ihn lang aussprichst. Endet der Stamm hier auf ā, gehört das Verb zur a-Konjugation. Bei ē gehört es zur e-Konjugation."
    },
    {
     "title": "Die Bedeutung entscheidet",
@@ -196,7 +196,7 @@ const DATA=[
     "ziel": "Grundform",
     "phase": "ueben",
     "typ": "tippen",
-    "frage": "Ergänze genau das Verb in seiner Grundform.",
+    "frage": "Ergänze das deutsche Verb in seiner Grundform.",
     "beispiel": "Wir arbeiten. Wir möchten …",
     "optionen": [],
     "ok": [
@@ -434,6 +434,42 @@ const DATA=[
     "alternativen": [
      "mare"
     ]
+   },
+   {
+    "ziel": "Stamm",
+    "phase": "ueben",
+    "typ": "wahl",
+    "slot": "proper",
+    "frage": "Was musst du tun, um den Bus noch zu erreichen?",
+    "beispiel": "Du bist spät dran und musst schnell zum Bus.",
+    "optionen": [
+     "sedēre",
+     "properāre",
+     "clāmāre"
+    ],
+    "ok": [
+     "properāre"
+    ],
+    "hilfe": "Welche Tätigkeit passt, wenn du wenig Zeit hast?",
+    "warum": "properāre bedeutet „sich beeilen“. Die Grundform zeigt noch keine Person an."
+   },
+   {
+    "ziel": "Übersetzen",
+    "phase": "ueben",
+    "typ": "wahl",
+    "slot": "debere",
+    "frage": "Welche Aussage passt zur Bedeutung des Verbs in dieser Szene?",
+    "beispiel": "dēbēre · Du hast beim Bäcker Brot geholt und bezahlst es erst morgen.",
+    "optionen": [
+     "Du schuldest dem Bäcker Geld.",
+     "Du freust dich über das Brot.",
+     "Du rufst nach dem Bäcker."
+    ],
+    "ok": [
+     "Du schuldest dem Bäcker Geld."
+    ],
+    "hilfe": "Was bekommt der Bäcker morgen noch von dir?",
+    "warum": "dēbēre kann „schulden“ oder „müssen“ heißen. Hier geht es um eine Schuld."
    }
   ],
   "parallel": [
@@ -632,7 +668,7 @@ const DATA=[
   "lessons": [
    {
     "title": "Ein Name für jemanden oder etwas",
-    "body": "„Freundin“ nennt eine Person. „Familie“ nennt eine Gruppe. Solche Wörter heißen Nomen oder Namenwörter. Ihre Form kann sich je nach Rolle im Satz ändern. Das nennen wir Fall. Der Nominativ ist der Wer-oder-was-Fall.",
+    "body": "„Freundin“ nennt eine Person. „Familie“ nennt eine Gruppe. Solche Wörter heißen Nomen, Namenwörter oder Substantive. Ihre Form kann sich je nach Rolle im Satz ändern. Das nennen wir Fall. Der Nominativ ist der Wer-oder-was-Fall.",
     "example": "Wer ist da? Die Freundin. → amīca",
     "why": "Ein lateinisches Wort wie amīca kann „eine Freundin“ oder „die Freundin“ bedeuten. Welches besser passt, zeigt die Situation. „Der“, „die“ und „das“ heißen bestimmte Artikel."
    },
@@ -975,19 +1011,16 @@ const DATA=[
      "Aufgabe",
      "das Geschäft",
      "Geschäft",
-     "die Beschäftigung",
-     "Beschäftigung",
      "die Angelegenheit",
      "Angelegenheit",
      "die Arbeit",
      "Arbeit",
      "eine Aufgabe",
      "ein Geschäft",
-     "eine Beschäftigung",
      "eine Angelegenheit",
      "eine Arbeit"
     ],
-    "hinweis": "Auch „Geschäft“ ist möglich. Es geht um etwas, das dich beschäftigt.",
+    "hinweis": "Auch „Geschäft“ ist möglich. In der Szene geht es um eine Aufgabe.",
     "szene": "Meine Aufgabe ist es, die Einnahmen zu zählen.",
     "frage": "die Aufgabe oder das Geschäft (Einzahl)"
    },
@@ -1049,7 +1082,7 @@ const DATA=[
      "allerdings"
     ],
     "hinweis": "Bei einem Gegensatz passt „aber“. Nach einer Verneinung passt oft „sondern“.",
-    "szene": "Ich möchte nicht schlafen, sondern lesen.",
+    "szene": "Die Freundin sitzt, aber der Freund arbeitet.",
     "frage": "aber oder sondern"
    },
    {
@@ -1078,9 +1111,9 @@ const DATA=[
   "lessons": [
    {
     "title": "Noch eine Mehrzahl",
-    "body": "negōtium heißt „Beschäftigung“, ōtium „freie Zeit“. Beide gehören zu den sächlichen Nomen. Bei diesen Wörtern wird im Nominativ aus -um ein -a. Sächlich heißt auf Latein Neutrum.",
-    "example": "negōtium → negōtia   ·   eine Beschäftigung → mehrere Beschäftigungen",
-    "why": "Ein -a am Ende kann beides sein. amīca ist eine Freundin. negōtia sind mehrere Beschäftigungen. Vergleiche immer mit der Grundform."
+    "body": "negōtium heißt „Aufgabe“ oder „Geschäft“, ōtium „freie Zeit“. Beide gehören zu den sächlichen Nomen. Bei diesen Wörtern wird im Nominativ aus -um ein -a. Sächlich heißt auf Latein Neutrum.",
+    "example": "negōtium → negōtia   ·   eine Aufgabe → mehrere Aufgaben",
+    "why": "Ein -a am Ende kann beides sein. amīca ist eine Freundin. negōtia sind mehrere Aufgaben. Vergleiche immer mit der Einzahlform im Nominativ."
    },
    {
     "title": "Wer macht was?",
@@ -1090,7 +1123,7 @@ const DATA=[
    },
    {
     "title": "Vom Stamm zum Satz",
-    "body": "Wenn du von jemandem erzählst, sagst du „er“, „sie“ oder „es“. Für mehrere sagst du „sie“. Das ist die dritte Person. In der Gegenwart, dem Präsens, setzt du bei unseren Verben -t oder -nt an den Stamm.",
+    "body": "Wenn du von jemandem erzählst, sagst du „er“, „sie“ oder „es“. Für mehrere sagst du „sie“. Das ist die dritte Person. In der Gegenwart, dem Präsens, setzt du bei unseren Verben -t oder -nt an den Stamm. Hier zeigt -t die Einzahl und -nt die Mehrzahl an.",
     "example": "clāmāre → clāmat (ruft) · clāmant (rufen)",
     "why": "Vor -t und -nt wird der lange Stammvokal hier kurz. Auch bei sedēre wird daraus sedet (sitzt) oder sedent (sitzen)."
    },
@@ -1118,7 +1151,7 @@ const DATA=[
     "ziel": "Neutrum",
     "phase": "ueben",
     "typ": "wahl",
-    "frage": "Wähle die richtige Form für mehrere Beschäftigungen.",
+    "frage": "Wähle die richtige Form für mehrere Aufgaben.",
     "beispiel": "negōtium",
     "optionen": [
      "negōtia",
@@ -1141,7 +1174,7 @@ const DATA=[
     "ok": [
      "ōtium"
     ],
-    "hilfe": "Achte auf die Gruppe der sächlichen Wörter.",
+    "hilfe": "Beim Neutrum dieser Gruppe ersetzt du in der Einzahl das -a durch -um.",
     "warum": "Aus ōti-a wird ōti-um. Der Wortanfang bleibt gleich.",
     "alternativen": [
      "ōtia",
@@ -1247,7 +1280,7 @@ const DATA=[
     "ok": [
      "Nunc amīcae sedent"
     ],
-    "hilfe": "Beginne mit der Zeitangabe. Wer sitzt?",
+    "hilfe": "Prüfe beide Satzenden. Steht die Zeitangabe vorne und das Verb ganz hinten? Eine andere Reihenfolge kann richtiges Latein sein. Hier übst du genau diese Reihenfolge.",
     "warum": "nunc gibt die Zeit an, amīcae nennt die Freundinnen, sedent heißt „sie sitzen“."
    },
    {
@@ -1260,7 +1293,7 @@ const DATA=[
     "ok": [
      "ōtia"
     ],
-    "hilfe": "Entscheide, zu welcher Gruppe die Grundform gehört.",
+    "hilfe": "Vergleiche die Einzahlform im Nominativ mit negōtium.",
     "warum": "Das sächliche Wort ōtium endet in der Mehrzahl auf -a.",
     "alternativen": [
      "ōtium",
@@ -1389,6 +1422,42 @@ const DATA=[
      "Die Freundinnen arbeiten, aber die Freundin sitzt.",
      "Die Freundin sitzt, aber die Freundinnen arbeiten."
     ]
+   },
+   {
+    "ziel": "Verbzahl",
+    "phase": "ueben",
+    "typ": "wahl",
+    "slot": "nunc",
+    "frage": "Welche Übersetzung passt zu diesem Satz?",
+    "beispiel": "Nunc sedet.",
+    "optionen": [
+     "Jetzt sitzen sie.",
+     "Jetzt sitzt er.",
+     "Er sitzt nicht."
+    ],
+    "ok": [
+     "Jetzt sitzt er."
+    ],
+    "hilfe": "Achte auf die Zeitangabe und auf die Endung des Verbs.",
+    "warum": "nunc bedeutet „jetzt“. Das -t ohne n zeigt die Einzahl. Je nach Geschichte passt auch „Jetzt sitzt sie“."
+   },
+   {
+    "ziel": "Satzrollen",
+    "phase": "ueben",
+    "typ": "wahl",
+    "slot": "sed",
+    "frage": "Welche lateinische Zeile verbindet die Aussagen als Gegensatz?",
+    "beispiel": "Der Herr arbeitet, aber die Freundin sitzt.",
+    "optionen": [
+     "Dominus labōrat, sed amīca sedet.",
+     "Dominus labōrat et amīca sedet.",
+     "Dominus labōrat. Nam amīca sedet."
+    ],
+    "ok": [
+     "Dominus labōrat, sed amīca sedet."
+    ],
+    "hilfe": "Welche Verbindung zeigt den Gegensatz zwischen Sitzen und Arbeiten?",
+    "warum": "sed zeigt einen Gegensatz. et verbindet mit „und“, nam erklärt einen Grund."
    }
   ],
   "parallel": [
@@ -1442,7 +1511,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-r2r3-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-r4r6-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 const valid=(s,item)=>!!norm(s)&&item.ok.some(x=>norm(x)===norm(s))
@@ -1459,20 +1528,46 @@ function nav(){
 }
 $('home').onclick=nav
 function tasks(d){
- let queue=[],w=d.words,t=d.tasks
- const word=(x,back)=>({phase:back?'wortla':'wortde',typ:'tippen',ziel:x.id,frage:back?'Schreibe das Wort auf Latein.':'Schreibe eine passende Bedeutung auf Deutsch.',beispiel:back?x.frage:x.la,ok:back?[x.la]:x.ok,hilfe:x.hinweis,warum:x.szene,la:x.la})
- for(const [i,x] of w.entries()){
-   queue.push({phase:'karte',x,index:i})
-   if(i>=2)queue.push(word(w[i-2],false))
- }
- for(const x of w.slice(-2))queue.push(word(x,false))
- 
- const practice=t.filter(x=>x.phase==='ueben'),proof=t.filter(x=>x.phase==='pruefen')
- const after=[[1,1,1,2,2,2,3,3],[0,0,1,1,2,2,3],[0,0,2,4,4,4,5,5]][DATA.indexOf(d)]
- d.lessons.forEach((c,i)=>{queue.push({phase:'regel',x:c});queue.push(...practice.filter((x,k)=>after[k]===i))})
- const back=w.map(x=>word(x,true))
- for(let i=0;i<Math.max(proof.length,back.length);i++){if(back[i])queue.push(back[i]);if(proof[i])queue.push(proof[i])}
- return queue.map((x,i)=>({...x,key:i}))
+ const w=d.words,t=d.tasks,l=d.lessons,queue=[];
+ const card=i=>queue.push({phase:'karte',x:w[i],index:queue.filter(q=>q.phase==='karte').length});
+ const rule=i=>queue.push({phase:'regel',x:l[i]});
+ const task=i=>queue.push(t[i]);
+ const slot=s=>{const q=t.find(x=>x.slot===s);if(!q)throw Error('Aufgabe fehlt: '+s);queue.push(q)};
+ const pause=()=>queue.push({phase:'pause'});
+ const word=(i,back)=>{const x=w[i];queue.push({phase:back?'wortla':'wortde',typ:'tippen',ziel:x.id,frage:back?'Schreibe das Wort auf Latein.':'Schreibe eine passende Bedeutung auf Deutsch.',beispiel:back?x.frage:x.la,ok:back?[x.la]:x.ok,hilfe:x.hinweis,warum:x.szene,la:x.la})};
+ const index=DATA.indexOf(d);
+ const proof=t.filter(q=>q.phase==='pruefen');
+ // Indizes ab null. P = Prüfung, D = Deutsch, L = Latein.
+ const P=i=>queue.push(proof[i]), D=i=>word(i,false), L=i=>word(i,true);
+ if(index===0){
+   card(5);card(4);rule(0);task(0);rule(1);card(0);card(1);task(2);
+   task(1);card(3);rule(2);task(3);task(4);card(2);
+   slot('proper');card(7);task(5);slot('debere');card(6);
+   task(6);task(7);rule(3);
+   D(2);P(0);D(1);P(1);D(3);P(2);D(4);P(3);
+   D(0);P(4);D(6);L(2);P(5);D(7);L(1);D(5);P(6);
+   L(7);L(4);L(5);L(0);L(6);L(3);
+ }else if(index===1){
+   card(6);rule(0);task(0);card(0);task(1);
+   card(3);rule(1);task(2);task(3);
+   card(5);card(4);rule(2);task(4);task(5);
+   D(6);card(1);card(2);task(6);rule(3);
+   D(5);P(0);D(2);P(1);D(1);P(2);D(0);P(3);
+   D(3);L(1);P(4);D(4);L(3);P(5);L(5);P(6);
+   L(2);L(0);L(4);L(6);
+ }else if(index===2){
+   card(0);card(5);rule(0);task(0);task(1);
+   rule(2);task(2);rule(4);card(3);slot('nunc');
+   D(5);D(0);task(3);P(0);P(1);P(2);P(3);pause();
+   rule(1);rule(3);task(4);task(5);
+   card(4);card(1);card(2);rule(5);slot('sed');task(6);task(7);
+   L(5);P(4);D(4);D(1);P(5);D(3);P(6);D(2);L(1);
+   L(4);P(7);L(0);L(2);L(3);
+ }else throw Error('Unbekannte Etappe');
+ if(queue.some(q=>!q))throw Error('Unbekannte Aufgabe');
+ const original=queue.filter(q=>t.includes(q));
+ if(original.length!==t.length||new Set(original).size!==t.length)throw Error('Aufgaben fehlen oder doppelt');
+ return queue.map((x,i)=>({...x,key:i}));
 }
 function start(i){
  current=i;state=session[i];if(state.done)return finish()
@@ -1504,6 +1599,12 @@ function choiceOptions(q){
 function render(){
  locked=false;step=state.queue[state.at]
  if(!step)return evaluate()
+ if(step.phase==='pause'){
+   box('Etappe '+(current+1),'Eine Pause','<p>Du hast die Formen ausprobiert. Mach eine Pause oder gehe weiter zu den Satzrollen.</p><p class="quiet">Solange diese Seite offen bleibt, kannst du über die Etappenübersicht zurückkehren.</p>',state.at+1,state.queue.length);
+   btn('Weiter',next);
+   btn('Pause machen',nav,'wide');
+   return;
+ }
  const n=state.at+1,total=state.queue.length,tag='Etappe '+(current+1)+' · '+n+' von '+total
  function page(title,html){box(tag,title,html,n,total)}
  const x=step.x

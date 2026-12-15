@@ -399,6 +399,8 @@ function lernRahmen(kind, aktiv, ...inhalt) {
       // „Was kommt wann wieder?“ lag nur auf der (abgeschalteten) Abflugtafel: schlicht im Menü, unter „Mein Weg“ (Text wie bisher, Stand des neuen Servers mit Check-in)
       (() => { const w = lernWdhErklaert(true); w.classList.remove('lr-mehr'); return w; })(), // eigene Optik im Menü (nicht wie die Aufklapper der Seite)
       el('button', { type: 'button', onclick: () => { try { localStorage.setItem('lern.gestaltung.' + kind.id, g === 'nacht' ? 'tag' : 'nacht'); } catch { /* egal */ } zu(); render(); } }, g === 'nacht' ? 'Helle Ansicht' : 'Dunkle Ansicht'),
+      // Versionsnummer im Menü: auf dem Handy ist sie in der schmalen Kopfzeile ausgeblendet – hier findet man sie auf jedem Gerät
+      (typeof APP_VERSION !== 'undefined' ? el('p', { class: 'lr-blatt-version' }, 'App-Version ' + APP_VERSION) : null),
       el('button', { type: 'button', class: 'lr-blatt-zu', onclick: zu }, 'Schließen')));
     // M8: Der Menüknopf schwebt nicht mehr über dem Inhalt (verdeckte Text und Knöpfe) – er steht oben rechts und am Seitenende im Fluss der Seite.
     const knopf = (unten) => el('button', { type: 'button', class: 'lr-menue' + (unten ? ' lr-menue-unten' : ''), 'aria-label': 'Menü', 'aria-haspopup': 'dialog', onclick: () => blatt.showModal() },
@@ -6995,7 +6997,7 @@ const LERN_INFO_ABSCHNITTE = [
     ['p', '**Knobel-Bordkarten.** Freiwillige Zusatzaufgaben nach einer Landung. Ein Versuch, falsch kostet nichts.']]],
   ['stufen', 'Stufen', false, [
     ['p', 'Hier gibt es zwei verschiedene Dinge, die beide „Stufe“ heißen:'],
-    ['p', '**Schwierigkeit einer Bordkarte (●, ●●, ●●●).** Leicht: wie im Beispiel. Mittel: mehrere Schritte, Sachaufgabe oder umgekehrt gefragt. Schwer: ein anderer Gedanke, zum Beispiel rückwärts rechnen oder begründen, nicht größere Zahlen. Die Stufe steigt mit den eigenen Lösungen und sinkt erst nach 2 Fehlern in Folge um eine Stufe.'],
+    ['p', '**Schwierigkeit einer Bordkarte (●, ●●, ●●●).** Leicht: wie im Beispiel. Mittel: mehrere Schritte, Sachaufgabe oder umgekehrt gefragt. Stufe 3: ein anderer Gedanke, zum Beispiel rückwärts rechnen oder begründen, nicht größere Zahlen. Das Kind sieht sie als „schwer“ – oder als „Stufe 3“, wenn sie für die Landung nicht als schwere Bordkarte zählt. Die Stufe steigt mit den eigenen Lösungen und sinkt erst nach 2 Fehlern in Folge um eine Stufe.'],
     ['p', '**Stufe eines Themas im Lehrplan** (das ⓘ bei „Stufe“ führt hierher):'],
     ['ul', [
       '**Lernen:** Das Kind lernt das Thema neu.',
@@ -8146,9 +8148,9 @@ async function viewInhalte(arg) {
   const statusWort = (a) => a.freigegeben ? el('span', { class: 'lp-ok' }, 'frei ✓') : fertigFlug ? el('span', { class: 'lp-aus' }, 'aussortiert') : el('span', { class: 'lp-warte' }, 'in Prüfung');
   lernTitel = new Map(etappen.map((e) => [e.lernziel, e.titel]));
   const rmJe = (lz) => (d.rueckmeldungen || []).filter((r) => r.lernziel === lz);
-  // F: Stufe und Typ je Bordkarte (typ aus Migration F; fehlt → nur die Stufe)
+  // F: Stufe und Typ je Bordkarte (typ aus Migration F; fehlt → nur die Stufe); Lehrer-Ansicht: die höchste Stufe heißt „Stufe 3“, nicht „schwer“ (ob sie für die Landung als „schwer“ zählt, ist eine andere Frage – schwer_zaehlt, s. Kind-Ansicht)
   const stufeText = (a) => a.pool === 'bonus' ? el('span', {}, '★ Knobel', el('small', { class: 'muted lp-typ' }, 'freiwillig'))
-    : a.pool === 'uebung' ? el('span', {}, ['', 'leicht', 'mittel', 'schwer'][a.stufe] || '–', a.typ ? el('small', { class: 'muted lp-typ' }, LERN_TYP[a.typ]?.[1] || a.typ) : null)
+    : a.pool === 'uebung' ? el('span', {}, ['', 'leicht', 'mittel', 'Stufe 3'][a.stufe] || '–', a.typ ? el('small', { class: 'muted lp-typ' }, LERN_TYP[a.typ]?.[1] || a.typ) : null)
     : a.pool === 'test' ? 'Test' : a.pool === 'nachtest' ? 'Nachtest' : a.pool;
   const tabelle = (as) => el('div', { class: 'lp-tabelle-rahmen' }, el('table', { class: 'lp-tabelle' },
     el('thead', {}, el('tr', {}, el('th', {}, 'Stufe'), el('th', {}, 'Bordkarte'), el('th', {}, 'Lösung'), el('th', {}, 'Lösungsweg'), el('th', {}, 'Status'))),

@@ -14,6 +14,8 @@ for(const x of 'schuften abmühen unter plagen anstrengen wollen je rolle änder
 de.add('springst').add('springen')
 // R4/R6 · Geprüfte deutsche Ergänzungen. a und um nur im benannten Kontext.
 for(const x of 'sitz versuche ähnlichen formen konjugation bus erreichen bist spät dran schnell wenig hast beeilen szene bäcker brot geholt bezahlst morgen bekommt schuld schuldest geld freust substantive geschäft einzahlform satzenden ganz hinten andere richtiges übst verbindung erklärt'.split(' '))de.add(x)
+// R5 · Nur gesichtete deutsche Texte. Lateinische Ausnahmen gesondert am Fundort.
+for(const x of 'springt probiere laufen garten keinen sinn ort reicht blick sogar angegebene versucht kommt lücke markierte malst versuchst malen werkstatt heute geschlossen passend arbeit kurze tätig leisten buchstabe akonjugation lass sieh stamms daher kein leerzeichen meinst einzigen hausherrn denke sklaven entsteht freizeit frei ruhe einzahlendung'.split(' '))de.add(x)
 const wrong=new Set()
 const chunks=['re āre ēre ā ē','a ae us ī domin amīc serv','um t nt clāma negōti ōti'].map(s=>s.split(' '))
 const forms=new Map(), latin=new Set(), errors=[],manual=[],distractors=[]
@@ -35,12 +37,12 @@ function check(s,i,where,allowError=false){
       if(forms.get(x)>i)errors.push(where+' Vorgriff '+x)
       else latin.add(x)
     }else if(chunks.slice(0,i+1).flat().includes(x)||de.has(x)||(x==='um'&&s.includes('geht es um mehrere Gruppen'))) continue
-    else if(i===0&&((x==='a'&&s.includes('a-Konjugation'))||(x==='um'&&(s.includes('um den Bus')||s.includes('um eine Schuld')))))continue
-    else if(i===0&&where.includes('Erklärung')&&s.includes('mare heißt „das Meer“')&&s.includes('posse heißt „können“')&&['posse','mare'].includes(x))continue
+    else if(i===0&&((x==='a'&&(s.includes('a-Konjugation')||where==='E1 Aufgabe 18 Lösung'||where==='E1 Nachprobe 2 Ersatz'))||(x==='um'&&(s.includes('um den Bus')||s.includes('um eine Schuld')||s.includes('um Arbeit')))))continue
+    else if(i===0&&where.includes('Erklärung')&&s.includes('posse heißt „können“')&&x==='posse')continue
     else if(allowError&&wrong.has(x))distractors.push(where+' '+x)
     else if(i===0 && ['mare','velle'].includes(x) && tasks[i].some((a,j)=>
       a.beispiel==='velle (wollen) · mare (das Meer)'&&a.ziel==='Grundform'&&
-      (where==='E1 Aufgabe '+(j+1)+' beispiel'||(where==='E1 Aufgabe '+(j+1)+' Lösung'&&s==='velle'))))continue
+      (where==='E1 Aufgabe '+(j+1)+' beispiel'||(where==='E1 Aufgabe '+(j+1)+' Ersatz'&&s==='mare')||(where==='E1 Aufgabe '+(j+1)+' Lösung'&&s==='velle'))))continue
     else manual.push(where+' '+x)
   }
 }
@@ -70,6 +72,10 @@ for(let i=0;i<3;i++){
       if(!goals.has(a.ziel)||a.phase!=='pruefen'||a.typ!=='tippen')errors.push(loc+' Nachprobenformat')
     }
     for(const k of ['frage','beispiel','hilfe','warum']) check(a[k],i,loc+k,true)
+    if(a.typ==='tippen'){
+      if(!a.alternativen?.length)errors.push(loc+' fehlende Ersatzoption')
+      for(const s of a.alternativen||[])check(s,i,loc+'Ersatz')
+    }
     for(const s of a.ok)check(s,i,loc+'Lösung')
     for(const s of a.optionen||[])check(s,i,loc+'Option',!a.ok.includes(s))
     if(a.typ==='wahl'&&(!a.ok.every(x=>a.optionen.includes(x))||a.optionen.length===a.ok.length))errors.push(loc+' Auswahl')

@@ -169,9 +169,9 @@ const DATA=[
    },
    {
     "title": "Die Bedeutung entscheidet",
-    "body": "Bei einem fremden Wort reichen die letzten zwei Buchstaben nicht. Finde zuerst heraus, was es bedeutet.",
-    "example": "mare heißt „das Meer“. Das ist ein Ding. posse heißt „können“. Das ist ein Verb.",
-    "why": "„Das Meer“ nennt etwas. „Können“ passt in „Das möchte ich auch können“. Diese zwei Beispiele sind nur zum Vergleichen da."
+    "body": "Endet ein Wort auf -en, ist es dann immer ein Verb? Probiere die beiden Wörter im Satz aus.",
+    "example": "„Ich möchte laufen“ passt. „Ich möchte Garten“ ergibt so keinen Sinn. Ein Garten ist ein Ort.",
+    "why": "Auch auf Latein reicht der Blick auf -re nicht. Es gibt sogar Verben ohne -re. posse heißt „können“. Das ist ein Verb. Achte bei fremden Wörtern auf die angegebene Bedeutung."
    }
   ],
   "tasks": [
@@ -196,17 +196,17 @@ const DATA=[
     "ziel": "Grundform",
     "phase": "ueben",
     "typ": "tippen",
-    "frage": "Ergänze das deutsche Verb in seiner Grundform.",
-    "beispiel": "Wir arbeiten. Wir möchten …",
+    "frage": "Ergänze „zu“ und die deutsche Grundform des Verbs.",
+    "beispiel": "Sie arbeitet. Sie versucht …",
     "optionen": [],
     "ok": [
-     "arbeiten"
+     "zu arbeiten"
     ],
-    "hilfe": "Setze „ich möchte“ vor das gesuchte Wort.",
-    "warum": "„Ich möchte arbeiten“ passt. Manchmal sieht die Grundform genau so aus wie die Wir-Form.",
+    "hilfe": "Hinter „sie möchte“ passt die Grundform. Bei „sie versucht“ kommt noch „zu“ davor.",
+    "warum": "„Sie möchte arbeiten.“ Aber „Sie versucht zu arbeiten.“ Das Verb bleibt in der Grundform.",
     "alternativen": [
-     "arbeitet",
-     "arbeite"
+     "zu arbeitet",
+     "arbeiten"
     ]
    },
    {
@@ -315,17 +315,17 @@ const DATA=[
     "ziel": "Grundform",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Wie lautet die deutsche Grundform des markierten Verbs?",
-    "beispiel": "Du RUFST laut. Ich möchte laut …",
+    "frage": "Ergänze die Lücke mit zwei Wörtern. Verwende das markierte Verb.",
+    "beispiel": "Du MALST. Du versuchst …",
     "optionen": [],
     "ok": [
-     "rufen"
+     "zu malen"
     ],
-    "hilfe": "Verwende dasselbe Verb nach „ich möchte“.",
-    "warum": "Aus „du rufst“ wird die Grundform „rufen“.",
+    "hilfe": "Wie heißt das Verb nach „du möchtest“? Was kommt bei „du versuchst“ davor?",
+    "warum": "Aus „du malst“ wird „malen“. Du möchtest malen. Du versuchst zu malen.",
     "alternativen": [
-     "rufst",
-     "ruft"
+     "zu malst",
+     "malen"
     ]
    },
    {
@@ -383,20 +383,17 @@ const DATA=[
     "ziel": "Übersetzen",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Übersetze die Wortgruppe ins Deutsche.",
+    "frage": "Die Werkstatt bleibt heute geschlossen. Übersetze die Wortgruppe passend zur Arbeit ins Deutsche.",
     "beispiel": "nōn labōrāre",
     "optionen": [],
     "ok": [
      "nicht arbeiten",
-     "nicht leiden",
      "nicht schuften",
-     "sich nicht abmühen",
-     "nicht unter etwas leiden",
-     "sich nicht plagen",
-     "sich nicht anstrengen"
+     "nicht tätig sein",
+     "keine Arbeit leisten"
     ],
-    "hilfe": "Was ändert das erste Wort an der Tätigkeit?",
-    "warum": "nōn verneint die Tätigkeit. Ohne Zusammenhang sind „nicht arbeiten“ und „nicht leiden“ möglich.",
+    "hilfe": "Was ändert das kurze Wort vor der Tätigkeit?",
+    "warum": "Hier geht es um Arbeit. nōn verneint die Tätigkeit.",
     "alternativen": [
      "arbeiten",
      "nicht rufen"
@@ -423,14 +420,14 @@ const DATA=[
     "ziel": "Grundform",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Tippe das Verb ab. Entscheide nach der Bedeutung.",
+    "frage": "Tippe das lateinische Verb ab. Entscheide nach der Bedeutung.",
     "beispiel": "velle (wollen) · mare (das Meer)",
     "optionen": [],
     "ok": [
      "velle"
     ],
     "hilfe": "Was passt in „Ich möchte das auch …“?",
-    "warum": "„Wollen“ ist ein Verb. „Das Meer“ nennt ein Ding. Prüfe die Bedeutung, nicht nur die Endung.",
+    "warum": "„Wollen“ ist ein Verb. „Das Meer“ nennt ein Ding. Die Endung -re allein reicht hier nicht.",
     "alternativen": [
      "mare"
     ]
@@ -470,6 +467,45 @@ const DATA=[
     ],
     "hilfe": "Was bekommt der Bäcker morgen noch von dir?",
     "warum": "dēbēre kann „schulden“ oder „müssen“ heißen. Hier geht es um eine Schuld."
+   },
+   {
+    "ziel": "Stamm",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "slot": "gruppe",
+    "frage": "Zu welcher Konjugation gehört das Verb? Der Buchstabe der Gruppe genügt.",
+    "beispiel": "clāmāre",
+    "optionen": [],
+    "ok": [
+     "a-Konjugation",
+     "a Konjugation",
+     "aKonjugation",
+     "a"
+    ],
+    "hilfe": "Trenne -re ab. Welcher lange Vokal steht jetzt am Ende?",
+    "warum": "clāmāre hat den Stamm clāmā-. Sein ā zeigt die a-Konjugation.",
+    "alternativen": [
+     "e-Konjugation",
+     "kein Verb"
+    ]
+   },
+   {
+    "ziel": "Stamm",
+    "phase": "ueben",
+    "typ": "wahl",
+    "frage": "Zu welcher Konjugation gehört dieses Verb? Trenne zuerst die Endung ab.",
+    "beispiel": "dēbēre",
+    "optionen": [
+     "a-Konjugation",
+     "e-Konjugation",
+     "Das Wort ist kein Verb."
+    ],
+    "ok": [
+     "e-Konjugation"
+    ],
+    "hilfe": "Lass nur -re weg. Sieh dir den letzten Laut des Stamms an.",
+    "warum": "dēbē | re. Der Stamm endet auf ē. Daher gehört dēbēre zur e-Konjugation.",
+    "slot": "gruppenuebung"
    }
   ],
   "parallel": [
@@ -491,18 +527,22 @@ const DATA=[
    },
    {
     "ziel": "Stamm",
-    "frage": "Trenne die Endung ab. Schreibe den Stamm.",
-    "beispiel": "dēbēre",
+    "frage": "Schreibe den Stamm und danach die Konjugation. Trenne beide mit einem Leerzeichen. Für die Gruppe genügt ein Buchstabe.",
+    "beispiel": "gaudēre",
     "ok": [
-     "dēbē"
+     "gaudē e",
+     "gaudē e-Konjugation",
+     "gaudē e Konjugation",
+     "gaudē- e",
+     "gaudē- e-Konjugation"
     ],
-    "warum": "Entferne nur -re.",
-    "hilfe": "Entferne nur -re.",
+    "warum": "Es bleibt gaudē-. Das ē am Ende zeigt die e-Konjugation.",
+    "hilfe": "Entferne -re. Der letzte Laut des Stamms zeigt dir die Gruppe.",
     "phase": "pruefen",
     "typ": "tippen",
     "alternativen": [
-     "dēbēre",
-     "re"
+     "gaudē a",
+     "gaudēre e"
     ]
    },
    {
@@ -681,13 +721,13 @@ const DATA=[
    {
     "title": "Wenn das Wort auf -us endet",
     "body": "Unsere Nomen auf -us bilden den Nominativ Plural anders. Tausche das ganze -us gegen -ī.",
-    "example": "amīc | us → amīc | ī   ·   domin | us → domin | ī",
-    "why": "amīcī bedeutet hier „Freunde“, dominī „Herren“. Am Schluss steht ein langes ī."
+    "example": "amīc | us → amīc | ī",
+    "why": "amīcī bedeutet hier „Freunde“. Am Schluss steht ein langes ī."
    },
    {
     "title": "Eine Gruppe zählt als eins",
     "body": "Eine Familie kann aus vielen Menschen bestehen. Für die Wortform zählt, wie viele Familien gemeint sind.",
-    "example": "familia → eine Familie   ·   familiae → mehrere Familien",
+    "example": "familia → eine Familie",
     "why": "Selbst zehn Menschen können zusammen eine einzige familia sein."
    }
   ],
@@ -782,16 +822,16 @@ const DATA=[
     "phase": "ueben",
     "typ": "tippen",
     "frage": "Wie heißt „der Herr“ im Nominativ Singular auf Latein?",
-    "beispiel": "dominī",
+    "beispiel": "Du meinst einen einzigen Hausherrn.",
     "optionen": [],
     "ok": [
      "dominus"
     ],
-    "hilfe": "Gehe von -ī zur Endung des Nominativs Singular zurück.",
-    "warum": "Bei dieser Gruppe wird -ī in der Einzahl wieder zu -us.",
+    "hilfe": "Denke an die Einzahl auf -us.",
+    "warum": "Der Herr heißt dominus. In der Einzahl endet das Wort auf -us.",
     "alternativen": [
-     "dominī",
-     "domina"
+     "domina",
+     "amīcus"
     ]
    },
    {
@@ -850,13 +890,13 @@ const DATA=[
     "ziel": "Mehrzahl auf -ae",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Schreibe die Mehrzahl im Nominativ.",
-    "beispiel": "serva",
+    "frage": "Übersetze ins Lateinische. Schreibe ein Wort im Nominativ Plural.",
+    "beispiel": "mehrere Sklavinnen",
     "optionen": [],
     "ok": [
      "servae"
     ],
-    "hilfe": "Betrachte die Endung der Einzahl.",
+    "hilfe": "Wie heißt eine einzelne Person oder Gruppe? Tausche die Endung der Einzahl gegen die passende Mehrzahlendung.",
     "warum": "Aus serv-a wird serv-ae.",
     "alternativen": [
      "serva",
@@ -867,13 +907,13 @@ const DATA=[
     "ziel": "Mehrzahl auf -ae",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Übersetze mit einem Wort im Nominativ.",
+    "frage": "Übersetze ins Lateinische. Schreibe ein Wort im Nominativ Plural.",
     "beispiel": "mehrere Familien",
     "optionen": [],
     "ok": [
      "familiae"
     ],
-    "hilfe": "Eine Familie gilt als eine Gruppe. Jetzt geht es um mehrere Gruppen.",
+    "hilfe": "Wie heißt eine einzelne Person oder Gruppe? Tausche die Endung der Einzahl gegen die passende Mehrzahlendung.",
     "warum": "familia endet auf -a. Mehrere Familien heißen familiae.",
     "alternativen": [
      "familia",
@@ -884,13 +924,13 @@ const DATA=[
     "ziel": "Mehrzahl auf -ī",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Bilde den Nominativ Plural.",
-    "beispiel": "servus",
+    "frage": "Übersetze ins Lateinische. Schreibe ein Wort im Nominativ Plural.",
+    "beispiel": "mehrere Sklaven",
     "optionen": [],
     "ok": [
      "servī"
     ],
-    "hilfe": "Trenne die Endung der Einzahl ab.",
+    "hilfe": "Wie heißt eine einzelne Person oder Gruppe? Tausche die Endung der Einzahl gegen die passende Mehrzahlendung.",
     "warum": "Bei serv-us wird die Endung durch -ī ersetzt. Es heißt servī.",
     "alternativen": [
      "servus",
@@ -901,14 +941,14 @@ const DATA=[
     "ziel": "Mehrzahl auf -ī",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Schreibe den Nominativ für mehrere Herren.",
-    "beispiel": "dominus",
+    "frage": "Übersetze ins Lateinische. Schreibe ein Wort im Nominativ Plural.",
+    "beispiel": "mehrere Herren",
     "optionen": [],
     "ok": [
      "dominī"
     ],
-    "hilfe": "Welchen Teil musst du bei einem Wort auf -us austauschen?",
-    "warum": "domin- bleibt, die Endung der Mehrzahl ist -ī.",
+    "hilfe": "Wie heißt eine einzelne Person oder Gruppe? Tausche die Endung der Einzahl gegen die passende Mehrzahlendung.",
+    "warum": "Tausche bei dominus das ganze -us gegen -ī. So entsteht dominī.",
     "alternativen": [
      "dominus",
      "dominae"
@@ -1156,7 +1196,7 @@ const DATA=[
     "optionen": [
      "negōtia",
      "negōtium",
-     "ōtia"
+     "amīca"
     ],
     "ok": [
      "negōtia"
@@ -1168,17 +1208,17 @@ const DATA=[
     "ziel": "Neutrum",
     "phase": "ueben",
     "typ": "tippen",
-    "frage": "Schreibe die Einzahl im Nominativ.",
-    "beispiel": "ōtia (freie Zeiten)",
+    "frage": "Schreibe das lateinische Wort für Freizeit im Nominativ Singular.",
+    "beispiel": "Nach der Arbeit hast du Freizeit.",
     "optionen": [],
     "ok": [
      "ōtium"
     ],
-    "hilfe": "Beim Neutrum dieser Gruppe ersetzt du in der Einzahl das -a durch -um.",
-    "warum": "Aus ōti-a wird ōti-um. Der Wortanfang bleibt gleich.",
+    "hilfe": "Gesucht ist die Zeit, die dir frei bleibt.",
+    "warum": "ōtium bezeichnet Freizeit. negōtium bezeichnet eine Aufgabe oder ein Geschäft.",
     "alternativen": [
-     "ōtia",
-     "negōtium"
+     "negōtium",
+     "amīca"
     ]
    },
    {
@@ -1287,14 +1327,14 @@ const DATA=[
     "ziel": "Neutrum",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Übersetze im Nominativ Plural mit einem Wort.",
-    "beispiel": "freie Zeiten (Mehrzahl von ōtium)",
+    "frage": "Übersetze ins Lateinische. Schreibe ein Wort im Nominativ Plural.",
+    "beispiel": "freie Zeiten (mehrere Zeiten der Ruhe)",
     "optionen": [],
     "ok": [
      "ōtia"
     ],
-    "hilfe": "Vergleiche die Einzahlform im Nominativ mit negōtium.",
-    "warum": "Das sächliche Wort ōtium endet in der Mehrzahl auf -a.",
+    "hilfe": "Denke an das Wort für Freizeit und seine Einzahlendung.",
+    "warum": "Aus ōtium wird ōtia. Beim Neutrum dieser Gruppe ersetzt -a die Endung -um.",
     "alternativen": [
      "ōtium",
      "negōtia"
@@ -1511,7 +1551,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-r4r6-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-r5-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 const valid=(s,item)=>!!norm(s)&&item.ok.some(x=>norm(x)===norm(s))
@@ -1543,26 +1583,27 @@ function tasks(d){
    card(5);card(4);rule(0);task(0);rule(1);card(0);card(1);task(2);
    task(1);card(3);rule(2);task(3);task(4);card(2);
    slot('proper');card(7);task(5);slot('debere');card(6);
-   task(6);task(7);rule(3);
-   D(2);P(0);D(1);P(1);D(3);P(2);D(4);P(3);
-   D(0);P(4);D(6);L(2);P(5);D(7);L(1);D(5);P(6);
-   L(7);L(4);L(5);L(0);L(6);L(3);
+   task(6);slot('gruppenuebung');task(7);rule(3);
+   D(4);D(3);D(1);P(0);D(0);L(3);D(6);
+   P(1);P(2);L(4);L(1);D(5);P(3);D(7);
+   P(4);P(5);D(2);P(6);L(5);L(0);L(6);
+   P(7);L(2);L(7);
  }else if(index===1){
    card(6);rule(0);task(0);card(0);task(1);
    card(3);rule(1);task(2);task(3);
    card(5);card(4);rule(2);task(4);task(5);
    D(6);card(1);card(2);task(6);rule(3);
-   D(5);P(0);D(2);P(1);D(1);P(2);D(0);P(3);
-   D(3);L(1);P(4);D(4);L(3);P(5);L(5);P(6);
-   L(2);L(0);L(4);L(6);
+   P(0);D(5);D(2);D(3);P(1);D(1);D(4);
+   P(2);L(3);P(3);P(4);P(5);L(6);D(0);
+   L(1);P(6);L(5);L(2);L(0);L(4);
  }else if(index===2){
    card(0);card(5);rule(0);task(0);task(1);
    rule(2);task(2);rule(4);card(3);slot('nunc');
    D(5);D(0);task(3);P(0);P(1);P(2);P(3);pause();
    rule(1);rule(3);task(4);task(5);
    card(4);card(1);card(2);rule(5);slot('sed');task(6);task(7);
-   L(5);P(4);D(4);D(1);P(5);D(3);P(6);D(2);L(1);
-   L(4);P(7);L(0);L(2);L(3);
+   D(4);P(4);D(2);D(1);L(4);P(5);L(5);
+   D(3);P(6);L(1);P(7);L(0);L(2);L(3);
  }else throw Error('Unbekannte Etappe');
  if(queue.some(q=>!q))throw Error('Unbekannte Aufgabe');
  const original=queue.filter(q=>t.includes(q));

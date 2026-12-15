@@ -70,3 +70,8 @@ Helferangaben aus Logiktests im Speicher, keine Browserprüfung oder Änderung d
 - Eine allgemeine Aussage im Plural kann auch mit bestimmtem Artikel sinnvoll sein. Für den gewünschten knappen Ausdruck steht jetzt ausdrücklich „so kurz wie möglich“ im Auftrag. Vier unabhängige Antworten zum überarbeiteten Auftrag passten.
 - Eine falsch übersetzte Verbform belegt keinen Artikelfehler. Bei einer nicht erkannten Übersetzung bleibt die Frage offen. Nur eine bestätigte falsche Artikelwahl führt zur Fehlerübung. Ein erfolgreicher Vergleich ersetzt den späteren Abruf nicht.
 - Eine freie Übersetzung in E3 kann nach einer Auswahlhilfe später selbstständig nachgeholt werden. Das ermöglicht den Wechsel zur Satzaufgabe, der erste Versuch bleibt unverändert. Die längere Variante ersetzt eine fällige Aufgabe und braucht vor Beginn ausreichend Zeit.
+
+## 15.12.2026 · Genusvergleich in E3 · ca0a54e
+- Wer „die Freizeit“ sieht, kann das deutsche Genus am Artikel ablesen. Beim eigenständigen Vergleich werden nur die lateinische Form und die deutsche Bedeutung vorgegeben. Derselbe lateinische Wortausgang kann im Deutschen mit „das Geschäft“ oder „die Ruhe“ verbunden sein. Die Nachprobe wechselt das Antwortmuster.
+- Ein richtiger Plural sagt nichts über diesen Vergleich aus. Getrennte Fehler in beiden Richtungen testen und die Wortseiten mitkontrollieren. Die Herkunft jeder Regel in der Tagesrunde ist jetzt auf Doppelbelegung geprüft.
+- Bei Änderungen der Reihenfolge verschieben sich Wortabrufe und Übersetzungen. Deshalb sind die Schrittnummern im Projektstatus an die Fassung gebunden. E3 behält durch das Zusammenlegen zweier Übungen zum gleichen Satz die Pause an Stelle 26 und insgesamt 55 Schritte.

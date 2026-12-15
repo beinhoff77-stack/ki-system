@@ -14,3 +14,8 @@ Zwei Helfer bearbeiteten getrennte Eingabetests. Eine Zwischenfrage wurde vor Ei
 - Q2 · 6/11 plausible Eingaben erkannt. Zwei Auswahltasten vermeiden unklare Mengenangaben.
 - Q3 · Randzeichen tolerieren ergab 6/6 statt 2/6 positive Treffer, fünf Negativfälle abgelehnt.
 Helferangaben aus Logiktests im Speicher, keine Browserprüfung oder Änderung der Probe. Keine Hochrechnung auf Kinderantworten.
+
+## 15.12.2026 · E1–3 · e466e0a · 1932/1939
+- Der Abstand zur Wortkarte allein täuscht. Eine Auswahlhilfe oder eine Lösung direkt vor dem Abruf kann das Wort erneut zeigen. Nach jeder Änderung auch die tatsächliche Schrittfolge und beide Hilfswege testen. Der Test R4R6 findet z. B. et als Ersatzoption bei nōn. Zwei freie Zwischenschritte sind eine interne Pilotprobe, kein Beleg für dauerndes Behalten.
+- Eine neue Szene kann die Anwendung verbessern. Bei dēbēre wiederholte die erste Aufgabe die Münze der Karte. Die geänderte Aufgabe fragt nach späterer Bezahlung beim Bäcker. Die Blindlösung traf die Bedeutung. Für den Transfer im Satz bleibt ein frisches Beispiel nötig.
+- Geschätzte Abrufdauer und tatsächliche Korrekturzeit getrennt nachhalten. Im synthetischen Test mit 106 Sekunden passen nach 35 Sekunden Antwort und 40 Sekunden Korrektur keine weiteren 35 Sekunden mehr. Erst nach der Rückmeldung neu planen.

@@ -21,7 +21,7 @@ THEMA = 'zahlen.ganz'
 GERADE = {'typ': 'zahlenstrahl', 'start': -10, 'ende': 10, 'abschnitte': 20, 'beschriftet': 'anfang_ende'}
 
 KARTE = {
-    'einstieg': 'Du hast 5 €. Dir werden 3 € Schulden erlassen, das heißt: −3 wird abgezogen. Abziehen heißt ⟦subtrahieren⟧, auch bei negativen Zahlen.',
+    'einstieg': 'Du hast 5 € und gibst 2 € aus: 5 − 2 = 3. Abziehen heißt ⟦subtrahieren⟧. Aber was ergibt 5 − (−2)?',
     'regel': 'Minus eine Zahl heißt: plus die ⟦Gegenzahl⟧. Aus − (−3) wird + 3. Erst umschreiben, dann rechnen: 5 − (−3) = 5 + 3.',
     'schritte': [
         {'text': '3 − 8: Von 3 gehst du 8 Schritte nach links, zu ⟦−5⟧.',
@@ -29,13 +29,13 @@ KARTE = {
         {'text': 'Beobachte: Wird die abgezogene Zahl um 1 kleiner, wird das Ergebnis um 1 größer.',
          'bild': {'typ': 'tabelle', 'kopf': ['Rechnung', '5 − 2', '5 − 1', '5 − 0', '5 − (−1)', '5 − (−2)'], 'zeilen': [['Ergebnis', '3', '4', '5', '6', '7']]}},
         {'text': 'Also gilt 5 − (−2) = 5 + 2 = ⟦7⟧: Minus minus wird plus.',
-         'bild': {'punkte': [{'wert': 5, 'name': 'Start'}, {'wert': 7, 'name': 'Ziel'}], 'boegen': [{'von': 5, 'bis': 7, 'name': '+2'}]}},
-        {'text': 'Schulden-Bild: Bei 5 − (−3) werden dir 3 € Schulden erlassen. Du hast ⟦8 €⟧.',
-         'bild': {'punkte': [{'wert': 5, 'name': 'Start'}, {'wert': 8, 'name': 'Ziel'}], 'boegen': [{'von': 5, 'bis': 8, 'name': '+3'}]}},
+         'bild': {**GERADE, 'punkte': [{'wert': 5, 'name': 'Start'}, {'wert': 7, 'name': 'Ziel'}], 'boegen': [{'von': 5, 'bis': 7, 'name': '+2'}]}},
+        {'text': 'Mit Abo (−3 €) bleiben 5 €. Abo erlassen: 5 − (−3) = ⟦8 €⟧.',
+         'bild': {**GERADE, 'punkte': [{'wert': 5, 'name': 'Start'}, {'wert': 8, 'name': 'Ziel'}], 'boegen': [{'von': 5, 'bis': 8, 'name': '+3'}]}},
         {'text': '−4 − (−6): Erst umschreiben zu −4 + 6, dann rechnen. Ergebnis: ⟦2⟧.',
-         'bild': {'punkte': [{'wert': -4, 'name': 'Start'}, {'wert': 2, 'name': 'Ziel'}], 'boegen': [{'von': -4, 'bis': 2, 'name': '+6'}]}},
+         'bild': {**GERADE, 'punkte': [{'wert': -4, 'name': 'Start'}, {'wert': 2, 'name': 'Ziel'}], 'boegen': [{'von': -4, 'bis': 2, 'name': '+6'}]}},
     ],
-    'fehler': '5 − (−3) = 2 ist falsch: Wer Schulden erlassen bekommt, hat mehr. −18 − (−21) = −39 ist falsch: Beträge addieren gilt nicht. Rechne −18 + 21 = 3.',
+    'fehler': '5 − (−3) = 2 ist falsch: Ohne Abo hast du mehr. −18 − (−21) = −39 ist falsch: Beträge addieren gilt nicht. Rechne −18 + 21 = 3.',
 }
 KARTE_FELDER = ('einstieg', 'regel', 'schritte', 'fehler')   # Reihenfolge der Felder im Paket
 LERNZIEL = 'subtrahieren'

@@ -123,7 +123,7 @@ def teil1(tmp):
     assert e['woerter'] == [['subtrahieren', 'minus rechnen, abziehen'], ['5 − (−3)', 'gelesen „fünf minus minus drei“: Die −3 wird abgezogen'],
                             ['erlassen', 'Schulden streichen: Du musst sie nicht mehr zurückzahlen']] and e['titel'] == 'Ganze Zahlen subtrahieren'
     assert e['fehler_bild']['boegen'][0]['bis'] == 2 and e['bild']['abschnitte'] == 20
-    assert 'erlassen' in e['einstieg'] and 'Schulden erlassen' in json.dumps(E.etappe(d, 'ketten')['einstieg'], ensure_ascii=False)   # ketten setzt „erlassen“ voraus: Wort bleibt
+    assert 'Schulden erlassen' in json.dumps(E.etappe(d, 'ketten')['einstieg'], ensure_ascii=False) and 'Schuld' not in json.dumps([e[f] for f in ('einstieg', 'regel', 'schritte', 'fehler')], ensure_ascii=False)   # ketten setzt „erlassen“ voraus: Wort bleibt in woerter (oben geprüft); die Karte selbst nutzt kein Schulden-Bild mehr (Nutzerentscheidung 15.12.: Zahlenreihe + Abo)
     # Generator: vorher/nachher in einer Kopie (bestehende Aufgaben unverändert, nur Karte und 19 neue Aufgaben, Rest der Datei gleich)
     kopie = tmp / 'gen'
     shutil.copytree(WURZEL / 'inhalte/generatoren', kopie / 'inhalte/generatoren', ignore=shutil.ignore_patterns('__pycache__'))
@@ -132,7 +132,7 @@ def teil1(tmp):
         if (WURZEL / n).is_dir(): shutil.copytree(WURZEL / n, kopie / n, ignore=shutil.ignore_patterns('__pycache__', 'aus', 'node_modules'))
     ziel = kopie / 'inhalte/themen/zahlen.ganz.json'
     neu_gen = {}
-    for nm, quelle in (('vorher', subprocess.run(['git', 'show', 'HEAD:inhalte/generatoren/zahlen_ganz.py'], capture_output=True, text=True, cwd=str(WURZEL)).stdout),
+    for nm, quelle in (('vorher', subprocess.run(['git', 'show', 'f4889aa7~1:inhalte/generatoren/zahlen_ganz.py'], capture_output=True, text=True, cwd=str(WURZEL)).stdout),
                        ('nachher', (WURZEL / 'inhalte/generatoren/zahlen_ganz.py').read_text(encoding='utf-8'))):
         (kopie / 'inhalte/generatoren/zahlen_ganz.py').write_text(quelle, encoding='utf-8')
         p = subprocess.run([sys.executable, 'zahlen_ganz.py'], capture_output=True, text=True, cwd=str(kopie / 'inhalte/generatoren'))

@@ -711,6 +711,11 @@
      {
       "text": "Also gilt 5 − (−2) = 5 + 2 = ⟦7⟧: Minus minus wird plus.",
       "bild": {
+       "typ": "zahlenstrahl",
+       "start": -10,
+       "ende": 10,
+       "abschnitte": 20,
+       "beschriftet": "anfang_ende",
        "punkte": [
         {
          "wert": 5,
@@ -731,8 +736,13 @@
       }
      },
      {
-      "text": "Schulden-Bild: Bei 5 − (−3) werden dir 3 € Schulden erlassen. Du hast ⟦8 €⟧.",
+      "text": "Mit Abo (−3 €) bleiben 5 €. Abo erlassen: 5 − (−3) = ⟦8 €⟧.",
       "bild": {
+       "typ": "zahlenstrahl",
+       "start": -10,
+       "ende": 10,
+       "abschnitte": 20,
+       "beschriftet": "anfang_ende",
        "punkte": [
         {
          "wert": 5,
@@ -755,6 +765,11 @@
      {
       "text": "−4 − (−6): Erst umschreiben zu −4 + 6, dann rechnen. Ergebnis: ⟦2⟧.",
       "bild": {
+       "typ": "zahlenstrahl",
+       "start": -10,
+       "ende": 10,
+       "abschnitte": 20,
+       "beschriftet": "anfang_ende",
        "punkte": [
         {
          "wert": -4,
@@ -775,8 +790,8 @@
       }
      }
     ],
-    "fehler": "5 − (−3) = 2 ist falsch: Wer Schulden erlassen bekommt, hat mehr. −18 − (−21) = −39 ist falsch: Beträge addieren gilt nicht. Rechne −18 + 21 = 3.",
-    "einstieg": "Du hast 5 €. Dir werden 3 € Schulden erlassen, das heißt: −3 wird abgezogen. Abziehen heißt ⟦subtrahieren⟧, auch bei negativen Zahlen.",
+    "fehler": "5 − (−3) = 2 ist falsch: Ohne Abo hast du mehr. −18 − (−21) = −39 ist falsch: Beträge addieren gilt nicht. Rechne −18 + 21 = 3.",
+    "einstieg": "Du hast 5 € und gibst 2 € aus: 5 − 2 = 3. Abziehen heißt ⟦subtrahieren⟧. Aber was ergibt 5 − (−2)?",
     "woerter": [
      [
       "subtrahieren",

@@ -1,0 +1,140 @@
+{
+ "format": "ganz_subtrahieren_bindung_v1",
+ "felder": [
+  {
+   "k": "GS",
+   "feld": "einstieg",
+   "thema": "zahlen.ganz",
+   "lernziel": "subtrahieren",
+   "treffer": [
+    {
+     "status": "freigegeben",
+     "version": "1",
+     "einheit_id": 39,
+     "etappe_idx": 6,
+     "thema_schluessel": "zahlen.ganz",
+     "alt": "Du hast 3 € und kaufst etwas für 8 €. Danach fehlen dir 5 €. Abziehen heißt ⟦subtrahieren⟧ – auch negative Zahlen kann man abziehen.",
+     "md5": "d37c22c7e5587758d5599bbe5ad2cb81"
+    }
+   ]
+  },
+  {
+   "k": "GS",
+   "feld": "fehler",
+   "thema": "zahlen.ganz",
+   "lernziel": "subtrahieren",
+   "treffer": [
+    {
+     "status": "freigegeben",
+     "version": "1",
+     "einheit_id": 39,
+     "etappe_idx": 6,
+     "thema_schluessel": "zahlen.ganz",
+     "alt": "5 − (−3) = 2 ist falsch. Abgezogen werden 3 € Schulden, nicht 3 €. Weniger Schulden heißt mehr Geld.",
+     "md5": "957a9f4052c9166e0b9034de8d5ab659"
+    }
+   ]
+  },
+  {
+   "k": "GS",
+   "feld": "regel",
+   "thema": "zahlen.ganz",
+   "lernziel": "subtrahieren",
+   "treffer": [
+    {
+     "status": "freigegeben",
+     "version": "1",
+     "einheit_id": 39,
+     "etappe_idx": 6,
+     "thema_schluessel": "zahlen.ganz",
+     "alt": "Minus eine Zahl heißt: plus die ⟦Gegenzahl⟧. 3 − 8 = 3 + (−8) und 5 − (−3) = 5 + 3.",
+     "md5": "b088188f4318a34f2bc0f8b003ae0809"
+    }
+   ]
+  },
+  {
+   "k": "GS",
+   "feld": "schritte",
+   "thema": "zahlen.ganz",
+   "lernziel": "subtrahieren",
+   "treffer": [
+    {
+     "status": "freigegeben",
+     "version": "1",
+     "einheit_id": 39,
+     "etappe_idx": 6,
+     "thema_schluessel": "zahlen.ganz",
+     "alt": [
+      {
+       "bild": {
+        "boegen": [
+         {
+          "bis": -5,
+          "von": 3,
+          "name": "−8"
+         }
+        ],
+        "punkte": [
+         {
+          "name": "Start",
+          "wert": 3
+         }
+        ]
+       },
+       "text": "3 − 8: Starte bei 3 und gehe 8 Schritte nach links."
+      },
+      {
+       "bild": {
+        "punkte": [
+         {
+          "name": "Start",
+          "wert": 3
+         },
+         {
+          "name": "Ziel",
+          "wert": -5
+         }
+        ]
+       },
+       "text": "Du landest bei ⟦−5⟧. Dir fehlen 5 €."
+      },
+      {
+       "bild": {
+        "boegen": [
+         {
+          "bis": 8,
+          "von": 5,
+          "name": "+3"
+         }
+        ],
+        "punkte": [
+         {
+          "name": "Start",
+          "wert": 5
+         }
+        ]
+       },
+       "text": "5 − (−3): Werden dir 3 € Schulden erlassen, hast du 3 € mehr."
+      },
+      {
+       "bild": {
+        "punkte": [
+         {
+          "name": "Start",
+          "wert": 5
+         },
+         {
+          "name": "Ziel",
+          "wert": 8
+         }
+        ]
+       },
+       "text": "Minus minus 3 wird plus 3: 5 + 3 = ⟦8⟧."
+      }
+     ],
+     "md5": "9a4984881feb6c1a9fe3c2ccc90811cf"
+    }
+   ]
+  }
+ ]
+}

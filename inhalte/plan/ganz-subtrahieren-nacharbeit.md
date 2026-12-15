@@ -18,7 +18,7 @@ Regeln eingehalten (inhalte/README.md, „Vorgabe seit 16.11.“; geprüft vom T
 
 ### einstieg
 - **Alt:** Du hast 3 € und kaufst etwas für 8 €. Danach fehlen dir 5 €. Abziehen heißt ⟦subtrahieren⟧ – auch negative Zahlen kann man abziehen.
-- **Neu:** Du hast 5 €. Dir werden 3 € Schulden erlassen, das heißt: −3 wird abgezogen. Abziehen heißt ⟦subtrahieren⟧, auch bei negativen Zahlen.
+- **Neu:** Du hast 5 € und gibst 2 € aus: 5 − 2 = 3. Abziehen heißt ⟦subtrahieren⟧. Aber was ergibt 5 − (−2)?
 
 ### regel
 - **Alt:** Minus eine Zahl heißt: plus die ⟦Gegenzahl⟧. 3 − 8 = 3 + (−8) und 5 − (−3) = 5 + 3.
@@ -35,14 +35,14 @@ Neu:
 1. 3 − 8: Von 3 gehst du 8 Schritte nach links, zu ⟦−5⟧. [Bild Zahlenstrahl: Punkt 3 (Start); Punkt −5 (Ziel); Bogen 3 nach −5 (−8)]
 2. Beobachte: Wird die abgezogene Zahl um 1 kleiner, wird das Ergebnis um 1 größer. [Bild: Tabelle Rechnung | 5 − 2 | 5 − 1 | 5 − 0 | 5 − (−1) | 5 − (−2) / Ergebnis | 3 | 4 | 5 | 6 | 7]
 3. Also gilt 5 − (−2) = 5 + 2 = ⟦7⟧: Minus minus wird plus. [Bild Zahlenstrahl: Punkt 5 (Start); Punkt 7 (Ziel); Bogen 5 nach 7 (+2)]
-4. Schulden-Bild: Bei 5 − (−3) werden dir 3 € Schulden erlassen. Du hast ⟦8 €⟧. [Bild Zahlenstrahl: Punkt 5 (Start); Punkt 8 (Ziel); Bogen 5 nach 8 (+3)]
+4. Mit Abo (−3 €) bleiben 5 €. Abo erlassen: 5 − (−3) = ⟦8 €⟧. [Bild Zahlenstrahl: Punkt 5 (Start); Punkt 8 (Ziel); Bogen 5 nach 8 (+3)]
 5. −4 − (−6): Erst umschreiben zu −4 + 6, dann rechnen. Ergebnis: ⟦2⟧. [Bild Zahlenstrahl: Punkt −4 (Start); Punkt 2 (Ziel); Bogen −4 nach 2 (+6)]
 
 Die Musterreihe (Schritt 2) wird als Tabelle gezeigt, weil sie in einen Satz von 15 Wörtern nicht passt. Das Schritt-Bild vom Typ „tabelle“ ersetzt das Kartenbild nur für diesen Schritt; in den Schritten 3 bis 5 gilt wieder der Zahlenstrahl. **Nicht geprüft:** Wie die App eine Tabelle als Schritt-Bild zwischen Zahlenstrahl-Schritten darstellt (nur der Checker `tools/inhalt_pruefen.py` kennt den Typ als gültig).
 
 ### fehler
 - **Alt:** 5 − (−3) = 2 ist falsch. Abgezogen werden 3 € Schulden, nicht 3 €. Weniger Schulden heißt mehr Geld.
-- **Neu:** 5 − (−3) = 2 ist falsch: Wer Schulden erlassen bekommt, hat mehr. −18 − (−21) = −39 ist falsch: Beträge addieren gilt nicht. Rechne −18 + 21 = 3.
+- **Neu:** 5 − (−3) = 2 ist falsch: Ohne Abo hast du mehr. −18 − (−21) = −39 ist falsch: Beträge addieren gilt nicht. Rechne −18 + 21 = 3.
 
 `fehler_bild` (Pfeil von 5 in die falsche Richtung bis 2) bleibt; es zeigt den ersten Fehler. Für den zweiten Fehler (Beträge addieren) gibt es kein eigenes Bild.
 

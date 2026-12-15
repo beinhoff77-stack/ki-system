@@ -6756,9 +6756,9 @@ function ruSwLaden() {
 test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.22') && huelle.includes('./lernen-regeln.css?v=0.99.22'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.23') && huelle.includes('./lernen-regeln.css?v=0.99.23'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.22', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.23', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
@@ -7006,6 +7006,7 @@ test('Menü verkürzt: vier Einträge; Merkheft als Reiter im Regel-Universum, R
   const { page } = await rkOeffnen(t, 400, 860);
   await page.getByRole('button', { name: 'Menü', exact: true }).first().click(); const liste = page.locator('dialog.lr-blatt[open] .lr-blatt-liste'); await liste.waitFor();
   assert.deepEqual((await liste.locator('a, button:not(.lr-blatt-zu)').allInnerTexts()).map((x) => x.trim()), ['Reisekarte', 'Regel-Universum', 'Mein Weg', 'Dunkle Ansicht']);
+  assert.match((await liste.locator('.lr-blatt-version').innerText()).trim(), /^App-Version \d+\.\d+\.\d+$/); // Versionsnummer im Menü (auf dem Handy sonst ausgeblendet)
   await page.screenshot({ path: path.join(bilder, 'menue-400-hell.jpg'), type: 'jpeg', quality: 80 });
   await liste.getByRole('button', { name: 'Schließen' }).click();
   // Merkheft: alte Route gilt, Reiter „Mein Merkheft“ im Regel-Universum, Menü markiert „Regel-Universum“

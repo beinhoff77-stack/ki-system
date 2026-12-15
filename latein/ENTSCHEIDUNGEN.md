@@ -41,3 +41,11 @@ Etappen und eigenständiges Vokabeltraining haben Vorrang. Abenteuer und Story s
 Verbindliche Vorgabe für die Latein-App. Eltern und Lehrkräfte sollen für jedes Kind den aktuellen Lernstand und die Entwicklung über die Zeit sehen können. Dazu gehören Fortschritt, Lernzeit, Stärken, Schwierigkeiten, Fehler und Prüfungsergebnisse sowie die Entwicklung einzelner Grammatikregeln und Vokabeln.
 
 Lernregeln zentral mit gemeinsamen Standardwerten verwalten. Im Eltern- und Lehrerzugang müssen sie sich allgemein und abweichend je Kind einstellen lassen. Das betrifft beispielsweise Aufgabenmenge, Bestehensgrenzen, neue Wörter je Runde, Wiederholungsabstände und -anteile, Nachschulung, Lernstatus und Freigaben. Konkrete Zahlen sind noch offen. Die Entscheidung dokumentiert die Anforderungen. Sie gibt keine Speicherung personenbezogener Daten frei.
+
+## Projektleitung bei jedem Chatwechsel
+
+Bei jeder Übernahme prüft die Projektleitung von sich aus, welche offenen Aufgaben unabhängig voneinander bearbeitet werden können. Sie nennt dem Nutzer die sinnvollsten Helfer mit Auftrag und Begründung, auch während einer Konzeptbesprechung. Bereits freigegebene Arbeiten koordiniert sie im vereinbarten Umfang eigenständig. Neue Aufträge schlägt sie vor. Bestehende Freigabegrenzen bleiben unverändert.
+
+Nach jedem Ergebnis prüft die Leitung Qualität, Abhängigkeiten und sinnvolle Folgeaufgaben. Bei Entscheidungen stellt sie Vor- und Nachteile sowie eine begründete Empfehlung vor.
+
+Bei der Übergabe hält sie in PROJEKTSTATUS.json zu den betroffenen Aufgaben fest, was vorgeschlagen, beauftragt, geprüft oder noch offen ist, wo Ergebnisse liegen und was als Nächstes ansteht. Die neue Leitung prüft vor einer erneuten Vergabe, ob ein Helfer noch aktiv ist oder bereits Ergebnisse vorliegen.

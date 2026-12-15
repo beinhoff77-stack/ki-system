@@ -80,3 +80,8 @@ Helferangaben aus Logiktests im Speicher, keine Browserprüfung oder Änderung d
 - Die Tätigkeitsbeschreibung zu Übung 6 verlangt die Wahl und ihre Begründung. Vor dem Nachtest brauchte nur eine von vier Satzaufgaben beides. Jetzt sind für jede hinterlegte Übersetzung alle drei Stichwörter gegeneinander getestet.
 - Die Situation muss erkennen lassen, wer gemeint ist. Der lateinische Satz allein legt den deutschen Artikel nicht fest. Eine kurze Überschrift schränkt die Lesart ein. Unbekannte, möglicherweise richtige Formulierungen bleiben offen.
 - Wer richtig übersetzt und den Grund auslässt oder verwechselt, bekommt eine gezielte Rückmeldung. Das zählt weder als voller Erfolg noch als Artikelfehler. Die Satzfrage bleibt an die Fälligkeit und den vorherigen freien Satzabruf gebunden. Ihre Verfügbarkeit im Test belegt noch keinen Transfer nach einem Neuladen.
+
+## 15.12.2026 · Satzrollen und Wortzahl · 1e4f2f2
+- Übung 8 verlangt, den Unterschied in der Wortzahl zu erklären. Ein richtig ergänzter Lückentext zeigt nur die Fachwörter. Erst schreiben lassen, dann den Vergleich aufklappen. Den eigenen Text nicht als automatisch geprüft ausweisen.
+- Bei gleicher Wortwahl nur die Stellung ändern. Auf die Rollenbestimmung folgt eine Übersetzung mit Verb vor dem Subjekt. Die Nachprobe setzt diesen Wechsel in den anderen Satzteil.
+- In E1 akzeptierte Bedeutungen wie „schuften“ auch in E3 in die passende deutsche Verbform setzen. Korrekte freie Lösungen dürfen nicht unnötig in die Auswahlhilfe führen. Die getesteten Varianten decken nicht alle freien Formulierungen ab.

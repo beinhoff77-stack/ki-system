@@ -5697,6 +5697,26 @@ test('EX-App: Antarktis-Karte – Nadeln der Stationen 22 bis 24 erscheinen nur,
   }
 });
 
+// Stabile Stationsnummer: letzte Station (7-treffpunkt, Nr. 37) als „bald“ und „geschafft“ bei 21/24/30/37 – „VON n“ nur, wenn die dargestellten Nummern genau 1..n sind.
+for (const gesamt of [21, 24, 30, 37]) for (const art of ['bald', 'geschafft']) {
+  test(`EX-App: Stationsnummer bleibt stabil – 7-treffpunkt (Nr. 37) „${art}“ bei stationen_gesamt ${gesamt}`, async (t) => {
+    const lueckenlos = gesamt === 37; const plaetze = { 21: 22, 24: 25, 30: 25, 37: 37 }[gesamt];
+    const opt = art === 'bald' ? { frei: false, gesamt, staffel: { abstand_lerntage: 15, wartend: ['7-treffpunkt'], bald_lerntage: 6 } }
+      : { neu: { id: 77, schluessel: '7-treffpunkt', titel: 'Treffpunkt im Park', klasse: 7 }, zustand: 'geschafft', gesamt };
+    const ex = exServer(opt); const { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen }); await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(origin + '/#/stationen/1'); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+    assert.equal(await page.locator('.lr-ex-platz').count(), plaetze);
+    const platz = page.locator(art === 'bald' ? '.lr-ex-platz[aria-label="Station 37: kommt bald"]' : '.lr-ex-platz[aria-label^="Station 37, Belgrano II: geschafft"]');
+    assert.equal(await platz.count(), 1); await platz.click();
+    const b = page.locator('.lr-ex-blatt-info'); await b.waitFor(); const bt = await b.innerText();
+    const kopf = bt.split('\n')[0].trim();
+    assert.equal(kopf, lueckenlos ? `STATION 37 VON 37 · ${art.toUpperCase()}` : `STATION 37 · ${art.toUpperCase()}`);
+    assert.ok(lueckenlos ? /VON 37/.test(bt) : !/VON/.test(bt), 'VON nur bei lückenloser Nummerierung');
+    assert.doesNotMatch(bt, /37 VON (22|25)/);
+    assert.match(await page.locator('.lr-ex-samml-kopf').innerText(), new RegExp(`von ${plaetze} Stationen`), 'Gesamtzählung unverändert');
+  });
+}
+
 // K7a + Staffelung am gemeinsamen Stand (Plan inhalte/plan/expeditionen-k7a-paket.md, Abschnitt „Zwischenzustände“): Sammlung, Zähler und Nadeln bei
 // wartenden, angebotenen und noch unsichtbaren Expeditionen 22–24; normales Konto (Kind 1) und Testkonto (Kind 3, ist_test). Erfundene Daten.
 const k7aStationen = [

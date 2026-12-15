@@ -760,6 +760,9 @@ const lernExPlaetze = (d) => { const st = lernExStationenFuer(d).slice();
   for (const key of lernExBaldListe(d)) if (!st.some((s) => s.schluessel === key)) st.push({ schluessel: key, nr: st.length + 1, station: 'Bald', kurz: 'Bald', titel: 'Bald', klasse: Number(String(key).split('-')[0]) || null, vor: [] });   // Staffelung: Wartende ohne bekannte Station, ohne Titel
   return st; };
 const lernExGesamt = (d) => lernExPlaetze(d).length;
+// Stabile Stationsnummer behalten: „von n“ nur, wenn die dargestellten Nummern genau 1..n sind (sonst z. B. „Station 37“ statt „37 von 25“).
+const lernExNrLueckenlos = (d) => { const nr = lernExPlaetze(d).map((s) => s.nr).sort((a, b) => a - b); return nr.every((v, i) => v === i + 1); };
+const lernExVon = (d, gross) => (lernExNrLueckenlos(d) ? `${gross ? ' VON ' : ' von '}${lernExGesamt(d)}` : '');
 const lernExGeschafftZahl = (d) => (d?.exStand ? Math.min(Number(d.exStand.stationen_geschafft) || 0, lernExGesamt(d)) : (d?.expeditionen || []).filter((x) => x.zustand === 'geschafft').length);
 const lernExTeile = (x) => Number(x?.teile_gesamt) || (x?.teile || []).length || Number(lernExStation(x)?.teile) || 0;
 const lernExBuchstabe = (i) => String.fromCharCode(97 + Math.max(0, i));
@@ -811,7 +814,7 @@ function lernExFreiAnsicht({ d, x, bewegt = true, weitere = 0, jetzt, spaeter })
   const g = Number(x.sterne_geschafft ?? d.regeln?.sterne_expedition_geschafft ?? 150), f = Number(x.sterne_fehlerfrei ?? d.regeln?.sterne_expedition_fehlerfrei ?? 200);
   return el('div', { class: 'lr-ab-app lr-ex-app lr-ex-frei' + (bewegt ? ' lr-ab-anim' : '') },
     el('div', { class: 'lr-ab-szene lr-ex-szene' }, ...lernExSzene(),
-      el('div', { class: 'lr-ab-oben' }, `ANTARKTIS · STATION ${s?.nr ?? '?'} VON ${lernExGesamt(d)}`),
+      el('div', { class: 'lr-ab-oben' }, `ANTARKTIS · STATION ${s?.nr ?? '?'}${lernExVon(d, true)}`),
       el('h2', { class: 'lr-ab-titel lr-ex-titel' }, 'Expedition freigeschaltet'),
       el('p', { class: 'lr-ab-unter lr-ex-satz' }, el('b', {}, x.titel), s ? ` ${lernExAn(s)}.` : '.', n ? ` ${n} Teile, a bis ${lernExBuchstabe(n - 1)} – alles, was du dafür brauchst, hast du gelandet.` : ''),
       // EX S1: unter 700 px Höhe höchstens 2 Chips + „+n weitere“ (sonst liegen sie unter Boden und Blatt)
@@ -901,7 +904,7 @@ function lernExKarte(d) {
     el('div', { class: 'lr-ex-karte-kopf' }, el('span', { class: 'lr-ex-ueber' }, el('span', { 'aria-hidden': 'true' }, '⛯ '), begonnen ? `EXPEDITION · TEIL ${lernExBuchstabe(k).toUpperCase()} VON ${n}` : 'EXPEDITION FREIGESCHALTET'), neu ? el('span', { class: 'lr-ex-neu' }, 'NEU') : null,
       x.angeboten_am !== undefined ? el('button', { type: 'button', class: 'lr-ex-zu', 'aria-label': 'Später', title: 'Später', onclick: async (ev) => { ev.currentTarget.disabled = true; await lernExSpaeter(kindId, x); render(); } }, '✕') : null),
     el('h2', { class: 'lr-ex-karte-titel' }, x.titel),
-    el('p', { class: 'lr-ex-karte-ort' }, [s?.station, 'Antarktis', s ? `Station ${s.nr} von ${lernExGesamt(d)}` : null].filter(Boolean).join(' · ')),
+    el('p', { class: 'lr-ex-karte-ort' }, [s?.station, 'Antarktis', s ? `Station ${s.nr}${lernExVon(d)}` : null].filter(Boolean).join(' · ')),
     el('div', { class: 'lr-ex-karte-mitte' },
       el('div', { class: 'lr-ex-teile', role: 'img', 'aria-label': `${(x.teile || []).filter((t) => t.erledigt).length} von ${n} Teilen gelöst` },
         ...Array.from({ length: n }, (_, i) => el('i', { class: (x.teile?.[i]?.erledigt ? 'ok' : i === k ? 'jetzt' : '') }, lernExBuchstabe(i)))),
@@ -924,7 +927,7 @@ function lernExGeschafftAnsicht({ d, x, sterne, fehlerfrei }) {
   return el('div', { class: 'lr-ab-app lr-ex-app lr-ex-geschafft lr-ab-anim' + (fehlerfrei ? ' lr-ex-ff' : '') },
     el('a', { class: 'lr-ab-skip', href: `#/reise/${kindId}` }, 'Überspringen ›'),
     el('div', { class: 'lr-ab-szene lr-ex-szene lr-jw-mit' }, ...lernExSzene(fehlerfrei),
-      el('div', { class: 'lr-ab-oben' }, `ANTARKTIS · STATION ${s?.nr ?? '?'} VON ${gesamt}`),
+      el('div', { class: 'lr-ab-oben' }, `ANTARKTIS · STATION ${s?.nr ?? '?'}${lernExVon(d, true)}`),
       el('h2', { class: 'lr-ab-titel lr-ex-titel' }, fehlerfrei ? 'Fehlerfrei durchgekommen' : 'Expedition geschafft'),
       el('p', { class: 'lr-ab-unter lr-ex-satz' }, el('b', {}, x.titel), fehlerfrei ? ` – alle ${n} Teile im ersten Versuch, ohne Tipp.` : ` – alle ${n} Teile gelöst.`),
       el('div', { class: 'lr-ex-knall' }, lernExStempel(s, { gross: true, ff: fehlerfrei, datum: lernStempelDatum(new Date()) })),
@@ -1014,7 +1017,7 @@ async function viewExpedition(arg) {
   const nf = d.naechste; // sperrt nichts: der nächste Flug ist mit einem Tipp erreichbar
   lernErsetze(main, lernRahmen(kind, 'reise',
     el('header', { class: 'lr-kopf lr-ex-kopf' }, el('p', { class: 'lr-ueber' }, schonGeschafft ? '⛯ EXPEDITION GESCHAFFT' : x.zustand === 'begonnen' ? '⛯ EXPEDITION' : '⛯ EXPEDITION FREIGESCHALTET'), el('h1', {}, x.titel),
-      s ? el('p', { class: 'lr-leise' }, `${s.station} · Antarktis · Station ${s.nr} von ${lernExGesamt(d)}`) : null),
+      s ? el('p', { class: 'lr-leise' }, `${s.station} · Antarktis · Station ${s.nr}${lernExVon(d)}`) : null),
     el('section', { class: 'lr-karte-box lr-exp-einleitung' }, el('p', {}, ...lernMarkiert(x.einleitung || '')), x.grafik ? lernBild(x.grafik) : null,
       schonGeschafft ? null : el('p', { class: 'lr-leise' }, 'Du kannst jederzeit aufhören – erledigte Teile bleiben gespeichert.')),
     flaeche,
@@ -1261,7 +1264,7 @@ async function viewStationen(arg) {
   const tippen = (s, x) => {
     if (lernExOffen(x)) { lernExFreiZeigen(d, x, { bewegt: false, spaeterRufen: !x.ausgeblendet, weiter: () => render() }); return; }
     if (x?.zustand === 'geschafft') {
-      zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr} VON ${gesamt} · GESCHAFFT`), el('h2', {}, `${s.station}: ${x.titel}`),
+      zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr}${lernExVon(d, true)} · GESCHAFFT`), el('h2', {}, `${s.station}: ${x.titel}`),
         el('div', { class: 'lr-ex-info-stempel' }, lernExStempel(s, { gross: true, ff: x.fehlerfrei === true })),
         el('p', {}, 'Geschafft', x.fehlerfrei ? ' · fehlerfrei' : '', x.sterne ? ` · ★ ${lernZahl(x.sterne)}` : ''),
         el('a', { class: 'lr-textlink', href: `#/expedition/${kind.id}-${x.id}` }, 'Expedition ansehen'));
@@ -1270,7 +1273,7 @@ async function viewStationen(arg) {
     const bald = lernExBaldListe(d).indexOf(s.schluessel);
     if (bald >= 0) {
       const n = Math.floor(Number(d.exStand.bald_lerntage)); const ab = Number(d.exStand.abstand_lerntage) || 0;
-      zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr} VON ${gesamt} · BALD`), el('h2', {}, 'Kommt bald'),
+      zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr}${lernExVon(d, true)} · BALD`), el('h2', {}, 'Kommt bald'),
         el('p', {}, bald === 0 ? (n >= 2 ? `Diese Expedition ist in etwa ${n} Lerntagen frei.` : 'Diese Expedition ist beim nächsten Lerntag frei.')
           : `Danach, etwa ${ab ? `alle ${ab} Lerntage` : 'bald'}, kommt die nächste.`),
         el('p', { class: 'lr-leise' }, 'Du hast alle Etappen dafür geschafft. Es kommt immer nur eine Expedition auf einmal.'));
@@ -1280,7 +1283,7 @@ async function viewStationen(arg) {
     const f = abKlasse ? null : lernExFehlt(s, karte);
     const fehlen = f ? f.filter((v) => !v.ok) : null;
     const g = Number(d.regeln?.sterne_expedition_geschafft ?? 150), ff = Number(d.regeln?.sterne_expedition_fehlerfrei ?? 200);
-    zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr} VON ${gesamt} · GESPERRT`), el('h2', {}, `${s.station}: ${s.titel}`),
+    zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr}${lernExVon(d, true)} · GESPERRT`), el('h2', {}, `${s.station}: ${s.titel}`),
       abKlasse ? el('p', {}, `Ab Klasse ${s.klasse}`)
         : el('div', {}, fehlen ? el('p', {}, fehlen.length ? `Noch ${fehlen.length} ${fehlen.length === 1 ? 'Etappe' : 'Etappen'}, dann ist sie frei:` : 'Gleich frei – alle Etappen sind gelandet.')
           : el('p', {}, 'Sie ist frei, sobald diese Etappen gelandet sind:'),
@@ -1292,7 +1295,7 @@ async function viewStationen(arg) {
   const unbekannt = !!d.kontoFehler; // App-10 (Urteil 1280/2): Konto nicht geladen → Fortschritt unbekannt, nicht „0“ und nicht „gesperrt“
   const platz = (s) => {
     if (unbekannt) return el('button', { type: 'button', class: 'lr-ex-platz lr-ex-unbekannt', 'aria-label': `Station ${s.nr}, ${s.kurz}: Stand gerade nicht geladen`,
-      onclick: () => zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr} VON ${gesamt}`), el('h2', {}, `${s.station}: ${s.titel}`), el('p', {}, 'Der Stand konnte gerade nicht geladen werden.')) },
+      onclick: () => zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr}${lernExVon(d, true)}`), el('h2', {}, `${s.station}: ${s.titel}`), el('p', {}, 'Der Stand konnte gerade nicht geladen werden.')) },
       el('span', { class: 'lr-ex-luecke' }, el('b', {}, String(s.nr)), el('small', { 'aria-hidden': 'true' }, '?')), el('span', { class: 'lr-ex-name' }, s.kurz));
     const x = zuX.get(s.schluessel); const z = x?.zustand || 'gesperrt';
     const kz = x ? lernExTeilK(x) : 0; const n = lernExTeile(x);

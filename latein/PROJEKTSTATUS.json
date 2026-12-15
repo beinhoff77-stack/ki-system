@@ -246,9 +246,9 @@
         "test": "skripte/nachweis123/R11.test.cjs",
         "stand": "1931 R11. Die drei Aufgaben sind Übungen ohne Wertung. Keine Zwei-Teile-Sortierung. Hilfe erst nach nicht erkannter Eingabe. Unabhängige Blindlösung der geänderten Aufgaben mit den Regelhinweisen 3/3, didaktische Gegenprüfung nach Korrektur der Kartenpositionen ohne offenen Einwand. Längenstriche bleiben freiwillig, die Vokalkürzung wird erklärt und nicht eigenständig bewertet.",
         "abgleich": [
-          "E1 G1F. sedēre Karte 1, Stammregel 11, Bildung 12, Wortabruf 35/42. Übersetzung sitzen und rufen in Schritt 36. Die Grundform ist bereits bekannt. Stamm erkennen und Grundform bilden getrennt betrachten.",
-          "E2 G2F/G4F. domina Karte 6, Pluralregel 7 mit amīca, freie Bildung 8, Wortabruf 23/28. Transfer mit mehreren Sklavinnen und Familien. Übersetzung der Form dominae im Satz bleibt gesondert zu prüfen.",
-          "E3 G3Fa/G3S. clāmāre E1 Karte 2, Wortabruf 24/33. E3 Verbregel 6 mit sedet/sedent, freie Bildung 7, Übersetzung Gaudent. und Bildung labōrat als Teilprüfungen. Die Prädikate in der Frage mit clāmant zu erkennen ersetzt keine freie Übersetzung."
+          "E1 G1F. sedēre Karte 1, Stammregel 11, Bildung 12, Wortabruf 35/42. Übersetzung sitzen und rufen in Schritt 39. Die Grundform ist bereits bekannt. Stamm erkennen und Grundform bilden getrennt betrachten.",
+          "E2 G2F/G4F. domina Karte 6, Pluralregel 7 mit amīca, freie Bildung 8, Wortabruf 23/28. Transfer in 27 und 29 mit mehreren Sklavinnen und Familien. Übersetzung der Form dominae im Satz bleibt gesondert zu prüfen.",
+          "E3 G3Fa/G3S. clāmāre E1 Karte 2, Wortabruf 24/33. E3 Verbregel 6 mit sedet/sedent, freie Bildung 7, Übersetzung Gaudent. in 16 und Bildung labōrat in 17 als Teilprüfungen. Die Prädikate in der Frage mit clāmant zu erkennen ersetzt keine freie Übersetzung."
         ],
         "tests": "R11.test.cjs --paket mit 93f35f5 scheitert bei E1 Schritt 12 wie erwartet. R11 grün, 12 Klickwege und 21 Eingabevarianten. R1 15/15, R2 je 72 freie Eingaben, 9 Vertiefungen und 41 Wortnachproben auf drei Hilfswegen. R3, R4R6, R5 --bestand (21 IDs, 40 Formen, 6 Stämme), R10 9/9 und Pruefung123 bestanden. Node-DOM. R10_browser.py konnte mangels Browserprogramm nicht starten.",
         "offen": "Kein vollständiger neuer Buchabgleich, keine Gesamtfreigabe, keine Prüfbitte. 1934, Mischfragen und Tagesplaner offen. Erst dieselbe fertige Fassung doppelt prüfen."

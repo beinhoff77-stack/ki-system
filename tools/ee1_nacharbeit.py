@@ -41,8 +41,13 @@ R33 = ('Bei positiven Größen gilt: Obere Schranke für das Produkt = ⟦obere 
        'Für den Quotienten Länge : Breite teilst du für die untere Schranke die kleinste mögliche Länge durch die obere Schranke der Breite. '
        'Für die obere Schranke rechnest du umgekehrt mit der oberen Schranke der Länge und der unteren der Breite.')
 # Die vorhandene Lücke der Karte (⟦46,75 cm²⟧, früher eigener Schritt „Das sind …“) bleibt als Lücke im neuen Schritt erhalten.
-S33 = ('Die Fläche ist mindestens 33,75 cm² und kleiner als ⟦46,75 cm²⟧. Länge : Breite ist größer als 7,5 : 5,5 = 15/11 und kleiner als 8,5 : 4,5 = 17/9. '
-       'Die Grenzwerte selbst kommen hier nicht vor.')
+S33 = ('Die Fläche ist mindestens 33,75 cm² (wird erreicht) und kleiner als ⟦46,75 cm²⟧ (wird nicht erreicht); das Rechteck im Bild, 8,5 cm · 5,5 cm, zeigt diese Grenze. '
+       'Länge : Breite ist größer als 7,5 : 5,5 = 15/11 und kleiner als 8,5 : 4,5 = 17/9. Beide Grenzen des Quotienten sind ausgeschlossen.')
+S33Q = 'Bei positiven Größen ist die obere Schranke für a : b die obere Schranke von a geteilt durch die untere Schranke von b, sofern diese positiv ist.'
+F33 = ('Obere Schranke für die Geschwindigkeit = obere Wegschranke geteilt durch die positive untere Zeitschranke. '
+       'Obere Strecke : obere Zeit ist falsch, denn durch ⟦weniger⟧ teilen ergibt mehr.')
+E33 = ('Eine Fliese ist 8 cm lang und 5 cm breit, beides auf ganze cm gerundet. Wie klein kann die Fläche sein und unter welcher Grenze bleibt sie? '
+       'Man rechnet mit den ⟦Schranken⟧.')
 W12 = ['Querschnitt', 'die Fläche, die entsteht, wenn du das Prisma parallel zur Grundfläche durchschneidest. '
                       'Beim geraden Prisma ist sie überall so groß wie die Grundfläche G.']
 R20 = ('Für f(x) = a/(x + b) + c mit a ≠ 0 sind die Asymptoten ⟦x = −b⟧ und ⟦y = c⟧. '
@@ -98,9 +103,22 @@ def f33r(alt):
 
 
 def f33s(alt):
-    assert isinstance(alt, list) and len(alt) == 4 and alt[0].get('text', '').startswith('Größte Fläche') and alt[1].get('text') == 'Das sind ⟦46,75 cm²⟧.', \
-        'Schritte nicht wie erwartet'
-    return [{'text': S33}] + alt[2:]
+    assert isinstance(alt, list) and len(alt) == 4 and alt[0].get('text', '').startswith('Größte Fläche') and alt[1].get('text') == 'Das sind ⟦46,75 cm²⟧.' \
+        and alt[3].get('text') == 'Beim Quotienten a : b ist der größte Wert obere(a) : untere(b).', 'Schritte nicht wie erwartet'
+    b = alt[0].get('bild')
+    assert b and b['punkte'] == {'_A': [0, 0], '_B': [8.5, 0], '_C': [8.5, 5.5], '_D': [0, 5.5]}, 'Bild des alten Schritts nicht das Rechteck 8,5 x 5,5'
+    # Das Bild (Rechteck 8,5 cm x 5,5 cm = die nicht erreichte Grenze) bleibt, jetzt am neuen Schritt, der es als Grenze benennt.
+    return [{'text': S33, 'bild': b}, alt[2], {'text': S33Q}]
+
+
+def f33f(alt):
+    assert alt == 'Größte Geschwindigkeit als obere Strecke : obere Zeit ist falsch. Durch ⟦weniger⟧ teilen ergibt mehr: obere Strecke : untere Zeit.', 'Fehlerhinweis nicht wie erwartet'
+    return F33
+
+
+def f33e(alt):
+    assert alt == 'Eine Fliese ist 8 cm lang und 5 cm breit, beides auf ganze cm gerundet. Wie groß ist sie höchstens? Man rechnet mit den ⟦Schranken⟧.', 'Einstieg nicht wie erwartet'
+    return E33
 
 
 def f12(alt):
@@ -125,6 +143,8 @@ ITEMS = [
     dict(k='12', thema='messen.prisma_zylinder', lz='prisma_volumen', feld='woerter', fn=f12),
     dict(k='20', thema='funktionen.gebrochen', lz='asymptoten', feld='regel', fn=f20),
     dict(k='30', thema='raum.pyramide_kegel_kugel', lz='kugel', feld='woerter', fn=f30),
+    dict(k='33', thema='zahlen.schranken', lz='produkt', feld='fehler', fn=f33f),
+    dict(k='33', thema='zahlen.schranken', lz='produkt', feld='einstieg', fn=f33e),
 ]
 for _i in ITEMS:
     _i['fk'] = f"{_i['k']}/{_i['feld']}"
@@ -228,7 +248,7 @@ def _j(x):
     return f'$ej${t}$ej$::jsonb'
 
 
-KOPF = """-- EE1-Nacharbeit ({modus}): 7 Erklärkarten-Texte (Nr. 26, 29, 32, 33 neu; 12, 20, 30 präzisiert), 8 Felder in schule.einheit.inhalt (etappen[].woerter/regel/schritte).
+KOPF = """-- EE1-Nacharbeit ({modus}): 7 Erklärkarten-Texte (Nr. 26, 29, 32, 33 neu; 12, 20, 30 präzisiert), 10 Felder in schule.einheit.inhalt (etappen[].woerter/regel/schritte/fehler/einstieg).
 -- Erzeugt von tools/ee1_nacharbeit.py; Beschreibung: inhalte/plan/ee1-nacharbeit.md. NICHT ohne den ausdrücklichen Satz des Projektleiters einspielen.
 -- Aufruf: begin; set local statement_timeout = '120s'; do-Block mit execute des Pakettextes; commit;  (frische Transaktion, ohne eigene Schreibvorgänge davor)
 -- {kopf2}

@@ -192,5 +192,7 @@
    "π",
    "die Kreiszahl. Rechne mit der π-Taste oder mit 3,14."
   ]
- ]
+ ],
+ "33/fehler": "Größte Geschwindigkeit als obere Strecke : obere Zeit ist falsch. Durch ⟦weniger⟧ teilen ergibt mehr: obere Strecke : untere Zeit.",
+ "33/einstieg": "Eine Fliese ist 8 cm lang und 5 cm breit, beides auf ganze cm gerundet. Wie groß ist sie höchstens? Man rechnet mit den ⟦Schranken⟧."
 }

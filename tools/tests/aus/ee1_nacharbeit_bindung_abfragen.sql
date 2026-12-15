@@ -10,7 +10,9 @@ with ziele(k, thema, lz, feld) as (values
   ('33', 'zahlen.schranken', 'produkt', 'schritte'),
   ('12', 'messen.prisma_zylinder', 'prisma_volumen', 'woerter'),
   ('20', 'funktionen.gebrochen', 'asymptoten', 'regel'),
-  ('30', 'raum.pyramide_kegel_kugel', 'kugel', 'woerter')
+  ('30', 'raum.pyramide_kegel_kugel', 'kugel', 'woerter'),
+  ('33', 'zahlen.schranken', 'produkt', 'fehler'),
+  ('33', 'zahlen.schranken', 'produkt', 'einstieg')
 ), treffer as (
   select z.k, z.feld, e.id as einheit_id, t.schluessel, e.status, to_jsonb(e)->>'version' as version, x.o - 1 as idx, e.inhalt->'etappen'->(x.o::int - 1)->z.feld as alt
   from ziele z

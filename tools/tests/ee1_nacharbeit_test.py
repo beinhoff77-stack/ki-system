@@ -1,6 +1,6 @@
 """Test für tools/ee1_nacharbeit.py (EE1-Nacharbeit). Aufruf: python3 -I tools/tests/ee1_nacharbeit_test.py (endet mit OK)
 
-Teil 1: Wortlaute und Themen-Dateien (alle 8 Felder im neuen Stand, übrige Themen-Datei-Inhalte unverändert gegenüber dem Snapshot); Bindungs-Abfrage nur lesend;
+Teil 1: Wortlaute und Themen-Dateien (alle 10 Felder im neuen Stand, übrige Themen-Datei-Inhalte unverändert gegenüber dem Snapshot); Bindungs-Abfrage nur lesend;
   Erzeuger bricht ohne tools/ee1_nacharbeit_bindung.json mit Meldung ab; Pakete < 19000 Bytes, Probe/Einspielen bzw. Rücknahme-Probe/Rücknahme nur im Schalter v_probe verschieden.
 Teil 2 (lokaler Postgres, NACHBAU, nicht die echte Datenbank; Bindung ist eine Pseudo-Bindung aus dem Snapshot): Aufruf je Paket wie beim Projektleiter
   (begin; set local statement_timeout; do-Block mit execute; commit). Probe rollt zurück; Einspielen ändert genau die erwarteten Felder (Fingerabdruck aller Tabellen);
@@ -30,17 +30,28 @@ def py(*a):
 
 
 def teil1(tmp):
-    assert N.R33.count('⟦') == 1 and N.S33.count('⟦') == 1 and N.R20.count('⟦') == 2
+    assert N.R33.count('⟦') == 1 and N.S33.count('⟦') == 1 and N.R20.count('⟦') == 2 and N.F33.count('⟦') == 1 and N.E33.count('⟦') == 1 and len(N.ITEMS) == 10
+    assert '⟦46,75 cm²⟧' in N.S33 and 'Beide Grenzen des Quotienten sind ausgeschlossen.' in N.S33 and 'Die Grenzwerte selbst' not in N.S33 and 'höchstens' not in N.E33
+    assert N.E33.count('Wie klein kann die Fläche sein und unter welcher Grenze bleibt sie?') == 1 and N.F33.startswith('Obere Schranke für die Geschwindigkeit = obere Wegschranke geteilt durch die positive untere Zeitschranke.')
     # Zahlen
     import math
+    from fractions import Fraction as Fr
+    assert Fr(15, 2) * Fr(9, 2) == Fr(135, 4) == Fr('33.75') and Fr(17, 2) * Fr(11, 2) == Fr('46.75') and Fr(15, 2) / Fr(11, 2) == Fr(15, 11) and Fr(17, 2) / Fr(9, 2) == Fr(17, 9)
     assert 7.5 * 4.5 == 33.75 and 8.5 * 5.5 == 46.75 and abs(7.5 / 5.5 - 15 / 11) < 1e-12 and abs(8.5 / 4.5 - 17 / 9) < 1e-12
     assert round(5.7 / math.sin(math.radians(35)), 1) == 9.9 and f'{5.7 / math.sin(math.radians(35)):.4f}' == '9.9376' and round(2 * 180 / math.pi, 1) == 114.6
     rc, out = py('tools/ee1_nacharbeit.py', '--themen', '--pruefen')
-    assert rc == 0 and out.startswith('8 von 8'), out
+    assert rc == 0 and out.startswith('10 von 10'), out
     snap = N.alt_snapshot()
     for it in N.ITEMS:
         e = E.etappe(E.lesen(E.datei(it['thema'])), it['lz'])
         assert N.gleich(e[it['feld']], it['fn'](snap[it['fk']])), it['fk']
+    # Karte 33: Schritte (Bild am neuen Schritt = Rechteck 8,5 x 5,5, Lücke, neuer Quotienten-Schritt), Fehlerhinweis, Einstieg
+    st = E.etappe(E.lesen(E.datei('zahlen.schranken')), 'produkt')['schritte']
+    assert len(st) == 3 and st[0]['text'] == N.S33 and st[0]['bild']['punkte']['_C'] == [8.5, 5.5] and st[1]['text'].startswith('Kleinste Fläche') and st[2] == {'text': N.S33Q}
+    assert 'bild' not in st[2] and 'größte Wert' not in json.dumps(st, ensure_ascii=False)
+    # Abfrage enthält alle 10 Felder
+    sql0 = (WURZEL / 'tools/tests/aus/ee1_nacharbeit_bindung_abfragen.sql').read_text(encoding='utf-8')
+    assert sum(1 for it in N.ITEMS if f"('{it['k']}', '{it['thema']}', '{it['lz']}', '{it['feld']}')" in sql0) == 10
     # Abfragen nur lesend
     sql = (WURZEL / 'tools/tests/aus/ee1_nacharbeit_bindung_abfragen.sql').read_text(encoding='utf-8')
     code = re.sub(r'--[^\n]*', '', sql)
@@ -51,7 +62,7 @@ def teil1(tmp):
     if not N.BINDUNG.exists():
         rc, out = py('tools/ee1_nacharbeit.py', '--pakete')
         assert rc != 0 and 'ee1_nacharbeit_bindung.json fehlt' in out, out
-    print('Teil 1: Wortlaute, Themen-Dateien 8 von 8, Abfrage nur lesend, Abbruch ohne Bindung')
+    print('Teil 1: Wortlaute, Themen-Dateien 10 von 10, Abfrage nur lesend, Abbruch ohne Bindung')
 
 
 def pakete_bauen(tmp):
@@ -101,6 +112,10 @@ def alles(pg):
     """Fingerabdruck aller Tabellen von schule (jede Zeile als Text, sortiert)."""
     tabs = q1(pg, "select relname from pg_class where relnamespace = 'schule'::regnamespace and relkind = 'r' order by 1;").split()
     return {t: q1(pg, f'select md5(coalesce(string_agg(x::text, \'|\' order by x::text), \'\')) from schule.{t} x;') for t in tabs}
+
+
+def feld_lesen(pg, th, lz, feld):
+    return q1(pg, f"select (et->'{feld}')::text from schule.einheit, jsonb_array_elements(inhalt->'etappen') et where id = {IDS[th]} and et->>'lernziel' = '{lz}';")
 
 
 def einheiten(pg):
@@ -164,13 +179,15 @@ def teil2(pk, bs):
         assert all(e['status'] == o['status'] and e['version'] == o['version'] for e, o in zip(v1, v0))
         changed = [(e['id'], x['lernziel'], k) for e, o in zip(v1, v0) for x, y in zip(e['inhalt']['etappen'], o['inhalt']['etappen']) for k in x if x[k] != y.get(k)]
         assert len(changed) == n, changed
+        for b_ in bs:  # jedes Feld einzeln: neuer Wert
+            assert json.loads(feld_lesen(pg, b_['thema'], b_['lz'], b_['feld'])) == json.loads(N.jtext(b_['neu'])), b_['fk']
         print(f'Einspielen: genau {n} Felder geändert (je Feld gegen Soll geprüft), alle anderen Tabellen und Einheitsspalten gleich, Status/Version gleich')
         # Zweites Einspielen und zweite Probe: nichts
         out = run(pg, pk['einspielen'])
         assert '"geaendert": 0' in out and f'"schon_im_zielzustand": {n}' in out and '"schreibzeilen_je_tabelle": {}' in out
         out = run(pg, pk['probe'], erwartet='PROBELAUF bestanden')
         assert einheiten(pg) == v1 and alles(pg) == f1
-        print('Zweites Einspielen: 0 geändert, 8 schon im Zielzustand, keine Schreibzeile; zweite Probe nichts')
+        print('Zweites Einspielen: 0 geändert, alle schon im Zielzustand, keine Schreibzeile; zweite Probe nichts')
         # Rücknahme-Probe, Rücknahme
         run(pg, pk['ruecknahme_probe'], erwartet='PROBELAUF bestanden')
         assert einheiten(pg) == v1 and alles(pg) == f1
@@ -178,7 +195,9 @@ def teil2(pk, bs):
         assert einheiten(pg) == v0 and alles(pg) == f0
         out = run(pg, pk['ruecknahme'])
         assert '"geaendert": 0' in out and alles(pg) == f0
-        print(f'Rücknahme: Vorzustand md5-gleich in allen {len(f0)} Tabellen; zweite Rücknahme ändert nichts; Rücknahme-Probe rollt zurück')
+        for b_ in bs:  # Rollback-Kontrolle JEDES betroffenen Felds einzeln: alter Wert
+            assert json.loads(feld_lesen(pg, b_['thema'], b_['lz'], b_['feld'])) == json.loads(N.jtext(b_['alt'])), b_['fk']
+        print(f'Rücknahme ({n} Felder einzeln gegen alt geprüft): Vorzustand md5-gleich in allen {len(f0)} Tabellen; zweite Rücknahme ändert nichts; Rücknahme-Probe rollt zurück')
         # Rücknahme im Vorzustand zählt als schon zurückgenommen, Einspielen wieder identisch
         run(pg, pk['einspielen'])
         assert einheiten(pg) == v1 and alles(pg) == f1
@@ -200,7 +219,7 @@ def teil2(pk, bs):
                     f"where id = {e_(th)}; update schule.einheit set status = 'freigegeben' where id = {e_(th)};")
         def hole(th, lz, feld):
             return q1(pg, f"select (et->'{feld}')::text from schule.einheit, jsonb_array_elements(inhalt->'etappen') et where id = {e_(th)} and et->>'lernziel' = '{lz}';")
-        for it in (N.ITEMS[0], N.ITEMS[1], N.ITEMS[2], N.ITEMS[4], N.ITEMS[5], N.ITEMS[6]):
+        for it in N.ITEMS:
             o = hole(it['thema'], it['lz'], it['feld'])
             anders = json.dumps(json.loads(o) + ' x') if o.startswith('"') else json.dumps(json.loads(o)[:-1] if len(json.loads(o)) > 1 else [])
             abbruch(setze(it['thema'], it['lz'], it['feld'], anders), setze(it['thema'], it['lz'], it['feld'], o), pk['einspielen'], 'weicht vom erwarteten Zustand ab')
@@ -242,7 +261,7 @@ def teil2(pk, bs):
         assert einheiten(pg) == v1 and alles(pg) == f1
         run(pg, pk['ruecknahme'])
         assert einheiten(pg) == v0 and alles(pg) == f0
-        print(f'Abbrüche: {fall} Fälle (abweichender Text oder null 8x, Version, zwei Treffer, 0 Treffer, Transaktions-ID in allen 4 Paketen, Rücknahme falscher Zustand, gemischt, Nebenwirkung 2x): jeweils nichts geändert')
+        print(f'Abbrüche: {fall} Fälle (abweichender Text je Feld {len(N.ITEMS)}x, null, Version, zwei Treffer, 0 Treffer, Transaktions-ID in allen 4 Paketen, Rücknahme falscher Zustand, gemischt, Nebenwirkung 2x): jeweils nichts geändert')
         print('Teil 2 (lokaler Nachbau) bestanden')
     finally:
         pg.ende()

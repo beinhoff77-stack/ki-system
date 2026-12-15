@@ -49,3 +49,8 @@ Helferangaben aus Logiktests im Speicher, keine Browserprüfung oder Änderung d
 - In der neuen Reihenfolge erschien etiam schon in Schritt 35. Der alte Test nannte 36, obwohl das Wort dort gar nicht mehr vorkam. R4R6 kontrolliert für sed, nam und etiam jetzt auch das Vorkommen im Aufgabentext. Eine zusätzliche Auswahl unterscheidet „auch“ von „jetzt“.
 - Eine unbekannte Eingabe kann eine andere richtige Formulierung sein. Die Hilfe erklärt nur den tatsächlich gewählten Unterschied. Zeitangabe, Pluralform des Nomens und Verbzahl können anschließend einzeln geübt werden. Die Antworten dort sind kein Tagesnachweis.
 - Die ursprüngliche Variantenbildung ließ bei „sich anstrengen“ das abtrennbare „an“ weg. Mix.test.cjs verlangt die vollständige Form und weist die unvollständige ab. Weitere freie Formulierungen brauchen weiterhin eine unabhängige Bewertung.
+
+## 15.12.2026 · E1–3 · 3208d9b · Fachsprache und Sprachvergleich
+- „Tätigkeit in der Grundform“ führte im Blindversuch auch zu Deklination und Konjugation. „Deutsches Verb im Infinitiv“ machte klar, dass deklinieren und konjugieren gesucht sind.
+- Der erste Wortvergleich ließ sich durch Nennen der Wortarten beantworten. Jetzt ergänzt das Kind die Gründe für den Unterschied. Eine unklare Lücke ergab „Anzahl“ statt „Endung“. Mit dem sichtbaren -nt war die Zuordnung beim erneuten Blindlösen eindeutig.
+- Die sechste Regelgruppe in E2 ließ die alte Erwartung scheitern, alle Gruppen sofort zu wiederholen. R2 prüft jetzt, dass gespielte und offen gemeldete Regelgruppen gemeinsam genau die Ausgangsmenge ergeben. Der separate Test spielt die Nachproben der neuen Teilfragen einzeln durch.

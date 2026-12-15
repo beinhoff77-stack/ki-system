@@ -1,0 +1,1423 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VIA · Latein · Etappen 1–3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102e37;color:#193038;font:17px/1.48 system-ui,sans-serif}main,header{width:min(94%,620px);margin:auto}header,.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{padding:14px 0;color:#ffefc8}header strong{letter-spacing:4px;font-size:15px}header button{color:inherit;border-color:#5f8283;background:#1e424c;font-size:14px}article{background:#fffaf0;border-radius:18px;overflow:hidden;margin-bottom:25px;box-shadow:0 18px 35px #051a2344}.top{padding:18px 23px;background:linear-gradient(110deg,#f5e7c6,#f0d6a4);border-bottom:1px solid #dcb77c}.inner{padding:21px 23px}.tag,label{display:block;color:#832b43;font-weight:750;font-size:12px;letter-spacing:1.35px;text-transform:uppercase}h1,h2,.word{font-family:Georgia,serif;text-wrap:balance;line-height:1.14}h1{font-size:clamp(26px,6vw,38px);margin:9px 0 2px;letter-spacing:-.7px}h2{font-size:23px;margin:0 0 10px}p{margin:8px 0 16px}button,input{font:inherit;color:inherit;max-width:100%;min-height:48px;border:1px solid #c4aa7c;border-radius:12px;background:white;padding:11px 15px;touch-action:manipulation}button{cursor:pointer;font-weight:620}input{width:100%;margin-top:6px;font-size:19px}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c87917;outline-offset:2px}.wide,.next{display:block;width:100%;margin:10px 0 0}.next{background:#822942;color:white;border:0}.hint,.example,.fb{padding:14px 16px;border-radius:12px;margin:12px 0}.hint{background:#f3e7cd}.example{background:#e0ede7;border-left:4px solid #327469;font-family:Georgia,serif;font-size:21px;white-space:pre-wrap}.word{font-size:clamp(29px,7.6vw,40px);margin:4px 0 12px}.fb{background:#fae8c2}.right{background:#daeddd;color:#204e39}.bar{height:5px;background:#d2b887;margin-top:16px;border-radius:6px;overflow:hidden}.bar div{height:100%;background:#872a43}a{color:#226660}.quiet{font-size:14px;color:#52656a}.panel{display:grid;gap:9px;margin:12px 0}.tiles{display:flex;flex-wrap:wrap;gap:8px}.reset{border:0;text-decoration:underline;background:none;font-size:14px}.open{margin-top:18px;padding-top:12px;border-top:1px solid #d2b887}button span{display:block;font-weight:400;font-size:14px}.wide{text-align:left}.status{font-size:14px}h1:focus{outline:none}#out{min-height:56px}input,button,h1,div,summary{overflow-wrap:anywhere}details{margin:14px 0}summary{cursor:pointer}.sp{font-size:14px;padding:8px 10px}
+@media(max-width:390px){.top,.inner{padding:16px}header{padding:10px 0}.example{font-size:19px}}
+</style></head>
+<body><header><strong>VIA · LATEIN</strong><button id="home">Etappen</button></header><main id="root"></main>
+<script>
+'use strict';
+const DATA=[
+ {
+  "title": "Die Grundform finden",
+  "person": {
+   "id": "p-37f8ef26e7",
+   "name": "Hatschepsut",
+   "jahr": -1500,
+   "geburt": "um 1500 v. Chr. (geschätzt)",
+   "region": "Ägypten",
+   "gebiet": "Politik",
+   "tat": "Sie regierte als Pharaonin und schickte Schiffe ins sagenumwobene Land Punt.",
+   "bedeutung": "Sie war eine der wenigen Frauen, die als Pharao regierten. Ihr Tempel zeigt, wie die Seeleute sogar lebende Bäume zurückbrachten.",
+   "quelle": "https://de.wikipedia.org/wiki/Hatschepsut",
+   "gruppe": 1,
+   "etappe": 1,
+   "reserve": null
+  },
+  "words": [
+   {
+    "id": "W-B1-L01-09",
+    "la": "et",
+    "de": "und",
+    "ok": [
+     "und",
+     "auch"
+    ],
+    "hinweis": "Verbindet zwei Teile. Manchmal hebt es etwas hervor und bedeutet dann „auch“.",
+    "szene": "Du und ich tragen den Korb gemeinsam.",
+    "frage": "und (verbindet zwei Teile)"
+   },
+   {
+    "id": "W-B1-L01-12",
+    "la": "nōn",
+    "de": "nicht",
+    "ok": [
+     "nicht"
+    ],
+    "hinweis": "Ein einziges kleines Wort kann die Aussage umdrehen.",
+    "szene": "Ich möchte heute nicht sitzen.",
+    "frage": "nicht (verneint eine Aussage)"
+   },
+   {
+    "id": "W-B1-L01-14",
+    "la": "properāre",
+    "de": "sich beeilen",
+    "ok": [
+     "sich beeilen",
+     "eilen",
+     "sich sputen",
+     "sich abhetzen",
+     "hasten",
+     "sich ranhalten"
+    ],
+    "hinweis": "Wer es eilig hat, muss sich beeilen.",
+    "szene": "Der Bus kommt gleich. Wir müssen uns beeilen!",
+    "frage": "sich beeilen (Grundform)"
+   },
+   {
+    "id": "W-B1-L01-15",
+    "la": "labōrāre",
+    "de": "arbeiten",
+    "ok": [
+     "arbeiten",
+     "leiden",
+     "sich abmühen",
+     "sich plagen",
+     "sich anstrengen",
+     "schuften",
+     "unter etwas leiden"
+    ],
+    "hinweis": "Im Labor arbeiten Menschen. Unter großer Hitze können sie leiden. Beides passt je nach Situation.",
+    "szene": "Wir arbeiten gemeinsam an einem Modell von Rom.",
+    "frage": "arbeiten (Grundform, kann auch „leiden“ heißen)"
+   },
+   {
+    "id": "W-B1-L01-16",
+    "la": "clāmāre",
+    "de": "rufen",
+    "ok": [
+     "rufen",
+     "laut rufen",
+     "schreien",
+     "laut schreien",
+     "brüllen",
+     "laut brüllen",
+     "ausrufen"
+    ],
+    "hinweis": "Stell dir vor, deine Stimme muss über den ganzen Marktplatz reichen. Auch „schreien“ passt.",
+    "szene": "Ich muss laut rufen, damit du mich hörst.",
+    "frage": "laut rufen oder schreien (Grundform)"
+   },
+   {
+    "id": "W-B1-L01-17",
+    "la": "sedēre",
+    "de": "sitzen",
+    "ok": [
+     "sitzen",
+     "dasitzen",
+     "da sitzen",
+     "dort sitzen",
+     "still sitzen"
+    ],
+    "hinweis": "Denk an die Haltung. Wer schon auf der Bank ist, sitzt dort.",
+    "szene": "Nach dem Rennen möchte ich im Schatten sitzen.",
+    "frage": "sitzen (Grundform)"
+   },
+   {
+    "id": "W-B1-L01-18",
+    "la": "gaudēre",
+    "de": "sich freuen",
+    "ok": [
+     "sich freuen",
+     "froh sein",
+     "glücklich sein",
+     "fröhlich sein",
+     "erfreut sein",
+     "sich erfreuen",
+     "voller Freude sein",
+     "sich über etwas freuen"
+    ],
+    "hinweis": "Was für eine Gaudi! Wer sich freut, ist froh.",
+    "szene": "Über diesen Besuch kann ich mich richtig freuen.",
+    "frage": "sich freuen (Grundform)"
+   },
+   {
+    "id": "W-B1-L01-23",
+    "la": "dēbēre",
+    "de": "müssen",
+    "ok": [
+     "müssen",
+     "schulden",
+     "etwas schulden",
+     "jemandem etwas schulden",
+     "verpflichtet sein",
+     "zu etwas verpflichtet sein"
+    ],
+    "hinweis": "Bei einer geliehenen Münze passt „schulden“. Vor einer weiteren Tätigkeit passt oft „müssen“.",
+    "szene": "Ich schulde dir eine Münze. Ich muss sie dir zurückgeben.",
+    "frage": "müssen oder jemandem etwas schulden (Grundform)"
+   }
+  ],
+  "lessons": [
+   {
+    "title": "Vom Sitzen zum Verb",
+    "body": "„Sie sitzt.“ Das Wort „sitzt“ sagt, was sie tut. Ein solches Wort heißt Verb. In der Wortliste suchst du seine Grundform. Sie heißt auch Infinitiv.",
+    "example": "Sie sitzt. → Ich möchte auch sitzen.",
+    "why": "Hinter „Ich möchte auch …“ passt die Grundform. „Sitzen“ allein verrät noch nicht, wer sitzt."
+   },
+   {
+    "title": "Ein Wort, zwei Teile",
+    "body": "Vergleiche die deutsche und die lateinische Grundform. Der Strich zeigt, wo die Endung beginnt.",
+    "example": "ruf | en   ↔   clāmā | re",
+    "why": "Hier zeigen -en und -re die Grundform an. clāmāre bedeutet „rufen“. Wer ruft, bleibt offen."
+   },
+   {
+    "title": "Der lange Laut gehört dazu",
+    "body": "Den Teil vor der Endung nennen wir Stamm. Er trägt die Bedeutung. Bei deinen Verben auf -āre und -ēre nimmst du nur -re weg.",
+    "example": "sedē | re → sedē-   ·   labōrā | re → labōrā-",
+    "why": "Der kleine Strich über dem Vokal zeigt, dass du ihn lang aussprichst. Das ē von sedēre und das ā von labōrāre bleiben im Stamm."
+   },
+   {
+    "title": "Die Bedeutung entscheidet",
+    "body": "Bei einem fremden Wort reichen die letzten zwei Buchstaben nicht. Finde zuerst heraus, was es bedeutet.",
+    "example": "mare heißt „das Meer“. Das ist ein Ding. posse heißt „können“. Das ist ein Verb.",
+    "why": "„Das Meer“ nennt etwas. „Können“ passt in „Das möchte ich auch können“. Diese zwei Beispiele sind nur zum Vergleichen da."
+   }
+  ],
+  "tasks": [
+   {
+    "ziel": "Grundform",
+    "phase": "ueben",
+    "typ": "wahl",
+    "frage": "Wie endet der Satz richtig?",
+    "beispiel": "Sie sitzt. Sie möchte …",
+    "optionen": [
+     "sitzt",
+     "sitzen",
+     "saß"
+    ],
+    "ok": [
+     "sitzen"
+    ],
+    "hilfe": "Lies „Sie möchte …“ mit jeder Antwort laut.",
+    "warum": "„Sitzen“ nennt die Tätigkeit ohne eine bestimmte Person. Das ist die Grundform."
+   },
+   {
+    "ziel": "Grundform",
+    "phase": "ueben",
+    "typ": "tippen",
+    "frage": "Ergänze genau das Verb in seiner Grundform.",
+    "beispiel": "Wir arbeiten. Wir möchten …",
+    "optionen": [],
+    "ok": [
+     "arbeiten"
+    ],
+    "hilfe": "Setze „ich möchte“ vor das gesuchte Wort.",
+    "warum": "„Ich möchte arbeiten“ passt. Manchmal sieht die Grundform genau so aus wie die Wir-Form."
+   },
+   {
+    "ziel": "Grundform",
+    "phase": "ueben",
+    "typ": "wahl",
+    "frage": "Welche Karte zeigt ein Verb in der Grundform?",
+    "beispiel": "Etwas, das du tun kannst.",
+    "optionen": [
+     "et",
+     "nōn",
+     "clāmāre"
+    ],
+    "ok": [
+     "clāmāre"
+    ],
+    "hilfe": "Übersetze die drei Wörter. Welche Bedeutung passt nach „Ich möchte …“?",
+    "warum": "„Rufen“ passt. „Und“ und „nicht“ bezeichnen keine Tätigkeit."
+   },
+   {
+    "ziel": "Stamm",
+    "phase": "ueben",
+    "typ": "bauen",
+    "frage": "Baue die Grundform aus Stamm und Endung.",
+    "beispiel": "sitzen",
+    "optionen": [
+     "re",
+     "sedē"
+    ],
+    "ok": [
+     "sedē re"
+    ],
+    "hilfe": "Der Stamm steht zuerst. Das lange ē gehört dazu.",
+    "warum": "sedē- und -re ergeben sedēre. Die Endung zeigt bei diesem Verb die Grundform an.",
+    "join": true
+   },
+   {
+    "ziel": "Stamm",
+    "phase": "ueben",
+    "typ": "tippen",
+    "frage": "Tippe den Stamm ohne Trennstrich.",
+    "beispiel": "labōrāre",
+    "optionen": [],
+    "ok": [
+     "labōrā"
+    ],
+    "hilfe": "Entferne nur die letzten zwei Buchstaben.",
+    "warum": "labōrā- trägt die Bedeutung. Das ā bleibt beim Stamm."
+   },
+   {
+    "ziel": "Stamm",
+    "phase": "ueben",
+    "typ": "wahl",
+    "frage": "Welche Aufgabe hat die Endung -re in diesem Wort?",
+    "beispiel": "dēbēre",
+    "optionen": [
+     "Sie nennt die Person.",
+     "Sie zeigt die Grundform.",
+     "Sie bedeutet „müssen“."
+    ],
+    "ok": [
+     "Sie zeigt die Grundform."
+    ],
+    "hilfe": "Vergleiche „ruf-en“. Woran erkennst du die Form, welcher Teil trägt die Bedeutung?",
+    "warum": "In dēbē-re markiert -re die Grundform. Die Bedeutung „müssen“ oder „schulden“ steckt im Stamm."
+   },
+   {
+    "ziel": "Übersetzen",
+    "phase": "ueben",
+    "typ": "bauen",
+    "frage": "Setze die beiden Tätigkeiten in der angegebenen Reihenfolge zusammen.",
+    "beispiel": "arbeiten und sich freuen",
+    "optionen": [
+     "gaudēre",
+     "et",
+     "labōrāre"
+    ],
+    "ok": [
+     "labōrāre et gaudēre"
+    ],
+    "hilfe": "Suche zuerst das Verbindungswort.",
+    "warum": "„Und“ verbindet die beiden Grundformen. Hier steht et zwischen den Verben."
+   },
+   {
+    "ziel": "Übersetzen",
+    "phase": "ueben",
+    "typ": "tippen",
+    "frage": "Schreibe das fehlende lateinische Wort.",
+    "beispiel": "nicht sitzen → … sedēre",
+    "optionen": [],
+    "ok": [
+     "nōn"
+    ],
+    "hilfe": "Gesucht ist das Wort für die Verneinung.",
+    "warum": "nōn vor sedēre ergibt „nicht sitzen“."
+   },
+   {
+    "ziel": "Grundform",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Wie lautet die deutsche Grundform des markierten Verbs?",
+    "beispiel": "Du RUFST laut. Ich möchte laut …",
+    "optionen": [],
+    "ok": [
+     "rufen"
+    ],
+    "hilfe": "Verwende dasselbe Verb nach „ich möchte“.",
+    "warum": "Aus „du rufst“ wird die Grundform „rufen“."
+   },
+   {
+    "ziel": "Grundform",
+    "phase": "pruefen",
+    "typ": "wahl",
+    "frage": "Wähle genau die Zeile mit zwei Grundformen.",
+    "beispiel": "",
+    "optionen": [
+     "properāre und et",
+     "gaudēre und dēbēre",
+     "nōn und sedēre"
+    ],
+    "ok": [
+     "gaudēre und dēbēre"
+    ],
+    "hilfe": "Prüfe für jedes der beiden Wörter, ob es ein Verb ist.",
+    "warum": "Sich freuen und müssen sind Verben. et und nōn sind keine Verben."
+   },
+   {
+    "ziel": "Stamm",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Schreibe nur den Stamm ohne Trennstrich.",
+    "beispiel": "properāre",
+    "optionen": [],
+    "ok": [
+     "properā"
+    ],
+    "hilfe": "Die Grundform besteht hier aus Stamm und der kurzen Endung.",
+    "warum": "properā-re. Das ā gehört noch zum Stamm."
+   },
+   {
+    "ziel": "Stamm",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Welcher Teil trägt die Bedeutung „sich freuen“? Tippe ihn ohne Strich.",
+    "beispiel": "gaudēre",
+    "optionen": [],
+    "ok": [
+     "gaudē"
+    ],
+    "hilfe": "Trenne die Endung ab, die hier die Grundform zeigt.",
+    "warum": "gaudē- trägt die Bedeutung. Die Endung lautet -re."
+   },
+   {
+    "ziel": "Übersetzen",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Übersetze die Wortgruppe ins Deutsche.",
+    "beispiel": "nōn labōrāre",
+    "optionen": [],
+    "ok": [
+     "nicht arbeiten",
+     "nicht leiden",
+     "nicht schuften",
+     "sich nicht abmühen",
+     "nicht unter etwas leiden",
+     "sich nicht plagen",
+     "sich nicht anstrengen"
+    ],
+    "hilfe": "Was ändert das erste Wort an der Tätigkeit?",
+    "warum": "nōn verneint die Tätigkeit. Ohne Zusammenhang sind „nicht arbeiten“ und „nicht leiden“ möglich."
+   },
+   {
+    "ziel": "Übersetzen",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Schreibe diese Wortgruppe auf Latein. Behalte die Reihenfolge bei.",
+    "beispiel": "sitzen und rufen",
+    "optionen": [],
+    "ok": [
+     "sedēre et clāmāre"
+    ],
+    "hilfe": "Beginne mit der Haltung, dann verbinde sie mit der zweiten Tätigkeit.",
+    "warum": "sedēre steht für sitzen, et verbindet, clāmāre bedeutet rufen."
+   },
+   {
+    "ziel": "Grundform",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Tippe das Verb ab. Entscheide nach der Bedeutung.",
+    "beispiel": "velle (wollen) · mare (das Meer)",
+    "optionen": [],
+    "ok": [
+     "velle"
+    ],
+    "hilfe": "Was passt in „Ich möchte das auch …“?",
+    "warum": "„Wollen“ ist ein Verb. „Das Meer“ nennt ein Ding. Prüfe die Bedeutung, nicht nur die Endung."
+   }
+  ],
+  "parallel": [
+   {
+    "ziel": "Grundform",
+    "frage": "Wie lautet die Grundform des Verbs?",
+    "beispiel": "Du springst. Du möchtest …",
+    "ok": [
+     "springen"
+    ],
+    "warum": "Die Grundform passt nach „möchtest“.",
+    "hilfe": "Die Grundform passt nach „möchtest“.",
+    "phase": "pruefen",
+    "typ": "tippen"
+   },
+   {
+    "ziel": "Stamm",
+    "frage": "Trenne die Endung ab. Schreibe den Stamm.",
+    "beispiel": "dēbēre",
+    "ok": [
+     "dēbē"
+    ],
+    "warum": "Entferne nur -re.",
+    "hilfe": "Entferne nur -re.",
+    "phase": "pruefen",
+    "typ": "tippen"
+   },
+   {
+    "ziel": "Übersetzen",
+    "frage": "Übersetze auf Latein.",
+    "beispiel": "nicht rufen",
+    "ok": [
+     "nōn clāmāre"
+    ],
+    "warum": "Die Verneinung steht vor dem Verb.",
+    "hilfe": "Die Verneinung steht vor dem Verb.",
+    "phase": "pruefen",
+    "typ": "tippen"
+   }
+  ]
+ },
+ {
+  "title": "Einer oder mehrere?",
+  "person": {
+   "id": "p-8c8c82be41",
+   "name": "Tutanchamun",
+   "jahr": -1341,
+   "geburt": "um 1341 v. Chr.",
+   "region": "Ägypten",
+   "gebiet": "Geschichte",
+   "tat": "Schon als Kind wurde er Pharao und ließ die alten Götter Ägyptens wieder verehren.",
+   "bedeutung": "Sein fast unberührtes Grab mit der goldenen Maske machte ihn Jahrtausende später weltberühmt.",
+   "quelle": "https://de.wikipedia.org/wiki/Tutanchamun",
+   "gruppe": 1,
+   "etappe": 2,
+   "reserve": null
+  },
+  "words": [
+   {
+    "id": "W-B1-L01-01",
+    "la": "familia",
+    "de": "die Familie",
+    "ok": [
+     "die Familie",
+     "Familie",
+     "die Hausgemeinschaft",
+     "Hausgemeinschaft",
+     "der Haushalt",
+     "Haushalt",
+     "eine Familie",
+     "eine Hausgemeinschaft",
+     "ein Haushalt"
+    ],
+    "hinweis": "Im alten Rom konnte damit die ganze Hausgemeinschaft gemeint sein.",
+    "szene": "Heute kommt die ganze Familie zu Besuch.",
+    "frage": "die Familie (Einzahl)"
+   },
+   {
+    "id": "W-B1-L01-02",
+    "la": "servus",
+    "de": "der Sklave",
+    "ok": [
+     "der Sklave",
+     "Sklave",
+     "der Diener",
+     "Diener",
+     "der versklavte Mann",
+     "versklavter Mann",
+     "ein versklavter Mann",
+     "der versklavte Mensch",
+     "versklavter Mensch",
+     "ein versklavter Mensch",
+     "ein Sklave",
+     "ein Diener"
+    ],
+    "hinweis": "Je nach Zusammenhang auch „Diener“. Ein versklavter Mensch durfte nicht frei über sein Leben entscheiden.",
+    "szene": "Der Sklave musste für den Hausherrn arbeiten.",
+    "frage": "der Sklave (männlich, Einzahl)"
+   },
+   {
+    "id": "W-B1-L01-03",
+    "la": "serva",
+    "de": "die Sklavin",
+    "ok": [
+     "die Sklavin",
+     "Sklavin",
+     "die Dienerin",
+     "Dienerin",
+     "die versklavte Frau",
+     "versklavte Frau",
+     "eine versklavte Frau",
+     "eine Sklavin",
+     "eine Dienerin"
+    ],
+    "hinweis": "Je nach Zusammenhang auch „Dienerin“. Eine versklavte Frau konnte ihre Arbeit nicht frei wählen.",
+    "szene": "Die Sklavin musste Wasser für den Haushalt holen.",
+    "frage": "die Sklavin (weiblich, Einzahl)"
+   },
+   {
+    "id": "W-B1-L01-04",
+    "la": "domina",
+    "de": "die Hausherrin",
+    "ok": [
+     "die Hausherrin",
+     "Hausherrin",
+     "Herrin",
+     "die Herrin",
+     "die Herrin des Hauses",
+     "Herrin des Hauses",
+     "eine Hausherrin",
+     "eine Herrin",
+     "eine Herrin des Hauses"
+    ],
+    "hinweis": "Die Herrin des Hauses kann auch kurz „Herrin“ heißen.",
+    "szene": "Die Hausherrin begrüßt die Gäste.",
+    "frage": "die Hausherrin (Einzahl)"
+   },
+   {
+    "id": "W-B1-L01-05",
+    "la": "dominus",
+    "de": "der Hausherr",
+    "ok": [
+     "der Hausherr",
+     "Hausherr",
+     "Herr",
+     "der Herr",
+     "der Herr des Hauses",
+     "Herr des Hauses",
+     "ein Hausherr",
+     "ein Herr",
+     "ein Herr des Hauses"
+    ],
+    "hinweis": "Gemeint ist der Herr des Hauses. Auch die kürzere Bedeutung „Herr“ passt.",
+    "szene": "Der Hausherr öffnet das Tor.",
+    "frage": "der Hausherr (Einzahl)"
+   },
+   {
+    "id": "W-B1-L01-08",
+    "la": "amīcus",
+    "de": "der Freund",
+    "ok": [
+     "der Freund",
+     "Freund",
+     "ein Freund"
+    ],
+    "hinweis": "Stell dir einen Jungen vor, dem du vertraust.",
+    "szene": "Mein Freund verrät mein Geheimnis nicht.",
+    "frage": "der Freund (Einzahl)"
+   },
+   {
+    "id": "W-B1-L01-10",
+    "la": "amīca",
+    "de": "die Freundin",
+    "ok": [
+     "die Freundin",
+     "Freundin",
+     "eine Freundin"
+    ],
+    "hinweis": "Denk an eine Freundin, mit der du viel lachst.",
+    "szene": "Meine Freundin wartet schon vor dem Haus.",
+    "frage": "die Freundin (Einzahl)"
+   }
+  ],
+  "lessons": [
+   {
+    "title": "Ein Name für jemanden oder etwas",
+    "body": "„Freundin“ nennt eine Person. „Familie“ nennt eine Gruppe. Solche Wörter heißen Nomen oder Namenwörter. Ihre Form kann sich je nach Rolle im Satz ändern. Das nennen wir Fall. Der Nominativ ist der Wer-oder-was-Fall.",
+    "example": "Wer ist da? Die Freundin. → amīca",
+    "why": "Ein lateinisches Wort wie amīca kann „eine Freundin“ oder „die Freundin“ bedeuten. Welches besser passt, zeigt die Situation. „Der“, „die“ und „das“ heißen bestimmte Artikel."
+   },
+   {
+    "title": "Aus einer werden mehrere",
+    "body": "Eine Freundin ist Einzahl. Dafür sagt man auch Singular. Mehrere Freundinnen sind Mehrzahl oder Plural. Bei unseren Nomen auf -a wird im Nominativ aus -a ein -ae.",
+    "example": "amīca → amīcae   ·   domina → dominae",
+    "why": "Die Herrin heißt domina, die Herrinnen heißen dominae. Das e am Ende macht hier den Unterschied."
+   },
+   {
+    "title": "Wenn das Wort auf -us endet",
+    "body": "Unsere Nomen auf -us bilden den Nominativ Plural anders. Tausche das ganze -us gegen -ī.",
+    "example": "amīc | us → amīc | ī   ·   domin | us → domin | ī",
+    "why": "amīcī bedeutet hier „Freunde“, dominī „Herren“. Am Schluss steht ein langes ī."
+   },
+   {
+    "title": "Eine Gruppe zählt als eins",
+    "body": "Eine Familie kann aus vielen Menschen bestehen. Für die Wortform zählt, wie viele Familien gemeint sind.",
+    "example": "familia → eine Familie   ·   familiae → mehrere Familien",
+    "why": "Selbst zehn Menschen können zusammen eine einzige familia sein."
+   }
+  ],
+  "tasks": [
+   {
+    "ziel": "Nominativ",
+    "phase": "ueben",
+    "typ": "wahl",
+    "frage": "Welches Wort benennt eine Person?",
+    "beispiel": "Namenwörter können auf einem Namensschild stehen.",
+    "optionen": [
+     "clāmāre",
+     "amīca",
+     "nōn"
+    ],
+    "ok": [
+     "amīca"
+    ],
+    "hilfe": "Übersetze und frage „Wer ist da?“",
+    "warum": "amīca ist eine Freundin. clāmāre ist eine Tätigkeit, nōn eine Verneinung."
+   },
+   {
+    "ziel": "Nominativ",
+    "phase": "ueben",
+    "typ": "tippen",
+    "frage": "Tippe nur das Namenwort im Nominativ ab.",
+    "beispiel": "familia · et · sedēre",
+    "optionen": [],
+    "ok": [
+     "familia"
+    ],
+    "hilfe": "Ein Wort bezeichnet eine ganze Gruppe, ist aber nur ein einziges Namenwort.",
+    "warum": "familia bezeichnet eine Familie. Das ist hier der Nominativ Singular."
+   },
+   {
+    "ziel": "Mehrzahl auf -ae",
+    "phase": "ueben",
+    "typ": "bauen",
+    "frage": "Setze das Wort für mehrere Herrinnen zusammen.",
+    "beispiel": "domina → mehrere",
+    "optionen": [
+     "ae",
+     "domin"
+    ],
+    "ok": [
+     "domin ae"
+    ],
+    "hilfe": "Tausche das letzte a gegen die Mehrzahlendung.",
+    "warum": "Aus domin-a wird domin-ae. Der gemeinsame Teil ist domin-.",
+    "join": true
+   },
+   {
+    "ziel": "Mehrzahl auf -ae",
+    "phase": "ueben",
+    "typ": "tippen",
+    "frage": "Schreibe den Nominativ Singular von „Freundinnen“ auf Latein.",
+    "beispiel": "amīcae",
+    "optionen": [],
+    "ok": [
+     "amīca"
+    ],
+    "hilfe": "Gehe von der Mehrzahl auf -ae zur Einzahl zurück.",
+    "warum": "Bei amīcae wird -ae wieder zu -a."
+   },
+   {
+    "ziel": "Mehrzahl auf -ī",
+    "phase": "ueben",
+    "typ": "wahl",
+    "frage": "Welches Schild passt zu mehreren Freunden?",
+    "beispiel": "amīcus → mehrere",
+    "optionen": [
+     "amīcae",
+     "amīcī",
+     "amīcus"
+    ],
+    "ok": [
+     "amīcī"
+    ],
+    "hilfe": "Die Angabe „Freunde“ soll zu amīcus passen. Achte auf die Gruppe auf -us.",
+    "warum": "Aus amīc-us wird amīc-ī. amīcae bezeichnet Freundinnen."
+   },
+   {
+    "ziel": "Mehrzahl auf -ī",
+    "phase": "ueben",
+    "typ": "tippen",
+    "frage": "Wie heißt „der Herr“ im Nominativ Singular auf Latein?",
+    "beispiel": "dominī",
+    "optionen": [],
+    "ok": [
+     "dominus"
+    ],
+    "hilfe": "Gehe von -ī zur Endung des Nominativs Singular zurück.",
+    "warum": "Bei dieser Gruppe wird -ī in der Einzahl wieder zu -us."
+   },
+   {
+    "ziel": "Nominativ",
+    "phase": "ueben",
+    "typ": "wahl",
+    "frage": "Welche Übersetzung gibt beide Personen und die Anzahl richtig wieder?",
+    "beispiel": "servus et serva",
+    "optionen": [
+     "ein Sklave und eine Sklavin",
+     "zwei Sklavinnen",
+     "ein Herr und eine Herrin"
+    ],
+    "ok": [
+     "ein Sklave und eine Sklavin"
+    ],
+    "hilfe": "Beide Wörter sind Einzahl. Prüfe, wie die beiden Personen bezeichnet werden.",
+    "warum": "servus bezeichnet einen versklavten Mann und serva eine versklavte Frau. et verbindet beide."
+   },
+   {
+    "ziel": "Nominativ",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Welcher Fachbegriff benennt den Fall, nach dem du mit „Wer oder was?“ fragst?",
+    "beispiel": "Schreibe den Namen des Falls aus.",
+    "optionen": [],
+    "ok": [
+     "Nominativ",
+     "der Nominativ"
+    ],
+    "hilfe": "Einzahl und Mehrzahl bezeichnen die Anzahl. Gefragt ist der Fall.",
+    "warum": "Der Wer-oder-was-Fall heißt Nominativ."
+   },
+   {
+    "ziel": "Nominativ",
+    "phase": "pruefen",
+    "typ": "wahl",
+    "frage": "Welche Gruppe enthält ausschließlich Namenwörter im Nominativ?",
+    "beispiel": "",
+    "optionen": [
+     "familia und gaudēre",
+     "amīcus und serva",
+     "et und domina"
+    ],
+    "ok": [
+     "amīcus und serva"
+    ],
+    "hilfe": "Prüfe beide Wörter in jeder Gruppe.",
+    "warum": "Ein Freund und eine Sklavin sind Personen. gaudēre ist ein Verb, et ein Verbindungswort."
+   },
+   {
+    "ziel": "Mehrzahl auf -ae",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Schreibe die Mehrzahl im Nominativ.",
+    "beispiel": "serva",
+    "optionen": [],
+    "ok": [
+     "servae"
+    ],
+    "hilfe": "Betrachte die Endung der Einzahl.",
+    "warum": "Aus serv-a wird serv-ae."
+   },
+   {
+    "ziel": "Mehrzahl auf -ae",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Übersetze mit einem Wort im Nominativ.",
+    "beispiel": "mehrere Familien",
+    "optionen": [],
+    "ok": [
+     "familiae"
+    ],
+    "hilfe": "Eine Familie gilt als eine Gruppe. Jetzt geht es um mehrere Gruppen.",
+    "warum": "familia endet auf -a. Mehrere Familien heißen familiae."
+   },
+   {
+    "ziel": "Mehrzahl auf -ī",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Bilde den Nominativ Plural.",
+    "beispiel": "servus",
+    "optionen": [],
+    "ok": [
+     "servī"
+    ],
+    "hilfe": "Trenne die Endung der Einzahl ab.",
+    "warum": "Bei serv-us wird die Endung durch -ī ersetzt. Es heißt servī."
+   },
+   {
+    "ziel": "Mehrzahl auf -ī",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Schreibe den Nominativ für mehrere Herren.",
+    "beispiel": "dominus",
+    "optionen": [],
+    "ok": [
+     "dominī"
+    ],
+    "hilfe": "Welchen Teil musst du bei einem Wort auf -us austauschen?",
+    "warum": "domin- bleibt, die Endung der Mehrzahl ist -ī."
+   },
+   {
+    "ziel": "Nominativ",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Übersetze die Wortgruppe. Verwende beide Male den bestimmten Artikel.",
+    "beispiel": "amīca et dominus",
+    "optionen": [],
+    "ok": [
+     "die Freundin und der Herr",
+     "die Freundin und der Hausherr",
+     "die Freundin und der Herr des Hauses"
+    ],
+    "hilfe": "Übersetze erst die beiden Personen und verbinde sie dann.",
+    "warum": "Die Freundin und der Hausherr sind jeweils eine einzelne Person."
+   }
+  ],
+  "parallel": [
+   {
+    "ziel": "Nominativ",
+    "frage": "Tippe nur das Nomen ab.",
+    "beispiel": "amīcus · labōrāre · nōn",
+    "ok": [
+     "amīcus"
+    ],
+    "warum": "Ein Freund ist eine Person.",
+    "hilfe": "Ein Freund ist eine Person.",
+    "phase": "pruefen",
+    "typ": "tippen"
+   },
+   {
+    "ziel": "Mehrzahl auf -ae",
+    "frage": "Bilde den Nominativ Plural.",
+    "beispiel": "domina",
+    "ok": [
+     "dominae"
+    ],
+    "warum": "Aus -a wird -ae.",
+    "hilfe": "Aus -a wird -ae.",
+    "phase": "pruefen",
+    "typ": "tippen"
+   },
+   {
+    "ziel": "Mehrzahl auf -ī",
+    "frage": "Schreibe den Nominativ Singular.",
+    "beispiel": "amīcī",
+    "ok": [
+     "amīcus"
+    ],
+    "warum": "Aus -ī wird hier -us.",
+    "hilfe": "Aus -ī wird hier -us.",
+    "phase": "pruefen",
+    "typ": "tippen"
+   }
+  ]
+ },
+ {
+  "title": "Wer macht was?",
+  "person": {
+   "id": "p-6ddb59be5e",
+   "name": "Sappho",
+   "jahr": -621,
+   "geburt": "zwischen 630 und 612 v. Chr.",
+   "region": "Griechenland",
+   "gebiet": "Dichtung",
+   "tat": "Auf der Insel Lesbos schrieb sie Lieder über Liebe und Sehnsucht.",
+   "bedeutung": "Obwohl oft nur einzelne Zeilen erhalten sind, gehört sie zu den berühmtesten Dichterinnen der Antike.",
+   "quelle": "https://de.wikipedia.org/wiki/Sappho",
+   "gruppe": 1,
+   "etappe": 3,
+   "reserve": null
+  },
+  "words": [
+   {
+    "id": "W-B1-L01-06",
+    "la": "negōtium",
+    "de": "die Aufgabe",
+    "ok": [
+     "die Aufgabe",
+     "Aufgabe",
+     "das Geschäft",
+     "Geschäft",
+     "die Beschäftigung",
+     "Beschäftigung",
+     "die Angelegenheit",
+     "Angelegenheit",
+     "die Arbeit",
+     "Arbeit",
+     "eine Aufgabe",
+     "ein Geschäft",
+     "eine Beschäftigung",
+     "eine Angelegenheit",
+     "eine Arbeit"
+    ],
+    "hinweis": "Auch „Geschäft“ ist möglich. Es geht um etwas, das dich beschäftigt.",
+    "szene": "Meine Aufgabe ist es, die Einnahmen zu zählen.",
+    "frage": "die Aufgabe oder das Geschäft (Einzahl)"
+   },
+   {
+    "id": "W-B1-L01-20",
+    "la": "nam",
+    "de": "denn",
+    "ok": [
+     "denn",
+     "nämlich"
+    ],
+    "hinweis": "Damit erklärst du einen Grund. Auf Deutsch passt oft auch „nämlich“.",
+    "szene": "Wir müssen uns beeilen, denn das Tor schließt gleich.",
+    "frage": "denn (begründend, auch „nämlich“)"
+   },
+   {
+    "id": "W-B1-L01-21",
+    "la": "etiam",
+    "de": "sogar",
+    "ok": [
+     "sogar",
+     "auch",
+     "ebenfalls",
+     "selbst",
+     "ebenso"
+    ],
+    "hinweis": "Dieses Wort kann „auch“ bedeuten. Mit „sogar“ betonst du eine Überraschung.",
+    "szene": "Sogar der Hund hört zu.",
+    "frage": "sogar (hebt eine Überraschung hervor)"
+   },
+   {
+    "id": "W-B1-L01-24",
+    "la": "nunc",
+    "de": "jetzt",
+    "ok": [
+     "jetzt",
+     "nun",
+     "gerade",
+     "jetzt gerade",
+     "in diesem Moment",
+     "im Moment",
+     "momentan",
+     "zurzeit",
+     "derzeit"
+    ],
+    "hinweis": "Es geht um diesen Moment. Auch „nun“ passt.",
+    "szene": "Das Rennen beginnt jetzt!",
+    "frage": "jetzt oder nun"
+   },
+   {
+    "id": "W-B1-L01-25",
+    "la": "sed",
+    "de": "aber",
+    "ok": [
+     "aber",
+     "sondern",
+     "jedoch",
+     "doch",
+     "allerdings"
+    ],
+    "hinweis": "Bei einem Gegensatz passt „aber“. Nach einer Verneinung passt oft „sondern“.",
+    "szene": "Ich möchte nicht schlafen, sondern lesen.",
+    "frage": "aber oder sondern"
+   },
+   {
+    "id": "W-B1-L01-27",
+    "la": "ōtium",
+    "de": "die Freizeit",
+    "ok": [
+     "die Freizeit",
+     "Freizeit",
+     "Ruhe",
+     "die Ruhe",
+     "Muße",
+     "die Muße",
+     "die freie Zeit",
+     "freie Zeit",
+     "Erholung",
+     "die Erholung",
+     "Müßiggang",
+     "der Müßiggang"
+    ],
+    "hinweis": "Wenn die Aufgaben erledigt sind, hast du Zeit für dich. Das nennt man auch Ruhe oder Muße.",
+    "szene": "In meiner Freizeit zeichne ich gern.",
+    "frage": "die Freizeit oder die Muße (Einzahl)"
+   }
+  ],
+  "lessons": [
+   {
+    "title": "Noch eine Mehrzahl",
+    "body": "negōtium heißt „Beschäftigung“, ōtium „freie Zeit“. Beide gehören zu den sächlichen Nomen. Bei diesen Wörtern wird im Nominativ aus -um ein -a. Sächlich heißt auf Latein Neutrum.",
+    "example": "negōtium → negōtia   ·   eine Beschäftigung → mehrere Beschäftigungen",
+    "why": "Ein -a am Ende kann beides sein. amīca ist eine Freundin. negōtia sind mehrere Beschäftigungen. Vergleiche immer mit der Grundform."
+   },
+   {
+    "title": "Wer macht was?",
+    "body": "Im Satz heißt die Antwort auf „Wer oder was?“ Subjekt. Es steht im Nominativ. Was über das Subjekt ausgesagt wird, zeigt hier das Verb. Es heißt im Satz Prädikat.",
+    "example": "Den Hund ruft die Freundin. → Wer ruft? Die Freundin.",
+    "why": "„Ruft“ ist das Prädikat, „die Freundin“ das Subjekt. Das erste Namenwort im Satz kann dich auf die falsche Spur führen."
+   },
+   {
+    "title": "Vom Stamm zum Satz",
+    "body": "Wenn du von jemandem erzählst, sagst du „er“, „sie“ oder „es“. Für mehrere sagst du „sie“. Das ist die dritte Person. In der Gegenwart, dem Präsens, setzt du bei unseren Verben -t oder -nt an den Stamm.",
+    "example": "clāmāre → clāmat (ruft) · clāmant (rufen)",
+    "why": "Vor -t und -nt wird der lange Stammvokal hier kurz. Auch bei sedēre wird daraus sedet (sitzt) oder sedent (sitzen)."
+   },
+   {
+    "title": "Ein Team im Satz",
+    "body": "Subjekt und Prädikat passen in der Zahl zusammen. Achte zuerst auf -nt. Das sind mehrere. Ein -t ohne n zeigt hier eine Person an.",
+    "example": "Amīca clāmat. → Die Freundin ruft.   ·   Clāmant amīcae. → Die Freundinnen rufen.",
+    "why": "Auch wenn das Verb vorne steht, zeigt die Endung die Zahl. nōn verneint die Aussage. Amīca nōn clāmat. → Die Freundin ruft nicht."
+   },
+   {
+    "title": "Ein Verb als ganzer Satz",
+    "body": "Wenn klar ist, von wem du erzählst, kann im Lateinischen das Namenwort fehlen. Die Endung steckt immer noch am Verb.",
+    "example": "Sedet. → Er sitzt.   ·   Sedent. → Sie sitzen.",
+    "why": "Sedet kann ebenso „Sie sitzt“ oder „Es sitzt“ heißen. Die Endung zeigt hier die Einzahl. Wer genau sitzt, verrät erst die Geschichte. Ein Pronomen ist ein Wort wie „er“, „sie“ oder „es“, das ein Nomen vertritt."
+   },
+   {
+    "title": "Zwei Aussagen verbinden",
+    "body": "Mit sed (aber) zeigst du einen Gegensatz, mit nam (denn) erklärst du einen Grund. Etiam kann hier „auch“ heißen.",
+    "example": "Amīca sedet, sed amīcus labōrat. → Die Freundin sitzt, aber der Freund arbeitet.",
+    "why": "Amīcus gaudet. Nam etiam amīca gaudet. → Der Freund freut sich. Denn auch die Freundin freut sich."
+   }
+  ],
+  "tasks": [
+   {
+    "ziel": "Neutrum",
+    "phase": "ueben",
+    "typ": "wahl",
+    "frage": "Wähle die richtige Form für mehrere Beschäftigungen.",
+    "beispiel": "negōtium",
+    "optionen": [
+     "negōtia",
+     "negōtium",
+     "ōtia"
+    ],
+    "ok": [
+     "negōtia"
+    ],
+    "hilfe": "Behalte den Wortanfang. Welche Endung ersetzt -um?",
+    "warum": "negōti-um wird zu negōti-a. Die Endung -a zeigt hier eine Mehrzahl."
+   },
+   {
+    "ziel": "Neutrum",
+    "phase": "ueben",
+    "typ": "tippen",
+    "frage": "Schreibe die Einzahl im Nominativ.",
+    "beispiel": "ōtia (freie Zeiten)",
+    "optionen": [],
+    "ok": [
+     "ōtium"
+    ],
+    "hilfe": "Achte auf die Gruppe der sächlichen Wörter.",
+    "warum": "Aus ōti-a wird ōti-um. Der Wortanfang bleibt gleich."
+   },
+   {
+    "ziel": "Verbzahl",
+    "phase": "ueben",
+    "typ": "bauen",
+    "frage": "Baue aus dem Stamm und der Endung das Verb für „sie rufen“.",
+    "beispiel": "Mehrere rufen.",
+    "optionen": [
+     "nt",
+     "clāma"
+    ],
+    "ok": [
+     "clāma nt"
+    ],
+    "hilfe": "Stelle den Stamm vor die Endung der Mehrzahl.",
+    "warum": "Vor -nt ist das a kurz. Zusammen heißt es clāmant.",
+    "join": true
+   },
+   {
+    "ziel": "Verbzahl",
+    "phase": "ueben",
+    "typ": "wahl",
+    "frage": "Welche Übersetzung passt zum Verb?",
+    "beispiel": "Sedet.",
+    "optionen": [
+     "ich sitze",
+     "sie sitzen",
+     "er sitzt"
+    ],
+    "ok": [
+     "er sitzt"
+    ],
+    "hilfe": "Suche zuerst die letzten beiden Buchstaben. Steht vor dem t ein n?",
+    "warum": "Hier steht nur -t. Auch ohne Namenwort bedeutet sedet „er oder sie sitzt“."
+   },
+   {
+    "ziel": "Satzrollen",
+    "phase": "ueben",
+    "typ": "wahl",
+    "frage": "Wer arbeitet? Wähle die passende Gruppe.",
+    "beispiel": "Amīca sedet. Servī labōrant.",
+    "optionen": [
+     "Amīca",
+     "Servī",
+     "Alle zusammen"
+    ],
+    "ok": [
+     "Servī"
+    ],
+    "hilfe": "Suche das Wort für „arbeiten“. Ist eine Person gemeint oder sind es mehrere?",
+    "warum": "labōrant meint mehrere. Servī ist das Subjekt des zweiten Satzes. Die Freundin sitzt."
+   },
+   {
+    "ziel": "Satzrollen",
+    "phase": "ueben",
+    "typ": "tippen",
+    "frage": "Tippe nur das Prädikat im zweiten Satz ab.",
+    "beispiel": "Dominus clāmat. Nunc properat amīca.",
+    "optionen": [],
+    "ok": [
+     "properat"
+    ],
+    "hilfe": "Suche die Handlung im zweiten Satz. Sie muss nicht am Ende stehen.",
+    "warum": "properat bedeutet „sie beeilt sich“. Das ist die Aussage über amīca. nunc heißt jetzt."
+   },
+   {
+    "ziel": "Satzrollen",
+    "phase": "ueben",
+    "typ": "wahl",
+    "frage": "Was steht in den beiden Sätzen?",
+    "beispiel": "Amīca gaudet. Nam etiam dominus nōn labōrat.",
+    "optionen": [
+     "Die Freundin freut sich. Denn auch der Herr arbeitet nicht.",
+     "Die Freundin freut sich. Aber auch der Herr arbeitet nicht.",
+     "Die Freundin freut sich. Denn der Herr arbeitet jetzt nicht."
+    ],
+    "ok": [
+     "Die Freundin freut sich. Denn auch der Herr arbeitet nicht."
+    ],
+    "hilfe": "Suche die Verneinung. Was leiten nam und etiam ein?",
+    "warum": "nam liefert einen Grund, etiam bedeutet hier „auch“. nōn gehört zur zweiten Aussage."
+   },
+   {
+    "ziel": "Verbzahl",
+    "phase": "ueben",
+    "typ": "bauen",
+    "frage": "Baue den Satz in der angegebenen Reihenfolge. Beginne mit „Jetzt“ und setze das Verb an den Schluss.",
+    "beispiel": "Jetzt sitzen die Freundinnen.",
+    "optionen": [
+     "sedent",
+     "Nunc",
+     "amīcae"
+    ],
+    "ok": [
+     "Nunc amīcae sedent"
+    ],
+    "hilfe": "Beginne mit der Zeitangabe. Wer sitzt?",
+    "warum": "nunc gibt die Zeit an, amīcae nennt die Freundinnen, sedent heißt „sie sitzen“."
+   },
+   {
+    "ziel": "Neutrum",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Übersetze im Nominativ Plural mit einem Wort.",
+    "beispiel": "freie Zeiten (Mehrzahl von ōtium)",
+    "optionen": [],
+    "ok": [
+     "ōtia"
+    ],
+    "hilfe": "Entscheide, zu welcher Gruppe die Grundform gehört.",
+    "warum": "Das sächliche Wort ōtium endet in der Mehrzahl auf -a."
+   },
+   {
+    "ziel": "Neutrum",
+    "phase": "pruefen",
+    "typ": "wahl",
+    "frage": "Bei welchem Paar steht zuerst Einzahl und danach Mehrzahl?",
+    "beispiel": "",
+    "optionen": [
+     "amīca und negōtia",
+     "ōtia und serva",
+     "negōtia und ōtia"
+    ],
+    "ok": [
+     "amīca und negōtia"
+    ],
+    "hilfe": "Die Endung -a verrät nicht alles. Rufe dir zu jedem Wort die Einzahl ins Gedächtnis.",
+    "warum": "amīca ist eine einzelne Freundin. negōtia ist die Mehrzahl von negōtium. Auch ōtia ist Mehrzahl."
+   },
+   {
+    "ziel": "Verbzahl",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Nur ein Wort wird gerufen. Übersetze es ins Deutsche mit einem Pronomen.",
+    "beispiel": "Gaudent.",
+    "optionen": [],
+    "ok": [
+     "sie freuen sich",
+     "sie sind froh",
+     "sie sind glücklich",
+     "sie sind fröhlich",
+     "sie sind erfreut"
+    ],
+    "hilfe": "Das Verb zeigt die Anzahl auch ohne Namenwort an.",
+    "warum": "-nt zeigt mehrere an. gaudēre bedeutet „sich freuen“."
+   },
+   {
+    "ziel": "Verbzahl",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Eine einzige Freundin arbeitet. Setze die richtige Form von labōrāre ein.",
+    "beispiel": "Amīca …",
+    "optionen": [],
+    "ok": [
+     "labōrat"
+    ],
+    "hilfe": "Wähle die Endung für genau eine Person.",
+    "warum": "In labōrat steht -t für die Einzahl. Das a direkt davor ist kurz."
+   },
+   {
+    "ziel": "Satzrollen",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Schreibe nur das Subjekt des ersten Satzes ab.",
+    "beispiel": "Sedent dominae. Amīcus properat.",
+    "optionen": [],
+    "ok": [
+     "dominae"
+    ],
+    "hilfe": "Wer sitzt? Lies beide Aussagen getrennt.",
+    "warum": "Im ersten Satz heißt das Prädikat sedent. Die Herrinnen sitzen, also ist dominae das Subjekt."
+   },
+   {
+    "ziel": "Satzrollen",
+    "phase": "pruefen",
+    "typ": "wahl",
+    "frage": "Welche beiden Wörter sind die Prädikate?",
+    "beispiel": "Dominus sedet, sed servae clāmant.",
+    "optionen": [
+     "Dominus und servae",
+     "sedet und clāmant",
+     "sed und servae"
+    ],
+    "ok": [
+     "sedet und clāmant"
+    ],
+    "hilfe": "Frage für beide Satzteile, was die genannten Personen tun.",
+    "warum": "sedet und clāmant sagen aus, was geschieht. sed bedeutet hier „aber“."
+   },
+   {
+    "ziel": "Satzrollen",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Wer ist das Subjekt? Schreibe den deutschen Ausdruck mit Artikel.",
+    "beispiel": "Den Freund ruft die Herrin.",
+    "optionen": [],
+    "ok": [
+     "die Herrin"
+    ],
+    "hilfe": "Wer ruft? Der Freund oder die Herrin?",
+    "warum": "Die Herrin ruft. Der Freund wird gerufen. Die Wortstellung allein genügt nicht."
+   },
+   {
+    "ziel": "Satzrollen",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Übersetze mit „die“ und „aber“.",
+    "beispiel": "Amīca labōrat, sed amīcae sedent.",
+    "optionen": [],
+    "ok": [
+     "Die Freundin arbeitet, aber die Freundinnen sitzen.",
+     "Die Freundin leidet, aber die Freundinnen sitzen."
+    ],
+    "hilfe": "Prüfe die Verbzahl auf beiden Seiten von sed.",
+    "warum": "Die Freundin ist eine Person. Die Freundinnen sind mehrere. Die Endungen -t und -nt passen dazu."
+   }
+  ],
+  "parallel": [
+   {
+    "ziel": "Neutrum",
+    "frage": "Bilde den Nominativ Singular.",
+    "beispiel": "negōtia",
+    "ok": [
+     "negōtium"
+    ],
+    "warum": "Die Mehrzahl endet auf -a, die Einzahl hier auf -um.",
+    "hilfe": "Gehe von der Mehrzahl zur Einzahl zurück.",
+    "phase": "pruefen",
+    "typ": "tippen"
+   },
+   {
+    "ziel": "Verbzahl",
+    "frage": "Setze für mehrere Freunde das passende Verb ein.",
+    "beispiel": "Amīcī … (properāre)",
+    "ok": [
+     "properant"
+    ],
+    "warum": "Mehrere brauchen -nt.",
+    "hilfe": "Mehrere brauchen -nt.",
+    "phase": "pruefen",
+    "typ": "tippen"
+   },
+   {
+    "ziel": "Satzrollen",
+    "frage": "Schreibe nur das Prädikat ab.",
+    "beispiel": "Nunc sedent amīcī.",
+    "ok": [
+     "sedent"
+    ],
+    "warum": "Was machen die Freunde? Sie sitzen.",
+    "hilfe": "Was machen die Freunde? Sie sitzen.",
+    "phase": "pruefen",
+    "typ": "tippen"
+   }
+  ]
+ }
+], version='1.0.0-rc3',limits={quote:80,extra:4,...window.VIA_Einstellungen}
+const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
+const valid=(s,item)=>!!norm(s)&&item.ok.some(x=>norm(x)===norm(s))
+const session=DATA.map(()=>({at:0,results:{},added:false,done:false,active:false,queue:[]}));let current=0,state,step,locked=false
+function box(tag,title,body,n,total){
+ window.speechSynthesis?.cancel()
+ root.innerHTML='<article><div class="top"><div class="tag">'+el(tag)+'</div><h1 tabindex="-1">'+el(title)+'</h1>'+(total?'<div class="bar" role="progressbar" aria-label="Fortschritt" aria-valuenow="'+n+'" aria-valuemin="0" aria-valuemax="'+total+'"><div style="width:'+n*100/total+'%"></div></div>':'')+'</div><div class="inner">'+body+'</div></article>'
+ root.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0)
+}
+function btn(label,action,style='next',node=root.querySelector('.inner')){const b=document.createElement('button');b.className=style;b.textContent=label;b.onclick=()=>{if(b.isConnected&&!b.disabled)action()};node.append(b);return b}
+function nav(){
+ box('Klasse 6 · Latein','Deine Etappen','<p>Du lernst die Wörter direkt in der Etappe. Dann setzt du sie selbst ein.</p><div id="list"></div><p class="quiet open">Während diese Seite offen bleibt, kannst du pausieren und zurückkehren. Schließen oder Neuladen beendet die Sitzung.</p>')
+ DATA.forEach((d,i)=>{const st=session[i];const b=btn((i+1)+' · '+d.person.name,()=>start(i),'wide',$('list'));let span=document.createElement('span');span.textContent=d.title+' · '+(st.done?'Ergebnis':st.active?'Fortsetzen':i&&!session[i-1].done?'nach Etappe '+i:'Beginnen');b.append(span);b.disabled=i>0&&!session[i-1].done&&!st.active})
+}
+$('home').onclick=nav
+function tasks(d){
+ let queue=[],w=d.words,t=d.tasks
+ const word=(x,back)=>({phase:back?'wortla':'wortde',typ:'tippen',ziel:x.id,frage:back?'Schreibe das Wort auf Latein.':'Schreibe eine passende Bedeutung auf Deutsch.',beispiel:back?x.frage:x.la,ok:back?[x.la]:x.ok,hilfe:x.hinweis,warum:x.szene,la:x.la})
+ for(const [i,x] of w.entries()){
+   queue.push({phase:'karte',x,index:i})
+   if(i>=2)queue.push(word(w[i-2],false))
+ }
+ for(const x of w.slice(-2))queue.push(word(x,false))
+ 
+ const practice=t.filter(x=>x.phase==='ueben'),proof=t.filter(x=>x.phase==='pruefen')
+ const after=[[1,1,1,2,2,2,3,3],[0,0,1,1,2,2,3],[0,0,2,4,4,4,5,5]][DATA.indexOf(d)]
+ d.lessons.forEach((c,i)=>{queue.push({phase:'regel',x:c});queue.push(...practice.filter((x,k)=>after[k]===i))})
+ const back=w.map(x=>word(x,true))
+ for(let i=0;i<Math.max(proof.length,back.length);i++){if(back[i])queue.push(back[i]);if(proof[i])queue.push(proof[i])}
+ return queue.map((x,i)=>({...x,key:i}))
+}
+function start(i){
+ current=i;state=session[i];if(state.done)return finish()
+ if(state.active)return render()
+ const d=DATA[i],p=d.person
+ box('Etappe '+(i+1)+' · '+p.gebiet,p.name,'<div class="quiet">Geboren '+el(p.geburt)+' · '+el(p.region)+'</div><p>'+el(p.tat)+'</p><div class="tag">Warum der Name bekannt ist</div><p>'+el(p.bedeutung)+'</p><div class="row"><a href="'+el(p.quelle)+'" target="_blank" rel="noreferrer noopener">Mehr erfahren ↗</a><div id="voice"></div></div><div class="open"><h2>'+el(d.title)+'</h2><div class="quiet">'+d.words.length+' neue Wörter · '+d.lessons.length+' Erklärungen</div></div>')
+ if(window.speechSynthesis&&window.SpeechSynthesisUtterance)btn('Vorlesen',()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance([p.name,p.tat,p.bedeutung].join('. '));u.lang='de-DE';speechSynthesis.speak(u)},'sp',$('voice'))
+ btn('Etappe beginnen',()=>{state.active=true;state.queue=tasks(d);render()})
+}
+function render(){
+ locked=false;step=state.queue[state.at]
+ if(!step)return evaluate()
+ const n=state.at+1,total=state.queue.length,tag='Etappe '+(current+1)+' · '+n+' von '+total
+ function page(title,html){box(tag,title,html,n,total)}
+ const x=step.x
+ if(step.phase==='karte'){
+ page('Wort '+(step.index+1)+' von '+DATA[current].words.length,'<div class="word" lang="la">'+el(x.la)+'</div><h2>'+el(x.de)+'</h2><p>'+el(x.szene)+'</p><div class="hint">'+el(x.hinweis)+'</div>')
+ btn('Weiter',next);return
+ }
+ if(step.phase==='regel'){
+ page(x.title,'<p>'+el(x.body)+'</p><div class="example">'+el(x.example)+'</div><p>'+el(x.why)+'</p>')
+ btn('Weiter',next);return
+ }
+ const heading={ueben:'Ausprobieren',pruefen:'Selbst lösen',wortde:'Auf Deutsch',wortla:'Auf Latein'}[step.phase]
+ page(step.retry?'Noch einmal ohne Hilfe':heading,'<h2>'+el(step.frage)+'</h2>'+(step.beispiel?'<div class="example">'+el(step.beispiel)+'</div>':'')+'<div id="act"></div><div id="result" aria-live="polite"></div>')
+ if(state.pending){feedback(...state.pending);return}
+ const area=$('act'),options=(step.optionen||[]).slice()
+ for(let i=options.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]]}
+ function send(s,skip=false){if(locked||(!skip&&!s.trim()))return;locked=true;state.pending=[s,skip];feedback(s,skip)}
+ if(step.typ==='tippen'){
+ area.innerHTML='<form><label for="answer">Deine Antwort</label><input id="answer" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" required><div class="quiet">Längenstriche sind freiwillig.</div><button class="next" type="submit">Prüfen</button></form>'
+ area.querySelector('form').onsubmit=e=>{e.preventDefault();send($('answer').value)}
+ }else if(step.typ==='wahl'){
+ options.forEach(v=>btn(v,()=>send(v),'wide',area))
+ }else{
+ const picks=[];area.innerHTML='<div id="out" class="hint" aria-live="polite">Tippe die Teile der Reihe nach an.</div><div id="pieces" class="tiles"></div>'
+ const sync=()=>{const parts=picks.map(b=>b.textContent);$('out').textContent=parts.length?parts.join(step.join?'':' '):'Tippe die Teile der Reihe nach an.';check.disabled=picks.length!==options.length;undo.disabled=!picks.length}
+ options.forEach(v=>{let b=btn(v,()=>{picks.push(b);b.disabled=true;sync()},'',$('pieces'))})
+ let undo=btn('Letzten Teil zurück',()=>{picks.pop().disabled=false;sync()},'reset',area)
+ const check=btn('Prüfen',()=>send(picks.map(b=>b.textContent).join(' ')),'next',area);sync()
+ }
+ btn('Weiß ich noch nicht',()=>send('',true),'reset',area)
+}
+function next(){state.pending=null;state.at++;render()}
+function feedback(s,skip){
+ const correct=!skip&&valid(s,step),free=step.typ==='tippen'
+ const label=correct?'Richtig':skip?'Schau noch einmal hin':free?'Noch nicht bestätigt':'Schau genau hin'
+ const solution=step.join?step.ok[0].replaceAll(' ',''):step.ok[0]
+ const value=step.join?s.replaceAll(' ',''):s
+ $('act').replaceChildren()
+ const target=$('result')
+ target.innerHTML='<div class="fb '+(correct?'right':'')+'"><h2>'+label+'</h2>'+(skip?'':'<p>Deine Antwort · '+el(value)+'</p>')+(correct?'':'<p>'+el(step.hilfe)+'</p>')+'<p><strong>'+(step.la?el(step.la)+' · ':'')+el(step.phase==='wortla'?step.beispiel:solution)+'</strong></p>'+el(step.warum)+'</div>'
+ if(step.phase!=='ueben'){
+ const old=state.results[step.key]
+ state.results[step.key]={vertiefung:!!step.vertiefung,pendingCheck:!correct&&free&&!skip,ok:correct,first:old?old.first:correct,word:!!step.la,title:step.la||step.ziel}
+ }
+ btn('Weiter',next,'next',target)
+}
+function evaluate(){
+ const misses=state.queue.filter(x=>!x.retry&&x.la&&!state.results[x.key]?.ok)
+ const extra=[]
+ for(let p of DATA[current].parallel){
+   const q=state.queue.find(x=>!x.retry&&x.phase==='pruefen'&&x.ziel===p.ziel&&!state.results[x.key]?.ok)
+   if(q)extra.push({...p,key:'vertiefung-'+q.key,vertiefung:true})
+ }
+ const missed=extra.concat(100*(1-misses.length/(DATA[current].words.length*2))<limits.quote?misses:[])
+ if(!state.added&&missed.length&&limits.extra>0){
+ 
+ const items=missed.slice(0,Math.min(8,limits.extra))
+ box('Etappe '+(current+1),'Ein zweiter Versuch','<p>'+items.length+' Aufgaben helfen dir beim Vertiefen. Danach endet die Etappe.</p>')
+ btn('Weiter',()=>{state.added=true;for(let q of items)state.queue.push({...q,retry:true,frage:!q.la?q.frage:q.phase==='wortla'?'Wie steht das in der lateinischen Wortliste?':'Was bedeutet das auf Deutsch?' });render()})
+ return
+ }
+ state.done=true;finish()
+}
+function finish(){
+ const alle=Object.values(state.results),plus=alle.filter(x=>x.vertiefung),r=alle.filter(x=>!x.vertiefung),missing=r.filter(x=>!x.ok),passed=r.length>0&&missing.length===0
+ const report=(a,label)=>'<p>'+label+' · <strong>'+a.filter(x=>x.ok).length+' von '+a.length+'</strong><br><span class="quiet">Beim ersten Versuch '+a.filter(x=>x.first).length+' richtig · '+a.filter(x=>x.pendingCheck).length+' ungeklärt</span></p>'
+ const open=[...new Set(missing.map(x=>x.title))].join(', ')
+ box('Etappe '+(current+1)+' · '+DATA[current].person.name,passed?'Jetzt sind alle Aufgaben gelöst':'Dein Lernstand',report(r.filter(x=>x.word),'Wortabrufe')+report(r.filter(x=>!x.word),'Aufgaben zum Lernziel')+(plus.length?report(plus,'Vertiefung')+'<p class="quiet">Die Vertiefung zählt extra. Offene Aufgaben bleiben zur Wiederholung in dieser Übersicht sichtbar.</p>':'')+(open?'<div class="hint">Noch offen · '+el(open)+'</div>':'')+'<p class="quiet">Dieses Ergebnis zeigt, was du heute konntest. Ob du es später noch weißt, siehst du erst beim Wiederholen.</p>')
+ if(current<2)btn('Zur nächsten Etappe',()=>start(current+1))
+ btn('Zur Übersicht',nav,'wide')
+ btn('Diese Etappe neu üben',()=>{session[current]={at:0,results:{},added:false,done:false,active:false,queue:[]};start(current)},'reset')
+}
+nav()
+</script></body></html>

@@ -65,3 +65,8 @@ Helferangaben aus Logiktests im Speicher, keine Browserprüfung oder Änderung d
 - Eine andere Aufgabe zum selben Thema kann das entscheidende Merkmal verlieren. Die Nachprobe zu „zu malen“ verlangte nur „springen“. Bei der Mehrzahl genügte zunächst ein einzelnes Wort. Die überprüften Fassungen verlangen nun „zu springen“ und die Reihenfolge von Einzahl und Mehrzahl.
 - Im Abschreibtest standen die erst am Ende sichtbaren Nachproben im Datensatz der Ausgangsfrage. Sichtbare Hinweise und spätere Nachproben werden getrennt geprüft. Das Wort- und Formenprotokoll umfasst beide.
 - Bei komplett ausgelassener E1 passen jetzt fünf Regelaufgaben und zehn Wortseiten ins geschätzte Pilotbudget. Zuvor waren es drei und fünfzehn. Deshalb die Verteilung und jeden offenen Rest prüfen, auch wenn die Zeitgrenze eingehalten ist.
+
+## 15.12.2026 · Genus und Artikel in der Tagesrunde · 0575f4c
+- Eine allgemeine Aussage im Plural kann auch mit bestimmtem Artikel sinnvoll sein. Für den gewünschten knappen Ausdruck steht jetzt ausdrücklich „so kurz wie möglich“ im Auftrag. Vier unabhängige Antworten zum überarbeiteten Auftrag passten.
+- Eine falsch übersetzte Verbform belegt keinen Artikelfehler. Bei einer nicht erkannten Übersetzung bleibt die Frage offen. Nur eine bestätigte falsche Artikelwahl führt zur Fehlerübung. Ein erfolgreicher Vergleich ersetzt den späteren Abruf nicht.
+- Eine freie Übersetzung in E3 kann nach einer Auswahlhilfe später selbstständig nachgeholt werden. Das ermöglicht den Wechsel zur Satzaufgabe, der erste Versuch bleibt unverändert. Die längere Variante ersetzt eine fällige Aufgabe und braucht vor Beginn ausreichend Zeit.

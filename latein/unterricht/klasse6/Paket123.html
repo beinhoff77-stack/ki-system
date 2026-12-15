@@ -229,19 +229,19 @@ const DATA=[
    {
     "ziel": "Stamm",
     "phase": "ueben",
-    "typ": "bauen",
-    "frage": "Baue die Grundform aus Stamm und Endung.",
-    "beispiel": "sitzen",
-    "optionen": [
-     "re",
-     "sedē"
-    ],
+    "typ": "tippen",
+    "frage": "Schreibe die ganze lateinische Grundform zum Stamm.",
+    "beispiel": "sedē- (sitzen)",
+    "optionen": [],
     "ok": [
-     "sedē re"
+     "sedēre"
     ],
-    "hilfe": "Der Stamm steht zuerst. Das lange ē gehört dazu.",
-    "warum": "sedē- und -re ergeben sedēre. Die Endung zeigt bei diesem Verb die Grundform an.",
-    "join": true
+    "hilfe": "Welche Endung zeigt bei deinen Verben die Grundform an?",
+    "warum": "sedē- ist der Stamm. Das ē bleibt stehen. Mit der Endung -re wird daraus sedēre.",
+    "alternativen": [
+     "sedē",
+     "clāmāre"
+    ]
    },
    {
     "ziel": "Stamm",
@@ -715,8 +715,8 @@ const DATA=[
    {
     "title": "Aus einer werden mehrere",
     "body": "Eine Freundin ist Einzahl. Dafür sagt man auch Singular. Mehrere Freundinnen sind Mehrzahl oder Plural. Bei unseren Nomen auf -a wird im Nominativ aus -a ein -ae.",
-    "example": "amīca → amīcae   ·   domina → dominae",
-    "why": "Die Herrin heißt domina, die Herrinnen heißen dominae. Das e am Ende macht hier den Unterschied."
+    "example": "amīca → amīcae   ·   eine Freundin → mehrere Freundinnen",
+    "why": "Vergleiche amīc-a und amīc-ae. Der gemeinsame Teil ist amīc-. Nur die Endung ändert sich."
    },
    {
     "title": "Wenn das Wort auf -us endet",
@@ -769,19 +769,19 @@ const DATA=[
    {
     "ziel": "Mehrzahl auf -ae",
     "phase": "ueben",
-    "typ": "bauen",
-    "frage": "Setze das Wort für mehrere Herrinnen zusammen.",
-    "beispiel": "domina → mehrere",
-    "optionen": [
-     "ae",
-     "domin"
-    ],
+    "typ": "tippen",
+    "frage": "Schreibe den Nominativ Plural auf Latein.",
+    "beispiel": "domina (die Herrin) → die Herrinnen",
+    "optionen": [],
     "ok": [
-     "domin ae"
+     "dominae"
     ],
-    "hilfe": "Tausche das letzte a gegen die Mehrzahlendung.",
-    "warum": "Aus domin-a wird domin-ae. Der gemeinsame Teil ist domin-.",
-    "join": true
+    "hilfe": "Behalte den Wortanfang. Welche Endung steht hier für mehrere?",
+    "warum": "domina ist eine Herrin. Für mehrere Herrinnen wird aus domin-a die Form domin-ae, also dominae.",
+    "alternativen": [
+     "domina",
+     "amīcae"
+    ]
    },
    {
     "ziel": "Mehrzahl auf -ae",
@@ -1164,8 +1164,8 @@ const DATA=[
    {
     "title": "Vom Stamm zum Satz",
     "body": "Wenn du von jemandem erzählst, sagst du „er“, „sie“ oder „es“. Für mehrere sagst du „sie“. Das ist die dritte Person. In der Gegenwart, dem Präsens, setzt du bei unseren Verben -t oder -nt an den Stamm. Hier zeigt -t die Einzahl und -nt die Mehrzahl an.",
-    "example": "clāmāre → clāmat (ruft) · clāmant (rufen)",
-    "why": "Vor -t und -nt wird der lange Stammvokal hier kurz. Auch bei sedēre wird daraus sedet (sitzt) oder sedent (sitzen)."
+    "example": "sedēre → sedet (er sitzt) · sedent (sie sitzen)",
+    "why": "Vor -t und -nt wird der lange Stammvokal hier kurz. Vergleiche sedē- mit sedet und sedent. Auch bei clāmāre wird das letzte ā kurz. clāmat heißt „er ruft“."
    },
    {
     "title": "Ein Team im Satz",
@@ -1224,19 +1224,19 @@ const DATA=[
    {
     "ziel": "Verbzahl",
     "phase": "ueben",
-    "typ": "bauen",
-    "frage": "Baue aus dem Stamm und der Endung das Verb für „sie rufen“.",
-    "beispiel": "Mehrere rufen.",
-    "optionen": [
-     "nt",
-     "clāma"
-    ],
+    "typ": "tippen",
+    "frage": "Schreibe das lateinische Verb für „sie rufen“.",
+    "beispiel": "clāmāre (rufen) · Mehrere rufen.",
+    "optionen": [],
     "ok": [
-     "clāma nt"
+     "clāmant"
     ],
-    "hilfe": "Stelle den Stamm vor die Endung der Mehrzahl.",
-    "warum": "Vor -nt ist das a kurz. Zusammen heißt es clāmant.",
-    "join": true
+    "hilfe": "Gehe von der Grundform zum Stamm zurück. Welche Endung zeigt die Mehrzahl an?",
+    "warum": "clāmat heißt „er ruft“. Bei mehreren endet das Verb auf -nt. Vor -nt ist das a kurz. So wird aus clāmāre die Form clāmant.",
+    "alternativen": [
+     "clāmat",
+     "clāmāre"
+    ]
    },
    {
     "ziel": "Verbzahl",
@@ -1551,7 +1551,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-r10b-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-r11-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 const valid=(s,item)=>!!norm(s)&&item.ok.some(x=>norm(x)===norm(s))

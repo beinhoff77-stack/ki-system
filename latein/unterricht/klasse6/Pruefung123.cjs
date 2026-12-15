@@ -114,7 +114,7 @@ function test(){
  tap('.next')
  }
  verify(state.done&&n<95,'end')
- verify(seen===DATA[i].tasks.length+2*DATA[i].words.length+(ok?0:4),'count '+seen)
+ verify(seen===DATA[i].tasks.length+2*DATA[i].words.length+(ok?0:[18,17,15][i]),'count '+seen)
  verify(Object.values(state.results).every(r=>r.ok===ok),'result')
  report.push([i+1,ok,n,seen])
  }

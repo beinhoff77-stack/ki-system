@@ -92,6 +92,7 @@ function run(h,stage,mode,resume=false) {
         missedWords.push(q.la); skip.click();
       } else if(mode==='nonsense' && q.typ==='tippen' && !q.retry) {
         doc.getElementById('answer').value='qzxqzx'; nonsense++; click('#act','Prüfen');
+        click('#act','Auswahl überspringen');
       } else if(q.typ==='tippen') {
         doc.getElementById('answer').value=q.ok[0]; click('#act','Prüfen');
       } else if(q.typ==='wahl') {

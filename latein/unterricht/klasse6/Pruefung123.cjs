@@ -20,6 +20,8 @@ for(const x of 'springt probiere laufen garten keinen sinn ort reicht blick soga
 for(const x of 'abend artikelwahl begründe dahinter darum deine dieselbe dieselben genannt kennen kisten packt wiedererwähnt zieht leser bereits vorher erwähnt neuen allgemein anderes beginnen begründung bekannt bekannte bekannten bezug bisher buch decke dein deiner denken deshalb deutsch dienerin dort einander eingeführt einmal erfährst erfährt ergänzung etappe fachbegriffe femininum gedanken gedanklich gegenüber genus geschlecht grammatische halte haus hausherrin hausherrinnen helfen hilft hört ihm ihr jemand kinder kommen könnte lachen lebt leitet lässt mal maskulinum masculinum meinen männlich neu neue niemand oft pausen platz schau schon schreibst spiel spielen sprachen sprichst stellst tor unbestimmte unbestimmten vergleich verschieden vorgestellt warum weiblich weiß weißt wen winkt wohnt wortenden wählst würde zeige zweite übersetzen übersetzt'.split(' '))de.add(x)
 // 1934 G3S · Gesichtet in den deutschen Aufgaben, Hilfen und Übersetzungen.
 for(const x of 'fehlt dialog lateinischen sprecherangabe anführungszeichen artikeln berichtet bestimmtem bis brüllt dabei diener doppelpunkt eilen einfach ergänzt ersetze ganzen geben gelernt gemeinsam gemeinsames handeln handelt hasten hetzen ihrer innerhalb insgesamt jede kongruenz mensch männer müht numerus passenden plagt rede regelkarte schreit schuftet sprechen sprecher spricht sputen strengt subjekts tritt verbendung vollständig weil werte wörtliche zusammenpassen äußerung übereinstimmung'.split(' '))de.add(x)
+// Mischtext E3 · Gesichtet in deutschen Aufträgen, Hilfen und Übersetzungen.
+for(const x of 'sätze anfang einfache einleiten einleitet einzeln erzählt folgt gelesen gerade geändert handlungen könntest mühen nun prüfen satzrollen seit strengen verneinst verschiedene verwendet wann weiter weiterhin wäre'.split(' '))de.add(x)
 const wrong=new Set()
 const chunks=['re āre ēre ā ē','a ae us ī domin amīc serv','um t nt clāma negōti ōti'].map(s=>s.split(' '))
 const forms=new Map(), latin=new Set(), errors=[],manual=[],distractors=[]
@@ -76,6 +78,12 @@ for(let i=0;i<3;i++){
       if(!goals.has(a.ziel)||a.phase!=='pruefen'||a.typ!=='tippen')errors.push(loc+' Nachprobenformat')
     }
     for(const k of ['frage','beispiel','hilfe','warum']) check(a[k],i,loc+k,true)
+    if(a.rueckblick)check(a.rueckblick,i,loc+'Rückblick')
+    for(const q of a.teilfragen||[]){
+      for(const s of [q.frage,...q.wahl,q.ok,q.warum])check(s,i,loc+'Teilfrage')
+      if(q.wahl.length<2||q.wahl.filter(x=>x===q.ok).length!==1)errors.push(loc+' Teilfrage ohne eindeutige Lösung')
+    }
+    for(const s of a.unterschied||[])check(s,i,loc+'Hinweis')
     if(a.typ==='tippen'){
       if(!a.alternativen?.length)errors.push(loc+' fehlende Ersatzoption')
       for(const s of a.alternativen||[])check(s,i,loc+'Ersatz')

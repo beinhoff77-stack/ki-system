@@ -9,7 +9,7 @@ const ds=read('DATA'), queues=read('DATA.map(tasks)')
 const uses=[
  {sedēre:3,clāmāre:2,properāre:'proper',labōrāre:4,gaudēre:6,dēbēre:'debere',et:6,nōn:7},
  {amīca:0,familia:1,domina:2,amīcus:4,dominus:5,servus:6,serva:6},
- {negōtium:0,ōtium:1,nunc:'nunc',sed:'sed',nam:6,etiam:6}
+ {negōtium:0,ōtium:1,nunc:'nunc',sed:'sed',nam:6,etiam:'sed'}
 ]
 const forms=new Map(),known=new Set()
 for(const [i,d] of ds.entries())for(const {la} of d.words){
@@ -44,6 +44,10 @@ for(const [i,d] of ds.entries()){
  for(const {la} of d.words){
    const id=uses[i][la],t=typeof id==='string'?d.tasks.find(x=>x.slot===id):d.tasks[id]
    assert.equal(t.phase,'ueben')
+   if(['nam','sed','etiam'].includes(la)){
+     const tokens=t.beispiel.toLowerCase().match(/\p{L}+/gu)||[]
+     assert.ok(tokens.includes(la),e+' Mischtext ohne '+la)
+   }
    const c=at(a,q=>q.phase==='karte'&&q.x.la===la),u=at(a,q=>q.ok===t.ok)
    const de=at(a,q=>q.la===la&&q.phase==='wortde'),lt=at(a,q=>q.la===la&&q.phase==='wortla')
    const steps=[c,u,de,lt].map(x=>x+1)

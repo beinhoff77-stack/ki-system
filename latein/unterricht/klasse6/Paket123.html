@@ -1538,19 +1538,99 @@ const DATA=[
    {
     "ziel": "Verbzahl",
     "phase": "ueben",
-    "typ": "wahl",
-    "frage": "Welche Übersetzung passt zum Verb?",
-    "beispiel": "Sedet.",
-    "optionen": [
-     "ich sitze",
-     "sie sitzen",
-     "er sitzt"
-    ],
+    "slot": "mix-transfer",
+    "typ": "tippen",
+    "frage": "Übersetze den ganzen Satz. Du erzählst von einer bekannten Gruppe. Verwende den bestimmten Artikel.",
+    "beispiel": "Nunc labōrant amīcae.",
+    "optionen": [],
     "ok": [
-     "er sitzt"
+     "Jetzt arbeiten die Freundinnen.",
+     "Die Freundinnen arbeiten jetzt",
+     "nun arbeiten die Freundinnen",
+     "Die Freundinnen arbeiten nun",
+     "gerade arbeiten die Freundinnen",
+     "Die Freundinnen arbeiten gerade",
+     "jetzt leiden die Freundinnen",
+     "Die Freundinnen leiden jetzt",
+     "nun leiden die Freundinnen",
+     "Die Freundinnen leiden nun",
+     "gerade leiden die Freundinnen",
+     "Die Freundinnen leiden gerade",
+     "jetzt schuften die Freundinnen",
+     "Die Freundinnen schuften jetzt",
+     "nun schuften die Freundinnen",
+     "Die Freundinnen schuften nun",
+     "gerade schuften die Freundinnen",
+     "Die Freundinnen schuften gerade",
+     "jetzt mühen die Freundinnen sich ab",
+     "Die Freundinnen mühen sich jetzt ab",
+     "nun mühen die Freundinnen sich ab",
+     "Die Freundinnen mühen sich nun ab",
+     "gerade mühen die Freundinnen sich ab",
+     "Die Freundinnen mühen sich gerade ab",
+     "jetzt plagen die Freundinnen sich",
+     "Die Freundinnen plagen sich jetzt",
+     "nun plagen die Freundinnen sich",
+     "Die Freundinnen plagen sich nun",
+     "gerade plagen die Freundinnen sich",
+     "Die Freundinnen plagen sich gerade",
+     "jetzt strengen die Freundinnen sich an",
+     "Die Freundinnen strengen sich jetzt an",
+     "nun strengen die Freundinnen sich an",
+     "Die Freundinnen strengen sich nun an",
+     "gerade strengen die Freundinnen sich an",
+     "Die Freundinnen strengen sich gerade an",
+     "jetzt mühen sich die Freundinnen ab",
+     "nun mühen sich die Freundinnen ab",
+     "gerade mühen sich die Freundinnen ab",
+     "jetzt plagen sich die Freundinnen",
+     "nun plagen sich die Freundinnen",
+     "gerade plagen sich die Freundinnen",
+     "jetzt strengen sich die Freundinnen an",
+     "nun strengen sich die Freundinnen an",
+     "gerade strengen sich die Freundinnen an"
     ],
-    "hilfe": "Suche zuerst die letzten beiden Buchstaben. Steht vor dem t ein n?",
-    "warum": "Hier steht nur -t. Auch ohne Namenwort bedeutet sedet „er oder sie sitzt“."
+    "alternativen": [
+     "Jetzt arbeitet die Freundin.",
+     "Jetzt sitzen die Freundinnen.",
+     "Die Freundinnen arbeiten nicht."
+    ],
+    "hilfe": "Lies die Wörter einzeln. Wann? Was tun sie? Wer ist gemeint?",
+    "warum": "nunc heißt jetzt. Bei labōrant zeigt -nt die Mehrzahl. Zu amīcae passt deshalb „die Freundinnen“.",
+    "unterschied": [
+     "Zahl prüfen · Eine Freundin wäre amīca. Hier zeigen -ae und -nt zusammen mehrere an.",
+     "Wort prüfen · Sitzen heißt sedēre. Welches Verb steckt in labōrant?",
+     "Zeitangabe prüfen · „Nicht“ wäre nōn. Hier steht nunc."
+    ],
+    "teilfragen": [
+     {
+      "frage": "Welches Wort zeigt die Zeit an?",
+      "wahl": [
+       "nunc",
+       "nōn"
+      ],
+      "ok": "nunc",
+      "warum": "nunc heißt „jetzt“. Mit nōn verneinst du etwas."
+     },
+     {
+      "frage": "Wie heißt „die Freundinnen“ im Nominativ?",
+      "wahl": [
+       "amīca",
+       "amīcae"
+      ],
+      "ok": "amīcae",
+      "warum": "Eine Freundin heißt amīca. Die Endung -ae zeigt hier mehrere."
+     },
+     {
+      "frage": "Welche Form heißt „sie arbeiten“?",
+      "wahl": [
+       "labōrant",
+       "labōrat"
+      ],
+      "ok": "labōrant",
+      "warum": "Für mehrere brauchst du -nt. Das einfache -t zeigt hier die Einzahl."
+     }
+    ]
    },
    {
     "ziel": "Satzrollen",
@@ -1589,36 +1669,64 @@ const DATA=[
    {
     "ziel": "Satzrollen",
     "phase": "ueben",
-    "typ": "wahl",
-    "frage": "Was steht in den beiden Sätzen?",
-    "beispiel": "Amīca gaudet. Nam etiam dominus nōn labōrat.",
-    "optionen": [
-     "Die Freundin freut sich. Denn auch der Herr arbeitet nicht.",
-     "Die Freundin freut sich. Aber auch der Herr arbeitet nicht.",
-     "Die Freundin freut sich. Denn der Herr arbeitet jetzt nicht."
-    ],
+    "typ": "tippen",
+    "mix": 2,
+    "frage": "Es geht um dieselben drei Personen. Übersetze den ersten Satz. Schreibe danach nur das lateinische Wort, das den Grund einleitet.",
+    "beispiel": "Domina clāmat. Nam dominus et amīcus nōn labōrant.",
+    "optionen": [],
     "ok": [
-     "Die Freundin freut sich. Denn auch der Herr arbeitet nicht."
+     "Die Herrin ruft. nam",
+     "Die Herrin schreit. nam",
+     "Die Herrin ruft laut. nam",
+     "Die Herrin schreit laut. nam",
+     "Die Herrin brüllt. nam",
+     "Die Hausherrin ruft. nam",
+     "Die Hausherrin schreit. nam",
+     "Die Hausherrin ruft laut. nam",
+     "Die Hausherrin schreit laut. nam",
+     "Die Hausherrin brüllt. nam",
+     "Die Herrin des Hauses ruft. nam",
+     "Die Herrin des Hauses schreit. nam",
+     "Die Herrin des Hauses ruft laut. nam",
+     "Die Herrin des Hauses schreit laut. nam",
+     "Die Herrin des Hauses brüllt. nam"
     ],
-    "hilfe": "Suche die Verneinung. Was leiten nam und etiam ein?",
-    "warum": "nam liefert einen Grund, etiam bedeutet hier „auch“. nōn gehört zur zweiten Aussage."
+    "alternativen": [
+     "Eine Herrin ruft. nam",
+     "Die Herrin ruft. et",
+     "Die Herrin ruft. nōn"
+    ],
+    "hilfe": "Wer ist die Frau aus dem ersten Teil? Lies den zweiten Satz als Antwort auf die Frage, warum sie ruft.",
+    "warum": "Die Herrin ruft. Denn der Herr und der Freund arbeiten nicht. Bei nam folgt der Grund. Von der Herrin hast du schon gelesen.",
+    "unterschied": [
+     "Artikel prüfen · Es ist dieselbe Herrin wie am Anfang.",
+     "Verbindung prüfen · et verbindet hier die beiden Personen.",
+     "Verneinung prüfen · nōn sagt, dass die beiden nicht arbeiten."
+    ],
+    "rueckblick": "Domina labōrat, sed dominus sedet. Etiam amīcus sedet."
    },
    {
     "ziel": "Verbzahl",
     "phase": "ueben",
-    "typ": "bauen",
-    "frage": "Baue den Satz in der angegebenen Reihenfolge. Beginne mit „Jetzt“ und setze das Verb an den Schluss.",
-    "beispiel": "Jetzt sitzen die Freundinnen.",
+    "typ": "wahl",
+    "mix": 3,
+    "frage": "Was hat sich seit dem Anfang geändert? Wähle den passenden Schluss.",
+    "beispiel": "Nunc domina gaudet. Nam etiam dominus labōrat, sed amīcus sedet.",
     "optionen": [
-     "sedent",
-     "Nunc",
-     "amīcae"
+     "Jetzt freut sich die Herrin. Denn auch der Herr arbeitet, aber der Freund sitzt.",
+     "Jetzt freut sich die Herrin. Denn auch der Freund arbeitet, aber der Herr sitzt.",
+     "Jetzt freut sich die Herrin. Denn der Herr und der Freund arbeiten."
     ],
     "ok": [
-     "Nunc amīcae sedent"
+     "Jetzt freut sich die Herrin. Denn auch der Herr arbeitet, aber der Freund sitzt."
     ],
-    "hilfe": "Prüfe beide Satzenden. Steht die Zeitangabe vorne und das Verb ganz hinten? Eine andere Reihenfolge kann richtiges Latein sein. Hier übst du genau diese Reihenfolge.",
-    "warum": "nunc gibt die Zeit an, amīcae nennt die Freundinnen, sedent heißt „sie sitzen“."
+    "hilfe": "Suche die Person direkt vor labōrat. Wer sitzt weiterhin?",
+    "warum": "Am Anfang sitzt der Herr. Jetzt arbeitet auch er. Nach sed erfährst du, dass der Freund weiter sitzt.",
+    "unterschied": [
+     "Satzrollen prüfen · dominus steht bei labōrat, amīcus bei sedet.",
+     "Verbzahl prüfen · labōrat und sedet stehen beide in der Einzahl. Es sind zwei verschiedene Handlungen."
+    ],
+    "rueckblick": "Domina labōrat, sed dominus sedet. Etiam amīcus sedet. Domina clāmat. Nam dominus et amīcus nōn labōrant."
    },
    {
     "ziel": "Neutrum",
@@ -1779,22 +1887,29 @@ const DATA=[
     "warum": "nunc bedeutet „jetzt“. Das -t ohne n zeigt die Einzahl. Je nach Geschichte passt auch „Jetzt sitzt sie“."
    },
    {
+    "slot": "sed",
     "ziel": "Satzrollen",
     "phase": "ueben",
     "typ": "wahl",
-    "slot": "sed",
-    "frage": "Welche lateinische Zeile verbindet die Aussagen als Gegensatz?",
-    "beispiel": "Der Herr arbeitet, aber die Freundin sitzt.",
+    "mix": 1,
+    "frage": "Du stellst alle drei Personen zum ersten Mal vor. Welche Übersetzung verwendet dafür unbestimmte Artikel und gibt beide Sätze richtig wieder?",
+    "beispiel": "Domina labōrat, sed dominus sedet. Etiam amīcus sedet.",
     "optionen": [
-     "Dominus labōrat, sed amīca sedet.",
-     "Dominus labōrat et amīca sedet.",
-     "Dominus labōrat. Nam amīca sedet."
+     "Eine Herrin arbeitet, aber ein Herr sitzt. Auch ein Freund sitzt.",
+     "Eine Herrin arbeitet, denn ein Herr sitzt. Auch ein Freund sitzt.",
+     "Die Herrin arbeitet, aber der Herr sitzt. Auch der Freund sitzt.",
+     "Eine Herrin arbeitet, aber ein Herr sitzt. Jetzt sitzt ein Freund."
     ],
     "ok": [
-     "Dominus labōrat, sed amīca sedet."
+     "Eine Herrin arbeitet, aber ein Herr sitzt. Auch ein Freund sitzt."
     ],
-    "hilfe": "Welche Verbindung zeigt den Gegensatz zwischen Sitzen und Arbeiten?",
-    "warum": "sed zeigt einen Gegensatz. et verbindet mit „und“, nam erklärt einen Grund."
+    "hilfe": "Achte auf sed. Erzählt der zweite Teil, warum die Herrin arbeitet?",
+    "warum": "sed zeigt einen Gegensatz. Mit etiam kommt jemand dazu. Du stellst die drei mit „eine“ oder „ein“ vor.",
+    "unterschied": [
+     "Wort prüfen · „Denn“ würde einen Grund einleiten.",
+     "Artikel prüfen · Gesucht sind hier unbestimmte Artikel. Mit „die Herrin“ könntest du eine schon bekannte Person meinen.",
+     "Wort prüfen · „Jetzt“ wäre nunc. Mit etiam kommt hier noch jemand dazu."
+    ]
    },
    {
     "slot": "vergleich",
@@ -2209,7 +2324,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-e3-rede-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-mix-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 // Für die Redeeinleitung zählt das ergänzte Verb. Satzzeichen werden nicht bewertet.
@@ -2265,12 +2380,12 @@ function tasks(d){
  }else if(index===2){
    card(0);card(5);rule(0);task(0);task(1);
    rule(2);task(2);rule(4);card(3);slot('nunc');
-   D(5);D(0);task(3);P(0);P(1);P(2);P(3);pause();
+   D(5);D(0);P(0);P(1);P(2);P(3);
    slot('vergleich');rule(1);rule(3);task(4);slot('satz-gefuehrt');task(5);
-   rule(6);slot('subjekt-form');slot('subjekt-grund');
+   rule(6);slot('subjekt-form');slot('subjekt-grund');slot('mix-transfer');pause();
    rule(7);slot('rede-rolle');slot('rede-satz');
    card(4);card(1);card(2);rule(5);slot('sed');task(6);task(7);
-   D(4);P(4);D(2);D(1);L(4);P(5);L(5);
+   P(4);L(5);D(4);D(2);D(1);L(4);P(5);
    D(3);P(6);L(1);P(7);L(0);slot('subjekt-pruefung');L(2);
    slot('subjekt-uebersetzung');L(3);slot('rede-pruefung');slot('rede-uebersetzung');
  }else throw Error('Unbekannte Etappe');
@@ -2310,7 +2425,7 @@ function render(){
  locked=false;step=state.queue[state.at]
  if(!step)return evaluate()
  if(step.phase==='pause'){
-   box('Etappe '+(current+1),'Eine Pause','<p>Du hast die Formen ausprobiert. Mach eine Pause oder gehe weiter zu den Satzrollen.</p><p class="quiet">Solange diese Seite offen bleibt, kannst du über die Etappenübersicht zurückkehren.</p>',state.at+1,state.queue.length);
+   box('Etappe '+(current+1),'Eine Pause','<p>Du hast ganze Sätze übersetzt. Nach der Pause geht es mit der wörtlichen Rede weiter.</p><p class="quiet">Solange diese Seite offen bleibt, kannst du über die Etappenübersicht zurückkehren.</p>',state.at+1,state.queue.length);
    btn('Weiter',next);
    btn('Pause machen',nav,'wide');
    return;
@@ -2326,8 +2441,8 @@ function render(){
  page(x.title,'<p>'+el(x.body)+'</p><div class="example">'+el(x.example)+'</div><p>'+el(x.why)+'</p>')
  btn('Weiter',next);return
  }
- const heading={ueben:'Ausprobieren',pruefen:'Selbst lösen',wortde:'Auf Deutsch',wortla:'Auf Latein'}[step.phase]
- page(state.choice||state.pending?.[2]?'Mit Auswahl':step.retry?'Noch einmal selbst versuchen':heading,'<h2>'+el(step.frage)+'</h2>'+(step.beispiel?'<div class="example">'+el(step.beispiel)+'</div>':'')+'<div id="act"></div><div id="result" aria-live="polite"></div>')
+ const heading=step.mix?'Wer hilft mit? · '+step.mix+' von 3':{ueben:'Ausprobieren',pruefen:'Selbst lösen',wortde:'Auf Deutsch',wortla:'Auf Latein'}[step.phase]
+ page(state.choice||state.pending?.[2]?'Mit Auswahl':step.retry?'Noch einmal selbst versuchen':heading,'<h2>'+el(step.frage)+'</h2>'+(step.beispiel?'<div class="example">'+el(step.beispiel)+'</div>':'')+(step.rueckblick?'<details><summary>Bisherige Geschichte</summary><p lang="la">'+el(step.rueckblick)+'</p></details>':'')+'<div id="act"></div><div id="result" aria-live="polite"></div>')
  if(state.focused && step.retry && state.practice?.[step.key]?.left>1 && !state.pending){
    $('result').textContent='Löse diese Aufgabe noch zweimal ohne Hilfe, in zwei getrennten Runden.'
  }
@@ -2414,6 +2529,35 @@ function feedback(s,skip,assisted=false){
    '<p><strong>'+el(answer)+'</strong></p>'+
    (detail?'<details'+(!step.la&&tracked&&practice[id]?.repeat?' open':'')+'><summary>'+
      (step.la?'Beispiel ansehen':'Warum?')+'</summary><p>'+el(detail)+'</p></details>':'')+'</div>'
+ // Freiwillig nach der Auflösung. Kein zweiter Versuch und kein Tagesnachweis.
+ if(step.teilfragen&&(skip||assisted)){
+   const panel=document.createElement('details')
+   panel.innerHTML='<summary>Wörter und Formen einzeln üben</summary><p>Übung ohne Wertung. Du kannst jederzeit weitergehen.</p>'
+   target.append(panel)
+   for(const [i,q] of step.teilfragen.entries()){
+     const block=document.createElement('div')
+     block.id='teil'+i
+     block.innerHTML='<p>'+el(q.frage)+'</p>'
+     panel.append(block)
+     const note=document.createElement('p')
+     note.innerHTML='<span aria-live="polite"></span>'
+     for(const choice of q.wahl)btn(choice,()=>{
+       note.querySelector('span').textContent=(choice===q.ok?'Richtig. ':'Schau noch einmal hin. ')+q.warum
+     },'wide',block)
+     block.append(note)
+   }
+ }
+ // Der gewählte Unterschied ist sichtbar. Aus nicht erkannten Eingaben folgt keine Fehlerdiagnose.
+ if(step.unterschied&&!skip&&!correct){
+   const wrong=step.alternativen||step.optionen.filter(x=>!valid(x,step))
+   const hint=step.unterschied[wrong.indexOf(s)]
+   if(hint){
+     const p=document.createElement('p')
+     p.className='hint'
+     p.textContent=hint
+     target.append(p)
+   }
+ }
  if(step.phase!=='ueben'){
  const old=state.results[step.key]
  const ok=correct&&!assisted

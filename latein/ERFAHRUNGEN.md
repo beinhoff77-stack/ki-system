@@ -54,3 +54,8 @@ Helferangaben aus Logiktests im Speicher, keine Browserprüfung oder Änderung d
 - „Tätigkeit in der Grundform“ führte im Blindversuch auch zu Deklination und Konjugation. „Deutsches Verb im Infinitiv“ machte klar, dass deklinieren und konjugieren gesucht sind.
 - Der erste Wortvergleich ließ sich durch Nennen der Wortarten beantworten. Jetzt ergänzt das Kind die Gründe für den Unterschied. Eine unklare Lücke ergab „Anzahl“ statt „Endung“. Mit dem sichtbaren -nt war die Zuordnung beim erneuten Blindlösen eindeutig.
 - Die sechste Regelgruppe in E2 ließ die alte Erwartung scheitern, alle Gruppen sofort zu wiederholen. R2 prüft jetzt, dass gespielte und offen gemeldete Regelgruppen gemeinsam genau die Ausgangsmenge ergeben. Der separate Test spielt die Nachproben der neuen Teilfragen einzeln durch.
+
+## 2026-12-15 · Fälligkeit im Unterricht E1–3
+- Die richtige Übersetzung zweier Sätze in E3 konnte im Test sieben fällige Bedeutungen aus E1 und E2 erledigen. „Aber“ war vorgegeben. Aus dem Satz folgt kein eigener Nachweis für Genus oder die Bildung einer Form. Sieben ist ein beobachteter Fall, keine Tagesquote.
+- Beim Datumswechsel wurde eine noch laufende Vergleichsübung als neuer Abruf behandelt. Jetzt zählt die angefangene Frage einschließlich Rückmeldung zum Starttag. Erst danach wird der neue Tag geplant. Eine unbeantwortete Pause vom Vortag erzeugt keinen Versuch.
+- „Rufen“ ergab blind auch vocāre. Für den Stamm steht jetzt die eindeutige Grundform da. Der Gruppenbuchstabe allein wurde als alphabetische Nummerierung verstanden. Die Frage verlangt nun den Namen mit dem Vokal. Geübte Formen sind keine neuen Transferbelege.

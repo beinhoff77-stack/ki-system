@@ -18,6 +18,8 @@ for(const x of 'sitz versuche ähnlichen formen konjugation bus erreichen bist s
 for(const x of 'springt probiere laufen garten keinen sinn ort reicht blick sogar angegebene versucht kommt lücke markierte malst versuchst malen werkstatt heute geschlossen passend arbeit kurze tätig leisten buchstabe akonjugation lass sieh stamms daher kein leerzeichen meinst einzigen hausherrn denke sklaven entsteht freizeit frei ruhe einzahlendung'.split(' '))de.add(x)
 // 1934 · Deutsche Erklärungen, Aufgabentexte und Fachbegriffe einschließlich Schreibvariante.
 for(const x of 'abend artikelwahl begründe dahinter darum deine dieselbe dieselben genannt kennen kisten packt wiedererwähnt zieht leser bereits vorher erwähnt neuen allgemein anderes beginnen begründung bekannt bekannte bekannten bezug bisher buch decke dein deiner denken deshalb deutsch dienerin dort einander eingeführt einmal erfährst erfährt ergänzung etappe fachbegriffe femininum gedanken gedanklich gegenüber genus geschlecht grammatische halte haus hausherrin hausherrinnen helfen hilft hört ihm ihr jemand kinder kommen könnte lachen lebt leitet lässt mal maskulinum masculinum meinen männlich neu neue niemand oft pausen platz schau schon schreibst spiel spielen sprachen sprichst stellst tor unbestimmte unbestimmten vergleich verschieden vorgestellt warum weiblich weiß weißt wen winkt wohnt wortenden wählst würde zeige zweite übersetzen übersetzt'.split(' '))de.add(x)
+// 1934 G3S · Gesichtet in den deutschen Aufgaben, Hilfen und Übersetzungen.
+for(const x of 'fehlt dialog lateinischen sprecherangabe anführungszeichen artikeln berichtet bestimmtem bis brüllt dabei diener doppelpunkt eilen einfach ergänzt ersetze ganzen geben gelernt gemeinsam gemeinsames handeln handelt hasten hetzen ihrer innerhalb insgesamt jede kongruenz mensch männer müht numerus passenden plagt rede regelkarte schreit schuftet sprechen sprecher spricht sputen strengt subjekts tritt verbendung vollständig weil werte wörtliche zusammenpassen äußerung übereinstimmung'.split(' '))de.add(x)
 const wrong=new Set()
 const chunks=['re āre ēre ā ē','a ae us ī domin amīc serv','um t nt clāma negōti ōti'].map(s=>s.split(' '))
 const forms=new Map(), latin=new Set(), errors=[],manual=[],distractors=[]
@@ -57,7 +59,7 @@ for(let i=0;i<3;i++){
     if(!w||w.la!==la||!w.ok.includes(w.de))errors.push(p+' Wortzuordnung '+id+' '+la)
   }
   if(!lessons[i].length||!tasks[i].length)errors.push(p+' Inhalt fehlt')
-  for(const k of [['Grundform','Stamm','Übersetzen'],['Nominativ','Genus','Artikel','Mehrzahl auf -ae','Mehrzahl auf -ī'],['Neutrum','Verbzahl','Satzrollen']][i]){
+  for(const k of [['Grundform','Stamm','Übersetzen'],['Nominativ','Genus','Artikel','Mehrzahl auf -ae','Mehrzahl auf -ī'],['Neutrum','Verbzahl','Satzrollen','Gemeinsames Subjekt','Wörtliche Rede']][i]){
     if(!tasks[i].some(x=>x.ziel===k))manual.push(p+' Kernziel fehlt oder umbenannt '+k)
   }
   lessons[i].forEach((l,j)=>Object.entries(l).forEach(([k,s])=>check(s,i,p+'Erklärung '+(j+1)+' '+k)))

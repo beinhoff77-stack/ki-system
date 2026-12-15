@@ -1469,6 +1469,18 @@ const DATA=[
     "body": "Mit sed (aber) zeigst du einen Gegensatz, mit nam (denn) erklärst du einen Grund. Etiam kann hier „auch“ heißen.",
     "example": "Amīca sedet, sed amīcus labōrat. → Die Freundin sitzt, aber der Freund arbeitet.",
     "why": "Amīcus gaudet. Nam etiam amīca gaudet. → Der Freund freut sich. Denn auch die Freundin freut sich."
+   },
+   {
+    "title": "Gemeinsames Subjekt",
+    "body": "„Die Freundin und der Freund sitzen.“ Wer sitzt? Zwei Personen. Jede für sich steht in der Einzahl. Das Verb steht in der Mehrzahl, weil beide gemeinsam handeln. Im Lateinischen verbindet hier et die beiden Teile des Subjekts.",
+    "example": "Amīca et amīcus sedent. → Die Freundin und der Freund sitzen.",
+    "why": "Einzahl und Mehrzahl sind die beiden Werte für die grammatische Zahl, den Numerus. Dass Subjekt und Prädikat in der Zahl zusammenpassen, heißt Kongruenz. Für die beiden Personen brauchst du hier -nt."
+   },
+   {
+    "title": "Wörtliche Rede",
+    "body": "Die Freundin sagt: „Der Freund sitzt.“ Die Wörter zwischen den Anführungszeichen geben genau wieder, was sie sagt. Das heißt wörtliche Rede. Im lateinischen Dialog kann vor dem Doppelpunkt nur die Sprecherangabe stehen. Hier fehlt das Verb für das Sprechen.",
+    "example": "Amīca: „Sedet amīcus.“ → Die Freundin sagt: „Der Freund sitzt.“",
+    "why": "Ergänze im Deutschen hier „sagt“. Lies dann nur den Teil in den Anführungszeichen. Wer sitzt? Der Freund. Die Freundin spricht nur über ihn."
    }
   ],
   "tasks": [
@@ -1805,6 +1817,221 @@ const DATA=[
     ],
     "hilfe": "Halte beide Wörter getrennt. Was zeigt hier -um? Welcher Artikel steht vor Freizeit?",
     "warum": "ōtium ist wie negōtium ein Neutrum. Im Deutschen heißt es „die Freizeit“. Das ist im Nominativ Singular ein Femininum."
+   },
+   {
+    "slot": "subjekt-form",
+    "ziel": "Gemeinsames Subjekt",
+    "phase": "ueben",
+    "typ": "tippen",
+    "frage": "Ergänze das Verb im Präsens.",
+    "beispiel": "Amīca et domina … (clāmāre)",
+    "optionen": [],
+    "ok": [
+     "clāmant"
+    ],
+    "alternativen": [
+     "clāmat",
+     "clāmāre"
+    ],
+    "hilfe": "Ersetze die beiden Personen in Gedanken durch „sie beide“.",
+    "warum": "Aus clāmā- wird mit -nt die Form clāmant. Vor der Endung ist das a kurz."
+   },
+   {
+    "slot": "subjekt-grund",
+    "ziel": "Gemeinsames Subjekt",
+    "phase": "ueben",
+    "typ": "tippen",
+    "frage": "Wie heißt es, wenn Subjekt und Prädikat in der Zahl zusammenpassen? Schreibe den Fachbegriff.",
+    "beispiel": "Servus et dominus labōrant.",
+    "optionen": [],
+    "ok": [
+     "Kongruenz"
+    ],
+    "alternativen": [
+     "Numerus",
+     "Plural"
+    ],
+    "hilfe": "Der Numerus benennt die Zahl. Gefragt ist die Übereinstimmung.",
+    "warum": "Zwei Personen arbeiten zusammen. Das Verb labōrant passt dazu. Diese Übereinstimmung heißt Kongruenz."
+   },
+   {
+    "slot": "rede-rolle",
+    "ziel": "Wörtliche Rede",
+    "phase": "ueben",
+    "typ": "tippen",
+    "frage": "Wer spricht? Schreibe den deutschen Ausdruck mit bestimmtem Artikel.",
+    "beispiel": "Domina: „Clāmat servus.“",
+    "optionen": [],
+    "ok": [
+     "die Hausherrin",
+     "die Herrin",
+     "die Herrin des Hauses"
+    ],
+    "alternativen": [
+     "der Sklave",
+     "die Freundin"
+    ],
+    "hilfe": "Schau vor den Doppelpunkt.",
+    "warum": "Die Herrin spricht. Sie berichtet, dass der Sklave ruft."
+   },
+   {
+    "slot": "rede-satz",
+    "ziel": "Wörtliche Rede",
+    "phase": "ueben",
+    "typ": "tippen",
+    "frage": "Welches Verb für das Sprechen hast du auf der Regelkarte gelernt? Setze es in der passenden Form ein.",
+    "beispiel": "Serva: „Sedet domina.“ → Die Sklavin …: „Die Hausherrin sitzt.“",
+    "optionen": [],
+    "ok": [
+     "sagt"
+    ],
+    "alternativen": [
+     "sitzt",
+     "arbeitet"
+    ],
+    "hilfe": "Wer spricht? Ergänze das Verb für das Sprechen.",
+    "warum": "Die Sklavin sagt etwas. Die Handlung in ihrer Rede gehört zur Hausherrin."
+   },
+   {
+    "slot": "subjekt-pruefung",
+    "ziel": "Gemeinsames Subjekt",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Ergänze das passende Verb im Präsens. Schreibe nur die lateinische Form.",
+    "beispiel": "Domina et serva … (gaudēre)",
+    "optionen": [],
+    "ok": [
+     "gaudent"
+    ],
+    "alternativen": [
+     "gaudet",
+     "gaudēre"
+    ],
+    "hilfe": "Schau auch auf die Person vor et. Wie viele freuen sich insgesamt?",
+    "warum": "Die Herrin und die Sklavin freuen sich beide. An gaudē- tritt -nt. Dabei wird das ē kurz."
+   },
+   {
+    "slot": "subjekt-uebersetzung",
+    "ziel": "Gemeinsames Subjekt",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Übersetze den ganzen Satz ins Deutsche. Verwende bestimmte Artikel vor beiden Personen.",
+    "beispiel": "Servus et amīcus properant.",
+    "optionen": [],
+    "ok": [
+     "der Sklave und der Freund beeilen sich",
+     "der Freund und der Sklave beeilen sich",
+     "der Sklave und der Freund eilen",
+     "der Freund und der Sklave eilen",
+     "der Sklave und der Freund hasten",
+     "der Freund und der Sklave hasten",
+     "der Sklave und der Freund sputen sich",
+     "der Freund und der Sklave sputen sich",
+     "der Sklave und der Freund hetzen sich ab",
+     "der Freund und der Sklave hetzen sich ab",
+     "der Diener und der Freund beeilen sich",
+     "der Freund und der Diener beeilen sich",
+     "der Diener und der Freund eilen",
+     "der Freund und der Diener eilen",
+     "der Diener und der Freund hasten",
+     "der Freund und der Diener hasten",
+     "der Diener und der Freund sputen sich",
+     "der Freund und der Diener sputen sich",
+     "der Diener und der Freund hetzen sich ab",
+     "der Freund und der Diener hetzen sich ab",
+     "der versklavte Mann und der Freund beeilen sich",
+     "der Freund und der versklavte Mann beeilen sich",
+     "der versklavte Mann und der Freund eilen",
+     "der Freund und der versklavte Mann eilen",
+     "der versklavte Mann und der Freund hasten",
+     "der Freund und der versklavte Mann hasten",
+     "der versklavte Mann und der Freund sputen sich",
+     "der Freund und der versklavte Mann sputen sich",
+     "der versklavte Mann und der Freund hetzen sich ab",
+     "der Freund und der versklavte Mann hetzen sich ab",
+     "der versklavte Mensch und der Freund beeilen sich",
+     "der Freund und der versklavte Mensch beeilen sich",
+     "der versklavte Mensch und der Freund eilen",
+     "der Freund und der versklavte Mensch eilen",
+     "der versklavte Mensch und der Freund hasten",
+     "der Freund und der versklavte Mensch hasten",
+     "der versklavte Mensch und der Freund sputen sich",
+     "der Freund und der versklavte Mensch sputen sich",
+     "der versklavte Mensch und der Freund hetzen sich ab",
+     "der Freund und der versklavte Mensch hetzen sich ab"
+    ],
+    "alternativen": [
+     "Der Sklave und der Freund beeilt sich",
+     "Die Sklavin und die Freundin sitzen"
+    ],
+    "hilfe": "Übersetze beide Personen und achte auf die Mehrzahl des Verbs.",
+    "warum": "Die Wörter servus und amīcus sind zusammen das Subjekt. Die Form properant heißt sie beeilen sich."
+   },
+   {
+    "slot": "rede-pruefung",
+    "ziel": "Wörtliche Rede",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Wer sitzt? Schreibe den deutschen Ausdruck mit bestimmtem Artikel.",
+    "beispiel": "Dominus: „Sedet serva.“",
+    "optionen": [],
+    "ok": [
+     "die Sklavin",
+     "die Dienerin",
+     "die versklavte Frau"
+    ],
+    "alternativen": [
+     "der Hausherr",
+     "die Hausherrin"
+    ],
+    "hilfe": "Suche das Verb innerhalb der Anführungszeichen.",
+    "warum": "Das Wort serva ist das Subjekt von sedet. Der Hausherr ist der Sprecher."
+   },
+   {
+    "slot": "rede-uebersetzung",
+    "ziel": "Wörtliche Rede",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Übersetze die ganze Zeile mit bestimmten Artikeln. Beginne mit dem Sprecher und ergänze das Verb wie auf der Regelkarte.",
+    "beispiel": "Amīcus: „Labōrat amīca.“",
+    "optionen": [],
+    "ok": [
+     "Der Freund sagt: „Die Freundin arbeitet.“",
+     "Der Freund sagt: „Die Freundin leidet.“",
+     "Der Freund sagt: „Die Freundin müht sich ab.“",
+     "Der Freund sagt: „Die Freundin plagt sich.“",
+     "Der Freund sagt: „Die Freundin strengt sich an.“",
+     "Der Freund sagt: „Die Freundin schuftet.“"
+    ],
+    "alternativen": [
+     "Die Freundin sagt: Der Freund arbeitet",
+     "Der Freund sagt: Die Freundin sitzt"
+    ],
+    "hilfe": "Lies bis zum Doppelpunkt. Wer spricht? Schau erst dann in die Anführungszeichen.",
+    "warum": "Der Freund spricht über die Freundin. Für den Sprecher ergänzt du „sagt“. labōrat kann je nach Zusammenhang auch „leidet“ heißen."
+   },
+   {
+    "slot": "satz-gefuehrt",
+    "ziel": "Satzrollen",
+    "phase": "ueben",
+    "typ": "tippen",
+    "frage": "Übersetze den ganzen Satz mit bestimmtem Artikel. Wer handelt? Was tun sie? Prüfe die Zahl an der Verbendung.",
+    "beispiel": "Servī labōrant.",
+    "optionen": [],
+    "ok": [
+     "Die Sklaven arbeiten.",
+     "Die Diener arbeiten.",
+     "Die versklavten Männer arbeiten.",
+     "Die versklavten Menschen arbeiten.",
+     "Die Sklaven leiden.",
+     "Die Diener leiden."
+    ],
+    "alternativen": [
+     "Der Sklave arbeitet.",
+     "Die Sklaven sitzen."
+    ],
+    "hilfe": "Schau zuerst auf -nt. Prüfe dann bei servī, ob die Endung dazu passt.",
+    "warum": "Das -ī bei servī und das -nt bei labōrant zeigen beide die Mehrzahl. Setze im Deutschen „die“ davor."
    }
   ],
   "parallel": [
@@ -1855,13 +2082,142 @@ const DATA=[
      "Nunc",
      "amīcī"
     ]
+   },
+   {
+    "slot": "subjekt-nachprobe",
+    "ziel": "Gemeinsames Subjekt",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Übersetze vollständig mit bestimmten Artikeln vor beiden Personen.",
+    "beispiel": "Amīca et serva gaudent.",
+    "optionen": [],
+    "ok": [
+     "die Sklavin und die Freundin freuen sich",
+     "die Freundin und die Sklavin freuen sich",
+     "die Sklavin und die Freundin sind froh",
+     "die Freundin und die Sklavin sind froh",
+     "die Sklavin und die Freundin sind glücklich",
+     "die Freundin und die Sklavin sind glücklich",
+     "die Sklavin und die Freundin sind fröhlich",
+     "die Freundin und die Sklavin sind fröhlich",
+     "die Sklavin und die Freundin sind erfreut",
+     "die Freundin und die Sklavin sind erfreut",
+     "die Dienerin und die Freundin freuen sich",
+     "die Freundin und die Dienerin freuen sich",
+     "die Dienerin und die Freundin sind froh",
+     "die Freundin und die Dienerin sind froh",
+     "die Dienerin und die Freundin sind glücklich",
+     "die Freundin und die Dienerin sind glücklich",
+     "die Dienerin und die Freundin sind fröhlich",
+     "die Freundin und die Dienerin sind fröhlich",
+     "die Dienerin und die Freundin sind erfreut",
+     "die Freundin und die Dienerin sind erfreut",
+     "die versklavte Frau und die Freundin freuen sich",
+     "die Freundin und die versklavte Frau freuen sich",
+     "die versklavte Frau und die Freundin sind froh",
+     "die Freundin und die versklavte Frau sind froh",
+     "die versklavte Frau und die Freundin sind glücklich",
+     "die Freundin und die versklavte Frau sind glücklich",
+     "die versklavte Frau und die Freundin sind fröhlich",
+     "die Freundin und die versklavte Frau sind fröhlich",
+     "die versklavte Frau und die Freundin sind erfreut",
+     "die Freundin und die versklavte Frau sind erfreut"
+    ],
+    "alternativen": [
+     "Die Freundin und die Sklavin freut sich",
+     "Der Freund und der Sklave arbeiten"
+    ],
+    "hilfe": "Das Wort et verbindet zwei Personen. Welche Zahl zeigt das Verb?",
+    "warum": "Beide Personen stehen zusammen im Subjekt. Die Form gaudent heißt sie freuen sich."
+   },
+   {
+    "slot": "rede-nachprobe",
+    "ziel": "Wörtliche Rede",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Übersetze die ganze Zeile mit bestimmten Artikeln. Beginne mit dem Sprecher und ergänze das Verb wie auf der Regelkarte.",
+    "beispiel": "Servus: „Clāmat domina.“",
+    "optionen": [],
+    "ok": [
+     "der Sklave sagt: „die Hausherrin ruft.“",
+     "der Sklave sagt: „die Hausherrin schreit.“",
+     "der Sklave sagt: „die Hausherrin ruft laut.“",
+     "der Sklave sagt: „die Hausherrin schreit laut.“",
+     "der Sklave sagt: „die Hausherrin brüllt.“",
+     "der Sklave sagt: „die Herrin ruft.“",
+     "der Sklave sagt: „die Herrin schreit.“",
+     "der Sklave sagt: „die Herrin ruft laut.“",
+     "der Sklave sagt: „die Herrin schreit laut.“",
+     "der Sklave sagt: „die Herrin brüllt.“",
+     "der Sklave sagt: „die Herrin des Hauses ruft.“",
+     "der Sklave sagt: „die Herrin des Hauses schreit.“",
+     "der Sklave sagt: „die Herrin des Hauses ruft laut.“",
+     "der Sklave sagt: „die Herrin des Hauses schreit laut.“",
+     "der Sklave sagt: „die Herrin des Hauses brüllt.“",
+     "der Diener sagt: „die Hausherrin ruft.“",
+     "der Diener sagt: „die Hausherrin schreit.“",
+     "der Diener sagt: „die Hausherrin ruft laut.“",
+     "der Diener sagt: „die Hausherrin schreit laut.“",
+     "der Diener sagt: „die Hausherrin brüllt.“",
+     "der Diener sagt: „die Herrin ruft.“",
+     "der Diener sagt: „die Herrin schreit.“",
+     "der Diener sagt: „die Herrin ruft laut.“",
+     "der Diener sagt: „die Herrin schreit laut.“",
+     "der Diener sagt: „die Herrin brüllt.“",
+     "der Diener sagt: „die Herrin des Hauses ruft.“",
+     "der Diener sagt: „die Herrin des Hauses schreit.“",
+     "der Diener sagt: „die Herrin des Hauses ruft laut.“",
+     "der Diener sagt: „die Herrin des Hauses schreit laut.“",
+     "der Diener sagt: „die Herrin des Hauses brüllt.“",
+     "der versklavte Mann sagt: „die Hausherrin ruft.“",
+     "der versklavte Mann sagt: „die Hausherrin schreit.“",
+     "der versklavte Mann sagt: „die Hausherrin ruft laut.“",
+     "der versklavte Mann sagt: „die Hausherrin schreit laut.“",
+     "der versklavte Mann sagt: „die Hausherrin brüllt.“",
+     "der versklavte Mann sagt: „die Herrin ruft.“",
+     "der versklavte Mann sagt: „die Herrin schreit.“",
+     "der versklavte Mann sagt: „die Herrin ruft laut.“",
+     "der versklavte Mann sagt: „die Herrin schreit laut.“",
+     "der versklavte Mann sagt: „die Herrin brüllt.“",
+     "der versklavte Mann sagt: „die Herrin des Hauses ruft.“",
+     "der versklavte Mann sagt: „die Herrin des Hauses schreit.“",
+     "der versklavte Mann sagt: „die Herrin des Hauses ruft laut.“",
+     "der versklavte Mann sagt: „die Herrin des Hauses schreit laut.“",
+     "der versklavte Mann sagt: „die Herrin des Hauses brüllt.“",
+     "der versklavte Mensch sagt: „die Hausherrin ruft.“",
+     "der versklavte Mensch sagt: „die Hausherrin schreit.“",
+     "der versklavte Mensch sagt: „die Hausherrin ruft laut.“",
+     "der versklavte Mensch sagt: „die Hausherrin schreit laut.“",
+     "der versklavte Mensch sagt: „die Hausherrin brüllt.“",
+     "der versklavte Mensch sagt: „die Herrin ruft.“",
+     "der versklavte Mensch sagt: „die Herrin schreit.“",
+     "der versklavte Mensch sagt: „die Herrin ruft laut.“",
+     "der versklavte Mensch sagt: „die Herrin schreit laut.“",
+     "der versklavte Mensch sagt: „die Herrin brüllt.“",
+     "der versklavte Mensch sagt: „die Herrin des Hauses ruft.“",
+     "der versklavte Mensch sagt: „die Herrin des Hauses schreit.“",
+     "der versklavte Mensch sagt: „die Herrin des Hauses ruft laut.“",
+     "der versklavte Mensch sagt: „die Herrin des Hauses schreit laut.“",
+     "der versklavte Mensch sagt: „die Herrin des Hauses brüllt.“"
+    ],
+    "alternativen": [
+     "Die Hausherrin sagt: Der Sklave ruft",
+     "Der Sklave sagt: Die Hausherrin sitzt"
+    ],
+    "hilfe": "Wer spricht, und wer ruft in der Äußerung?",
+    "warum": "Der Sklave ist der Sprecher. Die Hausherrin ist das Subjekt von clāmat."
    }
   ]
  }
-], version='1.0.0-rc3-e2-genus-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-e3-rede-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
-const valid=(s,item)=>!!norm(s)&&item.ok.some(x=>norm(x)===norm(s))
+// Für die Redeeinleitung zählt das ergänzte Verb. Satzzeichen werden nicht bewertet.
+const valid=(s,item)=>{
+ const clean=x=>norm(item.ziel==='Wörtliche Rede'?x.replace(/[‚‘’'‹›:]/g,' '):x)
+ const input=clean(s)
+ return !!input&&item.ok.some(x=>clean(x)===input)
+}
 const session=DATA.map(()=>({at:0,results:{},added:false,done:false,active:false,queue:[]}));let current=0,state,step,locked=false
 function box(tag,title,body,n,total){
  window.speechSynthesis?.cancel()
@@ -1910,10 +2266,13 @@ function tasks(d){
    card(0);card(5);rule(0);task(0);task(1);
    rule(2);task(2);rule(4);card(3);slot('nunc');
    D(5);D(0);task(3);P(0);P(1);P(2);P(3);pause();
-   slot('vergleich');rule(1);rule(3);task(4);task(5);
+   slot('vergleich');rule(1);rule(3);task(4);slot('satz-gefuehrt');task(5);
+   rule(6);slot('subjekt-form');slot('subjekt-grund');
+   rule(7);slot('rede-rolle');slot('rede-satz');
    card(4);card(1);card(2);rule(5);slot('sed');task(6);task(7);
    D(4);P(4);D(2);D(1);L(4);P(5);L(5);
-   D(3);P(6);L(1);P(7);L(0);L(2);L(3);
+   D(3);P(6);L(1);P(7);L(0);slot('subjekt-pruefung');L(2);
+   slot('subjekt-uebersetzung');L(3);slot('rede-pruefung');slot('rede-uebersetzung');
  }else throw Error('Unbekannte Etappe');
  if(queue.some(q=>!q))throw Error('Unbekannte Aufgabe');
  const original=queue.filter(q=>t.includes(q));

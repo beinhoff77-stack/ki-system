@@ -30,11 +30,11 @@ def ok(t):
 
 
 def blocke():
-    """Abfrage-Datei in ihre sechs Abfragen A-F zerlegen: {Buchstabe: SQL ohne Kommentarzeilen}."""
+    """Abfrage-Datei in ihre sieben Abfragen A-G zerlegen: {Buchstabe: SQL ohne Kommentarzeilen}."""
     s = K.ABFRAGEN_PFAD.read_text(encoding='utf-8')
     out = {}
-    for blk in re.split(r'\n\n(?=-- [A-F]\. )', s):
-        m = re.match(r'-- ([A-F])\. ', blk)
+    for blk in re.split(r'\n\n(?=-- [A-G]\. )', s):
+        m = re.match(r'-- ([A-G])\. ', blk)
         if m:
             out[m.group(1)] = '\n'.join(l for l in blk.splitlines() if not l.startswith('--')).strip()
     return out
@@ -114,7 +114,7 @@ def main():
         ok('Nachbau: 24 Expeditionen, alle freigegeben (inkl. 7-spielplatz, 7-preisentwicklung, 7-pflasterplatz), 105 Expedition-Teile, alle 26 Themen mit freigegebener Einheit und Karten')
         # --- 2. Abfragen im Nachbau
         bl = blocke()
-        assert sorted(bl) == list('ABCDEF')
+        assert sorted(bl) == list('ABCDEFG')
         for n, q in bl.items():
             assert q.lower().startswith(('select', 'with')) and q.count(';') == 1 and not re.search(r'\b(insert|update|delete|drop|alter|create|truncate|grant|lock|set)\b', q, re.I), n
             pg.q(q)

@@ -27,7 +27,7 @@ Alle in `inhalte/expeditionen/`, Klasse `{"gym_by": 6}` bzw. `{"gym_by": 7}`, je
 
 Die Voraussetzungen sind genau die des Konzepts (4.1 und 4.2). Jede Expedition ist eine zusammenhängende Geschichte; spätere Teile nennen die Werte früherer Teile im Text selbst (kein Folgefehler-Domino). Die letzten Teile (e) sind Deutung oder Entscheidung als Auswahl mit drei bis vier Antworten; die falschen Antworten sind typische Fehler und im Lösungsweg erklärt („Falsch: …“).
 
-## Antarktis-Stationen (Vorschlag; das Konzept nennt keine Stationen für diese 13)
+## Antarktis-Stationen, ursprünglicher Vorschlag (ERSETZT, siehe nächster Abschnitt; nur zur Nachvollziehbarkeit)
 
 Gewählt: Stationen, die in `inhalte/reise/aufbau-vorschlag.json` noch nicht vorkommen. Koordinaten in Dezimalgrad (Süd/West negativ). **Nicht** in `aufbau-vorschlag.json` oder `lernen.js` eingetragen (das ist Sache des Pakets/Werkstatt).
 
@@ -48,6 +48,48 @@ Gewählt: Stationen, die in `inhalte/reise/aufbau-vorschlag.json` noch nicht vor
 | 7-treffpunkt | Belgrano-II-Station | Argentinien | −77,874389 | −34,620806 | Wikipedia „Research stations in Antarctica“ |
 
 Gelesen aus Suchergebnis-Auszügen (Wikipedia und Spiegelseiten), **nicht** gegen die COMNAP-Tabelle „Antarctic Facilities“ geprüft, die für die 21 vorhandenen Stationen benutzt wurde. Fünf Stationen liegen auf King George Island (Great Wall, Bellingshausen, King Sejong, Carlini, Ferraz) und würden auf der Karte dicht zusammenstehen; bei Bedarf einzelne gegen weiter verstreute Stationen tauschen (Entscheidung der Karten-Gestaltung).
+
+## Antarktis-Stationen geprüft (gültig; im Generator `tools/expedition_kl67_paket.py`, Liste `STATIONEN`)
+
+Geprüft per Websuche am 15.12.2026 (Name, Betreiberland, Breite, Länge, Bestehen, südlich 60° S). Neun der 13 Vorschlagsstationen wurden ersetzt: Die fünf von King George Island lagen alle innerhalb 1° von Arctowski (schon vorhanden), Marambio bei Esperanza, Vernadsky bei Palmer, Novolazarevskaya bei Maitri und Jang Bogo bei Mario Zucchelli. Aboa, SANAE IV, Belgrano II und Gabriel de Castilla blieben (Gabriel de Castilla mit korrigierter Länge: Vorschlag −60,560667 war rund 0,115° daneben; Aboa und Belgrano II mit feineren Werten). Dezimalgrad mit 5 Stellen, Süd/West negativ.
+
+| Expedition | Station (Name in der Datenbank) | Betreiber | Breite | Länge | Quelle | gegenüber Vorschlag |
+|---|---|---|---|---|---|---|
+| 6-pizzaabend | Orcadas-Station | Argentinien | −60,73796 | −44,73789 | Wikipedia „Orcadas Base“; coolantarctica.com (60°44,33′S 44°44,28′W) | geändert (war Marambio) |
+| 6-preisschilder | Mirny-Station | Russland | −66,55312 | 93,00972 | Wikipedia „Mirny Station“; coolantarctica.com (66°33,12′S 93°00,88′E) | geändert (war Great Wall) |
+| 6-rezept | Matienzo-Station | Argentinien | −64,97566 | −60,07150 | Wikipedia „Base Matienzo“ (Koordinaten nur auf Spiegelseiten gesehen); argentina.gob.ar nennt nur 64°58′S | geändert (war Bellingshausen) |
+| 6-teppichboden | Taishan-Station | China | −73,86389 | 76,97417 | Wikipedia „Taishan Station (Antarctica)“; Frontiers in Earth Science, doi 10.3389/feart.2020.00250 (73°51′50″S 76°58′28″E) | geändert (war Vernadsky) |
+| 6-regentonne | Aboa-Station | Finnland | −73,04228 | −13,40735 | Wikipedia „Aboa (research station)“ (73°02′32″S 13°24′26″W); COMNAP-Katalog Finnland 2017 (73°03′S 13°25′W) | Station gleich, Werte verfeinert |
+| 6-groessenordnungen | SANAE IV | Südafrika | −71,67361 | −2,82861 | Wikipedia „SANAE IV“ (71°40′25″S 2°49′43″W); coolantarctica.com (71°40,42′S 2°49,73′W) | nein |
+| 6-sparbuch | Molodjoschnaja-Station | Russland | −67,66590 | 45,84114 | Wikipedia „Molodyozhnaya Station (Antarctica)“; isgi.unistra.fr (−67,67 / 45,85). Saisonbetrieb seit 2006, heutiger Betrieb nicht bestätigt | geändert (war King Sejong) |
+| 6-klassenumfrage | Tor-Station | Norwegen | −71,88948 | 5,15955 | Wikipedia „Tor (research station)“; npolar.no/en/tor/ (Bestehen); coolantarctica.com (71°53′S 5°09′E) | geändert (war Jang Bogo) |
+| 7-seerosenteich | Svea-Station | Schweden | −74,58333 | −11,21667 | Wikipedia „Svea Research Station“; polar.se (Broschüre des Polarforschungssekretariats, 74°35′S 11°13′W) | geändert (war Novolazarevskaya) |
+| 7-fliesenornament | Fossil-Bluff-Station | Vereinigtes Königreich | −71,33333 | −68,28333 | Wikipedia „Fossil Bluff“; coolantarctica.com (71°19,76′S 68°16,02′W). Saisonale Flugbetankungs-/Vorposten-Station, keine reine Forschungsstation | geändert (war Carlini) |
+| 7-taxi_leihrad | Gabriel-de-Castilla-Station | Spanien | −62,97695 | −60,67531 | Wikipedia „Gabriel de Castilla Base“ (62°58′37″S 60°40′31″W); ejercito.defensa.gob.es (62°58′S 60°40′W) | Station gleich, Länge korrigiert |
+| 7-sportfest | Sky-Blu-Station | Vereinigtes Königreich | −74,85634 | −71,58682 | Wikipedia „Sky Blu (Antarctica)“; coolantarctica.com (74°51,38′S 71°34,16′W). Flugplatz/Vorposten des British Antarctic Survey, keine Forschungsstation | geändert (war Ferraz) |
+| 7-treffpunkt | Belgrano-II-Station | Argentinien | −77,87370 | −34,62759 | Wikipedia „Belgrano II Base“ (77°52′25″S 34°37′39″W); coolantarctica.com (77°52,48′S 34°37,62′W) | Station gleich, Werte leicht anders |
+
+Nachbarn: Der Generator bricht ab, wenn zwei Stationen in Breite UND Länge weniger als 1° auseinanderliegen (neu gegen neu und neu gegen die 24 vorhandenen; Paare unter den vorhandenen, etwa McMurdo und Scott Base, sind ausgenommen). Ergebnis: keine Nähe unter 1°. Orcadas liegt mit −60,74° nur knapp südlich von 60° S. In Königin-Maud-Land stehen Aboa, SANAE IV, Tor und Svea dicht beieinander, aber alle weiter als 1° voneinander und von Troll, Neumayer, Kohnen und Maitri.
+
+Grenzen der Prüfung: Nur Aboa konnte gegen ein COMNAP-Dokument gehalten werden (Katalog 2017, nur Minutenauflösung). Die Tabelle „Antarctic Facilities“ von COMNAP war nicht erreichbar. Die übrigen Werte stehen so in der Wikipedia-Infobox und stimmen mit einer zweiten Quelle auf Minuten überein. Offen bleiben Molodjoschnaja (heutiger Betrieb) und die Einstufung von Fossil Bluff und Sky Blu als Vorposten. Reserve, falls eine davon nicht gewollt ist: Druzhnaya 4, Primavera, Melchior, WAIS-Divide-Lager (nicht geprüft).
+
+### Einspielen der Stationen und Freigabe (Pakete)
+
+Reihenfolge: 13 Entwürfe (eingespielt) → Stationen-Paket → neue App ausliefern → Freigabe. Rücknahme in umgekehrter Reihenfolge. Die Pakete entstehen erst, wenn die Bindung aus der echten Datenbank vorliegt:
+
+1. Abfragen F und G aus `tools/tests/aus/expedition_kl67_bindung_abfragen.sql` (nur SELECT) auf der echten Datenbank laufen lassen, nachdem die 13 Entwürfe drin sind.
+2. Die eine Zelle der Spalte `bindung_stationen` (Abfrage G) unverändert als `tools/expedition_kl67_bindung_stationen.json` speichern. Ohne diese Datei bricht `python3 -I -B tools/expedition_kl67_paket.py --stationen` mit einer klaren Meldung ab.
+3. Der Aufruf schreibt acht Dateien in `tools/tests/aus/`: `expedition_kl67_stationen_{probe,einspielen,ruecknahme_probe,ruecknahme}.sql` und `expedition_kl67_freigabe_{probe,einspielen,ruecknahme_probe,ruecknahme}.sql`. Jedes Paket ist ein `do`-Block unter 19000 Byte (im Nachbau 12,3 bis 14,2 KB), keine Teilung nötig. Aufrufform: `begin; set local statement_timeout='120s'; do $p$ begin execute $t$ … $t$; end $p$; commit;`. Jedes Paket bricht ab, wenn `pg_current_xact_id_if_assigned()` beim Start nicht NULL ist.
+4. Stationen-Paket legt genau 13 Stationen und 13 Zuordnungen an, sonst nichts; zweites Einspielen ändert nichts. Freigabe ändert nur die Spalte `status` der 13 Köpfe (entwurf → freigegeben), schreibt keine Angebote. Die Staffel bleibt unverändert: die neuen Expeditionen erscheinen als „wartend“ und werden von den bestehenden Auslösern nach den Lerntagen angeboten (Abstand 15 Lerntage), nicht sofort. Rücknahme der Freigabe bricht ab, sobald ein echtes Kind ein Angebot oder eine Antwort hat; Rücknahme der Stationen verlangt vorher die Rücknahme der Freigabe.
+
+### Nötige App-Änderung für 13 weitere Stationen (Vorschlag, nichts davon gemacht)
+
+- `inhalte/reise/aufbau-vorschlag.json`: 13 Einträge am Ende von `expeditionen[]` in der Reihenfolge der obigen Tabelle (Station Nr. 25 bis 37, Klasse 6 zuerst). Gleiches in `inhalte/reise/aufbau_daten.py` und `aufbau-vorschlag.md`, soweit dort geführt.
+- `python3 -I -B tools/ex_stationen.py` erzeugt den Block zwischen `// <EX-STATIONEN>` und `// </EX-STATIONEN>` in `lernen.js` neu (Zeilen 702 bis 730, danach 37 statt 24 Einträge).
+- `lernen.js` Zeile 734: `LERN_EX_ALTBESTAND` von 21 auf **24** erhöhen, Kommentar Zeilen 732/733 („Stationen 1–21 kennt jeder Server …“) anpassen. Grund: `lernExStationenFuer` (Zeile 735/736) zeigt Stationen mit `nr <= LERN_EX_ALTBESTAND`, freigegebene, bald kommende, oder alle, wenn der Server `stationen_gesamt >= LERN_EX_STATIONEN.length` meldet. Mit 37 Einträgen im Code und 24 in der Datenbank würden die Stationen 22 bis 24 (freigegeben) sonst ausgeblendet, bis alle 37 freigegeben sind.
+- Tests in `tests/lernen.test.cjs`: Stellen mit „von 21/24“ prüfen und anpassen (ungefähr Zeilen 1740, 1768, 4709, 4845, 4849–4877, 4885–4896, 5256, 5548–5570, 9272–9320, 14073–14118; der K7a-Nachweis liest `LERN_EX_STATIONEN` und erwartet 24 und `gesamt: 24`). Neue Fälle: Datenbank mit 24 gegenüber 37 Stationen, „bald“-Plätze der Stationen 25 bis 37, Nr. 22 bis 24 sichtbar bei 24 freigegebenen.
+- Versions-/Cache-Zähler von `lernen.js` hebt die Koordination.
+- Die App muss vor der Freigabe ausgeliefert sein, weil jedes Kind danach „von 37“ sieht.
 
 ## Voraussetzungen gegen die echte Datenbank (nur SELECT, Projekt sdgzwxiqcijxfpcjpydw, 14.12.2026)
 
@@ -92,5 +134,5 @@ Geändert im Erzeuger `inhalte/generatoren/expeditionen_kl67.py` (JSON neu gesch
 - Fachliche Gegenprüfung (Zweitmodell/Lehrkraft) steht aus; bei den 21 früheren hatten rund 20 % Textauflagen. Die Auflagen oben sind eingearbeitet, eine erneute Gegenprüfung steht aus. Besonders anschauen: Quartil-Verfahren in 7-sportfest (Median wird bei ungerader Anzahl nicht mitgezählt, nach der Schulbuch-Regel), Deutungs-Antworten in 6-sparbuch (e) und 7-taxi_leihrad (e). Die Verrat-Prüfung der Antwortlängen (`--verrat`) gilt für Themen-Dateien und wurde auf Expeditionen nicht angewendet.
 - Keine Grafiken: Figuren (6-teppichboden, 7-fliesenornament, 7-treffpunkt) sind im Text beschrieben. Falls gewünscht, später `figur` ergänzen. 7-sportfest d braucht kein Diagramm (Häufigkeitstabelle im Text).
 - 7-fliesenornament b beantwortet „1 Symmetrieachse“; Schülerinnen und Schüler können auch 0 oder 2 antworten, der Lösungsweg erklärt es.
-- Stationen eintragen (`aufbau-vorschlag.json`, `tools/ex_stationen.py`, `lernen.js`, Test-Zählung „von 21/24“) und Einspielpakete: erst nach Entscheidung über den Datenbankstand; nichts davon wurde gemacht.
+- Stationen in der App eintragen (Vorschlag oben) und Einspielpakete erzeugen (Bindungsdatei aus Abfrage G nötig): nichts davon in der App gemacht, keine Datenbankzugriffe.
 - Stellen im Schuljahr (Konzept 4.1/4.2) unverändert übernommen, nicht neu gerechnet.

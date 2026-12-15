@@ -6,11 +6,15 @@
 --   3. Mit der Datei: python3 -I -B tools/expedition_kl67_paket.py --pakete   (schreibt die 52 Pakete nach tools/tests/aus/expedition_kl67_*.sql).
 --   4. Die Werte in B ändern sich, sobald irgendeine Expedition oder ein Expedition-Teil verändert wird (auch von anderen Paketen). Dann B erneut ausführen und neu erzeugen;
 --      ein veraltetes Paket bricht von selbst mit "übrige Expeditionen: Paket erwartet ..." ab, ohne etwas zu schreiben.
---   5. Abfrage F ist nur Vorbereitung für das spätere Stationen- und Freigabe-Paket und wird jetzt nicht gebraucht.
--- Stand des Messwerts vom Projektleiter am 15.12.: 24 Expeditionen, alle 24 freigegeben (darunter 7-spielplatz, 7-preisentwicklung, 7-pflasterplatz), 24 Stationen.
+--   5. STATIONEN UND FREIGABE (erst NACH dem Einspielen der 13 Entwürfe): Abfrage F ausführen (Ergebnis dem Helfer / Prüfer geben), dann Abfrage G. G liefert GENAU EINE Zeile mit EINER Spalte
+--      "bindung_stationen" (JSON). Den Inhalt dieser einen Zelle unverändert als Datei tools/expedition_kl67_bindung_stationen.json speichern (UTF-8) oder dem Helfer als Text geben.
+--      Mit der Datei: python3 -I -B tools/expedition_kl67_paket.py --stationen   (schreibt die 8 Pakete expedition_kl67_stationen_* und expedition_kl67_freigabe_*).
+-- Stand des Messwerts vom Projektleiter am 15.12.: 24 Expeditionen, alle 24 freigegeben (darunter 7-spielplatz, 7-preisentwicklung, 7-pflasterplatz), 24 Stationen;
+-- danach 13 Entwürfe eingespielt: 37 Expeditionen (24 freigegeben, 13 entwurf, je 5 Teile), 170 Expedition-Teile, 24 Stationen, 24 Zuordnungen, 1 Angebot.
 
 -- A. Zustand je Status und Zahl der Expedition-Teile, Stationen, Zuordnungen und Angebote. Erwartet (nach Messung 15.12.): 24 Expeditionen, 24 freigegeben, 0 entwurf; Stationen 24; Zuordnungen 24;
 --    Teile mit pool 'expedition': 105 (= 21 mal Bestand 90 + 3 mal 5); sind die Zahlen anders, bitte melden, bevor B ausgewertet wird.
+--    Nach dem Einspielen der 13 Entwürfe (Stand 15.12.): 37 Expeditionen, 24 freigegeben, 0 geprueft, 13 entwurf, 170 Expedition-Teile, 24 Stationen, 24 Zuordnungen, 1 Angebot.
 select (select count(*) from schule.expedition) as expeditionen,
        (select count(*) from schule.expedition where status = 'freigegeben') as freigegeben,
        (select count(*) from schule.expedition where status = 'geprueft') as geprueft,
@@ -96,7 +100,7 @@ select p.thema, p.lernziel, p.expeditionen, th.id as thema_id, th.teil_stamm, ei
   left join lateral (select e.id, e.status from schule.einheit e where e.thema_id = th.id and e.status <> 'ersetzt' order by (e.status in ('freigegeben', 'geprueft')) desc, e.version desc limit 1) ei on true
  order by p.thema, p.lernziel;
 
--- D. Sind die 13 Schlüssel schon vergeben? Erwartet: 0 Zeilen (sonst melden; das Paket bricht in dem Fall ab, wenn die Zeile nicht genau der Datei entspricht).
+-- D. Sind die 13 Schlüssel schon vergeben? Erwartet VOR dem Einspielen: 0 Zeilen (sonst melden; das Paket bricht in dem Fall ab, wenn die Zeile nicht genau der Datei entspricht). Erwartet NACH dem Einspielen: 13 Zeilen, status entwurf, teile 5.
 select id, schluessel, status, version, (select count(*) from schule.aufgabe a where a.expedition_id = x.id) as teile
   from schule.expedition x where x.schluessel = any(array['6-pizzaabend', '6-preisschilder', '6-rezept', '6-teppichboden', '6-regentonne', '6-groessenordnungen', '6-sparbuch', '6-klassenumfrage', '7-seerosenteich', '7-fliesenornament', '7-taxi_leihrad', '7-sportfest', '7-treffpunkt']) order by schluessel;
 
@@ -107,9 +111,27 @@ select c.relname as tabelle, t.tgname as trigger, t.tgenabled as aktiv, pg_get_t
  where not t.tgisinternal and c.relnamespace = 'schule'::regnamespace and c.relname in ('expedition', 'aufgabe', 'expedition_angebot', 'reise_station', 'reise_station_expedition')
  order by 1, 2;
 
--- F. NUR VORBEREITUNG für das spätere Stationen- und Freigabe-Paket (jetzt nicht nötig): Zeilenzahl und md5 aller Stationen und Zuordnungen, md5 der Zustandsfunktion
---    (beide Pakete binden sie), und ob einer der 13 vorgeschlagenen Stationsnamen schon vergeben ist (erwartet: 0).
+-- F. Vorprüfung für das Stationen- und Freigabe-Paket: Zeilenzahl und md5 aller Stationen und Zuordnungen, md5 der Zustandsfunktion, ob einer der 13 Stationsnamen schon vergeben ist
+--    (erwartet: 0) und ob eine vorhandene Station näher als 1 Grad in Breite UND Länge an einer der 13 neuen liegt (erwartet: 0; sonst melden, die Karte wäre dort unleserlich).
 select (select jsonb_build_array(count(*), md5(coalesce(string_agg(md5(t::text), ',' order by t.id), ''))) from schule.reise_station t) as stationen,
        (select jsonb_build_array(count(*), md5(coalesce(string_agg(md5(t::text), ',' order by t.expedition_id), ''))) from schule.reise_station_expedition t) as zuordnungen,
        md5(pg_get_functiondef(to_regprocedure('schule.expedition_zustand(bigint, schule.expedition)'))) as zustand_md5,
-       (select count(*) from schule.reise_station where name = any(array['Marambio-Station', 'Great-Wall-Station', 'Bellingshausen-Station', 'Wernadskyj-Station (Vernadsky)', 'Aboa-Station', 'SANAE IV', 'King-Sejong-Station', 'Jang-Bogo-Station', 'Nowolasarewskaja-Station (Novolazarevskaya)', 'Carlini-Station (früher Jubany)', 'Gabriel-de-Castilla-Station', 'Comandante-Ferraz-Station', 'Belgrano-II-Station'])) as namen_schon_vergeben;
+       (select count(*) from schule.reise_station where name = any(array['Orcadas-Station', 'Mirny-Station', 'Matienzo-Station', 'Taishan-Station', 'Aboa-Station', 'SANAE IV', 'Molodjoschnaja-Station (Molodyozhnaya)', 'Tor-Station', 'Svea-Station', 'Fossil-Bluff-Station', 'Gabriel-de-Castilla-Station', 'Sky-Blu-Station', 'Belgrano-II-Station'])) as namen_schon_vergeben,
+       (select count(*) from schule.reise_station s, (values (-60.73796::numeric, -44.73789::numeric), (-66.55312::numeric, 93.00972::numeric), (-64.97566::numeric, -60.07150::numeric), (-73.86389::numeric, 76.97417::numeric), (-73.04228::numeric, -13.40735::numeric), (-71.67361::numeric, -2.82861::numeric), (-67.66590::numeric, 45.84114::numeric), (-71.88948::numeric, 5.15955::numeric), (-74.58333::numeric, -11.21667::numeric), (-71.33333::numeric, -68.28333::numeric), (-62.97695::numeric, -60.67531::numeric), (-74.85634::numeric, -71.58682::numeric), (-77.87370::numeric, -34.62759::numeric)) v(b, l) where abs(s.breite - v.b) < 1 and abs(s.laenge - v.l) < 1) as nahe_bestehende;
+
+-- G. DIE BINDUNG FÜR STATIONEN UND FREIGABE (Ergebnis als tools/expedition_kl67_bindung_stationen.json speichern). Nur ausführen, wenn die 13 Entwürfe eingespielt sind. Eine Zeile, eine Spalte "bindung_stationen":
+--    wie B (fremd_expedition, fremd_aufgabe, bezug), dazu fremd_station = [Anzahl, md5] der Stationszeilen außer den 13 Namen, fremd_station_expedition = [Anzahl, md5] der Zuordnungen außer denen der 13
+--    Expeditionen, und funktion = md5(pg_get_functiondef) von expedition_sichtbar, expedition_voraussetzungen_ok und expedition_zustand (die Freigabe bindet auch die Zustandsfunktion mit der Staffelung).
+--    Ist bei einem Thema oder einer Funktion null gemeldet, fehlt sie in der Datenbank: dann nichts speichern, melden. Nur lesend.
+select jsonb_build_object(
+ 'fremd_expedition', (select jsonb_build_array(count(*), md5(coalesce(string_agg(md5(x::text), ',' order by x.id), ''))) from schule.expedition x where x.schluessel <> all(array['6-pizzaabend', '6-preisschilder', '6-rezept', '6-teppichboden', '6-regentonne', '6-groessenordnungen', '6-sparbuch', '6-klassenumfrage', '7-seerosenteich', '7-fliesenornament', '7-taxi_leihrad', '7-sportfest', '7-treffpunkt'])),
+ 'fremd_aufgabe', (select jsonb_build_array(count(*), md5(coalesce(string_agg(md5(a::text), ',' order by a.id), ''))) from schule.aufgabe a where a.pool = 'expedition'
+                    and not exists (select 1 from schule.expedition x where x.id = a.expedition_id and x.schluessel = any(array['6-pizzaabend', '6-preisschilder', '6-rezept', '6-teppichboden', '6-regentonne', '6-groessenordnungen', '6-sparbuch', '6-klassenumfrage', '7-seerosenteich', '7-fliesenornament', '7-taxi_leihrad', '7-sportfest', '7-treffpunkt']))),
+ 'fremd_station', (select jsonb_build_array(count(*), md5(coalesce(string_agg(md5(t::text), ',' order by t.id), ''))) from schule.reise_station t where t.name <> all(array['Orcadas-Station', 'Mirny-Station', 'Matienzo-Station', 'Taishan-Station', 'Aboa-Station', 'SANAE IV', 'Molodjoschnaja-Station (Molodyozhnaya)', 'Tor-Station', 'Svea-Station', 'Fossil-Bluff-Station', 'Gabriel-de-Castilla-Station', 'Sky-Blu-Station', 'Belgrano-II-Station'])),
+ 'fremd_station_expedition', (select jsonb_build_array(count(*), md5(coalesce(string_agg(md5(t::text), ',' order by t.expedition_id), ''))) from schule.reise_station_expedition t
+                    where not exists (select 1 from schule.expedition x where x.id = t.expedition_id and x.schluessel = any(array['6-pizzaabend', '6-preisschilder', '6-rezept', '6-teppichboden', '6-regentonne', '6-groessenordnungen', '6-sparbuch', '6-klassenumfrage', '7-seerosenteich', '7-fliesenornament', '7-taxi_leihrad', '7-sportfest', '7-treffpunkt']))),
+ 'bezug', (select jsonb_object_agg(b.sch, jsonb_build_array(th.id, ei.id)) from unnest(array['abbildungen.kongruenz', 'abbildungen.kongruenz_teil2', 'bruch.brueche', 'bruch.dezimal', 'bruch.prozent', 'bruch.rechnen', 'daten.boxplot', 'daten.darstellen', 'daten.kennwerte', 'finanzen.zinsen', 'geometrie.grundbegriffe', 'geometrie.konstruktion', 'geometrie.kreis', 'gleichungen.linear', 'groessen.einheiten', 'groessen.proportional', 'messen.flaechen', 'messen.flaechen_vielecke', 'messen.volumen', 'terme.aufstellen', 'terme.potenzgesetze', 'terme.potenzgesetze_natuerlich', 'terme.umformen', 'zahlen.potenzen_basis', 'zahlen.potenzen_zehner', 'zahlen.teilbarkeit']) b(sch)
+             left join schule.thema th on th.schluessel = b.sch
+             left join lateral (select e.id, e.status from schule.einheit e where e.thema_id = th.id and e.status <> 'ersetzt' order by (e.status in ('freigegeben', 'geprueft')) desc, e.version desc limit 1) ei on true),
+ 'funktion', (select jsonb_object_agg(g, md5(pg_get_functiondef(to_regprocedure(g)))) from unnest(array['schule.expedition_sichtbar(bigint, schule.expedition)', 'schule.expedition_voraussetzungen_ok(bigint, schule.expedition)', 'schule.expedition_zustand(bigint, schule.expedition)']) g)
+) as bindung_stationen;

@@ -34,13 +34,13 @@ Punkt 7 bestätigt. Erfahrungen laufend nutzen, nach fünf größeren Paketen au
 
 ## Schwerpunkt 14.12.2026
 
-Etappen und eigenständiges Vokabeltraining haben Vorrang. Abenteuer und Story sind zurückgestellt. Keine Freischaltung von Etappen an eine Geschichte binden. Wortfamilien, sinnvolle Grundwortbezüge und deutsche bzw. englische Merkhilfen als Vorschlag ausarbeiten. Bestehende Wichtigkeitsstufen sowie Buchzuordnung erhalten. Die konkrete Begrenzung des Vorauslernens bleibt offen.
+Etappen und eigenständiges Vokabeltraining haben Vorrang. Abenteuer und Story sind zurückgestellt. Keine Freischaltung von Etappen an eine Geschichte binden. Wortfamilien, sinnvolle Grundwortbezüge und deutsche bzw. englische Merkhilfen als Vorschlag ausarbeiten. Bestehende Wichtigkeitsstufen sowie Buchzuordnung erhalten. Für das Vorauslernen gilt Variante C vom 15.12.2026.
 
 ## Eltern- und Lehrerzugang · 15.12.2026
 
 Verbindliche Vorgabe für die Latein-App. Eltern und Lehrkräfte sollen für jedes Kind den aktuellen Lernstand und die Entwicklung über die Zeit sehen können. Dazu gehören Fortschritt, Lernzeit, Stärken, Schwierigkeiten, Fehler und Prüfungsergebnisse sowie die Entwicklung einzelner Grammatikregeln und Vokabeln.
 
-Lernregeln zentral mit gemeinsamen Standardwerten verwalten. Im Eltern- und Lehrerzugang müssen sie sich allgemein und abweichend je Kind einstellen lassen. Das betrifft beispielsweise Aufgabenmenge, Bestehensgrenzen, neue Wörter je Runde, Wiederholungsabstände und -anteile, Nachschulung, Lernstatus und Freigaben. Konkrete Zahlen sind noch offen. Die Entscheidung dokumentiert die Anforderungen. Sie gibt keine Speicherung personenbezogener Daten frei.
+Lernregeln zentral mit gemeinsamen Standardwerten verwalten. Im Eltern- und Lehrerzugang müssen sie sich allgemein und abweichend je Kind einstellen lassen. Das betrifft beispielsweise Aufgabenmenge, Bestehensgrenzen, Grenze für offene Problemwörter, Wiederholungsabstände und -anteile, Nachschulung, Lernstatus und Freigaben. Konkrete Zahlen sind noch offen. Die Entscheidung dokumentiert die Anforderungen. Sie gibt keine Speicherung personenbezogener Daten frei.
 
 ## Projektleitung bei jedem Chatwechsel
 
@@ -65,3 +65,11 @@ Beide Prüfberichte nennen Fassung, konkrete Aufgaben, Testwege, Befunde und ein
 Beide Prüfer kontrollieren für jede Aufgabe, wo das Kind die nötigen Wörter, Regeln und deutschen Fachbegriffe gelernt hat. Was noch unbekannt ist, vorher verständlich einführen oder als Hilfe mitgeben, sofern es kein Prüfziel ist. Ein freiwilliges Entdeckungsrätsel darf zum Vermuten einladen. Es zählt nicht als Nachweis. Etappe 0 endet nach der Schriftrolle. Die Grundform und sedēre gehören in den Unterricht von Etappe 1.
 
 Comics dürfen den Einstieg gestalten. Auf weiteren Unterrichtskarten nur einsetzen, wenn sie etwas erklären, eine Beobachtung ermöglichen oder als Merkhilfe dienen. Bei Aufgaben darf das Bild die Lösung nicht verraten. Gegebenenfalls erst bei der Auflösung zeigen. Beide Prüfer achten darauf. Die Gestaltung der Sammelkarten bleibt davon unberührt.
+
+## Vokabellernen und Etappentest · Variante C · 15.12.2026
+
+- Die Etappe bestimmt Reihenfolge und Anzahl der Lernwörter. Keine festen Dreiergruppen. Eine kleine Anzeige mit Fortschrittsbalken zeigt etwa „Etappe 7 · Vokabel 8 von 12“. Das Kind kann bis zum Etappenende durchlernen oder jederzeit pausieren und an derselben Stelle fortsetzen.
+- Nach dem letzten Lernwort startet automatisch ein kurzer Test. Jedes neue Lernwort kommt mindestens einmal vor. Bereits gelernte Wörter nach Fälligkeit, bisherigen Schwierigkeiten und Wichtigkeit beimischen, sofern vorhanden. Neue und ältere Wörter getrennt bewerten. Fehler bei älteren Wörtern beeinflussen das Bestehen für die neuen Wörter nicht.
+- Unter der Zielquote Fehler erklären und gezielt mit veränderten Fragen nachprüfen. Für die Quote zählt je neuem Wort der aktuelle selbstständige Versuch. Frühere Fehler bleiben im Lernverlauf sichtbar. Bei Erreichen des Ziels oder einer festen Obergrenze für Zusatzfragen oder Nachprüfungen endet der Test. Kein automatischer Neustart. Erfolge erhalten, freundlich zusammenfassen und offene Wörter bei der nächsten Übung bevorzugen.
+- **Variante C ist beschlossen.** Das Kind darf trotz offener Wörter weiterlernen. Erst wenn die Gesamtzahl unterschiedlicher ungelöster Problemwörter über der eingestellten Grenze liegt, pausiert die Einführung neuer Vokabeln. Wiederholen und Üben bleiben möglich. Sobald die Anzahl wieder innerhalb der Grenze liegt, geht es mit neuen Wörtern weiter.
+- **Einstellbare Vorschläge für die Erprobung** sind 80 % Zielquote, höchstens zwei Nachprüfungen, 15 offene Problemwörter und ungefähr 70 % neue, 20 % ältere fällige und 10 % frühere Problemwörter. Die Mischung ist ein Richtwert. Alle Lernparameter einschließlich Gewichtung und Zusatzfragenlimit zentral und je Kind im Eltern- und Lehrerzugang einstellbar halten. Genaue Werte, Auswahlrhythmus und Kriterien für Aufnahme und Entlassung eines Problemworts bleiben offen.

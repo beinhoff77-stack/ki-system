@@ -80,3 +80,31 @@ Comics dürfen den Einstieg gestalten. Auf weiteren Unterrichtskarten nur einset
 ## Neue Lernwörter im Unterricht · 15.12.2026 · Werkstatt 1932
 
 Verbindlich für alle Etappen einschließlich 1–3. Neue Lernwörter passend zur jeweiligen Erklärung oder Übung einstreuen. Kein gesammelter Vokabelblock am Anfang. Das erste passende Wort darf schon im Einstieg vorkommen. Bedeutung und Kontext vor der ersten Aufgabe klären, auch wenn das Wort nur als Auswahlmöglichkeit vorkommt. Dann anwenden und später selbstständig abrufen. Die Reihenfolge folgt dem Lernziel, ohne feste Gruppengröße. Für jedes Wort im Unterrichtsplan und in der spielbaren Reihenfolge prüfen, wo Einführung, erste Anwendung und späterer Abruf liegen.
+
+## Vier Übungsgruppen für Vokabeln · 15.12.2026 · Wunsch 183
+
+Verbindlich beschlossen. Die drei Wichtigkeitsstufen bleiben erhalten. Für die anfängliche Übungsintensität kombinieren wir Wichtigkeit und Erlernbarkeit. Wörter ohne Merkhilfe (D) und falsche Freunde (E) rücken jeweils eine Gruppe höher als A, B und C derselben Wichtigkeit.
+
+| Übungsgruppe | Hoch (S1) | Mittel (S2) | Niedrig (S3) | Wörter |
+|---|---|---|---|---:|
+| 1 – Sehr intensiv | D/E | – | – | 163 |
+| 2 – Intensiv | A/B/C | D/E | – | 450 |
+| 3 – Normal | – | A/B/C | D/E | 471 |
+| 4 – Reduziert | – | – | A/B/C | 188 |
+
+A bedeutet ab Klasse 6 selbsterklärend, B ab Klasse 8 selbsterklärend und C mit Merkhilfe. Für alle 26 falschen Freunde zusätzlich gezielt die Verwechslung üben. Sie bleiben in ihrer jeweiligen Gruppe.
+
+Geprüft an 1.272 eindeutigen Grundwörtern aus Band 1–3. [Wichtigkeit](plan/wichtigkeit_woerter_v2.json) (stufe_v2) und [Erlernbarkeit](plan/analyse_bruecken_v2.json) (klasse_neu) über lemma_id verbinden. Jede ID kommt in beiden Listen genau einmal vor. Die Einzelbewertungen bleiben vorläufig. Die Gruppierung ist beschlossen. Abfragehäufigkeiten, Abstände und Aufstiegshürden sind gesondert festzulegen.
+
+### Score und Kartenfaktor · Vorschlag für die vier Gruppen
+
+Kartenpunkte = Grundwert der Übungsgruppe × Faktor des aktuellen Kartenlevels. Für die Sammlung zählt pro Wort der aktuelle Wert einmal. Ein Aufstieg von Bronze auf Silber erhöht den Wert einer Karte der Gruppe 1 von 400 auf 600 Punkte.
+
+| Gruppe | Grundwert | Unentdeckt ×0 | Entdeckt ×1 | Bronze ×2 | Silber ×3 | Gold ×4 | Diamant ×5 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 – Sehr intensiv | 200 | 0 | 200 | 400 | 600 | 800 | 1.000 |
+| 2 – Intensiv | 100 | 0 | 100 | 200 | 300 | 400 | 500 |
+| 3 – Normal | 60 | 0 | 60 | 120 | 180 | 240 | 300 |
+| 4 – Reduziert | 20 | 0 | 20 | 40 | 60 | 80 | 100 |
+
+Die Faktoren stammen aus dem früheren Kartenentwurf. Die vier Grundwerte sind ein Vorschlag zur Vereinfachung der früheren neun Kombinationen. Der Punktestand allein bestimmt weder die nächste Abfrage noch den Aufstieg.

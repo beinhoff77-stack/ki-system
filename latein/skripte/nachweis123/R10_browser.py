@@ -23,6 +23,10 @@ with sync_playwright() as engine:
    const word=state.queue.find(q=>q.phase==='wortla').key
    const submit=(q,fail)=>{
      if(fail&&q.key===key)click(q.optionen.find(x=>!valid(x,q)))
+     else if(fail&&q.key===word){
+       $('answer').value='?';click('Prüfen')
+       click(state.choice.find(v=>!valid(v,q)))
+     }
      else if(fail)click('Weiß ich noch nicht')
      else if(q.typ==='tippen'){$('answer').value=q.ok[0];click('Prüfen')}
      else if(q.typ==='wahl')click(q.ok[0])

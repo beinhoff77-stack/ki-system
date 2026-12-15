@@ -366,14 +366,14 @@ const DATA=[
     "ziel": "Stamm",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Welcher Teil trägt die Bedeutung „sich freuen“? Tippe ihn ohne Strich.",
+    "frage": "Schreibe den Stamm ohne Trennstrich.",
     "beispiel": "gaudēre",
     "optionen": [],
     "ok": [
      "gaudē"
     ],
     "hilfe": "Trenne die Endung ab, die hier die Grundform zeigt.",
-    "warum": "gaudē- trägt die Bedeutung. Die Endung lautet -re.",
+    "warum": "gaudē- trägt die Bedeutung. Die Endung lautet -re. Das ē gehört noch zum Stamm.",
     "alternativen": [
      "re",
      "ē"
@@ -1551,7 +1551,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-r10-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-r10b-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 const valid=(s,item)=>!!norm(s)&&item.ok.some(x=>norm(x)===norm(s))
@@ -1658,7 +1658,10 @@ function render(){
  btn('Weiter',next);return
  }
  const heading={ueben:'Ausprobieren',pruefen:'Selbst lösen',wortde:'Auf Deutsch',wortla:'Auf Latein'}[step.phase]
- page(state.choice||state.pending?.[2]?'Mit Auswahl':step.retry?'Noch einmal ohne Hilfe':heading,'<h2>'+el(step.frage)+'</h2>'+(step.beispiel?'<div class="example">'+el(step.beispiel)+'</div>':'')+'<div id="act"></div><div id="result" aria-live="polite"></div>')
+ page(state.choice||state.pending?.[2]?'Mit Auswahl':step.retry?'Noch einmal selbst versuchen':heading,'<h2>'+el(step.frage)+'</h2>'+(step.beispiel?'<div class="example">'+el(step.beispiel)+'</div>':'')+'<div id="act"></div><div id="result" aria-live="polite"></div>')
+ if(state.focused && step.retry && state.practice?.[step.key]?.left>1 && !state.pending){
+   $('result').textContent='Löse diese Aufgabe noch zweimal ohne Hilfe, in zwei getrennten Runden.'
+ }
  if(state.pending){feedback(...state.pending);return}
  const area=$('act'),options=(step.optionen||[]).slice()
  for(let i=options.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]]}
@@ -1680,7 +1683,7 @@ function render(){
    feedback(...state.pending)
  }
  if(state.choice){
-   area.innerHTML='<p class="hint">Ich kann deine Eingabe nicht sicher prüfen. Welche Antwort passt? Die Auswahl zählt als Hilfe.</p>'
+   area.innerHTML='<p class="hint">Ich kann deine Eingabe nicht sicher prüfen. Welche Antwort passt? Die Auswahl ist eine Hilfe. Sie zählt nicht als selbstständige Lösung.</p>'
    state.choice.forEach(v=>btn(v,()=>send(v),'wide',area))
    btn('Auswahl überspringen',()=>send('',true),'reset',area)
    return
@@ -1719,9 +1722,13 @@ function feedback(s,skip,assisted=false){
    state.recordedAt=state.at
    const prior=practice[id]||{misses:0,left:0}
    const free=correct&&!assisted
-   // A second miss earns a second, separate retrieval. Never repeat inside a short round.
-   practice[id]=free ? {...prior,left:Math.max(0,prior.left-1)} :
-     {...prior,misses:prior.misses+1,left:prior.misses?2:1}
+   // Nur eine tatsächlich falsche Antwort erhöht den Übungsbedarf. Hilfe und Auslassen halten offen.
+   const wrong=!correct&&!skip
+   // Die direkte Wortnachprobe nach gezeigter Lösung ist keine eigene Runde.
+   const separateRound=!step.retry||state.focused
+   practice[id]=free ? {...prior,left:separateRound?Math.max(0,prior.left-1):prior.left} :
+     wrong ? {...prior,misses:prior.misses+1,left:prior.misses?2:Math.max(1,prior.left)} :
+     {...prior,left:Math.max(1,prior.left)}
  }
  const answer=step.la?step.la+' · '+(step.phase==='wortla'?step.beispiel:solution):solution
  const detail=step.la ? step.warum : [step.hilfe,step.warum].filter(Boolean).join(' ')
@@ -1742,6 +1749,15 @@ function feedback(s,skip,assisted=false){
  const old=state.results[step.key]
  const ok=correct&&!assisted
  state.results[step.key]={vertiefung:!!step.vertiefung,pendingCheck:assisted,assisted:aid,ok,first:old?old.first:ok,word:!!step.la,title:step.la||step.ziel}
+ }
+ if(step.retry && tracked && practice[id]?.left>0){
+   const left=practice[id].left
+   const hint=document.createElement('p')
+   hint.className='quiet'
+   hint.textContent=left>1
+     ? 'Löse diese Aufgabe noch zweimal ohne Hilfe, in zwei getrennten Runden.'
+     : 'Löse diese Aufgabe in einer weiteren Runde noch einmal ohne Hilfe.'
+   target.append(hint)
  }
  btn('Weiter',next,'next',target)
 }
@@ -1777,7 +1793,7 @@ function remaining(st){
  const rest=st.correction?.rest
  if(!rest?.length)return ''
  const names=rest.map(q=>q.la?q.la+' · '+(q.phase==='wortde'?'Deutsch':'Latein'):q.ziel)
- return '<div class="hint">Noch offen ohne Nachprobe · '+el(names.join(', '))+'</div>'
+ return '<div class="hint">Noch offen ohne Nachprobe in diesem Durchgang · '+el(names.join(', '))+'</div>'
 }
 function evaluate(){
  if(!state.added){
@@ -1873,7 +1889,7 @@ function finish(){
    const used=Object.values(st.aids||{})
    const count=value=>used.filter(v=>v===value).length
    return used.length?'<p>Mit Auswahlhilfe, auch beim Üben · '+count('right')+' richtig · '+
-     count('wrong')+' falsch · '+count('skip')+' übersprungen<br><span class="quiet">Das zählt extra. Die Eingabe davor konnte ich nicht sicher prüfen.</span></p>':''
+     count('wrong')+' falsch · '+count('skip')+' übersprungen<br><span class="quiet">Das zählt extra. Die Eingabe davor konnte ich nicht sicher prüfen. Mit Hilfe gelöst zählt nicht als selbstständig gelöst.</span></p>':''
  }
  const pending=practiceList(state)
  const open = evidence.open.join(', ');
@@ -1884,7 +1900,7 @@ function finish(){
    state.focused ? (pending.length?'Übungsrunde beendet':'Alle offenen Aufgaben gelöst') : state.replayed ? 'Wiederholung abgeschlossen' : completedStatus(original, DATA[current]),
    (state.replayed ? '<p>Diese Runde zählt als Übung. Dein erstes Ergebnis bleibt erhalten.</p>' : '') +
    (pending.length?'<p>Zum Üben übrig · <strong>'+pending.length+'</strong>. Du kannst auch später weitermachen.</p>':
-     open?'<p>Du hast alle Aufgaben nachgeholt. Ob sie schon sitzen, zeigt sich beim nächsten Mal.</p>':'')+
+     open?'<p>Du hast die offenen Aufgaben geübt. Ob sie schon sitzen, zeigt sich beim nächsten Mal.</p>':'')+
    (open?'<details><summary>Dein erster Durchgang</summary>':'')+
    '<p>' + reason + '</p>' +
    report(regular.filter(x => x.word), 'Wortabrufe') +
@@ -1914,4 +1930,3 @@ function finish(){
 }
 nav()
 </script></body></html>
-

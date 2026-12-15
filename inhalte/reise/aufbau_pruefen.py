@@ -114,7 +114,7 @@ def landesteil_hauptort(region):
 # ---------- bauen ----------
 out = {"stand": "2026-11-22", "art": "Vorschlag – nicht umgesetzt (Reise-Aufbau 2)", "kontinente": [], "reserve": [], "expeditionen": [],
        "quellen": {"staedte": "GeoNames über geonamescache (CC BY 4.0)", "mitte": "Natural Earth 1:50 m (gemeinfrei)",
-                   "stationen": "COMNAP Antarctic Facilities 2024 (frei für Bildung/nicht kommerziell)"}}
+                   "stationen": "Stationen 1 bis 21: COMNAP Antarctic Facilities 2024 (frei für Bildung/nicht kommerziell); Stationen 22 bis 37: Wikipedia und Betreiberangaben (Einzelquellen im Plan der Expeditions-Pakete)"}}
 teile_gesehen = collections.defaultdict(list)
 for k in KONTINENTE:
     fl = []
@@ -306,7 +306,7 @@ for k in out["reserve"]:
         hs = r["hauptort_landesteil"]["stadt"] + " (Landesteil)" if r.get("hauptort_landesteil") else r["hauptstadt"]["name"]
         md.append(f"| {k['reise'].split(' (')[0]} | {r['land']} ({r['iso']}) · {hs} | {len(r['staedte'])}: " + " → ".join(s["stadt"] for s in r["staedte"]) + " |")
 md += ["", "Reserve-Städte, die durch die Teilung frei wurden: " + "; ".join(f"{l}: " + ", ".join(s["stadt"] for s in st) for l, st in out["reserve_staedte_je_land"].items()) + ".", ""]
-md += ["### Antarktis → Expeditionen (je Expedition eine Forschungsstation, Koordinaten COMNAP 2024)", "", "| Expedition | Station | Betreiber | Breite | Länge |", "|---|---|---|---|---|"]
+md += ["### Antarktis → Expeditionen (je Expedition eine Station oder ein Stützpunkt; Koordinaten der Stationen 1 bis 21 aus COMNAP 2024, der Stationen 22 bis 37 aus Wikipedia und Betreiberangaben; Fossil Bluff und Sky Blu sind Logistikstützpunkte des British Antarctic Survey, Matienzo nur auf Minuten genau)", "", "| Expedition | Station | Betreiber | Breite | Länge |", "|---|---|---|---|---|"]
 for e in out["expeditionen"]:
     md.append(f"| {e['expedition']} | {e['station']} | {e['betreiber']} | {e['breite']:.4f} | {e['laenge']:.4f} |")
 mdp = HIER / "aufbau-vorschlag.md"

@@ -11074,12 +11074,103 @@
    "betreiber": "Japan",
    "breite": -77.316944,
    "laenge": 39.703333
+  },
+  {
+   "expedition": "6-pizzaabend",
+   "station": "Orcadas-Station",
+   "betreiber": "Argentinien",
+   "breite": -60.73796,
+   "laenge": -44.73789
+  },
+  {
+   "expedition": "6-preisschilder",
+   "station": "Mirny-Station",
+   "betreiber": "Russland",
+   "breite": -66.55312,
+   "laenge": 93.00972
+  },
+  {
+   "expedition": "6-rezept",
+   "station": "Matienzo-Station",
+   "betreiber": "Argentinien",
+   "breite": -64.96667,
+   "laenge": -60.06667
+  },
+  {
+   "expedition": "6-teppichboden",
+   "station": "Taishan-Station",
+   "betreiber": "China",
+   "breite": -73.86389,
+   "laenge": 76.97417
+  },
+  {
+   "expedition": "6-regentonne",
+   "station": "Aboa-Station",
+   "betreiber": "Finnland",
+   "breite": -73.04228,
+   "laenge": -13.40735
+  },
+  {
+   "expedition": "6-groessenordnungen",
+   "station": "SANAE IV",
+   "betreiber": "Südafrika",
+   "breite": -71.67361,
+   "laenge": -2.82861
+  },
+  {
+   "expedition": "6-sparbuch",
+   "station": "Molodjoschnaja-Station",
+   "betreiber": "Russland",
+   "breite": -67.6659,
+   "laenge": 45.84114
+  },
+  {
+   "expedition": "6-klassenumfrage",
+   "station": "Tor-Station",
+   "betreiber": "Norwegen",
+   "breite": -71.88948,
+   "laenge": 5.15955
+  },
+  {
+   "expedition": "7-seerosenteich",
+   "station": "Svea-Station",
+   "betreiber": "Schweden",
+   "breite": -74.58333,
+   "laenge": -11.21667
+  },
+  {
+   "expedition": "7-fliesenornament",
+   "station": "Logistikstützpunkt Fossil Bluff",
+   "betreiber": "Vereinigtes Königreich",
+   "breite": -71.33333,
+   "laenge": -68.28333
+  },
+  {
+   "expedition": "7-taxi_leihrad",
+   "station": "Gabriel-de-Castilla-Station",
+   "betreiber": "Spanien",
+   "breite": -62.97695,
+   "laenge": -60.67531
+  },
+  {
+   "expedition": "7-sportfest",
+   "station": "Logistikstützpunkt Sky Blu",
+   "betreiber": "Vereinigtes Königreich",
+   "breite": -74.85634,
+   "laenge": -71.58682
+  },
+  {
+   "expedition": "7-treffpunkt",
+   "station": "Belgrano-II-Station",
+   "betreiber": "Argentinien",
+   "breite": -77.8737,
+   "laenge": -34.62759
   }
  ],
  "quellen": {
   "staedte": "GeoNames über geonamescache (CC BY 4.0)",
   "mitte": "Natural Earth 1:50 m (gemeinfrei)",
-  "stationen": "COMNAP Antarctic Facilities 2024 (frei für Bildung/nicht kommerziell)"
+  "stationen": "Stationen 1 bis 21: COMNAP Antarctic Facilities 2024 (frei für Bildung/nicht kommerziell); Stationen 22 bis 37: Wikipedia und Betreiberangaben (Einzelquellen im Plan der Expeditions-Pakete)"
  },
  "reserve_staedte_je_land": {
   "Kuba": [
@@ -11299,7 +11390,7 @@
    "Australien (nach Bundesstaaten) und Ozeanien": 4,
    "Pazifik": 3
   },
-  "expeditionen": 24,
+  "expeditionen": 37,
   "geonames_nicht_gefunden": [],
   "hauptstadt_name_nicht_in_geonames": [
    "US: „Washington, D.C.“ nicht unter den GeoNames-Namen von Washington",

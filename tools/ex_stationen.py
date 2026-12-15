@@ -23,6 +23,7 @@ def lade(pfad):
 def kurzname(name):
     """Name der Station ohne „-Station“ und Klammer, als ganze Wörter (Sammlung: nie abgeschnitten)."""
     n = re.sub(r'\s*\(.*?\)', '', name)
+    n = n.replace('Logistikstützpunkt ', '')   # BAS-Logistikstützpunkte (Fossil Bluff, Sky Blu): Art steht im vollen Namen, die Kachel zeigt den Ort
     n = n.replace('-Südpolstation', '').replace('-Station', '').replace(' Station', '')
     if n.startswith('Amundsen-Scott'):
         return n

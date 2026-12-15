@@ -1,0 +1,132 @@
+{
+ "schluessel": "6-klassenumfrage",
+ "klasse": {
+  "gym_by": 6
+ },
+ "titel": "Klassenumfrage",
+ "autor": "Claude (Auftrag Expeditionen Klasse 6 und 7)",
+ "einleitung": "Für den Sporttag befragt die Klassensprecherin alle 20 Kinder nach ihrer Lieblingssportart. Es gibt vier Antworten: Fußball (8 Kinder), Schwimmen (5), Tanzen (4) und Tischtennis (3). Du wertest die Umfrage aus.",
+ "voraussetzungen": [
+  {
+   "thema_schluessel": "daten.darstellen",
+   "lernziel": "relative_haeufigkeit"
+  },
+  {
+   "thema_schluessel": "daten.darstellen",
+   "lernziel": "kreisdiagramm"
+  },
+  {
+   "thema_schluessel": "daten.kennwerte",
+   "lernziel": "mittelwert"
+  },
+  {
+   "thema_schluessel": "bruch.prozent",
+   "lernziel": "prozentsatz"
+  }
+ ],
+ "teile": [
+  {
+   "k": "a",
+   "y": "zahl",
+   "f": {
+    "text": "Von 20 befragten Kindern wählen 8 Fußball. Wie groß ist die relative Häufigkeit von Fußball als Dezimalzahl?"
+   },
+   "o": {
+    "wert": 0.4
+   },
+   "c": "8 / 20",
+   "w": "Gegeben: 8 von 20 Kindern. Gesucht: relative Häufigkeit. Ansatz: absolute Häufigkeit durch Gesamtzahl. Rechnung: 8 : 20 = 0,4. Antwort: Die relative Häufigkeit ist 0,4.",
+   "h": "Relative Häufigkeit = Anzahl der Treffer geteilt durch die Gesamtzahl.",
+   "bezug": {
+    "thema_schluessel": "daten.darstellen",
+    "lernziel": "relative_haeufigkeit"
+   }
+  },
+  {
+   "k": "b",
+   "y": "luecken",
+   "f": {
+    "text": "Die Umfrage (Fußball 8, Schwimmen 5, Tanzen 4, Tischtennis 3 Kinder, zusammen 20) soll in einem Kreisdiagramm dargestellt werden. Wie groß sind die Winkel der vier Kreisausschnitte?",
+    "schablone": "Fußball □°, Schwimmen □°, Tanzen □°, Tischtennis □°",
+    "hinweis": "Trage die vier Winkel in dieser Reihenfolge ein"
+   },
+   "o": {
+    "werte": [
+     144,
+     90,
+     72,
+     54
+    ]
+   },
+   "c": [
+    "360 / 20 * 8",
+    "360 / 20 * 5",
+    "360 / 20 * 4",
+    "360 / 20 * 3"
+   ],
+   "w": "Der ganze Kreis hat 360° für 20 Kinder, ein Kind entspricht 360° : 20 = 18°. Fußball: 8 · 18° = 144°; Schwimmen: 5 · 18° = 90°; Tanzen: 4 · 18° = 72°; Tischtennis: 3 · 18° = 54°. Probe: 144 + 90 + 72 + 54 = 360.",
+   "h": "Berechne zuerst, welcher Winkel zu einem einzigen Kind gehört.",
+   "bezug": {
+    "thema_schluessel": "daten.darstellen",
+    "lernziel": "kreisdiagramm"
+   }
+  },
+  {
+   "k": "c",
+   "y": "zahl",
+   "f": {
+    "text": "Die 8 Fußballkinder sagen, wie viele Stunden sie pro Woche Sport machen: 3, 4, 4, 5, 2, 6, 4 und 4 Stunden. Wie groß ist der Mittelwert?"
+   },
+   "o": {
+    "wert": 4,
+    "einheit": "Stunden"
+   },
+   "c": "(3 + 4 + 4 + 5 + 2 + 6 + 4 + 4) / 8",
+   "w": "Gegeben: 3, 4, 4, 5, 2, 6, 4, 4 Stunden (8 Werte). Gesucht: Mittelwert. Ansatz: Summe aller Werte geteilt durch die Anzahl. Rechnung: 3 + 4 + 4 + 5 + 2 + 6 + 4 + 4 = 32; 32 : 8 = 4. Antwort: Der Mittelwert beträgt 4 Stunden.",
+   "h": "Zähle alle Werte zusammen und teile durch die Anzahl der Werte.",
+   "bezug": {
+    "thema_schluessel": "daten.kennwerte",
+    "lernziel": "mittelwert"
+   }
+  },
+  {
+   "k": "d",
+   "y": "zahl",
+   "f": {
+    "text": "Schwimmen wählen 5 Kinder und Tischtennis 3 Kinder, zusammen also 8 von 20 Kindern. Wie viel Prozent der Klasse sind das?"
+   },
+   "o": {
+    "wert": 40,
+    "einheit": "%"
+   },
+   "c": "8 / 20 * 100",
+   "w": "Gegeben: 8 von 20 Kindern. Gesucht: Prozentsatz. Ansatz: Anteil als Bruch, dann mal 100. Rechnung: 8 : 20 = 0,4; 0,4 · 100 = 40. Antwort: Das sind 40 %.",
+   "h": "Wie viel Prozent sind 8 von 20? Erweitere den Bruch auf den Nenner 100.",
+   "bezug": {
+    "thema_schluessel": "bruch.prozent",
+    "lernziel": "prozentsatz"
+   }
+  },
+  {
+   "k": "e",
+   "y": "auswahl",
+   "f": {
+    "text": "Fußball (8 Kinder, Winkel 144°) und Tanzen (4 Kinder, Winkel 72°) zusammen: Welche Aussage über die 20 Kinder stimmt?"
+   },
+   "a": [
+    "Zusammen 12 von 20 Kindern, das sind 60 %, und im Kreisdiagramm 216°",
+    "Zusammen 12 Kinder, das sind 12 %",
+    "Zusammen 60 %, und im Kreisdiagramm 60°"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Gegeben: Fußball 8, Tanzen 4, insgesamt 20 Kinder. Gesucht: Anteil und Winkel. Ansatz: Kinder addieren, dann Prozentsatz und Winkel bestimmen. Rechnung: 8 + 4 = 12; 12 : 20 = 0,6 = 60 %; 144° + 72° = 216° (oder 0,6 · 360° = 216°). Antwort: 12 von 20, 60 %, 216°. Falsch: „12 %“ nimmt die Kinderzahl als Prozentzahl, obwohl 20 und nicht 100 Kinder befragt wurden; „60°“ übernimmt die Prozentzahl als Gradzahl (60 % sind 216°).",
+   "h": "Rechne aus, welcher Anteil von 20 Kindern 12 Kinder sind. Der volle Kreis hat 360°.",
+   "bezug": {
+    "thema_schluessel": "bruch.prozent",
+    "lernziel": "prozentsatz"
+   }
+  }
+ ]
+}

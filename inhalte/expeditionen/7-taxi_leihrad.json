@@ -1,0 +1,136 @@
+{
+ "schluessel": "7-taxi_leihrad",
+ "klasse": {
+  "gym_by": 7
+ },
+ "titel": "Taxi oder Leihrad",
+ "autor": "Claude (Auftrag Expeditionen Klasse 6 und 7)",
+ "einleitung": "Zum Ausflugsziel gibt es zwei Möglichkeiten: ein Taxi mit 4 € Grundgebühr und 1,50 € für jeden Kilometer oder ein Leihrad mit 10 € Grundgebühr und 0,50 € für jeden Kilometer. Du stellst Terme und Gleichungen auf und findest heraus, wann welches Angebot günstiger ist.",
+ "voraussetzungen": [
+  {
+   "thema_schluessel": "terme.aufstellen",
+   "lernziel": "uebersetzen"
+  },
+  {
+   "thema_schluessel": "terme.umformen",
+   "lernziel": "ausmultiplizieren"
+  },
+  {
+   "thema_schluessel": "gleichungen.linear",
+   "lernziel": "beide_seiten"
+  },
+  {
+   "thema_schluessel": "gleichungen.linear",
+   "lernziel": "sach"
+  }
+ ],
+ "teile": [
+  {
+   "k": "a",
+   "y": "luecken",
+   "f": {
+    "text": "Das Taxi kostet 4 € Grundgebühr und 1,50 € je Kilometer. Gib die Kosten T in Euro für x Kilometer als Term an.",
+    "schablone": "T = □ + □ · x",
+    "hinweis": "Trage zuerst die Grundgebühr, dann den Preis je Kilometer ein"
+   },
+   "o": {
+    "werte": [
+     4,
+     1.5
+    ]
+   },
+   "c": [
+    "4",
+    "1.5"
+   ],
+   "w": "Die Grundgebühr wird einmal bezahlt (4), der Kilometerpreis für jeden der x Kilometer (1,5 · x). Antwort: T = 4 + 1,5 · x. Probe für x = 2: 4 + 1,5 · 2 = 7 €.",
+   "h": "Was bezahlst du einmal, und was bezahlst du für jeden Kilometer?",
+   "bezug": {
+    "thema_schluessel": "terme.aufstellen",
+    "lernziel": "uebersetzen"
+   }
+  },
+  {
+   "k": "b",
+   "y": "luecken",
+   "f": {
+    "text": "Die Klasse fährt mit 3 Taxis dieselbe Strecke. Jedes Taxi kostet 4 + 1,5x Euro (Teil a). Schreibe die Gesamtkosten 3 · (4 + 1,5x) ohne Klammer.",
+    "schablone": "Gesamtkosten = □ + □x",
+    "hinweis": "Trage zuerst die Zahl ohne x, dann die Zahl vor x ein"
+   },
+   "o": {
+    "werte": [
+     12,
+     4.5
+    ]
+   },
+   "c": [
+    "3 * 4",
+    "3 * 1.5"
+   ],
+   "w": "Verteilungsgesetz: 3 · (4 + 1,5x) = 3 · 4 + 3 · 1,5x = 12 + 4,5x. Probe mit x = 2: 3 · 7 = 21 und 12 + 4,5 · 2 = 12 + 9 = 21.",
+   "h": "Multipliziere die 3 mit jedem Summanden in der Klammer.",
+   "bezug": {
+    "thema_schluessel": "terme.umformen",
+    "lernziel": "ausmultiplizieren"
+   }
+  },
+  {
+   "k": "c",
+   "y": "zahl",
+   "f": {
+    "text": "Taxi: 4 + 1,5x Euro, Leihrad: 10 + 0,5x Euro (x = Kilometer). Bei wie vielen Kilometern kosten beide gleich viel?"
+   },
+   "o": {
+    "wert": 6,
+    "einheit": "km"
+   },
+   "c": "(10 - 4) / (1.5 - 0.5)",
+   "w": "Gegeben: T = 4 + 1,5x, R = 10 + 0,5x. Gesucht: x mit T = R. Ansatz: Gleichung 4 + 1,5x = 10 + 0,5x. Rechnung: −0,5x auf beiden Seiten: 4 + x = 10; −4: x = 6. Probe: Taxi 4 + 1,5 · 6 = 13; Rad 10 + 0,5 · 6 = 13. Antwort: Bei 6 Kilometern.",
+   "h": "Sammle die x auf einer Seite und die Zahlen auf der anderen. Rechne auf beiden Seiten dasselbe.",
+   "bezug": {
+    "thema_schluessel": "gleichungen.linear",
+    "lernziel": "beide_seiten"
+   }
+  },
+  {
+   "k": "d",
+   "y": "zahl",
+   "f": {
+    "text": "Du hast 25 € für das Taxi (Kosten 4 + 1,5x Euro). Wie viele Kilometer kannst du höchstens fahren?"
+   },
+   "o": {
+    "wert": 14,
+    "einheit": "km"
+   },
+   "c": "(25 - 4) / 1.5",
+   "w": "Gegeben: Kosten 4 + 1,5x, Budget 25 €. Gesucht: x. Ansatz: Gleichung 4 + 1,5x = 25. Rechnung: 1,5x = 21; x = 21 : 1,5 = 14. Probe: 4 + 1,5 · 14 = 4 + 21 = 25. Antwort: Du kannst 14 Kilometer fahren.",
+   "h": "Stelle die Gleichung 4 + 1,5x = 25 auf und löse sie in zwei Schritten.",
+   "bezug": {
+    "thema_schluessel": "gleichungen.linear",
+    "lernziel": "sach"
+   }
+  },
+  {
+   "k": "e",
+   "y": "auswahl",
+   "f": {
+    "text": "Beide Angebote kosten bei 6 km gleich viel (Teil c). Für welche Strecken ist das Leihrad (10 + 0,5x) günstiger als das Taxi (4 + 1,5x)?"
+   },
+   "a": [
+    "Für Strecken unter 6 km, weil das Leihrad den kleineren Preis je Kilometer hat",
+    "Für Strecken über 6 km: Ab dort kostet jeder weitere Kilometer beim Taxi 1 € mehr als beim Leihrad",
+    "Für jede Strecke, weil 0,50 € je Kilometer weniger ist als 1,50 € je Kilometer"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Gegeben: Gleichstand bei 6 km, Taxi 4 + 1,5x, Rad 10 + 0,5x. Gesucht: Bereich, in dem das Rad günstiger ist. Ansatz: Gleichstand bei 6 km nutzen und fragen, wie sich der Abstand der Preise pro Kilometer ändert. Rechnung: Bei 6 km sind beide gleich teuer. Jeder weitere Kilometer kostet beim Taxi 1 € mehr (1,50 € − 0,50 €). Deshalb ist das Rad genau für Strecken über 6 km günstiger. Antwort: Über 6 km. Falsch: „unter 6 km“ vertauscht die Bereiche, denn vor dem Gleichstand ist die höhere Grundgebühr des Rads (6 € mehr) noch nicht ausgeglichen; „für jede Strecke“ vergisst diese höhere Grundgebühr von 10 €.",
+   "h": "Bei welcher Strecke sind beide gleich teuer, und was ändert sich danach mit jedem weiteren Kilometer?",
+   "bezug": {
+    "thema_schluessel": "gleichungen.linear",
+    "lernziel": "beide_seiten"
+   }
+  }
+ ]
+}

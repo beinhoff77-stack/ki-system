@@ -4678,12 +4678,12 @@ test('LW-3b: Info-Seite – „Lehrplan von:“ statt „Einordnen“', async (t
 // Nachgestellter Server wie EX-S (lernen-api 0.9.3): expeditionen[] mit angeboten_am/ausgeblendet/sterne_*, expeditionen_stand, schule_expedition_spaeter, schule_reise_karte.
 // Erfundene Daten: Kind A (Klasse 5), Expedition 7 = „Die Wetterstation“ (5-wetterstation, Station 9 Neumayer-Station III).
 const EX_HEUTE = '2026-11-23';
-function exServer({ sieben = false, gesamt = 21, zustand = 'angeboten', frei = true, erledigt = [], angebotenAm = EX_HEUTE + 'T08:00:00Z', ausgeblendet = false, geschafftFertig = null, nachLandung = false, staffel = null } = {}) {
+function exServer({ sieben = false, neu = null, gesamt = 21, zustand = 'angeboten', frei = true, erledigt = [], angebotenAm = EX_HEUTE + 'T08:00:00Z', ausgeblendet = false, geschafftFertig = null, nachLandung = false, staffel = null } = {}) {
   const st = { frei: frei && !nachLandung, ausgeblendet, erledigt: [...erledigt], spaeter: 0, karte: 0, geschafft: null };
   const x = () => {
     const fertig = st.erledigt.length === 3;
     const z = fertig ? 'geschafft' : st.erledigt.length ? 'begonnen' : zustand;
-    return { id: sieben ? 25 : 7, schluessel: sieben ? '7-spielplatz' : '5-wetterstation', titel: sieben ? 'Spielplatz-Umbau' : 'Die Wetterstation', klasse: { gym_by: sieben ? 7 : 5 }, einleitung: 'Auf deiner Reise besuchst du eine Wetterstation.', zustand: z,
+    return { id: neu ? neu.id : sieben ? 25 : 7, schluessel: neu ? neu.schluessel : sieben ? '7-spielplatz' : '5-wetterstation', titel: neu ? neu.titel : sieben ? 'Spielplatz-Umbau' : 'Die Wetterstation', klasse: { gym_by: neu ? neu.klasse : sieben ? 7 : 5 }, einleitung: 'Auf deiner Reise besuchst du eine Wetterstation.', zustand: z,
       teile_gesamt: 3, teile_erledigt: st.erledigt.length,
       teile: [601, 602, 603].map((id) => ({ ...zeig(AUFG[id]), k: AUFG[id].k, erledigt: st.erledigt.includes(id), richtig_erst: st.erledigt.includes(id) && (st.richtig?.[id] ?? false),
         ...(st.erledigt.includes(id) ? { loesung: AUFG[id].loesung, loesungsweg: 'So wird gerechnet.' } : {}) })),
@@ -4901,6 +4901,168 @@ test('EX-App: Stationen 22 bis 24 (Klasse 7) – Datenbank OHNE die drei: alles 
     assert.deepEqual(abgeschnitten, []);
     await page.screenshot({ path: path.join(root, `test-results/ex-s22-sammlung-360-${gestaltung}.png`), fullPage: true });
   }
+});
+
+// Stationen 25 bis 37 (Klasse 6 und 7, 13 neue): Zustand A = Datenbank meldet 24 (die 13 sind noch nicht eingespielt/Entwurf), Zustand B = Datenbank meldet 37.
+// Stationsdaten kommen aus dem erzeugten Block in lernen.js (so braucht ein Stationstausch nur die Quelldatei und den Erzeugerlauf, keinen Testumbau).
+function exStationenAusApp() {
+  const q = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'); const a = q.indexOf('// <EX-STATIONEN>'), e = q.indexOf('// </EX-STATIONEN>');
+  return q.slice(a, e).split('\n').filter((z) => z.startsWith('  {')).map((z) => JSON.parse(z.trim().replace(/,$/, '')));
+}
+const exKartenZeilen = (st) => st.map((s) => ({ name: s.station, betreiber: s.betreiber, breite: s.breite, laenge: s.laenge, expeditionen: [s.schluessel] }));
+test('EX-App: Stationen 25 bis 37 (Klasse 6/7) – Zustand A (Datenbank meldet 24): nichts davon sichtbar, „von 24“; Zustand B (meldet 37): alle da, „von 37“ (Ansicht 1, Sammlung, Reisepass, Nadeln; 360/400)', async (t) => {
+  const alle = exStationenAusApp(); assert.equal(alle.length, 37); const neue = alle.filter((s) => s.nr > 24); assert.equal(neue.length, 13);
+  const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); const verraet = new RegExp([...neue.flatMap((s) => [s.station.replace(/\s*\(.*\)/, ''), s.kurz, s.titel]).map(esc), 'Station (2[5-9]|3\\d)\\b'].join('|'));
+  // Zustand A: Datenbank kennt 24; die Kartenzeilen der 13 sind ggf. schon da (Entwurf), ihre Expeditionen nicht sichtbar
+  for (const [w, h] of [[360, 780], [400, 780]]) {
+    const ex = exServer({ gesamt: 24 }); const srv = rkServer({ basis: ex.anpassen }); srv.daten.antarktis.stationen = exKartenZeilen(alle);
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen }); await page.setViewportSize({ width: w, height: h });
+    await page.addInitScript(() => localStorage.setItem('lern.exfrei.1.7', '1'));
+    await page.goto(origin + '/#/reisepass/1'); await page.locator('.lr-stats-box summary').click();
+    await page.getByRole('link', { name: '⛯ Expeditionen: 0 von 24 Stationen ›' }).click(); await page.waitForURL(/#\/stationen\/1$/); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+    assert.equal(await page.locator('.lr-ex-platz').count(), 24);
+    assert.deepEqual(await page.locator('.lr-ex-gruppe-kopf').allInnerTexts(), ['KLASSE 5 · 10 STATIONEN', 'KLASSE 7 · 3 STATIONEN', 'KLASSE 8 · 11 STATIONEN']);
+    assert.match(await page.locator('.lr-ex-samml-kopf').innerText(), /0 von 24 Stationen/);
+    assert.doesNotMatch(await page.locator('main').innerText(), verraet);
+    await page.goto(origin + '/#/reise/1'); await page.locator('.rk .rk-pin').first().waitFor();
+    await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).dispatchEvent('click');
+    await page.waitForFunction(() => document.querySelectorAll('.rk-station').length > 0, null, { timeout: 8000 });
+    assert.equal(await page.locator('.rk-station').count(), 24, 'Nadeln A: 24, keine der 13 neuen');
+    const titel = (await page.locator('.rk-station').evaluateAll((l) => l.map((n) => n.parentNode.querySelector('title')?.textContent || ''))).join('|'); assert.doesNotMatch(titel, verraet);
+    assert.doesNotMatch(await page.locator('.rk').innerText(), new RegExp('von 37|undefined|NaN|' + verraet.source));
+  }
+  // Zustand B: Datenbank meldet 37; Kind hat Station 25 (Pizzaabend) freigeschaltet
+  const p25 = alle.find((s) => s.nr === 25);
+  for (const [w, h] of [[360, 780], [400, 780]]) for (const gestaltung of ['tag', 'nacht']) {
+    const ex = exServer({ neu: { id: 40, schluessel: p25.schluessel, titel: p25.titel, klasse: p25.klasse }, gesamt: 37 }); const srv = rkServer({ basis: ex.anpassen }); srv.daten.antarktis.stationen = exKartenZeilen(alle);
+    const { page } = await setup(t, { gestaltung, anpassen: srv.anpassen }); await page.setViewportSize({ width: w, height: h });
+        await page.addInitScript(() => localStorage.setItem('lern.exfrei.1.40', '1'));
+    await page.goto(origin + '/#/stationen/1'); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+    assert.equal(await page.locator('.lr-ex-platz').count(), 37);
+    assert.deepEqual(await page.locator('.lr-ex-gruppe-kopf').allInnerTexts(), ['KLASSE 5 · 10 STATIONEN', 'KLASSE 6 · 8 STATIONEN', 'KLASSE 7 · 8 STATIONEN', 'KLASSE 8 · 11 STATIONEN']);
+    assert.match(await page.locator('.lr-ex-samml-kopf').innerText(), /0 von 37 Stationen/);
+    for (const s of neue) assert.equal(await page.getByRole('button', { name: new RegExp('Station ' + s.nr + ',') }).count(), 1, 'Station ' + s.nr);
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.lr-ex-name')].filter((n) => n.scrollWidth > n.clientWidth + 1).map((n) => n.textContent)), [], 'Kurznamen nicht abgeschnitten');
+    await page.screenshot({ path: path.join(root, `test-results/ex-s37-sammlung-${w}-${gestaltung}.png`), fullPage: true });
+    await page.getByRole('button', { name: /Station 30,/ }).click(); const b = page.locator('.lr-ex-blatt-info'); await b.waitFor(); assert.match(await b.innerText(), /STATION 30 VON 37 · GESPERRT/); await page.keyboard.press('Escape');
+    await page.goto(origin + '/#/reise/1'); await page.locator('.rk .rk-pin').first().waitFor();
+    await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).dispatchEvent('click');
+    await page.waitForFunction(() => document.querySelectorAll('.rk-station').length > 0, null, { timeout: 8000 });
+    assert.equal(await page.locator('.rk-station').count(), 37, 'Nadeln B: 37'); assert.doesNotMatch(await page.locator('.rk').innerText(), /undefined|NaN/);
+    // Lesbarkeit: ganze Ebene zeigen, Abstände der 37 Nadeln auf dem Bildschirm messen, Antarktis-Streifen ausschneiden
+    await page.setViewportSize({ width: w, height: 1100 }); await page.getByRole('button', { name: 'Ganze Ebene zeigen' }).click(); await page.waitForTimeout(500);
+    const m = await page.evaluate(() => { const c = [...document.querySelectorAll('.rk-station')].map((n) => { const r = n.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, d: r.width, n: n.parentNode.querySelector('title')?.textContent.split(' – ')[0] }; });
+      let min = 1e9, engeSumme = 0; const enge = []; for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) { const a = Math.hypot(c[i].x - c[j].x, c[i].y - c[j].y); min = Math.min(min, a); if (a < c[i].d) { engeSumme++; enge.push(a.toFixed(1) + ' ' + c[i].n + '/' + c[j].n); } }
+      const ys = c.map((q) => q.y); return { n: c.length, d: c[0]?.d, min: +min.toFixed(1), ueberdeckt: engeSumme, enge, yMin: Math.min(...ys), yMax: Math.max(...ys), hoehe: innerHeight }; });
+    console.log(`MESSUNG Nadeln ${w} ${gestaltung}: ${JSON.stringify(m)}`);
+    // Antarktis-Streifen: Karte hochziehen, bis die Nadeln im Bild sind; Abstände der vier Stationen im Königin-Maud-Land (Aboa, SANAE IV, Tor, Svea) auf dem Bildschirm
+    await page.evaluate(({ x, y }) => { const e = document.querySelector('.rk-rahmen'); const f = (typ, py) => e.dispatchEvent(new PointerEvent(typ, { pointerId: 1, pointerType: 'touch', clientX: x, clientY: py, bubbles: true, isPrimary: true })); f('pointerdown', y); for (let i = 1; i <= 12; i++) f('pointermove', y - i * 45); f('pointerup', y - 540); }, { x: w / 2, y: 900 }); await page.waitForTimeout(400);
+    const kml = await page.evaluate(() => { const o = {}; for (const n of document.querySelectorAll('.rk-station')) { const nm = n.parentNode.querySelector('title')?.textContent.split(' – ')[0]; const r = n.getBoundingClientRect(); o[nm] = [Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)]; }
+      const ks = ['Aboa-Station', 'SANAE IV', 'Tor-Station', 'Svea-Station', 'Neumayer-Station III', 'Maitri-Station (Schirmacher-Oase)'].filter((k) => o[k]); const d = {};
+      for (let i = 0; i < ks.length; i++) for (let j = i + 1; j < ks.length; j++) d[ks[i] + '/' + ks[j]] = +Math.hypot(o[ks[i]][0] - o[ks[j]][0], o[ks[i]][1] - o[ks[j]][1]).toFixed(1); return { Aboa: o['Aboa-Station'], d }; });
+    console.log(`MESSUNG KML ${w} ${gestaltung}: ${JSON.stringify(kml)}`);
+    await page.screenshot({ path: path.join(root, `test-results/ex-s37-karte-${w}-${gestaltung}.png`) });
+  }
+  // Zustand B, Ansicht 1 „Expedition freigeschaltet“ für Station 25 (ohne Karte = Abflugtafel-Rückfall wie im Test zu 22–24)
+  for (const gestaltung of ['tag', 'nacht']) {
+    const ex = exServer({ neu: { id: 40, schluessel: p25.schluessel, titel: p25.titel, klasse: p25.klasse }, gesamt: 37 });
+    const { page } = await setup(t, { gestaltung, anpassen: ex.anpassen }); page._ohneKarte = true; await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(origin + '/#/reise/1'); const a = page.locator('.lr-abschluss .lr-ex-frei'); await a.waitFor(); const txt = await a.innerText();
+    assert.match(txt, /ANTARKTIS · STATION 25 VON 37/); assert.ok(txt.includes(p25.titel + ' an der ' + p25.station.replace(/\s*\(.*\)/, '')), txt);
+    await page.waitForTimeout(1900); await page.screenshot({ path: path.join(root, `test-results/ex-s37-ansicht1-360-${gestaltung}.png`) });
+  }
+  // Zustand B ohne Angebot (alle 37 gesperrt/gesperrt-sichtbar), und Zwischenstand: Datenbank meldet 30 (nur Teilstufe) → die 13 bleiben weg
+  { const ex = exServer({ gesamt: 37, frei: false }); const { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen }); await page.setViewportSize({ width: 400, height: 780 });
+    await page.goto(origin + '/#/stationen/1'); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+    assert.equal(await page.locator('.lr-ex-platz').count(), 37); assert.equal(await page.locator('.lr-ex-platz.lr-ex-gesperrt').count(), 37); }
+  { const ex = exServer({ gesamt: 30, frei: false }); const { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen }); await page.setViewportSize({ width: 400, height: 780 });
+    await page.goto(origin + '/#/stationen/1'); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+    assert.equal(await page.locator('.lr-ex-platz').count(), 24, 'Teilstand 30: nur 22–24 (Stufe 24 erfüllt), die 13 bleiben verborgen'); }
+});
+
+// Zählung bei Teilständen (Auflage 6): gezählt wird, was dargestellt wird. Die Datenbank meldet 21 (Altbestand), 24, 30 (Zwischenwert) oder 37; dazu einzelne bekannte Schlüssel
+// (Station steht in der Liste des Kindes) und „bald“-Schlüssel (Staffelung). Sammlung, Karte und Reisepass müssen dieselbe Zahl nennen und zeigen; nie „von 30“.
+test('EX-App: Zählung bei gemeldeten 21, 24, 30 und 37 Stationen (auch mit bekanntem und „bald“-Schlüssel): Sammlung, Karte und Reisepass zeigen und nennen dasselbe', async (t) => {
+  const alle = exStationenAusApp(); assert.equal(alle.length, 37);
+  const nr = (n) => alle.find((s) => s.nr === n);
+  const erwartet = (g, schl) => alle.filter((s) => s.nr <= 21 || (g >= 24 && s.nr <= 24) || g >= 37 || schl.includes(s.schluessel)).length;
+  const faelle = [];
+  for (const g of [21, 24, 30, 37]) {
+    faelle.push({ g, name: `${g} ohne Zusatz`, ex: { gesamt: g, frei: false }, schl: [] });
+    faelle.push({ g, name: `${g} mit bekanntem Schlüssel Station 27`, ex: { gesamt: g, neu: { id: 41, schluessel: nr(27).schluessel, titel: nr(27).titel, klasse: nr(27).klasse } }, schl: [nr(27).schluessel] });
+    faelle.push({ g, name: `${g} mit „bald“-Schlüssel Station 29`, ex: { gesamt: g, frei: false, staffel: { abstand_lerntage: 15, wartend: [nr(29).schluessel], bald_lerntage: 5 } }, schl: [nr(29).schluessel] });
+  }
+  for (const f of faelle) {
+    const n = erwartet(f.g, f.schl); const ex = exServer(f.ex); const srv = rkServer({ basis: ex.anpassen }); srv.daten.antarktis.stationen = exKartenZeilen(alle);
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen }); await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(origin + '/#/stationen/1'); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+    assert.equal(await page.locator('.lr-ex-platz').count(), n, f.name + ': Plätze');
+    const kopf = await page.locator('.lr-ex-samml-kopf').innerText(); assert.match(kopf, new RegExp(`von ${n} Stationen`), f.name + ': Sammlung ' + kopf);
+    const gruppen = (await page.locator('.lr-ex-gruppe-kopf').allInnerTexts()).map((x) => Number(x.match(/(\d+) STATIONEN/)[1])).reduce((a, b) => a + b, 0); assert.equal(gruppen, n, f.name + ': Gruppenköpfe');
+    assert.equal(await page.locator('.lr-ex-balken').getAttribute('aria-label'), `0 von ${n} Stationen`, f.name + ': Balken');
+    await page.goto(origin + '/#/reisepass/1'); await page.locator('.lr-stats-box summary').click();
+    assert.match(await page.locator('.lr-ex-pass-zeile').innerText(), new RegExp(`von ${n} Stationen`), f.name + ': Reisepass');
+    await page.goto(origin + '/#/reise/1'); await page.locator('.rk .rk-pin').first().waitFor();
+    await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).dispatchEvent('click');
+    await page.waitForFunction(() => document.querySelectorAll('.rk-station').length > 0, null, { timeout: 8000 });
+    assert.equal(await page.locator('.rk-station').count(), n, f.name + ': Nadeln');
+    const kt = await page.locator('.rk').innerText(); assert.doesNotMatch(kt, /undefined|NaN/); if (!f.ex.neu) assert.match(kt, new RegExp(`0 von ${n} Stationen`), f.name + ': Gesamtzahl auf der Karte (' + kt.replace(/\n/g, ' ').slice(0, 200) + ')');
+    if (f.g === 30) assert.ok(n <= 25, 'Zwischenwert 30 zeigt höchstens die Stufe 24 (plus einzelne bekannte/„bald“-Plätze)');
+  }
+});
+
+// Karte (Auflage 8): Nadeln dürfen sich nicht berühren. Reine Funktion (Mindestabstand) und gemessen an der Karte (360 und 400 px, hell und dunkel, ganze Ebene und herangezoomt);
+// Bildschirmfotos der drei dichten Paare McMurdo/Scott Base, Aboa/Svea und Arctowski/Gabriel de Castilla.
+test('EX-App: Nadeln der Antarktis-Karte getrennt und antippbar (Mindestabstand), 360/400 px hell und dunkel, McMurdo/Scott Base, Aboa/Svea, Arctowski/Gabriel de Castilla', async (t) => {
+  const alle = exStationenAusApp();
+  { const { page } = await setup(t, { gestaltung: 'tag' }); await page.goto(origin + '/#/info');
+    const r = await page.evaluate(() => { const g = (pts) => { const v = lernNadelnAuffaechern(pts); let min = 1e9; for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) min = Math.min(min, Math.hypot(pts[i][0] + v[i][0] - pts[j][0] - v[j][0], pts[i][1] + v[i][1] - pts[j][1] - v[j][1])); return { min, maxVers: Math.max(...v.map((q) => Math.hypot(q[0], q[1]))) }; };
+      return { zwei: g([[10, 10], [10.4, 10]]), gleich: g([[5, 5], [5, 5]]), drei: g([[0, 0], [1, 1], [2, 0]]), fern: lernNadelnAuffaechern([[0, 0], [100, 100]]), dicht: g(Array.from({ length: 13 }, (_, i) => [i % 4, Math.floor(i / 4)])) }; });
+    for (const k of ['zwei', 'gleich', 'drei', 'dicht']) assert.ok(r[k].min >= 17.9, k + ': ' + JSON.stringify(r[k]));
+    assert.deepEqual(r.fern, [[0, 0], [0, 0]], 'weit auseinanderliegende Punkte bleiben unverändert'); }
+  const paare = [['McMurdo-Station', 'Scott Base'], ['Aboa-Station', 'Svea-Station'], ['Arctowski-Station', 'Gabriel-de-Castilla-Station']];
+  for (const [w, h] of [[360, 780], [400, 780]]) for (const gestaltung of ['tag', 'nacht']) {
+    const ex = exServer({ gesamt: 37, frei: false }); const srv = rkServer({ basis: ex.anpassen }); srv.daten.antarktis.stationen = exKartenZeilen(alle);
+    const { page } = await setup(t, { gestaltung, anpassen: srv.anpassen }); await page.setViewportSize({ width: w, height: h });
+    await page.goto(origin + '/#/reise/1'); await page.locator('.rk .rk-pin').first().waitFor();
+    await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).dispatchEvent('click');
+    await page.waitForFunction(() => document.querySelectorAll('.rk-station').length > 0, null, { timeout: 8000 });
+    const messen = () => page.evaluate(() => { const o = []; for (const n of document.querySelectorAll('.rk-station')) { const r = n.getBoundingClientRect(); o.push({ n: n.closest('g[class]')?.querySelector('title')?.textContent.split(' – ')[0] || n.parentNode.parentNode.querySelector('title')?.textContent.split(' – ')[0], x: r.x + r.width / 2, y: r.y + r.height / 2 }); }
+      let min = 1e9; const paarMin = {}; for (let i = 0; i < o.length; i++) for (let j = i + 1; j < o.length; j++) { const a = Math.hypot(o[i].x - o[j].x, o[i].y - o[j].y); min = Math.min(min, a); paarMin[o[i].n + '/' + o[j].n] = a; } return { anzahl: o.length, min, paarMin, o }; });
+    const zoomEbenen = [];
+    for (let zoom = 0; zoom < 3; zoom++) { const m = await messen(); assert.equal(m.anzahl, 37); zoomEbenen.push(+m.min.toFixed(1)); assert.ok(m.min >= 17, `${w} ${gestaltung} Zoom ${zoom}: Mindestabstand der Nadeln ${m.min}`);
+      if (zoom === 0) await page.setViewportSize({ width: w, height: 1100 }); await page.getByRole('button', { name: 'Hineinzoomen' }).click(); await page.getByRole('button', { name: 'Hineinzoomen' }).click(); await page.waitForTimeout(300); }
+    console.log(`MESSUNG Mindestabstand ${w} ${gestaltung}: ${JSON.stringify(zoomEbenen)}`);
+    await page.setViewportSize({ width: w, height: h }); await page.getByRole('button', { name: 'Ganze Ebene zeigen' }).click(); await page.waitForTimeout(400);
+    const ziehen = (x0, y0, x1, y1) => page.evaluate(({ x0, y0, x1, y1 }) => { const e = document.querySelector('.rk-rahmen'); const f = (typ, x, y) => e.dispatchEvent(new PointerEvent(typ, { pointerId: 1, pointerType: 'touch', clientX: x, clientY: y, bubbles: true, isPrimary: true })); f('pointerdown', x0, y0); for (let i = 1; i <= 12; i++) f('pointermove', x0 + (x1 - x0) * i / 12, y0 + (y1 - y0) * i / 12); f('pointerup', x1, y1); }, { x0, y0, x1, y1 });
+    const ort = (name) => page.evaluate((nm) => { for (const n of document.querySelectorAll('.rk-station')) { const tt = n.parentNode.parentNode.querySelector('title')?.textContent.split(' – ')[0]; if (tt === nm) { const r = n.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; } } return null; }, name);
+    for (const [a, b] of paare) {
+      for (let i = 0; i < 12; i++) { const p = await ort(a); assert.ok(p, a); const dx = w / 2 - p[0], dy = h * 0.4 - p[1]; if (Math.abs(dx) < 25 && Math.abs(dy) < 40) break; const sx = Math.max(30, Math.min(w - 30, p[0])), sy = Math.max(120, Math.min(h - 250, p[1])); await ziehen(sx, sy, sx + Math.max(-sx + 5, Math.min(w - 5 - sx, dx)), sy + Math.max(-sy + 100, Math.min(h - 150 - sy, dy))); await page.waitForTimeout(250); }
+      const pa = await ort(a), pb = await ort(b); assert.ok(pa && pb, 'beide Nadeln da: ' + a + ' / ' + b);
+      const ab = Math.hypot(pa[0] - pb[0], pa[1] - pb[1]); assert.ok(ab >= 17, `${a}/${b} ${w} ${gestaltung}: Abstand ${ab.toFixed(1)}`);
+      if (pa[0] > 0 && pa[0] < w && pb[0] > 0 && pb[0] < w) await page.screenshot({ path: path.join(root, `test-results/ex-nadeln-${a.split('-')[0].toLowerCase()}-${w}-${gestaltung}.png`) }); else console.log(`HINWEIS Foto ${a} ${w} ${gestaltung}: Paar nicht im Bild`);
+      console.log(`MESSUNG Paar ${a}/${b} ${w} ${gestaltung}: ${ab.toFixed(1)} px`); }
+  }
+});
+
+// Auflage 2: Fossil Bluff und Sky Blu sind Logistikstützpunkte des British Antarctic Survey – der Name sagt es, nirgends steht „Forschungsstation“; Darstellung bei 360 px.
+test('EX-App: Logistikstützpunkte Fossil Bluff und Sky Blu sind als solche benannt (Sammlung, Blatt, Satz „am …“), 360 px hell und dunkel', async (t) => {
+  const alle = exStationenAusApp(); const lg = alle.filter((s) => /^Logistikstützpunkt /.test(s.station)); assert.deepEqual(lg.map((s) => s.kurz), ['Fossil Bluff', 'Sky Blu']);
+  assert.equal(alle.find((s) => s.nr === 31).station, 'Molodjoschnaja-Station'); assert.ok(!alle.some((s) => /Forschungsstation|Molodyozhnaya/.test(JSON.stringify(s))));
+  for (const gestaltung of ['tag', 'nacht']) {
+    const ex = exServer({ gesamt: 37, frei: false }); const srv = rkServer({ basis: ex.anpassen }); srv.daten.antarktis.stationen = exKartenZeilen(alle);
+    const { page } = await setup(t, { gestaltung, anpassen: srv.anpassen }); await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(origin + '/#/stationen/1'); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+    await page.getByRole('button', { name: /Station 34,/ }).click(); const b = page.locator('.lr-ex-blatt-info'); await b.waitFor();
+    assert.match(await b.innerText(), /Logistikstützpunkt Fossil Bluff: Fliesenornament/); assert.doesNotMatch(await b.innerText(), /Forschungsstation/);
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.lr-ex-blatt-info h2')].filter((n) => n.scrollWidth > n.clientWidth + 1).map((n) => n.textContent)), [], 'Name nicht abgeschnitten');
+    await page.screenshot({ path: path.join(root, `test-results/ex-logistik-blatt-360-${gestaltung}.png`) }); await page.keyboard.press('Escape');
+    assert.doesNotMatch(await page.locator('main').innerText(), /Forschungsstation/);
+  }
+  const x = exServer({ neu: { id: 44, schluessel: '7-fliesenornament', titel: 'Fliesenornament', klasse: 7 }, gesamt: 37 });
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: x.anpassen }); page._ohneKarte = true; await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto(origin + '/#/reise/1'); const a = page.locator('.lr-abschluss .lr-ex-frei'); await a.waitFor(); assert.match(await a.innerText(), /Fliesenornament am Logistikstützpunkt Fossil Bluff\./);
+  await page.waitForTimeout(1900); await page.screenshot({ path: path.join(root, 'test-results/ex-logistik-ansicht1-360-tag.png') });
 });
 
 test('EX-App: Stempel-Sammlung „k von 21 Stationen“ – je Station ein Platz, gesperrte zeigen die fehlenden Etappen (Stand aus schule_reise_karte), Reisepass-Zeile führt hin (400/820)', async (t) => {
@@ -5275,7 +5437,7 @@ test('RK-App: Land antippen → Blatt → „Städte in Italien ansehen“ → S
     const namen = await page.locator('.rk-kname').allTextContents();
     assert.equal(namen.length, srv.daten.kontinente.length + 1, 'alle Kontinente aus den Daten + Antarktis'); assert.ok(namen.includes('EUROPA') && namen.includes('ANTARKTIS'));
     assert.ok((await page.locator('.rk-kzahl').allTextContents()).includes('Expeditionen · 0 von 21 Stationen'));
-    assert.equal(await page.locator('.rk-station').count(), srv.daten.antarktis.stationen.length - 3, 'Stationen nach Breite/Länge (die drei Klasse-7-Stationen 22–24 zeigt die Karte erst, wenn ihre Expedition sichtbar ist)');
+    assert.equal(await page.locator('.rk-station').count(), Math.min(21, srv.daten.antarktis.stationen.length), 'Stationen nach Breite/Länge (Datenbank meldet 21: die späteren Stationen ab Nr. 22 zeigt die Karte erst, wenn ihre Expedition sichtbar ist)');
     await page.screenshot({ path: path.join(root, `test-results/rk-welt-${b}.png`) });
     // Kontinent antippen → Kontinent
     await page.locator('.rk-kname', { hasText: 'AFRIKA' }).dispatchEvent('click'); await page.locator('.rk-pfad-teil.an', { hasText: 'Afrika' }).waitFor(); // Handy: Afrika liegt evtl. außerhalb des Ausschnitts (S5)
@@ -5535,6 +5697,26 @@ test('EX-App: Antarktis-Karte – Nadeln der Stationen 22 bis 24 erscheinen nur,
   }
 });
 
+// Stabile Stationsnummer: letzte Station (7-treffpunkt, Nr. 37) als „bald“ und „geschafft“ bei 21/24/30/37 – „VON n“ nur, wenn die dargestellten Nummern genau 1..n sind.
+for (const gesamt of [21, 24, 30, 37]) for (const art of ['bald', 'geschafft']) {
+  test(`EX-App: Stationsnummer bleibt stabil – 7-treffpunkt (Nr. 37) „${art}“ bei stationen_gesamt ${gesamt}`, async (t) => {
+    const lueckenlos = gesamt === 37; const plaetze = { 21: 22, 24: 25, 30: 25, 37: 37 }[gesamt];
+    const opt = art === 'bald' ? { frei: false, gesamt, staffel: { abstand_lerntage: 15, wartend: ['7-treffpunkt'], bald_lerntage: 6 } }
+      : { neu: { id: 77, schluessel: '7-treffpunkt', titel: 'Treffpunkt im Park', klasse: 7 }, zustand: 'geschafft', gesamt };
+    const ex = exServer(opt); const { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen }); await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(origin + '/#/stationen/1'); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+    assert.equal(await page.locator('.lr-ex-platz').count(), plaetze);
+    const platz = page.locator(art === 'bald' ? '.lr-ex-platz[aria-label="Station 37: kommt bald"]' : '.lr-ex-platz[aria-label^="Station 37, Belgrano II: geschafft"]');
+    assert.equal(await platz.count(), 1); await platz.click();
+    const b = page.locator('.lr-ex-blatt-info'); await b.waitFor(); const bt = await b.innerText();
+    const kopf = bt.split('\n')[0].trim();
+    assert.equal(kopf, lueckenlos ? `STATION 37 VON 37 · ${art.toUpperCase()}` : `STATION 37 · ${art.toUpperCase()}`);
+    assert.ok(lueckenlos ? /VON 37/.test(bt) : !/VON/.test(bt), 'VON nur bei lückenloser Nummerierung');
+    assert.doesNotMatch(bt, /37 VON (22|25)/);
+    assert.match(await page.locator('.lr-ex-samml-kopf').innerText(), new RegExp(`von ${plaetze} Stationen`), 'Gesamtzählung unverändert');
+  });
+}
+
 // K7a + Staffelung am gemeinsamen Stand (Plan inhalte/plan/expeditionen-k7a-paket.md, Abschnitt „Zwischenzustände“): Sammlung, Zähler und Nadeln bei
 // wartenden, angebotenen und noch unsichtbaren Expeditionen 22–24; normales Konto (Kind 1) und Testkonto (Kind 3, ist_test). Erfundene Daten.
 const k7aStationen = [
@@ -5673,7 +5855,7 @@ test('RK-App: Info-Seite nennt die Reisekarte und die Quellen (GeoNames CC BY 4.
   assert.ok(txt.includes('Reisekarte. Die Startseite des Kindes ist eine Landkarte.'), 'Info-Seite nennt die Reisekarte');
   // Die Quellen stehen seit dem neuen Info-Text (4.12.) auf der Karte selbst (Zeile unter der Karte), nicht mehr auf der Info-Seite.
   const quelleJs = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
-  for (const s2 of ['Karte: Natural Earth · Orte: GeoNames (CC BY 4.0)', 'Stationen: COMNAP']) assert.ok(quelleJs.includes(s2), s2);
+  for (const s2 of ['Karte: Natural Earth · Orte: GeoNames (CC BY 4.0)', 'Stationen: Betreiber, COMNAP, Wikipedia']) assert.ok(quelleJs.includes(s2), s2);
   const lz = fs.readFileSync(path.join(root, 'karte/LIZENZEN.md'), 'utf8');
   for (const s2 of ['## flag-icons', '## i18n-iso-countries', '## countries-list', 'MIT', 'CC BY 4.0', 'COMNAP']) assert.ok(lz.includes(s2), s2);
 });

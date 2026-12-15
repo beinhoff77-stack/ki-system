@@ -1,0 +1,122 @@
+{
+ "schluessel": "6-sparbuch",
+ "klasse": {
+  "gym_by": 6
+ },
+ "titel": "Sparbuch und Sonderangebot",
+ "autor": "Claude (Auftrag Expeditionen Klasse 6 und 7)",
+ "einleitung": "Du möchtest ein Tablet kaufen, das 340 € kostet. Im Laden gibt es gerade ein Sonderangebot, und deine Bank bietet ein Sparbuch an. Du rechnest nach, was sich besser lohnt.",
+ "voraussetzungen": [
+  {
+   "thema_schluessel": "bruch.prozent",
+   "lernziel": "rabatt_aufschlag"
+  },
+  {
+   "thema_schluessel": "finanzen.zinsen",
+   "lernziel": "jahreszinsen"
+  },
+  {
+   "thema_schluessel": "finanzen.zinsen",
+   "lernziel": "zinssatz"
+  },
+  {
+   "thema_schluessel": "bruch.dezimal",
+   "lernziel": "runden"
+  }
+ ],
+ "teile": [
+  {
+   "k": "a",
+   "y": "zahl",
+   "f": {
+    "text": "Das Tablet kostet 340 €. Im Sonderangebot gibt es 15 % Rabatt. Wie viel kostet das Tablet im Sonderangebot?"
+   },
+   "o": {
+    "wert": 289,
+    "einheit": "€"
+   },
+   "c": "340 - 340 * 15 / 100",
+   "w": "Gegeben: Preis 340 €, Rabatt 15 %. Gesucht: neuer Preis. Ansatz: Rabatt ausrechnen und abziehen. Rechnung: 15 % von 340 € sind 340 : 100 · 15 = 51 €; 340 − 51 = 289. Antwort: Das Tablet kostet 289 €.",
+   "h": "Berechne erst, wie viel Euro 15 % von 340 € sind, und ziehe diesen Betrag vom Preis ab.",
+   "bezug": {
+    "thema_schluessel": "bruch.prozent",
+    "lernziel": "rabatt_aufschlag"
+   }
+  },
+  {
+   "k": "b",
+   "y": "zahl",
+   "f": {
+    "text": "Alternativ legst du die 340 € auf ein Sparbuch mit 2,5 % Zinsen im Jahr. Wie viel Zinsen bekommst du nach einem Jahr?"
+   },
+   "o": {
+    "wert": 8.5,
+    "einheit": "€"
+   },
+   "c": "340 * 2.5 / 100",
+   "w": "Gegeben: Kapital 340 €, Zinssatz 2,5 %. Gesucht: Jahreszinsen. Ansatz: Zinsen = Kapital : 100 · Zinssatz. Rechnung: 340 : 100 = 3,40; 3,40 · 2,5 = 8,50. Antwort: Du bekommst 8,50 € Zinsen.",
+   "h": "Zinsen sind ein Prozentwert: das Kapital ist der Grundwert.",
+   "bezug": {
+    "thema_schluessel": "finanzen.zinsen",
+    "lernziel": "jahreszinsen"
+   }
+  },
+  {
+   "k": "c",
+   "y": "zahl",
+   "f": {
+    "text": "Eine zweite Bank zahlt für 1 600 € Guthaben nach einem Jahr 44 € Zinsen. Wie hoch ist der Zinssatz in Prozent?"
+   },
+   "o": {
+    "wert": 2.75,
+    "einheit": "%"
+   },
+   "c": "44 / 1600 * 100",
+   "w": "Gegeben: Kapital 1 600 €, Jahreszinsen 44 €. Gesucht: Zinssatz in %. Ansatz: Zinsen : Kapital, dann mal 100. Rechnung: 44 : 1600 = 0,0275; 0,0275 · 100 = 2,75. Antwort: Der Zinssatz beträgt 2,75 %.",
+   "h": "Wie viel Prozent von 1 600 € sind 44 €?",
+   "bezug": {
+    "thema_schluessel": "finanzen.zinsen",
+    "lernziel": "zinssatz"
+   }
+  },
+  {
+   "k": "d",
+   "y": "zahl",
+   "f": {
+    "text": "Du legst den Sonderpreis von 289 € (Teil a) bei der zweiten Bank zu 2,75 % (Teil c) an. Wie hoch sind die Zinsen nach einem Jahr, auf Cent gerundet?"
+   },
+   "o": {
+    "wert": 7.95,
+    "einheit": "€"
+   },
+   "c": "round(289 * 2.75 / 100, 2)",
+   "w": "Gegeben: Kapital 289 €, Zinssatz 2,75 %. Gesucht: Zinsen, auf Cent gerundet. Ansatz: Kapital mal Zinssatz durch 100. Rechnung: 289 · 2,75 : 100 = 7,9475; dritte Nachkommastelle ist 7, also aufrunden: 7,95. Antwort: 7,95 € Zinsen.",
+   "h": "Rechne mit 289 · 2,75 : 100 und runde dann auf zwei Stellen nach dem Komma.",
+   "bezug": {
+    "thema_schluessel": "bruch.dezimal",
+    "lernziel": "runden"
+   }
+  },
+  {
+   "k": "e",
+   "y": "auswahl",
+   "f": {
+    "text": "Der Rabatt von 15 % auf das Tablet (340 €, Teil a) und die Zinsen, wenn du 340 € ein Jahr zu 2,75 % anlegst (Teil c), sind zwei Eurobeträge. Welcher Eurobetrag ist größer?"
+   },
+   "a": [
+    "Die Zinsen: 340 € · 2,75 = 935 €, das ist mehr als der Rabatt",
+    "Die Zinsen, denn 9,35 € sind mehr als 5,10 € Rabatt",
+    "Der Rabatt: Er spart 51 €, die Zinsen auf 340 € zu 2,75 % betragen nur 9,35 €"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Gegeben: 340 €, Rabatt 15 %, Zinssatz 2,75 %. Gesucht: Rabatt in € und Zinsen in € vergleichen. Ansatz: beide als Prozentwert von 340 € berechnen. Rechnung: 340 : 100 · 15 = 51 €; 340 : 100 · 2,75 = 9,35 €. Antwort: 51 € ist mehr als 9,35 €. Falsch: 340 · 2,75 = 935 vergisst das Teilen durch 100; „5,10 € Rabatt“ entsteht, wenn man 1,5 % statt 15 % von 340 € nimmt (340 : 100 · 1,5 = 5,10); der Rabatt beträgt aber 15 %, also 51 €.",
+   "h": "Rechne beide Prozentwerte in Euro aus, dann kannst du sie vergleichen. Achte auf das Komma beim Rabatt: 15 % sind nicht 1,5 %, denn 1,5 % von 340 € wären nur 5,10 €.",
+   "bezug": {
+    "thema_schluessel": "bruch.prozent",
+    "lernziel": "rabatt_aufschlag"
+   }
+  }
+ ]
+}

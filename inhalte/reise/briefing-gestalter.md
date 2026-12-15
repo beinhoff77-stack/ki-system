@@ -27,7 +27,7 @@ Die frühere Ebene „Ort“ (eine Stadt für mehrere Flüge) gibt es für Kinde
 | Fläche und Raum | Südamerika | 9 / 57 | Ecuador u. a. |
 | Daten und Zufall | Australien (nach Bundesstaaten), Neuseeland (Nord-/Südinsel), Melanesien | 12 / 74 | South Australia, Fidschi |
 | Entdecker-Inseln | Polynesien | 4 / 20 | Hawaii, Samoa, Tonga, Französisch-Polynesien |
-| Expeditionen | Antarktis | 21 Forschungsstationen | je Expedition eine Station, keine Länder/Städte |
+| Expeditionen | Antarktis | 37 Stationen und Stützpunkte (davon 21 mit COMNAP-Koordinaten) | je Expedition eine Station, keine Länder/Städte |
 
 „Land“ heißt überall „Land oder Landesteil“ (australische Bundesstaaten, Hawaii, Inseln Neuseelands). Jedes Land und jede Stadt kommt genau einmal vor.
 

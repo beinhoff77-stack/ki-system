@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-14",
+  "stand": "2026-12-15",
   "werkstatt": 1855,
   "frist": "Buchzugang bis 2027-01-08",
   "aufgaben": [
@@ -152,6 +152,18 @@
       "status": "in Arbeit",
       "aufgabe": "Unterrichtsentwurf L1/R1 mit acht Wörtern und 25 Aufgaben. Blindlösung vor letzter Präzisierung. Fachabnahme und interaktive Umsetzung offen.",
       "beleg": "plan/etappe01/Etappe01.md"
+    },
+    {
+      "id": "Elternzugang01",
+      "status": "geplant",
+      "ideenstatus": "eingeplant",
+      "aufgabe": "Eltern- und Lehrerzugang mit Lernentwicklung je Kind und zentralen, individuell anpassbaren Lernregeln. Bei jeder Funktion die Einstellbarkeit prüfen.",
+      "prioritaet": "hoch",
+      "nutzen": "Lernverlauf erkennen und die Übung je Kind anpassen.",
+      "aufwand": "Offen bis zur Planung der Oberfläche und Zugriffsrechte.",
+      "empfehlung": "Konfiguration von Beginn an berücksichtigen.",
+      "grund": "Nutzervorgabe 15.12.2026",
+      "beleg": "ENTSCHEIDUNGEN.md"
     }
   ],
   "entscheidungen_offen": [

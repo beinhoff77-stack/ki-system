@@ -164,6 +164,16 @@
       "empfehlung": "Konfiguration von Beginn an berücksichtigen.",
       "grund": "Nutzervorgabe 15.12.2026",
       "beleg": "ENTSCHEIDUNGEN.md"
+    },
+    {
+      "id": "Pilot15",
+      "status": "in Arbeit",
+      "aufgabe": "Sechs Helferläufe abgeschlossen. Unterricht, acht Merkhilfen, Wiederholung und Zeitmodell als Entwurf dokumentiert. Alle 140 Voraussetzungen-Zeilen formal geprüft. 12 Zuordnungen unsicher. Originalfiguren verbindlich. Bildmuster ohne Vorlagen ausgeschlossen.",
+      "beleg": "plan/pilot15/README.md",
+      "naechster_schritt": "Originalbogen Tiere R59–R63 abrufen, Motive anhand der Vorlagen erstellen. Offene Zuordnungen mit Stoffbestand abgleichen und Unterricht vor Einsatz unabhängig prüfen. Pilotwerte bleiben offen.",
+      "werkstatt_bezug": "183, 1875–1876, 1882–1883, 1889–1896",
+      "helferlaeufe": 6,
+      "aufwand": "Zeit und Verbrauch nicht gemessen."
     }
   ],
   "entscheidungen_offen": [

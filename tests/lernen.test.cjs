@@ -10026,7 +10026,7 @@ test('1308/P1a: zwei offene Etappen – nach Konto-Neuladung zeigt „Sitzt wied
   const page = await p1Lauf(t, structuredClone(KJ_NB));
   const knopf = page.locator('.lr-nb-fertig a', { hasText: 'Weiter nachbessern' }); await knopf.waitFor();
   assert.equal((await knopf.innerText()).replace(/\s+/g, ' ').trim().replace(/\s*›$/, ''), 'Weiter nachbessern: Zahlenstrahl');
-  assert.match(await knopf.getAttribute('href'), /^#\/lerneinheit\/1-1-ueben-2$/, 'Ziel: die nächste offene Etappe, nicht die gerade abgeschlossene');
+  assert.match(await knopf.getAttribute('href'), /^#\/lerneinheit\/1-1-erklaeren-2$/, 'Ziel: die nächste offene Etappe, nicht die gerade abgeschlossene (ab 0.99.24: Folge 0 beginnt bei der Erklärkarte)');
 });
 test('1308/P1b: letzte offene Etappe – kein „Weiter nachbessern“ auf sich selbst', async (t) => {
   const page = await p1Lauf(t, structuredClone(KJ_NB).slice(0, 1));

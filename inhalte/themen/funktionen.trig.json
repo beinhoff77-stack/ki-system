@@ -45,7 +45,7 @@
    {
     "lernziel": "bogenmass",
     "titel": "Gradmaß und Bogenmaß",
-    "regel": "360° entsprechen 2π, also 180° = π. Umrechnen: ⟦Bogenmaß = Grad · π : 180°⟧. Beim Radius r ist der Bogen r-mal so lang.",
+    "regel": "360° entsprechen 2π, also 180° = π. Umrechnen: ⟦Bogenmaß = Grad · π : 180°⟧. Beim Radius r ist der Bogen r-mal so lang. Zurück ins Gradmaß: π steht für 180°. Aus π/3 wird 180° : 3 = 60°. Bei einer Dezimalzahl rechnest du Grad = Bogenmaß · 180° : π, zum Beispiel 2 · 180° : π ≈ 114,6°.",
     "schritte": [
      {
       "text": "Am Einheitskreis ist der ganze Umfang 2π. Also gehören 180° zu π."

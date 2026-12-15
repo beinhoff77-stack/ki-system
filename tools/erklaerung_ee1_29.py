@@ -199,8 +199,10 @@ def themen(ae, pruefen):
         p = E.datei(a['thema'])
         d = E.lesen(p)
         e = E.etappe(d, a['lernziel'])
-        if e.get(a['feld']) == a['neu']: continue
-        assert e.get(a['feld']) == a['alt'], (a['k'], 'Themen-Datei weder alt noch neu')
+        import ee1_nacharbeit      # Wortlaut der EE1-Nacharbeit schon in der Datei: gilt als Stand EE1-29
+        cur = ee1_nacharbeit.vorstand(a['thema'], a['lernziel'], a['feld'], e.get(a['feld']))
+        if cur == a['neu']: continue
+        assert cur == a['alt'], (a['k'], 'Themen-Datei weder alt noch neu')
         offen.append(a['k'])
         if not pruefen:
             e[a['feld']] = a['neu']

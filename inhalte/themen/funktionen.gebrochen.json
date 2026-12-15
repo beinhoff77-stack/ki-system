@@ -105,7 +105,7 @@
    {
     "lernziel": "asymptoten",
     "titel": "Asymptoten bestimmen",
-    "regel": "Asymptoten: ⟦x = −b⟧ und ⟦y = c⟧. Das gilt für f(x) = a/(x + b) + c. Steht im Nenner x − 3, liegt die senkrechte Asymptote bei x = 3.",
+    "regel": "Für f(x) = a/(x + b) + c mit a ≠ 0 sind die Asymptoten ⟦x = −b⟧ und ⟦y = c⟧. Steht unten x − 3, ist die senkrechte Asymptote x = 3.",
     "schritte": [
      {
       "text": "f(x) = 2/(x + 4) − 3."

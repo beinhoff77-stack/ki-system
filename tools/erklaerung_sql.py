@@ -94,7 +94,8 @@ def aenderungen():
         d = lesen(datei(th))
         e = etappe(d, x['etappe'])
         art, feld = x['ort'], FELD[x['ort']]
-        alt = ursprung(art, e.get(feld), x['neuer_wortlaut'])
+        import ee1_nacharbeit      # steht in der Themen-Datei schon der Wortlaut der EE1-Nacharbeit, gilt der Stand von EE1-29 (Snapshot)
+        alt = ursprung(art, ee1_nacharbeit.vorstand(th, x['etappe'], feld, e.get(feld)), x['neuer_wortlaut'])
         out.append({'k': f'EE1-{n:02d}', 'thema': th, 'themen': sorted({basis(th), basis(th) + '_teil2', basis(th) + '_teil3', th}), 'lernziel': x['etappe'],
                     'art': art, 'feld': feld, 'alt': alt, 'neu': neu_wert(art, alt, x['neuer_wortlaut']), 'zusatz': x['neuer_wortlaut'], 'rang': x['rang']})
     assert len({(a['thema'], a['lernziel']) for a in out}) == len(out), 'Etappe doppelt'

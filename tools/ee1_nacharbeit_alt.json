@@ -1,0 +1,196 @@
+{
+ "26/woerter": [
+  [
+   "Quotient",
+   "das Ergebnis einer Geteiltrechnung, hier y : x"
+  ],
+  [
+   "weder noch",
+   "weder direkt noch indirekt proportional"
+  ]
+ ],
+ "29/regel": "360° entsprechen 2π, also 180° = π. Umrechnen: ⟦Bogenmaß = Grad · π : 180°⟧. Beim Radius r ist der Bogen r-mal so lang.",
+ "32/schritte": [
+  {
+   "text": "Gegeben: Hypotenuse 10 m und α = 35°. Gesucht: Gegenkathete a."
+  },
+  {
+   "text": "Im Sinus stehen beide: sin 35° = a : 10."
+  },
+  {
+   "text": "Umstellen: a = 10 · sin 35° ≈ 10 · 0,574."
+  },
+  {
+   "text": "Also ⟦a ≈ 5,7 m⟧.",
+   "bild": {
+    "linien": [
+     [
+      "A",
+      "C",
+      "Boden"
+     ],
+     [
+      "C",
+      "B",
+      "a = 5,7 m"
+     ],
+     [
+      "A",
+      "B",
+      "Rampe 10 m"
+     ]
+    ]
+   }
+  }
+ ],
+ "33/regel": "Größtes Produkt: ⟦obere · obere⟧. Größter Quotient: obere : untere.",
+ "33/schritte": [
+  {
+   "text": "Größte Fläche: obere mal obere, 8,5 cm · 5,5 cm.",
+   "bild": {
+    "typ": "figur",
+    "punkte": {
+     "_A": [
+      0,
+      0
+     ],
+     "_B": [
+      8.5,
+      0
+     ],
+     "_C": [
+      8.5,
+      5.5
+     ],
+     "_D": [
+      0,
+      5.5
+     ]
+    },
+    "flaeche": [
+     "_A",
+     "_B",
+     "_C",
+     "_D"
+    ],
+    "linien": [
+     [
+      "_A",
+      "_B",
+      "8,5 cm"
+     ],
+     [
+      "_B",
+      "_C",
+      "5,5 cm"
+     ],
+     [
+      "_C",
+      "_D"
+     ],
+     [
+      "_D",
+      "_A"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Das sind ⟦46,75 cm²⟧."
+  },
+  {
+   "text": "Kleinste Fläche: 7,5 cm · 4,5 cm = 33,75 cm².",
+   "bild": {
+    "typ": "figur",
+    "punkte": {
+     "_A": [
+      0,
+      0
+     ],
+     "_B": [
+      7.5,
+      0
+     ],
+     "_C": [
+      7.5,
+      4.5
+     ],
+     "_D": [
+      0,
+      4.5
+     ]
+    },
+    "flaeche": [
+     "_A",
+     "_B",
+     "_C",
+     "_D"
+    ],
+    "linien": [
+     [
+      "_A",
+      "_B",
+      "7,5 cm"
+     ],
+     [
+      "_B",
+      "_C",
+      "4,5 cm"
+     ],
+     [
+      "_C",
+      "_D"
+     ],
+     [
+      "_D",
+      "_A"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Beim Quotienten a : b ist der größte Wert obere(a) : untere(b)."
+  }
+ ],
+ "12/woerter": [
+  [
+   "gerades Prisma",
+   "Körper mit zwei gleichen, parallelen Grundflächen; die Seitenflächen stehen senkrecht darauf"
+  ],
+  [
+   "Grundfläche G",
+   "eine der beiden gleichen Endflächen"
+  ],
+  [
+   "Körperhöhe h",
+   "Abstand der beiden Grundflächen"
+  ],
+  [
+   "Querschnitt",
+   "die Fläche, die man sieht, wenn man das Prisma quer durchschneidet; beim geraden Prisma so groß wie die Grundfläche G"
+  ],
+  [
+   "Katheten",
+   "die beiden Seiten am rechten Winkel eines Dreiecks"
+  ]
+ ],
+ "20/regel": "Asymptoten: ⟦x = −b⟧ und ⟦y = c⟧. Das gilt für f(x) = a/(x + b) + c. Steht im Nenner x − 3, liegt die senkrechte Asymptote bei x = 3.",
+ "30/woerter": [
+  [
+   "Kugel",
+   "alle Punkte der Hülle sind gleich weit vom Mittelpunkt M entfernt"
+  ],
+  [
+   "r³",
+   "r · r · r"
+  ],
+  [
+   "Volumen V",
+   "wie viel hineinpasst, in cm³"
+  ],
+  [
+   "π",
+   "die Kreiszahl. Rechne mit der π-Taste oder mit 3,14."
+  ]
+ ]
+}

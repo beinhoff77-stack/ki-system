@@ -324,60 +324,10 @@
    {
     "lernziel": "produkt",
     "titel": "Schranken bei Produkten und Quotienten",
-    "regel": "Größtes Produkt: ⟦obere · obere⟧. Größter Quotient: obere : untere.",
+    "regel": "Bei positiven Größen gilt: Obere Schranke für das Produkt = ⟦obere · obere⟧. Für den Quotienten Länge : Breite teilst du für die untere Schranke die kleinste mögliche Länge durch die obere Schranke der Breite. Für die obere Schranke rechnest du umgekehrt mit der oberen Schranke der Länge und der unteren der Breite.",
     "schritte": [
      {
-      "text": "Größte Fläche: obere mal obere, 8,5 cm · 5,5 cm.",
-      "bild": {
-       "typ": "figur",
-       "punkte": {
-        "_A": [
-         0,
-         0
-        ],
-        "_B": [
-         8.5,
-         0
-        ],
-        "_C": [
-         8.5,
-         5.5
-        ],
-        "_D": [
-         0,
-         5.5
-        ]
-       },
-       "flaeche": [
-        "_A",
-        "_B",
-        "_C",
-        "_D"
-       ],
-       "linien": [
-        [
-         "_A",
-         "_B",
-         "8,5 cm"
-        ],
-        [
-         "_B",
-         "_C",
-         "5,5 cm"
-        ],
-        [
-         "_C",
-         "_D"
-        ],
-        [
-         "_D",
-         "_A"
-        ]
-       ]
-      }
-     },
-     {
-      "text": "Das sind ⟦46,75 cm²⟧."
+      "text": "Die Fläche ist mindestens 33,75 cm² und kleiner als ⟦46,75 cm²⟧. Länge : Breite ist größer als 7,5 : 5,5 = 15/11 und kleiner als 8,5 : 4,5 = 17/9. Die Grenzwerte selbst kommen hier nicht vor."
      },
      {
       "text": "Kleinste Fläche: 7,5 cm · 4,5 cm = 33,75 cm².",

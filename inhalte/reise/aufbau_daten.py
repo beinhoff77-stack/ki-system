@@ -260,7 +260,7 @@ HAUPTSTADT_HINWEIS = {
 }
 
 # Stand 13.12.: nr 22-24 (Klasse 7) angehängt; Koordinaten dieser drei aus Wikipedia/Betreiber-Angaben (Concordia, Kunlun: Wikipedia; Dome Fuji: Nationales Polarforschungsinstitut Japan), nicht aus der COMNAP-Tabelle gelesen
-# Antarktis = Heimat der Expeditionen: je Expedition eine echte Forschungsstation (Betreiberland in Klammern)
+# Antarktis = Heimat der Expeditionen: je Expedition ein echter Ort der Polarforschung (Station oder Logistikstützpunkt; Betreiberland in Klammern)
 EXPEDITIONEN = {
  # Expedition: (Station, Betreiber, Breite, Länge) – Koordinaten aus COMNAP Antarctic Facilities (Stand 2024; frei für Bildung/nicht kommerziell, Quelle „COMNAP 2024“)
  "5-aquarium": ("Palmer-Station", "USA", -64.774167, -64.053056),
@@ -287,18 +287,18 @@ EXPEDITIONEN = {
  "7-spielplatz": ("Concordia-Station", "Frankreich und Italien", -75.09978, 123.332196),
  "7-preisentwicklung": ("Kunlun-Station", "China", -80.417139, 77.116111),
  "7-pflasterplatz": ("Dome-Fuji-Station", "Japan", -77.316944, 39.703333),
-# Stand 15.12.: nr 25-37 (Klasse 6 und 7) angehängt (Reihenfolge = Stationsnummer). Ein Stationstausch = nur die Zeile hier ändern/ersetzen, dann aufbau_pruefen.py und tools/ex_stationen.py neu laufen lassen.
+# Stand 15.12.: nr 25-37 (Klasse 6 und 7) angehängt, Werte und Einzelquellen: inhalte/plan/expeditionen-kl67-inhalte.md (Zweig helfer-expeditionen-kl67-pakete); Matienzo nur auf Minuten belegt (64°58′ S 60°04′ W, Dezimalgrad gerundet aus Minuten); Fossil Bluff und Sky Blu sind Logistikstützpunkte des British Antarctic Survey, keine Forschungsstationen; Molodjoschnaja: Betrieb heute nicht belegt. (Reihenfolge = Stationsnummer) Ein Stationstausch = nur die Zeile hier ändern/ersetzen, dann aufbau_pruefen.py und tools/ex_stationen.py neu laufen lassen.
  "6-pizzaabend": ("Orcadas-Station", "Argentinien", -60.73796, -44.73789),
  "6-preisschilder": ("Mirny-Station", "Russland", -66.55312, 93.00972),
- "6-rezept": ("Matienzo-Station", "Argentinien", -64.97566, -60.07150),
+ "6-rezept": ("Matienzo-Station", "Argentinien", -64.96667, -60.06667),
  "6-teppichboden": ("Taishan-Station", "China", -73.86389, 76.97417),
  "6-regentonne": ("Aboa-Station", "Finnland", -73.04228, -13.40735),
  "6-groessenordnungen": ("SANAE IV", "Südafrika", -71.67361, -2.82861),
- "6-sparbuch": ("Molodjoschnaja-Station (Molodyozhnaya)", "Russland", -67.66590, 45.84114),
+ "6-sparbuch": ("Molodjoschnaja-Station", "Russland", -67.66590, 45.84114),
  "6-klassenumfrage": ("Tor-Station", "Norwegen", -71.88948, 5.15955),
  "7-seerosenteich": ("Svea-Station", "Schweden", -74.58333, -11.21667),
- "7-fliesenornament": ("Fossil-Bluff-Station", "Vereinigtes Königreich", -71.33333, -68.28333),
+ "7-fliesenornament": ("Logistikstützpunkt Fossil Bluff", "Vereinigtes Königreich", -71.33333, -68.28333),
  "7-taxi_leihrad": ("Gabriel-de-Castilla-Station", "Spanien", -62.97695, -60.67531),
- "7-sportfest": ("Sky-Blu-Station", "Vereinigtes Königreich", -74.85634, -71.58682),
+ "7-sportfest": ("Logistikstützpunkt Sky Blu", "Vereinigtes Königreich", -74.85634, -71.58682),
  "7-treffpunkt": ("Belgrano-II-Station", "Argentinien", -77.87370, -34.62759),
 }

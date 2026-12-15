@@ -11093,8 +11093,8 @@
    "expedition": "6-rezept",
    "station": "Matienzo-Station",
    "betreiber": "Argentinien",
-   "breite": -64.97566,
-   "laenge": -60.0715
+   "breite": -64.96667,
+   "laenge": -60.06667
   },
   {
    "expedition": "6-teppichboden",
@@ -11119,7 +11119,7 @@
   },
   {
    "expedition": "6-sparbuch",
-   "station": "Molodjoschnaja-Station (Molodyozhnaya)",
+   "station": "Molodjoschnaja-Station",
    "betreiber": "Russland",
    "breite": -67.6659,
    "laenge": 45.84114
@@ -11140,7 +11140,7 @@
   },
   {
    "expedition": "7-fliesenornament",
-   "station": "Fossil-Bluff-Station",
+   "station": "Logistikstützpunkt Fossil Bluff",
    "betreiber": "Vereinigtes Königreich",
    "breite": -71.33333,
    "laenge": -68.28333
@@ -11154,7 +11154,7 @@
   },
   {
    "expedition": "7-sportfest",
-   "station": "Sky-Blu-Station",
+   "station": "Logistikstützpunkt Sky Blu",
    "betreiber": "Vereinigtes Königreich",
    "breite": -74.85634,
    "laenge": -71.58682
@@ -11170,7 +11170,7 @@
  "quellen": {
   "staedte": "GeoNames über geonamescache (CC BY 4.0)",
   "mitte": "Natural Earth 1:50 m (gemeinfrei)",
-  "stationen": "COMNAP Antarctic Facilities 2024 (frei für Bildung/nicht kommerziell)"
+  "stationen": "Stationen 1 bis 21: COMNAP Antarctic Facilities 2024 (frei für Bildung/nicht kommerziell); Stationen 22 bis 37: Wikipedia und Betreiberangaben (Einzelquellen im Plan der Expeditions-Pakete)"
  },
  "reserve_staedte_je_land": {
   "Kuba": [

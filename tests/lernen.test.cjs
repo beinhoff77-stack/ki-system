@@ -4980,6 +4980,91 @@ test('EX-App: Stationen 25 bis 37 (Klasse 6/7) – Zustand A (Datenbank meldet 2
     assert.equal(await page.locator('.lr-ex-platz').count(), 24, 'Teilstand 30: nur 22–24 (Stufe 24 erfüllt), die 13 bleiben verborgen'); }
 });
 
+// Zählung bei Teilständen (Auflage 6): gezählt wird, was dargestellt wird. Die Datenbank meldet 21 (Altbestand), 24, 30 (Zwischenwert) oder 37; dazu einzelne bekannte Schlüssel
+// (Station steht in der Liste des Kindes) und „bald“-Schlüssel (Staffelung). Sammlung, Karte und Reisepass müssen dieselbe Zahl nennen und zeigen; nie „von 30“.
+test('EX-App: Zählung bei gemeldeten 21, 24, 30 und 37 Stationen (auch mit bekanntem und „bald“-Schlüssel): Sammlung, Karte und Reisepass zeigen und nennen dasselbe', async (t) => {
+  const alle = exStationenAusApp(); assert.equal(alle.length, 37);
+  const nr = (n) => alle.find((s) => s.nr === n);
+  const erwartet = (g, schl) => alle.filter((s) => s.nr <= 21 || (g >= 24 && s.nr <= 24) || g >= 37 || schl.includes(s.schluessel)).length;
+  const faelle = [];
+  for (const g of [21, 24, 30, 37]) {
+    faelle.push({ g, name: `${g} ohne Zusatz`, ex: { gesamt: g, frei: false }, schl: [] });
+    faelle.push({ g, name: `${g} mit bekanntem Schlüssel Station 27`, ex: { gesamt: g, neu: { id: 41, schluessel: nr(27).schluessel, titel: nr(27).titel, klasse: nr(27).klasse } }, schl: [nr(27).schluessel] });
+    faelle.push({ g, name: `${g} mit „bald“-Schlüssel Station 29`, ex: { gesamt: g, frei: false, staffel: { abstand_lerntage: 15, wartend: [nr(29).schluessel], bald_lerntage: 5 } }, schl: [nr(29).schluessel] });
+  }
+  for (const f of faelle) {
+    const n = erwartet(f.g, f.schl); const ex = exServer(f.ex); const srv = rkServer({ basis: ex.anpassen }); srv.daten.antarktis.stationen = exKartenZeilen(alle);
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen }); await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(origin + '/#/stationen/1'); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+    assert.equal(await page.locator('.lr-ex-platz').count(), n, f.name + ': Plätze');
+    const kopf = await page.locator('.lr-ex-samml-kopf').innerText(); assert.match(kopf, new RegExp(`von ${n} Stationen`), f.name + ': Sammlung ' + kopf);
+    const gruppen = (await page.locator('.lr-ex-gruppe-kopf').allInnerTexts()).map((x) => Number(x.match(/(\d+) STATIONEN/)[1])).reduce((a, b) => a + b, 0); assert.equal(gruppen, n, f.name + ': Gruppenköpfe');
+    assert.equal(await page.locator('.lr-ex-balken').getAttribute('aria-label'), `0 von ${n} Stationen`, f.name + ': Balken');
+    await page.goto(origin + '/#/reisepass/1'); await page.locator('.lr-stats-box summary').click();
+    assert.match(await page.locator('.lr-ex-pass-zeile').innerText(), new RegExp(`von ${n} Stationen`), f.name + ': Reisepass');
+    await page.goto(origin + '/#/reise/1'); await page.locator('.rk .rk-pin').first().waitFor();
+    await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).dispatchEvent('click');
+    await page.waitForFunction(() => document.querySelectorAll('.rk-station').length > 0, null, { timeout: 8000 });
+    assert.equal(await page.locator('.rk-station').count(), n, f.name + ': Nadeln');
+    const kt = await page.locator('.rk').innerText(); assert.doesNotMatch(kt, /undefined|NaN/); if (!f.ex.neu) assert.match(kt, new RegExp(`0 von ${n} Stationen`), f.name + ': Gesamtzahl auf der Karte (' + kt.replace(/\n/g, ' ').slice(0, 200) + ')');
+    if (f.g === 30) assert.ok(n <= 25, 'Zwischenwert 30 zeigt höchstens die Stufe 24 (plus einzelne bekannte/„bald“-Plätze)');
+  }
+});
+
+// Karte (Auflage 8): Nadeln dürfen sich nicht berühren. Reine Funktion (Mindestabstand) und gemessen an der Karte (360 und 400 px, hell und dunkel, ganze Ebene und herangezoomt);
+// Bildschirmfotos der drei dichten Paare McMurdo/Scott Base, Aboa/Svea und Arctowski/Gabriel de Castilla.
+test('EX-App: Nadeln der Antarktis-Karte getrennt und antippbar (Mindestabstand), 360/400 px hell und dunkel, McMurdo/Scott Base, Aboa/Svea, Arctowski/Gabriel de Castilla', async (t) => {
+  const alle = exStationenAusApp();
+  { const { page } = await setup(t, { gestaltung: 'tag' }); await page.goto(origin + '/#/info');
+    const r = await page.evaluate(() => { const g = (pts) => { const v = lernNadelnAuffaechern(pts); let min = 1e9; for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) min = Math.min(min, Math.hypot(pts[i][0] + v[i][0] - pts[j][0] - v[j][0], pts[i][1] + v[i][1] - pts[j][1] - v[j][1])); return { min, maxVers: Math.max(...v.map((q) => Math.hypot(q[0], q[1]))) }; };
+      return { zwei: g([[10, 10], [10.4, 10]]), gleich: g([[5, 5], [5, 5]]), drei: g([[0, 0], [1, 1], [2, 0]]), fern: lernNadelnAuffaechern([[0, 0], [100, 100]]), dicht: g(Array.from({ length: 13 }, (_, i) => [i % 4, Math.floor(i / 4)])) }; });
+    for (const k of ['zwei', 'gleich', 'drei', 'dicht']) assert.ok(r[k].min >= 17.9, k + ': ' + JSON.stringify(r[k]));
+    assert.deepEqual(r.fern, [[0, 0], [0, 0]], 'weit auseinanderliegende Punkte bleiben unverändert'); }
+  const paare = [['McMurdo-Station', 'Scott Base'], ['Aboa-Station', 'Svea-Station'], ['Arctowski-Station', 'Gabriel-de-Castilla-Station']];
+  for (const [w, h] of [[360, 780], [400, 780]]) for (const gestaltung of ['tag', 'nacht']) {
+    const ex = exServer({ gesamt: 37, frei: false }); const srv = rkServer({ basis: ex.anpassen }); srv.daten.antarktis.stationen = exKartenZeilen(alle);
+    const { page } = await setup(t, { gestaltung, anpassen: srv.anpassen }); await page.setViewportSize({ width: w, height: h });
+    await page.goto(origin + '/#/reise/1'); await page.locator('.rk .rk-pin').first().waitFor();
+    await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).dispatchEvent('click');
+    await page.waitForFunction(() => document.querySelectorAll('.rk-station').length > 0, null, { timeout: 8000 });
+    const messen = () => page.evaluate(() => { const o = []; for (const n of document.querySelectorAll('.rk-station')) { const r = n.getBoundingClientRect(); o.push({ n: n.closest('g[class]')?.querySelector('title')?.textContent.split(' – ')[0] || n.parentNode.parentNode.querySelector('title')?.textContent.split(' – ')[0], x: r.x + r.width / 2, y: r.y + r.height / 2 }); }
+      let min = 1e9; const paarMin = {}; for (let i = 0; i < o.length; i++) for (let j = i + 1; j < o.length; j++) { const a = Math.hypot(o[i].x - o[j].x, o[i].y - o[j].y); min = Math.min(min, a); paarMin[o[i].n + '/' + o[j].n] = a; } return { anzahl: o.length, min, paarMin, o }; });
+    const zoomEbenen = [];
+    for (let zoom = 0; zoom < 3; zoom++) { const m = await messen(); assert.equal(m.anzahl, 37); zoomEbenen.push(+m.min.toFixed(1)); assert.ok(m.min >= 17, `${w} ${gestaltung} Zoom ${zoom}: Mindestabstand der Nadeln ${m.min}`);
+      if (zoom === 0) await page.setViewportSize({ width: w, height: 1100 }); await page.getByRole('button', { name: 'Hineinzoomen' }).click(); await page.getByRole('button', { name: 'Hineinzoomen' }).click(); await page.waitForTimeout(300); }
+    console.log(`MESSUNG Mindestabstand ${w} ${gestaltung}: ${JSON.stringify(zoomEbenen)}`);
+    await page.setViewportSize({ width: w, height: h }); await page.getByRole('button', { name: 'Ganze Ebene zeigen' }).click(); await page.waitForTimeout(400);
+    const ziehen = (x0, y0, x1, y1) => page.evaluate(({ x0, y0, x1, y1 }) => { const e = document.querySelector('.rk-rahmen'); const f = (typ, x, y) => e.dispatchEvent(new PointerEvent(typ, { pointerId: 1, pointerType: 'touch', clientX: x, clientY: y, bubbles: true, isPrimary: true })); f('pointerdown', x0, y0); for (let i = 1; i <= 12; i++) f('pointermove', x0 + (x1 - x0) * i / 12, y0 + (y1 - y0) * i / 12); f('pointerup', x1, y1); }, { x0, y0, x1, y1 });
+    const ort = (name) => page.evaluate((nm) => { for (const n of document.querySelectorAll('.rk-station')) { const tt = n.parentNode.parentNode.querySelector('title')?.textContent.split(' – ')[0]; if (tt === nm) { const r = n.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; } } return null; }, name);
+    for (const [a, b] of paare) {
+      for (let i = 0; i < 12; i++) { const p = await ort(a); assert.ok(p, a); const dx = w / 2 - p[0], dy = h * 0.4 - p[1]; if (Math.abs(dx) < 25 && Math.abs(dy) < 40) break; const sx = Math.max(30, Math.min(w - 30, p[0])), sy = Math.max(120, Math.min(h - 250, p[1])); await ziehen(sx, sy, sx + Math.max(-sx + 5, Math.min(w - 5 - sx, dx)), sy + Math.max(-sy + 100, Math.min(h - 150 - sy, dy))); await page.waitForTimeout(250); }
+      const pa = await ort(a), pb = await ort(b); assert.ok(pa && pb, 'beide Nadeln da: ' + a + ' / ' + b);
+      const ab = Math.hypot(pa[0] - pb[0], pa[1] - pb[1]); assert.ok(ab >= 17, `${a}/${b} ${w} ${gestaltung}: Abstand ${ab.toFixed(1)}`);
+      if (pa[0] > 0 && pa[0] < w && pb[0] > 0 && pb[0] < w) await page.screenshot({ path: path.join(root, `test-results/ex-nadeln-${a.split('-')[0].toLowerCase()}-${w}-${gestaltung}.png`) }); else console.log(`HINWEIS Foto ${a} ${w} ${gestaltung}: Paar nicht im Bild`);
+      console.log(`MESSUNG Paar ${a}/${b} ${w} ${gestaltung}: ${ab.toFixed(1)} px`); }
+  }
+});
+
+// Auflage 2: Fossil Bluff und Sky Blu sind Logistikstützpunkte des British Antarctic Survey – der Name sagt es, nirgends steht „Forschungsstation“; Darstellung bei 360 px.
+test('EX-App: Logistikstützpunkte Fossil Bluff und Sky Blu sind als solche benannt (Sammlung, Blatt, Satz „am …“), 360 px hell und dunkel', async (t) => {
+  const alle = exStationenAusApp(); const lg = alle.filter((s) => /^Logistikstützpunkt /.test(s.station)); assert.deepEqual(lg.map((s) => s.kurz), ['Fossil Bluff', 'Sky Blu']);
+  assert.equal(alle.find((s) => s.nr === 31).station, 'Molodjoschnaja-Station'); assert.ok(!alle.some((s) => /Forschungsstation|Molodyozhnaya/.test(JSON.stringify(s))));
+  for (const gestaltung of ['tag', 'nacht']) {
+    const ex = exServer({ gesamt: 37, frei: false }); const srv = rkServer({ basis: ex.anpassen }); srv.daten.antarktis.stationen = exKartenZeilen(alle);
+    const { page } = await setup(t, { gestaltung, anpassen: srv.anpassen }); await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(origin + '/#/stationen/1'); await page.getByRole('heading', { name: 'Antarktis' }).waitFor();
+    await page.getByRole('button', { name: /Station 34,/ }).click(); const b = page.locator('.lr-ex-blatt-info'); await b.waitFor();
+    assert.match(await b.innerText(), /Logistikstützpunkt Fossil Bluff: Fliesenornament/); assert.doesNotMatch(await b.innerText(), /Forschungsstation/);
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.lr-ex-blatt-info h2')].filter((n) => n.scrollWidth > n.clientWidth + 1).map((n) => n.textContent)), [], 'Name nicht abgeschnitten');
+    await page.screenshot({ path: path.join(root, `test-results/ex-logistik-blatt-360-${gestaltung}.png`) }); await page.keyboard.press('Escape');
+    assert.doesNotMatch(await page.locator('main').innerText(), /Forschungsstation/);
+  }
+  const x = exServer({ neu: { id: 44, schluessel: '7-fliesenornament', titel: 'Fliesenornament', klasse: 7 }, gesamt: 37 });
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: x.anpassen }); page._ohneKarte = true; await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto(origin + '/#/reise/1'); const a = page.locator('.lr-abschluss .lr-ex-frei'); await a.waitFor(); assert.match(await a.innerText(), /Fliesenornament am Logistikstützpunkt Fossil Bluff\./);
+  await page.waitForTimeout(1900); await page.screenshot({ path: path.join(root, 'test-results/ex-logistik-ansicht1-360-tag.png') });
+});
+
 test('EX-App: Stempel-Sammlung „k von 21 Stationen“ – je Station ein Platz, gesperrte zeigen die fehlenden Etappen (Stand aus schule_reise_karte), Reisepass-Zeile führt hin (400/820)', async (t) => {
   for (const [w, h] of [[400, 780], [820, 1180]]) {
     const ex = exServer({ zustand: 'angeboten' });
@@ -5750,7 +5835,7 @@ test('RK-App: Info-Seite nennt die Reisekarte und die Quellen (GeoNames CC BY 4.
   assert.ok(txt.includes('Reisekarte. Die Startseite des Kindes ist eine Landkarte.'), 'Info-Seite nennt die Reisekarte');
   // Die Quellen stehen seit dem neuen Info-Text (4.12.) auf der Karte selbst (Zeile unter der Karte), nicht mehr auf der Info-Seite.
   const quelleJs = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
-  for (const s2 of ['Karte: Natural Earth · Orte: GeoNames (CC BY 4.0)', 'Stationen: COMNAP']) assert.ok(quelleJs.includes(s2), s2);
+  for (const s2 of ['Karte: Natural Earth · Orte: GeoNames (CC BY 4.0)', 'Stationen: Betreiber, COMNAP, Wikipedia']) assert.ok(quelleJs.includes(s2), s2);
   const lz = fs.readFileSync(path.join(root, 'karte/LIZENZEN.md'), 'utf8');
   for (const s2 of ['## flag-icons', '## i18n-iso-countries', '## countries-list', 'MIT', 'CC BY 4.0', 'COMNAP']) assert.ok(lz.includes(s2), s2);
 });

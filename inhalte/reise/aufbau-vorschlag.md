@@ -88,7 +88,7 @@ Dateien:
 | Jede Stadt einmal | 618 verschiedene Namen und GeoNames-Orte ✔ |
 | Städte = Etappen je Flug | bei allen 95 ✔ (Summe 618) |
 | Stadt liegt im Land / Landesteil | 618/618 in GeoNames gefunden ✔, dazu alle Reserve-Städte und Hauptorte |
-| Koordinaten | 618/618 Städte, 95 Mittelpunkte, alle Hauptstädte, 21/21 Stationen (gegen die COMNAP-Liste abgeglichen) ✔ |
+| Koordinaten | 618/618 Städte, 95 Mittelpunkte, alle Hauptstädte, 21/21 Stationen (gegen die COMNAP-Liste abgeglichen; die Orte 22 bis 37 stammen aus Wikipedia und Betreiberangaben) ✔ |
 | Begonnene Orte bleiben | 9/9 ✔ |
 | Reserve nicht belegt | ✔ |
 
@@ -139,8 +139,8 @@ Nachbarländer für die übrigen Flüge begonnener Orte: Rom → Österreich, Sc
 ## Sonderfälle – je zwei Lösungen
 
 **1. Funktionen (heute Antarktis, keine Länder)**
-- **A (gewählt, Festlegung 2):** Funktionen zieht in den neuen Reise-Kontinent **Orient** (Naher Osten und Kaukasus), 10 Länder. Antarktis wird Heimat der Expeditionen (21 Forschungsstationen). In der Antarktis hat noch kein Kind gelernt – nichts geht verloren.
-- B: Funktionen bleibt in der Antarktis, Flüge = Forschungsstationen, Etappen = Regionen/Stützpunkte. Nachteil: Station ist kein Land, 5–11 „Städte“ je Station gibt es nicht; widerspricht dem neuen Prinzip.
+- **A (gewählt, Festlegung 2):** Funktionen zieht in den neuen Reise-Kontinent **Orient** (Naher Osten und Kaukasus), 10 Länder. Antarktis wird Heimat der Expeditionen (damals 21 Stationen, inzwischen 37 Orte: Stationen und zwei Logistikstützpunkte). In der Antarktis hat noch kein Kind gelernt – nichts geht verloren.
+- B: Funktionen bleibt in der Antarktis, Flüge = Stationen, Etappen = Regionen/Stützpunkte. Nachteil: Station ist kein Land, 5–11 „Städte“ je Station gibt es nicht; widerspricht dem neuen Prinzip.
 
 **2. Daten und Zufall (12 Flüge) und Entdecker-Inseln (4 Flüge) überschneiden sich im Pazifik**
 - **A (gewählt, Festlegungen 4/5):** Daten und Zufall = Australien nach Bundesstaaten + Neuseeland (Nord/Süd) + Melanesien; Entdecker-Inseln = Polynesien (Hawaii, Französisch-Polynesien, Samoa, Tonga). Keine Überschneidung.
@@ -344,7 +344,7 @@ Vom Prüfskript erzeugt – nicht von Hand ändern. ↪ = weiterer Teil eines ge
 
 Reserve-Städte, die durch die Teilung frei wurden: Kuba: Trinidad, Camagüey, Santiago de Cuba; Kasachstan: Karaganda, Astana, Pawlodar; Marokko: Meknès, Essaouira, Agadir, Ouarzazate, Marrakesch; Ruanda: Nyanza; Paraguay: Concepción, Pilar, Villarrica; Neuseeland – Nordinsel: Hamilton, Taupō, Napier; Salomonen: Gizo, Noro, Buala; Brasilien – Mittelwesten: Pirenópolis, Goiânia, Cuiabá, Campo Grande, Corumbá.
 
-### Antarktis → Expeditionen (je Expedition eine Forschungsstation, Koordinaten COMNAP 2024)
+### Antarktis → Expeditionen (je Expedition eine Station oder ein Stützpunkt; Koordinaten der Stationen 1 bis 21 aus COMNAP 2024, der Stationen 22 bis 37 aus Wikipedia und Betreiberangaben; Fossil Bluff und Sky Blu sind Logistikstützpunkte des British Antarctic Survey, Matienzo nur auf Minuten genau)
 
 | Expedition | Station | Betreiber | Breite | Länge |
 |---|---|---|---|---|
@@ -374,15 +374,15 @@ Reserve-Städte, die durch die Teilung frei wurden: Kuba: Trinidad, Camagüey, S
 | 7-pflasterplatz | Dome-Fuji-Station | Japan | -77.316944 | 39.703333 |
 | 6-pizzaabend | Orcadas-Station | Argentinien | -60.73796 | -44.73789 |
 | 6-preisschilder | Mirny-Station | Russland | -66.55312 | 93.00972 |
-| 6-rezept | Matienzo-Station | Argentinien | -64.97566 | -60.0715 |
+| 6-rezept | Matienzo-Station | Argentinien | -64.96667 | -60.06667 |
 | 6-teppichboden | Taishan-Station | China | -73.86389 | 76.97417 |
 | 6-regentonne | Aboa-Station | Finnland | -73.04228 | -13.40735 |
 | 6-groessenordnungen | SANAE IV | Südafrika | -71.67361 | -2.82861 |
-| 6-sparbuch | Molodjoschnaja-Station (Molodyozhnaya) | Russland | -67.6659 | 45.84114 |
+| 6-sparbuch | Molodjoschnaja-Station | Russland | -67.6659 | 45.84114 |
 | 6-klassenumfrage | Tor-Station | Norwegen | -71.88948 | 5.15955 |
 | 7-seerosenteich | Svea-Station | Schweden | -74.58333 | -11.21667 |
-| 7-fliesenornament | Fossil-Bluff-Station | Vereinigtes Königreich | -71.33333 | -68.28333 |
+| 7-fliesenornament | Logistikstützpunkt Fossil Bluff | Vereinigtes Königreich | -71.33333 | -68.28333 |
 | 7-taxi_leihrad | Gabriel-de-Castilla-Station | Spanien | -62.97695 | -60.67531 |
-| 7-sportfest | Sky-Blu-Station | Vereinigtes Königreich | -74.85634 | -71.58682 |
+| 7-sportfest | Logistikstützpunkt Sky Blu | Vereinigtes Königreich | -74.85634 | -71.58682 |
 | 7-treffpunkt | Belgrano-II-Station | Argentinien | -77.8737 | -34.62759 |
 <!-- AUTO:ENDE -->

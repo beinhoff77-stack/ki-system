@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIA · Menschen der Geschichte</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102c35;color:#162f37;font:16px/1.45 "Segoe UI",Arial,sans-serif}main,header,footer{max-width:620px;width:94%;margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;color:#ffefd5;padding:14px 0;gap:8px}header b,.caps,.num,.label{font:bold 12px/1.4 Arial;letter-spacing:1.6px;text-transform:uppercase}header b{letter-spacing:3px}button,select,input,a{font:inherit;color:inherit}button,select,input{cursor:pointer;background:#fff9eb;border:1px solid #cfbb98;border-radius:11px;padding:9px 13px;min-height:44px}header button,footer button{background:#1d414a;border-color:#53757e;font-size:14px}button:disabled{opacity:.42;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #dd9e31;outline-offset:2px}
+article,.panel{background:#fff9eb;border-radius:19px;overflow:hidden;box-shadow:0 8px 38px #031a2244}
+.hero{position:relative;padding:25px 24px 20px;background:#f3e3be;isolation:isolate;border-bottom:1px solid #d7bb85}
+.hero svg{position:absolute;right:-8px;bottom:-10px;width:156px;color:#bb8e46;opacity:.19;z-index:-1}
+h1,h2,h3{font-family:Georgia,serif;margin:0;line-height:1.09;text-wrap:balance;overflow-wrap:anywhere}h1{font-size:clamp(29px,7.5vw,44px);margin:12px 0 10px;letter-spacing:-.8px}h2{font-size:30px;margin-bottom:12px}.caps{color:#833049}.num{font-size:11px;color:#854525}
+.meta{font-size:15px;color:#56442a}.body{padding:23px 24px}.label{color:#8c3142;font-size:11px}.body p{font-size:18px;line-height:1.45;margin:5px 0 18px}.body p:last-of-type{margin-bottom:12px}.links{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:11px;border-top:1px solid #e4d8bd}.links a,.links button{font-size:14px;color:#264c55;padding:10px 0}.links button{background:none;border:0}.go{background:#822b40;color:white;font-weight:bold;width:100%;margin-top:12px;border:0;padding:14px}.panel{padding:20px}.panel input{width:100%;margin:6px 0 10px}.panel select{width:100%}.entry{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:6px;border:0;border-bottom:1px solid #e3d8bf;width:100%;text-align:left;border-radius:0;padding:12px 0}.entry small{display:block;font-size:13px;color:#65533b}.entry b{font:700 20px/1.2 Georgia}.entry .num{letter-spacing:0}.note{font-size:14px;color:#685942;margin-top:8px}.rail{height:4px;display:flex;gap:3px;margin:15px 0 0}.rail i{flex:1;background:#e2ca99}.rail .now{background:#8a2e40}.rail .old{background:#aa8355}footer span{font-size:13px}.panel p{font-size:15px}#archive{display:none}
+@media(max-width:400px){.body,.hero{padding:17px}.body p{font-size:17px}header b{letter-spacing:1px}header,footer{padding:9px 0}footer button{padding:9px}}
+</style>
+<header><b>VIA · LATEIN</b><button id="all">Alle Personen</button></header><main id="main"></main><footer><button id="prev">← Zurück</button><span id="pos"></span><button id="next">Weiter →</button></footer>
+<script>/* Pilot. Zu jedem Lernziel gibt es eine alternative Aufgabe für die Nachprobe.
+   Daten und Ergebnisse bleiben innerhalb des laufenden Aufrufs. */
+window.lektion = function (root, index, config = {}, done = () => {}) {
+  const lessons = [
+    {
+      title: "Die Grundform finden",
+      question: "Wie findest du „sie sitzt“ in einer Wortliste?",
+      rule: "In unserer Wortliste steht das Verb in der Grundform, dem Infinitiv. „Sitzen“ sagt noch nicht, wer sitzt. Bei unseren Beispielen auf -āre und -ēre trennst du nur -re ab. Links bleibt der Stamm.",
+      example: "sedē | re  ·  sitzen",
+      tip: "Das lange ē gehört hier zum Stamm. Die letzten Buchstaben allein verraten die Wortart nicht. Auch mare (das Meer) endet auf -re. Und esse (sein) ist eine Grundform ohne -re.",
+      tasks: [
+        [["Ich möchte heute …", "arbeiten", "arbeitet", "Nach „ich möchte“ brauchst du eine Grundform. „Arbeitet“ passt zu „sie arbeitet“."],
+         ["Welche Form ist ein Infinitiv?", "rufen", "ruft", "Probiere „Ich möchte rufen“. In „sie ruft“ steht das Verb in der Einzahl."]],
+        [["Trenne clāmāre (rufen) in Stamm und Endung.", "clāmā | re", "clām | āre", "Das ā gehört zum Stamm. Trenne nur die letzten zwei Buchstaben ab."],
+         ["Wo teilst du labōrāre (arbeiten)?", "labōrā | re", "labōr | āre", "Das letzte ā bleibt wie bei clāmāre links."]],
+        [["Wie lautet der Stamm von gaudēre (sich freuen)?", "gaudē", "gaud", "Wenn du -re wegnimmst, bleibt das lange ē stehen."],
+         ["Wie lautet der Stamm von dēbēre (müssen)?", "dēbē", "dēb", "Entferne genau zwei Buchstaben. Beide ē bleiben erhalten."]],
+        [["mare bedeutet „das Meer“. Ist es eine Verbgrundform?", "Nein, es ist ein Nomen.", "Ja, es endet auf -re.", "Meer ist der Name einer Sache. Die beiden Buchstaben -re reichen als Beweis nicht."],
+         ["Ist jedes Wort auf -re ein Verb?", "Nein, mare ist ein Gegenbeispiel.", "Ja, ohne Ausnahme.", "Das Wort mare bezeichnet das Meer. Prüfe auch die Bedeutung."]],
+        [["Ein Sortierprogramm verwirft esse (sein), weil -re fehlt. Was tust du?", "Als Infinitiv behalten", "Verwerfen", "„Ich möchte dort sein“ zeigt die Grundform. Das unregelmäßige esse endet anders."],
+         ["Welche Regel passt zu esse (sein) und sedēre (sitzen)?", "Infinitive können verschieden enden.", "Nur sedēre ist ein Infinitiv.", "Sein und sitzen sind beide Grundformen."]]
+      ]
+    },
+    {
+      title: "Wer oder was ist da?",
+      question: "Findest du die Person auch am Satzende?",
+      rule: "Das Subjekt findest du mit „Wer oder was?“. Das Prädikat sagt hier, was jemand tut. Für ein Subjekt im Lateinischen steht das Nomen im Nominativ, dem Wer-Fall.",
+      example: "Sedet domina.  ·  Die Herrin sitzt.",
+      tip: "Sedet bedeutet „sitzt“. Wer sitzt? Domina, die Herrin. Sie ist das Subjekt, obwohl sie hinten steht. „Domina sedet“ beschreibt dieselbe Szene.",
+      tasks: [
+        [["Auf der Treppe sitzt ein Freund. Wer sitzt?", "ein Freund", "die Treppe", "Die Treppe beantwortet „Wo?“. Der Freund ist derjenige, der sitzt."],
+         ["Im Garten ruft die Freundin. Wer ruft?", "die Freundin", "der Garten", "Der Garten nennt den Ort. Die Freundin ruft."]],
+        [["Amīca clāmat. Die Freundin ruft. Was ist das Subjekt?", "amīca", "clāmat", "Clāmat bedeutet „ruft“. Die Freundin, amīca, ist die Rufende."],
+         ["Dominus sedet. Der Herr sitzt. Welches Wort ist das Subjekt?", "dominus", "sedet", "Sedet ist die Tätigkeit. Frage, wer sitzt."]],
+        [["Labōrat dominus. Der Herr arbeitet. Wer arbeitet?", "dominus", "labōrat", "Labōrat bedeutet „arbeitet“. Das Subjekt steht diesmal rechts."],
+         ["Clāmat amīcus. Der Freund ruft. Wo ist das Subjekt?", "amīcus", "clāmat", "Der Freund ist der Rufende. Die erste Stelle ist nicht entscheidend."]],
+        [["Amīcus gaudet. Der Freund freut sich. In welchem Fall steht amīcus?", "Nominativ", "Infinitiv", "Wer freut sich? Der Freund. Sein Name steht im Wer-Fall. Infinitiv ist eine Verbform."],
+         ["Sedet amīca. Die Freundin sitzt. Wie heißt der Wer-Fall?", "Nominativ", "Infinitiv", "Amīca ist das Subjekt und steht im Nominativ."]],
+        [["Aqua bedeutet Wasser, fluit bedeutet fließt. Was ist in „Fluit aqua“ das Subjekt?", "aqua", "fluit", "Was fließt? Das Wasser. Auch eine Sache kann Subjekt sein."],
+         ["Cibus bedeutet Essen, placet bedeutet gefällt. Bestimme das Subjekt in „Placet cibus“.", "cibus", "placet", "Was gefällt? Das Essen. Placet ist das Prädikat."]]
+      ]
+    },
+    {
+      title: "Einer ruft, mehrere rufen",
+      question: "Kann ein einziges n die ganze Szene ändern?",
+      rule: "Eine Person steht in der Einzahl (Singular), mehrere in der Mehrzahl (Plural). Achte bei unseren Verben in der dritten Person im Präsens auf -t und -nt. Die Zahl des Verbs muss zum Subjekt passen.",
+      example: "Amīca clāmat.  ·  Amīcae clāmant.",
+      tip: "Die Freundin ruft. Die Freundinnen rufen. Schau zuerst nach -nt. Fehlt das n vor dem t, ist hier eine Person gemeint. Auch amīcus (ein Freund) und amīcī (mehrere Freunde) helfen bei der Entscheidung.",
+      tasks: [
+        [["Sedet bedeutet „sitzt“. Wie viele Personen sind hier gemeint?", "Eine Person", "Mehrere Personen", "Vor dem t steht kein n. Das ist hier die Einzahl."],
+         ["Gaudet bedeutet „freut sich“. Welche Zahl ist das?", "Singular", "Plural", "Gaudet endet auf -t ohne n. Eine Person freut sich."]],
+        [["Labōrant kommt von labōrāre (arbeiten). Welche Form passt?", "Sie arbeiten.", "Er arbeitet.", "Das -nt zeigt die Mehrzahl. Eine Person wäre labōrat."],
+         ["Clāmant kommt von clāmāre (rufen). Wie viele rufen?", "Mehrere", "Eine Person", "Das n vor dem t ist das Signal für mehrere."]],
+        [["Amīcus … Der Freund ruft.", "clāmat", "clāmant", "Amīcus steht hier für einen Freund. Die Form mit -nt meint mehrere."],
+         ["Amīca … Die Freundin sitzt.", "sedet", "sedent", "Eine Freundin braucht hier die Form ohne n."]],
+        [["Amīcī … Die Freunde sitzen.", "sedent", "sedet", "Die Freunde sind mehrere. Bei sedent steht ein n vor dem t."],
+         ["Amīcae … Die Freundinnen arbeiten.", "labōrant", "labōrat", "Zu mehreren Freundinnen gehört die Form mit -nt."]],
+        [["Properāre heißt sich beeilen. Was bedeutet „Properant amīcae“?", "Die Freundinnen beeilen sich.", "Die Freundin beeilt sich.", "Properant endet auf -nt. Amīcae ist hier das Subjekt im Plural, auch am Satzende."],
+         ["Gaudēre heißt sich freuen. Was bedeutet „Gaudent amīcī“?", "Die Freunde freuen sich.", "Der Freund freut sich.", "Das -nt signalisiert Plural. Amīcī nennt hier die Freunde."]]
+      ]
+    }
+  ];
+  const l = lessons[index];
+  if (!l || !Number.isInteger(index)) throw new RangeError("Unbekannte Etappe");
+  const raw = Number(config.grenze);
+  const grenze = raw >= 1 && raw <= 100 ? raw : 80;
+  const count = l.tasks.length, need = Math.ceil(count * grenze / 100);
+  const passed = new Set(), attempts = Array(count).fill(0);
+  let queue = l.tasks.map((_, i) => i), round = 1, ended = false;
+  root.innerHTML = `<style>
+  .legLesson{max-width:38rem;margin:auto;background:#fff6df;color:#34251c;border:2px solid #b28b49;border-radius:20px;padding:clamp(14px,4vw,30px);font:17px/1.5 system-ui;text-align:left}
+  .legLesson h2{font:700 1.65rem/1.18 Georgia,serif;color:#681b35;margin:.6em 0}
+  .legLesson small{font:700 .8rem system-ui;color:#774426}
+  .legLesson p{margin:.9em 0;color:#34251c}
+  .legLesson .legExample{background:#f4dfae;padding:1rem;border-radius:12px;font:700 1.22rem Georgia,serif}
+  .legLesson button{display:block;width:100%;margin:.65em 0 0;background:#6b1935;color:white;min-height:48px;border:2px solid transparent;border-radius:12px;font:600 1rem/1.4 system-ui;white-space:normal;padding:12px;cursor:pointer}
+  .legLesson button:hover,.legLesson button:focus-visible{outline:3px solid #ad701c;outline-offset:2px}
+  .legLesson button:disabled{background:#e4d7bc;color:#443a32;opacity:1;cursor:default}
+  .legLesson button.ok{background:#1d6044;color:white}
+  .legLesson button.no{background:#942932;color:white}
+  </style><section class="legLesson" aria-live="polite"></section>`;
+  const box = root.querySelector(".legLesson");
+  function screen(label, title) {
+    box.innerHTML = `<small>ETAPPE ${index + 1} · ${label}</small><h2 tabindex="-1">${title}</h2>`;
+    box.querySelector("h2").focus({preventScroll:true});
+  }
+  function line(t, cls = "") {
+    const p = document.createElement("p");
+    p.className = cls; p.textContent = t; box.append(p);
+  }
+  function action(t, fn) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = t; b.onclick = fn; box.append(b);
+    return b;
+  }
+  function next() {
+    if (!queue.length) {
+      if (passed.size >= need && (!config.transfer || passed.has(count-1))) {
+        screen("GESCHAFFT", l.title);
+        line(`${passed.size} von ${count} Lernzielen geschafft. Die Etappe ist abgeschlossen.`);
+        if (!passed.has(count - 1)) line("Noch offen bleibt die Anwendung auf ein neues Beispiel.");
+        if (!ended) { ended = true; done(index); }
+      } else {
+        round++;
+        queue = passed.size >= need ? [count-1] : l.tasks.map((_, i) => i).filter(i => !passed.has(i));
+        screen("NOCH EIN VERSUCH", "Nur die offenen Aufgaben");
+        line(`${passed.size} von ${count} geschafft. Zum Abschluss brauchst du ${need}.`);
+        line(l.tip);
+        action("Weiter üben", next);
+      }
+      return;
+    }
+    const id = queue.shift(), pair = l.tasks[id];
+    const [prompt, yes, no, hint] = pair[attempts[id]++ % pair.length];
+    screen((id === count - 1 ? "TRANSFER" : "ÜBUNG") + " · Runde " + round, prompt);
+    const buttons = (Math.random() < .5 ? [yes,no] : [no,yes]).map(a => action(a, () => {
+      for (const b of buttons) { b.disabled = true; b.className = b.textContent === yes ? "ok" : "no"; }
+      if (a === yes) passed.add(id);
+      line(a === yes ? "Richtig!" : "Richtig wäre „" + yes + "“.");
+      line(hint);
+      action(queue.length ? "Weiter" : "Ergebnis", next).focus();
+    }));
+  }
+  screen("ENTDECKEN", l.title);
+  line(l.question); line(l.rule); line(l.example, "legExample"); line(l.tip);
+  line(`Dein Ziel sind ${need} von ${count} Aufgaben. Das letzte Beispiel gehört dazu.`);
+  action("Selbst ausprobieren", next);
+};
+
+</script>
+<script></script>
+<script>
+async function starten(){const response=await fetch('./Menschen.json');if(!response.ok)throw new Error('Datei fehlt');const list=await response.json(), $=id=>document.getElementById(id),root=$('main')
+let current=0,view=list,filter='Alle',query='',speaking=false
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const stop=()=>{if(window.speechSynthesis)speechSynthesis.cancel();speaking=false}
+const ornament='<svg viewBox="0 0 150 156" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="75" cy="78" r="70"/><circle cx="75" cy="78" r="64"/><path d="M20 62L75 31L130 62Z M20 68H130M23 114H127M19 120H131M32 72V110M40 72V110M57 72V110M65 72V110M85 72V110M93 72V110M110 72V110M118 72V110"/><circle cx="75" cy="49" r="6"/></svg>'
+function show(i){
+ stop();current=i
+ const a=view[i];if(!a)return catalogue()
+ const stage=a.etappe, idx=list.indexOf(a)
+ document.querySelector('footer').style.display='flex';$('all').textContent='Alle Personen';$('all').onclick=catalogue
+ const section=stage?'Etappe '+stage:'Reserve '+a.reserve
+ root.innerHTML='<article><div class="hero">'+ornament+'<div class="caps">'+section+' · '+safe(a.gebiet)+'</div><h1>'+safe(a.name)+'</h1><div class="meta">Geboren '+safe(a.geburt)+' · '+safe(a.region)+'</div><div class="rail">'+Array.from({length:6},(_,n)=>'<i class="'+(n===a.gruppe-1?'now':n<a.gruppe-1?'old':'')+'"></i>').join('')+'</div></div><div class="body"><div class="label">Was '+safe(a.name)+' tat</div><p>'+safe(a.tat)+'</p><div class="label">Warum der Name bekannt ist</div><p>'+safe(a.bedeutung)+'</p><div class="links"><a target="_blank" rel="noopener noreferrer" href="'+safe(a.quelle)+'">Mehr erfahren ↗</a><button id="read">▷ Vorlesen</button></div><div id="extra"></div></div></article>'
+ $('pos').textContent=(i+1)+' von '+view.length
+ $('prev').disabled=i===0;$('next').disabled=i===view.length-1
+ const speak=$('read');if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)speak.hidden=true
+ speak.onclick=()=>{if(speaking){stop();speak.textContent='▷ Vorlesen';return}
+ const u=new SpeechSynthesisUtterance([a.name,'Geboren '+a.geburt+' in der Region '+a.region,a.tat,a.bedeutung].join('. '));u.lang='de-DE';u.rate=.94;u.onend=()=>{speak.textContent='▷ Vorlesen';speaking=false};u.onerror=()=>{speak.textContent='Stimme nicht verfügbar';speaking=false};speaking=true;speak.textContent='■ Stopp';speechSynthesis.speak(u)}
+ if(stage&&stage<=3&&typeof window.lektion==='function'){
+ const b=document.createElement('button');b.className='go';b.textContent='Etappe '+stage+' beginnen';$('extra').append(b)
+ b.onclick=()=>{stop();document.querySelector('footer').style.display='none';$('all').textContent='Zum Porträt';$('all').onclick=()=>show(i);window.lektion(root,stage-1,{transfer:true},()=>{const next=document.createElement('button');next.className='go';next.textContent=stage<3?'Zur nächsten Etappe':'Zur Übersicht';next.onclick=()=>{if(stage===3)return catalogue();view=list.filter(x=>x.etappe);show(stage)};root.append(next)});window.scrollTo(0,0)}
+ }
+ window.scrollTo(0,0)
+}
+function catalogue(){
+ stop();$('all').textContent='Zum Porträt';$('all').onclick=()=>{if(!view.length){view=list;current=0}show(Math.min(current,view.length-1))}
+ document.querySelector('footer').style.display='none'
+ root.innerHTML='<section class="panel"><p class="caps">175 Etappen · 65 in Reserve</p><h2>Menschen der Geschichte</h2><p>Die ersten drei Etappen führen in die Lateinprobe. Alle anderen zeigen die Einstiegsseite. Ungefähre Geburtsjahre bestimmen die Reihenfolge nur grob.</p><input type="search" id="find" aria-label="Person, Region oder Thema suchen" placeholder="Name, Region oder Thema"><select aria-label="Auswahl" id="filter"><option>Alle</option><option>Etappen</option><option>Reserve</option></select><div class="note" id="count"></div><div id="toc"></div></section>'
+ $('find').value=query;$('filter').value=filter
+ function render(){query=$('find').value;filter=$('filter').value;view=list.filter(a=>(filter==='Alle'||(filter==='Reserve'?a.reserve:a.etappe))&&[a.name,a.region,a.gebiet,a.geburt,a.tat,a.bedeutung,a.etappe?'Etappe '+a.etappe:'Reserve '+a.reserve].join(' ').toLowerCase().includes(query.trim().toLowerCase()));$('count').textContent=view.length+' Treffer';$('toc').replaceChildren()
+ view.forEach((a,i)=>{const b=document.createElement('button');b.className='entry';b.innerHTML='<span class="num">'+(a.etappe?'E '+a.etappe:'R '+a.reserve)+'</span><span><b>'+safe(a.name)+'</b><small>'+safe(a.geburt)+' · '+safe(a.gebiet)+'</small></span>';b.onclick=()=>show(i);$('toc').append(b)})}
+ $('find').oninput=$('filter').onchange=render;render();window.scrollTo(0,0)
+}
+$('prev').onclick=()=>show(current-1);$('next').onclick=()=>show(current+1)
+const pick=list.findIndex(a=>a.etappe===Number(location.hash.slice(1)));show(pick<0?0:pick)
+}
+starten().catch(()=>document.getElementById('main').textContent='Menschen.json konnte nicht geladen werden. Bitte die Seite über den Projektserver aufrufen.')</script></html>

@@ -1931,8 +1931,8 @@ const DATA=[
    {
     "title": "Wer macht was?",
     "body": "Im Satz heißt die Antwort auf „Wer oder was?“ Subjekt. Es steht im Nominativ. Was über das Subjekt ausgesagt wird, zeigt hier das Verb. Es heißt im Satz Prädikat.",
-    "example": "Den Hund ruft die Freundin. → Wer ruft? Die Freundin.",
-    "why": "„Ruft“ ist das Prädikat, „die Freundin“ das Subjekt. Das erste Namenwort im Satz kann dich auf die falsche Spur führen."
+    "example": "Die Freundin ruft. → Jetzt ruft die Freundin. Wer ruft in beiden Sätzen?",
+    "why": "„Die Freundin“ ist beide Male das Subjekt, „ruft“ das Prädikat. Mit „jetzt“ am Anfang steht das Subjekt hinter dem Verb. Der Artikel gehört hier zum deutschen Subjekt."
    },
    {
     "title": "Vom Stamm zum Satz",
@@ -1943,8 +1943,8 @@ const DATA=[
    {
     "title": "Ein Team im Satz",
     "body": "Subjekt und Prädikat passen in der Zahl zusammen. Achte zuerst auf -nt. Das sind mehrere. Ein -t ohne n zeigt hier eine Person an.",
-    "example": "Amīca clāmat. → Die Freundin ruft.   ·   Clāmant amīcae. → Die Freundinnen rufen.",
-    "why": "Auch wenn das Verb vorne steht, zeigt die Endung die Zahl. nōn verneint die Aussage. Amīca nōn clāmat. → Die Freundin ruft nicht."
+    "example": "Amīca clāmat. / Clāmat amīca. → Die Freundin ruft. Auch im Plural geht beides. Amīcae clāmant. / Clāmant amīcae. → Die Freundinnen rufen.",
+    "why": "Im Deutschen steht „ruft“ hier an zweiter Stelle. „Die Freundin“ zählt zusammen als ein Teil. Im Lateinischen kann das Verb hier auch vorne stehen. Mit nōn verneinst du die Aussage. Amīca nōn clāmat. → Die Freundin ruft nicht."
    },
    {
     "title": "Ein Verb als ganzer Satz",
@@ -2130,41 +2130,55 @@ const DATA=[
     "optionen": [],
     "ok": [
      "Die Sklaven arbeiten.",
-     "Die Diener arbeiten.",
-     "Die versklavten Männer arbeiten.",
-     "Die versklavten Menschen arbeiten.",
      "Die Sklaven leiden.",
-     "Die Diener leiden.",
      "Die Sklaven schuften.",
-     "Die Diener schuften.",
      "Die Sklaven strengen sich an.",
+     "Die Sklaven mühen sich ab.",
+     "Die Sklaven plagen sich.",
+     "Die Diener arbeiten.",
+     "Die Diener leiden.",
+     "Die Diener schuften.",
      "Die Diener strengen sich an.",
+     "Die Diener mühen sich ab.",
+     "Die Diener plagen sich.",
+     "Die versklavten Männer arbeiten.",
      "Die versklavten Männer leiden.",
-     "Die versklavten Menschen leiden."
+     "Die versklavten Männer schuften.",
+     "Die versklavten Männer strengen sich an.",
+     "Die versklavten Männer mühen sich ab.",
+     "Die versklavten Männer plagen sich.",
+     "Die versklavten Menschen arbeiten.",
+     "Die versklavten Menschen leiden.",
+     "Die versklavten Menschen schuften.",
+     "Die versklavten Menschen strengen sich an.",
+     "Die versklavten Menschen mühen sich ab.",
+     "Die versklavten Menschen plagen sich."
     ],
     "alternativen": [
      "Der Sklave arbeitet.",
      "Die Sklaven sitzen."
     ],
     "hilfe": "Schau zuerst auf -nt. Prüfe dann bei servī, ob die Endung dazu passt.",
-    "warum": "Die Freundin sitzt. Im zweiten Satz steht das Prädikat labōrant vorne. Wer arbeitet? servī ist das Subjekt. Die Endungen -ī und -nt zeigen die Mehrzahl. Im Deutschen steht hier zuerst das Subjekt mit dem Artikel „die“."
+    "warum": "Die Freundin sitzt. Im zweiten Satz steht das Prädikat labōrant vorne. Wer arbeitet? servī ist das Subjekt. Die Endungen -ī und -nt zeigen die Mehrzahl. Im Deutschen steht hier zuerst das Subjekt mit dem Artikel „die“. Der Artikel „die“ kommt beim Übersetzen hinzu. Auch „Labōrant.“ ist ein ganzer Satz. Bei „Sie arbeiten“ kommt das Pronomen „sie“ hinzu. Die Endung -nt zeigt schon die Mehrzahl."
    },
    {
     "ziel": "Satzrollen",
     "phase": "ueben",
     "typ": "tippen",
-    "frage": "Tippe nur das Prädikat im zweiten Satz ab.",
-    "beispiel": "Dominus clāmat. Nunc properat amīca.",
+    "frage": "Schreibe beide Prädikate ab, zuerst das lateinische, dann das deutsche. Trenne sie mit einem Leerzeichen.",
+    "beispiel": "Nunc properat amīca. → Jetzt eilt die Freundin.",
     "optionen": [],
     "ok": [
-     "properat"
+     "properat eilt",
+     "properat und eilt"
     ],
-    "hilfe": "Suche die Handlung im zweiten Satz. Sie muss nicht am Ende stehen.",
-    "warum": "properat bedeutet „sie beeilt sich“. Das ist die Aussage über amīca. nunc heißt jetzt.",
+    "hilfe": "Was tut die Freundin? Suche in jedem Satz das Verb.",
+    "warum": "properat und „eilt“ sagen, was die Freundin tut. Das Subjekt steht hier in beiden Sprachen hinter dem Prädikat. nunc und „jetzt“ sagen nur, wann das passiert.",
     "alternativen": [
-     "amīca",
-     "nunc"
-    ]
+     "amīca die Freundin",
+     "nunc jetzt"
+    ],
+    "rollenpaar": true
    },
    {
     "ziel": "Satzrollen",
@@ -2341,113 +2355,141 @@ const DATA=[
     "ziel": "Satzrollen",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Schreibe nur das Subjekt des ersten Satzes ab.",
-    "beispiel": "Sedent dominae. Amīcus properat.",
+    "frage": "Schreibe beide Subjekte ab, zuerst das lateinische, dann das deutsche mit Artikel. Trenne sie mit einem Leerzeichen.",
+    "beispiel": "Sedent dominae. → Die Herrinnen sitzen.",
     "optionen": [],
     "ok": [
-     "dominae"
+     "dominae die Herrinnen",
+     "dominae und die Herrinnen"
     ],
-    "hilfe": "Wer sitzt? Lies beide Aussagen getrennt.",
-    "warum": "Im ersten Satz heißt das Prädikat sedent. Die Herrinnen sitzen, also ist dominae das Subjekt.",
+    "hilfe": "Wer sitzt? Frage in beiden Sprachen und achte auf den Artikel.",
+    "warum": "dominae steht hinter dem Prädikat sedent. „Die Herrinnen“ steht als Wortgruppe vor „sitzen“. Beide Subjekte antworten auf „Wer sitzt?“. Die Stellung wechselt, die Rolle bleibt gleich.",
     "alternativen": [
-     "Sedent",
-     "Amīcus"
+     "sedent sitzen",
+     "dominae sitzen"
     ],
     "nachprobe": {
      "ziel": "Satzrollen",
      "phase": "pruefen",
      "typ": "tippen",
-     "frage": "Schreibe nur das Subjekt des zweiten Satzes ab.",
-     "beispiel": "Amīca properat. Servī labōrant.",
+     "frage": "Schreibe beide Subjekte ab, zuerst das deutsche mit Artikel, dann das lateinische. Trenne sie mit einem Leerzeichen.",
+     "beispiel": "Die Freunde freuen sich. → Gaudent amīcī.",
      "optionen": [],
      "ok": [
-      "servī"
+      "die Freunde amīcī",
+      "die Freunde und amīcī"
      ],
      "alternativen": [
-      "amīca",
-      "labōrant"
+      "freuen sich gaudent",
+      "die Freunde gaudent"
      ],
-     "hilfe": "Wer arbeitet im zweiten Satz?",
-     "warum": "servī sind die Sklaven. Sie sind das Subjekt von labōrant."
-    }
+     "hilfe": "Wer freut sich? Suche in beiden Sätzen die ganze Antwort.",
+     "warum": "„Die Freunde“ und amīcī sind die Subjekte. Im deutschen Satz steht das Subjekt vorne, im lateinischen hier hinter gaudent. Das Verb zeigt mit -nt die Mehrzahl.",
+     "rollenpaar": true
+    },
+    "rollenpaar": true
    },
    {
     "ziel": "Satzrollen",
     "phase": "pruefen",
-    "typ": "wahl",
-    "frage": "Welche beiden Wörter sind die Prädikate?",
-    "beispiel": "Dominus sedet, sed servae clāmant.",
-    "optionen": [
-     "Dominus und servae",
-     "sedet und clāmant",
-     "sed und servae"
-    ],
+    "typ": "tippen",
+    "frage": "Schreibe beide lateinischen Prädikate in der Reihenfolge im Satz ab. Verbinde sie mit „und“.",
+    "beispiel": "Dominus sedet, sed clāmant servae.",
+    "optionen": [],
     "ok": [
-     "sedet und clāmant"
+     "sedet und clāmant",
+     "sedet clāmant"
     ],
     "hilfe": "Frage für beide Satzteile, was die genannten Personen tun.",
-    "warum": "sedet und clāmant sagen aus, was geschieht. sed bedeutet hier „aber“."
+    "warum": "sedet sagt, was der Herr tut. clāmant sagt, was die Sklavinnen tun. Das erste Prädikat steht hinter seinem Subjekt, das zweite davor. sed heißt „aber“.",
+    "alternativen": [
+     "dominus und servae",
+     "sedet und servae"
+    ]
    },
    {
     "ziel": "Satzrollen",
     "slot": "wortvergleich",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Warum haben die deutschen Sätze je ein Wort mehr? Ergänze die Erklärung. Schreibe nur die beiden fehlenden Wörter mit einem Leerzeichen.",
-    "beispiel": "Serva properat. Clāmat. → Die Sklavin eilt. Sie ruft. Im Lateinischen gibt es keinen ___. An der ___ -t erkennst du die dritte Person in der Einzahl.",
+    "frage": "Ergänze die Erklärung. Schreibe nur die drei fehlenden Fachwörter in der Reihenfolge der Lücken.",
+    "beispiel": "Serva properat. Clāmat. → Die Sklavin eilt. Sie ruft. · „Die“ ist ein ___. Diese Wortart fehlt im Lateinischen. „Sie“ ist ein ___ und ersetzt „die Sklavin“. Die dritte Person in der Einzahl erkennst du schon an der ___ -t.",
     "optionen": [],
     "ok": [
-     "Artikel Verbendung",
-     "Artikel Endung",
-     "Artikel und Verbendung",
-     "Artikel und Endung",
-     "Artikel Personalendung",
-     "Artikel und Personalendung"
+     "Artikel Pronomen Endung",
+     "Artikel Personalpronomen Endung",
+     "Artikel Pronomen Verbendung",
+     "Artikel Personalpronomen Verbendung",
+     "Artikel Pronomen Personalendung",
+     "Artikel Personalpronomen Personalendung"
     ],
     "alternativen": [
-     "Artikel Grundform",
-     "Nominativ Endung"
+     "Artikel Nomen Endung",
+     "Pronomen Artikel Endung"
     ],
-    "hilfe": "Was für ein Wort ist „die“ vor „Sklavin“? Vergleiche dann clāmat mit clāmant.",
+    "hilfe": "Was ist „die“ vor „Sklavin“? Welches Wort vertritt die Sklavin im zweiten Satz? Was zeigt -t?",
     "warum": "„Die“ ist der deutsche Artikel. Latein hat keine Artikel. Die Verbendung -t zeigt die dritte Person in der Einzahl. Im Deutschen ergänzt du das Pronomen „sie“. Wer gemeint ist, zeigt der erste Satz.",
     "nachprobe": {
      "ziel": "Satzrollen",
      "slot": "vergleich-neu",
      "phase": "pruefen",
      "typ": "tippen",
-     "frage": "Warum sind im Deutschen zwei Wörter mehr nötig? Schreibe nur die beiden fehlenden Wörter in der Reihenfolge der Lücken.",
-     "beispiel": "Sedent. Dominus labōrat. → Sie sitzen. Der Herr arbeitet. Die ___ -nt zeigt schon, dass mehrere sitzen. Vor „Herr“ steht im Deutschen ein ___.",
+     "frage": "Ergänze die Erklärung. Schreibe nur die drei fehlenden Fachwörter in der Reihenfolge der Lücken.",
+     "beispiel": "Sedent. Dominus labōrat. → Sie sitzen. Der Herr arbeitet. · Die ___ -nt zeigt schon die dritte Person der Mehrzahl. Im Deutschen ergänzen wir „sie“. Die Wortart heißt ___. „Der“ ist ein ___, den es im Lateinischen nicht gibt.",
      "optionen": [],
      "ok": [
-      "Endung Artikel",
-      "Verbendung Artikel",
-      "Personalendung Artikel",
-      "Endung und Artikel",
-      "Verbendung und Artikel",
-      "Endung bestimmter Artikel",
-      "Verbendung bestimmter Artikel"
+      "Endung Pronomen Artikel",
+      "Endung Personalpronomen Artikel",
+      "Verbendung Pronomen Artikel",
+      "Verbendung Personalpronomen Artikel",
+      "Personalendung Pronomen Artikel",
+      "Personalendung Personalpronomen Artikel"
      ],
      "alternativen": [
-      "Grundform Artikel",
-      "Endung Pronomen"
+      "Endung Artikel Pronomen",
+      "Grundform Pronomen Artikel"
      ],
-     "hilfe": "Schau auf -nt. Welche Art von Wort ist „der“ vor „Herr“?",
-     "warum": "Die Endung -nt zeigt mehrere Personen. Im Deutschen ergänzt du das Pronomen „sie“. Der Artikel „der“ hat hier kein eigenes lateinisches Wort."
-    }
+     "hilfe": "Schau auf -nt. Was vertritt die Personen im Deutschen? Welche Art von Wort ist „der“ vor „Herr“?",
+     "warum": "Die Endung -nt zeigt mehrere Personen. Im Deutschen ergänzt du das Pronomen „sie“. Der Artikel „der“ hat hier kein eigenes lateinisches Wort.",
+     "selbstvergleich": true
+    },
+    "selbstvergleich": true
    },
    {
     "ziel": "Satzrollen",
     "phase": "pruefen",
     "typ": "tippen",
     "frage": "Übersetze mit „die“ und „aber“.",
-    "beispiel": "Amīca labōrat, sed amīcae sedent.",
+    "beispiel": "Labōrat amīca, sed amīcae sedent.",
     "optionen": [],
     "ok": [
      "Die Freundin arbeitet, aber die Freundinnen sitzen.",
-     "Die Freundin leidet, aber die Freundinnen sitzen."
+     "Die Freundin leidet, aber die Freundinnen sitzen.",
+     "Die Freundin schuftet, aber die Freundinnen sitzen.",
+     "Die Freundin müht sich ab, aber die Freundinnen sitzen.",
+     "Die Freundin plagt sich, aber die Freundinnen sitzen.",
+     "Die Freundin strengt sich an, aber die Freundinnen sitzen.",
+     "Die Freundin arbeitet, aber die Freundinnen sitzen da.",
+     "Die Freundin leidet, aber die Freundinnen sitzen da.",
+     "Die Freundin schuftet, aber die Freundinnen sitzen da.",
+     "Die Freundin müht sich ab, aber die Freundinnen sitzen da.",
+     "Die Freundin plagt sich, aber die Freundinnen sitzen da.",
+     "Die Freundin strengt sich an, aber die Freundinnen sitzen da.",
+     "Die Freundin arbeitet, aber die Freundinnen sitzen dort.",
+     "Die Freundin leidet, aber die Freundinnen sitzen dort.",
+     "Die Freundin schuftet, aber die Freundinnen sitzen dort.",
+     "Die Freundin müht sich ab, aber die Freundinnen sitzen dort.",
+     "Die Freundin plagt sich, aber die Freundinnen sitzen dort.",
+     "Die Freundin strengt sich an, aber die Freundinnen sitzen dort.",
+     "Die Freundin arbeitet, aber die Freundinnen sitzen still.",
+     "Die Freundin leidet, aber die Freundinnen sitzen still.",
+     "Die Freundin schuftet, aber die Freundinnen sitzen still.",
+     "Die Freundin müht sich ab, aber die Freundinnen sitzen still.",
+     "Die Freundin plagt sich, aber die Freundinnen sitzen still.",
+     "Die Freundin strengt sich an, aber die Freundinnen sitzen still."
     ],
     "hilfe": "Prüfe die Verbzahl auf beiden Seiten von sed.",
-    "warum": "Die Freundin ist eine Person. Die Freundinnen sind mehrere. Die Endungen -t und -nt passen dazu.",
+    "warum": "labōrat steht hier vor dem Subjekt amīca. Im Deutschen beginnst du mit „die Freundin“. Die Endung -t passt zu einer Person, -nt bei sedent zu mehreren Freundinnen.",
     "alternativen": [
      "Die Freundinnen arbeiten, aber die Freundin sitzt.",
      "Die Freundin sitzt, aber die Freundinnen arbeiten."
@@ -2457,7 +2499,7 @@ const DATA=[
      "phase": "pruefen",
      "typ": "tippen",
      "frage": "Übersetze mit bestimmten Artikeln und „aber“.",
-     "beispiel": "Amīcus sedet, sed dominae properant.",
+     "beispiel": "Amīcus sedet, sed properant dominae.",
      "optionen": [],
      "ok": [
       "Der Freund sitzt, aber die Hausherrinnen beeilen sich.",
@@ -2474,14 +2516,59 @@ const DATA=[
       "Der Freund sitzt, aber die Herrinnen des Hauses eilen.",
       "Der Freund sitzt, aber die Herrinnen des Hauses hasten.",
       "Der Freund sitzt, aber die Herrinnen des Hauses sputen sich.",
-      "Der Freund sitzt, aber die Herrinnen des Hauses hetzen sich ab."
+      "Der Freund sitzt, aber die Herrinnen des Hauses hetzen sich ab.",
+      "Der Freund sitzt da, aber die Hausherrinnen beeilen sich.",
+      "Der Freund sitzt da, aber die Hausherrinnen eilen.",
+      "Der Freund sitzt da, aber die Hausherrinnen hasten.",
+      "Der Freund sitzt da, aber die Hausherrinnen sputen sich.",
+      "Der Freund sitzt da, aber die Hausherrinnen hetzen sich ab.",
+      "Der Freund sitzt da, aber die Herrinnen beeilen sich.",
+      "Der Freund sitzt da, aber die Herrinnen eilen.",
+      "Der Freund sitzt da, aber die Herrinnen hasten.",
+      "Der Freund sitzt da, aber die Herrinnen sputen sich.",
+      "Der Freund sitzt da, aber die Herrinnen hetzen sich ab.",
+      "Der Freund sitzt da, aber die Herrinnen des Hauses beeilen sich.",
+      "Der Freund sitzt da, aber die Herrinnen des Hauses eilen.",
+      "Der Freund sitzt da, aber die Herrinnen des Hauses hasten.",
+      "Der Freund sitzt da, aber die Herrinnen des Hauses sputen sich.",
+      "Der Freund sitzt da, aber die Herrinnen des Hauses hetzen sich ab.",
+      "Der Freund sitzt dort, aber die Hausherrinnen beeilen sich.",
+      "Der Freund sitzt dort, aber die Hausherrinnen eilen.",
+      "Der Freund sitzt dort, aber die Hausherrinnen hasten.",
+      "Der Freund sitzt dort, aber die Hausherrinnen sputen sich.",
+      "Der Freund sitzt dort, aber die Hausherrinnen hetzen sich ab.",
+      "Der Freund sitzt dort, aber die Herrinnen beeilen sich.",
+      "Der Freund sitzt dort, aber die Herrinnen eilen.",
+      "Der Freund sitzt dort, aber die Herrinnen hasten.",
+      "Der Freund sitzt dort, aber die Herrinnen sputen sich.",
+      "Der Freund sitzt dort, aber die Herrinnen hetzen sich ab.",
+      "Der Freund sitzt dort, aber die Herrinnen des Hauses beeilen sich.",
+      "Der Freund sitzt dort, aber die Herrinnen des Hauses eilen.",
+      "Der Freund sitzt dort, aber die Herrinnen des Hauses hasten.",
+      "Der Freund sitzt dort, aber die Herrinnen des Hauses sputen sich.",
+      "Der Freund sitzt dort, aber die Herrinnen des Hauses hetzen sich ab.",
+      "Der Freund sitzt still, aber die Hausherrinnen beeilen sich.",
+      "Der Freund sitzt still, aber die Hausherrinnen eilen.",
+      "Der Freund sitzt still, aber die Hausherrinnen hasten.",
+      "Der Freund sitzt still, aber die Hausherrinnen sputen sich.",
+      "Der Freund sitzt still, aber die Hausherrinnen hetzen sich ab.",
+      "Der Freund sitzt still, aber die Herrinnen beeilen sich.",
+      "Der Freund sitzt still, aber die Herrinnen eilen.",
+      "Der Freund sitzt still, aber die Herrinnen hasten.",
+      "Der Freund sitzt still, aber die Herrinnen sputen sich.",
+      "Der Freund sitzt still, aber die Herrinnen hetzen sich ab.",
+      "Der Freund sitzt still, aber die Herrinnen des Hauses beeilen sich.",
+      "Der Freund sitzt still, aber die Herrinnen des Hauses eilen.",
+      "Der Freund sitzt still, aber die Herrinnen des Hauses hasten.",
+      "Der Freund sitzt still, aber die Herrinnen des Hauses sputen sich.",
+      "Der Freund sitzt still, aber die Herrinnen des Hauses hetzen sich ab."
      ],
      "alternativen": [
       "Die Freunde sitzen, aber die Hausherrin eilt.",
       "Der Freund eilt, aber die Hausherrinnen sitzen."
      ],
      "hilfe": "Prüfe die Endungen der beiden Verben.",
-     "warum": "amīcus ist einer, dominae sind mehrere. sed verbindet hier die beiden Sätze mit „aber“."
+     "warum": "amīcus ist einer. Hinter sed steht zuerst das Verb properant. Wer eilt? Die Herrinnen. Im Deutschen folgt hier auf „aber“ zuerst das Subjekt."
     }
    },
    {
@@ -2859,7 +2946,7 @@ const DATA=[
    {
     "ziel": "Satzrollen",
     "frage": "Schreibe beide Prädikate in der Reihenfolge ab. Verbinde sie mit „und“.",
-    "beispiel": "Amīcus properat, sed dominae sedent.",
+    "beispiel": "Properat amīcus, sed dominae sedent.",
     "ok": [
      "properat und sedent",
      "properat sedent"
@@ -2999,7 +3086,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-satzgrund-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-satzrollen-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 // Für die Redeeinleitung zählt das ergänzte Verb. Satzzeichen werden nicht bewertet.
@@ -3013,7 +3100,7 @@ function passtOhneGrund(s,q){
 }
 const valid=(s,item)=>{
  const clean=x=>norm(item.ziel==='Wörtliche Rede'?x.replace(/[‚‘’'‹›:]/g,' '):x)
- const input=item.grund?satzEingabe(s):clean(item.genusvergleich?s.replace(/[–—/|]+/g,' '):s)
+ const input=item.grund?satzEingabe(s):clean((item.genusvergleich||item.rollenpaar||['wortvergleich','vergleich-neu'].includes(item.slot))?s.replace(/[–—/|]+/g,' '):s)
  return !!input&&item.ok.some(x=>clean(x)===input)
 }
 const session=DATA.map(()=>({at:0,results:{},added:false,done:false,active:false,queue:[]}));let current=0,state,step,locked=false
@@ -3128,7 +3215,14 @@ function render(){
  btn('Weiter',next);return
  }
  const heading=step.mix?'Wer hilft mit? · '+step.mix+' von 3':{ueben:'Ausprobieren',pruefen:'Selbst lösen',wortde:'Auf Deutsch',wortla:'Auf Latein'}[step.phase]
- page(state.choice||state.pending?.[2]?'Mit Auswahl':step.retry?'Noch einmal selbst versuchen':heading,'<h2>'+el(step.frage)+'</h2>'+(step.beispiel?'<div class="example">'+el(step.beispiel)+'</div>':'')+(step.rueckblick?'<details><summary>Bisherige Geschichte</summary><p lang="la">'+el(step.rueckblick)+'</p></details>':'')+'<div id="act"></div><div id="result" aria-live="polite"></div>')
+ if(step.selbstvergleich){
+   // Freier Entwurf nur im Textfeld. Der Abgleich wertet allein die drei Fachwörter.
+   const [paar,luecken]=step.beispiel.split(" · ")
+   const offen=state.choice||state.pending
+   const feld=offen?'':'<label for="erklaerung">Warum haben die deutschen Sätze je ein Wort mehr? Schreibe beide Gründe in eigenen Worten.</label><textarea id="erklaerung" rows="3" style="display:block;width:100%;font:inherit" autocomplete="off" spellcheck="false"></textarea><p class="quiet">Zum Selbstvergleich. Dein Text wird weder bewertet noch gespeichert und verschwindet beim Verlassen der Aufgabe.</p>'
+   page(heading,'<div class="example">'+el(paar)+'</div>'+feld+
+     '<details id="abgleich"'+(offen?' open':'')+'><summary>Mit der Erklärung vergleichen und Fachwörter prüfen</summary><p>'+el(step.frage)+'</p><div class="example">'+el(luecken)+'</div><div id="act"></div></details><div id="result" aria-live="polite"></div>')
+ }else page(state.choice||state.pending?.[2]?'Mit Auswahl':step.retry?'Noch einmal selbst versuchen':heading,'<h2>'+el(step.frage)+'</h2>'+(step.beispiel?'<div class="example">'+el(step.beispiel)+'</div>':'')+(step.rueckblick?'<details><summary>Bisherige Geschichte</summary><p lang="la">'+el(step.rueckblick)+'</p></details>':'')+'<div id="act"></div><div id="result" aria-live="polite"></div>')
  if(state.focused && step.retry && state.practice?.[step.key]?.left>1 && !state.pending){
    $('result').textContent='Löse diese Aufgabe noch zweimal ohne Hilfe, in zwei getrennten Runden.'
  }
@@ -3146,7 +3240,14 @@ function render(){
    const assisted=!!state.choice
    if(!assisted&&!skip&&step.typ==='tippen'&&!valid(s,step)){
      state.choice=choiceOptions(step)
-     return render()
+     const notiz=step.selbstvergleich?$('erklaerung')?.value:null
+     render()
+     if(notiz){
+       const vergleich=document.createElement('p')
+       vergleich.textContent='Deine Erklärung zum Vergleich · '+notiz
+       $('abgleich').append(vergleich)
+     }
+     return
    }
    state.choice=null
    state.pending=[s,skip,assisted]
@@ -3200,7 +3301,7 @@ function feedback(s,skip,assisted=false){
      wrong ? {...prior,misses:prior.misses+1,left:prior.misses?2:Math.max(1,prior.left)} :
      {...prior,left:Math.max(1,prior.left)}
  }
- const answer=step.la?step.la+' · '+(step.phase==='wortla'?step.beispiel:solution):solution
+ const answer=step.selbstvergleich?'Geprüfte Fachwörter · '+solution:step.la?step.la+' · '+(step.phase==='wortla'?step.beispiel:solution):solution
  const detail=step.la ? step.warum : [step.hilfe,step.warum].filter(Boolean).join(' ')
  const repeated=!step.la && tracked && !correct && !skip && !assisted &&
    practice[id]?.lastWrong===norm(s)

@@ -61,6 +61,12 @@ test('E2 · Fachsprache wird vorbereitet und frei nachgewiesen',()=>{
 test('E3 · Wortvergleich prüft Satzrollen mit eigener Nachprobe',()=>{
   const q=queue(2).find(x=>x.slot==='wortvergleich')
   a.ok(q,'Wortvergleich fehlt')
+  for(const [task,correct,incomplete] of [[q,'Artikel Pronomen Endung','Artikel Endung'],[q.nachprobe,'Endung Pronomen Artikel','Endung Artikel']]){
+    a.equal(task.beispiel.match(/___/g).length,3)
+    a.ok(valid(correct,task))
+    a.ok(!valid(incomplete,task))
+    for(const bad of task.alternativen)a.ok(!valid(bad,task))
+  }
   a.equal(q.ziel,'Satzrollen')
   a.equal(q.phase,'pruefen')
   checkFree(2,q)
@@ -113,7 +119,7 @@ test('Nach Änderungen erneut blind gelöst – klare Trennung von Begriff und T
   const neu=[...qs,...queue(2).filter(q=>['konjugieren','wortvergleich'].includes(q.slot))]
   const alle=[...neu,h.read('DATA[1].parallel').find(q=>q.ziel==='Fachsprache'),...neu.map(q=>q.nachprobe).filter(Boolean)]
   const blind=['Kasus und Numerus','Der Numerus','domin a','O','serv us','A O','deklinieren','Zahl Fall',
-    'konjugieren labōrat','Artikel Endung','domin ae','O A','deklinieren','Kasus Numerus','konjugieren sedent','Endung Artikel']
+    'konjugieren labōrat','Artikel – Personalpronomen – Personalendung','domin ae','O A','deklinieren','Kasus Numerus','konjugieren sedent','Personalendung – Personalpronomen – Artikel']
   a.equal(alle.length,blind.length)
   for(const [i,q] of alle.entries()){
     a.ok(valid(blind[i],q),q.slot)
@@ -145,5 +151,36 @@ test('Jede neue Teilfrage erhält bei einem einzelnen Ausfall die passende Nachp
       a.equal(ui.read('learningEvidence(state,DATA[current]).passed'),false)
       a.equal(ui.read('state.results['+q.key+'].first'),false)
     }
+  }
+})
+
+test('U8 · eigener Text vor der Erklärung, keine Wertung oder Ablage der Notiz',()=>{
+  for(const nachprobe of [false,true])for(const hilfe of [false,true]){
+    const ui=setup(original)
+    ui.read('current=2;state=session[current];state.active=true;state.queue=tasks(DATA[2]);state.at=44')
+    if(nachprobe)ui.read('state.queue[44]={...state.queue[44].nachprobe,key:"test",vertiefung:true}')
+    ui.read('render()')
+    const get=id=>ui.doc.getElementById(id)
+    const q=ui.read('step')
+    a.equal(q.selbstvergleich,true)
+    const [paar,luecken]=q.beispiel.split(' · ')
+    a.ok(paar.includes('→')&&!paar.includes('___'))
+    a.equal(get('root').querySelector('.example').textContent,paar)
+    a.ok(get('abgleich').textContent.includes(luecken))
+    a.ok(!Object.hasOwn(get('abgleich').attrs,'open'))
+    const notiz='Probe <b>Gedanke</b>'
+    get('erklaerung').value=notiz
+    a.equal(ui.read('Object.keys(state.results).length'),0)
+    get('abgleich').open=true
+    get('answer').value=hilfe?'unbekannt':q.ok[0]
+    ui.click('#act','Prüfen')
+    if(hilfe){
+      a.ok(get('abgleich').textContent.includes(notiz))
+      a.equal(get('abgleich').querySelectorAll('b').length,0)
+      ui.click('#act',q.ok[0])
+    }
+    a.ok(get('result').textContent.includes('Geprüfte Fachwörter'))
+    a.ok(!ui.read('JSON.stringify(session)').includes(notiz))
+    if(!nachprobe)a.equal(ui.read('state.results[step.key].first'),!hilfe)
   }
 })

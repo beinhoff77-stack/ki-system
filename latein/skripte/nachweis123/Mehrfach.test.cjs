@@ -163,15 +163,42 @@ const blind={
  "3-9": "serva und ōtia",
  "3-10": "sie rufen",
  "3-11": "konjugieren sedent",
- "3-12": "Servī",
+ "3-12": "Die Freunde – amīcī",
  "3-13": "properat und sedent",
- "3-14": "Endung Artikel",
+ "3-14": "Personalendung – Personalpronomen – Artikel",
  "3-15": "Der Freund sitzt, aber die Herrinnen eilen",
  "3-23": "sedent",
  "3-24": "Die Freundin und die Sklavin freuen sich",
  "3-25": "der Herr",
  "3-26": "Der Sklave sagt: Die Herrin ruft",
  "3-27": "Neutrum Femininum die"
+}
+// Blindantworten, umgekehrte Rollen und unvollständige Lösungen.
+{
+ const queue=fixture(2).queue
+ const valid=read('valid')
+ for(const [at,antwort,fehler] of [
+  [21,'properat – eilt',['eilt properat','properat','amīca die Freundin']],
+  [37,'dominae – Die Herrinnen',['dominae','dominae Herrinnen','die Herrinnen dominae','sedent sitzen']],
+  [43,'sedet und clāmant',['clāmant und sedet','sedet','sedet servae']]
+ ]){
+  const q=queue[at-1]
+  assert.equal(q.typ,'tippen')
+  assert.equal(q.phase,at===21?'ueben':'pruefen')
+  assert.equal(q.ziel,'Satzrollen')
+  for(const s of [' – ',' / ',' ', ', '])assert.ok(valid(antwort.replace(' – ',s),q),antwort)
+  for(const wrong of [...fehler,...q.alternativen])assert.ok(!valid(wrong,q),wrong)
+ }
+ const s=queue[46]
+ assert.equal(s.beispiel,'Labōrat amīca, sed amīcae sedent.')
+ assert.equal(s.nachprobe.beispiel,'Amīcus sedet, sed properant dominae.')
+ for(const v of ['arbeitet','schuftet','leidet','müht sich ab','strengt sich an','plagt sich']){
+   assert.ok(valid('Die Freundin '+v+', aber die Freundinnen sitzen.',s))
+ }
+ for(const q of [s,s.nachprobe])for(const a of q.alternativen)assert.ok(!valid(a,q))
+ const p=queue[36].nachprobe
+ assert.ok(valid('die Freunde amici',p))
+ for(const s of ['amīcī','Freunde amīcī','amīcī die Freunde',...p.alternativen])assert.ok(!valid(s,p),s)
 }
 let checks=0, pairs=0
 for(const stage of [0,1,2]){
@@ -232,3 +259,15 @@ for(const stage of [0,1,2]){
 assert.equal(checks,38)
 assert.equal(pairs,242)
 console.log(checks+' Blindlösungen und '+pairs+' Aufgabenpaare bei 0/1/2 Plätzen OK')
+
+{
+ const q=fixture(2).queue,valid=read('valid')
+ for(const [item,n] of [[q[19],24],[q[46],24],[q[46].nachprobe,60]]){
+   assert.equal(new Set(item.ok).size,n)
+   for(const s of item.ok)assert.ok(valid(s,item))
+   for(const s of item.alternativen)assert.ok(!valid(s,item))
+ }
+ assert.ok(valid('Die Sklaven mühen sich ab.',q[19]))
+ assert.ok(valid('Die Freundin arbeitet, aber die Freundinnen sitzen da.',q[46]))
+ assert.ok(!valid('Die Freundin arbeitet, aber die Freundinnen sitzt da.',q[46]))
+}

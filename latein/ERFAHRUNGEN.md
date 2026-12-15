@@ -75,3 +75,8 @@ Helferangaben aus Logiktests im Speicher, keine Browserprüfung oder Änderung d
 - Wer „die Freizeit“ sieht, kann das deutsche Genus am Artikel ablesen. Beim eigenständigen Vergleich werden nur die lateinische Form und die deutsche Bedeutung vorgegeben. Derselbe lateinische Wortausgang kann im Deutschen mit „das Geschäft“ oder „die Ruhe“ verbunden sein. Die Nachprobe wechselt das Antwortmuster.
 - Ein richtiger Plural sagt nichts über diesen Vergleich aus. Getrennte Fehler in beiden Richtungen testen und die Wortseiten mitkontrollieren. Die Herkunft jeder Regel in der Tagesrunde ist jetzt auf Doppelbelegung geprüft.
 - Bei Änderungen der Reihenfolge verschieben sich Wortabrufe und Übersetzungen. Deshalb sind die Schrittnummern im Projektstatus an die Fassung gebunden. E3 behält durch das Zusammenlegen zweier Übungen zum gleichen Satz die Pause an Stelle 26 und insgesamt 55 Schritte.
+
+## 15.12.2026 · Artikelwahl im Satz begründen · 101e5d8
+- Die Tätigkeitsbeschreibung zu Übung 6 verlangt die Wahl und ihre Begründung. Vor dem Nachtest brauchte nur eine von vier Satzaufgaben beides. Jetzt sind für jede hinterlegte Übersetzung alle drei Stichwörter gegeneinander getestet.
+- Die Situation muss erkennen lassen, wer gemeint ist. Der lateinische Satz allein legt den deutschen Artikel nicht fest. Eine kurze Überschrift schränkt die Lesart ein. Unbekannte, möglicherweise richtige Formulierungen bleiben offen.
+- Wer richtig übersetzt und den Grund auslässt oder verwechselt, bekommt eine gezielte Rückmeldung. Das zählt weder als voller Erfolg noch als Artikelfehler. Die Satzfrage bleibt an die Fälligkeit und den vorherigen freien Satzabruf gebunden. Ihre Verfügbarkeit im Test belegt noch keinen Transfer nach einem Neuladen.

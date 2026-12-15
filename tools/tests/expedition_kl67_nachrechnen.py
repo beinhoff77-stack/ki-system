@@ -63,6 +63,9 @@ GLEICH = re.compile(rf'(?<![\w/^²³])[\d(−]{ZEICHEN}*(?:=\s*[\d(\-−]{ZEICHE
 EINHEIT = re.compile(r'(?<=\d)\s*(?:€|kg|dm³|dm²|m²|cm|dm|km|min|Stücke|Stunden|Sekunden|Minuten|l|g|m|h|s|°)(?![A-Za-zäöüß])')
 
 
+KOORD = re.compile(r'\(([^()|=]+)\|([^()|=]+)\)\s*=\s*\(([^()|=]+)\|([^()|=]+)\)')
+
+
 def vorbereiten(text):
     text = text.replace('\u202f', ' ')
     text = re.sub(r'\d[\d ]*\s*g\s*=\s*(?=\()', '', text)  # „2550 g = (2550 : 1000) kg = 2,55 kg“: Einheitenumrechnung, nur der Teil nach dem g wird gerechnet
@@ -87,6 +90,24 @@ def auswerten(s):
 def gleichungen(text, wo, streng=True):
     n_ok = 0
     text = vorbereiten(text)
+    # Koordinatenpaare „(2 + 6|3 − 4) = (8|−1)“: x- und y-Wert getrennt rechnen, dann aus dem Text nehmen
+    for m in KOORD.finditer(text):
+        links, rechts = m.group(1, 2), m.group(3, 4)
+        try:
+            werte = [(auswerten(a), auswerten(b)) for a, b in (links, rechts)]
+        except (ValueError, SyntaxError, ZeroDivisionError, TypeError, AttributeError, NameError):
+            ausgelassen.append(f'{wo}: „{m.group().strip()}“')
+            continue
+        for i, name in enumerate('xy'):
+            punkte[0] += 1
+            n_ok += 1
+            if werte[0][i] != werte[1][i]:
+                if streng:
+                    fehler.append(f'{wo}: {m.group().strip()}')
+                    print(f'FEHLER Koordinate {name} {wo}: „{m.group().strip()}“ → {float(werte[0][i])} ≠ {float(werte[1][i])}')
+                else:
+                    print(f'  (falsche Beispielrechnung im Fehler-Teil, gewollt) {wo}: „{m.group().strip()}“')
+    text = KOORD.sub(' ', text)
     for m in GLEICH.finditer(text):
         nach = text[m.end():m.end() + 1]
         werte = []
@@ -309,6 +330,10 @@ wahr(n + ' e falsch 1: Bestzeit 7a ist besser (stimmt), sagt aber nichts über d
 wahr(n + ' Einleitung und e: gemessen am Median', 'gemessen am Median schneller' in DAT[n]['einleitung'] and 'gemessen am Median schneller' in t['e']['f']['text'])
 wahr(n + ' d ohne Diagramm, mit Häufigkeiten', 'Säulendiagramm' not in t['d']['f']['text'] + t['d']['w'] + t['d']['h'] and 'grafik' not in t['d']['f'])
 im_text(n, 'd', 10, '9,8', '10,2', '10,6', '11,2')
+bz = lambda x: (x['thema_schluessel'], x['lernziel'])
+wahr(n + ' d Bezug: relative Häufigkeit (Anteil in Prozent aus Häufigkeiten), kein Säulendiagramm', bz(t['d']['bezug']) == ('daten.darstellen', 'relative_haeufigkeit'))
+wahr(n + ' Voraussetzungen = genau die in den Teilen geprüften Lernziele', [bz(x) for x in DAT[n]['voraussetzungen']] == [('daten.boxplot', 'median'), ('daten.boxplot', 'quartile'), ('daten.kennwerte', 'mittel_tabelle'), ('daten.darstellen', 'relative_haeufigkeit')]
+     and {bz(x) for x in DAT[n]['voraussetzungen']} == {bz(x['bezug']) for x in DAT[n]['teile']})
 im_text(n, 'e', '9,8; 9,8; 10,2; 10,2; 10,2; 10,2; 10,6; 10,6; 10,6; 11,2')
 
 # ------------------------------------------------------------------ 7-treffpunkt

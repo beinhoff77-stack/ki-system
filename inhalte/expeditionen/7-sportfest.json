@@ -21,7 +21,7 @@
   },
   {
    "thema_schluessel": "daten.darstellen",
-   "lernziel": "saeulendiagramm"
+   "lernziel": "relative_haeufigkeit"
   }
  ],
  "teile": [
@@ -101,7 +101,7 @@
    "h": "Welche Zeiten sind kleiner als 10,5 s? Addiere die Zahl der Kinder dazu.",
    "bezug": {
     "thema_schluessel": "daten.darstellen",
-    "lernziel": "saeulendiagramm"
+    "lernziel": "relative_haeufigkeit"
    }
   },
   {

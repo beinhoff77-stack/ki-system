@@ -314,9 +314,9 @@ schreibe(7, '7-taxi_leihrad', 'Taxi oder Leihrad',
       'Bei welcher Strecke sind beide gleich teuer, und was ändert sich danach mit jedem weiteren Kilometer?', GU, pos=1)])
 
 # ============================================================ 7-sportfest
-MD, QU, MT, SD = B('daten.boxplot', 'median'), B('daten.boxplot', 'quartile'), B('daten.kennwerte', 'mittel_tabelle'), B('daten.darstellen', 'saeulendiagramm')
+MD, QU, MT, RHF = B('daten.boxplot', 'median'), B('daten.boxplot', 'quartile'), B('daten.kennwerte', 'mittel_tabelle'), B('daten.darstellen', 'relative_haeufigkeit')
 schreibe(7, '7-sportfest', 'Sportfest-Auswertung',
- 'Beim Sportfest laufen die Klassen 7a und 7b die 60 Meter. Alle Zeiten werden notiert. Du wertest sie aus und entscheidest, welche Klasse gemessen am Median schneller war.', [MD, QU, MT, SD], [
+ 'Beim Sportfest laufen die Klassen 7a und 7b die 60 Meter. Alle Zeiten werden notiert. Du wertest sie aus und entscheidest, welche Klasse gemessen am Median schneller war.', [MD, QU, MT, RHF], [
  zahl('a', 'Die 9 Läuferinnen und Läufer der 7a brauchen (in Sekunden): 9,2; 9,5; 9,8; 10,0; 10,3; 10,5; 10,8; 11,2; 11,6. Die Zeiten sind schon der Größe nach geordnet. Wie groß ist der Median?', 10.3, '10.3',
       'Gegeben: 9 geordnete Werte. Gesucht: Median. Ansatz: bei 9 Werten der mittlere Wert, das ist der (9 + 1) : 2 = 5. Wert. Rechnung: 9,2; 9,5; 9,8; 10,0; 10,3 → der 5. Wert ist 10,3. Antwort: Der Median beträgt 10,3 s (vier Werte sind kleiner, vier größer).',
       'Bei ungerader Anzahl ist der Median der Wert genau in der Mitte der geordneten Liste.', MD, einheit='s'),
@@ -330,7 +330,7 @@ schreibe(7, '7-sportfest', 'Sportfest-Auswertung',
       'Multipliziere jede Zeit mit ihrer Häufigkeit, addiere und teile durch 10.', MT, einheit='s'),
  zahl('d', 'Von den 10 Kindern der 7b (Teil c) sind 2 Kinder in 9,8 s, 4 Kinder in 10,2 s, 3 Kinder in 10,6 s und 1 Kind in 11,2 s gelaufen. Wie viel Prozent der Klasse sind schneller als 10,5 s?', 60, '(2 + 4) / 10 * 100',
       'Gegeben: Häufigkeiten 2, 4, 3, 1 (zusammen 10 Kinder). Gesucht: Anteil derer mit Zeit unter 10,5 s in Prozent. Ansatz: Häufigkeiten bei 9,8 s und 10,2 s addieren, durch 10 teilen. Rechnung: 2 + 4 = 6; 6 : 10 = 0,6 = 60 %. Antwort: 60 % der Klasse.',
-      'Welche Zeiten sind kleiner als 10,5 s? Addiere die Zahl der Kinder dazu.', SD, einheit='%'),
+      'Welche Zeiten sind kleiner als 10,5 s? Addiere die Zahl der Kinder dazu.', RHF, einheit='%'),
  auswahl('e', 'Median der Klasse 7a: 10,3 s (Teil a). Die geordneten Zeiten der 7b sind 9,8; 9,8; 10,2; 10,2; 10,2; 10,2; 10,6; 10,6; 10,6; 11,2. Welche Klasse war gemessen am Median schneller?',
       'Klasse 7b: Ihr Median 10,2 s (Mittel aus 5. und 6. Wert) ist kleiner als 10,3 s', ['Klasse 7a: Ihre Bestzeit 9,2 s ist besser als die Bestzeit 9,8 s der 7b', 'Klasse 7a: Ihr Median 10,3 s ist größer als 10,2 s, also besser'],
       'Gegeben: 7a-Median 10,3 s; 7b-Zeiten (10 Werte). Gesucht: Welche Klasse ist gemessen am Median schneller? Ansatz: Median der 7b bestimmen, bei gerader Anzahl Mittel der beiden mittleren Werte. Rechnung: 5. Wert 10,2; 6. Wert 10,2; (10,2 + 10,2) : 2 = 10,2. '

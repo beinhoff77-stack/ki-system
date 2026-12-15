@@ -64,7 +64,7 @@ assert.equal(plan.items.length, 15)
 assert.equal(plan.items.filter(x => x.vertiefung).length, 5)
 assert.equal(plan.items.filter(x => x.la).length, 10)
 assert.equal(plan.rest.filter(x=>x.la).length, 2)
-assert.equal(plan.rest.filter(x=>!x.la).length, 7)
+assert.equal(plan.rest.filter(x=>!x.la).length, 8)
 assert.equal(plan.seconds, 5*35 + 10*12)
 const capped = h.read('correctionPlan({queue:tasks(DATA[2]),results:{},done:true},DATA[2],{sitzung:{wort:1,grammatik:1,sekunden:47}})')
 assert.equal(capped.items.length, 2)
@@ -133,3 +133,37 @@ console.log('G3S · 11 Blindantworten und gezielte Gegenproben OK')
 assert.ok(valid('Der Freund sagt: ‚Die Freundin arbeitet.‘', rede))
 for (const q of [rede, aufgabe('rede-nachprobe')]) assert.match(q.frage, /Beginne mit dem Sprecher/)
 assert.match(data.lessons.find(l => l.title === 'Wörtliche Rede').body, /Sprecherangabe/)
+
+// G2F/G4F · Keine Hilfen aus dem Prüfbeispiel, kein zusätzlicher Schritt.
+const genus = aufgabe('genus-frei')
+const vergleich = aufgabe('vergleich')
+const satz = aufgabe('satz-gefuehrt')
+assert.equal(queue.length,55)
+assert.ok(queue.indexOf(vergleich)<queue.indexOf(genus))
+assert.ok(queue.indexOf(genus)>queue.findIndex(x=>x.phase==='pause'))
+assert.ok(queue.findIndex(x=>x.phase==='regel'&&x.x.body.includes('Neutrum'))<queue.indexOf(vergleich))
+assert.ok(queue.findIndex(x=>x.phase==='regel'&&x.x.body.includes('Prädikat'))<queue.indexOf(satz))
+assert.equal(satz.beispiel,'Amīca sedet. Labōrant servī.')
+assert.ok(valid('Die Diener arbeiten.',satz))
+assert.ok(!valid('Die Freundin arbeitet.',satz))
+assert.ok(!valid('Der Sklave arbeitet.',satz))
+assert.ok(satz.warum.includes('Subjekt')&&satz.warum.includes('Prädikat'))
+assert.match(vergleich.beispiel,/die Freizeit/)
+assert.equal(vergleich.phase,'ueben')
+assert.equal(genus.phase,'pruefen')
+const reg = h.read("tagesregeln.find(r=>r.id==='e3-genus-n')")
+const fragen=[vergleich,genus,genus.nachprobe,...reg.varianten]
+const loesungen=['Neutrum Femininum','Neutrum Neutrum das','Neutrum Femininum die',
+  'Neutrum Femininum die','Neutrum Neutrum das','Neutrum Femininum die']
+assert.equal(fragen.length,loesungen.length)
+for(const [i,q] of fragen.entries()){
+  const antwort=loesungen[i]
+  for(const zeichen of [' ',' / ','|','–',' — ', ', '])assert.ok(valid(antwort.replaceAll(' ',zeichen),q),q.beispiel)
+  assert.ok(!valid('Femininum Neutrum die',q))
+  if(i===0)continue
+  assert.doesNotMatch(q.beispiel,/\b(die|das|der|Femininum|Neutrum)\b/i)
+  assert.ok(!valid(antwort.split(' ').slice(0,2).join(' '),q))
+  assert.ok(!valid(antwort.endsWith('das')?'Neutrum Femininum die':'Neutrum Neutrum das',q))
+  for(const falsch of q.alternativen||[])assert.ok(!valid(falsch,q))
+}
+console.log('E3 · Freier Genusvergleich, Artikel, Trennzeichen und Satzrollen OK')

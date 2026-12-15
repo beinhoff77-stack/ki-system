@@ -26,6 +26,8 @@ for(const x of 'sätze anfang einfache einleiten einleitet einzeln erzählt folg
 for(const x of 'anderen art basisteil begriff beispiel bestimmter bildest bildet braucht dagegen dazwischen deklination deklinationen deklinieren deklinierst demselben eigenes eilt eines erklärung fachwort fachwörter fehlenden fragt fälle haben hin kasus konjugieren konjugierst konjugiert lücken mehr muster nenne nimm nomens nötig o passendes personalendung reihe setzen trennst verbformen verschwindet verändern wechselt weist wortstock zahlen zerlege zweimal'.split(' '))de.add(x)
 // Gesicherte deutsche Zusätze aus den Nachproben je Teilfrage.
 for(const x of 'ordne ekonjugation dasitzen still wortart findest passendem tür war wartet öffnet wurde derselbe überlege lernwort geschäfte schreien brüllen'.split(' '))de.add(x)
+// Gesicherte deutsche Ergänzungen und Fachbegriffe der Tagesrunde.
+for(const x of 'formenreihe verlangt statt verbunden verbform fenster beginn textes erfahren wissen draußen klopft hof später begrüßt gäste leiterin erzählung unterschiedlich groß hausgemeinschaften haushalte überschrift freundschaft kürzeste gibst allgemeine nahelegen voller freude erscheint betritt hastet sputet hetzt lateinisch handel muße'.split(' '))de.add(x)
 const wrong=new Set()
 const chunks=['re āre ēre ā ē','a ae us ī domin amīc serv','um t nt clāma negōti ōti'].map(s=>s.split(' '))
 const forms=new Map(), latin=new Set(), errors=[],manual=[],distractors=[]
@@ -54,6 +56,8 @@ function check(s,i,where,allowError=false){
       (where.endsWith(' Ersatz')&&s==='mare'&&x==='mare')||
       (where.endsWith(' Lösung')&&s==='posse'&&x==='posse')
     )&&tasks[0].some(q=>q.nachprobe?.beispiel==='mare (das Meer) · posse (können)'&&q.nachprobe.ziel==='Grundform'))continue
+    else if(where==='Tagesrunde e1-gruppe'&&['a','a Konjugation'].includes(s)&&x==='a')continue
+    else if(where==='Tagesrunde e2-artikel-plural'&&x==='um'&&s.includes('geht um'))continue
     else if(allowError&&wrong.has(x))distractors.push(where+' '+x)
     else if(i===0 && ['mare','velle'].includes(x) && tasks[i].some((a,j)=>
       a.beispiel==='velle (wollen) · mare (das Meer)'&&a.ziel==='Grundform'&&
@@ -108,6 +112,25 @@ for(let i=0;i<3;i++){
   for(const [k,z] of goals)if(!z.ueben||z.pruefen<2||!z.frei)manual.push(p+k+' Abdeckung '+JSON.stringify(z))
   for(const k of goals.keys())if(parallel.filter(a=>a.ziel===k).length!==1)errors.push(p+' fehlende oder doppelte Nachprobe für '+k)
   console.log(p,words[i].length,'Wörter,',tasks[i].length,'Aufgaben',parallel.length,'Standardnachproben',gezielt.length,'gezielte Varianten',Object.fromEntries(goals))
+}
+// Tagesziele brauchen eine eindeutige freie Ausgangsaufgabe.
+// Eine Satzvariante aus E3 wird erst nach der Satzarbeit verwendet.
+const regeln=JSON.parse(html.split('const tagesregeln=')[1].split('\n// Tagesrunde im Arbeitsspeicher')[0])
+const ids=new Set(), urspruenge=new Set()
+for(const r of regeln){
+  const i=r.etappe-1
+  if(!r.id||ids.has(r.id)||!r.aufgaben.length||r.varianten.length<2)errors.push('Tagesregel '+r.id)
+  ids.add(r.id)
+  for(const j of r.aufgaben){
+    const a=tasks[i]?.[j], key=r.etappe+'-'+j
+    if(!a||a.phase!=='pruefen'||a.typ!=='tippen'||urspruenge.has(key))errors.push('Tagesbeleg '+key)
+    urspruenge.add(key)
+  }
+  if(r.id==='e3-genus-n'&&tasks[i][r.aufgaben[0]].slot!=='genus-frei')errors.push('Genusbeleg fehlt')
+  for(const v of [...r.varianten,...(r.satz?[r.satz]:[])]){
+    if(!v.ok?.length||!v.frage||!v.beispiel||!v.hilfe||!v.warum)errors.push('Tagesvariante '+r.id)
+    for(const s of [v.frage,v.beispiel,v.hilfe,v.warum,...v.ok])check(s,v===r.satz?2:i,'Tagesrunde '+r.id)
+  }
 }
 console.log('Erlaubte Formen im Inhalt:',[...latin].join(' '))
 console.log('Als Fehlformen markiert:',distractors)

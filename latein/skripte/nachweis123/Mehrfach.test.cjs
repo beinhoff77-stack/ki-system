@@ -170,7 +170,8 @@ const blind={
  "3-23": "sedent",
  "3-24": "Die Freundin und die Sklavin freuen sich",
  "3-25": "der Herr",
- "3-26": "Der Sklave sagt: Die Herrin ruft"
+ "3-26": "Der Sklave sagt: Die Herrin ruft",
+ "3-27": "Neutrum Femininum die"
 }
 let checks=0, pairs=0
 for(const stage of [0,1,2]){
@@ -228,5 +229,6 @@ for(const stage of [0,1,2]){
  assert.equal(surface.read('learningEvidence(state,DATA[current]).open.length'),rules.length)
  assert.equal(surface.read('learningEvidence(state,DATA[current]).passed'),false)
 }
-assert.equal(checks,37)
+assert.equal(checks,38)
+assert.equal(pairs,242)
 console.log(checks+' Blindlösungen und '+pairs+' Aufgabenpaare bei 0/1/2 Plätzen OK')

@@ -19,11 +19,11 @@ function solve(h){answer(h,h.read('tagesfrage.q.ok[0]'));h.click('#root','Weiter
 const status=h=>copy(h.read('tagesstand'))
 const due=h=>copy(h.read('tagesplan()'))
 const count=b=>b.wort+b.grammatik
-test('E1–3 ohne Auffüllen, 21 Bedeutungen und 12 Teilziele, beide Pilotgrenzen',()=>{
+test('E1–3 ohne Auffüllen, 21 Bedeutungen und 13 Teilziele, beide Pilotgrenzen',()=>{
  const h=start({sitzung:{wort:2,grammatik:1},tag:{wort:3,grammatik:2}})
  run(h,1,'right');run(h,2,'right')
  const initial=status(h)
- a.equal(initial.ziele.length,33)
+ a.equal(initial.ziele.length,34)
  a.ok(initial.ziele.every(z=>z.stufe===1&&z.eingefuehrt))
  a.equal(initial.anzahl,0);a.equal(due(h).length,0)
  day(h,'2026-12-29')
@@ -36,7 +36,7 @@ test('E1–3 ohne Auffüllen, 21 Bedeutungen und 12 Teilziele, beide Pilotgrenze
  }
  a.deepEqual(status(h).heute,{wort:3,grammatik:2,sekunden:0})
  a.equal(h.doc.getElementById('tagesstart'),null)
- a.equal(status(h).ziele.filter(z=>z.stufe===1).length,28)
+ a.equal(status(h).ziele.filter(z=>z.stufe===1).length,29)
  day(h,'2026-12-30');a.equal(due(h).length,3)
 })
 test('Pause im Menü, ausgeblendete Seite, Korrektur und Ende per Etappen',()=>{
@@ -153,20 +153,20 @@ test('Mehrere Aufgaben eines Teilziels, erster Fehlversuch bleibt offen',()=>{
  a.equal(z.stufe,0);a.equal(z.offen,true)
  a.equal(status(h).ziele.filter(x=>x.stufe===1).length,9)
 })
-test('Alle 24 Grundvarianten der Grammatik durch die Tagesrunde spielen',()=>{
- const h=start({sitzung:{wort:0,grammatik:12,sekunden:500},tag:{wort:0,grammatik:12,sekunden:500}})
+test('Die ersten zwei Varianten aller 13 Grammatikziele durch die Tagesrunde spielen',()=>{
+ const h=start({sitzung:{wort:0,grammatik:13,sekunden:500},tag:{wort:0,grammatik:13,sekunden:500}})
  run(h,1,'right');run(h,2,'right')
  const beispiele=new Set()
  for(const tag of ['2026-12-16','2026-12-19']){
    day(h,tag);open(h)
-   for(let i=0;i<12;i++){
+   for(let i=0;i<13;i++){
      beispiele.add(h.read('tagesfrage.z.id+":"+tagesfrage.q.beispiel'))
      solve(h)
    }
-   a.equal(status(h).heute.grammatik,12)
+   a.equal(status(h).heute.grammatik,13)
    a.equal(h.doc.getElementById('tagesantwort'),null)
  }
- a.equal(beispiele.size,24)
+ a.equal(beispiele.size,26)
 })
 test('Pausierter Entwurf vom Vortag erzeugt keinen Versuch und belastet den neuen Tag nicht',()=>{
  const h=start();day(h,'2026-12-16');open(h)
@@ -197,10 +197,19 @@ if(process.argv.includes('--bestand')||process.argv.includes('--auszug')){
      if(v.form){
        const noun=f.formen.find(x=>x.form===v.form&&x.ab_lektion===1&&x.bestimmung_struktur.kasus==='nom')
        a.ok(noun,v.form)
-       const wort=ds[1].words.find(w=>buch.some(x=>x.id===w.id&&x.lemma_id===noun.lemma_id))
+       const wort=ds[r.etappe-1].words.find(w=>buch.some(x=>x.id===w.id&&x.lemma_id===noun.lemma_id))
        a.ok(wort,v.form)
        const {genus,numerus}=noun.bestimmung_struktur
        a.equal(numerus,r.id==='e2-artikel-plural'?'pl':'sg')
+       if(r.id==='e3-genus-n'){
+         a.equal(genus,'n')
+         a.equal(buch.find(x=>x.id===wort.id).genus,'n')
+         a.ok(['ōtium','negōtium'].includes(v.form))
+         const bedeutung=v.beispiel.match(/\((Aufgabe|Geschäft|Muße)\)/)?.[1]
+         a.ok(bedeutung&&wort.ok.includes(bedeutung))
+         a.ok(buch.find(x=>x.id===wort.id).buch_deutsch.includes(bedeutung))
+         a.equal(v.ok[0],bedeutung==='Geschäft'?'Neutrum Neutrum das':'Neutrum Femininum die')
+       }
        if(r.id.startsWith('e2-genus-')){
          a.equal(genus,r.id.slice(-1))
          a.equal(v.ok[0],genus==='m'?'Maskulinum der':'Femininum die')
@@ -443,4 +452,135 @@ test('Satzwechsel und Dauer sind veränderbare Pilotwerte, kein zusätzlicher Au
  const angepasst=satzFall({sekunden:89,dauer:{satz:45}})
  a.equal(due(angepasst).length,1)
  a.equal(due(angepasst)[0].sekunden,45)
+})
+
+// E3 · Genus und Übersetzung getrennt von Zahl und Wortbedeutung.
+const neutId='e3-genus-n'
+function neutRunner(mode){
+ const intervention=mode==='skip'?"skip.click();":
+   "doc.getElementById('answer').value='qzxqzx';click('#act','Prüfen');click('#act',q.ok[0]);"
+ const code=base.replace("if(mode==='skip' ||",`if(q.phase==='pruefen'&&!q.retry&&!q.vertiefung&&q.ok===read('DATA[2].tasks[27].ok')){
+   ${intervention}
+ }else if(mode==='skip' ||`)
+ a.notEqual(code,base)
+ return vm.runInThisContext('(function(require,__dirname){'+code+';return run})')(require,__dirname)
+}
+test('E3 · Neutrum als eigenes Genus frei prüfen',()=>{
+ const h=setup(html), q=h.read('DATA[2].tasks[27]'), reg=h.read('tagesregeln')
+ a.equal(q.slot,'genus-frei');a.equal(q.phase,'pruefen');a.equal(q.typ,'tippen')
+ const r=reg.find(r=>r.id===neutId)
+ a.ok(r);a.deepEqual(copy(r.aufgaben),[27])
+ a.equal(reg.filter(r=>r.etappe===3&&r.aufgaben.includes(27)).length,1)
+ a.ok(reg.find(r=>r.id==='e3-neutrum').aufgaben.includes(8))
+ const valid=h.read('valid')
+ a.ok(valid('Neutrum Neutrum das',q))
+ for(const s of ['Maskulinum der','Femininum die','Neutrum die','Neutrum das','Neutrum Femininum das','Neutrum Neutrum die','Femininum Neutrum das']) a.ok(!valid(s,q))
+ a.ok(q.nachprobe && q.nachprobe.typ==='tippen')
+ a.notEqual(q.nachprobe.beispiel,q.beispiel)
+})
+for(const mode of ['right','skip','hilfe']){
+ test('E3 · Genus '+mode+' im vollständigen Durchlauf bleibt getrennt',()=>{
+   const h=start({sitzung:{wort:30,grammatik:20,sekunden:1000},tag:{wort:30,grammatik:20,sekunden:1000}})
+   run(h,1,'right')
+   if(mode==='right')run(h,2,'right');else neutRunner(mode)(h,2,'right')
+   if(mode!=='right'){
+     a.equal(h.read('learningEvidence(session[2],DATA[2]).passed'),false)
+     a.equal(h.read('session[2].results[session[2].queue.find(q=>q.ok===DATA[2].tasks[27].ok).key].first'),false)
+     const plan=h.read('correctionPlan(session[2],DATA[2])')
+     a.ok(plan.items.some(q=>q.beispiel===h.read('DATA[2].tasks[27].nachprobe.beispiel')))
+   }
+   const z=status(h).ziele.find(z=>z.id===neutId)
+   a.ok(z);a.equal(z.stufe,mode==='right'?1:0);a.equal(z.offen,mode!=='right')
+   a.ok(status(h).ziele.find(z=>z.id==='e3-neutrum').stufe===1)
+   day(h,'2026-12-16')
+   // Die anderen Ziele bleiben während der gezielten Wiederholung unverändert.
+   h.read('for(const z of tagesstand.ziele)if(z.id!=='+JSON.stringify(neutId)+')z.faellig="2027-02-01";nav()')
+   const others=()=>status(h).ziele.filter(z=>z.id!==neutId)
+   const before=others()
+   a.equal(due(h).length,1)
+   if(mode!=='right'){
+     // Offene Unterrichtsaufgabe gezielt frei nachholen.
+     h.doc.querySelectorAll('#list button')[2].click()
+     h.click('#root','Nur offene Aufgaben üben (1)')
+     h.doc.getElementById('home').click()
+     run(h,2,'right',true)
+     a.equal(status(h).ziele.find(z=>z.id===neutId).stufe,0)
+   }else{
+     open(h);solve(h)
+     a.equal(status(h).ziele.find(z=>z.id===neutId).stufe,2)
+   }
+   a.deepEqual(others(),before)
+ })
+}
+test('E3 · 0, 1, 2 fällige Ziele und Korrekturzeit getrennt',()=>{
+ for(const n of [0,1,2]){
+   const h=start({sitzung:{wort:30,grammatik:20,sekunden:1000},tag:{wort:30,grammatik:20,sekunden:1000}})
+   run(h,1,'right');run(h,2,'right');day(h,'2026-12-16')
+   const ids=[neutId,'e3-neutrum']
+   h.read('for(const z of tagesstand.ziele)if(!'+JSON.stringify(ids.slice(0,n))+'.includes(z.id))z.faellig="2027-02-01";nav()')
+   a.equal(due(h).length,n)
+   if(!n){a.equal(h.doc.getElementById('tagesstart'),null);continue}
+   open(h)
+   const id=h.read('tagesfrage.z.id'),ex=h.read('tagesfrage.q.beispiel')
+   const other=()=>status(h).ziele.filter(z=>z.id!==id)
+   const before=other()
+   h.read('window.ms+=35000')
+   answer(h,'qzxqzx')
+   h.read('window.ms+=18000');h.click('#root','Meine Antwort war falsch')
+   a.equal(status(h).heute.sekunden,53)
+   a.equal(h.read('tagesfrage.z.id'),id)
+   a.equal(h.read('tagesfrage.z.vergleich'),true)
+   a.notEqual(h.read('tagesfrage.q.beispiel'),ex)
+   const prev=status(h).ziele.find(z=>z.id===id)
+   solve(h)
+   const after=status(h).ziele.find(z=>z.id===id)
+   a.equal(after.stufe,prev.stufe);a.equal(after.offen,true)
+   a.equal(after.vergleichErgebnis,'frei');a.equal(after.faellig,'2026-12-17')
+   a.deepEqual(other(),before)
+ }
+})
+
+test('E3 · Alle drei Genusvarianten rotieren ohne zusätzliche Fälligkeit',()=>{
+ const h=start()
+ run(h,1,'right');run(h,2,'right')
+ const orig=copy(h.read('session[2].results'))
+ const antworten=['Neutrum Femininum die','Neutrum Neutrum das','Neutrum Femininum die']
+ const gesehen=new Set()
+ for(const [i,datum] of ['2026-12-16','2026-12-19','2026-12-26'].entries()){
+   day(h,datum)
+   h.read('for(const z of tagesstand.ziele)if(z.id!=='+JSON.stringify(neutId)+')z.faellig="2027-02-01";nav()')
+   a.equal(due(h).length,1)
+   open(h)
+   const q=h.read('tagesfrage.q')
+   gesehen.add(q.beispiel)
+   a.ok(!/\b(die|das|Neutrum|Femininum)\b/i.test(q.beispiel))
+   a.ok(!h.read('valid')(i===1?antworten[0]:antworten[1],q))
+   answer(h,antworten[i])
+   a.equal(h.read('tagesfrage.ergebnis'),'frei')
+   h.click('#root','Weiter')
+   a.equal(status(h).heute.grammatik,1)
+   a.equal(due(h).length,0)
+ }
+ a.equal(gesehen.size,3)
+ a.deepEqual(copy(h.read('session[2].results')),orig)
+})
+test('E3 · Plural ausgelassen, Genus selbst gelöst. Die angezeigte Übung bucht kein Genus.',()=>{
+ const code=base.replace("if(mode==='skip' ||",`if(q.slot==='genus-frei'&&!q.retry){
+   assert.ok(!read("tagesstand.ziele.some(z=>z.id==='e3-genus-n')"))
+ }
+ if(q.phase==='pruefen'&&!q.retry&&q.ok===read('DATA[2].tasks[8].ok'))skip.click()
+ else if(mode==='skip' ||`)
+ a.notEqual(code,base)
+ const runner=vm.runInThisContext('(function(require,__dirname){'+code+';return run})')(require,__dirname)
+ const h=start()
+ run(h,1,'right')
+ runner(h,2,'right')
+ const z=id=>status(h).ziele.find(x=>x.id===id)
+ a.equal(z(neutId).stufe,1)
+ a.equal(z(neutId).offen,false)
+ a.equal(z('e3-neutrum').stufe,0)
+ a.equal(z('e3-neutrum').offen,true)
+ a.equal(z('W-B1-L01-06/bedeutung').stufe,1)
+ a.equal(z('W-B1-L01-27/bedeutung').stufe,1)
+ a.equal(due(h).length,0)
 })

@@ -1924,7 +1924,7 @@ const DATA=[
   "lessons": [
    {
     "title": "Noch eine Mehrzahl",
-    "body": "„Das Buch“ ist sächlich. Dieses Genus heißt Neutrum. Die beiden neuen Nomen auf -um gehören zum Neutrum und zur o-Deklination. Ihr Nominativ Plural endet auf -a.",
+    "body": "„Das Buch“ ist sächlich. Dieses Genus heißt Neutrum. Im Deutschen zeigt „das“ im Nominativ Singular ein Neutrum an. Die beiden neuen Nomen auf -um gehören zum Neutrum und zur o-Deklination. Ihr Nominativ Plural endet auf -a.",
     "example": "negōtium → negōtia · eine Aufgabe → mehrere Aufgaben. Das Genus kann in beiden Sprachen verschieden sein. Hier steht im Deutschen „die Aufgabe“ (Femininum).",
     "why": "Ein -a am Ende kann beides sein. amīca ist eine Freundin. negōtia sind mehrere Aufgaben. Vergleiche immer mit der Einzahlform im Nominativ."
    },
@@ -2121,21 +2121,33 @@ const DATA=[
     ]
    },
    {
+    "slot": "satz-gefuehrt",
     "ziel": "Satzrollen",
     "phase": "ueben",
-    "typ": "wahl",
-    "frage": "Wer arbeitet? Wähle die passende Gruppe.",
-    "beispiel": "Amīca sedet. Servī labōrant.",
-    "optionen": [
-     "Amīca",
-     "Servī",
-     "Alle zusammen"
-    ],
+    "typ": "tippen",
+    "frage": "Wer handelt? Was tun sie? Übersetze nur den zweiten Satz mit bestimmtem Artikel.",
+    "beispiel": "Amīca sedet. Labōrant servī.",
+    "optionen": [],
     "ok": [
-     "Servī"
+     "Die Sklaven arbeiten.",
+     "Die Diener arbeiten.",
+     "Die versklavten Männer arbeiten.",
+     "Die versklavten Menschen arbeiten.",
+     "Die Sklaven leiden.",
+     "Die Diener leiden.",
+     "Die Sklaven schuften.",
+     "Die Diener schuften.",
+     "Die Sklaven strengen sich an.",
+     "Die Diener strengen sich an.",
+     "Die versklavten Männer leiden.",
+     "Die versklavten Menschen leiden."
     ],
-    "hilfe": "Suche das Wort für „arbeiten“. Ist eine Person gemeint oder sind es mehrere?",
-    "warum": "labōrant meint mehrere. Servī ist das Subjekt des zweiten Satzes. Die Freundin sitzt."
+    "alternativen": [
+     "Der Sklave arbeitet.",
+     "Die Sklaven sitzen."
+    ],
+    "hilfe": "Schau zuerst auf -nt. Prüfe dann bei servī, ob die Endung dazu passt.",
+    "warum": "Die Freundin sitzt. Im zweiten Satz steht das Prädikat labōrant vorne. Wer arbeitet? servī ist das Subjekt. Die Endungen -ī und -nt zeigen die Mehrzahl. Im Deutschen steht hier zuerst das Subjekt mit dem Artikel „die“."
    },
    {
     "ziel": "Satzrollen",
@@ -2535,7 +2547,8 @@ const DATA=[
      "Femininum Femininum"
     ],
     "hilfe": "Halte beide Wörter getrennt. Was zeigt hier -um? Welcher Artikel steht vor Freizeit?",
-    "warum": "ōtium ist wie negōtium ein Neutrum. Im Deutschen heißt es „die Freizeit“. Das ist im Nominativ Singular ein Femininum."
+    "warum": "ōtium ist ein Neutrum. Im Deutschen heißt es „die Freizeit“, also Femininum. Mit dem Artikel am Ende schreibst du „Neutrum Femininum die“.",
+    "genusvergleich": true
    },
    {
     "slot": "subjekt-form",
@@ -2766,27 +2779,41 @@ const DATA=[
     "warum": "Der Freund spricht über die Freundin. Für den Sprecher ergänzt du „sagt“. labōrat kann je nach Zusammenhang auch „leidet“ heißen."
    },
    {
-    "slot": "satz-gefuehrt",
-    "ziel": "Satzrollen",
-    "phase": "ueben",
+    "slot": "genus-frei",
+    "ziel": "Neutrum",
+    "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Übersetze den ganzen Satz mit bestimmtem Artikel. Wer handelt? Was tun sie? Prüfe die Zahl an der Verbendung.",
-    "beispiel": "Servī labōrant.",
+    "frage": "Schreibe zuerst das lateinische und dann das deutsche Genus als Fachbegriffe. Ergänze danach den bestimmten deutschen Artikel im Nominativ Singular. Trenne alles mit Leerzeichen.",
+    "beispiel": "negōtium (Geschäft)",
     "optionen": [],
     "ok": [
-     "Die Sklaven arbeiten.",
-     "Die Diener arbeiten.",
-     "Die versklavten Männer arbeiten.",
-     "Die versklavten Menschen arbeiten.",
-     "Die Sklaven leiden.",
-     "Die Diener leiden."
+     "Neutrum Neutrum das"
     ],
     "alternativen": [
-     "Der Sklave arbeitet.",
-     "Die Sklaven sitzen."
+     "Maskulinum Neutrum das",
+     "Neutrum Femininum die"
     ],
-    "hilfe": "Schau zuerst auf -nt. Prüfe dann bei servī, ob die Endung dazu passt.",
-    "warum": "Die Endungen -ī und -nt zeigen die Mehrzahl. Im Deutschen kommt der Artikel „die“ dazu. Im Lateinischen gibt es dafür kein eigenes Wort."
+    "hilfe": "Prüfe zuerst die lateinische Endung. Welchen Artikel setzt du im Deutschen vor Geschäft?",
+    "warum": "negōtium ist ein Neutrum. Auf Deutsch heißt es „das Geschäft“. Das ist auch ein Neutrum.",
+    "nachprobe": {
+     "ziel": "Neutrum",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Schreibe zuerst das lateinische und dann das deutsche Genus als Fachbegriffe. Ergänze danach den bestimmten deutschen Artikel im Nominativ Singular. Trenne alles mit Leerzeichen.",
+     "beispiel": "ōtium (Ruhe)",
+     "optionen": [],
+     "ok": [
+      "Neutrum Femininum die"
+     ],
+     "alternativen": [
+      "Femininum Femininum die",
+      "Neutrum Neutrum das"
+     ],
+     "hilfe": "Prüfe die Endung und ergänze den Artikel vor Ruhe.",
+     "warum": "ōtium ist ein Neutrum. Auf Deutsch heißt es „die Ruhe“, also Femininum.",
+     "genusvergleich": true
+    },
+    "genusvergleich": true
    }
   ],
   "parallel": [
@@ -2972,13 +2999,13 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-artikel-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-genusvergleich-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 // Für die Redeeinleitung zählt das ergänzte Verb. Satzzeichen werden nicht bewertet.
 const valid=(s,item)=>{
  const clean=x=>norm(item.ziel==='Wörtliche Rede'?x.replace(/[‚‘’'‹›:]/g,' '):x)
- const input=clean(s)
+ const input=clean(item.genusvergleich?s.replace(/[–—/|]+/g,' '):s)
  return !!input&&item.ok.some(x=>clean(x)===input)
 }
 const session=DATA.map(()=>({at:0,results:{},added:false,done:false,active:false,queue:[]}));let current=0,state,step,locked=false
@@ -3032,13 +3059,13 @@ function tasks(d){
    card(0);card(5);rule(0);task(0);task(1);
    rule(2);task(2);rule(4);card(3);slot('nunc');
    D(5);D(0);P(0);P(1);P(2);P(3);
-   slot('vergleich');rule(1);rule(3);task(4);slot('satz-gefuehrt');task(5);
+   slot('vergleich');rule(1);rule(3);slot('satz-gefuehrt');task(5);
    rule(6);slot('subjekt-form');slot('subjekt-grund');slot('mix-transfer');pause();
    rule(7);slot('rede-rolle');slot('rede-satz');
    card(4);card(1);card(2);rule(5);slot('sed');task(6);task(7);
    P(4);L(5);D(4);D(2);D(1);L(4);P(5);
    D(3);P(6);L(1);P(7);L(0);slot('subjekt-pruefung');L(2);
-   slot('subjekt-uebersetzung');L(3);slot('rede-pruefung');slot('rede-uebersetzung');
+   slot('subjekt-uebersetzung');L(3);slot('rede-pruefung');slot('rede-uebersetzung');slot('genus-frei');
  }else throw Error('Unbekannte Etappe');
  if(queue.some(q=>!q))throw Error('Unbekannte Aufgabe');
  const original=queue.filter(q=>t.includes(q));
@@ -3997,6 +4024,48 @@ const tagesregeln=[
    "form": "dominus",
    "verb": "properat"
   }
+ },
+ {
+  "id": "e3-genus-n",
+  "etappe": 3,
+  "aufgaben": [
+   27
+  ],
+  "varianten": [
+   {
+    "frage": "Schreibe zuerst das lateinische und dann das deutsche Genus als Fachbegriffe. Ergänze danach den bestimmten deutschen Artikel im Nominativ Singular. Trenne alles mit Leerzeichen.",
+    "beispiel": "negōtium (Aufgabe)",
+    "form": "negōtium",
+    "ok": [
+     "Neutrum Femininum die"
+    ],
+    "hilfe": "Prüfe die lateinische Endung und den deutschen Artikel vor Aufgabe.",
+    "warum": "negōtium ist lateinisch Neutrum. „Die Aufgabe“ ist im Deutschen Femininum.",
+    "genusvergleich": true
+   },
+   {
+    "frage": "Schreibe zuerst das lateinische und dann das deutsche Genus als Fachbegriffe. Ergänze danach den bestimmten deutschen Artikel im Nominativ Singular. Trenne alles mit Leerzeichen.",
+    "form": "negōtium",
+    "beispiel": "Beim Handel · negōtium (Geschäft)",
+    "ok": [
+     "Neutrum Neutrum das"
+    ],
+    "hilfe": "Welcher Artikel passt vor Geschäft? Prüfe die lateinische Endung getrennt.",
+    "warum": "negōtium ist ein Neutrum. Die Übersetzung „das Geschäft“ ist auch ein Neutrum. „Die Aufgabe“ ist dagegen ein Femininum.",
+    "genusvergleich": true
+   },
+   {
+    "frage": "Schreibe zuerst das lateinische und dann das deutsche Genus als Fachbegriffe. Ergänze danach den bestimmten deutschen Artikel im Nominativ Singular. Trenne alles mit Leerzeichen.",
+    "form": "ōtium",
+    "beispiel": "ōtium (Muße)",
+    "ok": [
+     "Neutrum Femininum die"
+    ],
+    "hilfe": "Was bedeutet hier -um? Welcher Artikel passt vor Muße?",
+    "warum": "ōtium ist ein Neutrum. Im Deutschen heißt es „die Muße“. Das ist ein Femininum.",
+    "genusvergleich": true
+   }
+  ]
  }
 ]
 // Tagesrunde im Arbeitsspeicher. Nur Teilziele mit eigener freier Aufgabe.

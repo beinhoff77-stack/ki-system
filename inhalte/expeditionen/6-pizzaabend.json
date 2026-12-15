@@ -1,0 +1,125 @@
+{
+ "schluessel": "6-pizzaabend",
+ "klasse": {
+  "gym_by": 6
+ },
+ "titel": "Pizzaabend",
+ "autor": "Claude (Auftrag Expeditionen Klasse 6 und 7)",
+ "einleitung": "Deine Klasse feiert einen Pizzaabend. Bestellt sind drei Pizzen mit je 8 Stücken, also 24 Stücke. Du teilst auf, vergleichst die Portionen der Gruppen, rechnest die Kosten aus und suchst das beste Angebot.",
+ "voraussetzungen": [
+  {
+   "thema_schluessel": "bruch.brueche",
+   "lernziel": "bruchteil_von"
+  },
+  {
+   "thema_schluessel": "bruch.brueche",
+   "lernziel": "vergleichen"
+  },
+  {
+   "thema_schluessel": "groessen.proportional",
+   "lernziel": "dreisatz"
+  },
+  {
+   "thema_schluessel": "zahlen.teilbarkeit",
+   "lernziel": "vielfache"
+  }
+ ],
+ "teile": [
+  {
+   "k": "a",
+   "y": "zahl",
+   "f": {
+    "text": "Die 3 Pizzen haben zusammen 24 Stücke. Gruppe A isst 3/8 aller Stücke. Wie viele Stücke isst Gruppe A?"
+   },
+   "o": {
+    "wert": 9,
+    "einheit": "Stücke"
+   },
+   "c": "24 / 8 * 3",
+   "w": "Gegeben: 24 Stücke, Anteil 3/8. Gesucht: 3/8 von 24. Ansatz: erst durch den Nenner teilen, dann mit dem Zähler malnehmen. Rechnung: 24 : 8 = 3; 3 · 3 = 9. Antwort: Gruppe A isst 9 Stücke.",
+   "h": "Ein Achtel von 24 bekommst du, wenn du 24 durch 8 teilst. Dann brauchst du drei solche Achtel.",
+   "bezug": {
+    "thema_schluessel": "bruch.brueche",
+    "lernziel": "bruchteil_von"
+   }
+  },
+  {
+   "k": "b",
+   "y": "auswahl",
+   "f": {
+    "text": "Gruppe A isst 3/8 der 24 Stücke (Teil a), Gruppe B isst 5/12 und Gruppe C die übrigen 5/24. Ordne die Anteile von klein nach groß."
+   },
+   "a": [
+    "3/8 < 5/24 < 5/12",
+    "5/24 < 5/12 < 3/8",
+    "5/24 < 3/8 < 5/12"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Gegeben: 3/8, 5/12, 5/24 (zusammen alle 24 Stücke). Gesucht: Anteile der Größe nach ordnen. Ansatz: auf den gemeinsamen Nenner 24 erweitern. Rechnung: 3/8 = 9/24; 5/12 = 10/24; 5/24 bleibt. Antwort: 5/24 < 9/24 < 10/24, also 5/24 < 3/8 < 5/12. Probe in Stücken: 5 < 9 < 10, und 5 + 9 + 10 = 24. Falsch: 3/8 < 5/24 < 5/12 vergleicht nur die Zähler (3 < 5 = 5) und erweitert nicht auf einen gemeinsamen Nenner; 5/24 < 5/12 < 3/8 vergleicht nur die Nenner und denkt „größerer Nenner = kleinerer Bruch“ (24 > 12 > 8), ohne die Zähler zu beachten.",
+   "h": "Bringe alle drei Brüche auf denselben Nenner, dann kannst du die Zähler vergleichen.",
+   "bezug": {
+    "thema_schluessel": "bruch.brueche",
+    "lernziel": "vergleichen"
+   }
+  },
+  {
+   "k": "c",
+   "y": "zahl",
+   "f": {
+    "text": "Die 24 Stücke kosten zusammen 36 €. Der Preis wird gerecht nach Stücken geteilt. Gruppe A hat 9 Stücke gegessen (Teil a). Wie viel muss Gruppe A bezahlen?"
+   },
+   "o": {
+    "wert": 13.5,
+    "einheit": "€"
+   },
+   "c": "36 / 24 * 9",
+   "w": "Gegeben: 24 Stücke kosten 36 €, Gruppe A isst 9 Stücke. Gesucht: Preis für 9 Stücke. Ansatz: Dreisatz über ein Stück. Rechnung: 36 € : 24 = 1,50 € für 1 Stück; 1,50 € · 9 = 13,50 €. Antwort: Gruppe A zahlt 13,50 €.",
+   "h": "Rechne zuerst aus, was ein einziges Stück kostet.",
+   "bezug": {
+    "thema_schluessel": "groessen.proportional",
+    "lernziel": "dreisatz"
+   }
+  },
+  {
+   "k": "d",
+   "y": "zahl",
+   "f": {
+    "text": "Beim nächsten Fest gibt es auch Blechpizza: Eine Pizza hat 8 Stücke, ein Blech hat 12 Stücke. Welche kleinste positive Stückzahl kannst du entweder mit ganzen Pizzen oder mit ganzen Blechen bestellen?"
+   },
+   "o": {
+    "wert": 24,
+    "einheit": "Stücke"
+   },
+   "c": "24",
+   "w": "Gegeben: Pizza 8 Stücke, Blech 12 Stücke. Gesucht: kleinste positive Stückzahl, die sich mit ganzen Pizzen und auch mit ganzen Blechen bestellen lässt (kleinstes gemeinsames Vielfaches). Ansatz: Vielfache aufschreiben. Rechnung: Vielfache von 8: 8, 16, 24, 32; Vielfache von 12: 12, 24, 36. Die erste Zahl in beiden Reihen ist 24. Antwort: Die kleinste Stückzahl ist 24 (3 Pizzen oder 2 Bleche).",
+   "h": "Schreibe die Vielfachen von 8 und die Vielfachen von 12 nebeneinander und suche die erste gemeinsame Zahl.",
+   "bezug": {
+    "thema_schluessel": "zahlen.teilbarkeit",
+    "lernziel": "vielfache"
+   }
+  },
+  {
+   "k": "e",
+   "y": "auswahl",
+   "f": {
+    "text": "Zwei Angebote: Die Pizza hat 8 Stücke und kostet 12 €. Das Blech hat 12 Stücke (Teil d) und kostet 16,80 €. Welches Angebot kostet je Stück weniger?"
+   },
+   "a": [
+    "Das Blech kostet je Stück weniger: 1,40 € je Stück, bei der Pizza sind es 1,50 € je Stück",
+    "Die Pizza kostet je Stück weniger, weil 1,50 € je Stück die größere Zahl ist",
+    "Die Pizza kostet je Stück weniger, weil 12 € weniger ist als 16,80 €"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Gegeben: Pizza 8 Stücke für 12 €, Blech 12 Stücke für 16,80 €. Gesucht: Preis je Stück vergleichen. Ansatz: Preis durch Stückzahl. Rechnung: 12 € : 8 = 1,50 €; 16,80 € : 12 = 1,40 €. Antwort: Das Blech kostet je Stück weniger. Falsch: „1,50 € je Stück ist die größere Zahl“ ist richtig gerechnet, aber falsch gedeutet (gefragt ist, was je Stück weniger kostet, also der kleinere Preis); „12 € ist weniger als 16,80 €“ vergleicht Gesamtpreise für verschiedene Mengen, nicht den Preis je Stück.",
+   "h": "Verschiedene Mengen vergleichst du fair über den Preis für ein Stück.",
+   "bezug": {
+    "thema_schluessel": "groessen.proportional",
+    "lernziel": "dreisatz"
+   }
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "schluessel": "7-treffpunkt",
+ "klasse": {
+  "gym_by": 7
+ },
+ "titel": "Treffpunkt im Park",
+ "autor": "Claude (Auftrag Expeditionen Klasse 6 und 7)",
+ "einleitung": "Im Park stehen drei Bänke A, B und C. Die Bänke A und B sind 8 m voneinander entfernt, die Bänke A und C 6 m, und bei A bilden die Wege einen rechten Winkel. Der Parkwart sucht einen Treffpunkt, der von allen drei Bänken gleich weit entfernt ist.",
+ "voraussetzungen": [
+  {
+   "thema_schluessel": "abbildungen.kongruenz",
+   "lernziel": "mittelsenkrechte"
+  },
+  {
+   "thema_schluessel": "geometrie.konstruktion",
+   "lernziel": "planfigur"
+  },
+  {
+   "thema_schluessel": "geometrie.kreis",
+   "lernziel": "thales"
+  },
+  {
+   "thema_schluessel": "geometrie.kreis",
+   "lernziel": "umkreis_inkreis"
+  }
+ ],
+ "teile": [
+  {
+   "k": "a",
+   "y": "zahl",
+   "f": {
+    "text": "Die Bänke A und B sind 8 m voneinander entfernt. Alle Punkte, die von A und B gleich weit entfernt sind, liegen auf der Mittelsenkrechten von AB. Wie weit ist von A aus der Punkt entfernt, an dem die Mittelsenkrechte die Strecke AB schneidet?"
+   },
+   "o": {
+    "wert": 4,
+    "einheit": "m"
+   },
+   "c": "8 / 2",
+   "w": "Gegeben: AB = 8 m. Gesucht: Abstand von A bis zum Schnittpunkt der Mittelsenkrechten mit AB. Ansatz: Die Mittelsenkrechte geht durch den Mittelpunkt der Strecke. Rechnung: 8 m : 2 = 4 m. Antwort: 4 m.",
+   "h": "Die Mittelsenkrechte steht senkrecht auf der Strecke und halbiert sie.",
+   "bezug": {
+    "thema_schluessel": "abbildungen.kongruenz",
+    "lernziel": "mittelsenkrechte"
+   }
+  },
+  {
+   "k": "b",
+   "y": "zahl",
+   "f": {
+    "text": "Planfigur: Das Dreieck ABC hat bei A einen rechten Winkel (AB = 8 m, AC = 6 m). Bei A sind es 90°, bei C rund 53°. Wie groß ist β bei B ungefähr? Gib ganze Grad an."
+   },
+   "o": {
+    "wert": 37,
+    "einheit": "°"
+   },
+   "c": "180 - 90 - 53",
+   "w": "Gegeben: α = 90°, γ ≈ 53°. Gesucht: β in ganzen Grad. Ansatz: Die Winkelsumme im Dreieck beträgt 180°. Rechnung: 90° + 53° = 143°; 180° − 143° = 37°. Antwort: β ≈ 37°. (Gegenprobe: Die kürzere Kathete AC liegt gegenüber von B, also ist der Winkel bei B der kleinere.)",
+   "h": "Zeichne eine Planfigur und beschrifte die Winkel. Die drei Winkel eines Dreiecks ergeben zusammen 180°.",
+   "bezug": {
+    "thema_schluessel": "geometrie.konstruktion",
+    "lernziel": "planfigur"
+   }
+  },
+  {
+   "k": "c",
+   "y": "zahl",
+   "f": {
+    "text": "Bei A ist ein rechter Winkel. Nach der Umkehrung des Satzes von Thales liegt A deshalb auf dem Kreis, dessen Durchmesser die Strecke BC ist. Die Strecke BC ist 10 m lang. Wie groß ist der Radius dieses Thaleskreises?"
+   },
+   "o": {
+    "wert": 5,
+    "einheit": "m"
+   },
+   "c": "10 / 2",
+   "w": "Gegeben: rechter Winkel bei A, BC = 10 m. Gesucht: Radius des Thaleskreises. Ansatz: Nach der Umkehrung des Satzes von Thales ist BC der Durchmesser, der Radius die Hälfte. Rechnung: 10 m : 2 = 5 m. Antwort: Der Radius beträgt 5 m.",
+   "h": "Die Hypotenuse BC ist der Durchmesser des Thaleskreises, der Radius ist halb so lang.",
+   "bezug": {
+    "thema_schluessel": "geometrie.kreis",
+    "lernziel": "thales"
+   }
+  },
+  {
+   "k": "d",
+   "y": "zahl",
+   "f": {
+    "text": "Der Thaleskreis (Radius 5 m, Teil c) ist zugleich der Umkreis des Dreiecks ABC. Um ihn wird ein Absperrband gelegt. Wie lang ist das Band (Umfang)? Nutze U = 2 · π · r und rechne mit π ≈ 3,14."
+   },
+   "o": {
+    "wert": 31.4,
+    "einheit": "m"
+   },
+   "c": "2 * 3.14 * 5",
+   "w": "Gegeben: Radius r = 5 m, π ≈ 3,14. Gesucht: Umfang des Umkreises. Ansatz: U = 2 · π · r. Rechnung: 2 · 3,14 = 6,28; 6,28 · 5 = 31,4. Antwort: Das Band ist etwa 31,4 m lang.",
+   "h": "Der Umfang eines Kreises ist 2 mal π mal Radius.",
+   "bezug": {
+    "thema_schluessel": "geometrie.kreis",
+    "lernziel": "umkreis_inkreis"
+   }
+  },
+  {
+   "k": "e",
+   "y": "auswahl",
+   "f": {
+    "text": "Der Treffpunkt M soll von den drei Bänken A, B und C gleich weit entfernt sein (rechter Winkel bei A, BC = 10 m). Wo liegt M?"
+   },
+   "a": [
+    "In der Mitte von BC, 5 m von jeder Bank: M ist der Mittelpunkt des Umkreises (Schnittpunkt der Mittelsenkrechten)",
+    "Im Schnittpunkt der Winkelhalbierenden, weil dort der Abstand zu den Seiten gleich ist",
+    "In der Mitte von AC, 3 m von A entfernt"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Gegeben: rechtwinkliges Dreieck, Thaleskreis über BC mit Radius 5 m. Gesucht: Punkt mit gleichem Abstand zu A, B und C. Ansatz: Das ist der Umkreismittelpunkt, der Schnittpunkt der Mittelsenkrechten. Im rechtwinkligen Dreieck liegt er nach der Umkehrung des Satzes von Thales in der Mitte der Hypotenuse BC. Rechnung: MB = MC = 10 : 2 = 5 m, und MA ist ebenfalls der Radius 5 m. Antwort: M liegt in der Mitte von BC. Falsch: Der Schnittpunkt der Winkelhalbierenden ist der Inkreismittelpunkt (gleicher Abstand zu den Seiten, nicht zu den Ecken); die Mitte von AC hat nur zu A und C gleichen Abstand (3 m), aber zu B nicht.",
+   "h": "Gleicher Abstand zu den Ecken: Wo schneiden sich die Mittelsenkrechten? Im rechtwinkligen Dreieck hilft die Umkehrung des Satzes von Thales.",
+   "bezug": {
+    "thema_schluessel": "geometrie.kreis",
+    "lernziel": "umkreis_inkreis"
+   }
+  }
+ ]
+}

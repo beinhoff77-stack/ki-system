@@ -1,0 +1,129 @@
+{
+ "schluessel": "7-sportfest",
+ "klasse": {
+  "gym_by": 7
+ },
+ "titel": "Sportfest-Auswertung",
+ "autor": "Claude (Auftrag Expeditionen Klasse 6 und 7)",
+ "einleitung": "Beim Sportfest laufen die Klassen 7a und 7b die 60 Meter. Alle Zeiten werden notiert. Du wertest sie aus und entscheidest, welche Klasse gemessen am Median schneller war.",
+ "voraussetzungen": [
+  {
+   "thema_schluessel": "daten.boxplot",
+   "lernziel": "median"
+  },
+  {
+   "thema_schluessel": "daten.boxplot",
+   "lernziel": "quartile"
+  },
+  {
+   "thema_schluessel": "daten.kennwerte",
+   "lernziel": "mittel_tabelle"
+  },
+  {
+   "thema_schluessel": "daten.darstellen",
+   "lernziel": "relative_haeufigkeit"
+  }
+ ],
+ "teile": [
+  {
+   "k": "a",
+   "y": "zahl",
+   "f": {
+    "text": "Die 9 Läuferinnen und Läufer der 7a brauchen (in Sekunden): 9,2; 9,5; 9,8; 10,0; 10,3; 10,5; 10,8; 11,2; 11,6. Die Zeiten sind schon der Größe nach geordnet. Wie groß ist der Median?"
+   },
+   "o": {
+    "wert": 10.3,
+    "einheit": "s"
+   },
+   "c": "10.3",
+   "w": "Gegeben: 9 geordnete Werte. Gesucht: Median. Ansatz: bei 9 Werten der mittlere Wert, das ist der (9 + 1) : 2 = 5. Wert. Rechnung: 9,2; 9,5; 9,8; 10,0; 10,3 → der 5. Wert ist 10,3. Antwort: Der Median beträgt 10,3 s (vier Werte sind kleiner, vier größer).",
+   "h": "Bei ungerader Anzahl ist der Median der Wert genau in der Mitte der geordneten Liste.",
+   "bezug": {
+    "thema_schluessel": "daten.boxplot",
+    "lernziel": "median"
+   }
+  },
+  {
+   "k": "b",
+   "y": "luecken",
+   "f": {
+    "text": "Die geordneten Zeiten der 7a: 9,2; 9,5; 9,8; 10,0; 10,3; 10,5; 10,8; 11,2; 11,6 (Median 10,3 s, Teil a). Bestimme das untere Quartil Q1 und das obere Quartil Q3. Die Zeit des Medians wird dabei nicht mitgezählt.",
+    "schablone": "Q1 = □ s, Q3 = □ s",
+    "hinweis": "Trage zuerst Q1, dann Q3 ein"
+   },
+   "o": {
+    "werte": [
+     9.65,
+     11
+    ]
+   },
+   "c": [
+    "(9.5 + 9.8) / 2",
+    "(10.8 + 11.2) / 2"
+   ],
+   "w": "Untere Hälfte (vier Werte): 9,2; 9,5; 9,8; 10,0. Ihr Median ist der Mittelwert der beiden mittleren Werte: (9,5 + 9,8) : 2 = 19,3 : 2 = 9,65. Obere Hälfte: 10,5; 10,8; 11,2; 11,6, Median (10,8 + 11,2) : 2 = 22 : 2 = 11. Antwort: Q1 = 9,65 s und Q3 = 11 s.",
+   "h": "Q1 ist der Median der unteren, Q3 der Median der oberen Hälfte. Bei vier Werten mittelst du die beiden mittleren.",
+   "bezug": {
+    "thema_schluessel": "daten.boxplot",
+    "lernziel": "quartile"
+   }
+  },
+  {
+   "k": "c",
+   "y": "zahl",
+   "f": {
+    "text": "Die Klasse 7b hat folgende Zeiten: 9,8 s (2 Kinder), 10,2 s (4 Kinder), 10,6 s (3 Kinder) und 11,2 s (1 Kind). Wie groß ist der Mittelwert der Zeiten?"
+   },
+   "o": {
+    "wert": 10.34,
+    "einheit": "s"
+   },
+   "c": "(2 * 9.8 + 4 * 10.2 + 3 * 10.6 + 1 * 11.2) / 10",
+   "w": "Gegeben: Häufigkeitstabelle mit 2 + 4 + 3 + 1 = 10 Kindern. Gesucht: Mittelwert. Ansatz: jede Zeit mal ihre Häufigkeit, Summe durch die Kinderzahl. Rechnung: 2 · 9,8 = 19,6; 4 · 10,2 = 40,8; 3 · 10,6 = 31,8; 1 · 11,2 = 11,2; 19,6 + 40,8 + 31,8 + 11,2 = 103,4; 103,4 : 10 = 10,34. Antwort: Der Mittelwert beträgt 10,34 s.",
+   "h": "Multipliziere jede Zeit mit ihrer Häufigkeit, addiere und teile durch 10.",
+   "bezug": {
+    "thema_schluessel": "daten.kennwerte",
+    "lernziel": "mittel_tabelle"
+   }
+  },
+  {
+   "k": "d",
+   "y": "zahl",
+   "f": {
+    "text": "Von den 10 Kindern der 7b (Teil c) sind 2 Kinder in 9,8 s, 4 Kinder in 10,2 s, 3 Kinder in 10,6 s und 1 Kind in 11,2 s gelaufen. Wie viel Prozent der Klasse sind schneller als 10,5 s?"
+   },
+   "o": {
+    "wert": 60,
+    "einheit": "%"
+   },
+   "c": "(2 + 4) / 10 * 100",
+   "w": "Gegeben: Häufigkeiten 2, 4, 3, 1 (zusammen 10 Kinder). Gesucht: Anteil derer mit Zeit unter 10,5 s in Prozent. Ansatz: Häufigkeiten bei 9,8 s und 10,2 s addieren, durch 10 teilen. Rechnung: 2 + 4 = 6; 6 : 10 = 0,6 = 60 %. Antwort: 60 % der Klasse.",
+   "h": "Welche Zeiten sind kleiner als 10,5 s? Addiere die Zahl der Kinder dazu.",
+   "bezug": {
+    "thema_schluessel": "daten.darstellen",
+    "lernziel": "relative_haeufigkeit"
+   }
+  },
+  {
+   "k": "e",
+   "y": "auswahl",
+   "f": {
+    "text": "Median der Klasse 7a: 10,3 s (Teil a). Die geordneten Zeiten der 7b sind 9,8; 9,8; 10,2; 10,2; 10,2; 10,2; 10,6; 10,6; 10,6; 11,2. Welche Klasse war gemessen am Median schneller?"
+   },
+   "a": [
+    "Klasse 7b: Ihr Median 10,2 s (Mittel aus 5. und 6. Wert) ist kleiner als 10,3 s",
+    "Klasse 7a: Ihre Bestzeit 9,2 s ist besser als die Bestzeit 9,8 s der 7b",
+    "Klasse 7a: Ihr Median 10,3 s ist größer als 10,2 s, also besser"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Gegeben: 7a-Median 10,3 s; 7b-Zeiten (10 Werte). Gesucht: Welche Klasse ist gemessen am Median schneller? Ansatz: Median der 7b bestimmen, bei gerader Anzahl Mittel der beiden mittleren Werte. Rechnung: 5. Wert 10,2; 6. Wert 10,2; (10,2 + 10,2) : 2 = 10,2. 10,2 < 10,3. Antwort: Die 7b war gemessen am Median schneller (10,2 s). Falsch: Die Bestzeit sagt nur etwas über ein Kind, nicht über die Klasse; beim Laufen ist eine kleinere Zeit besser, „größer ist besser“ gilt hier nicht.",
+   "h": "Berechne den Median der 7b. Bei Laufzeiten ist die kleinere Zahl die bessere.",
+   "bezug": {
+    "thema_schluessel": "daten.boxplot",
+    "lernziel": "median"
+   }
+  }
+ ]
+}

@@ -470,6 +470,7 @@
     "RK-App 3 M1: Handy-Kopf bei 360 und 400 px ohne Überdeckung – rechts fest ▤ · ★ · ≡ (≥ 44 px, 4 px Abstand), Pfad kürzt von links, „Zu mir“ in den Kartenknöpfen (echter Klick)",
     "RK-App 3 Sperre (RK-D): ohne Plan nur gedämpft, kein Schloss (Kl.-5-Lage Afrika 0 🔒); im Plan genau ein 🔒 an Platz 3, Nummer grau, Route grau, Grund mit Sprung-Knopf; Klasse; Land-Ebene grau; abgelegt ★; Startknopf nie gesperrt",
     "RK-App 3 S1/S2: Haltestellen entzerrt (400/1280, feine Linie zum Ort); Länder-Schilder bei 360 und 400 px in Europa, Afrika, Asien ohne Überdeckung mit Schild oder Kopf, gerade dran und die nächsten 3 beschriftet; K2 Welt mit Nachbarn, K4 Legende",
+    "Nachbessern beginnt bei der Erklärkarte: Folge 0 → Erklärung der Etappe mit „Jetzt du“, danach Aufgaben mit Nachbessern-Leiste; Folge ≥ 1 → direkt zu den Aufgaben",
     "KJ §0: Kinderseite – Nachbessern zuerst (Expedition als Chip), Gerade dran, Zusatz · eingeplant, Mein Schuljahr; Zahlen aus schuljahr_stand; gelber Knopf nie Zusatz (400/820, Tag und Nacht)",
     "KJ Lehrer: Ring ohne Zusatz-Teil der Gruppe (gleiche Auswahl wie schuljahr_stand), Karte „Stand“ mit „noch x von y Flügen · noch a von b Etappen“, eingeplanter Zusatz sichtbar (Fahrplan, Matrix, Detail, Überblick)",
     "KJ 2 (0.93.1): M1 „Zur Reisekarte ›“ nachts lesbar (Kontrast ≥ 4,5 : 1), M2 keine Mini-Linien, S1 Anrede auf der Ecke der ersten Karte (< 600 px), S2 Fortschritt vor Zusatz, S4 Nachtfarben, S6 Einsteigen-Leiste erst nach der Tafel (360/400/820, Tag und Nacht)",

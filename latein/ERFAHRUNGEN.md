@@ -59,3 +59,9 @@ Helferangaben aus Logiktests im Speicher, keine Browserprüfung oder Änderung d
 - Die richtige Übersetzung zweier Sätze in E3 konnte im Test sieben fällige Bedeutungen aus E1 und E2 erledigen. „Aber“ war vorgegeben. Aus dem Satz folgt kein eigener Nachweis für Genus oder die Bildung einer Form. Sieben ist ein beobachteter Fall, keine Tagesquote.
 - Beim Datumswechsel wurde eine noch laufende Vergleichsübung als neuer Abruf behandelt. Jetzt zählt die angefangene Frage einschließlich Rückmeldung zum Starttag. Erst danach wird der neue Tag geplant. Eine unbeantwortete Pause vom Vortag erzeugt keinen Versuch.
 - „Rufen“ ergab blind auch vocāre. Für den Stamm steht jetzt die eindeutige Grundform da. Der Gruppenbuchstabe allein wurde als alphabetische Nummerierung verstanden. Die Frage verlangt nun den Namen mit dem Vokal. Geübte Formen sind keine neuen Transferbelege.
+
+## 15.12.2026 · Teilfragen in der Sofortnachprobe · d731638
+- Ein Sammelbegriff wie Fachsprache verdeckte weitere offene Aufgaben. Jetzt hat jede Nachprobe einen Bezug zur ursprünglichen Frage. Der Test gleicht alle 230 möglichen Paare innerhalb der drei Etappen bei null, einem und zwei Plätzen ab.
+- Eine andere Aufgabe zum selben Thema kann das entscheidende Merkmal verlieren. Die Nachprobe zu „zu malen“ verlangte nur „springen“. Bei der Mehrzahl genügte zunächst ein einzelnes Wort. Die überprüften Fassungen verlangen nun „zu springen“ und die Reihenfolge von Einzahl und Mehrzahl.
+- Im Abschreibtest standen die erst am Ende sichtbaren Nachproben im Datensatz der Ausgangsfrage. Sichtbare Hinweise und spätere Nachproben werden getrennt geprüft. Das Wort- und Formenprotokoll umfasst beide.
+- Bei komplett ausgelassener E1 passen jetzt fünf Regelaufgaben und zehn Wortseiten ins geschätzte Pilotbudget. Zuvor waren es drei und fünfzehn. Deshalb die Verteilung und jeden offenen Rest prüfen, auch wenn die Zeitgrenze eingehalten ist.

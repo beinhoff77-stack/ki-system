@@ -1369,7 +1369,7 @@ const DATA=[
     "phase": "pruefen",
     "slot": "artikel-plural",
     "typ": "tippen",
-    "frage": "Übersetze das lateinische Wort passend zur Situation. Schreibe nur, was in die Lücke gehört.",
+    "frage": "Übersetze das lateinische Wort passend zur Situation. Schreibe nur, was in die Lücke gehört, und so kurz wie möglich.",
     "beispiel": "Ganz allgemein, ohne eine bestimmte Gruppe zu meinen. ___ (amīcī) helfen einander.",
     "optionen": [],
     "ok": [
@@ -1760,7 +1760,7 @@ const DATA=[
     "phase": "pruefen",
     "slot": "artikel-vertiefung",
     "typ": "tippen",
-    "frage": "Übersetze das lateinische Wort passend zur Situation. Schreibe nur, was in die Lücke gehört.",
+    "frage": "Übersetze das lateinische Wort passend zur Situation. Schreibe nur, was in die Lücke gehört, und so kurz wie möglich.",
     "beispiel": "Du sprichst allgemein über eine Gruppe, ohne einzelne Personen zu meinen. Auch ___ (dominae) brauchen Pausen.",
     "optionen": [],
     "ok": [
@@ -2972,7 +2972,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-teilfragen-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-artikel-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 // Für die Redeeinleitung zählt das ergänzte Verb. Satzzeichen werden nicht bewertet.
@@ -3731,6 +3731,272 @@ const tagesregeln=[
     "warum": "Amīcus und servus sind durch et verbunden. Die Verbform lautet sedent."
    }
   ]
+ },
+ {
+  "id": "e2-genus-f",
+  "etappe": 2,
+  "aufgaben": [
+   16
+  ],
+  "varianten": [
+   {
+    "frage": "Schreibe zuerst das lateinische Genus als Fachbegriff, dann den bestimmten deutschen Artikel. Trenne beide durch ein Leerzeichen.",
+    "beispiel": "domina (Hausherrin)",
+    "ok": [
+     "Femininum die"
+    ],
+    "hilfe": "Prüfe die Endung und den Artikel vor Hausherrin.",
+    "warum": "domina endet auf -a. Bei den Nomen dieser Etappe zeigt das im Nominativ Singular das Femininum. Auf Deutsch heißt es die Hausherrin.",
+    "form": "domina"
+   },
+   {
+    "frage": "Schreibe zuerst das lateinische Genus als Fachbegriff, dann den bestimmten deutschen Artikel. Trenne beide durch ein Leerzeichen.",
+    "beispiel": "amīca (Freundin)",
+    "ok": [
+     "Femininum die"
+    ],
+    "hilfe": "Prüfe die Endung und den Artikel vor Freundin.",
+    "warum": "amīca endet auf -a. Bei den Nomen dieser Etappe zeigt das im Nominativ Singular das Femininum. Auf Deutsch heißt es die Freundin.",
+    "form": "amīca"
+   }
+  ]
+ },
+ {
+  "id": "e2-genus-m",
+  "etappe": 2,
+  "aufgaben": [
+   17
+  ],
+  "varianten": [
+   {
+    "frage": "Schreibe zuerst das lateinische Genus als Fachbegriff, dann den bestimmten deutschen Artikel. Trenne beide durch ein Leerzeichen.",
+    "beispiel": "dominus (Hausherr)",
+    "ok": [
+     "Maskulinum der",
+     "Masculinum der"
+    ],
+    "hilfe": "Prüfe die Endung und den Artikel vor Hausherr.",
+    "warum": "dominus endet auf -us. Bei den Nomen dieser Etappe zeigt das im Nominativ Singular das Maskulinum. Auf Deutsch heißt es der Hausherr.",
+    "form": "dominus"
+   },
+   {
+    "frage": "Schreibe zuerst das lateinische Genus als Fachbegriff, dann den bestimmten deutschen Artikel. Trenne beide durch ein Leerzeichen.",
+    "beispiel": "servus (Diener)",
+    "ok": [
+     "Maskulinum der",
+     "Masculinum der"
+    ],
+    "hilfe": "Prüfe die Endung und den Artikel vor Diener.",
+    "warum": "servus endet auf -us. Bei den Nomen dieser Etappe zeigt das im Nominativ Singular das Maskulinum. Auf Deutsch heißt es der Diener.",
+    "form": "servus"
+   }
+  ]
+ },
+ {
+  "id": "e2-artikel-neu",
+  "etappe": 2,
+  "aufgaben": [
+   20
+  ],
+  "varianten": [
+   {
+    "frage": "Übersetze das lateinische Wort passend zur Situation. Schreibe nur, was in die Lücke gehört.",
+    "beispiel": "Eine Szene beginnt. Am Fenster steht ___ (amīca). Sie wurde bisher nicht erwähnt.",
+    "ok": [
+     "eine Freundin"
+    ],
+    "hilfe": "Ist die Person schon bekannt?",
+    "warum": "Die Person wird neu eingeführt. Daher passt eine Freundin.",
+    "form": "amīca"
+   },
+   {
+    "frage": "Übersetze das lateinische Wort passend zur Situation. Schreibe nur, was in die Lücke gehört.",
+    "beispiel": "Zu Beginn des Textes tritt ___ (domina) auf. Von ihr war noch keine Rede.",
+    "ok": [
+     "eine Hausherrin",
+     "eine Herrin",
+     "eine Herrin des Hauses"
+    ],
+    "hilfe": "Wann erfahren die Leser von der Person?",
+    "warum": "Die Person wird neu eingeführt. Daher passt eine Hausherrin oder eine Herrin.",
+    "form": "domina"
+   }
+  ],
+  "satz": {
+   "frage": "Eine Geschichte beginnt. Die Person im ersten Satz kommt zum ersten Mal vor. Übersetze den ganzen Satz ins Deutsche.",
+   "beispiel": "Amīcus clāmat.",
+   "ok": [
+    "Ein Freund ruft",
+    "Ein Freund schreit",
+    "Ein Freund ruft laut",
+    "Ein Freund schreit laut",
+    "Ein Freund brüllt",
+    "Ein Freund ruft aus"
+   ],
+   "hilfe": "Wissen deine Leser schon, wer gemeint ist?",
+   "warum": "Du stellst einen Freund vor. Dafür passt „ein Freund“. clāmat sagt, was er tut.",
+   "form": "amīcus",
+   "verb": "clāmat"
+  }
+ },
+ {
+  "id": "e2-artikel-bekannt",
+  "etappe": 2,
+  "aufgaben": [
+   21
+  ],
+  "varianten": [
+   {
+    "frage": "Übersetze das lateinische Wort passend zur Situation. Schreibe nur, was in die Lücke gehört.",
+    "beispiel": "Eine Freundin wartet draußen. Jetzt klopft ___ (amīca) an die Tür. Es ist dieselbe Person.",
+    "ok": [
+     "die Freundin"
+    ],
+    "hilfe": "Denke an die Person aus dem ersten Satz.",
+    "warum": "Die Person wurde bereits erwähnt. Daher passt die Freundin.",
+    "form": "amīca"
+   },
+   {
+    "frage": "Übersetze das lateinische Wort passend zur Situation. Schreibe nur, was in die Lücke gehört.",
+    "beispiel": "Ein Hausherr steht im Hof. Später begrüßt ___ (dominus) die Gäste. Es ist derselbe Mann.",
+    "ok": [
+     "der Hausherr",
+     "der Herr",
+     "der Herr des Hauses"
+    ],
+    "hilfe": "Ist eine andere Person gemeint?",
+    "warum": "Der Hausherr ist bereits bekannt. Daher steht der bestimmte Artikel.",
+    "form": "dominus"
+   }
+  ],
+  "satz": {
+   "frage": "Du hast gerade von der Leiterin des Hauses erzählt. Jetzt geht es um dieselbe Person. Übersetze den ganzen Satz ins Deutsche.",
+   "beispiel": "Domina sedet.",
+   "ok": [
+    "Die Hausherrin sitzt",
+    "Die Hausherrin sitzt da",
+    "Die Hausherrin sitzt dort",
+    "Die Herrin sitzt",
+    "Die Herrin sitzt da",
+    "Die Herrin sitzt dort",
+    "Die Herrin des Hauses sitzt",
+    "Die Herrin des Hauses sitzt da",
+    "Die Herrin des Hauses sitzt dort"
+   ],
+   "hilfe": "Die Frau ist aus deiner Erzählung schon bekannt.",
+   "warum": "Die Leser wissen, welche Hausherrin gemeint ist. Deshalb passt „die“. sedet bedeutet hier „sie sitzt“.",
+   "form": "domina",
+   "verb": "sedet"
+  }
+ },
+ {
+  "id": "e2-artikel-plural",
+  "etappe": 2,
+  "aufgaben": [
+   22
+  ],
+  "varianten": [
+   {
+    "frage": "Übersetze das lateinische Wort passend zur Situation. Schreibe nur, was in die Lücke gehört, und so kurz wie möglich.",
+    "beispiel": "___ (familiae) können unterschiedlich groß sein. Es geht um keine bestimmte Gruppe.",
+    "ok": [
+     "Familien",
+     "Hausgemeinschaften",
+     "Haushalte"
+    ],
+    "hilfe": "Ist eine bestimmte Gruppe gemeint?",
+    "warum": "Familien sind hier allgemein gemeint. Daher steht kein Artikel davor.",
+    "form": "familiae"
+   },
+   {
+    "frage": "Übersetze das lateinische Wort passend zur Situation. Schreibe nur, was in die Lücke gehört, und so kurz wie möglich.",
+    "beispiel": "___ (amīcae) können einander helfen. Der Satz ist ganz allgemein gemeint.",
+    "ok": [
+     "Freundinnen"
+    ],
+    "hilfe": "Denke an Freundinnen allgemein.",
+    "warum": "Hier steht vor Freundinnen kein Artikel, weil keine bestimmte Gruppe gemeint ist.",
+    "form": "amīcae"
+   }
+  ],
+  "satz": {
+   "frage": "Übersetze als kurze Überschrift. Es geht ganz allgemein um Freundschaft und um keine bestimmte Gruppe. Verwende die kürzeste passende Form für das Nomen.",
+   "beispiel": "Amīcae gaudent.",
+   "ok": [
+    "Freundinnen freuen sich",
+    "Freundinnen sind froh",
+    "Freundinnen sind glücklich",
+    "Freundinnen sind fröhlich",
+    "Freundinnen sind erfreut",
+    "Freundinnen sind voller Freude"
+   ],
+   "hilfe": "Wie gibst du die unbestimmte Mehrzahl wieder?",
+   "warum": "amīcae bezeichnet mehrere Freundinnen. Für die kurze allgemeine Überschrift genügt „Freundinnen“. „Die Freundinnen“ würde hier eine bestimmte Gruppe nahelegen.",
+   "form": "amīcae",
+   "verb": "gaudent"
+  }
+ },
+ {
+  "id": "e2-artikel-grund",
+  "etappe": 2,
+  "aufgaben": [
+   24
+  ],
+  "varianten": [
+   {
+    "frage": "Übersetze das Wort in der Lücke mit dem passenden Artikel. Schreibe dahinter mit einem Leerzeichen „neu“ oder „bekannt“.",
+    "beispiel": "Am Tor erscheint ___ (serva). Von ihr war bisher keine Rede.",
+    "ok": [
+     "eine Dienerin neu",
+     "eine Sklavin neu",
+     "eine versklavte Frau neu"
+    ],
+    "hilfe": "Prüfe, ob die Person bereits erwähnt wurde.",
+    "warum": "Die Person wird neu eingeführt. Deshalb passt der unbestimmte Artikel mit neu.",
+    "form": "serva"
+   },
+   {
+    "frage": "Übersetze das Wort in der Lücke mit dem passenden Artikel. Schreibe dahinter mit einem Leerzeichen „neu“ oder „bekannt“.",
+    "beispiel": "Eine Hausherrin wartet im Hof. Danach betritt ___ (domina) das Haus. Es ist dieselbe Person.",
+    "ok": [
+     "die Hausherrin bekannt",
+     "die Herrin bekannt",
+     "die Hausherrin schon bekannt",
+     "die Herrin schon bekannt",
+     "die Hausherrin bereits bekannt",
+     "die Herrin bereits bekannt",
+     "die Herrin des Hauses bekannt"
+    ],
+    "hilfe": "Kennen die Leser die Person schon?",
+    "warum": "Die Person wurde bereits genannt. Deshalb passt der bestimmte Artikel mit bekannt.",
+    "form": "domina"
+   }
+  ],
+  "satz": {
+   "frage": "Am Morgen hast du den Mann vorgestellt, der das Haus leitet. Nun geht seine Geschichte weiter. Übersetze den ganzen Satz. Schreibe dahinter mit einem Leerzeichen „neu“ oder „bekannt“ als Grund für den Artikel.",
+   "beispiel": "Dominus properat.",
+   "ok": [
+    "Der Hausherr beeilt sich bekannt",
+    "Der Hausherr eilt bekannt",
+    "Der Hausherr hastet bekannt",
+    "Der Hausherr sputet sich bekannt",
+    "Der Hausherr hetzt sich ab bekannt",
+    "Der Herr beeilt sich bekannt",
+    "Der Herr eilt bekannt",
+    "Der Herr hastet bekannt",
+    "Der Herr sputet sich bekannt",
+    "Der Herr hetzt sich ab bekannt",
+    "Der Herr des Hauses beeilt sich bekannt",
+    "Der Herr des Hauses eilt bekannt",
+    "Der Herr des Hauses hastet bekannt",
+    "Der Herr des Hauses sputet sich bekannt",
+    "Der Herr des Hauses hetzt sich ab bekannt"
+   ],
+   "hilfe": "Ist es der Mann aus dem ersten Teil der Geschichte?",
+   "warum": "Die Leser kennen ihn bereits. Darum heißt es „der Hausherr“. properat bedeutet hier „er beeilt sich“.",
+   "form": "dominus",
+   "verb": "properat"
+  }
  }
 ]
 // Tagesrunde im Arbeitsspeicher. Nur Teilziele mit eigener freier Aufgabe.
@@ -3790,12 +4056,29 @@ function tagesbeleg(q,ok,aid){
    unterrichtsziel(wort.id+'/bedeutung','wort','frei',false)
  }
 }
+// Die Satzvariante ersetzt einen fälligen Artikelabruf. Erst nach der freien
+// Satzübersetzung in E3 und bei fälliger Wiederholung im Pilottakt. Kein Extra-Platz.
+function satzbereit(){
+ const st=session[2],basis=st.snapshot||st
+ if(!basis.done)return false
+ const q=basis.queue.find(x=>!x.retry&&x.ok===DATA[2].tasks[15].ok)
+ return !!q&&(basis.results[q.key]?.first===true||st.practice?.[q.key]?.left===0)
+}
 function tagesplan(s=tagesstand){
  const ziele=s.ziele.filter(z=>{
    const st=session[z.etappe-1]
    return (st.snapshot||st).done
  })
- return Faelligkeit.plan({...s,ziele},limits)
+ // Satzübersetzungen brauchen voraussichtlich länger. Pilotwert in Sekunden.
+ const bereit=satzbereit()
+ const takt=limits.satzTakt??3 // Pilot, 0 schaltet den Satzwechsel ab.
+ const auswahl=ziele.map(z=>{
+   if(!bereit||z.stufe<2||z.offen||z.vergleichAm===s.tag||!Number.isInteger(takt)||takt<2||z.variante%takt!==takt-1)return z
+   const regel=tagesregeln.find(r=>r.id===z.id)
+   if(!regel?.satz)return z
+   return {...z,satz:true,sekunden:Math.max(z.sekunden??limits.dauer?.grammatik??Faelligkeit.pilot.dauer.grammatik,limits.dauer?.satz??50)}
+ })
+ return Faelligkeit.plan({...s,ziele:auswahl},limits)
 }
 function tagesMenue(){
  neuerTag()
@@ -3816,7 +4099,9 @@ function tagesMenue(){
 function tagesinhalt(z){
  const nr=z.variante||0
  if(z.art==='grammatik'){
-   const arr=tagesregeln.find(x=>x.id===z.id).varianten
+   const regel=tagesregeln.find(x=>x.id===z.id)
+   if(z.satz)return regel.satz
+   const arr=regel.varianten
    return arr[nr%arr.length]
  }
  const w=DATA[z.etappe-1].words.find(w=>w.id+'/bedeutung'===z.id)
@@ -3867,7 +4152,8 @@ function tagesaufgabe(){
  f.pausiert=false
  const q=f.q
  box('Tagesrunde · Übung · '+(z.art==='wort'?'Wortschatz':'Grammatik')+(z.vergleich?' · Vergleich':''),
-   q.frage,'<p class="word">'+el(q.beispiel)+'</p><form><label for="tagesantwort">Deine Antwort</label><input id="tagesantwort" autocomplete="off" autocapitalize="off" spellcheck="false" required autocorrect="off"><div class="quiet">Längenstriche sind freiwillig.</div><button type="submit" class="next">Prüfen</button></form>')
+   q.form?(q.verb?'Im Satz':'Im Zusammenhang'):q.frage,
+   (q.form?'<p>'+el(q.frage)+'</p><p class="example">':'<p class="word">')+el(q.beispiel)+'</p><form><label for="tagesantwort">Deine Antwort</label><input id="tagesantwort" autocomplete="off" autocapitalize="off" spellcheck="false" required autocorrect="off"><div class="quiet">Längenstriche sind freiwillig.</div><button type="submit" class="next">Prüfen</button></form>')
  const feld=$('tagesantwort')
  feld.value=f.entwurf
  root.querySelector('form').onsubmit=e=>{
@@ -3881,17 +4167,18 @@ function tagesaufgabe(){
 function tagesloesung(f,s){
  if(f!==tagesfrage||f.ergebnis||f.pausiert)return
  const q=f.q,ok=valid(s,q)
+ const artikel=f.z.id.startsWith('e2-artikel-')
  f.ergebnis=ok?'frei':'offen'
  box('Tagesrunde',ok?'Richtig':s?'Antwort noch offen':'Schau noch einmal hin',
    (s?'<p>Deine Antwort · '+el(s)+'</p>':'')+
    '<p>'+el(q.beispiel)+' → <strong>'+el(q.ok[0])+'</strong></p>'+
    '<p>'+el(q.warum)+'</p>'+
    (ok?'':'<p>'+el(q.hilfe)+'</p>')+
-   (s&&!ok?'<p>Ich konnte deine Antwort nicht sicher erkennen. Sie bleibt offen. War sie falsch, kannst du das selbst angeben.</p>':'')+
+   (s&&!ok&&artikel?'<p>Ich konnte die Übersetzung nicht sicher prüfen. Ging es nur um ein Wort oder eine andere Formulierung? Tippe auf „Weiter“. Die Aufgabe bleibt offen.</p>':s&&!ok?'<p>Ich konnte deine Antwort nicht sicher erkennen. Sie bleibt offen. War sie falsch, kannst du das selbst angeben.</p>':'')+
    (f.z.vergleich?'<p>Das war eine Übung. Morgen kommt das Ziel wieder.</p>':''))
  const weiter=()=>{tagesbuchung();tagesaufgabe()}
  if(!f.z.vergleich&&s){
-   btn(ok?'Richtig, aber unsicher':'Meine Antwort war falsch',()=>{
+   btn(ok?'Richtig, aber unsicher':artikel?'Meine Artikelwahl war falsch':'Meine Antwort war falsch',()=>{
      f.ergebnis=ok?'unsicher':'fehler'
      weiter()
    },'wide')

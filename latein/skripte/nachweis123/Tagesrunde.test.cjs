@@ -19,11 +19,11 @@ function solve(h){answer(h,h.read('tagesfrage.q.ok[0]'));h.click('#root','Weiter
 const status=h=>copy(h.read('tagesstand'))
 const due=h=>copy(h.read('tagesplan()'))
 const count=b=>b.wort+b.grammatik
-test('E1–3 ohne Auffüllen, 21 Bedeutungen und 6 Teilziele, beide Pilotgrenzen',()=>{
+test('E1–3 ohne Auffüllen, 21 Bedeutungen und 12 Teilziele, beide Pilotgrenzen',()=>{
  const h=start({sitzung:{wort:2,grammatik:1},tag:{wort:3,grammatik:2}})
  run(h,1,'right');run(h,2,'right')
  const initial=status(h)
- a.equal(initial.ziele.length,27)
+ a.equal(initial.ziele.length,33)
  a.ok(initial.ziele.every(z=>z.stufe===1&&z.eingefuehrt))
  a.equal(initial.anzahl,0);a.equal(due(h).length,0)
  day(h,'2026-12-29')
@@ -36,7 +36,7 @@ test('E1–3 ohne Auffüllen, 21 Bedeutungen und 6 Teilziele, beide Pilotgrenzen
  }
  a.deepEqual(status(h).heute,{wort:3,grammatik:2,sekunden:0})
  a.equal(h.doc.getElementById('tagesstart'),null)
- a.equal(status(h).ziele.filter(z=>z.stufe===1).length,22)
+ a.equal(status(h).ziele.filter(z=>z.stufe===1).length,28)
  day(h,'2026-12-30');a.equal(due(h).length,3)
 })
 test('Pause im Menü, ausgeblendete Seite, Korrektur und Ende per Etappen',()=>{
@@ -119,6 +119,7 @@ test('Blindlösungen, freie Ausgangsaufgaben und eingeführte Wörter der Varian
    const bekannt=ds.slice(0,r.etappe).flatMap(d=>d.words.map(w=>w.la))
    a.notEqual(r.varianten[0].beispiel,r.varianten[1].beispiel)
    for(const q of r.varianten){
+     if(q.form){a.ok(q.beispiel.includes(q.form));continue}
      const answer=expected.shift()
      a.ok(h.read('valid('+JSON.stringify(answer)+','+JSON.stringify(q)+')'),answer)
      for(const wort of q.beispiel.toLowerCase().replace(/\((einzahl|mehrzahl|freizeit)\)/g,'').match(/\p{L}+/gu)||[])a.ok(bekannt.includes(wort),wort)
@@ -152,20 +153,20 @@ test('Mehrere Aufgaben eines Teilziels, erster Fehlversuch bleibt offen',()=>{
  a.equal(z.stufe,0);a.equal(z.offen,true)
  a.equal(status(h).ziele.filter(x=>x.stufe===1).length,9)
 })
-test('Alle zwölf Grammatikvarianten durch die Tagesrunde spielen',()=>{
- const h=start({sitzung:{wort:0,grammatik:6},tag:{wort:0,grammatik:6}})
+test('Alle 24 Grundvarianten der Grammatik durch die Tagesrunde spielen',()=>{
+ const h=start({sitzung:{wort:0,grammatik:12,sekunden:500},tag:{wort:0,grammatik:12,sekunden:500}})
  run(h,1,'right');run(h,2,'right')
  const beispiele=new Set()
  for(const tag of ['2026-12-16','2026-12-19']){
    day(h,tag);open(h)
-   for(let i=0;i<6;i++){
+   for(let i=0;i<12;i++){
      beispiele.add(h.read('tagesfrage.z.id+":"+tagesfrage.q.beispiel'))
      solve(h)
    }
-   a.equal(status(h).heute.grammatik,6)
+   a.equal(status(h).heute.grammatik,12)
    a.equal(h.doc.getElementById('tagesantwort'),null)
  }
- a.equal(beispiele.size,12)
+ a.equal(beispiele.size,24)
 })
 test('Pausierter Entwurf vom Vortag erzeugt keinen Versuch und belastet den neuen Tag nicht',()=>{
  const h=start();day(h,'2026-12-16');open(h)
@@ -192,7 +193,28 @@ if(process.argv.includes('--bestand')||process.argv.includes('--auszug')){
    const [buch,f]=process.argv.includes('--auszug')?json(process.argv[process.argv.indexOf('--auszug')+1]):
      [json(__dirname+'/../../bestand/woerter.json'),json(__dirname+'/../../plan/formen_erzeugung/formen_L01-L12.json')]
    const h=setup(html),ds=copy(h.read('DATA'))
-   for(const r of h.read('tagesregeln'))for(const v of r.varianten){
+   for(const r of h.read('tagesregeln'))for(const v of [...r.varianten,...(r.satz?[r.satz]:[])]){
+     if(v.form){
+       const noun=f.formen.find(x=>x.form===v.form&&x.ab_lektion===1&&x.bestimmung_struktur.kasus==='nom')
+       a.ok(noun,v.form)
+       const wort=ds[1].words.find(w=>buch.some(x=>x.id===w.id&&x.lemma_id===noun.lemma_id))
+       a.ok(wort,v.form)
+       const {genus,numerus}=noun.bestimmung_struktur
+       a.equal(numerus,r.id==='e2-artikel-plural'?'pl':'sg')
+       if(r.id.startsWith('e2-genus-')){
+         a.equal(genus,r.id.slice(-1))
+         a.equal(v.ok[0],genus==='m'?'Maskulinum der':'Femininum die')
+       }
+       if(v.verb){
+         const verb=f.formen.find(x=>x.ab_lektion===1&&x.form===v.verb)
+         a.ok(verb,v.verb)
+         a.ok(ds[0].words.some(w=>buch.some(x=>x.id===w.id&&x.lemma_id===verb.lemma_id)))
+         const m=verb.bestimmung_struktur
+         a.deepEqual([m.person,m.numerus,m.tempus,m.modus,m.genus_verbi],[3,numerus,'Präsens','Indikativ','Aktiv'])
+         a.equal(v.beispiel.toLowerCase(),v.form+' '+v.verb+'.')
+       }
+       continue
+     }
      const w=ds.slice(0,r.etappe).flatMap(d=>d.words).find(w=>v.beispiel.includes(w.la)&&w.la!=='et')
      const lemma=f.lemmata.find(x=>x.wort_id===w.id)
      a.equal(lemma.lemma_id,buch.find(x=>x.id===w.id).lemma_id)
@@ -203,3 +225,222 @@ if(process.argv.includes('--bestand')||process.argv.includes('--auszug')){
    }
  })
 }
+
+const ids=['e2-genus-f','e2-genus-m','e2-artikel-neu','e2-artikel-bekannt','e2-artikel-plural','e2-artikel-grund']
+const indices=[16,17,20,21,22,24]
+test('Sechs getrennte E2-Ziele und Aufgaben',()=>{
+ const h=setup(html)
+ for(let j=0;j<ids.length;j++){
+   const r=h.read('tagesregeln.find(r=>r.id==='+JSON.stringify(ids[j])+')')
+   a.ok(r,ids[j]);a.equal(r.etappe,2);a.ok(r.aufgaben.includes(indices[j]))
+   const q=h.read('DATA[1].tasks['+indices[j]+']')
+   a.equal(q.phase,'pruefen');a.equal(q.typ,'tippen')
+   a.equal(h.read('tagesregeln.filter(r=>r.etappe===2&&r.aufgaben.includes('+indices[j]+')).length'),1)
+ }
+})
+for(let j=0;j<ids.length;j++)for(const mode of ['skip','hilfe']){
+ test(ids[j]+' bleibt nach '+mode+' allein offen',()=>{
+   const condition="q.phase==='pruefen'&&!q.retry&&q.ok===read('DATA[current].tasks["+indices[j]+"].ok')"
+   const intervention=mode==='skip'?'skip.click();':'doc.getElementById(\'answer\').value=\'qzxqzx\';click(\'#act\',\'Prüfen\');click(\'#act\',q.ok[0]);'
+   const code=base.replace("if(mode==='skip' ||", "if("+condition+"){"+intervention+"} else if(mode==='skip' ||")
+   const runner=vm.runInThisContext('(function(require,__dirname){'+code+';return run})')(require,__dirname)
+   const h=start({sitzung:{wort:30,grammatik:20,sekunden:1000},tag:{wort:30,grammatik:20,sekunden:1000}})
+   day(h,'2026-12-16')
+   runner(h,1,'right')
+   const zs=status(h).ziele.filter(z=>ids.includes(z.id))
+   a.equal(zs.length,6)
+   for(const z of zs){
+     a.equal(z.stufe,z.id===ids[j]?0:1,z.id)
+     a.equal(z.offen,z.id===ids[j],z.id)
+   }
+
+   day(h,'2026-12-17')
+   a.ok(due(h).some(z=>z.id===ids[j]))
+   // Allein dieses Ziel fällig stellen. Ohne freie Antwort blieben die Geschwister unabhängig.
+   h.read('for(const z of tagesstand.ziele)if(z.id!=='+JSON.stringify(ids[j])+')z.faellig="2026-12-21";nav()')
+   const siblings=()=>status(h).ziele.filter(z=>z.id!==ids[j])
+   const before=siblings()
+   open(h)
+   a.equal(h.read('tagesfrage.z.id'),ids[j])
+   solve(h)
+   a.equal(status(h).ziele.find(z=>z.id===ids[j]).stufe,1)
+   a.deepEqual(siblings(),before)
+ })
+}
+test('Nachprobe hebt den Fehler nicht auf und Geschwister bleiben getrennt',()=>{
+ const h=start({sitzung:{wort:0,grammatik:20},tag:{wort:0,grammatik:20}})
+ run(h,1,'right')
+ day(h,'2026-12-19')
+ h.doc.getElementById('tagesstart').click()
+ for(let n=0;h.read('tagesfrage.z.id')!==ids[0];n++){
+   a.ok(n<20 && h.doc.getElementById('tagesantwort'))
+   solve(h)
+ }
+ h.doc.getElementById('tagesantwort').value='qzxqzx'
+ h.click('#root','Prüfen');h.click('#root','Meine Antwort war falsch')
+ const vor=status(h).ziele.find(z=>z.id===ids[0])
+ a.equal(h.read('tagesfrage.z.vergleich'),true)
+ const siblings=copy(status(h).ziele.filter(z=>ids.includes(z.id)&&z.id!==ids[0]))
+ solve(h)
+ const nach=status(h).ziele.find(z=>z.id===ids[0])
+ a.equal(nach.stufe,vor.stufe);a.equal(nach.faellig,vor.faellig);a.equal(nach.offen,true)
+ a.deepEqual(status(h).ziele.filter(z=>ids.includes(z.id)&&z.id!==ids[0]),siblings)
+})
+test('Tagesrunde füllt 0, 1 oder 3 fällige Ziele nicht auf und beachtet Zeit',()=>{
+ for(const [n,sek,erwartet] of [[0,31,0],[1,31,1],[3,31,3],[3,19,1]]){
+   const h=start({sitzung:{wort:20,grammatik:20},tag:{wort:20,grammatik:20,sekunden:sek}})
+   run(h,1,'right')
+   day(h,'2026-12-19')
+   // Kontrollierte Teilmenge eingeführter Ziele mit jeweils zehn Sekunden Bedarf.
+   h.read("tagesstand.ziele=tagesstand.ziele.filter(z=>"+JSON.stringify(ids.slice(0,n))+".includes(z.id));for(const z of tagesstand.ziele){z.faellig=tagesstand.tag;z.sekunden=10}nav()")
+   a.equal(due(h).length,erwartet)
+   if(!erwartet){a.equal(h.doc.getElementById('tagesstart'),null);continue}
+   h.doc.getElementById('tagesstart').click()
+   let count=0
+   while(h.doc.getElementById('tagesantwort')){
+     a.ok(count<10)
+     h.read('window.ms+=10000');solve(h);count++
+   }
+   a.equal(count,erwartet)
+ }
+})
+const blindArtikel=['femininum die','femininum die','masculinum der','masculinum der','eine Freundin','eine Hausherrin','Ein Freund ruft.','die Freundin','der Hausherr','Die Hausherrin sitzt.','Familien','Freundinnen','Freundinnen freuen sich','eine Dienerin neu','die Hausherrin bekannt','Der Hausherr eilt. bekannt']
+const falsch=['Maskulinum die','Femininum der','Femininum der','Maskulinum die','die Freundin','die Hausherrin','Der Freund ruft.','eine Freundin','ein Hausherr','Eine Hausherrin sitzt.','Die Familien','Die Freundinnen','Die Freundinnen freuen sich','eine Dienerin bekannt','die Hausherrin neu','Der Hausherr eilt. neu']
+test('Artikelwahl und Genus in 16 Blindlösungen und 16 Gegenproben',()=>{
+ const h=setup(html),valid=h.read('valid')
+ let i=0
+ for(const id of ids){
+   const r=h.read('tagesregeln').find(x=>x.id===id)
+   a.equal(r.varianten.length,2)
+   for(const v of [...r.varianten,...(r.satz?[r.satz]:[])]){
+     a.ok(valid(blindArtikel[i],v),v.beispiel)
+     a.ok(!valid(falsch[i],v),v.beispiel)
+     a.ok(v.ok.every(x=>valid(x,v)))
+     a.ok(v.hilfe&&v.warum)
+     i++
+   }
+ }
+ a.equal(i,16)
+})
+
+// Die Satzfrage ersetzt genau einen ohnehin fälligen Abruf im selben Budget.
+function satzFall({modus='right',sekunden=300,satzTakt,dauer}={}){
+ const h=start({satzTakt,dauer,sitzung:{wort:0,grammatik:5,sekunden}})
+ run(h,1,'right')
+ if(modus!=='vorher')run(h,2,modus)
+ day(h,'2026-12-16')
+ h.read("for(const z of tagesstand.ziele)if(!z.id.startsWith('e2-artikel-'))z.faellig='2027-02-01';nav()")
+ for(const tag of ['2026-12-16','2026-12-19']){
+   day(h,tag)
+   open(h)
+   for(let n=0;n<4;n++){
+     a.equal(h.read('tagesfrage.q.verb'),undefined)
+     solve(h)
+   }
+   a.equal(h.doc.getElementById('tagesantwort'),null)
+ }
+ day(h,'2026-12-26')
+ return h
+}
+test('Sätze erst nach der freien E3-Übersetzung, niemals nach bloßem Durchklicken',()=>{
+ for(const modus of ['vorher','skip','nonsense']){
+   const h=satzFall({modus})
+   a.equal(h.read('satzbereit()'),false)
+   a.equal(due(h).length,4)
+   open(h)
+   for(let n=0;n<4;n++){
+     a.equal(h.read('tagesfrage.q.verb'),undefined)
+     solve(h)
+   }
+ }
+})
+test('Vier fällige Artikelziele im Satz frei lösen, ohne zusätzliche Wort- oder Genuswertung',()=>{
+ const h=satzFall()
+ const rest=()=>status(h).ziele.filter(z=>!z.id.startsWith('e2-artikel-'))
+ const vorher=rest()
+ const eingaben=Object.fromEntries(ids.slice(2).map((id,i)=>[id,blindArtikel[6+3*i]]))
+ a.equal(due(h).length,4)
+ open(h)
+ for(let i=0;i<4;i++){
+   const id=h.read('tagesfrage.z.id')
+   a.ok(h.read('tagesfrage.q.verb'))
+   a.equal(h.read('tagesfrage.z.sekunden'),50)
+   answer(h,eingaben[id])
+   a.equal(h.read('tagesfrage.ergebnis'),'frei')
+   h.click('#root','Weiter')
+   delete eingaben[id]
+ }
+ a.deepEqual(eingaben,{})
+ a.deepEqual(rest(),vorher)
+ a.equal(status(h).heute.grammatik,4)
+ a.equal(due(h).length,0)
+})
+test('Satz braucht Platz. Korrektur zählt, Vergleich wechselt zum anderen Beispiel',()=>{
+ const klein=satzFall({sekunden:49})
+ a.equal(due(klein).length,0)
+ a.equal(klein.doc.getElementById('tagesstart'),null)
+ const h=satzFall({sekunden:90})
+ a.equal(due(h).length,1)
+ open(h)
+ const id=h.read('tagesfrage.z.id'),beispiel=h.read('tagesfrage.q.beispiel')
+ h.read('window.ms+=35000')
+ answer(h,'Die Freundin schläft')
+ h.read('window.ms+=18000')
+ h.click('#root','Meine Artikelwahl war falsch')
+ a.equal(status(h).heute.sekunden,53)
+ a.equal(h.read('tagesfrage.z.id'),id)
+ a.equal(h.read('tagesfrage.z.vergleich'),true)
+ a.notEqual(h.read('tagesfrage.q.beispiel'),beispiel)
+ a.equal(h.read('tagesfrage.q.verb'),undefined)
+ solve(h)
+ const z=status(h).ziele.find(x=>x.id===id)
+ a.equal(z.offen,true);a.equal(z.faellig,'2026-12-27')
+ a.equal(z.fehlerfolge,1);a.equal(z.vergleichErgebnis,'frei')
+ a.equal(h.doc.getElementById('tagesantwort'),null)
+})
+test('Unklare Satzübersetzung erzeugt ohne Bestätigung keinen Artikelfehler',()=>{
+ const h=satzFall()
+ open(h)
+ const id=h.read('tagesfrage.z.id')
+ const vor=status(h).ziele.find(x=>x.id===id)
+ answer(h,'Ein Freund arbeitet.')
+ h.click('#root','Weiter')
+ const nach=status(h).ziele.find(x=>x.id===id)
+ a.equal(nach.offen,true);a.equal(nach.stufe,vor.stufe)
+ a.ok(!nach.vergleichAm&&!nach.fehlerfolge)
+})
+test('Richtige Auswahlhilfe bei der E3-Übersetzung genügt nicht, späterer freier Abruf schon',()=>{
+ const code=base.replace("if(mode==='skip' ||",`if(q.phase==='pruefen'&&!q.retry&&q.ok===read('DATA[2].tasks[15].ok')){
+   doc.getElementById('answer').value='qzxqzx'
+   click('#act','Prüfen');click('#act',q.ok[0])
+ }else if(mode==='skip' ||`)
+ const runner=vm.runInThisContext('(function(require,__dirname){'+code+';return run})')(require,__dirname)
+ const h=start()
+ run(h,1,'right')
+ runner(h,2,'right')
+ a.equal(h.read('satzbereit()'),false)
+ const before=status(h)
+ h.doc.querySelectorAll('#list button')[2].click()
+ h.click('#root','Nur offene Aufgaben üben (1)')
+ h.doc.getElementById('home').click()
+ run(h,2,'right',true)
+ a.equal(h.read('satzbereit()'),true)
+ a.deepEqual(status(h),before)
+ a.equal(h.read('learningEvidence(session[2].snapshot,DATA[2]).passed'),false)
+})
+test('Vier kurze allgemeine Pluralantworten aus dem erneuten Blindtest',()=>{
+ const h=setup(html),valid=h.read('valid'),d=h.read('DATA[1]')
+ const qs=[d.tasks[22],d.parallel.find(q=>q.ziel==='Artikel'),...h.read("tagesregeln.find(r=>r.id==='e2-artikel-plural').varianten")]
+ for(const [i,s] of ['Freunde','Hausherrinnen','Familien','Freundinnen'].entries()){
+   a.match(qs[i].frage,/so kurz wie möglich/)
+   a.ok(valid(s,qs[i]));a.ok(!valid('die '+s,qs[i]))
+ }
+})
+test('Satzwechsel und Dauer sind veränderbare Pilotwerte, kein zusätzlicher Auftrag',()=>{
+ const aus=satzFall({satzTakt:0})
+ a.equal(due(aus).length,4)
+ a.ok(due(aus).every(z=>!z.satz))
+ const angepasst=satzFall({sekunden:89,dauer:{satz:45}})
+ a.equal(due(angepasst).length,1)
+ a.equal(due(angepasst)[0].sekunden,45)
+})

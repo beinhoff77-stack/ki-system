@@ -5951,6 +5951,21 @@ function kjServer({ nb = KJ_NB, sj = KJ_SJ(5), zp = KJ_ZP, basis = null } = {}) 
   f.neueAktionen = !!basis?.neueAktionen; return f;
 }
 
+test('Nachbessern beginnt bei der Erklärkarte: Folge 0 → Erklärung der Etappe mit „Jetzt du“, danach Aufgaben mit Nachbessern-Leiste; Folge ≥ 1 → direkt zu den Aufgaben', async (t) => {
+  const nb0 = structuredClone(KJ_NB).map((x) => ({ ...x, folge: 0, noch: 3 }));
+  const ex = exServer(); const { page } = await setup(t, { gestaltung: 'tag', anpassen: kjServer({ nb: nb0, basis: ex.anpassen }) }); await page.addInitScript(() => { localStorage.setItem('lern.exfrei.1.7', '1'); }); page._ohneKarte = true;
+  await page.setViewportSize({ width: 400, height: 860 }); await page.goto(origin + '/#/reise/1'); const nb = page.locator('.lr-nb-karte'); await nb.waitFor();
+  assert.match(await nb.innerText(), /0 von 3[\s\S]*Jetzt nachbessern ›/);
+  assert.equal(await nb.locator('.lr-nb-knopf').getAttribute('href'), '#/lerneinheit/1-1-erklaeren-1');
+  await nb.locator('.lr-nb-knopf').click(); const du = page.getByRole('button', { name: 'Jetzt du ›' }); await du.waitFor();
+  assert.match(await page.evaluate(() => location.hash), /^#\/lerneinheit\/1-1-erklaeren-1/);
+  assert.equal(await page.locator('.lr-nb-leiste').filter({ hasText: 'NACHBESSERN' }).isVisible().catch(() => false), false, 'auf der Erklärkarte noch keine Aufgaben-Leiste');
+  await du.click(); const leiste = page.locator('.lr-nb-leiste').filter({ hasText: 'NACHBESSERN' }); await leiste.waitFor();
+  assert.match(await leiste.innerText(), /NACHBESSERN[\s\S]*0 von 3 in Folge/);
+  // Folge >= 1 (Vorgabe-Daten): weiter direkt zu den Aufgaben
+  assert.deepEqual(await page.evaluate(() => [lernNbZiel(1, { einheit_id: 1, etappe_nr: 1, folge: 1 }), lernNbZiel(1, { einheit_id: 1, etappe_nr: 2, folge: 0 }), lernNbZiel(1, { einheit_id: 1, folge: 0 })]), ['#/lerneinheit/1-1-ueben-1', '#/lerneinheit/1-1-erklaeren-2', '#/lerneinheit/1-1-ueben']);
+});
+
 test('KJ §0: Kinderseite – Nachbessern zuerst (Expedition als Chip), Gerade dran, Zusatz · eingeplant, Mein Schuljahr; Zahlen aus schuljahr_stand; gelber Knopf nie Zusatz (400/820, Tag und Nacht)', async (t) => {
   for (const [b, h, g] of [[400, 860, 'tag'], [820, 1180, 'nacht']]) {
     const ex = exServer();
@@ -6938,9 +6953,9 @@ function ruSwLaden() {
 test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.23') && huelle.includes('./lernen-regeln.css?v=0.99.23'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.24') && huelle.includes('./lernen-regeln.css?v=0.99.24'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.23', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.24', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein

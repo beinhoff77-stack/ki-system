@@ -2952,7 +2952,8 @@ function lernDockErstNachTafel(wurzel) {
 // ---------- KJ (0.93.0): drei Karten der Kinderseite – Vorgabe inhalte/pruefung/kind/karten/umsetzung.md ----------
 // Reihenfolge: Nachbessern (immer zuerst) · Expedition (bei Nachbessern nur als Chip) · Gerade dran · Zusatz · eingeplant · Mein Schuljahr.
 const lernEinheitVon = (d, id) => (d.mit || []).find((x) => Number(x.id) === Number(id)) || (d.u?.einheiten || []).find((x) => Number(x.id) === Number(id)) || {};
-const lernNbZiel = (kindId, n) => `#/lerneinheit/${kindId}-${n.einheit_id}-ueben${Number(n.etappe_nr) ? '-' + Number(n.etappe_nr) : ''}`;
+// Nutzerwunsch 15.12.: Eine wieder offene Etappe beginnt bei der Erklärkarte (Folge 0); wer schon mitten im Nachbessern ist (Folge ≥ 1), landet direkt bei den Aufgaben.
+const lernNbZiel = (kindId, n) => `#/lerneinheit/${kindId}-${n.einheit_id}-${Number(n.folge) >= 1 || !Number(n.etappe_nr) ? 'ueben' : 'erklaeren'}${Number(n.etappe_nr) ? '-' + Number(n.etappe_nr) : ''}`;
 const lernNbKreise = (folge, noetig) => el('span', { class: 'lr-nb-kreise', role: 'img', 'aria-label': `${folge} von ${noetig} richtig in Folge` },
   ...Array.from({ length: noetig }, (_, i) => el('i', { class: i < folge ? 'an' : '' }, i < folge ? '✓' : '')));
 function lernNbKarte(d, { kompakt = false } = {}) {

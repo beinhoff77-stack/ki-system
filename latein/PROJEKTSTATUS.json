@@ -180,14 +180,23 @@
       "status": "in Arbeit",
       "aufgabe": "Unterrichtsplanung für 70 Etappen mit 78 Grammatikschritten, 456 Wörtern, 91 Wendungen, 63 Stammformhinweisen und 15 Textmustern. Wortzuordnung intern nachgeprüft. Übungs- und Testmuster nach internen Gegenproben überarbeitet. Keine Kinderfreigabe.",
       "beleg": "plan/klasse6/Unterricht.md",
-      "werkstatt_bezug": "183, 1875–1876, 1882–1883, 1905, 1912",
-      "naechster_schritt": "Prüfung 1905 und 1912 auswerten, Etappen 1–3 mit Pilot abgleichen. Im ersten Block Aufgabenvarianten und Wortangaben vervollständigen. Für jeden Block Wortformen, Konstruktionen und Stoffgrenzen prüfen, blind lösen und gezielt nachtesten. Textpaare separat prüfen. Belastung 16, 18–20, 23–24 und Stammformen 38–39 prüfen. Vor jeder Freigabe identische spielbare Fassung von ChatGPT und Claude unabhängig beurteilen lassen.",
+      "werkstatt_bezug": "183, 1875–1876, 1882–1883, 1905, 1912, 1914–1917",
+      "naechster_schritt": "Claude 1914–1917 hat die Prüfungen der Konzeptfassung beanstandet. Keine Freigabe. Für jedes Wort Erklärung, Anwendung, selbstständigen Abruf und späteren Einsatz belegen. Last entzerren. E2/3 mit E4 abgleichen. E10 mit eigenen Lernwörtern üben. Vorgriffe und verratene Lösungen aus den Berichten korrigieren, L1–L6 klären, Parallelaufgaben und Testpläne bauen. KI-Bewertung freier Übersetzungen und freie Eingabe beider Wortseiten im Pilot prüfen. Vorschlag für Schreibumfang noch offen. Nach Änderungen erneut unabhängig testen.",
+      "helferlaeufe": 6,
+      "aufwand": "Nicht gemessen."
+    },
+    {
+      "id": "Personen01",
+      "status": "in Arbeit",
+      "aufgabe": "Etappentitel sind Namen in Geburtsreihenfolge. Kurze sachliche Einstiegsseite mit Tat, Bedeutung und Link ohne Quiz. Diktatoren und Kriegsfolgen kritisch einordnen. 175 vorläufig zugeordnete Namen und 65 Reserve, darunter Napoleon und Hitler im Kern. Erste drei Einstiege mit Pilotübungen verknüpft.",
+      "beleg": "plan/personen/index.html",
+      "daten": "plan/personen/Menschen.json",
+      "naechster_schritt": "Inhalte unabhängig gegen Quellen prüfen, Auswahl anpassen. Porträtbilder offen. Ungefähre Jahre sind Sortierhilfen. Etappe 0 separat behalten. Keine Veröffentlichung oder Änderung der produktiven Datenbank.",
       "helferlaeufe": 6,
       "aufwand": "Nicht gemessen."
     }
   ],
   "entscheidungen_offen": [
-    "Welches Gesamtkonzept bzw. welcher Rahmen (Theater, Werkstatt, Maschine, Stadt, Chronik). Er hat die fünf Volltexte nicht gelesen. Einschätzung von Claude (befangen): Kern „Umstecken und vorhersagen“ aus Konzept A, Strenge aus E, Geschichte als Rahmen.",
     "Rückmeldung zur anklickbaren Probe `plan/probe_l1/` (fühlt sich „selbst entdecken“ so richtig an?).",
     "Muster-Schulaufgabe Klasse 6 v2: Notengrenze Aufgabenteil, Gewichtung von Auslassungen.",
     "Soll das Kind Längenzeichen eingeben können oder müssen?"

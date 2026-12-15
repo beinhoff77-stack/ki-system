@@ -44,3 +44,8 @@ Helferangaben aus Logiktests im Speicher, keine Browserprüfung oder Änderung d
 - Eine richtige Übersetzung kann die Sprecherangabe auch hinter die Rede stellen. Die Aufgabe verlangt jetzt ausdrücklich die Reihenfolge mit dem Sprecher am Anfang. In der Erarbeitung zeigt die Karte das fehlende Verb. Im freien Versuch muss das Kind es selbst ergänzen.
 - Die Blindlösung verwendete für properant „eilen“. Der Test akzeptiert auch „beeilen sich“. Bei der wörtlichen Rede prüft er zusätzlich einfache Anführungszeichen, fehlendes „sagt“, getauschte Rollen und eine hinzugefügte Verneinung. Offene Eingaben gehen weiterhin zur Auswahlhilfe.
 - Nach vollständigem Auslassen ergeben sich in E3 weiterhin 15 Nachproben. Die Zusammensetzung hat sich von 3 Regeln und 12 Wortseiten auf 5 und 10 geändert. Ein Test allein auf die Gesamtzahl übersieht die beiden offenen Richtungen. E3.test.cjs prüft die Aufteilung und das Pilotbudget getrennt.
+
+## 15.12.2026 · E1–3 · d0638a8 · Mischtext
+- In der neuen Reihenfolge erschien etiam schon in Schritt 35. Der alte Test nannte 36, obwohl das Wort dort gar nicht mehr vorkam. R4R6 kontrolliert für sed, nam und etiam jetzt auch das Vorkommen im Aufgabentext. Eine zusätzliche Auswahl unterscheidet „auch“ von „jetzt“.
+- Eine unbekannte Eingabe kann eine andere richtige Formulierung sein. Die Hilfe erklärt nur den tatsächlich gewählten Unterschied. Zeitangabe, Pluralform des Nomens und Verbzahl können anschließend einzeln geübt werden. Die Antworten dort sind kein Tagesnachweis.
+- Die ursprüngliche Variantenbildung ließ bei „sich anstrengen“ das abtrennbare „an“ weg. Mix.test.cjs verlangt die vollständige Form und weist die unvollständige ab. Weitere freie Formulierungen brauchen weiterhin eine unabhängige Bewertung.

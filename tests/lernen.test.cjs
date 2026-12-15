@@ -10032,6 +10032,60 @@ test('1308/P1b: letzte offene Etappe – kein „Weiter nachbessern“ auf sich 
   const page = await p1Lauf(t, structuredClone(KJ_NB).slice(0, 1));
   assert.equal(await page.locator('.lr-nb-fertig').getByText(/Weiter nachbessern/).count(), 0);
   assert.equal(await page.locator('.lr-nb-fertig a[href$="-1-ueben-1"]').count(), 0, 'kein Knopf auf die gerade abgeschlossene Etappe');
+  assert.equal(await page.locator('.lr-nb-fertig a[href$="-1-erklaeren-1"]').count(), 0, 'auch nicht auf deren Erklärkarte (ab 0.99.24)');
+});
+// ---------- 0.99.24: Nachbessern-Links am gesperrten Flugtest (lernTestOffenZiel) ----------
+const NBT_OFFEN = (nb) => nb.map((x) => ({ lernziel: x.lernziel, titel: x.etappe, pflicht: true, wieder_offen: true }));
+const nbtSetup = async (t, nb, mehr = {}) => {
+  const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: kjServer({ nb, basis: mehr.basis || null }), testBereit: mehr.testBereit || FTA_TB({ offene_etappen: NBT_OFFEN(nb) }) });
+  await page.setViewportSize({ width: 400, height: 860 }); await page.emulateMedia({ reducedMotion: 'reduce' }); return { page, calls };
+};
+const nbtLinks = async (page) => { await page.goto(origin + '/#/lerneinheit/1-1-test'); const box = page.locator('.lern-test .lr-test-offen'); await box.waitFor(); return box; };
+test('NBT a: gesperrter Flugtest, wieder offene Etappe mit Folge 0 – Link führt auf die Erklärkarte der richtigen Etappe, „Jetzt du ›“ zu den Aufgaben mit Leiste „0 von 3 in Folge“', async (t) => {
+  const nb = structuredClone(KJ_NB).slice(1); // nur „Zahlenstrahl“ (Etappe 2), Folge 0
+  const { page } = await nbtSetup(t, nb); const box = await nbtLinks(page);
+  const link = box.getByRole('link', { name: 'Zahlenstrahl' }); assert.equal(await link.getAttribute('href'), '#/lerneinheit/1-1-erklaeren-2');
+  await link.click(); const du = page.getByRole('button', { name: 'Jetzt du ›' }); await du.waitFor();
+  assert.match(await page.evaluate(() => location.hash), /^#\/lerneinheit\/1-1-erklaeren-2/); await page.locator('.lr-lernkarte h3', { hasText: 'Zahlenstrahl' }).waitFor();
+  assert.equal(await page.locator('.lr-nb-leiste').filter({ hasText: 'NACHBESSERN' }).isVisible().catch(() => false), false, 'auf der Erklärkarte noch keine Aufgaben-Leiste');
+  await du.click(); const leiste = page.locator('.lr-nb-leiste').filter({ hasText: 'NACHBESSERN' }); await leiste.waitFor();
+  assert.match(await leiste.innerText(), /NACHBESSERN[\s\S]*0 von 3 in Folge/); assert.match(await page.locator('.lr-lk-kopf').innerText(), /Etappe 2\/\d+ · Zahlenstrahl/);
+});
+test('NBT b: gesperrter Flugtest, wieder offene Etappe mit Folge ≥ 1 – Link führt direkt zu den Aufgaben, die bestehende Folge steht in der Leiste', async (t) => {
+  const nb = structuredClone(KJ_NB).slice(0, 1); nb[0].folge = 1; // „Welchen Wert hat eine Ziffer?“ (Etappe 1), Folge 1
+  const { page } = await nbtSetup(t, nb); const box = await nbtLinks(page);
+  const link = box.getByRole('link', { name: 'Welchen Wert hat eine Ziffer?' }); assert.equal(await link.getAttribute('href'), '#/lerneinheit/1-1-ueben-1');
+  await link.click(); const leiste = page.locator('.lr-nb-leiste').filter({ hasText: 'NACHBESSERN' }); await leiste.waitFor();
+  assert.match(await leiste.innerText(), /1 von 3 in Folge/); assert.equal(await page.getByRole('button', { name: 'Jetzt du ›' }).count(), 0, 'keine Erklärkarte davor');
+});
+test('NBT c: mehrere offene Etappen – jeder Link führt zur richtigen Etappe (Folge 0 → Erklärung, Folge ≥ 1 → Aufgaben); ohne Konto-Eintrag ist die Erklärung der Standard', async (t) => {
+  const nb = structuredClone(KJ_NB); // Etappe 1: Folge 1, Etappe 2: Folge 0
+  const { page } = await nbtSetup(t, nb, { testBereit: FTA_TB({ offene_etappen: [...NBT_OFFEN(nb), { lernziel: 'binomisch', titel: 'Binomische Formeln', pflicht: true, wieder_offen: true }] }) }); const box = await nbtLinks(page);
+  assert.deepEqual(await box.locator('a.lr-test-offen-link').evaluateAll((l) => l.map((a) => [a.textContent, a.getAttribute('href')])),
+    [['Welchen Wert hat eine Ziffer?', '#/lerneinheit/1-1-ueben-1'], ['Zahlenstrahl', '#/lerneinheit/1-1-erklaeren-2'], ['Binomische Formeln', '#/lerneinheit/1-1-erklaeren-3']]);
+  await box.getByRole('link', { name: 'Zahlenstrahl' }).click(); await page.getByRole('button', { name: 'Jetzt du ›' }).waitFor(); await page.locator('.lr-lernkarte h3', { hasText: 'Zahlenstrahl' }).waitFor();
+  await page.goBack(); await box.waitFor(); await box.getByRole('link', { name: 'Binomische Formeln' }).click(); await page.locator('.lr-lernkarte h3', { hasText: 'Binomische Formeln' }).waitFor();
+  assert.match(await page.evaluate(() => location.hash), /^#\/lerneinheit\/1-1-erklaeren-3/);
+});
+test('NBT d: normal offene (nie gelandete) Etappe und laufender Test – Links unverändert', async (t) => {
+  const nb = structuredClone(KJ_NB).slice(1);
+  { const { page } = await nbtSetup(t, nb, { testBereit: FTA_TB({ offene_etappen: [{ lernziel: 'binomisch', titel: 'Binomische Formeln', pflicht: false, wieder_offen: false }, { lernziel: 'stellenwert', titel: 'Welchen Wert hat eine Ziffer?', pflicht: true, wieder_offen: false }] }) }); const box = await nbtLinks(page);
+    assert.deepEqual(await box.locator('a.lr-test-offen-link').evaluateAll((l) => l.map((a) => a.getAttribute('href'))), ['#/lerneinheit/1-1-1', '#/lerneinheit/1-1-3']); await page.close(); }
+  { const { page } = await nbtSetup(t, nb, { testBereit: FTA_TB({ laeuft: true, test_art: null }) }); await page.goto(origin + '/#/lerneinheit/1-1-test'); await page.locator('.lern-test').waitFor();
+    assert.equal(await page.locator('.lr-test-offen').count(), 0, 'laufender Test: keine Sperre'); assert.equal(await page.locator('a.lr-test-offen-link').count(), 0); await page.close(); }
+});
+test('NBT f: Fehler im Nachbessern → Folge 0 → erneutes Öffnen über die Nachbessern-Karte landet wieder auf der Erklärkarte', async (t) => {
+  const nb = structuredClone(KJ_NB).slice(0, 1); nb[0].folge = 1;
+  const antw = (aktion, e) => { if (aktion !== 'schule_uebung_pruefen' || !e) return e; nb[0].folge = 0; // der Server setzt die Folge zurück
+    return { ok: true, format_ok: true, richtig: false, loesung: { wert: 2000 }, loesungsweg: 'So.', karte: { ...(e.karte || {}), folge: 0, sitzt: false, neu_sitzt: false }, sterne: 0 }; };
+  const { page } = await nbtSetup(t, nb, { basis: antw });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); const leiste = page.locator('.lr-nb-leiste'); await leiste.waitFor(); assert.match(await leiste.innerText(), /1 von 3 in Folge/);
+  await page.locator('.lr-bordkarte input').first().fill('7'); await page.getByRole('button', { name: 'Prüfen' }).click(); await page.getByText('Kein Problem – neuer Anlauf.').waitFor();
+  assert.match(await leiste.innerText(), /0 von 3 in Folge/);
+  await page.goto(origin + '/#/reise/1'); await page.reload(); const karte = page.locator('.lr-nb-karte'); await karte.waitFor(); // Konto neu geladen
+  assert.equal(await karte.locator('.lr-nb-knopf').getAttribute('href'), '#/lerneinheit/1-1-erklaeren-1');
+  await karte.locator('.lr-nb-knopf').click(); await page.getByRole('button', { name: 'Jetzt du ›' }).waitFor(); await page.locator('.lr-lernkarte h3', { hasText: 'Welchen Wert hat eine Ziffer?' }).waitFor();
+  assert.deepEqual(await page.evaluate(() => [lernNbZiel(1, { einheit_id: 1, etappe_nr: 1, folge: 1 }), lernNbZiel(1, { einheit_id: 1, etappe_nr: 1, folge: 0 })]), ['#/lerneinheit/1-1-ueben-1', '#/lerneinheit/1-1-erklaeren-1']);
 });
 test('1308/Zusatz: Hauptring im Schuljahresblatt hat einen eigenen Vorlesetext („keine Pflicht-Etappen“ bzw. Prozent)', async (t) => {
   for (const [sj, soll] of [[(() => { const x = KJ_SJ(5); x.klassen[0] = { ...x.klassen[0], prozent: null, etappen: { gesamt: 0, gelandet: 0, offen: 0 } }; return x; })(), 'keine Pflicht-Etappen'], [KJ_SJ(5), '26 Prozent']]) {

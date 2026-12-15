@@ -53,6 +53,7 @@
    "deckt": "Landebildschirm und Abschluss-Szenen, Knobeln, Sterne/Landungs-Bonus, Check-in und Wiederholungsrunde, Mischkarten, Nachbessern, abgelegte Etappen",
    "dateien": [],
    "muster": [
+    "^NBT [a-f]:",
     "^H\\d+\\s*[:(]",
     "^Teil \\d+ Punkt \\d+\\s*[:(]",
     "^Teil \\d+ Punkt \\d+d\\s*[:(]",

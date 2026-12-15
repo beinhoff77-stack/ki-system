@@ -5432,11 +5432,17 @@ function lernTbEtappen(offene, etappen) {
   const liste = (offene || []).map((o) => { const i = etappen.findIndex((e) => e.lernziel === o.lernziel); return { ...o, nr: i >= 0 ? i + 1 : 0, titel: (i >= 0 && etappen[i].titel) || o.titel || lernZielName(o.lernziel), etappe: i >= 0 ? etappen[i] : null }; });
   return liste.sort((a, b) => (a.nr || 1e9) - (b.nr || 1e9));
 }
+// Ziel des Links einer offenen Etappe: wieder geöffnete („nachbessern“) laufen über lernNbZiel (Folge 0 = erst die Erklärkarte; ohne Konto-Eintrag ist die Erklärung der Standard); nie gelandete wie bisher
+function lernTestOffenZiel(ctx, o) {
+  if (!o.wieder_offen) return `${ctx.basis}-${o.nr}`;
+  const nb = (ctx.konto?.nachbessern || []).find((x) => Number(x.einheit_id) === Number(ctx.einheit) && x.lernziel === o.lernziel);
+  return lernNbZiel(ctx.kind, { ...(nb || {}), einheit_id: ctx.einheit, etappe_nr: o.nr, folge: nb ? nb.folge : 0 });
+}
 // „Erst ‹Titel› landen, dann geht der Flugtest auf.“ – Titel antippbar zur Etappe (bei wieder geöffneten: nachbessern)
 function lernTestOffenBox(ctx, offene, etappen, { nachtrag = false, karte = false, hier = null } = {}) { // hier = Lernziel der Etappe, auf der das Kind gerade steht: dort kein Link auf sich selbst
   const liste = lernTbEtappen(offene, etappen); if (!liste.length) return null;
   const erste = liste[0]; const verb = erste.wieder_offen ? 'nachbessern' : 'landen';
-  const link = (o) => (o.nr && o.lernziel !== hier ? el('a', { class: 'lr-test-offen-link', href: `${ctx.basis}-${o.nr}` }, o.titel) : el('b', {}, o.titel));
+  const link = (o) => (o.nr && o.lernziel !== hier ? el('a', { class: 'lr-test-offen-link', href: lernTestOffenZiel(ctx, o) }, o.titel) : el('b', {}, o.titel));
   const satz = nachtrag ? 'dann kommt der Test zu den neuen Etappen.' : 'dann geht der Flugtest auf.';
   return el(karte ? 'div' : 'section', { class: (karte ? 'card ' : 'lr-karte-box ') + 'lr-test-offen', 'data-grund': 'etappen_offen' },
     el('p', { class: 'lr-test-offen-satz' }, lernIcon('M6 11h12v10H6z|M9 11V8a3 3 0 0 1 6 0v3', 20), el('span', {}, liste.length === 1 && hier && erste.lernziel === hier ? `Diese Etappe noch ${verb}, ${satz}` : `Erst ${liste.length === 1 ? `Etappe „${erste.titel}“` : `noch ${liste.length} Etappen`} ${verb}, ${satz}`)),

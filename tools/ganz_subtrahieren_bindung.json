@@ -135,6 +135,36 @@
      "md5": "9a4984881feb6c1a9fe3c2ccc90811cf"
     }
    ]
+  },
+  {
+   "k": "GS",
+   "feld": "woerter",
+   "thema": "zahlen.ganz",
+   "lernziel": "subtrahieren",
+   "treffer": [
+    {
+     "status": "freigegeben",
+     "version": "1",
+     "einheit_id": 39,
+     "etappe_idx": 6,
+     "thema_schluessel": "zahlen.ganz",
+     "alt": [
+      [
+       "subtrahieren",
+       "minus rechnen, abziehen"
+      ],
+      [
+       "5 − (−3)",
+       "gelesen „fünf minus minus drei“: Die −3 wird abgezogen"
+      ],
+      [
+       "erlassen",
+       "Schulden streichen: Du musst sie nicht mehr zurückzahlen"
+      ]
+     ],
+     "md5": "152aae37ff88936f56fc017a2870a45c"
+    }
+   ]
   }
  ]
 }

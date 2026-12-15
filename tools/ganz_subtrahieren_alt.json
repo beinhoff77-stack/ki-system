@@ -69,5 +69,19 @@
    }
   }
  ],
- "GS/fehler": "5 − (−3) = 2 ist falsch. Abgezogen werden 3 € Schulden, nicht 3 €. Weniger Schulden heißt mehr Geld."
+ "GS/fehler": "5 − (−3) = 2 ist falsch. Abgezogen werden 3 € Schulden, nicht 3 €. Weniger Schulden heißt mehr Geld.",
+ "GS/woerter": [
+  [
+   "subtrahieren",
+   "minus rechnen, abziehen"
+  ],
+  [
+   "5 − (−3)",
+   "gelesen „fünf minus minus drei“: Die −3 wird abgezogen"
+  ],
+  [
+   "erlassen",
+   "Schulden streichen: Du musst sie nicht mehr zurückzahlen"
+  ]
+ ]
 }

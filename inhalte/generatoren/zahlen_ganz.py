@@ -696,7 +696,7 @@ KARTEN = {
   'fehler_bild': {'stand': 4, 'name': 'falsch: 4 °C'},
   'regel': 'Erst den ⟦Startwert⟧ hinschreiben, dann jede Änderung. Wärmer, einzahlen, steigen ist plus. Kälter, abheben, sinken ist minus.'},
 }
-# Karte „subtrahieren“ neu gefasst (Abziehen einer negativen Zahl): einstieg, regel, schritte, fehler aus _ganz_subtrahieren_neu.py; woerter, bild, fehler_bild bleiben.
+# Karte „subtrahieren“ neu gefasst (Abziehen einer negativen Zahl): einstieg, regel, schritte, fehler, woerter aus _ganz_subtrahieren_neu.py; bild, fehler_bild bleiben.
 from _ganz_subtrahieren_neu import KARTE as _GS_KARTE  # noqa: E402
 KARTEN['subtrahieren'].update(_GS_KARTE)
 umbau(DATEI, KARTEN)

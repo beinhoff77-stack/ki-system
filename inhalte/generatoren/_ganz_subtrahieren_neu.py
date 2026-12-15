@@ -1,7 +1,7 @@
 """Ganze Zahlen subtrahieren, Nacharbeit „Abziehen einer negativen Zahl“ (Vorschlag, nichts eingespielt).
 
 Enthält an EINER Stelle
-  KARTE      die neuen Wortlaute der Erklärkarte (Etappe `subtrahieren`: einstieg, regel, schritte, fehler; woerter, bild und fehler_bild bleiben),
+  KARTE      die neuen Wortlaute der Erklärkarte (Etappe `subtrahieren`: einstieg, regel, schritte, fehler, woerter; bild und fehler_bild bleiben),
   ALLE       19 neue Aufgaben (3 Pool test, 16 uebung)
   NEU        die davon, die in Themen-Datei und Generator stehen (16 Übungen; die 3 Test-Aufgaben erst nach Entscheidung, TEST_IN_THEMENDATEI) für die Etappen `subtrahieren` und `umkehraufgabe`,
   FEHLBILD   je Aufgabe die Fehlbilder (typische falsche Antworten mit Rückmeldungstext),
@@ -30,14 +30,16 @@ KARTE = {
          'bild': {'typ': 'tabelle', 'kopf': ['Rechnung', '5 − 2', '5 − 1', '5 − 0', '5 − (−1)', '5 − (−2)'], 'zeilen': [['Ergebnis', '3', '4', '5', '6', '7']]}},
         {'text': 'Also gilt 5 − (−2) = 5 + 2 = ⟦7⟧: Minus minus wird plus.',
          'bild': {**GERADE, 'punkte': [{'wert': 5, 'name': 'Start'}, {'wert': 7, 'name': 'Ziel'}], 'boegen': [{'von': 5, 'bis': 7, 'name': '+2'}]}},
-        {'text': 'Mit Abo (−3 €) bleiben 5 €. Abo erlassen: 5 − (−3) = ⟦8 €⟧.',
+        {'text': 'Nach 3 € Abo-Gebühr bleiben 5 €. Gebühr erlassen: 5 − (−3) = ⟦8 €⟧.',
          'bild': {**GERADE, 'punkte': [{'wert': 5, 'name': 'Start'}, {'wert': 8, 'name': 'Ziel'}], 'boegen': [{'von': 5, 'bis': 8, 'name': '+3'}]}},
         {'text': '−4 − (−6): Erst umschreiben zu −4 + 6, dann rechnen. Ergebnis: ⟦2⟧.',
          'bild': {**GERADE, 'punkte': [{'wert': -4, 'name': 'Start'}, {'wert': 2, 'name': 'Ziel'}], 'boegen': [{'von': -4, 'bis': 2, 'name': '+6'}]}},
     ],
-    'fehler': '5 − (−3) = 2 ist falsch: Ohne Abo hast du mehr. −18 − (−21) = −39 ist falsch: Beträge addieren gilt nicht. Rechne −18 + 21 = 3.',
+    'fehler': '5 − (−3) = 2 ist falsch: Die Gebühr fällt weg. Du hast 3 € mehr. Aus −18 − (−21) wird −18 + 21 = 3.',
+    'woerter': [['subtrahieren', 'minus rechnen, abziehen'], ['5 − (−3)', 'gelesen „fünf minus minus drei“: Die −3 wird abgezogen'],
+                ['erlassen', 'Du musst einen Betrag nicht mehr bezahlen.']],
 }
-KARTE_FELDER = ('einstieg', 'regel', 'schritte', 'fehler')   # Reihenfolge der Felder im Paket
+KARTE_FELDER = ('einstieg', 'regel', 'schritte', 'fehler', 'woerter')   # Reihenfolge der Felder im Paket
 LERNZIEL = 'subtrahieren'
 
 # ---------------------------------------------------------------- Hilfen

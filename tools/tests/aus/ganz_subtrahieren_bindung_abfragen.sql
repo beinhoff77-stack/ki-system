@@ -6,7 +6,8 @@ with ziele(k, thema, lz, feld) as (values
   ('GS', 'zahlen.ganz', 'subtrahieren', 'einstieg'),
   ('GS', 'zahlen.ganz', 'subtrahieren', 'regel'),
   ('GS', 'zahlen.ganz', 'subtrahieren', 'schritte'),
-  ('GS', 'zahlen.ganz', 'subtrahieren', 'fehler')
+  ('GS', 'zahlen.ganz', 'subtrahieren', 'fehler'),
+  ('GS', 'zahlen.ganz', 'subtrahieren', 'woerter')
 ), treffer as (
   select z.k, z.feld, e.id as einheit_id, t.schluessel, e.status, to_jsonb(e)->>'version' as version, x.o - 1 as idx, e.inhalt->'etappen'->(x.o::int - 1)->z.feld as alt
   from ziele z

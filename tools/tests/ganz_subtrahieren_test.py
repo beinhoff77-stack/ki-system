@@ -1,6 +1,6 @@
 """Test für tools/ganz_subtrahieren.py (Karte Etappe subtrahieren, 19 neue Aufgaben, davon 16 in der Themen-Datei). Aufruf: python3 -I tools/tests/ganz_subtrahieren_test.py (endet mit OK)
 
-Teil 1: Wortlaute (Längenregeln der Erklärkarten aus inhalte/README.md), Themen-Datei (4 Felder + 19 Aufgaben; die bisherigen 465 Aufgaben unverändert), unabhängiges Nachrechnen
+Teil 1: Wortlaute (Längenregeln der Erklärkarten aus inhalte/README.md), Themen-Datei (5 Felder + 19 Aufgaben; die bisherigen 465 Aufgaben unverändert), unabhängiges Nachrechnen
   aller neuen Aufgaben und Fehlbilder, Generator erzeugt dieselbe Datei (vorher/nachher-Vergleich), Bindungs-Abfrage nur lesend, Abbruch ohne Bindung, Paketgrößen < 19000 Bytes,
   Probe/Einspielen bzw. Rücknahme-Probe/Rücknahme nur im Schalter v_probe verschieden.
 Teil 2 (lokaler Postgres, NACHBAU, nicht die echte Datenbank; Bindung ist eine Pseudo-Bindung aus dem Snapshot): Probe, Einspielen, zweites Einspielen, Rücknahme, Abbrüche.
@@ -102,6 +102,7 @@ def teil1(tmp):
     assert all(s.get('bild') for s in k['schritte'])
     # Inhalt: Musterreihe stimmt, alle Rechnungen der Karte nachgerechnet
     assert [5 - x for x in (2, 1, 0, -1, -2)] == [3, 4, 5, 6, 7] and 3 - 8 == -5 and 5 - (-2) == 5 + 2 == 7 and 5 - (-3) == 8 and -4 - (-6) == -4 + 6 == 2 and -18 - (-21) == 3 != -39
+    assert '−18 − (−21)' in k['fehler'] and k['fehler'].endswith('−18 + 21 = 3.') and '−39' not in k['fehler'] and 'Gebühr' in k['fehler'] and 'erlassen' in k['schritte'][3]['text']
     tb = k['schritte'][1]['bild']
     assert tb['typ'] == 'tabelle' and [5 - x for x in (2, 1, 0, -1, -2)] == [int(v) for v in tb['zeilen'][0][1:]] and len(tb['kopf']) == len(tb['zeilen'][0])
     for s in k['schritte']:   # Bildpunkte und Bögen stimmen mit der Rechnung überein (Start + Bogen = Ziel)
@@ -113,7 +114,7 @@ def teil1(tmp):
     assert 'Minus mal Minus' not in json.dumps(k, ensure_ascii=False) and ' · ' not in json.dumps(k, ensure_ascii=False)
     n_fb = nachrechnen()
     rc, out = py('tools/ganz_subtrahieren.py', '--themen', '--pruefen')
-    assert rc == 0 and out.startswith('4 Karten-Felder und 16 Aufgaben'), out
+    assert rc == 0 and out.startswith('5 Karten-Felder und 16 Aufgaben'), out
     rc, out = py('tools/ganz_subtrahieren.py', '--fehlbilder', '--pruefen')
     assert rc == 0, out
     # Themen-Datei: übrige Karten und die bisherigen 465 Aufgaben unverändert (Fingerabdruck vom Stand vor dieser Arbeit)
@@ -121,7 +122,14 @@ def teil1(tmp):
     assert hashlib.md5(json.dumps(d['aufgaben'][:465], ensure_ascii=False, sort_keys=True).encode()).hexdigest() == ALT_AUFGABEN_MD5
     e = E.etappe(d, 'subtrahieren')
     assert e['woerter'] == [['subtrahieren', 'minus rechnen, abziehen'], ['5 − (−3)', 'gelesen „fünf minus minus drei“: Die −3 wird abgezogen'],
-                            ['erlassen', 'Schulden streichen: Du musst sie nicht mehr zurückzahlen']] and e['titel'] == 'Ganze Zahlen subtrahieren'
+                            ['erlassen', 'Du musst einen Betrag nicht mehr bezahlen.']] and e['woerter'] == k['woerter'] and e['titel'] == 'Ganze Zahlen subtrahieren'
+    assert N.alt_snapshot()['GS/woerter'][:2] == e['woerter'][:2] and N.alt_snapshot()['GS/woerter'][2] == ['erlassen', 'Schulden streichen: Du musst sie nicht mehr zurückzahlen']
+    # jedes Wort der Wörterliste kommt in Einstieg oder Schritten vor (ohne Lückenklammern)
+    text = re.sub(r'[⟦⟧]', '', k['einstieg'] + ' ' + ' '.join(s_['text'] for s_ in k['schritte']))
+    assert all(w[0] in text for w in e['woerter']), [w[0] for w in e['woerter'] if w[0] not in text]
+    assert all(len(w) == 2 and wz(w[1]) <= 15 for w in e['woerter'])
+    # ketten bleibt unverändert und setzt „erlassen“ weiter voraus
+    assert E.etappe(d, 'ketten')['woerter'] == [['Rechenkette', 'mehrere Plus- und Minusrechnungen hintereinander'], ['Klammer auflösen', '„+ (−9)“ als „− 9“ schreiben und „− (−5)“ als „+ 5“']]
     assert e['fehler_bild']['boegen'][0]['bis'] == 2 and e['bild']['abschnitte'] == 20
     assert 'Schulden erlassen' in json.dumps(E.etappe(d, 'ketten')['einstieg'], ensure_ascii=False) and 'Schuld' not in json.dumps([e[f] for f in ('einstieg', 'regel', 'schritte', 'fehler')], ensure_ascii=False)   # ketten setzt „erlassen“ voraus: Wort bleibt in woerter (oben geprüft); die Karte selbst nutzt kein Schulden-Bild mehr (Nutzerentscheidung 15.12.: Zahlenreihe + Abo)
     # Generator: vorher/nachher in einer Kopie (bestehende Aufgaben unverändert, nur Karte und 19 neue Aufgaben, Rest der Datei gleich)
@@ -147,9 +155,9 @@ def teil1(tmp):
     # zweiter Lauf des Generators hängt nichts doppelt an
     p = subprocess.run([sys.executable, 'zahlen_ganz.py'], capture_output=True, text=True, cwd=str(kopie / 'inhalte/generatoren'))
     assert len(json.loads(ziel.read_text(encoding='utf-8'))['aufgaben']) == 481
-    # Abfrage enthält alle 4 Felder, nur lesend, genau ein Statement
+    # Abfrage enthält alle 5 Felder, nur lesend, genau ein Statement
     sql = (WURZEL / 'tools/tests/aus/ganz_subtrahieren_bindung_abfragen.sql').read_text(encoding='utf-8')
-    assert sum(1 for it in N.ITEMS if f"('GS', 'zahlen.ganz', 'subtrahieren', '{it['feld']}')" in sql) == 4
+    assert sum(1 for it in N.ITEMS if f"('GS', 'zahlen.ganz', 'subtrahieren', '{it['feld']}')" in sql) == 5 == len(N.ITEMS)
     code = re.sub(r'--[^\n]*', '', sql)
     assert not re.search(r'\b(insert|update|delete|drop|alter|create|truncate|grant|set|do|call|perform)\b', code, re.I) and code.count(';') == 1, 'Abfrage nicht rein lesend'
     # ohne Bindung: Abbruch mit Meldung
@@ -240,7 +248,7 @@ insert into schule.etappe_text values (101, 'x', 'kann');""")
 
 
 def erwartet_neu(vor, bs, rueck=False):
-    """Soll-Zustand der Einheiten: vor mit den 8 Feldern (neu bzw. alt) ersetzt."""
+    """Soll-Zustand der Einheiten: vor mit den Karten-Feldern (neu bzw. alt) ersetzt."""
     out = json.loads(json.dumps(vor))
     for b in bs:
         for e in out:
@@ -329,7 +337,7 @@ def teil2(pk, bs):
         for nm in ('probe', 'einspielen', 'ruecknahme_probe', 'ruecknahme'):
             abbruch('select 1;', 'select 1;', pk[nm], 'schon eine Transaktions-ID', vor="insert into schule.etappe_text values (1, 'y', 'z');")
         assert q1(pg, "select count(*) from schule.etappe_text;") == '1'
-        # Rücknahme im falschen Zustand (Vorzustand ist gesetzt; 7 von 8 Feldern ändern) und gemischter Zustand
+        # Rücknahme im falschen Zustand (Vorzustand ist gesetzt) und gemischter Zustand
         run(pg, pk['einspielen'])
         o = hole('zahlen.ganz', 'subtrahieren', 'schritte')
         abbruch(setze('zahlen.ganz', 'subtrahieren', 'schritte', '[]'), setze('zahlen.ganz', 'subtrahieren', 'schritte', o), pk['ruecknahme'], 'weicht vom erwarteten Zustand ab')

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ganze Zahlen subtrahieren, Nacharbeit: Erklärkarte der Etappe `subtrahieren` (Einheit 39, Etappe Nr. 7, Thema zahlen.ganz) als Einspiel-Paket für schule.einheit.inhalt.
 
-Vier Felder (etappen[].einstieg, regel, schritte, fehler) werden ersetzt; woerter, bild, fehler_bild, titel bleiben. Wortlaute: inhalte/generatoren/_ganz_subtrahieren_neu.py (KARTE),
+Fünf Felder (etappen[].einstieg, regel, schritte, fehler, woerter) werden ersetzt; bild, fehler_bild, titel bleiben. Wortlaute: inhalte/generatoren/_ganz_subtrahieren_neu.py (KARTE),
 Beschreibung, alter und neuer Wortlaut, Aufgaben, Einspielweg: inhalte/plan/ganz-subtrahieren-nacharbeit.md. Muster: tools/ganz_subtrahieren.py.
 
 Bindung: Der Ausgangszustand wird an tools/ganz_subtrahieren_bindung.json gebunden (md5 des jsonb-Textes je Feld, Einheit, Version). Die Datei liefert der Projektleiter aus der
@@ -10,7 +10,7 @@ rein lesenden Abfrage tools/tests/aus/ganz_subtrahieren_bindung_abfragen.sql. Oh
 Aufruf:  python3 -I tools/ganz_subtrahieren.py                          -> Übersicht (Felder, alt -> neu)
          python3 -I tools/ganz_subtrahieren.py --pakete [--pruefen] [--bindung PFAD]
                                                                      -> tools/tests/aus/ganz_subtrahieren_{probe,einspielen,ruecknahme_probe,ruecknahme}.sql
-         python3 -I tools/ganz_subtrahieren.py --themen [--pruefen]  -> Karte und 16 neue Übungen (die 3 Test-Aufgaben erst nach Entscheidung) in inhalte/themen/zahlen.ganz.json (Quelle für einheit_abgleichen; KEIN Einspielweg)
+         python3 -I tools/ganz_subtrahieren.py --themen [--pruefen]  -> Karte (5 Felder) und 16 neue Übungen (die 3 Test-Aufgaben erst nach Entscheidung) in inhalte/themen/zahlen.ganz.json (Quelle für einheit_abgleichen; KEIN Einspielweg)
          python3 -I tools/ganz_subtrahieren.py --fehlbilder [--pruefen] -> inhalte/plan/ganz-subtrahieren-fehlbilder.json
          python3 -I tools/ganz_subtrahieren.py --bindung-nachbau PFAD -> NUR FÜR TESTS: Pseudo-Bindung aus tools/ganz_subtrahieren_alt.json (Einheit 39)
 """
@@ -170,7 +170,7 @@ def _j(x):
     return f'$ej${t}$ej$::jsonb'
 
 
-KOPF = """-- Ganz-subtrahieren-Nacharbeit ({modus}): Erklärkarte Etappe subtrahieren (Einheit 39, Nr. 7), 4 Felder in schule.einheit.inhalt (etappen[].einstieg/regel/schritte/fehler).
+KOPF = """-- Ganz-subtrahieren-Nacharbeit ({modus}): Erklärkarte Etappe subtrahieren (Einheit 39, Nr. 7), 5 Felder in schule.einheit.inhalt (etappen[].einstieg/regel/schritte/fehler/woerter).
 -- Erzeugt von tools/ganz_subtrahieren.py; Beschreibung: inhalte/plan/ganz-subtrahieren-nacharbeit.md. NICHT ohne den ausdrücklichen Satz des Projektleiters einspielen.
 -- Aufruf: begin; set local statement_timeout = '120s'; do-Block mit execute des Pakettextes; commit;  (frische Transaktion, ohne eigene Schreibvorgänge davor)
 -- {kopf2}
@@ -282,7 +282,7 @@ def pakete(bs):
 
 
 def themen(pruefen):
-    """Karte (4 Felder) und die 19 neuen Aufgaben in die Themen-Datei. Gibt die noch offenen Posten zurück."""
+    """Karte (5 Felder) und die 19 neuen Aufgaben in die Themen-Datei. Gibt die noch offenen Posten zurück."""
     snap = alt_snapshot()
     offen = []
     p = E.datei(THEMA)

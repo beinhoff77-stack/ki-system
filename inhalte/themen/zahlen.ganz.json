@@ -736,7 +736,7 @@
       }
      },
      {
-      "text": "Mit Abo (−3 €) bleiben 5 €. Abo erlassen: 5 − (−3) = ⟦8 €⟧.",
+      "text": "Nach 3 € Abo-Gebühr bleiben 5 €. Gebühr erlassen: 5 − (−3) = ⟦8 €⟧.",
       "bild": {
        "typ": "zahlenstrahl",
        "start": -10,
@@ -790,7 +790,7 @@
       }
      }
     ],
-    "fehler": "5 − (−3) = 2 ist falsch: Ohne Abo hast du mehr. −18 − (−21) = −39 ist falsch: Beträge addieren gilt nicht. Rechne −18 + 21 = 3.",
+    "fehler": "5 − (−3) = 2 ist falsch: Die Gebühr fällt weg. Du hast 3 € mehr. Aus −18 − (−21) wird −18 + 21 = 3.",
     "einstieg": "Du hast 5 € und gibst 2 € aus: 5 − 2 = 3. Abziehen heißt ⟦subtrahieren⟧. Aber was ergibt 5 − (−2)?",
     "woerter": [
      [
@@ -803,7 +803,7 @@
      ],
      [
       "erlassen",
-      "Schulden streichen: Du musst sie nicht mehr zurückzahlen"
+      "Du musst einen Betrag nicht mehr bezahlen."
      ]
     ],
     "bild": {

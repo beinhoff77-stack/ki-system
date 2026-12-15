@@ -6,13 +6,13 @@ Stand 15.12.2026, Zweig `helfer-ganz-subtrahieren` (von `helfer-ee1-nacharbeit`,
 
 Eine Papierprobe zur Etappe „Ganze Zahlen subtrahieren“ (Thema `zahlen.ganz`, Lernziel `subtrahieren`, Einheit 39, Etappe Nr. 7; Themen-Datei `inhalte/themen/zahlen.ganz.json`) zeigte: Das Abziehen einer negativen Zahl, also „− (−…)“, wird auf der Karte nicht tragfähig vermittelt und in den Aufgaben zu wenig geprüft. Beobachtete Fehlbilder (allgemein): die Aufgabe wird ausgelassen; bei negativem Start werden die Beträge addiert und ein Vorzeichen davorgesetzt; in Lücken-Aufgaben werden Vorzeichen falsch gesetzt; in verschachtelten Klammern werden alle Zahlen addiert.
 
-**Ist-Zustand der Karte:** Die Themen-Datei entspricht Wort für Wort dem Ist-Zustand, den der Projektleiter aus der Datenbank genannt hat (Einstieg, Regel, vier Schritte, Fehlerhinweis, drei Wörter). Die Datenbank selbst wurde NICHT gelesen; die Bindung (Abschnitt 6) prüft das beim Einspielen über md5.
+**Ist-Zustand der Karte:** Die Themen-Datei entspricht Wort für Wort dem Ist-Zustand, den der Projektleiter aus der Datenbank genannt hat (Einstieg, Regel, vier Schritte, Fehlerhinweis, drei Wörter; bei `woerter` ist der alte Wert der Datenbank noch nicht per md5 belegt: der Projektleiter muss die erweiterte Bindungs-Abfrage neu ausführen). Die Datenbank selbst wurde NICHT gelesen; die Bindung (Abschnitt 6) prüft das beim Einspielen über md5.
 
 **Befund Aufgaben (Themen-Datei vor dieser Arbeit; je Pool Zahl der Aufgaben / davon mit „− (−“ im Fragetext, in der Schablone oder in den Optionen):** subtrahieren: Übungen 30/14, Test 1/0, Korrektur 3/2, Sicherung 6/1, Bonus 2/0. umkehraufgabe: Übungen 30/2, Test 1/1, Korrektur 3/1, Sicherung 6/4. ketten: Übungen 31/5. Die Zahlen des Projektleiters aus der Datenbank (subtrahieren: Übungen 28/13, Test 2/0, Korrektur 5/3, Sicherung 8/1) weichen in der Gesamtzahl ab (Themen-Datei: Test 1, Korrektur 3, Sicherung 6); Ursache nicht geklärt (nicht freigegebene oder gesperrte Aufgaben, andere Pools durch spätere Einspielungen, Zählweise). Gemeinsamer Befund: Beim Test fehlt der Rechenschritt „minus eine negative Zahl“ ganz, und kaum eine Aufgabe hat einen negativen Start.
 
 ## 2. Karte, Feld für Feld (Etappe `subtrahieren`)
 
-Geändert werden vier Felder: `einstieg`, `regel`, `schritte`, `fehler`. Unverändert: `titel`, `woerter` (subtrahieren, 5 − (−3), erlassen), `bild`, `fehler_bild`. **Begründung für unveränderte `woerter`:** Die Karte „ketten“ (spätere Karte desselben Themas) benutzt „Schulden erlassen“ im Einstieg und setzt das Wort aus dieser Karte voraus; es darf nicht entfallen. Der neue Einstieg benutzt es deshalb und die Wörterliste erklärt es.
+Geändert werden fünf Felder: `einstieg`, `regel`, `schritte`, `fehler`, `woerter`. Unverändert: `titel`, `bild`, `fehler_bild`. **`woerter`:** Die ersten beiden Einträge (subtrahieren; 5 − (−3)) bleiben wortgleich, der Eintrag „erlassen“ ändert sich (siehe unten). Das Wort „erlassen“ bleibt in der Liste: Die Karte „ketten“ (spätere Karte desselben Themas, wird NICHT geändert) benutzt „Schulden erlassen“ im Einstieg und setzt das Wort aus dieser Karte voraus. Die neue Schritt 4 benutzt es („Gebühr erlassen“), und die Wörterliste erklärt es ohne das Schulden-Bild.
 
 Regeln eingehalten (inhalte/README.md, „Vorgabe seit 16.11.“; geprüft vom Test und von `tools/inhalt_pruefen.py`, keine neue Warnung): Einstieg ≤ 35 Wörter und 2–3 Sätze; Schritte 2–5, je ≤ 15 Wörter; Fehler ≤ 30 Wörter; Regel ≤ 25 Wörter, erster Satz ≤ 12 Wörter; Sätze ≤ 15 Wörter; höchstens 2 Lücken ⟦…⟧ je Feld; jeder Schritt hat ein Bild; kein Fachwort ohne Erklärung; „Minus mal Minus“ kommt nicht vor.
 
@@ -35,16 +35,22 @@ Neu:
 1. 3 − 8: Von 3 gehst du 8 Schritte nach links, zu ⟦−5⟧. [Bild Zahlenstrahl: Punkt 3 (Start); Punkt −5 (Ziel); Bogen 3 nach −5 (−8)]
 2. Beobachte: Wird die abgezogene Zahl um 1 kleiner, wird das Ergebnis um 1 größer. [Bild: Tabelle Rechnung | 5 − 2 | 5 − 1 | 5 − 0 | 5 − (−1) | 5 − (−2) / Ergebnis | 3 | 4 | 5 | 6 | 7]
 3. Also gilt 5 − (−2) = 5 + 2 = ⟦7⟧: Minus minus wird plus. [Bild Zahlenstrahl: Punkt 5 (Start); Punkt 7 (Ziel); Bogen 5 nach 7 (+2)]
-4. Mit Abo (−3 €) bleiben 5 €. Abo erlassen: 5 − (−3) = ⟦8 €⟧. [Bild Zahlenstrahl: Punkt 5 (Start); Punkt 8 (Ziel); Bogen 5 nach 8 (+3)]
+4. Nach 3 € Abo-Gebühr bleiben 5 €. Gebühr erlassen: 5 − (−3) = ⟦8 €⟧. [Bild Zahlenstrahl: Punkt 5 (Start); Punkt 8 (Ziel); Bogen 5 nach 8 (+3)]
 5. −4 − (−6): Erst umschreiben zu −4 + 6, dann rechnen. Ergebnis: ⟦2⟧. [Bild Zahlenstrahl: Punkt −4 (Start); Punkt 2 (Ziel); Bogen −4 nach 2 (+6)]
 
 Die Musterreihe (Schritt 2) wird als Tabelle gezeigt, weil sie in einen Satz von 15 Wörtern nicht passt. Das Schritt-Bild vom Typ „tabelle“ ersetzt das Kartenbild nur für diesen Schritt; in den Schritten 3 bis 5 gilt wieder der Zahlenstrahl. **Nicht geprüft:** Wie die App eine Tabelle als Schritt-Bild zwischen Zahlenstrahl-Schritten darstellt (nur der Checker `tools/inhalt_pruefen.py` kennt den Typ als gültig).
 
 ### fehler
 - **Alt:** 5 − (−3) = 2 ist falsch. Abgezogen werden 3 € Schulden, nicht 3 €. Weniger Schulden heißt mehr Geld.
-- **Neu:** 5 − (−3) = 2 ist falsch: Ohne Abo hast du mehr. −18 − (−21) = −39 ist falsch: Beträge addieren gilt nicht. Rechne −18 + 21 = 3.
+- **Neu:** 5 − (−3) = 2 ist falsch: Die Gebühr fällt weg. Du hast 3 € mehr. Aus −18 − (−21) wird −18 + 21 = 3.
 
-`fehler_bild` (Pfeil von 5 in die falsche Richtung bis 2) bleibt; es zeigt den ersten Fehler. Für den zweiten Fehler (Beträge addieren) gibt es kein eigenes Bild.
+`fehler_bild` (Pfeil von 5 in die falsche Richtung bis 2) bleibt; es zeigt den Fehler 5 − (−3) = 2. Der zweite Fall (−18 − (−21)) erscheint nur noch als Rechenweg (−18 + 21 = 3, nicht −39); die Auflage des Prüfers war „Rechnung nennen, wenn die Wortgrenze es erlaubt“: 26 Wörter, Satz 3 hat 10 Wörter.
+
+### woerter
+- **Alt:** [subtrahieren: minus rechnen, abziehen] [5 − (−3): gelesen „fünf minus minus drei“: Die −3 wird abgezogen] [erlassen: Schulden streichen: Du musst sie nicht mehr zurückzahlen]
+- **Neu:** [subtrahieren: minus rechnen, abziehen] [5 − (−3): gelesen „fünf minus minus drei“: Die −3 wird abgezogen] [erlassen: Du musst einen Betrag nicht mehr bezahlen.]
+
+Jedes Wort der Liste kommt im Einstieg oder in den Schritten vor (Test). Der alte Wert von `woerter` in der Datenbank ist von der Themen-Datei übernommen, nicht gelesen: md5 `152aae37ff88936f56fc017a2870a45c` ist berechnet, nicht aus der Datenbank bestätigt.
 
 Fachlich: 5 − 2 … 5 − (−2) = 3, 4, 5, 6, 7; 3 − 8 = −5; 5 − (−3) = 8; −4 − (−6) = −4 + 6 = 2; −18 − (−21) = −18 + 21 = 3 (nicht −39). Alles im Test nachgerechnet.
 
@@ -203,8 +209,8 @@ Nicht ergänzt, aber erwägenswert: Pool `sicherung` (Nachtest-Material) hat in 
 
 ## 4. Generator und Themen-Datei
 
-- `inhalte/generatoren/zahlen_ganz.py`: Karte `subtrahieren` aus `_ganz_subtrahieren_neu.KARTE` (vier Felder), am Ende ein Aufruf `anhaengen('zahlen.ganz')` (wie `_frisch_2211.py`: nur anhängen, zweiter Lauf hängt nichts doppelt an). Der Zufallsgenerator `R` wird nicht berührt; die neuen Aufgaben sind fest berechnet, nicht gewürfelt.
-- **Vorher/nachher-Vergleich** (im Test, in einer Kopie): Die 465 bisherigen Aufgaben sind nach dem Lauf Byte für Byte gleich und in gleicher Reihenfolge (Plätze bleiben); alle Karten außer `subtrahieren` unverändert; bei `subtrahieren` ändern sich genau die vier Felder. Die Themen-Datei im Zweig hat dieselben Aufgaben wie der Generator-Lauf. (Bekannte, schon vorher bestehende Abweichung zwischen Generator und Themen-Datei: das von EE1 eingespielte Wort „Gegenzahl“ in der Karte `zahlengerade`; die Themen-Datei wurde nicht aus dem Generator neu geschrieben, sondern mit `tools/ganz_subtrahieren.py --themen` nachgezogen.)
+- `inhalte/generatoren/zahlen_ganz.py`: Karte `subtrahieren` aus `_ganz_subtrahieren_neu.KARTE` (fünf Felder), am Ende ein Aufruf `anhaengen('zahlen.ganz')` (wie `_frisch_2211.py`: nur anhängen, zweiter Lauf hängt nichts doppelt an). Der Zufallsgenerator `R` wird nicht berührt; die neuen Aufgaben sind fest berechnet, nicht gewürfelt.
+- **Vorher/nachher-Vergleich** (im Test, in einer Kopie): Die 465 bisherigen Aufgaben sind nach dem Lauf Byte für Byte gleich und in gleicher Reihenfolge (Plätze bleiben); alle Karten außer `subtrahieren` unverändert; bei `subtrahieren` ändern sich genau die fünf Felder. Die Themen-Datei im Zweig hat dieselben Aufgaben wie der Generator-Lauf. (Bekannte, schon vorher bestehende Abweichung zwischen Generator und Themen-Datei: das von EE1 eingespielte Wort „Gegenzahl“ in der Karte `zahlengerade`; die Themen-Datei wurde nicht aus dem Generator neu geschrieben, sondern mit `tools/ganz_subtrahieren.py --themen` nachgezogen.)
 - **Die 3 Test-Aufgaben stehen vorerst nicht in Themen-Datei und Generator** (`TEST_IN_THEMENDATEI = False`). Grund: Mit mehr als einer Test-Aufgabe je Etappe bricht `tools/vtest_pruefen.py` (Verstehens-Test, Runde 3) ab („zahlen.ganz/subtrahieren und /umkehraufgabe: mehrere Test-Aufgaben im Bestand – welche ersetzt wird, ist nicht eindeutig“), und `tools/tests/vtest6_test.py` wird rot (mit False grün, geprüft). Daten, Lösung und Fehlbilder der 3 Test-Aufgaben liegen vollständig in dieser Datei und in `ganz-subtrahieren-fehlbilder.json` (`in_themen_datei: false`).
 - `einheit_abgleichen` (aus der Themen-Datei) ist **nicht** der Einspielweg für die Aufgaben (Abschnitt 6).
 
@@ -224,12 +230,22 @@ Gelesen in `supabase/migrations/20261218_fta_flugtest_alle_etappen.sql` (`schule
 Erzeuger `tools/ganz_subtrahieren.py`; Pakete: `ganz_subtrahieren_probe.sql`, `_einspielen.sql`, `_ruecknahme_probe.sql`, `_ruecknahme.sql` (in `tools/tests/aus/`, entstehen erst mit der Bindung). Eigenschaften wie EE1: ein do-Block je Datei, kein BEGIN/EXCEPTION, Probe und Einspielen nur in der Zeile `v_probe` verschieden (ebenso Rücknahme), Abbruch bei vergebener Transaktions-ID, Bindung an md5 der alten Feldwerte je Feld sowie an Einheit-ID und Version, Abbruch bei gemischtem Zustand, Fingerabdruck aller übrigen Tabellen und Einheiten vorher/nachher, Schreibprüfung per xmin (nur die Zeile der Einheit 39 darf geschrieben werden). Zweiter Lauf: alles schon im Zielzustand, nichts geschrieben. Größen im Nachbau (Pseudo-Bindung): Probe 11 719 B, Einspielen 11 720 B, Rücknahme-Probe 11 094 B, Rücknahme 11 095 B (Grenze 19 000).
 
 Schritte für den Projektleiter:
-1. Rein lesende Abfrage `tools/tests/aus/ganz_subtrahieren_bindung_abfragen.sql` ausführen (EIN SELECT, EINE Zeile, EINE JSON-Spalte `bindung`), den Wert unverändert als `tools/ganz_subtrahieren_bindung.json` speichern.
+1. Rein lesende Abfrage (jetzt mit fünf Zeilen in `ziele`, neu: `woerter`; der alte `woerter`-Wert in `tools/ganz_subtrahieren_bindung.json` ist vorläufig aus der Themen-Datei eingetragen und muss durch die Antwort der Datenbank ersetzt werden) `tools/tests/aus/ganz_subtrahieren_bindung_abfragen.sql` ausführen (EIN SELECT, EINE Zeile, EINE JSON-Spalte `bindung`), den Wert unverändert als `tools/ganz_subtrahieren_bindung.json` speichern.
 2. `python3 -I tools/ganz_subtrahieren.py --pakete` (bricht ab, wenn die Datenbank nicht dem Ist-Zustand entspricht, wenn die Treffer nicht genau 1 sind oder die Einheit nicht 39 ist) und `--pakete --pruefen`.
 3. Probe, dann Einspielen, jeweils als frische Transaktion (begin; set local statement_timeout; do-Block mit execute des Pakettextes; commit). Danach `python3 -I tools/ganz_subtrahieren.py --themen --pruefen`.
 4. Die App liest die Karte zur Laufzeit aus der Datenbank (`inhalt.etappen`): kein Release, keine Versionsnummer.
 
-Test im lokalen Nachbau (`tools/tests/ganz_subtrahieren_test.py`): Probe rollt zurück; Einspielen ändert genau die 4 Felder; zweites Einspielen ändert nichts; Rücknahme stellt den Vorzustand in allen Tabellen her; 16 Abbruchfälle (abweichender Text je Feld, null, Version, zwei Treffer, kein Treffer, Transaktions-ID in allen 4 Paketen, Rücknahme im falschen Zustand, gemischter Zustand, zwei Nebenwirkungen).
+md5 des jsonb-Textes (Stand der Pakete; alt = Bindung, neu = Ziel; `woerter`-alt noch nicht aus der Datenbank bestätigt):
+
+| Feld | md5 alt | md5 neu |
+|---|---|---|
+| einstieg | `d37c22c7e5587758d5599bbe5ad2cb81` | `e5634585b8e3f122c3fe221fc3783e70` |
+| regel | `b088188f4318a34f2bc0f8b003ae0809` | `6396022888d9d02f683f9929a61e3767` |
+| schritte | `9a4984881feb6c1a9fe3c2ccc90811cf` | `39df4f0b2fbefffb81e9f510f2ebe60a` |
+| fehler | `957a9f4052c9166e0b9034de8d5ab659` | `d77b86d3e37fa878638e6fe80abcc3a4` |
+| woerter | `152aae37ff88936f56fc017a2870a45c` (vorläufig) | `a0109c558645654222b7d8e02a5db893` |
+
+Test im lokalen Nachbau (`tools/tests/ganz_subtrahieren_test.py`): Probe rollt zurück; Einspielen ändert genau die 5 Felder; zweites Einspielen ändert nichts; Rücknahme stellt den Vorzustand in allen Tabellen her; 17 Abbruchfälle (abweichender Text je Feld, null, Version, zwei Treffer, kein Treffer, Transaktions-ID in allen 4 Paketen, Rücknahme im falschen Zustand, gemischter Zustand, zwei Nebenwirkungen).
 
 ### Aufgaben (noch nicht gebaut; Daten liegen vor)
 Passendes vorhandenes Muster: die Lücken-Pakete auf dem Zweig `helfer-h3-luecken` (`tools/h3_luecken_t2.py`, Fehlbilder `tools/h3_nachweis/fb_t2.py`, Nachrechnen `nw_fb_t2.py`): Aufgaben UNSICHTBAR einfügen, Regel und Fehlbilder anhängen, dann in einer Transaktion freischalten. Vorschlag in Schritten:
@@ -247,8 +263,8 @@ Passendes vorhandenes Muster: die Lücken-Pakete auf dem Zweig `helfer-h3-luecke
 3. Zahlen der Datenbank (28 Übungen / 13 mit „− (−“; Test 2, Korrektur 5, Sicherung 8) und der Themen-Datei (30 / 14; Test 1, Korrektur 3, Sicherung 6) weichen ab; Ursache klären (freigegeben/gesperrt, Zählweise).
 4. `bewertung.testaufgaben_je_lernziel = 1`: bei mehreren Test-Aufgaben je Etappe anpassen oder bewusst lassen.
 5. Pool `sicherung` und `korrektur` der Etappe `subtrahieren` mit weiteren „− (−“-Aufgaben auffüllen (nicht Teil dieses Auftrags)?
-6. Wort „erlassen“ bleibt (Karte `ketten` setzt es voraus); soll der Einstieg dort langfristig anders formuliert werden?
-7. Fehlerbild für den zweiten Fehler (Beträge addieren) auf der Karte: eigenes `fehler_bild` gewünscht?
+6. Wort „erlassen“ bleibt (Karte `ketten` setzt es voraus, bleibt unverändert; ihr Einstieg nennt weiter „Schulden erlassen“); soll der Einstieg dort langfristig anders formuliert werden?
+7. Fehlerbild für den zweiten Fall (−18 − (−21)) auf der Karte: eigenes `fehler_bild` gewünscht?
 8. Aufgaben mit Klammer-Ketten (35 − (8 − 19), −(15 + 36) − [ … ]) setzen „Minus vor Klammer“ voraus; die Karte `ketten` behandelt Klammern auflösen. Wenn Kinder die Aufgaben vor `ketten` sehen: Karte oder Lehrplan (LehrplanPLUS M5) auf Passung prüfen.
 
 ## 8. Nicht geprüft

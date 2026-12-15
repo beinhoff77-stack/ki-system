@@ -29,3 +29,8 @@ Helferangaben aus Logiktests im Speicher, keine Browserprüfung oder Änderung d
 - Zweimal „Weiß ich noch nicht“ oder zweimal richtige Auswahlhilfe ergaben in ece373e denselben Mehraufwand wie zwei falsche Antworten. R10.test.cjs prüft diese Fälle getrennt. Wer keine freie Antwort geliefert hat, hat damit noch keinen zweiten Fehler gemacht.
 - Eine unmittelbar nach der Lösung richtig beantwortete Wortfrage entfernte die Aufgabe aus der gezielten Übung. Der neue Test lässt vier Wortseiten aus, beantwortet die direkten Nachproben richtig und fordert weiterhin vier offene Wortseiten in einer getrennten Runde. Das ist kein Beleg für Behalten an späteren Tagen.
 - Der erste Blindversuch ließ bei zwei Stämmen den langen Vokal weg. Die Regelkarte vorlegen, ohne den Lösungsschlüssel zu zeigen, und gezielt nach dem Stamm fragen. Beide Stämme wurden im getrennten Nachtest gebildet.
+
+## 15.12.2026 · E1–3 · b054b32 · 1931 R11
+- Bei drei Aufgaben reichte es, zwei Teile in die einzig sinnvolle Reihenfolge zu bringen. Freie Eingabe allein löst das Problem nur teilweise. Zwei Regelkarten zeigten die fertige Antwort direkt vor der Aufgabe. Jetzt erklären andere Beispiele die Regel. R11.test.cjs prüft die früheren Schritte auf dominae und clāmant, auch bei getrennter Schreibweise.
+- Die Grundform sedēre muss das Kind schon von der Wortkarte kennen. Diese Übung zeigt die Anwendung der Regel mit einem bekannten Wort. Ob das Kind die Regel übertragen und einen Satz übersetzen kann, braucht eigene Belege.
+- Kartenpositionen aus der gespielten Reihenfolge ermitteln. Der Index im Wörterverzeichnis sagt nichts über den ersten Einsatz aus. R4R6.test.cjs gibt Karte, Anwendung und beide Abrufe aus.

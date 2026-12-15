@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#102e37;color:#193038;font:17px/1.48 system-ui,sans-serif}main,header{width:min(94%,620px);margin:auto}header,.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{padding:14px 0;color:#ffefc8}header strong{letter-spacing:4px;font-size:15px}header button{color:inherit;border-color:#5f8283;background:#1e424c;font-size:14px}article{background:#fffaf0;border-radius:18px;overflow:hidden;margin-bottom:25px;box-shadow:0 18px 35px #051a2344}.top{padding:18px 23px;background:linear-gradient(110deg,#f5e7c6,#f0d6a4);border-bottom:1px solid #dcb77c}.inner{padding:21px 23px}.tag,label{display:block;color:#832b43;font-weight:750;font-size:12px;letter-spacing:1.35px;text-transform:uppercase}h1,h2,.word{font-family:Georgia,serif;text-wrap:balance;line-height:1.14}h1{font-size:clamp(26px,6vw,38px);margin:9px 0 2px;letter-spacing:-.7px}h2{font-size:23px;margin:0 0 10px}p{margin:8px 0 16px}button,input{font:inherit;color:inherit;max-width:100%;min-height:48px;border:1px solid #c4aa7c;border-radius:12px;background:white;padding:11px 15px;touch-action:manipulation}button{cursor:pointer;font-weight:620}input{width:100%;margin-top:6px;font-size:19px}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c87917;outline-offset:2px}.wide,.next{display:block;width:100%;margin:10px 0 0}.next{background:#822942;color:white;border:0}.hint,.example,.fb{padding:14px 16px;border-radius:12px;margin:12px 0}.hint{background:#f3e7cd}.example{background:#e0ede7;border-left:4px solid #327469;font-family:Georgia,serif;font-size:21px;white-space:pre-wrap}.word{font-size:clamp(29px,7.6vw,40px);margin:4px 0 12px}.fb{background:#fae8c2}.right{background:#daeddd;color:#204e39}.bar{height:5px;background:#d2b887;margin-top:16px;border-radius:6px;overflow:hidden}.bar div{height:100%;background:#872a43}a{color:#226660}.quiet{font-size:14px;color:#52656a}.panel{display:grid;gap:9px;margin:12px 0}.tiles{display:flex;flex-wrap:wrap;gap:8px}.reset{border:0;text-decoration:underline;background:none;font-size:14px}.open{margin-top:18px;padding-top:12px;border-top:1px solid #d2b887}button span{display:block;font-weight:400;font-size:14px}.wide{text-align:left}.status{font-size:14px}h1:focus{outline:none}#out{min-height:56px}input,button,h1,div,summary{overflow-wrap:anywhere}details{margin:14px 0}summary{cursor:pointer}.sp{font-size:14px;padding:8px 10px}
 @media(max-width:390px){.top,.inner{padding:16px}header{padding:10px 0}.example{font-size:19px}}
-</style></head>
+summary{cursor:pointer;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px}details p{margin-top:4px}</style></head>
 <body><header><strong>VIA · LATEIN</strong><button id="home">Etappen</button></header><main id="root"></main>
 <script>
 'use strict';
@@ -1551,7 +1551,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-r5-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-r10-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 const valid=(s,item)=>!!norm(s)&&item.ok.some(x=>norm(x)===norm(s))
@@ -1564,7 +1564,7 @@ function box(tag,title,body,n,total){
 function btn(label,action,style='next',node=root.querySelector('.inner')){const b=document.createElement('button');b.className=style;b.textContent=label;b.onclick=()=>{if(b.isConnected&&!b.disabled)action()};node.append(b);return b}
 function nav(){
  box('Klasse 6 · Latein','Deine Etappen','<p>Du lernst die Wörter direkt in der Etappe. Dann setzt du sie selbst ein.</p><div id="list"></div><p class="quiet open">Während diese Seite offen bleibt, kannst du pausieren und zurückkehren. Schließen oder Neuladen beendet die Sitzung.</p>')
- DATA.forEach((d,i)=>{const st=session[i];const b=btn((i+1)+' · '+d.person.name,()=>start(i),'wide',$('list'));let span=document.createElement('span');span.textContent=d.title+' · '+(st.active && !st.done ? (st.snapshot ? 'Fortsetzen · ' + completedStatus(st.snapshot, DATA[i]) : 'Fortsetzen') : (st.snapshot || st).done ? completedStatus(st.snapshot || st, DATA[i]) : i&&!(session[i-1].snapshot || session[i-1]).done?'nach Etappe '+i:'Beginnen');b.append(span);b.disabled=i>0&&!(session[i-1].snapshot || session[i-1]).done&&!st.active})
+ DATA.forEach((d,i)=>{const st=session[i];const b=btn((i+1)+' · '+d.person.name,()=>start(i),'wide',$('list'));let span=document.createElement('span');span.textContent=d.title+' · '+(st.active && !st.done ? (st.snapshot ? 'Fortsetzen · ' + completedStatus(st.snapshot, DATA[i]) : 'Fortsetzen') : (st.snapshot || st).done ? (st.focused && !practiceList(st).length ? 'Übung abgeschlossen' : completedStatus(st.snapshot || st, DATA[i])) : i&&!(session[i-1].snapshot || session[i-1]).done?'nach Etappe '+i:'Beginnen');b.append(span);b.disabled=i>0&&!(session[i-1].snapshot || session[i-1]).done&&!st.active})
 }
 $('home').onclick=nav
 function tasks(d){
@@ -1699,7 +1699,7 @@ function render(){
  }
  btn('Weiß ich noch nicht',()=>send('',true),'reset',area)
 }
-function next(){state.pending=null;state.at++;render()}
+function next(){state.feedbackShown=false;state.pending=null;state.at++;render()}
 function feedback(s,skip,assisted=false){
  const correct=!skip&&valid(s,step)
  const label=assisted?(skip?'Auswahl übersprungen':correct?'Richtig mit Auswahl':'Diese Auswahl ist falsch'):
@@ -1711,7 +1711,33 @@ function feedback(s,skip,assisted=false){
  const value=step.join?s.replaceAll(' ',''):s
  $('act').replaceChildren()
  const target=$('result')
- target.innerHTML='<div class="fb '+(correct?'right':'')+'"><h2>'+label+'</h2>'+(skip?'':'<p>Deine Antwort · '+el(value)+'</p>')+(correct?'':'<p>'+el(step.hilfe)+'</p>')+'<p><strong>'+(step.la?el(step.la)+' · ':'')+el(step.phase==='wortla'?step.beispiel:solution)+'</strong></p>'+el(step.warum)+'</div>'
+ // Feedback can be rendered again after a pause. Count only submitted answers.
+ const practice=state.practice??={}
+ const id=step.key
+ const tracked=!step.vertiefung && ['pruefen','wortde','wortla'].includes(step.phase)
+ if(tracked && state.recordedAt!==state.at){
+   state.recordedAt=state.at
+   const prior=practice[id]||{misses:0,left:0}
+   const free=correct&&!assisted
+   // A second miss earns a second, separate retrieval. Never repeat inside a short round.
+   practice[id]=free ? {...prior,left:Math.max(0,prior.left-1)} :
+     {...prior,misses:prior.misses+1,left:prior.misses?2:1}
+ }
+ const answer=step.la?step.la+' · '+(step.phase==='wortla'?step.beispiel:solution):solution
+ const detail=step.la ? step.warum : [step.hilfe,step.warum].filter(Boolean).join(' ')
+ const repeated=!step.la && tracked && !correct && !skip && !assisted &&
+   practice[id]?.lastWrong===norm(s)
+ if(tracked&&!step.la&&!state.feedbackShown){
+   state.feedbackShown=true
+   const rec=practice[id]
+   rec.repeat=repeated
+   rec.lastWrong=!correct&&!skip&&!assisted?norm(s):null
+ }
+ target.innerHTML='<div class="fb '+(correct?'right':'')+'"><h2>'+label+'</h2>'+
+   (correct||skip?'':'<p>Deine Antwort · '+el(value)+'</p>')+
+   '<p><strong>'+el(answer)+'</strong></p>'+
+   (detail?'<details'+(!step.la&&tracked&&practice[id]?.repeat?' open':'')+'><summary>'+
+     (step.la?'Beispiel ansehen':'Warum?')+'</summary><p>'+el(detail)+'</p></details>':'')+'</div>'
  if(step.phase!=='ueben'){
  const old=state.results[step.key]
  const ok=correct&&!assisted
@@ -1765,6 +1791,12 @@ function evaluate(){
        for(const q of items)state.queue.push({...q,retry:true,frage:!q.la?q.frage:q.phase==='wortla'?'Wie steht das in der lateinischen Wortliste?':'Was bedeutet das auf Deutsch?'})
        render()
      })
+     btn('Später üben',()=>{
+       state.added=true
+       state.correction={items:[],rest:[...items,...state.correction.rest],seconds:0}
+       state.done=true
+       finish()
+     },'wide')
      return
    }
  }
@@ -1810,6 +1842,22 @@ function learningEvidence(st, data) {
 function completedStatus(st, data) {
  return learningEvidence(st, data).passed ? 'Heute selbst gelöst' : 'Durchlaufen · noch offen';
 }
+function practiceList(st){
+ const base=st.snapshot||st
+ return base.queue.filter(q=>!q.retry && st.practice?.[q.key]?.left>0)
+}
+function originalResult(st){
+ return st.snapshot||{done:st.done, queue:st.queue.slice(), results:{...st.results}, aids:{...st.aids}, correction:st.correction}
+}
+function practiceOpen(){
+ const pending=practiceList(state)
+ if(!pending.length)return
+ const queue=pending.map(q=>({...q,retry:true}))
+ session[current]={at:0,results:{},added:true,done:false,active:true,queue,replayed:true,
+   focused:true,snapshot:originalResult(state),practice:state.practice}
+ state=session[current]
+ render()
+}
 function finish(){
  const original = state.snapshot || state;
  const evidence = learningEvidence(original, DATA[current]);
@@ -1827,13 +1875,17 @@ function finish(){
    return used.length?'<p>Mit Auswahlhilfe, auch beim Üben · '+count('right')+' richtig · '+
      count('wrong')+' falsch · '+count('skip')+' übersprungen<br><span class="quiet">Das zählt extra. Die Eingabe davor konnte ich nicht sicher prüfen.</span></p>':''
  }
+ const pending=practiceList(state)
  const open = evidence.open.join(', ');
  const reason = evidence.passed
      ? 'Alle Prüfaufgaben und beide Wortabrufe waren gleich beim ersten Mal richtig.'
      : 'Mindestens eine Aufgabe ist noch offen oder war beim ersten Mal noch nicht richtig. Die Hinweise helfen dir beim Lernen.';
  box('Etappe ' + (current + 1) + ' · ' + DATA[current].person.name,
-   state.replayed ? 'Wiederholung abgeschlossen' : completedStatus(original, DATA[current]),
+   state.focused ? (pending.length?'Übungsrunde beendet':'Alle offenen Aufgaben gelöst') : state.replayed ? 'Wiederholung abgeschlossen' : completedStatus(original, DATA[current]),
    (state.replayed ? '<p>Diese Runde zählt als Übung. Dein erstes Ergebnis bleibt erhalten.</p>' : '') +
+   (pending.length?'<p>Zum Üben übrig · <strong>'+pending.length+'</strong>. Du kannst auch später weitermachen.</p>':
+     open?'<p>Du hast alle Aufgaben nachgeholt. Ob sie schon sitzen, zeigt sich beim nächsten Mal.</p>':'')+
+   (open?'<details><summary>Dein erster Durchgang</summary>':'')+
    '<p>' + reason + '</p>' +
    report(regular.filter(x => x.word), 'Wortabrufe') +
    report(regular.filter(x => !x.word), 'Aufgaben zum Lernziel') +
@@ -1842,6 +1894,7 @@ function finish(){
    (open ? '<div class="hint">Beim ersten Versuch noch offen · ' + el(open) + '</div>' : '') +
    remaining(original) +
    (!evidence.complete ? '<p>Es fehlen Prüfungen oder Wortabrufe.</p>' : '') +
+   (open?'</details>':'')+
    (state.replayed ? '<h2>Deine Übung</h2>' +
      aidReport(state) +
      remaining(state) +
@@ -1850,13 +1903,15 @@ function finish(){
      (Object.values(state.results).some(x => x.vertiefung)
        ? report(Object.values(state.results).filter(x => x.vertiefung), 'Vertiefung') : '') : '') +
    '<p class="quiet">Das zeigt deinen Lernstand von heute. Beim Wiederholen merkst du, was du noch weißt.</p>');
+ if(pending.length) btn('Nur offene Aufgaben üben ('+pending.length+')',practiceOpen)
  if(current < 2) btn('Zur nächsten Etappe', () => start(current + 1));
  btn('Zur Übersicht', nav, 'wide');
  btn('Diese Etappe neu üben', () => {
-   const snapshot = state.snapshot || {done:state.done, queue:state.queue.slice(), results:{...state.results}, aids:{...state.aids}, correction:state.correction};
-   session[current] = {at:0, results:{}, added:false, done:false, active:false, queue:[], replayed:true, snapshot};
+   const snapshot = originalResult(state);
+   session[current] = {at:0, results:{}, added:false, done:false, active:false, queue:[], replayed:true, snapshot, practice:state.practice};
    start(current);
  }, 'reset');
 }
 nav()
 </script></body></html>
+

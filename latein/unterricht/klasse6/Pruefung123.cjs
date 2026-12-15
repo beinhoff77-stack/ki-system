@@ -27,7 +27,7 @@ for(const x of 'anderen art basisteil begriff beispiel bestimmter bildest bildet
 // Gesicherte deutsche Zusätze aus den Nachproben je Teilfrage.
 for(const x of 'ordne ekonjugation dasitzen still wortart findest passendem tür war wartet öffnet wurde derselbe überlege lernwort geschäfte schreien brüllen'.split(' '))de.add(x)
 // Gesicherte deutsche Ergänzungen und Fachbegriffe der Tagesrunde.
-for(const x of 'formenreihe verlangt statt verbunden verbform fenster beginn textes erfahren wissen draußen klopft hof später begrüßt gäste leiterin erzählung unterschiedlich groß hausgemeinschaften haushalte überschrift freundschaft kürzeste gibst allgemeine nahelegen voller freude erscheint betritt hastet sputet hetzt lateinisch handel muße'.split(' '))de.add(x)
+for(const x of 'formenreihe verlangt statt verbunden verbform fenster beginn textes erfahren wissen draußen klopft hof später begrüßt gäste leiterin erzählung unterschiedlich groß hausgemeinschaften haushalte überschrift freundschaft kürzeste gibst allgemeine nahelegen voller freude erscheint betritt hastet sputet hetzt lateinisch handel muße weglassen stichwort kindern schlaf kennst figuren gestern derselben verschiedenen geschichten'.split(' '))de.add(x)
 const wrong=new Set()
 const chunks=['re āre ēre ā ē','a ae us ī domin amīc serv','um t nt clāma negōti ōti'].map(s=>s.split(' '))
 const forms=new Map(), latin=new Set(), errors=[],manual=[],distractors=[]
@@ -127,6 +127,10 @@ for(const r of regeln){
     urspruenge.add(key)
   }
   if(r.id==='e3-genus-n'&&tasks[i][r.aufgaben[0]].slot!=='genus-frei')errors.push('Genusbeleg fehlt')
+  if(r.id.startsWith('e2-artikel-')){
+    const s=r.satz,grund={'e2-artikel-neu':'neu','e2-artikel-bekannt':'bekannt','e2-artikel-plural':'allgemein','e2-artikel-grund':'bekannt'}[r.id]
+    if(!grund||s?.grund!==grund||!s.ok.every(x=>x.endsWith(' '+grund))||!['neu','bekannt','allgemein'].every(x=>s.frage.includes(x)))errors.push('Satzgrund '+r.id)
+  }
   for(const v of [...r.varianten,...(r.satz?[r.satz]:[])]){
     if(!v.ok?.length||!v.frage||!v.beispiel||!v.hilfe||!v.warum)errors.push('Tagesvariante '+r.id)
     for(const s of [v.frage,v.beispiel,v.hilfe,v.warum,...v.ok])check(s,v===r.satz?2:i,'Tagesrunde '+r.id)

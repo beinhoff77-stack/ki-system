@@ -313,8 +313,8 @@ test('Tagesrunde füllt 0, 1 oder 3 fällige Ziele nicht auf und beachtet Zeit',
    a.equal(count,erwartet)
  }
 })
-const blindArtikel=['femininum die','femininum die','masculinum der','masculinum der','eine Freundin','eine Hausherrin','Ein Freund ruft.','die Freundin','der Hausherr','Die Hausherrin sitzt.','Familien','Freundinnen','Freundinnen freuen sich','eine Dienerin neu','die Hausherrin bekannt','Der Hausherr eilt. bekannt']
-const falsch=['Maskulinum die','Femininum der','Femininum der','Maskulinum die','die Freundin','die Hausherrin','Der Freund ruft.','eine Freundin','ein Hausherr','Eine Hausherrin sitzt.','Die Familien','Die Freundinnen','Die Freundinnen freuen sich','eine Dienerin bekannt','die Hausherrin neu','Der Hausherr eilt. neu']
+const blindArtikel=["femininum die","femininum die","masculinum der","masculinum der","eine Freundin","eine Hausherrin","Ein Freund ruft. neu","die Freundin","der Hausherr","Die Herrin sitzt. bekannt","Familien","Freundinnen","Freundinnen freuen sich. allgemein","eine Dienerin neu","die Hausherrin bekannt","Der Hausherr eilt. bekannt"]
+const falsch=["Maskulinum die","Femininum der","Femininum der","Maskulinum die","die Freundin","die Hausherrin","Der Freund ruft. neu","eine Freundin","ein Hausherr","Eine Hausherrin sitzt. bekannt","Die Familien","Die Freundinnen","Die Freundinnen freuen sich. allgemein","eine Dienerin bekannt","die Hausherrin neu","Der Hausherr eilt. neu"]
 test('Artikelwahl und Genus in 16 Blindlösungen und 16 Gegenproben',()=>{
  const h=setup(html),valid=h.read('valid')
  let i=0
@@ -583,4 +583,73 @@ test('E3 · Plural ausgelassen, Genus selbst gelöst. Die angezeigte Übung buch
  a.equal(z('W-B1-L01-06/bedeutung').stufe,1)
  a.equal(z('W-B1-L01-27/bedeutung').stufe,1)
  a.equal(due(h).length,0)
+})
+
+// Jede Satzfrage isoliert mit unvollständigen und widersprüchlichen Antworten prüfen.
+for(const [ziel,grund] of [['e2-artikel-neu','neu'],['e2-artikel-bekannt','bekannt'],['e2-artikel-plural','allgemein'],['e2-artikel-grund','bekannt']]){
+ test('Satzgrund und Artikel · '+ziel,()=>{
+   const probe=satzFall()
+   const q=probe.read('tagesregeln.find(r=>r.id==='+JSON.stringify(ziel)+').satz')
+   const valid=probe.read('valid')
+   a.equal(q.grund,grund)
+   for(const s of q.ok){
+     a.ok(valid(s,q),s)
+     const ohne=s.replace(new RegExp('\\s+'+grund+'$','i'),'')
+     a.notEqual(ohne,s)
+     a.ok(!valid(ohne,q),ohne)
+     a.ok(valid(ohne+' — '+grund,q))
+     a.ok(valid(ohne+' '+grund,q))
+     a.ok(!valid(ohne+' '+(grund==='neu'?'bekannt':'neu'),q))
+   }
+   for(const art of ['ohne','falsch','artikel','richtig']){
+     const h=satzFall()
+     h.read('for(const z of tagesstand.ziele)if(z.id!=='+JSON.stringify(ziel)+')z.faellig="2027-02-01";nav()')
+     const rest=()=>status(h).ziele.filter(z=>z.id!==ziel)
+     const vorher=rest(),alt=status(h).ziele.find(z=>z.id===ziel)
+     a.equal(due(h).length,1)
+     open(h)
+     const frage=h.read('tagesfrage.q')
+     a.equal(frage.grund,grund)
+     const s=frage.ok[0],ohne=s.replace(new RegExp('\\s+'+grund+'$','i'),'')
+     const falscherArtikel=grund==='allgemein'?'Die '+ohne:ohne.replace(/^(Ein|Eine|Der|Die) /i,(_,x)=>({ein:'Der',eine:'Die',der:'Ein',die:'Eine'}[x.toLowerCase()])+' ')
+     const eingabe=art==='ohne'?ohne:art==='falsch'?ohne+' '+(grund==='neu'?'bekannt':'neu'):art==='artikel'?falscherArtikel+' '+grund:s
+     a.notEqual(art==='artikel'?falscherArtikel:ohne,s)
+     h.read('window.ms+=12000')
+     answer(h,eingabe)
+     a.equal(h.read('tagesfrage.ergebnis'),art==='richtig'?'frei':'offen')
+     if(art==='ohne'||art==='falsch'){
+       a.match(h.doc.querySelector('#root').textContent,/Deine Übersetzung stimmt/)
+       a.ok(!h.doc.querySelectorAll('#root button').some(b=>b.textContent.includes('Meine Artikelwahl war falsch')))
+     }
+     h.click('#root','Weiter')
+     const neu=status(h).ziele.find(z=>z.id===ziel)
+     if(art!=='richtig'){
+       a.equal(neu.offen,true);a.equal(neu.stufe,alt.stufe)
+       a.ok(!neu.fehlerfolge&&!neu.vergleichAm)
+     }else a.ok(neu.stufe>alt.stufe)
+     a.equal(status(h).heute.grammatik,1)
+     a.equal(status(h).heute.sekunden,12)
+     a.deepEqual(rest(),vorher)
+     a.equal(due(h).length,0)
+   }
+ })
+}
+
+test('Übung 6 · Kontexte nach Blindtest, kein Erfolg nur für Grund oder Satz',()=>{
+ const h=setup(html),valid=h.read('valid')
+ const eingaben=['Ein Freund ruft. neu','Die Herrin sitzt. bekannt','Freundinnen freuen sich. allgemein','Der Herr eilt. bekannt']
+ const saetze=h.read('tagesregeln.filter(r=>r.satz).map(r=>r.satz)')
+ a.equal(saetze.length,eingaben.length)
+ for(const [i,q] of saetze.entries()){
+   a.ok(valid(eingaben[i],q))
+   a.ok(!valid(q.grund,q))
+   a.ok(!valid(eingaben[i]+' '+q.grund,q))
+   a.ok(!valid('Ein Freund sitzt. '+q.grund,q))
+   a.ok(q.frage.includes('neu, bekannt oder allgemein'))
+   a.ok(q.verb&&q.form)
+   for(const x of q.ok){
+     const s=x.slice(0,-q.grund.length-1)
+     for(const g of ['neu','bekannt','allgemein'])a.equal(valid(s+'. '+g,q),g===q.grund)
+   }
+ }
 })

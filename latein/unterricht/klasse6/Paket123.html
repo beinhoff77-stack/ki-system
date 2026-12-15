@@ -836,9 +836,9 @@ const DATA=[
    },
    {
     "title": "Mehrere auf einmal",
-    "body": "In der Mehrzahl gibt es kein „ein“ oder „eine“. Wenn du von mehreren sprichst und offen bleibt, welche genau, lässt du den Artikel weg.",
+    "body": "In der Mehrzahl gibt es kein „ein“ oder „eine“. Wenn du keine bestimmte Gruppe meinst, kannst du den Artikel weglassen. Für eine kurze Aussage über alle passt das Stichwort „allgemein“.",
     "example": "Auf dem Platz spielen Kinder. Die Kinder lachen.",
-    "why": "Im ersten Satz kommen Kinder neu ins Spiel. Der zweite Satz meint genau diese Kinder. Deshalb steht jetzt „die“."
+    "why": "Zuerst hörst du von Kindern. Dann weißt du, welche Kinder lachen. Anders ist es bei „Kinder brauchen Schlaf.“ Das gilt für alle. Mit Grund schreibst du „Kinder brauchen Schlaf. allgemein“."
    },
    {
     "title": "Wie ändern sich Nomen?",
@@ -1398,7 +1398,7 @@ const DATA=[
      "Die Freunde"
     ],
     "hilfe": "Zeige in Gedanken auf die Gruppe aus der Geschichte.",
-    "warum": "Bei dieser bekannten Gruppe steht „die“. Sprichst du ganz allgemein von Freunden, passt auch „Freunde“ ohne Artikel."
+    "warum": "Die Gruppe aus der Geschichte kennst du schon. Darum passt „die Freunde“ mit „bekannt“. Für eine kurze Aussage über Freunde insgesamt passt „Freunde“ ohne Artikel mit „allgemein“."
    },
    {
     "slot": "artikel-grund",
@@ -2999,13 +2999,21 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-genusvergleich-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-satzgrund-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 // Für die Redeeinleitung zählt das ergänzte Verb. Satzzeichen werden nicht bewertet.
+// Nur bei der Artikelentscheidung im ganzen Satz den Grund abtrennen.
+// Ein fehlender oder vertauschter Grund macht die Übersetzung nicht falsch.
+const satzEingabe=s=>norm(s.replace(/[–—/:|;()]+/g,' '))
+function passtOhneGrund(s,q){
+ if(!q.grund)return false
+ const satz=satzEingabe(s).replace(/ (neu|bekannt|allgemein)$/,'')
+ return q.ok.some(x=>norm(x).slice(0,-q.grund.length-1)===satz)
+}
 const valid=(s,item)=>{
  const clean=x=>norm(item.ziel==='Wörtliche Rede'?x.replace(/[‚‘’'‹›:]/g,' '):x)
- const input=clean(item.genusvergleich?s.replace(/[–—/|]+/g,' '):s)
+ const input=item.grund?satzEingabe(s):clean(item.genusvergleich?s.replace(/[–—/|]+/g,' '):s)
  return !!input&&item.ok.some(x=>clean(x)===input)
 }
 const session=DATA.map(()=>({at:0,results:{},added:false,done:false,active:false,queue:[]}));let current=0,state,step,locked=false
@@ -3850,20 +3858,21 @@ const tagesregeln=[
    }
   ],
   "satz": {
-   "frage": "Eine Geschichte beginnt. Die Person im ersten Satz kommt zum ersten Mal vor. Übersetze den ganzen Satz ins Deutsche.",
+   "frage": "Das ist der erste Satz deiner Geschichte. Die Leser kennen noch keine der Figuren. Übersetze den ganzen Satz. Ergänze nach einem Leerzeichen den Grund für die Artikelwahl (neu, bekannt oder allgemein).",
    "beispiel": "Amīcus clāmat.",
    "ok": [
-    "Ein Freund ruft",
-    "Ein Freund schreit",
-    "Ein Freund ruft laut",
-    "Ein Freund schreit laut",
-    "Ein Freund brüllt",
-    "Ein Freund ruft aus"
+    "Ein Freund ruft neu",
+    "Ein Freund schreit neu",
+    "Ein Freund ruft laut neu",
+    "Ein Freund schreit laut neu",
+    "Ein Freund brüllt neu",
+    "Ein Freund ruft aus neu"
    ],
-   "hilfe": "Wissen deine Leser schon, wer gemeint ist?",
-   "warum": "Du stellst einen Freund vor. Dafür passt „ein Freund“. clāmat sagt, was er tut.",
+   "hilfe": "Prüfe, ob die Person neu, schon bekannt oder allgemein gemeint ist.",
+   "warum": "amīcus heißt Freund, clāmat heißt hier er ruft. Der Freund wird vorgestellt, deshalb passt „ein Freund“ mit neu.",
    "form": "amīcus",
-   "verb": "clāmat"
+   "verb": "clāmat",
+   "grund": "neu"
   }
  },
  {
@@ -3897,23 +3906,24 @@ const tagesregeln=[
    }
   ],
   "satz": {
-   "frage": "Du hast gerade von der Leiterin des Hauses erzählt. Jetzt geht es um dieselbe Person. Übersetze den ganzen Satz ins Deutsche.",
+   "frage": "Gestern hast du erzählt, wer das Haus leitet. Heute erzählst du von derselben Frau weiter. Übersetze den ganzen Satz. Ergänze nach einem Leerzeichen den Grund für die Artikelwahl (neu, bekannt oder allgemein).",
    "beispiel": "Domina sedet.",
    "ok": [
-    "Die Hausherrin sitzt",
-    "Die Hausherrin sitzt da",
-    "Die Hausherrin sitzt dort",
-    "Die Herrin sitzt",
-    "Die Herrin sitzt da",
-    "Die Herrin sitzt dort",
-    "Die Herrin des Hauses sitzt",
-    "Die Herrin des Hauses sitzt da",
-    "Die Herrin des Hauses sitzt dort"
+    "Die Hausherrin sitzt bekannt",
+    "Die Hausherrin sitzt da bekannt",
+    "Die Hausherrin sitzt dort bekannt",
+    "Die Herrin sitzt bekannt",
+    "Die Herrin sitzt da bekannt",
+    "Die Herrin sitzt dort bekannt",
+    "Die Herrin des Hauses sitzt bekannt",
+    "Die Herrin des Hauses sitzt da bekannt",
+    "Die Herrin des Hauses sitzt dort bekannt"
    ],
-   "hilfe": "Die Frau ist aus deiner Erzählung schon bekannt.",
-   "warum": "Die Leser wissen, welche Hausherrin gemeint ist. Deshalb passt „die“. sedet bedeutet hier „sie sitzt“.",
+   "hilfe": "Prüfe, ob die Person neu, schon bekannt oder allgemein gemeint ist.",
+   "warum": "domina heißt hier Hausherrin, sedet heißt sie sitzt. Die Frau ist bekannt, deshalb passt „die Hausherrin“ mit bekannt.",
    "form": "domina",
-   "verb": "sedet"
+   "verb": "sedet",
+   "grund": "bekannt"
   }
  },
  {
@@ -3947,20 +3957,21 @@ const tagesregeln=[
    }
   ],
   "satz": {
-   "frage": "Übersetze als kurze Überschrift. Es geht ganz allgemein um Freundschaft und um keine bestimmte Gruppe. Verwende die kürzeste passende Form für das Nomen.",
+   "frage": "Die Überschrift soll zu ganz verschiedenen Geschichten über Freundschaft passen. Übersetze als Überschrift so kurz wie möglich. Ergänze nach einem Leerzeichen den Grund für die Artikelwahl (neu, bekannt oder allgemein).",
    "beispiel": "Amīcae gaudent.",
    "ok": [
-    "Freundinnen freuen sich",
-    "Freundinnen sind froh",
-    "Freundinnen sind glücklich",
-    "Freundinnen sind fröhlich",
-    "Freundinnen sind erfreut",
-    "Freundinnen sind voller Freude"
+    "Freundinnen freuen sich allgemein",
+    "Freundinnen sind froh allgemein",
+    "Freundinnen sind glücklich allgemein",
+    "Freundinnen sind fröhlich allgemein",
+    "Freundinnen sind erfreut allgemein",
+    "Freundinnen sind voller Freude allgemein"
    ],
-   "hilfe": "Wie gibst du die unbestimmte Mehrzahl wieder?",
-   "warum": "amīcae bezeichnet mehrere Freundinnen. Für die kurze allgemeine Überschrift genügt „Freundinnen“. „Die Freundinnen“ würde hier eine bestimmte Gruppe nahelegen.",
+   "hilfe": "Kannst du auf genau diese Gruppe zeigen? Oder geht es um Freundinnen insgesamt?",
+   "warum": "amīcae heißt Freundinnen, gaudent heißt sie freuen sich. Die Überschrift meint Freundinnen allgemein. Deshalb genügt „Freundinnen“ mit allgemein.",
    "form": "amīcae",
-   "verb": "gaudent"
+   "verb": "gaudent",
+   "grund": "allgemein"
   }
  },
  {
@@ -4000,7 +4011,7 @@ const tagesregeln=[
    }
   ],
   "satz": {
-   "frage": "Am Morgen hast du den Mann vorgestellt, der das Haus leitet. Nun geht seine Geschichte weiter. Übersetze den ganzen Satz. Schreibe dahinter mit einem Leerzeichen „neu“ oder „bekannt“ als Grund für den Artikel.",
+   "frage": "Der Mann, der das Haus leitet, hört einen Ruf. So geht es mit ihm weiter. Übersetze den ganzen Satz. Ergänze nach einem Leerzeichen den Grund für die Artikelwahl (neu, bekannt oder allgemein).",
    "beispiel": "Dominus properat.",
    "ok": [
     "Der Hausherr beeilt sich bekannt",
@@ -4019,10 +4030,11 @@ const tagesregeln=[
     "Der Herr des Hauses sputet sich bekannt",
     "Der Herr des Hauses hetzt sich ab bekannt"
    ],
-   "hilfe": "Ist es der Mann aus dem ersten Teil der Geschichte?",
-   "warum": "Die Leser kennen ihn bereits. Darum heißt es „der Hausherr“. properat bedeutet hier „er beeilt sich“.",
+   "hilfe": "Prüfe, ob die Person neu, schon bekannt oder allgemein gemeint ist.",
+   "warum": "dominus heißt hier Hausherr, properat heißt er beeilt sich. Der Mann ist bekannt, deshalb passt „der Hausherr“ mit bekannt.",
    "form": "dominus",
-   "verb": "properat"
+   "verb": "properat",
+   "grund": "bekannt"
   }
  },
  {
@@ -4222,7 +4234,7 @@ function tagesaufgabe(){
  const q=f.q
  box('Tagesrunde · Übung · '+(z.art==='wort'?'Wortschatz':'Grammatik')+(z.vergleich?' · Vergleich':''),
    q.form?(q.verb?'Im Satz':'Im Zusammenhang'):q.frage,
-   (q.form?'<p>'+el(q.frage)+'</p><p class="example">':'<p class="word">')+el(q.beispiel)+'</p><form><label for="tagesantwort">Deine Antwort</label><input id="tagesantwort" autocomplete="off" autocapitalize="off" spellcheck="false" required autocorrect="off"><div class="quiet">Längenstriche sind freiwillig.</div><button type="submit" class="next">Prüfen</button></form>')
+   (q.form?'<p>'+el(q.frage)+'</p><p class="example">':'<p class="word">')+el(q.beispiel)+'</p><form><label for="tagesantwort">Deine Antwort</label><input id="tagesantwort" autocomplete="off" autocapitalize="off" spellcheck="false" required autocorrect="off"><div class="quiet">'+(q.grund?'Satz und Grund mit Leerzeichen trennen.':'Längenstriche sind freiwillig.')+'</div><button type="submit" class="next">Prüfen</button></form>')
  const feld=$('tagesantwort')
  feld.value=f.entwurf
  root.querySelector('form').onsubmit=e=>{
@@ -4237,16 +4249,18 @@ function tagesloesung(f,s){
  if(f!==tagesfrage||f.ergebnis||f.pausiert)return
  const q=f.q,ok=valid(s,q)
  const artikel=f.z.id.startsWith('e2-artikel-')
+ const nurGrund=!ok&&passtOhneGrund(s,q)
+ const muster=q.grund?q.ok[0].slice(0,-q.grund.length-1)+'. — '+q.grund:q.ok[0]
  f.ergebnis=ok?'frei':'offen'
  box('Tagesrunde',ok?'Richtig':s?'Antwort noch offen':'Schau noch einmal hin',
    (s?'<p>Deine Antwort · '+el(s)+'</p>':'')+
-   '<p>'+el(q.beispiel)+' → <strong>'+el(q.ok[0])+'</strong></p>'+
+   '<p>'+el(q.beispiel)+' → <strong>'+el(muster)+'</strong></p>'+
    '<p>'+el(q.warum)+'</p>'+
    (ok?'':'<p>'+el(q.hilfe)+'</p>')+
-   (s&&!ok&&artikel?'<p>Ich konnte die Übersetzung nicht sicher prüfen. Ging es nur um ein Wort oder eine andere Formulierung? Tippe auf „Weiter“. Die Aufgabe bleibt offen.</p>':s&&!ok?'<p>Ich konnte deine Antwort nicht sicher erkennen. Sie bleibt offen. War sie falsch, kannst du das selbst angeben.</p>':'')+
+   (nurGrund?'<p>Deine Übersetzung stimmt. Der Grund fehlt oder passt noch nicht. Die Aufgabe bleibt offen.</p>':s&&!ok&&artikel?'<p>Ich konnte die Übersetzung nicht sicher prüfen. Ging es nur um ein Wort oder eine andere Formulierung? Tippe auf „Weiter“. Die Aufgabe bleibt offen.</p>':s&&!ok?'<p>Ich konnte deine Antwort nicht sicher erkennen. Sie bleibt offen. War sie falsch, kannst du das selbst angeben.</p>':'')+
    (f.z.vergleich?'<p>Das war eine Übung. Morgen kommt das Ziel wieder.</p>':''))
  const weiter=()=>{tagesbuchung();tagesaufgabe()}
- if(!f.z.vergleich&&s){
+ if(!f.z.vergleich&&s&&!nurGrund){
    btn(ok?'Richtig, aber unsicher':artikel?'Meine Artikelwahl war falsch':'Meine Antwort war falsch',()=>{
      f.ergebnis=ok?'unsicher':'fehler'
      weiter()

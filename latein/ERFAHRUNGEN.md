@@ -24,3 +24,8 @@ Helferangaben aus Logiktests im Speicher, keine Browserprüfung oder Änderung d
 - Die Lösung kann in einem falschen Auswahlfeld oder in einer zerlegten Form stehen. Der Test erkannte ōtia als Ablenkung und domin | ī als Beispiel. Deshalb prüft R5.test.cjs alle früheren Schritte auf die gesuchte Pluralform und die beiden letzten Schritte vor Übersetzungen auf Teilhinweise. Die beiden Abstände sind eine Pilotprobe.
 - Eine mitgelieferte Bedeutung ist sinnvoll, wenn das Kind eine Wortart bei fremden Wörtern erkennen soll. Sie belegt keinen selbstständigen Wortabruf. Bei der freien Pluralbildung entfällt dagegen die lateinische Vorgabe, damit auch die Wahl der Endung geprüft wird.
 - Eine Übereinstimmung mit dem erzeugten Formenbestand ist ein Konsistenztest. Die unabhängige fachliche Abnahme bleibt offen. Die Bestandsprüfung lässt sich im Repo mit `node latein/skripte/nachweis123/R5.test.cjs --bestand` wiederholen.
+
+## 15.12.2026 · E1–3 · 93f35f5 · 1931 R10
+- Zweimal „Weiß ich noch nicht“ oder zweimal richtige Auswahlhilfe ergaben in ece373e denselben Mehraufwand wie zwei falsche Antworten. R10.test.cjs prüft diese Fälle getrennt. Wer keine freie Antwort geliefert hat, hat damit noch keinen zweiten Fehler gemacht.
+- Eine unmittelbar nach der Lösung richtig beantwortete Wortfrage entfernte die Aufgabe aus der gezielten Übung. Der neue Test lässt vier Wortseiten aus, beantwortet die direkten Nachproben richtig und fordert weiterhin vier offene Wortseiten in einer getrennten Runde. Das ist kein Beleg für Behalten an späteren Tagen.
+- Der erste Blindversuch ließ bei zwei Stämmen den langen Vokal weg. Die Regelkarte vorlegen, ohne den Lösungsschlüssel zu zeigen, und gezielt nach dem Stamm fragen. Beide Stämme wurden im getrennten Nachtest gebildet.

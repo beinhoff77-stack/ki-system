@@ -134,8 +134,9 @@ const Faelligkeit = (() => {
       if (ergebnis==='offen' && z.faellig!=null && z.faellig<=tag) neu.faellig=z.faellig
       else neu.faellig=inTagen(ergebnis==='unsicher' && z.fehlerAm!==tag ? Math.ceil(intervall(z,o)/2) : 1)
     }
-    // Eine weitere offene Antwort darf den früheren Termin nur vorziehen.
-    if (z.versuchAm===tag && z.offen && z.faellig!=null && z.faellig<neu.faellig)
+    // Vorzeitige unsichere oder weitere offene Antworten dürfen Termine nur vorziehen.
+    const vorzeitig=ergebnis==='unsicher' && z.faellig>tag
+    if ((vorzeitig || (z.versuchAm===tag && z.offen)) && z.faellig!=null && z.faellig<neu.faellig)
       neu.faellig=z.faellig
     return {...s,anzahl:s.anzahl+(o.unterricht?0:1),heute:plus(s.heute),runde:plus(s.runde),ziele:s.ziele.map(x=>x===z?neu:x)}
   }

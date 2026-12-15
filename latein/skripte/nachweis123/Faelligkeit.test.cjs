@@ -159,3 +159,10 @@ test('Ein neuer Vergleich übernimmt kein früheres Ergebnis',()=>{
   a.equal(plan(u)[0].vergleichErgebnis,undefined)
   a.equal(t.ziele[0].vergleichErgebnis,'frei')
 })
+test('Vorzeitige unsichere Unterrichtsantwort verschiebt den nächsten Abruf nicht nach hinten',()=>{
+  const s=start(tag,[ziel('x',{stufe:7,faellig:morgen})])
+  const t=buche(s,'x','unsicher',0,{unterricht:true})
+  a.equal(t.ziele[0].faellig,morgen)
+  a.equal(t.ziele[0].stufe,7)
+  a.deepEqual(ids(sitzung(t,morgen)),['x'])
+})

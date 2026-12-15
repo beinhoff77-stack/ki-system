@@ -1304,7 +1304,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3',limits={quote:80,extra:4,...window.VIA_Einstellungen}
+], version='1.0.0-rc3-r1-intern',limits={quote:80,extra:4,...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 const valid=(s,item)=>!!norm(s)&&item.ok.some(x=>norm(x)===norm(s))
@@ -1317,7 +1317,7 @@ function box(tag,title,body,n,total){
 function btn(label,action,style='next',node=root.querySelector('.inner')){const b=document.createElement('button');b.className=style;b.textContent=label;b.onclick=()=>{if(b.isConnected&&!b.disabled)action()};node.append(b);return b}
 function nav(){
  box('Klasse 6 · Latein','Deine Etappen','<p>Du lernst die Wörter direkt in der Etappe. Dann setzt du sie selbst ein.</p><div id="list"></div><p class="quiet open">Während diese Seite offen bleibt, kannst du pausieren und zurückkehren. Schließen oder Neuladen beendet die Sitzung.</p>')
- DATA.forEach((d,i)=>{const st=session[i];const b=btn((i+1)+' · '+d.person.name,()=>start(i),'wide',$('list'));let span=document.createElement('span');span.textContent=d.title+' · '+(st.done?'Ergebnis':st.active?'Fortsetzen':i&&!session[i-1].done?'nach Etappe '+i:'Beginnen');b.append(span);b.disabled=i>0&&!session[i-1].done&&!st.active})
+ DATA.forEach((d,i)=>{const st=session[i];const b=btn((i+1)+' · '+d.person.name,()=>start(i),'wide',$('list'));let span=document.createElement('span');span.textContent=d.title+' · '+(st.active && !st.done ? (st.snapshot ? 'Fortsetzen · ' + completedStatus(st.snapshot, DATA[i]) : 'Fortsetzen') : (st.snapshot || st).done ? completedStatus(st.snapshot || st, DATA[i]) : i&&!(session[i-1].snapshot || session[i-1]).done?'nach Etappe '+i:'Beginnen');b.append(span);b.disabled=i>0&&!(session[i-1].snapshot || session[i-1]).done&&!st.active})
 }
 $('home').onclick=nav
 function tasks(d){
@@ -1410,14 +1410,83 @@ function evaluate(){
  }
  state.done=true;finish()
 }
+// Nur die ursprünglichen Prüfungen und Wortabrufe zählen als Nachweis.
+function learningEvidence(st, data) {
+ const required = st.queue.filter(q => !q.retry && !q.vertiefung &&
+   ['pruefen', 'wortde', 'wortla'].includes(q.phase));
+ const expected = {
+   pruefen: data.tasks.filter(q => q.phase === 'pruefen').length,
+   wortde: data.words.length,
+   wortla: data.words.length
+ };
+ const original = st.queue.filter(q => !q.retry && !q.vertiefung);
+ const uniqueKeys = new Set(original.map(q => q.key)).size === original.length &&
+   original.every(q => Number.isInteger(q.key));
+ const proofs = data.tasks.filter(q => q.phase === 'pruefen');
+ const matchingProofs = required.filter(q => q.phase === 'pruefen');
+ const complete = uniqueKeys && Object.entries(expected).every(([phase, count]) =>
+   count > 0 && required.filter(q => q.phase === phase).length === count) &&
+   proofs.every((proof, i) => matchingProofs[i] &&
+     Object.keys(proof).every(key => matchingProofs[i][key] === proof[key])) &&
+   ['wortde', 'wortla'].every(phase => data.words.every(word =>
+     required.filter(q => q.phase === phase && q.ziel === word.id).length === 1));
+ const firstRight = q => {
+   const result = st.results[q.key];
+   return !!result && !result.vertiefung && result.first === true &&
+     result.ok === true && !result.pendingCheck;
+ };
+ const open = required.filter(q => !firstRight(q)).map(q => {
+   const word = data.words.find(w => w.id === q.ziel);
+   if (word && q.phase !== 'pruefen') {
+     return word.la + ' · ' + (q.phase === 'wortde' ? 'Deutsch' : 'Latein');
+   }
+   return String(q.ziel || q.frage);
+ });
+ return {
+   passed: !!st.done && !st.replayed && complete && open.length === 0,
+   complete, open: [...new Set(open)], required, firstRight
+ };
+}
+function completedStatus(st, data) {
+ return learningEvidence(st, data).passed ? 'Heute selbst gelöst' : 'Durchlaufen · noch offen';
+}
 function finish(){
- const alle=Object.values(state.results),plus=alle.filter(x=>x.vertiefung),r=alle.filter(x=>!x.vertiefung),missing=r.filter(x=>!x.ok),passed=r.length>0&&missing.length===0
- const report=(a,label)=>'<p>'+label+' · <strong>'+a.filter(x=>x.ok).length+' von '+a.length+'</strong><br><span class="quiet">Beim ersten Versuch '+a.filter(x=>x.first).length+' richtig · '+a.filter(x=>x.pendingCheck).length+' ungeklärt</span></p>'
- const open=[...new Set(missing.map(x=>x.title))].join(', ')
- box('Etappe '+(current+1)+' · '+DATA[current].person.name,passed?'Jetzt sind alle Aufgaben gelöst':'Dein Lernstand',report(r.filter(x=>x.word),'Wortabrufe')+report(r.filter(x=>!x.word),'Aufgaben zum Lernziel')+(plus.length?report(plus,'Vertiefung')+'<p class="quiet">Die Vertiefung zählt extra. Offene Aufgaben bleiben zur Wiederholung in dieser Übersicht sichtbar.</p>':'')+(open?'<div class="hint">Noch offen · '+el(open)+'</div>':'')+'<p class="quiet">Dieses Ergebnis zeigt, was du heute konntest. Ob du es später noch weißt, siehst du erst beim Wiederholen.</p>')
- if(current<2)btn('Zur nächsten Etappe',()=>start(current+1))
- btn('Zur Übersicht',nav,'wide')
- btn('Diese Etappe neu üben',()=>{session[current]={at:0,results:{},added:false,done:false,active:false,queue:[]};start(current)},'reset')
+ const original = state.snapshot || state;
+ const evidence = learningEvidence(original, DATA[current]);
+ const alle = Object.values(original.results);
+ const plus = alle.filter(x => x.vertiefung);
+ const regular = alle.filter(x => !x.vertiefung);
+ const report = (a, label) => '<p>' + label + ' · <strong>' +
+   a.filter(x => x.ok).length + ' von ' + a.length +
+   '</strong><br><span class="quiet">Beim ersten Versuch ' +
+   a.filter(x => x.first).length + ' richtig · ' +
+   a.filter(x => x.pendingCheck).length + ' ungeklärt</span></p>';
+ const open = evidence.open.join(', ');
+ const reason = evidence.passed
+     ? 'Alle Prüfaufgaben und beide Wortabrufe waren gleich beim ersten Mal richtig.'
+     : 'Mindestens eine Antwort fehlt, ist noch ungeklärt oder war beim ersten Mal noch nicht richtig. Die Hinweise helfen dir beim Lernen.';
+ box('Etappe ' + (current + 1) + ' · ' + DATA[current].person.name,
+   state.replayed ? 'Wiederholung abgeschlossen' : completedStatus(original, DATA[current]),
+   (state.replayed ? '<p>Diese Runde zählt als Übung. Dein erstes Ergebnis bleibt erhalten.</p>' : '') +
+   '<p>' + reason + '</p>' +
+   report(regular.filter(x => x.word), 'Wortabrufe') +
+   report(regular.filter(x => !x.word), 'Aufgaben zum Lernziel') +
+   (plus.length ? report(plus, 'Vertiefung') + '<p class="quiet">Die Vertiefung zählt extra.</p>' : '') +
+   (open ? '<div class="hint">Beim ersten Versuch noch offen · ' + el(open) + '</div>' : '') +
+   (!evidence.complete ? '<p>Es fehlen Prüfungen oder Wortabrufe.</p>' : '') +
+   (state.replayed ? '<h2>Deine Übung</h2>' +
+     report(Object.values(state.results).filter(x => x.word && !x.vertiefung), 'Wortabrufe') +
+     report(Object.values(state.results).filter(x => !x.word && !x.vertiefung), 'Aufgaben zum Lernziel') +
+     (Object.values(state.results).some(x => x.vertiefung)
+       ? report(Object.values(state.results).filter(x => x.vertiefung), 'Vertiefung') : '') : '') +
+   '<p class="quiet">Das zeigt deinen Lernstand von heute. Beim Wiederholen merkst du, was du noch weißt.</p>');
+ if(current < 2) btn('Zur nächsten Etappe', () => start(current + 1));
+ btn('Zur Übersicht', nav, 'wide');
+ btn('Diese Etappe neu üben', () => {
+   const snapshot = state.snapshot || {done:state.done, queue:state.queue.slice(), results:{...state.results}};
+   session[current] = {at:0, results:{}, added:false, done:false, active:false, queue:[], replayed:true, snapshot};
+   start(current);
+ }, 'reset');
 }
 nav()
 </script></body></html>

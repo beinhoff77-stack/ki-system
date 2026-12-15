@@ -2621,7 +2621,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-begriffe-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-tagesrunde-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 // Für die Redeeinleitung zählt das ergänzte Verb. Satzzeichen werden nicht bewertet.
@@ -2638,8 +2638,10 @@ function box(tag,title,body,n,total){
 }
 function btn(label,action,style='next',node=root.querySelector('.inner')){const b=document.createElement('button');b.className=style;b.textContent=label;b.onclick=()=>{if(b.isConnected&&!b.disabled)action()};node.append(b);return b}
 function nav(){
+ tagespause()
  box('Klasse 6 · Latein','Deine Etappen','<p>Du lernst die Wörter direkt in der Etappe. Dann setzt du sie selbst ein.</p><div id="list"></div><p class="quiet open">Während diese Seite offen bleibt, kannst du pausieren und zurückkehren. Schließen oder Neuladen beendet die Sitzung.</p>')
  DATA.forEach((d,i)=>{const st=session[i];const b=btn((i+1)+' · '+d.person.name,()=>start(i),'wide',$('list'));let span=document.createElement('span');span.textContent=d.title+' · '+(st.active && !st.done ? (st.snapshot ? 'Fortsetzen · ' + completedStatus(st.snapshot, DATA[i]) : 'Fortsetzen') : (st.snapshot || st).done ? (st.focused && !practiceList(st).length ? 'Übung abgeschlossen' : completedStatus(st.snapshot || st, DATA[i])) : i&&!(session[i-1].snapshot || session[i-1]).done?'nach Etappe '+i:'Beginnen');b.append(span);b.disabled=i>0&&!(session[i-1].snapshot || session[i-1]).done&&!st.active})
+ tagesMenue()
 }
 $('home').onclick=nav
 function tasks(d){
@@ -2860,6 +2862,7 @@ function feedback(s,skip,assisted=false){
  const old=state.results[step.key]
  const ok=correct&&!assisted
  state.results[step.key]={vertiefung:!!step.vertiefung,pendingCheck:assisted,assisted:aid,ok,first:old?old.first:ok,word:!!step.la,title:step.la||step.ziel}
+ if(tracked&&!old&&!step.retry&&!state.focused) tagesbeleg(step,ok,aid)
  }
  if(step.retry && tracked && practice[id]?.left>0){
    const left=practice[id].left
@@ -3039,5 +3042,499 @@ function finish(){
    start(current);
  }, 'reset');
 }
+'use strict'
+// Wunsch 183, Übergabe 1939. Reiner Planer, je Lernstand getrennt aufrufen.
+// Lokalen Lerntag als YYYY-MM-DD übergeben. Keine Uhr, Datenbank oder Speicherung.
+// Je eingeführtem Teilziel genau eine ID, z.B. W-B1-L01-01/bedeutung.
+// Nach JEDER Antwort neu planen, nur plan(...)[0] beginnen. Für Vergleich und
+// Grammatik muss der Unterricht ein anderes geeignetes Beispiel bereitstellen.
+// Die Stufe plant Termine, sie verleiht keinen fachlichen Nachweis.
+const Faelligkeit = (() => {
+  const wort = {
+    A:[1,2,4,7,14,30,60], B:[1,3,5,10,21,45,90],
+    C:[1,3,7,14,30,60,120], D:[2,5,10,21,45,90,180]
+  }
+  const pilot = {
+    abstand:{wort, grammatik:{...wort,A:[1,2,3,7,14,30,60], B:[1,2,5,10,21,45,90]}},
+    sitzung:{wort:15, grammatik:5, sekunden:300},
+    tag:{wort:30, grammatik:10, sekunden:600},
+    dauer:{wort:12, grammatik:35}, aeltestesAlle:5, nachFehler:7
+  }
+  function fix(o) {
+    for (const v of Object.values(o)) if (typeof v === 'object') fix(v)
+    return Object.freeze(o)
+  }
+  fix(pilot)
+  const ms = 86400000
+  function datum(tag) {
+    const t = Date.parse(tag+'T00:00:00Z')
+    if (!Number.isFinite(t) || new Date(t).toISOString().slice(0,10)!==tag)
+      throw Error('Lokaler Lerntag fehlt oder ist ungültig')
+    return t/ms
+  }
+  function zahl(n,min=0) {
+    if (!Number.isFinite(n) || n<min) throw Error('Ungültiger Zahlenwert')
+    return n
+  }
+  function ganz(n,min=0) {
+    if (!Number.isInteger(zahl(n,min))) throw Error('Ganze Zahl erwartet')
+    return n
+  }
+  function pruefe(z) {
+    if (typeof z.id!=='string' || !z.id.trim() || !['wort','grammatik'].includes(z.art) ||
+      !['A','B','C','D','E'].includes(z.rang) || ganz(z.stufe)>7)
+      throw Error('Ungültiges Teilziel')
+    if (z.faellig!=null) datum(z.faellig)
+  }
+  const leer = () => ({wort:0, grammatik:0, sekunden:0})
+  function start(tag, ziele=[]) {
+    datum(tag)
+    if (new Set(ziele.map(z=>z.id)).size!==ziele.length) throw Error('Doppelte Teilziel-ID')
+    ziele.forEach(pruefe)
+    return {tag, anzahl:0, ziele:ziele.map(z=>({...z})), heute:leer(), runde:leer()}
+  }
+  function sitzung(s,tag) {
+    if (datum(tag)<datum(s.tag)) throw Error('Lerntag läuft rückwärts')
+    return {...s,tag,heute:tag===s.tag?s.heute:leer(),runde:leer()}
+  }
+  function intervall(z,o) {
+    const tage = o.abstand?.[z.art]?.[z.rang] ?? pilot.abstand[z.art][z.rang]
+    return ganz(tage[Math.max(1,z.stufe)-1],1)
+  }
+  function plan(s,o={}) {
+    const heute = datum(s.tag)
+    const rest = k => Math.min(
+      ganz(o.sitzung?.[k] ?? pilot.sitzung[k])-s.runde[k],
+      ganz(o.tag?.[k] ?? pilot.tag[k])-s.heute[k])
+    const frei = {wort:rest('wort'), grammatik:rest('grammatik'), sekunden:rest('sekunden')}
+    const takt = ganz(o.aeltestesAlle ?? pilot.aeltestesAlle,1)
+    const auswahl = []
+    const pool = []
+    for (const z of s.ziele) {
+      if (z.eingefuehrt!==true || z.rang==='E') continue
+      const vergleich = z.vergleichAm===s.tag
+      if (!vergleich && (z.faellig==null || z.faellig>s.tag || z.versuchAm===s.tag)) continue
+      const alter = vergleich ? 0 : heute-datum(z.faellig)
+      const sekunden = zahl(z.sekunden ?? o.dauer?.[z.art] ?? pilot.dauer[z.art],1)
+      const wichtig = 'DCBA'.indexOf(z.rang)
+      const vorrang = vergleich ? 3 : z.fehlerfolge>0 ? 2 : o.voraussetzungen?.includes(z.id) ? 1 : 0
+      pool.push({z,vergleich,alter,sekunden,vorrang,wert:wichtig+alter/intervall(z,o)})
+    }
+    const prioritaet = (a,b) => b.vorrang-a.vorrang || b.wert-a.wert || b.alter-a.alter
+    while (frei.sekunden>0) {
+      const platz = s.anzahl+auswahl.length+1
+      let beste = null
+      for (const k of pool) {
+        if (k.genutzt || frei[k.z.art]<=0 || frei.sekunden<k.sekunden) continue
+        const frist = beste && platz%takt===0 ? beste.alter-k.alter : 0
+        if (!beste || (frist || prioritaet(k,beste))<0) beste=k
+      }
+      if (!beste) break
+      beste.genutzt=true
+      frei[beste.z.art]--
+      frei.sekunden-=beste.sekunden
+      auswahl.push({...beste.z,vergleich:beste.vergleich,sekunden:beste.sekunden})
+    }
+    return auswahl
+  }
+  // Unterricht zählt nur eindeutig nachgewiesene Teilziele. Er verbraucht
+  // keinen weiteren Wiederholungsplatz. Korrekturzeit in sekunden einschließen.
+  function buche(s,id,ergebnis,sekunden,o={}) {
+    const z = s.ziele.find(x=>x.id===id)
+    if (!z || z.eingefuehrt!==true || z.rang==='E') throw Error('Kein eingeführtes Pflichtziel')
+    if (!['frei','unsicher','hilfe','offen','fehler'].includes(ergebnis)) throw Error('Ergebnis fehlt')
+    zahl(sekunden)
+    const plus = b => o.unterricht ? b : {...b,[z.art]:b[z.art]+1,sekunden:b.sekunden+sekunden}
+    const tag=s.tag
+    const inTagen = n=>new Date((datum(tag)+n)*ms).toISOString().slice(0,10)
+    const neu={...z,versuchAm:tag,vergleichAm:z.vergleichAm===tag ? tag : null}
+    const faellig=z.stufe===0 || (z.faellig!=null && z.faellig<=tag)
+    if (z.vergleichAm===tag && !o.unterricht) {
+      // Die Vergleichsaufgabe ist Übung. Sie hebt den Fehler nicht auf.
+      neu.vergleichAm=null
+      neu.vergleichErgebnis=ergebnis
+    } else if (ergebnis==='fehler') {
+      if (z.fehlerAm!==tag) {
+        neu.fehlerfolge=Math.min(3,(z.fehlerfolge||0)+1)
+        neu.stufe=Math.max(1,z.stufe-[0,1,2,7][neu.fehlerfolge])
+        neu.fehlerAm=tag
+        neu.vergleichAm=tag
+        delete neu.vergleichErgebnis
+      }
+      neu.faellig=inTagen(1)
+      neu.offen=true
+    } else if (ergebnis==='frei') {
+      if (faellig && z.erfolgAm!==tag && z.fehlerAm!==tag && z.versuchAm!==tag) {
+        const stabilisieren=z.fehlerfolge>0
+        neu.stufe=stabilisieren ? z.stufe : Math.min(7,z.stufe+1)
+        const dauer=intervall(neu,o)
+        neu.faellig=inTagen(stabilisieren ? Math.min(dauer,ganz(o.nachFehler ?? pilot.nachFehler,1)) : dauer)
+        neu.erfolgAm=tag
+        neu.fehlerfolge=0
+        neu.offen=false
+      }
+    } else {
+      neu.offen=true
+      if (ergebnis==='offen' && z.faellig!=null && z.faellig<=tag) neu.faellig=z.faellig
+      else neu.faellig=inTagen(ergebnis==='unsicher' && z.fehlerAm!==tag ? Math.ceil(intervall(z,o)/2) : 1)
+    }
+    // Vorzeitige unsichere oder weitere offene Antworten dürfen Termine nur vorziehen.
+    const vorzeitig=ergebnis==='unsicher' && z.faellig>tag
+    if ((vorzeitig || (z.versuchAm===tag && z.offen)) && z.faellig!=null && z.faellig<neu.faellig)
+      neu.faellig=z.faellig
+    return {...s,anzahl:s.anzahl+(o.unterricht?0:1),heute:plus(s.heute),runde:plus(s.runde),ziele:s.ziele.map(x=>x===z?neu:x)}
+  }
+  return {pilot,start,sitzung,plan,buche}
+})()
+
+const tagesregeln=[
+ {
+  "id": "e1-stamm",
+  "etappe": 1,
+  "aufgaben": [
+   10,
+   11
+  ],
+  "varianten": [
+   {
+    "frage": "Schreibe nur den Stamm der Grundform.",
+    "beispiel": "dēbēre",
+    "ok": [
+     "dēbē"
+    ],
+    "hilfe": "Trenne die Endung -re ab.",
+    "warum": "In dēbē | re gehört der lange Laut vor der Endung noch zum Stamm."
+   },
+   {
+    "frage": "Schreibe nur den Stamm der Grundform.",
+    "beispiel": "clāmāre",
+    "ok": [
+     "clāmā"
+    ],
+    "hilfe": "Trenne die Endung -re ab.",
+    "warum": "In clāmā | re gehört der lange Laut vor der Endung noch zum Stamm."
+   }
+  ]
+ },
+ {
+  "id": "e1-gruppe",
+  "etappe": 1,
+  "aufgaben": [
+   17
+  ],
+  "varianten": [
+   {
+    "frage": "Wie heißt die Konjugation? Schreibe den Namen mit dem Vokal wie in der Etappe.",
+    "beispiel": "sedēre",
+    "ok": [
+     "e-Konjugation",
+     "e Konjugation",
+     "eKonjugation",
+     "e"
+    ],
+    "hilfe": "Trenne -re ab und prüfe den letzten Laut des Stamms.",
+    "warum": "Das ē am Ende von sedē- zeigt die e-Konjugation."
+   },
+   {
+    "frage": "Wie heißt die Konjugation? Schreibe den Namen mit dem Vokal wie in der Etappe.",
+    "beispiel": "properāre",
+    "ok": [
+     "a-Konjugation",
+     "a Konjugation",
+     "aKonjugation",
+     "a"
+    ],
+    "hilfe": "Trenne -re ab und prüfe den letzten Laut des Stamms.",
+    "warum": "properā- endet auf ā und gehört zur a-Konjugation."
+   }
+  ]
+ },
+ {
+  "id": "e2-ae",
+  "etappe": 2,
+  "aufgaben": [
+   9,
+   10
+  ],
+  "varianten": [
+   {
+    "frage": "Setze das Wort in den Nominativ Plural.",
+    "beispiel": "amīca → ___",
+    "ok": [
+     "amīcae"
+    ],
+    "hilfe": "Ersetze das letzte -a durch -ae.",
+    "warum": "amīcae bezeichnet mehrere Freundinnen."
+   },
+   {
+    "frage": "Ergänze die Mehrzahl in der Formenreihe.",
+    "beispiel": "domina (Einzahl) · ___ (Mehrzahl)",
+    "ok": [
+     "dominae"
+    ],
+    "hilfe": "Bei diesem Wort wird aus -a im Plural -ae.",
+    "warum": "dominae ist der Nominativ Plural von domina."
+   }
+  ]
+ },
+ {
+  "id": "e2-i",
+  "etappe": 2,
+  "aufgaben": [
+   11,
+   12
+  ],
+  "varianten": [
+   {
+    "frage": "Setze das Wort in den Nominativ Plural.",
+    "beispiel": "amīcus → ___",
+    "ok": [
+     "amīcī"
+    ],
+    "hilfe": "Ersetze -us durch ein langes -ī.",
+    "warum": "amīcī bezeichnet mehrere Freunde."
+   },
+   {
+    "frage": "Bilde den Nominativ Plural. Schreibe das ganze Wort.",
+    "beispiel": "servus (Einzahl) · ___ (Mehrzahl)",
+    "ok": [
+     "servī"
+    ],
+    "hilfe": "Bei diesen Nomen auf -us endet der Nominativ Plural auf -ī.",
+    "warum": "serv- bleibt stehen. Mit -ī entsteht servī."
+   }
+  ]
+ },
+ {
+  "id": "e3-neutrum",
+  "etappe": 3,
+  "aufgaben": [
+   8
+  ],
+  "varianten": [
+   {
+    "frage": "Ergänze den Nominativ Plural in der Formenreihe.",
+    "beispiel": "negōtium → ___",
+    "ok": [
+     "negōtia"
+    ],
+    "hilfe": "Bei diesem Neutrum wird -um durch -a ersetzt.",
+    "warum": "negōtia bezeichnet mehrere Aufgaben."
+   },
+   {
+    "frage": "Schreibe die lateinische Mehrzahl im Nominativ.",
+    "beispiel": "ōtium (Freizeit)",
+    "ok": [
+     "ōtia"
+    ],
+    "hilfe": "Lass -um weg und ergänze -a.",
+    "warum": "Im Nominativ Plural heißt es ōtia. Gemeint sind mehrere Zeiten der Ruhe."
+   }
+  ]
+ },
+ {
+  "id": "e3-et",
+  "etappe": 3,
+  "aufgaben": [
+   23
+  ],
+  "varianten": [
+   {
+    "frage": "Ergänze das Verb im Präsens. Schreibe nur die lateinische Form.",
+    "beispiel": "Amīca et domina … (clāmāre)",
+    "ok": [
+     "clāmant"
+    ],
+    "hilfe": "Zwei Personen handeln gemeinsam. Achte auf -nt.",
+    "warum": "Das gemeinsame Subjekt verlangt hier die Mehrzahl clāmant."
+   },
+   {
+    "frage": "Ergänze das Verb im Präsens. Schreibe nur die lateinische Form.",
+    "beispiel": "Amīcus et servus … (sedēre)",
+    "ok": [
+     "sedent"
+    ],
+    "hilfe": "Bei mehreren steht hier -nt statt -t.",
+    "warum": "Amīcus und servus sind durch et verbunden. Die Verbform lautet sedent."
+   }
+  ]
+ }
+]
+// Tagesrunde im Arbeitsspeicher. Nur Teilziele mit eigener freier Aufgabe.
+// Der neutrale Pilotrang C ist keine Aussage über Häufigkeiten im Buch.
+function lerntag(){
+ if(window.VIA_Tag) return window.VIA_Tag()
+ const d=new Date()
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+const uhr=()=>window.VIA_Zeit?.() ?? window.performance?.now() ?? Date.now()
+let tagesstand=Faelligkeit.start(lerntag()),tagesfrage=null
+function neuerTag(){
+ const tag=lerntag()
+ if(tag>tagesstand.tag){
+   tagesstand=Faelligkeit.sitzung(tagesstand,tag)
+   // Unbeantwortete Pause vom Vortag: Entwurf und abgelaufene Tageszeit verwerfen.
+   // Das Ziel bleibt ohne Versuch fällig. Neu planen, keine alte Vergleichsfrage starten.
+   if(tagesfrage?.pausiert)tagesfrage=null
+ }
+}
+function unterrichtsziel(id,art,ergebnis,neu=true){
+ const s=tagesstand
+ let z=s.ziele.find(x=>x.id===id)
+ if(!z){
+   if(!neu)return
+   z={id,art,etappe:current+1,stufe:0,rang:limits.rang?.[id]??'C',eingefuehrt:true,faellig:s.tag}
+   if(z.rang==='E')return
+   s.ziele.push(z)
+ }
+ if(z.versuchAm===s.tag||z.faellig>s.tag)return
+ tagesstand=Faelligkeit.buche(s,id,ergebnis,0,{...limits,unterricht:true})
+}
+function tagesbeleg(q,ok,aid){
+ neuerTag()
+ if(q.phase==='wortde'){
+   unterrichtsziel(q.ziel+'/bedeutung','wort',ok?'frei':aid==='right'?'hilfe':'offen')
+ }
+ if(q.phase!=='pruefen')return
+ const d=DATA[current],index=d.tasks.findIndex(x=>x.ok===q.ok)
+ const r=tagesregeln.find(x=>x.etappe===current+1&&x.aufgaben.includes(index))
+ if(r){
+   // Bei zwei Teilfragen müssen beide Erstversuche vorliegen und frei stimmen.
+   const belege=r.aufgaben.map(i=>state.queue.find(x=>!x.retry&&!x.vertiefung&&x.ok===d.tasks[i].ok))
+   const ergebnisse=belege.map(x=>x&&state.results[x.key])
+   if(ergebnisse.every(Boolean))unterrichtsziel(r.id,'grammatik',ergebnisse.every(x=>x.first)?'frei':'offen')
+ }
+ // Nur eindeutig enthaltene Bedeutungen in vollständig frei gelösten Übersetzungen.
+ // Keine Gutschrift für das vorgegebene „aber“, Genus oder Formenbildung.
+ if(!ok)return
+ const treffer={
+   '1:13':['et'],
+   '2:15':['amīca','labōrāre','sedēre'],
+   '2:24':['servus','et','amīcus','properāre']
+ }
+ for(const la of treffer[current+':'+index]||[]){
+   const wort=DATA.flatMap(x=>x.words).find(x=>x.la===la)
+   unterrichtsziel(wort.id+'/bedeutung','wort','frei',false)
+ }
+}
+function tagesplan(s=tagesstand){
+ const ziele=s.ziele.filter(z=>{
+   const st=session[z.etappe-1]
+   return (st.snapshot||st).done
+ })
+ return Faelligkeit.plan({...s,ziele},limits)
+}
+function tagesMenue(){
+ neuerTag()
+ if(tagesfrage&&!tagesplan().some(z=>z.id===tagesfrage.z.id)){
+   // Inzwischen im Unterricht erledigt. Die angefangene Zeit zählt, kein zweiter Versuch.
+   for(const b of [tagesstand.heute,tagesstand.runde])b.sekunden+=tagesfrage.ms/1000
+   tagesfrage=null
+ }
+ const weitere=!tagesfrage&&!tagesplan().length
+ if(weitere&&!tagesplan(Faelligkeit.sitzung(tagesstand,tagesstand.tag)).length)return
+ const label=tagesfrage?'Tagesrunde fortsetzen':weitere?'Weitere freiwillige Runde':'Fälliges wiederholen'
+ btn(label,()=>{
+   neuerTag()
+   if(weitere)tagesstand=Faelligkeit.sitzung(tagesstand,tagesstand.tag)
+   tagesaufgabe()
+ },'wide').id='tagesstart'
+}
+function tagesinhalt(z){
+ const nr=z.variante||0
+ if(z.art==='grammatik'){
+   const arr=tagesregeln.find(x=>x.id===z.id).varianten
+   return arr[nr%arr.length]
+ }
+ const w=DATA[z.etappe-1].words.find(w=>w.id+'/bedeutung'===z.id)
+ if(z.vergleich)return {frage:'Jetzt umgekehrt. Wie heißt das Wort aus der Etappe auf Latein?',beispiel:w.frage,ok:[w.la],warum:w.szene,hilfe:w.hinweis}
+ return {frage:'Schreibe eine deutsche Bedeutung.',beispiel:w.la,ok:w.ok,warum:w.szene,hilfe:w.hinweis}
+}
+function tageszeit(aktiv){
+ const f=tagesfrage
+ if(!f)return
+ const jetzt=uhr()
+ if(f.seit!=null)f.ms+=Math.max(0,jetzt-f.seit)
+ f.seit=aktiv&&!document.hidden&&!f.pausiert?jetzt:null
+}
+document.addEventListener?.('visibilitychange',()=>{
+ tageszeit(!document.hidden)
+ if(!document.hidden&&$('list')&&lerntag()>tagesstand.tag)nav()
+})
+// Auch bei offen bleibender Übersicht zum nächsten lokalen Kalendertag wechseln.
+function tageswechsel(){
+ if(!window.setTimeout||window.VIA_Tag)return
+ const d=new Date()
+ const bisMorgen=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d
+ window.setTimeout(()=>{
+   if($('list')&&lerntag()>tagesstand.tag)nav()
+   tageswechsel()
+ },bisMorgen+100)
+}
+tageswechsel()
+function tagespause(){
+ const f=tagesfrage
+ if(!f)return
+ tageszeit(false)
+ if(f.ergebnis)tagesbuchung()
+ else if(!f.pausiert){
+   f.entwurf=$('tagesantwort')?.value||''
+   f.pausiert=true
+ }
+}
+function tagesaufgabe(){
+ neuerTag()
+ const z=tagesfrage?.z||tagesplan()[0]
+ if(!z){
+   box('Tagesrunde','Für diese Runde reicht es.','<p>Du kannst in deiner Etappe weiterlernen. Offene Aufgaben bleiben vorgemerkt, solange die Seite geöffnet ist.</p>')
+   btn('Zur Übersicht',nav)
+   return
+ }
+ const f=tagesfrage??={z,q:tagesinhalt(z),ms:0,entwurf:''}
+ f.pausiert=false
+ const q=f.q
+ box('Tagesrunde · Übung · '+(z.art==='wort'?'Wortschatz':'Grammatik')+(z.vergleich?' · Vergleich':''),
+   q.frage,'<p class="word">'+el(q.beispiel)+'</p><form><label for="tagesantwort">Deine Antwort</label><input id="tagesantwort" autocomplete="off" autocapitalize="off" spellcheck="false" required autocorrect="off"><div class="quiet">Längenstriche sind freiwillig.</div><button type="submit" class="next">Prüfen</button></form>')
+ const feld=$('tagesantwort')
+ feld.value=f.entwurf
+ root.querySelector('form').onsubmit=e=>{
+   e.preventDefault()
+   if(feld.value?.trim())tagesloesung(f,feld.value)
+   else feld.focus()
+ }
+ btn('Weiß ich noch nicht',()=>tagesloesung(f,''),'wide')
+ tageszeit(true)
+}
+function tagesloesung(f,s){
+ if(f!==tagesfrage||f.ergebnis||f.pausiert)return
+ const q=f.q,ok=valid(s,q)
+ f.ergebnis=ok?'frei':'offen'
+ box('Tagesrunde',ok?'Richtig':s?'Antwort noch offen':'Schau noch einmal hin',
+   (s?'<p>Deine Antwort · '+el(s)+'</p>':'')+
+   '<p>'+el(q.beispiel)+' → <strong>'+el(q.ok[0])+'</strong></p>'+
+   '<p>'+el(q.warum)+'</p>'+
+   (ok?'':'<p>'+el(q.hilfe)+'</p>')+
+   (s&&!ok?'<p>Ich konnte deine Antwort nicht sicher erkennen. Sie bleibt offen. War sie falsch, kannst du das selbst angeben.</p>':'')+
+   (f.z.vergleich?'<p>Das war eine Übung. Morgen kommt das Ziel wieder.</p>':''))
+ const weiter=()=>{tagesbuchung();tagesaufgabe()}
+ if(!f.z.vergleich&&s){
+   btn(ok?'Richtig, aber unsicher':'Meine Antwort war falsch',()=>{
+     f.ergebnis=ok?'unsicher':'fehler'
+     weiter()
+   },'wide')
+ }
+ btn('Weiter',weiter)
+}
+function tagesbuchung(){
+ const f=tagesfrage
+ // Tageswechsel erst NACH der Buchung. Eine vor Mitternacht begonnene
+ // Vergleichsübung gehört samt Korrektur zum alten Budget, nie zum neuen Abruf.
+ tageszeit(false)
+ tagesstand=Faelligkeit.buche(tagesstand,f.z.id,f.ergebnis,f.ms/1000,limits)
+ const ziel=tagesstand.ziele.find(z=>z.id===f.z.id)
+ ziel.variante=(ziel.variante||0)+1
+ tagesfrage=null
+}
+
 nav()
 </script></body></html>

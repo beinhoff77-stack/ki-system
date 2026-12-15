@@ -5,6 +5,7 @@ Erzeugt von `tools/karte/bauen.mjs` (2026-11-27).
 - **Natural Earth** (Ländergrenzen 1:110 m und 1:50 m über das npm-Paket world-atlas; Landesteile und Hauptstädte 1:10 m): gemeinfrei (public domain), https://www.naturalearthdata.com/
 - **GeoNames** (Städte der Reise, Lage und Namen; kommen aus der Datenbank, `schule_reise_karte`): CC BY 4.0, https://www.geonames.org/
 - **COMNAP Antarctic Facilities** (Stationen der Expeditionen): Nutzung nur privat, nicht kommerziell, zu Bildungszwecken, mit Quellenangabe, https://www.comnap.aq/
+- **Stationen 22 bis 37** der Expeditionen (Breite und Länge, Betreiber): Angaben der Betreiber und Wikipedia (Koordinaten als Fakten, Matienzo nur auf Minuten genau); Einzelquellen im Plan `inhalte/plan/expeditionen-kl67-inhalte.md` (Zweig helfer-expeditionen-kl67-pakete).
 - **flag-icons** (Flaggen), **i18n-iso-countries** (Ländernamen deutsch), **countries-list** (Kontinente): MIT, Lizenztexte unten.
 
 ## flag-icons

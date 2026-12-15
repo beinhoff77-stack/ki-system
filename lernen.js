@@ -702,7 +702,7 @@ function lernMischNachladen(ctx) {
 // Abflugtafel (Ansicht 2), nach „Später“ ein Chip bis Lerntag-Ende (2b), Abschluss 150/200 ★ (Ansicht 3), Stempel-Sammlung „k von n Stationen“ (Ansicht 4).
 // Farbe Polar (nicht Gold = abgelegt, nicht Siegelrot = Ort-Stempel). Die Expedition sperrt nichts: der nächste Flug ist überall mit einem Tipp erreichbar.
 // <EX-STATIONEN> (erzeugt von tools/ex_stationen.py – nicht von Hand ändern)
-// Quelle Stationen: COMNAP Antarctic Facilities 2024 (frei für Bildung/nicht kommerziell)
+// Quelle Stationen: Stationen 1 bis 21: COMNAP Antarctic Facilities 2024 (frei für Bildung/nicht kommerziell); Stationen 22 bis 37: Wikipedia und Betreiberangaben (Einzelquellen im Plan der Expeditions-Pakete)
 const LERN_EX_STATIONEN = [
   {"schluessel":"5-aquarium","nr":1,"station":"Palmer-Station","kurz":"Palmer","betreiber":"USA","breite":-64.7742,"laenge":-64.0531,"titel":"Das Aquarium","klasse":5,"teile":4,"vor":[{"thema":53,"lernziel":"quader","etappe":"Quader und Würfel beschreiben","flug":"Volumen und Oberfläche"},{"thema":53,"lernziel":"sachaufgaben","etappe":"Oberflächen im Alltag","flug":"Volumen und Oberfläche"},{"thema":1,"lernziel":"aufstellen","etappe":"Textaufgaben als Gleichung","flug":"Einfache Gleichungen"},{"thema":26,"lernziel":"einheit","etappe":"Auf die Einheit schließen","flug":"Direkte Proportionalität und Dreisatz"}]},
   {"schluessel":"5-flug_toronto","nr":2,"station":"McMurdo-Station","kurz":"McMurdo","betreiber":"USA","breite":-77.85,"laenge":166.6667,"titel":"Flug nach Toronto","klasse":5,"teile":5,"vor":[{"thema":25,"lernziel":"zeit","etappe":"Mit Zeit rechnen","flug":"Größen und Einheiten"},{"thema":16,"lernziel":"sach","etappe":"Negative Zahlen im Alltag rechnen","flug":"Ganze Zahlen"},{"thema":60,"lernziel":"zaehlprinzip","etappe":"Das Zählprinzip","flug":"Zählen und Kombinatorik"},{"thema":26,"lernziel":"dreisatz","etappe":"Der Dreisatz","flug":"Direkte Proportionalität und Dreisatz"},{"thema":25,"lernziel":"masse","etappe":"Massen umrechnen","flug":"Größen und Einheiten"}]},
@@ -728,16 +728,42 @@ const LERN_EX_STATIONEN = [
   {"schluessel":"7-spielplatz","nr":22,"station":"Concordia-Station","kurz":"Concordia","betreiber":"Frankreich und Italien","breite":-75.0998,"laenge":123.3322,"titel":"Spielplatz-Umbau","klasse":7,"teile":5,"vor":[{"thema":29,"lernziel":"ausmultiplizieren","etappe":"Ausmultiplizieren","flug":"Terme umformen"},{"thema":29,"lernziel":"summe_mal_summe","etappe":"Summe mal Summe","flug":"Terme umformen"},{"thema":29,"lernziel":"ausklammern","etappe":"Gemeinsamen Faktor ausklammern","flug":"Terme umformen"},{"thema":99,"lernziel":"zusammengesetzt","etappe":"Zusammengesetzte Flächen","flug":"Flächen von Parallelogramm, Dreieck und Trapez"}]},
   {"schluessel":"7-preisentwicklung","nr":23,"station":"Kunlun-Station","kurz":"Kunlun","betreiber":"China","breite":-80.4171,"laenge":77.1161,"titel":"Preisentwicklung","klasse":7,"teile":5,"vor":[{"thema":94,"lernziel":"zurueck","etappe":"Zurück zum Grundwert","flug":"Vermehrter und verminderter Grundwert"},{"thema":94,"lernziel":"mehrfach","etappe":"Mehrere Änderungen nacheinander","flug":"Vermehrter und verminderter Grundwert"},{"thema":24,"lernziel":"rabatt_aufschlag","etappe":"Rabatt und Aufschlag","flug":"Prozent- und Zinsrechnung"},{"thema":71,"lernziel":"zinssatz","etappe":"Zinssatz finden","flug":"Zinsen"}]},
   {"schluessel":"7-pflasterplatz","nr":24,"station":"Dome-Fuji-Station","kurz":"Dome Fuji","betreiber":"Japan","breite":-77.3169,"laenge":39.7033,"titel":"Pflasterplatz","klasse":7,"teile":5,"vor":[{"thema":98,"lernziel":"innenwinkelsumme","etappe":"Winkelsumme im Dreieck begründen","flug":"Winkelsätze"},{"thema":98,"lernziel":"vieleck","etappe":"Winkelsumme im Vieleck","flug":"Winkelsätze"},{"thema":99,"lernziel":"zusammengesetzt","etappe":"Zusammengesetzte Flächen","flug":"Flächen von Parallelogramm, Dreieck und Trapez"},{"thema":24,"lernziel":"rabatt_aufschlag","etappe":"Rabatt und Aufschlag","flug":"Prozent- und Zinsrechnung"}]},
+  {"schluessel":"6-pizzaabend","nr":25,"station":"Orcadas-Station","kurz":"Orcadas","betreiber":"Argentinien","breite":-60.738,"laenge":-44.7379,"titel":"Pizzaabend","klasse":6,"teile":5,"vor":[{"thema":21,"lernziel":"bruchteil_von","etappe":"Bruchteil einer Größe berechnen","flug":"Brüche und Anteile"},{"thema":21,"lernziel":"vergleichen","etappe":"Brüche vergleichen","flug":"Brüche und Anteile"},{"thema":26,"lernziel":"dreisatz","etappe":"Der Dreisatz","flug":"Direkte Proportionalität und Dreisatz"},{"thema":17,"lernziel":"vielfache","etappe":"Vielfache","flug":"Teilbarkeit"}]},
+  {"schluessel":"6-preisschilder","nr":26,"station":"Mirny-Station","kurz":"Mirny","betreiber":"Russland","breite":-66.5531,"laenge":93.0097,"titel":"Preisschilder","klasse":6,"teile":5,"vor":[{"thema":25,"lernziel":"masse","etappe":"Massen umrechnen","flug":"Größen und Einheiten"},{"thema":22,"lernziel":"runden","etappe":"Dezimalzahlen runden","flug":"Dezimalzahlen"},{"thema":22,"lernziel":"dezimal_zu_bruch","etappe":"Dezimalzahl als Bruch schreiben","flug":"Dezimalzahlen"},{"thema":21,"lernziel":"vergleichen","etappe":"Brüche vergleichen","flug":"Brüche und Anteile"}]},
+  {"schluessel":"6-rezept","nr":27,"station":"Matienzo-Station","kurz":"Matienzo","betreiber":"Argentinien","breite":-64.9667,"laenge":-60.0667,"titel":"Rezept für die Klassenfeier","klasse":6,"teile":5,"vor":[{"thema":21,"lernziel":"gemischte_zahlen","etappe":"Gemischte Zahlen umwandeln","flug":"Brüche und Anteile"},{"thema":23,"lernziel":"brueche_mal","etappe":"Brüche multiplizieren","flug":"Rechnen mit rationalen Zahlen"},{"thema":23,"lernziel":"dezimal_mal","etappe":"Dezimalzahlen multiplizieren","flug":"Rechnen mit rationalen Zahlen"},{"thema":26,"lernziel":"dreisatz","etappe":"Der Dreisatz","flug":"Direkte Proportionalität und Dreisatz"}]},
+  {"schluessel":"6-teppichboden","nr":28,"station":"Taishan-Station","kurz":"Taishan","betreiber":"China","breite":-73.8639,"laenge":76.9742,"titel":"Teppichboden","klasse":6,"teile":5,"vor":[{"thema":99,"lernziel":"trapez","etappe":"Flächeninhalt des Trapezes","flug":"Flächen von Parallelogramm, Dreieck und Trapez"},{"thema":99,"lernziel":"zusammengesetzt","etappe":"Zusammengesetzte Flächen","flug":"Flächen von Parallelogramm, Dreieck und Trapez"},{"thema":50,"lernziel":"rechteck","etappe":"Rechteck und Quadrat berechnen","flug":"Umfang und Flächeninhalt"},{"thema":23,"lernziel":"dezimal_mal","etappe":"Dezimalzahlen multiplizieren","flug":"Rechnen mit rationalen Zahlen"}]},
+  {"schluessel":"6-regentonne","nr":29,"station":"Aboa-Station","kurz":"Aboa","betreiber":"Finnland","breite":-73.0423,"laenge":-13.4073,"titel":"Regentonne","klasse":6,"teile":5,"vor":[{"thema":100,"lernziel":"liter","etappe":"Liter und Milliliter","flug":"Volumen"},{"thema":100,"lernziel":"zusammengesetzt","etappe":"Zusammengesetzte Körper","flug":"Volumen"},{"thema":99,"lernziel":"oberflaeche","etappe":"Oberfläche einfacher Körper","flug":"Flächen von Parallelogramm, Dreieck und Trapez"},{"thema":25,"lernziel":"zeit","etappe":"Mit Zeit rechnen","flug":"Größen und Einheiten"}]},
+  {"schluessel":"6-groessenordnungen","nr":30,"station":"SANAE IV","kurz":"SANAE IV","betreiber":"Südafrika","breite":-71.6736,"laenge":-2.8286,"titel":"Größenordnungen","klasse":6,"teile":5,"vor":[{"thema":19,"lernziel":"gross_wissenschaftlich","etappe":"Große Zahlen kurz schreiben","flug":"Zehnerpotenzen und wissenschaftliche Schreibweise"},{"thema":19,"lernziel":"klein_wissenschaftlich","etappe":"Kleine Zahlen kurz schreiben","flug":"Zehnerpotenzen und wissenschaftliche Schreibweise"},{"thema":30,"lernziel":"negativer_exponent","etappe":"Negative Exponenten und Hoch 0","flug":"Potenzen und negative Exponenten"},{"thema":67,"lernziel":"zehner","etappe":"Zehnerpotenzen für große Zahlen","flug":"Potenzen als Schreibweise"}]},
+  {"schluessel":"6-sparbuch","nr":31,"station":"Molodjoschnaja-Station","kurz":"Molodjoschnaja","betreiber":"Russland","breite":-67.6659,"laenge":45.8411,"titel":"Sparbuch und Sonderangebot","klasse":6,"teile":5,"vor":[{"thema":24,"lernziel":"rabatt_aufschlag","etappe":"Rabatt und Aufschlag","flug":"Prozent- und Zinsrechnung"},{"thema":71,"lernziel":"jahreszinsen","etappe":"Jahreszinsen berechnen","flug":"Zinsen"},{"thema":71,"lernziel":"zinssatz","etappe":"Zinssatz finden","flug":"Zinsen"},{"thema":22,"lernziel":"runden","etappe":"Dezimalzahlen runden","flug":"Dezimalzahlen"}]},
+  {"schluessel":"6-klassenumfrage","nr":32,"station":"Tor-Station","kurz":"Tor","betreiber":"Norwegen","breite":-71.8895,"laenge":5.1596,"titel":"Klassenumfrage","klasse":6,"teile":5,"vor":[{"thema":57,"lernziel":"relative_haeufigkeit","etappe":"Relative Häufigkeit bestimmen","flug":"Daten erfassen und darstellen"},{"thema":57,"lernziel":"kreisdiagramm","etappe":"Kreisdiagramme berechnen","flug":"Daten erfassen und darstellen"},{"thema":58,"lernziel":"mittelwert","etappe":"Arithmetisches Mittel berechnen","flug":"Mittelwert und Häufigkeiten"},{"thema":24,"lernziel":"prozentsatz","etappe":"Prozentsatz berechnen","flug":"Prozent- und Zinsrechnung"}]},
+  {"schluessel":"7-seerosenteich","nr":33,"station":"Svea-Station","kurz":"Svea","betreiber":"Schweden","breite":-74.5833,"laenge":-11.2167,"titel":"Seerosenteich","klasse":7,"teile":5,"vor":[{"thema":28,"lernziel":"sachsituation","etappe":"Terme zu Sachsituationen","flug":"Terme aufstellen und deuten"},{"thema":28,"lernziel":"muster","etappe":"Figurenfolgen mit Termen beschreiben","flug":"Terme aufstellen und deuten"},{"thema":102,"lernziel":"anwenden","etappe":"Potenzgesetze geschickt nutzen","flug":"Potenzgesetze"},{"thema":29,"lernziel":"zusammenfassen","etappe":"Gleichartige Glieder zusammenfassen","flug":"Terme umformen"}]},
+  {"schluessel":"7-fliesenornament","nr":34,"station":"Logistikstützpunkt Fossil Bluff","kurz":"Fossil Bluff","betreiber":"Vereinigtes Königreich","breite":-71.3333,"laenge":-68.2833,"titel":"Fliesenornament","klasse":7,"teile":5,"vor":[{"thema":46,"lernziel":"achsenspiegelung","etappe":"An einer Achse spiegeln","flug":"Kongruenzabbildungen"},{"thema":46,"lernziel":"symmetrie","etappe":"Symmetrische Figuren","flug":"Kongruenzabbildungen"},{"thema":46,"lernziel":"verschiebung","etappe":"Figuren verschieben","flug":"Kongruenzabbildungen"},{"thema":42,"lernziel":"koordinaten","etappe":"Punkte im Koordinatensystem","flug":"Grundbegriffe und Figuren"}]},
+  {"schluessel":"7-taxi_leihrad","nr":35,"station":"Gabriel-de-Castilla-Station","kurz":"Gabriel de Castilla","betreiber":"Spanien","breite":-62.977,"laenge":-60.6753,"titel":"Taxi oder Leihrad","klasse":7,"teile":5,"vor":[{"thema":28,"lernziel":"uebersetzen","etappe":"Wortterme in Terme übersetzen","flug":"Terme aufstellen und deuten"},{"thema":29,"lernziel":"ausmultiplizieren","etappe":"Ausmultiplizieren","flug":"Terme umformen"},{"thema":2,"lernziel":"beide_seiten","etappe":"Die Variable auf beiden Seiten","flug":"Lineare Gleichungen"},{"thema":2,"lernziel":"sach","etappe":"Sachaufgaben mit Gleichungen","flug":"Lineare Gleichungen"}]},
+  {"schluessel":"7-sportfest","nr":36,"station":"Logistikstützpunkt Sky Blu","kurz":"Sky Blu","betreiber":"Vereinigtes Königreich","breite":-74.8563,"laenge":-71.5868,"titel":"Sportfest-Auswertung","klasse":7,"teile":5,"vor":[{"thema":95,"lernziel":"median","etappe":"Den Median bestimmen","flug":"Median, Quartile, Boxplot"},{"thema":95,"lernziel":"quartile","etappe":"Quartile bestimmen","flug":"Median, Quartile, Boxplot"},{"thema":58,"lernziel":"mittel_tabelle","etappe":"Mittelwert aus einer Häufigkeitstabelle","flug":"Mittelwert und Häufigkeiten"},{"thema":57,"lernziel":"relative_haeufigkeit","etappe":"Relative Häufigkeit bestimmen","flug":"Daten erfassen und darstellen"}]},
+  {"schluessel":"7-treffpunkt","nr":37,"station":"Belgrano-II-Station","kurz":"Belgrano II","betreiber":"Argentinien","breite":-77.8737,"laenge":-34.6276,"titel":"Treffpunkt im Park","klasse":7,"teile":5,"vor":[{"thema":46,"lernziel":"mittelsenkrechte","etappe":"Mittelsenkrechte und Lot","flug":"Kongruenzabbildungen"},{"thema":44,"lernziel":"planfigur","etappe":"Planfigur und Konstruktionsbeschreibung","flug":"Konstruktionen, Kongruenz und Beweise"},{"thema":45,"lernziel":"thales","etappe":"Satz des Thales anwenden","flug":"Kreis und Tangenten"},{"thema":45,"lernziel":"umkreis_inkreis","etappe":"Umkreis und Inkreis","flug":"Kreis und Tangenten"}]},
 ];
 // </EX-STATIONEN>
 const lernExStation = (x) => LERN_EX_STATIONEN.find((s) => s.schluessel === x?.schluessel) || null;
-// Stationen 1–21 kennt jeder Server. Die späteren (Klasse 7, Nr. 22 ff.) zeigt die Sammlung erst, wenn der Server die Expedition kennt: sie steht in der Liste des Kindes
-// oder der Server zählt schon alle Stationen (stationen_gesamt). So stimmt die App mit einer Datenbank OHNE und MIT den Klasse-7-Expeditionen.
+// Stationen 1–21 kennt jeder Server. Die späteren kommen in Stufen dazu (22–24 Klasse 7, 25–37 Klasse 6/7): eine Station der Stufe zeigt die Sammlung erst, wenn der Server
+// die Expedition kennt (sie steht in der Liste des Kindes oder wartet als „bald“) oder wenn er schon alle Stationen DIESER Stufe zählt (stationen_gesamt >= Stufenende).
+// So stimmt die App mit einer Datenbank OHNE und MIT jeder Stufe: meldet sie 24, sieht das Kind nichts von 25–37 und es bleibt „von 24“; meldet sie 37, erscheinen alle.
+// Neue Stufe anhängen = Zahl in LERN_EX_STUFEN ergänzen (Stationsnummer des letzten Platzes der Stufe), sonst nichts.
 const LERN_EX_ALTBESTAND = 21;
+const LERN_EX_STUFEN = [24, 37];
+const lernExStufenende = (nr) => LERN_EX_STUFEN.find((e) => nr <= e) ?? Infinity;
 const lernExStationenFuer = (d) => { const da = new Set((d?.expeditionen || []).map((x) => x.schluessel)); const g = Number(d?.exStand?.stationen_gesamt) || 0;
-  return LERN_EX_STATIONEN.filter((s) => s.nr <= LERN_EX_ALTBESTAND || da.has(s.schluessel) || lernExBaldListe(d).includes(s.schluessel) || g >= LERN_EX_STATIONEN.length); }; // Wartende (Staffelung) zählen als bekannt: Platz „bald“, ohne Titel
-const lernExGesamt = (d) => Number(d?.exStand?.stationen_gesamt) || lernExStationenFuer(d).length;
-const lernExGeschafftZahl = (d) => (d?.exStand ? Number(d.exStand.stationen_geschafft) || 0 : (d?.expeditionen || []).filter((x) => x.zustand === 'geschafft').length);
+  return LERN_EX_STATIONEN.filter((s) => s.nr <= LERN_EX_ALTBESTAND || da.has(s.schluessel) || lernExBaldListe(d).includes(s.schluessel) || g >= lernExStufenende(s.nr)); }; // Wartende (Staffelung) zählen als bekannt: Platz „bald“, ohne Titel
+// Die Plätze, die Sammlung, Karte und Reisepass tatsächlich darstellen: bekannte Stationen der erreichten Stufen, dazu unbekannte Expeditionen und Wartende ohne bekannte Station.
+// Gezählt („von n“) wird genau das – meldet die Datenbank einen Zwischenwert (z. B. 30), bleibt es bei den dargestellten 24 und nicht „von 30“.
+const lernExPlaetze = (d) => { const st = lernExStationenFuer(d).slice();
+  for (const x of d?.expeditionen || []) if (!lernExStation(x)) st.push({ schluessel: x.schluessel, nr: st.length + 1, station: x.titel, kurz: x.titel, titel: x.titel, klasse: Number(Object.values(x.klasse || {})[0]) || null, vor: [] });
+  for (const key of lernExBaldListe(d)) if (!st.some((s) => s.schluessel === key)) st.push({ schluessel: key, nr: st.length + 1, station: 'Bald', kurz: 'Bald', titel: 'Bald', klasse: Number(String(key).split('-')[0]) || null, vor: [] });   // Staffelung: Wartende ohne bekannte Station, ohne Titel
+  return st; };
+const lernExGesamt = (d) => lernExPlaetze(d).length;
+// Stabile Stationsnummer behalten: „von n“ nur, wenn die dargestellten Nummern genau 1..n sind (sonst z. B. „Station 37“ statt „37 von 25“).
+const lernExNrLueckenlos = (d) => { const nr = lernExPlaetze(d).map((s) => s.nr).sort((a, b) => a - b); return nr.every((v, i) => v === i + 1); };
+const lernExVon = (d, gross) => (lernExNrLueckenlos(d) ? `${gross ? ' VON ' : ' von '}${lernExGesamt(d)}` : '');
+const lernExGeschafftZahl = (d) => (d?.exStand ? Math.min(Number(d.exStand.stationen_geschafft) || 0, lernExGesamt(d)) : (d?.expeditionen || []).filter((x) => x.zustand === 'geschafft').length);
 const lernExTeile = (x) => Number(x?.teile_gesamt) || (x?.teile || []).length || Number(lernExStation(x)?.teile) || 0;
 const lernExBuchstabe = (i) => String.fromCharCode(97 + Math.max(0, i));
 const lernExTeilK = (x) => { const t = x?.teile || []; const i = t.findIndex((y) => !y.erledigt); return i < 0 ? t.length : i; }; // 0-basiert: Index des nächsten Teils
@@ -745,6 +771,21 @@ const lernExMinuten = (n) => `etwa ${Math.max(5, Math.round(n * 4 / 5) * 5)} Min
 const lernExNochFehlerfrei = (x) => (x?.teile || []).every((t) => !t.erledigt || t.richtig_erst);
 const lernExMitLohn = (x) => x && ('sterne_geschafft' in x || 'angeboten_am' in x); // EX-S: neue Felder; alter Server → ohne Belohnungs-Zeile
 const lernExOffen = (x) => x && (x.zustand === 'angeboten' || x.zustand === 'begonnen');
+// Nadeln der Antarktis-Stationen auf der Karte: Bildschirmpunkte [x, y] → Versatz [dx, dy] je Punkt, sodass alle Mittelpunkte mindestens `min` px auseinanderliegen (paarweise, wiederholt, bis nichts mehr berührt).
+// Reine Funktion (ohne DOM), damit der Test den Mindestabstand ohne Karte prüfen kann. Liegen zwei Punkte exakt aufeinander, entscheidet ein fester Winkel je Paar.
+const EX_NADEL_ABSTAND = 18;
+function lernNadelnAuffaechern(pts, min = EX_NADEL_ABSTAND) {
+  const v = pts.map((q) => [q[0], q[1]]);
+  for (let it = 0; it < 200; it++) { let weiter = false;
+    for (let i = 0; i < v.length; i++) for (let j = i + 1; j < v.length; j++) {
+      let dx = v[j][0] - v[i][0], dy = v[j][1] - v[i][1]; let dd = Math.hypot(dx, dy); if (dd >= min - 0.01) continue;
+      if (dd < 0.01) { const w = 0.9 + 2.4 * ((i * 7 + j) % 5); dx = Math.cos(w); dy = Math.sin(w); dd = 1; }
+      const m = (min - dd) / 2 + 0.02, ux = dx / dd, uy = dy / dd; v[i][0] -= ux * m; v[i][1] -= uy * m; v[j][0] += ux * m; v[j][1] += uy * m; weiter = true; }
+    if (!weiter) break; }
+  return v.map((q, i) => [q[0] - pts[i][0], q[1] - pts[i][1]]);
+}
+// „an der Orcadas-Station“, aber „am Logistikstützpunkt Fossil Bluff“ (Logistikstützpunkte des British Antarctic Survey tragen die Art im Namen)
+const lernExAn = (s) => (/^Logistikstützpunkt /.test(s?.station || '') ? 'am ' : 'an der ') + s.station;
 const lernExOrtZeile = (x) => { const s = lernExStation(x); return s ? `${s.station} · Antarktis` : 'Antarktis'; };
 // Die oberste Karte: Server (expeditionen_stand.oben_id), sonst die erste offene, nicht ausgeblendete (Liste ist schon sortiert: begonnen → angeboten)
 function lernExOben(d) {
@@ -773,9 +814,9 @@ function lernExFreiAnsicht({ d, x, bewegt = true, weitere = 0, jetzt, spaeter })
   const g = Number(x.sterne_geschafft ?? d.regeln?.sterne_expedition_geschafft ?? 150), f = Number(x.sterne_fehlerfrei ?? d.regeln?.sterne_expedition_fehlerfrei ?? 200);
   return el('div', { class: 'lr-ab-app lr-ex-app lr-ex-frei' + (bewegt ? ' lr-ab-anim' : '') },
     el('div', { class: 'lr-ab-szene lr-ex-szene' }, ...lernExSzene(),
-      el('div', { class: 'lr-ab-oben' }, `ANTARKTIS · STATION ${s?.nr ?? '?'} VON ${lernExGesamt(d)}`),
+      el('div', { class: 'lr-ab-oben' }, `ANTARKTIS · STATION ${s?.nr ?? '?'}${lernExVon(d, true)}`),
       el('h2', { class: 'lr-ab-titel lr-ex-titel' }, 'Expedition freigeschaltet'),
-      el('p', { class: 'lr-ab-unter lr-ex-satz' }, el('b', {}, x.titel), s ? ` an der ${s.station}.` : '.', n ? ` ${n} Teile, a bis ${lernExBuchstabe(n - 1)} – alles, was du dafür brauchst, hast du gelandet.` : ''),
+      el('p', { class: 'lr-ab-unter lr-ex-satz' }, el('b', {}, x.titel), s ? ` ${lernExAn(s)}.` : '.', n ? ` ${n} Teile, a bis ${lernExBuchstabe(n - 1)} – alles, was du dafür brauchst, hast du gelandet.` : ''),
       // EX S1: unter 700 px Höhe höchstens 2 Chips + „+n weitere“ (sonst liegen sie unter Boden und Blatt)
       vor.length ? el('div', { class: 'lr-ex-chips' }, ...(innerHeight < 700 && vor.length > 2 ? [...vor.slice(0, 2).map((v) => el('span', { class: 'lr-ex-chip' }, '✓ ', v.etappe)), el('span', { class: 'lr-ex-chip' }, `+${vor.length - 2} weitere`)]
         : vor.map((v) => el('span', { class: 'lr-ex-chip' }, '✓ ', v.etappe)))) : null),
@@ -863,7 +904,7 @@ function lernExKarte(d) {
     el('div', { class: 'lr-ex-karte-kopf' }, el('span', { class: 'lr-ex-ueber' }, el('span', { 'aria-hidden': 'true' }, '⛯ '), begonnen ? `EXPEDITION · TEIL ${lernExBuchstabe(k).toUpperCase()} VON ${n}` : 'EXPEDITION FREIGESCHALTET'), neu ? el('span', { class: 'lr-ex-neu' }, 'NEU') : null,
       x.angeboten_am !== undefined ? el('button', { type: 'button', class: 'lr-ex-zu', 'aria-label': 'Später', title: 'Später', onclick: async (ev) => { ev.currentTarget.disabled = true; await lernExSpaeter(kindId, x); render(); } }, '✕') : null),
     el('h2', { class: 'lr-ex-karte-titel' }, x.titel),
-    el('p', { class: 'lr-ex-karte-ort' }, [s?.station, 'Antarktis', s ? `Station ${s.nr} von ${lernExGesamt(d)}` : null].filter(Boolean).join(' · ')),
+    el('p', { class: 'lr-ex-karte-ort' }, [s?.station, 'Antarktis', s ? `Station ${s.nr}${lernExVon(d)}` : null].filter(Boolean).join(' · ')),
     el('div', { class: 'lr-ex-karte-mitte' },
       el('div', { class: 'lr-ex-teile', role: 'img', 'aria-label': `${(x.teile || []).filter((t) => t.erledigt).length} von ${n} Teilen gelöst` },
         ...Array.from({ length: n }, (_, i) => el('i', { class: (x.teile?.[i]?.erledigt ? 'ok' : i === k ? 'jetzt' : '') }, lernExBuchstabe(i)))),
@@ -886,7 +927,7 @@ function lernExGeschafftAnsicht({ d, x, sterne, fehlerfrei }) {
   return el('div', { class: 'lr-ab-app lr-ex-app lr-ex-geschafft lr-ab-anim' + (fehlerfrei ? ' lr-ex-ff' : '') },
     el('a', { class: 'lr-ab-skip', href: `#/reise/${kindId}` }, 'Überspringen ›'),
     el('div', { class: 'lr-ab-szene lr-ex-szene lr-jw-mit' }, ...lernExSzene(fehlerfrei),
-      el('div', { class: 'lr-ab-oben' }, `ANTARKTIS · STATION ${s?.nr ?? '?'} VON ${gesamt}`),
+      el('div', { class: 'lr-ab-oben' }, `ANTARKTIS · STATION ${s?.nr ?? '?'}${lernExVon(d, true)}`),
       el('h2', { class: 'lr-ab-titel lr-ex-titel' }, fehlerfrei ? 'Fehlerfrei durchgekommen' : 'Expedition geschafft'),
       el('p', { class: 'lr-ab-unter lr-ex-satz' }, el('b', {}, x.titel), fehlerfrei ? ` – alle ${n} Teile im ersten Versuch, ohne Tipp.` : ` – alle ${n} Teile gelöst.`),
       el('div', { class: 'lr-ex-knall' }, lernExStempel(s, { gross: true, ff: fehlerfrei, datum: lernStempelDatum(new Date()) })),
@@ -976,7 +1017,7 @@ async function viewExpedition(arg) {
   const nf = d.naechste; // sperrt nichts: der nächste Flug ist mit einem Tipp erreichbar
   lernErsetze(main, lernRahmen(kind, 'reise',
     el('header', { class: 'lr-kopf lr-ex-kopf' }, el('p', { class: 'lr-ueber' }, schonGeschafft ? '⛯ EXPEDITION GESCHAFFT' : x.zustand === 'begonnen' ? '⛯ EXPEDITION' : '⛯ EXPEDITION FREIGESCHALTET'), el('h1', {}, x.titel),
-      s ? el('p', { class: 'lr-leise' }, `${s.station} · Antarktis · Station ${s.nr} von ${lernExGesamt(d)}`) : null),
+      s ? el('p', { class: 'lr-leise' }, `${s.station} · Antarktis · Station ${s.nr}${lernExVon(d)}`) : null),
     el('section', { class: 'lr-karte-box lr-exp-einleitung' }, el('p', {}, ...lernMarkiert(x.einleitung || '')), x.grafik ? lernBild(x.grafik) : null,
       schonGeschafft ? null : el('p', { class: 'lr-leise' }, 'Du kannst jederzeit aufhören – erledigte Teile bleiben gespeichert.')),
     flaeche,
@@ -1216,16 +1257,14 @@ async function viewStationen(arg) {
   const gesamt = lernExGesamt(d); const k = lernExGeschafftZahl(d);
   const zuX = new Map((d.expeditionen || []).map((x) => [x.schluessel, x]));
   const frei = (d.expeditionen || []).filter(lernExOffen).length;
-  const stationen = lernExStationenFuer(d).slice();
-  for (const x of d.expeditionen || []) if (!lernExStation(x)) stationen.push({ schluessel: x.schluessel, nr: stationen.length + 1, station: x.titel, kurz: x.titel, titel: x.titel, klasse: Number(Object.values(x.klasse || {})[0]) || null, vor: [] });
-  for (const key of lernExBaldListe(d)) if (!stationen.some((s) => s.schluessel === key)) stationen.push({ schluessel: key, nr: stationen.length + 1, station: 'Bald', kurz: 'Bald', titel: 'Bald', klasse: Number(String(key).split('-')[0]) || null, vor: [] });   // Staffelung: Wartende ohne bekannte Station, ohne Titel
+  const stationen = lernExPlaetze(d);
   const blatt = el('dialog', { class: 'lr-blatt lr-ex-blatt-info', 'aria-label': 'Station' });
   blatt.addEventListener('click', (ev) => { if (ev.target === blatt) blatt.close(); });
   const zeigeBlatt = (...inhalt) => { lernErsetze(blatt, el('div', { class: 'lr-ex-info' }, ...inhalt, el('button', { type: 'button', class: 'lr-blatt-zu', onclick: () => blatt.close() }, 'Schließen'))); blatt.showModal(); };
   const tippen = (s, x) => {
     if (lernExOffen(x)) { lernExFreiZeigen(d, x, { bewegt: false, spaeterRufen: !x.ausgeblendet, weiter: () => render() }); return; }
     if (x?.zustand === 'geschafft') {
-      zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr} VON ${gesamt} · GESCHAFFT`), el('h2', {}, `${s.station}: ${x.titel}`),
+      zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr}${lernExVon(d, true)} · GESCHAFFT`), el('h2', {}, `${s.station}: ${x.titel}`),
         el('div', { class: 'lr-ex-info-stempel' }, lernExStempel(s, { gross: true, ff: x.fehlerfrei === true })),
         el('p', {}, 'Geschafft', x.fehlerfrei ? ' · fehlerfrei' : '', x.sterne ? ` · ★ ${lernZahl(x.sterne)}` : ''),
         el('a', { class: 'lr-textlink', href: `#/expedition/${kind.id}-${x.id}` }, 'Expedition ansehen'));
@@ -1234,7 +1273,7 @@ async function viewStationen(arg) {
     const bald = lernExBaldListe(d).indexOf(s.schluessel);
     if (bald >= 0) {
       const n = Math.floor(Number(d.exStand.bald_lerntage)); const ab = Number(d.exStand.abstand_lerntage) || 0;
-      zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr} VON ${gesamt} · BALD`), el('h2', {}, 'Kommt bald'),
+      zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr}${lernExVon(d, true)} · BALD`), el('h2', {}, 'Kommt bald'),
         el('p', {}, bald === 0 ? (n >= 2 ? `Diese Expedition ist in etwa ${n} Lerntagen frei.` : 'Diese Expedition ist beim nächsten Lerntag frei.')
           : `Danach, etwa ${ab ? `alle ${ab} Lerntage` : 'bald'}, kommt die nächste.`),
         el('p', { class: 'lr-leise' }, 'Du hast alle Etappen dafür geschafft. Es kommt immer nur eine Expedition auf einmal.'));
@@ -1244,7 +1283,7 @@ async function viewStationen(arg) {
     const f = abKlasse ? null : lernExFehlt(s, karte);
     const fehlen = f ? f.filter((v) => !v.ok) : null;
     const g = Number(d.regeln?.sterne_expedition_geschafft ?? 150), ff = Number(d.regeln?.sterne_expedition_fehlerfrei ?? 200);
-    zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr} VON ${gesamt} · GESPERRT`), el('h2', {}, `${s.station}: ${s.titel}`),
+    zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr}${lernExVon(d, true)} · GESPERRT`), el('h2', {}, `${s.station}: ${s.titel}`),
       abKlasse ? el('p', {}, `Ab Klasse ${s.klasse}`)
         : el('div', {}, fehlen ? el('p', {}, fehlen.length ? `Noch ${fehlen.length} ${fehlen.length === 1 ? 'Etappe' : 'Etappen'}, dann ist sie frei:` : 'Gleich frei – alle Etappen sind gelandet.')
           : el('p', {}, 'Sie ist frei, sobald diese Etappen gelandet sind:'),
@@ -1256,7 +1295,7 @@ async function viewStationen(arg) {
   const unbekannt = !!d.kontoFehler; // App-10 (Urteil 1280/2): Konto nicht geladen → Fortschritt unbekannt, nicht „0“ und nicht „gesperrt“
   const platz = (s) => {
     if (unbekannt) return el('button', { type: 'button', class: 'lr-ex-platz lr-ex-unbekannt', 'aria-label': `Station ${s.nr}, ${s.kurz}: Stand gerade nicht geladen`,
-      onclick: () => zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr} VON ${gesamt}`), el('h2', {}, `${s.station}: ${s.titel}`), el('p', {}, 'Der Stand konnte gerade nicht geladen werden.')) },
+      onclick: () => zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr}${lernExVon(d, true)}`), el('h2', {}, `${s.station}: ${s.titel}`), el('p', {}, 'Der Stand konnte gerade nicht geladen werden.')) },
       el('span', { class: 'lr-ex-luecke' }, el('b', {}, String(s.nr)), el('small', { 'aria-hidden': 'true' }, '?')), el('span', { class: 'lr-ex-name' }, s.kurz));
     const x = zuX.get(s.schluessel); const z = x?.zustand || 'gesperrt';
     const kz = x ? lernExTeilK(x) : 0; const n = lernExTeile(x);
@@ -1277,7 +1316,7 @@ async function viewStationen(arg) {
     unbekannt ? lernKontoFehler(d) : null,
     ...klassen.map((kl) => { const ss = stationen.filter((s) => s.klasse === kl);
       return el('section', { class: 'lr-ex-gruppe' }, el('h2', { class: 'lr-ex-gruppe-kopf' }, kl ? `KLASSE ${kl} · ${ss.length} STATIONEN` : `${ss.length} STATIONEN`), el('div', { class: 'lr-ex-raster' }, ...ss.map(platz))); }),
-    karte?.quellen?.length ? el('p', { class: 'lr-leise lr-ex-quelle' }, 'Stationen: COMNAP Antarctic Facilities (für Bildung, nicht kommerziell).') : null,
+    karte?.quellen?.length ? el('p', { class: 'lr-leise lr-ex-quelle' }, 'Stationen: Angaben der Betreiber, COMNAP und Wikipedia (Orte gerundet).') : null,
     el('a', { class: 'lr-textlink', href: `#/reisepass/${kind.id}` }, 'Zurück zum Reisepass'), blatt));
 }
 // Betrieb 18.11.: Wird eine Bordkarte gesperrt, während das Kind sie offen hat (neue Fassung eingespielt), antwortet der Server (alte Fassung) mit „nicht freigegeben“.
@@ -2913,7 +2952,8 @@ function lernDockErstNachTafel(wurzel) {
 // ---------- KJ (0.93.0): drei Karten der Kinderseite – Vorgabe inhalte/pruefung/kind/karten/umsetzung.md ----------
 // Reihenfolge: Nachbessern (immer zuerst) · Expedition (bei Nachbessern nur als Chip) · Gerade dran · Zusatz · eingeplant · Mein Schuljahr.
 const lernEinheitVon = (d, id) => (d.mit || []).find((x) => Number(x.id) === Number(id)) || (d.u?.einheiten || []).find((x) => Number(x.id) === Number(id)) || {};
-const lernNbZiel = (kindId, n) => `#/lerneinheit/${kindId}-${n.einheit_id}-ueben${Number(n.etappe_nr) ? '-' + Number(n.etappe_nr) : ''}`;
+// Nutzerwunsch 15.12.: Eine wieder offene Etappe beginnt bei der Erklärkarte (Folge 0); wer schon mitten im Nachbessern ist (Folge ≥ 1), landet direkt bei den Aufgaben.
+const lernNbZiel = (kindId, n) => `#/lerneinheit/${kindId}-${n.einheit_id}-${Number(n.folge) >= 1 || !Number(n.etappe_nr) ? 'ueben' : 'erklaeren'}${Number(n.etappe_nr) ? '-' + Number(n.etappe_nr) : ''}`;
 const lernNbKreise = (folge, noetig) => el('span', { class: 'lr-nb-kreise', role: 'img', 'aria-label': `${folge} von ${noetig} richtig in Folge` },
   ...Array.from({ length: noetig }, (_, i) => el('i', { class: i < folge ? 'an' : '' }, i < folge ? '✓' : '')));
 function lernNbKarte(d, { kompakt = false } = {}) {
@@ -3320,7 +3360,7 @@ function lernReisekarte(d, karte, start) {
       q('g', { class: 'rk-uni-b2' }, q('circle', { cx: -18.4, cy: -18.4, r: 2.8, class: 'rk-uni-p2' }))),
     el('span', { class: 'rk-uni-wort' }, 'Regel-Universum')); }
   const zuMir = () => { const f = nbFlug || dranFlug; if (!f) return; z.kont = f.kontinent_id; geheLand(lernRkSchl(f)); }; // NB: „Zu mir“ springt zur offenen Stadt
-  const quelle = el('p', { class: 'rk-quelle' }, 'Karte: Natural Earth · Orte: GeoNames (CC BY 4.0)' + (z.ebene === 'welt' ? ' · Stationen: COMNAP' : ''));
+  const quelle = el('p', { class: 'rk-quelle' }, 'Karte: Natural Earth · Orte: GeoNames (CC BY 4.0)' + (z.ebene === 'welt' ? ' · Stationen: Betreiber, COMNAP, Wikipedia' : ''));
   const kartenTeil = el('div', { class: 'rk-karte' }, rahmen, universum, zoomKnoepfe, legende, quelle);
   // S1/S2: eine Kopfzeile im App-Kopf (wie LW-3b): ‹ · Meine Reise · Pfad · ★ · ≡ – die Karte füllt den Rest des Fensters
   const menue = () => { const dlg = wurzel.closest('.lr-mit-menue')?.querySelector('dialog.lr-blatt'); if (dlg && !dlg.open) dlg.showModal(); };
@@ -3518,12 +3558,18 @@ function lernReisekarte(d, karte, start) {
         t.classList.add('rk-klick'); t.addEventListener('click', () => { if (!gezogen) route('stationen', String(kind.id)); }); ebenen.oben.append(t); }
       // Stationen 22 und höher (Neubestand) erscheinen auf der Karte erst, wenn ihre Expedition für das Kind sichtbar ist (Server zählt sie) – so passen Nadeln, Zähler und Sammlung zusammen
       const verborgen = new Set(LERN_EX_STATIONEN.filter((x) => !lernExStationenFuer(d).includes(x)).map((x) => x.station));
-      for (const st of (karte.antarktis?.stationen || []).filter((q) => !verborgen.has(q.name))) { const x = (st.expeditionen || []).map((sc) => (d.expeditionen || []).find((e) => e.schluessel === sc)).find(Boolean);
-        const zs = d.kontoFehler ? 'unbekannt' : x?.zustand === 'geschafft' ? 'gesch' : lernExOffen(x) ? 'frei' : 'zu'; const p = lernKarteProj(D.proj, st.laenge, st.breite); // App-10: unbekannt statt gesperrt
-        const pin = gr(p, zs === 'frei' ? s('circle', { r: 9, class: 'rk-puls rk-puls-gruen' }) : null, s('circle', { r: 5.5, class: 'rk-station rk-station-' + zs }));
+      // Nadeln liegen oft dicht (McMurdo/Scott Base, Aboa/Svea, Arctowski/Gabriel de Castilla): Im Bildschirmmaß wird auseinandergeschoben, bis der Mittelpunktabstand mindestens EX_NADEL_ABSTAND px beträgt;
+      // der echte Ort bleibt als kleiner Punkt stehen, eine dünne Linie führt zur verschobenen Nadel. Die Geografie (Breite/Länge, Projektion) bleibt unverändert.
+      const nadeln = (karte.antarktis?.stationen || []).filter((q) => !verborgen.has(q.name)).map((st) => ({ st, p: lernKarteProj(D.proj, st.laenge, st.breite) }));
+      const vers = lernNadelnAuffaechern(nadeln.map((n) => bild(n.p)), EX_NADEL_ABSTAND);
+      nadeln.forEach(({ st, p }, i) => { const x = (st.expeditionen || []).map((sc) => (d.expeditionen || []).find((e) => e.schluessel === sc)).find(Boolean); const [ox, oy] = vers[i];
+        const zs = d.kontoFehler ? 'unbekannt' : x?.zustand === 'geschafft' ? 'gesch' : lernExOffen(x) ? 'frei' : 'zu'; // App-10: unbekannt statt gesperrt
+        const weg = Math.hypot(ox, oy) > 0.5;
+        const nadel = s('g', { transform: `translate(${ox.toFixed(1)},${oy.toFixed(1)})` }, zs === 'frei' ? s('circle', { r: 9, class: 'rk-puls rk-puls-gruen' }) : null, s('circle', { r: 5.5, class: 'rk-station rk-station-' + zs }), s('circle', { r: EX_NADEL_ABSTAND / 2, class: 'rk-treffer' }));
+        const pin = gr(p, weg ? s('line', { x1: 0, y1: 0, x2: ox.toFixed(1), y2: oy.toFixed(1), class: 'rk-station-faden' }) : null, weg ? s('circle', { r: 1.8, class: 'rk-station-ort' }) : null, nadel);
         const wartet = zs === 'zu' && (st.expeditionen || []).some((sc) => lernExBaldListe(d).includes(sc));
         pin.append(s('title', {}, wartet ? 'Kommt bald' : `${st.name}${zs === 'gesch' ? ' – geschafft' : zs === 'frei' ? ' – freigeschaltet' : zs === 'unbekannt' ? ' – Stand gerade nicht geladen' : ' – gesperrt'}`)); pin.classList.add('rk-klick');
-        pin.addEventListener('click', () => { if (!gezogen) route('stationen', String(kind.id)); }); ebenen.oben.append(pin); }
+        pin.addEventListener('click', () => { if (!gezogen) route('stationen', String(kind.id)); }); ebenen.oben.append(pin); });
       // hier bist du
       if (dranStadt) ebenen.oben.append(gr(lernKarteProj(D.proj, dranStadt.laenge, dranStadt.breite), s('circle', { r: 10, class: 'rk-puls' }), s('circle', { r: 5, class: 'rk-hier' })));
       uniPlatz(); festZeichnen(W, H); return;
@@ -3829,7 +3875,7 @@ function lernReisekarte(d, karte, start) {
     if (war) { zeichneLaender(); weich(); zeichnePfad(); zeichneSeite(); } else await neu(); }
   async function neu() {
     blatt.hidden = true; await lade(); if (!document.body.contains(wurzel)) return;
-    quelle.textContent = 'Karte: Natural Earth · Orte: GeoNames (CC BY 4.0)' + (z.ebene === 'welt' ? ' · Stationen: COMNAP (Bildung, nicht kommerziell)' : '');
+    quelle.textContent = 'Karte: Natural Earth · Orte: GeoNames (CC BY 4.0)' + (z.ebene === 'welt' ? ' · Stationen: Betreiber, COMNAP, Wikipedia' : '');
     zeichneLaender(); passend(); zeichneOben(); zeichnePfad(); zeichneSeite(); lernErsetze(schwebe, ...(handy() ? geradeDran() : []));
   }
   function weich() {
@@ -5386,11 +5432,17 @@ function lernTbEtappen(offene, etappen) {
   const liste = (offene || []).map((o) => { const i = etappen.findIndex((e) => e.lernziel === o.lernziel); return { ...o, nr: i >= 0 ? i + 1 : 0, titel: (i >= 0 && etappen[i].titel) || o.titel || lernZielName(o.lernziel), etappe: i >= 0 ? etappen[i] : null }; });
   return liste.sort((a, b) => (a.nr || 1e9) - (b.nr || 1e9));
 }
+// Ziel des Links einer offenen Etappe: wieder geöffnete („nachbessern“) laufen über lernNbZiel (Folge 0 = erst die Erklärkarte; ohne Konto-Eintrag ist die Erklärung der Standard); nie gelandete wie bisher
+function lernTestOffenZiel(ctx, o) {
+  if (!o.wieder_offen) return `${ctx.basis}-${o.nr}`;
+  const nb = (ctx.konto?.nachbessern || []).find((x) => Number(x.einheit_id) === Number(ctx.einheit) && x.lernziel === o.lernziel);
+  return lernNbZiel(ctx.kind, { ...(nb || {}), einheit_id: ctx.einheit, etappe_nr: o.nr, folge: nb ? nb.folge : 0 });
+}
 // „Erst ‹Titel› landen, dann geht der Flugtest auf.“ – Titel antippbar zur Etappe (bei wieder geöffneten: nachbessern)
 function lernTestOffenBox(ctx, offene, etappen, { nachtrag = false, karte = false, hier = null } = {}) { // hier = Lernziel der Etappe, auf der das Kind gerade steht: dort kein Link auf sich selbst
   const liste = lernTbEtappen(offene, etappen); if (!liste.length) return null;
   const erste = liste[0]; const verb = erste.wieder_offen ? 'nachbessern' : 'landen';
-  const link = (o) => (o.nr && o.lernziel !== hier ? el('a', { class: 'lr-test-offen-link', href: `${ctx.basis}-${o.nr}` }, o.titel) : el('b', {}, o.titel));
+  const link = (o) => (o.nr && o.lernziel !== hier ? el('a', { class: 'lr-test-offen-link', href: lernTestOffenZiel(ctx, o) }, o.titel) : el('b', {}, o.titel));
   const satz = nachtrag ? 'dann kommt der Test zu den neuen Etappen.' : 'dann geht der Flugtest auf.';
   return el(karte ? 'div' : 'section', { class: (karte ? 'card ' : 'lr-karte-box ') + 'lr-test-offen', 'data-grund': 'etappen_offen' },
     el('p', { class: 'lr-test-offen-satz' }, lernIcon('M6 11h12v10H6z|M9 11V8a3 3 0 0 1 6 0v3', 20), el('span', {}, liste.length === 1 && hier && erste.lernziel === hier ? `Diese Etappe noch ${verb}, ${satz}` : `Erst ${liste.length === 1 ? `Etappe „${erste.titel}“` : `noch ${liste.length} Etappen`} ${verb}, ${satz}`)),

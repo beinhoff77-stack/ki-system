@@ -247,8 +247,8 @@ def main():
         abbruch('Freigabe: Bezug-Einheit nur geprüft statt freigegeben', FG + '_einspielen.sql', 'keine freigegebene Einheit',
                 "update schule.einheit set status = 'geprueft' where thema_id = (select id from schule.thema where schluessel = 'geometrie.kreis');",
                 "update schule.einheit set status = 'freigegeben' where thema_id = (select id from schule.thema where schluessel = 'geometrie.kreis');")
-        abbruch('Freigabe: Station einer Expedition weicht ab (Breite geändert)', FG + '_einspielen.sql', 'Station Sky-Blu-Station fehlt oder weicht ab',
-                "update schule.reise_station set breite = breite + 0.00001 where name = 'Sky-Blu-Station';", "update schule.reise_station set breite = breite - 0.00001 where name = 'Sky-Blu-Station';")
+        abbruch('Freigabe: Station einer Expedition weicht ab (Breite geändert)', FG + '_einspielen.sql', 'Station Logistikstützpunkt Sky Blu fehlt oder weicht ab',
+                "update schule.reise_station set breite = breite + 0.00001 where name = 'Logistikstützpunkt Sky Blu';", "update schule.reise_station set breite = breite - 0.00001 where name = 'Logistikstützpunkt Sky Blu';")
         abbruch('Freigabe: Bestand der übrigen Expeditionen verändert', FG + '_einspielen.sql', 'übrige Expeditionen',
                 "update schule.expedition set titel = 'x' where schluessel = '7-spielplatz';", f"update schule.expedition set titel = '{P.lade('7-spielplatz')['titel']}' where schluessel = '7-spielplatz';")
         abbruch('Freigabe: Teil einer der 13 verändert (Teile-Hash)', FG + '_einspielen.sql', 'Teile weichen ab',
@@ -272,7 +272,7 @@ def main():
                                  ('Änderung einer übrigen Station', "update schule.reise_station set laenge = laenge + 1 where name = 'Palmer-Station';", 'Fingerabdruck verändert: reise_station')):
             for d_, mk in ((ST + '_einspielen.sql', marke), (ST + '_ruecknahme.sql', marke), (FG + '_einspielen.sql', marke), (FG + '_ruecknahme.sql', marke)):
                 # Ausgangslage je Paket: Stationen-Einspielen ohne Stationen; sonst Stationen da, Köpfe entwurf (Freigabe-Rücknahme: freigegeben)
-                if 'Sky-Blu-Station' in pg.sql("select name from schule.reise_station where name = 'Sky-Blu-Station';"):
+                if 'Logistikstützpunkt Sky Blu' in pg.sql("select name from schule.reise_station where name = 'Logistikstützpunkt Sky Blu';"):
                     if d_ == ST + '_einspielen.sql':
                         pg.sql(f"update schule.expedition set status = 'entwurf' where schluessel = any({nm_alle});"); datei(ST + '_ruecknahme.sql')
                 elif d_ != ST + '_einspielen.sql':

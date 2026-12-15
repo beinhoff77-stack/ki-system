@@ -46,20 +46,21 @@ BINDUNG_SF_PFAD = WURZEL / 'tools' / 'expedition_kl67_bindung_stationen.json'
 AUFBAU_PFAD = WURZEL / 'inhalte' / 'reise' / 'aufbau-vorschlag.json'
 FUNKTIONEN_SF = ['schule.expedition_sichtbar(bigint, schule.expedition)', 'schule.expedition_voraussetzungen_ok(bigint, schule.expedition)', 'schule.expedition_zustand(bigint, schule.expedition)']
 # Die 13 Stationen (Reihenfolge = Stationsnummer 25 bis 37 in der App). Quellen und Prüfung: inhalte/plan/expeditionen-kl67-inhalte.md, Abschnitt "Stationen geprüft".
+# Matienzo: nur auf Minuten belegt (64°58′ S, 60°04′ W), Dezimalgrad daraus gerechnet und gerundet. Fossil Bluff und Sky Blu sind Logistikstützpunkte des BAS, keine Forschungsstationen (Name sagt es).
 # Breite und Länge in Dezimalgrad (Süd und West negativ); beim Erzeugen auf fünf Stellen gerundet (kaufmännisch), wie die Spalten numeric(9,5).
 STATIONEN = [
     dict(key='6-pizzaabend', name='Orcadas-Station', betreiber='Argentinien', breite=-60.737963, laenge=-44.737891),
     dict(key='6-preisschilder', name='Mirny-Station', betreiber='Russland', breite=-66.553122, laenge=93.009724),
-    dict(key='6-rezept', name='Matienzo-Station', betreiber='Argentinien', breite=-64.975659, laenge=-60.071501),
+    dict(key='6-rezept', name='Matienzo-Station', betreiber='Argentinien', breite=-64.96667, laenge=-60.06667),
     dict(key='6-teppichboden', name='Taishan-Station', betreiber='China', breite=-73.863889, laenge=76.974167),
     dict(key='6-regentonne', name='Aboa-Station', betreiber='Finnland', breite=-73.042283, laenge=-13.407350),
     dict(key='6-groessenordnungen', name='SANAE IV', betreiber='Südafrika', breite=-71.673611, laenge=-2.828611),
-    dict(key='6-sparbuch', name='Molodjoschnaja-Station (Molodyozhnaya)', betreiber='Russland', breite=-67.665900, laenge=45.841143),
+    dict(key='6-sparbuch', name='Molodjoschnaja-Station', betreiber='Russland', breite=-67.665900, laenge=45.841143),
     dict(key='6-klassenumfrage', name='Tor-Station', betreiber='Norwegen', breite=-71.889477, laenge=5.159545),
     dict(key='7-seerosenteich', name='Svea-Station', betreiber='Schweden', breite=-74.583333, laenge=-11.216667),
-    dict(key='7-fliesenornament', name='Fossil-Bluff-Station', betreiber='Vereinigtes Königreich', breite=-71.333333, laenge=-68.283333),
+    dict(key='7-fliesenornament', name='Logistikstützpunkt Fossil Bluff', betreiber='Vereinigtes Königreich', breite=-71.333333, laenge=-68.283333),
     dict(key='7-taxi_leihrad', name='Gabriel-de-Castilla-Station', betreiber='Spanien', breite=-62.976951, laenge=-60.675305),
-    dict(key='7-sportfest', name='Sky-Blu-Station', betreiber='Vereinigtes Königreich', breite=-74.856344, laenge=-71.586822),
+    dict(key='7-sportfest', name='Logistikstützpunkt Sky Blu', betreiber='Vereinigtes Königreich', breite=-74.856344, laenge=-71.586822),
     dict(key='7-treffpunkt', name='Belgrano-II-Station', betreiber='Argentinien', breite=-77.873696, laenge=-34.627588),
 ]
 STATIONEN_VORSCHLAG = [x['name'] for x in STATIONEN]   # Abfrage F: sind die Namen in der Datenbank schon vergeben?

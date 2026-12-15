@@ -472,7 +472,7 @@ def main():
         # expedition_stand
         sd = json.loads(pg.q("select schule.expedition_stand(2)::text"))
         assert sd['stationen_gesamt'] == 24, sd
-        ok(f'expedition_stand: stationen_gesamt = {sd["stationen_gesamt"]} (21 + 3; die App-Liste LERN_EX_STATIONEN hat 24, ältere App-Stände nur 21), geschafft {sd["stationen_geschafft"]}')
+        ok(f'expedition_stand: stationen_gesamt = {sd["stationen_gesamt"]} (21 + 3; die App-Liste LERN_EX_STATIONEN hat hier 24, ältere App-Stände nur 21), geschafft {sd["stationen_geschafft"]}')
         # Rücknahme der Freigabe
         pg.datei('expedition_k7_freigabe_ruecknahme_probe.sql', erwartet_fehler='PROBELAUF bestanden')
         assert zustand(pg) == st1

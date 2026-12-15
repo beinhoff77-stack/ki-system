@@ -35,3 +35,9 @@ Punkt 7 bestätigt. Erfahrungen laufend nutzen, nach fünf größeren Paketen au
 ## Schwerpunkt 14.12.2026
 
 Etappen und eigenständiges Vokabeltraining haben Vorrang. Abenteuer und Story sind zurückgestellt. Keine Freischaltung von Etappen an eine Geschichte binden. Wortfamilien, sinnvolle Grundwortbezüge und deutsche bzw. englische Merkhilfen als Vorschlag ausarbeiten. Bestehende Wichtigkeitsstufen sowie Buchzuordnung erhalten. Die konkrete Begrenzung des Vorauslernens bleibt offen.
+
+## Eltern- und Lehrerzugang · 15.12.2026
+
+Verbindliche Vorgabe für die Latein-App. Eltern und Lehrkräfte sollen für jedes Kind den aktuellen Lernstand und die Entwicklung über die Zeit sehen können. Dazu gehören Fortschritt, Lernzeit, Stärken, Schwierigkeiten, Fehler und Prüfungsergebnisse sowie die Entwicklung einzelner Grammatikregeln und Vokabeln.
+
+Lernregeln zentral mit gemeinsamen Standardwerten verwalten. Im Eltern- und Lehrerzugang müssen sie sich allgemein und abweichend je Kind einstellen lassen. Das betrifft beispielsweise Aufgabenmenge, Bestehensgrenzen, neue Wörter je Runde, Wiederholungsabstände und -anteile, Nachschulung, Lernstatus und Freigaben. Konkrete Zahlen sind noch offen. Die Entscheidung dokumentiert die Anforderungen. Sie gibt keine Speicherung personenbezogener Daten frei.

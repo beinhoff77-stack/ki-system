@@ -34,3 +34,8 @@ Helferangaben aus Logiktests im Speicher, keine Browserprüfung oder Änderung d
 - Bei drei Aufgaben reichte es, zwei Teile in die einzig sinnvolle Reihenfolge zu bringen. Freie Eingabe allein löst das Problem nur teilweise. Zwei Regelkarten zeigten die fertige Antwort direkt vor der Aufgabe. Jetzt erklären andere Beispiele die Regel. R11.test.cjs prüft die früheren Schritte auf dominae und clāmant, auch bei getrennter Schreibweise.
 - Die Grundform sedēre muss das Kind schon von der Wortkarte kennen. Diese Übung zeigt die Anwendung der Regel mit einem bekannten Wort. Ob das Kind die Regel übertragen und einen Satz übersetzen kann, braucht eigene Belege.
 - Kartenpositionen aus der gespielten Reihenfolge ermitteln. Der Index im Wörterverzeichnis sagt nichts über den ersten Einsatz aus. R4R6.test.cjs gibt Karte, Anwendung und beide Abrufe aus.
+
+## 15.12.2026 · E1–3 · 05f8038 · 1934 Genus und Artikelwahl
+- Beim Blindlösen erschien zweimal „Masculinum“. Der Unterschied in der Schreibweise sagt nichts über die Zuordnung aus. Die App nimmt beide Schreibweisen an und zeigt als Muster „Maskulinum“. E2.test.cjs prüft auch, dass der falsche deutsche Artikel offen bleibt.
+- Eine Lücke hinter „jetzt schon“ gab die Begründung fast vor. Bei der neuen Aufgabe muss das Kind die Übersetzung und den Grund zusammen eingeben, bevor die Auflösung kommt. Das prüft die Zuordnung mit einem geübten Sprachmuster. Ob eine eigene Erklärung in ganzen Sätzen gelingt, bleibt offen.
+- Zwei weitere Regelziele verändern die Sofortnachprobe. Bei vollständigem Auslassen in E2 passen im Pilotbudget fünf Regelaufgaben und zehn Wortseiten in 295 Sekunden. Vier Wortseiten bleiben offen. Die Browsererwartung wurde angepasst. Der Browserlauf steht aus.

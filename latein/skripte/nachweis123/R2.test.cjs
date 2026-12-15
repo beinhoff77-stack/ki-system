@@ -106,13 +106,13 @@ function route(mode) {
     }
     assert.equal(count,single?1:expected,'Abdeckung freie Eingaben');
     if(!single) {
-      const goals=Array.from(read('DATA[current].parallel'),q=>q.ziel).sort();
-      const played=Array.from(read('state.queue.filter(q=>q.vertiefung)'),q=>q.ziel);
-      const rest=Array.from(read('state.correction.rest.filter(q=>!q.la)'),q=>q.ziel);
+      const goals=Array.from(read("state.queue.filter(q=>!q.retry&&q.phase==='pruefen')"),q=>q.key).sort();
+      const played=Array.from(read('state.queue.filter(q=>q.vertiefung)'),q=>q.originalKey);
+      const rest=Array.from(read('state.correction.rest.filter(q=>!q.la)'),q=>q.key);
       assert.equal(extra,Math.min(5,goals.length),'Sofortgrenze für Regeln');
       assert.equal(played.length,extra);
       assert.deepEqual([...played,...rest].sort(),goals,'Offene Regeln fehlen oder sind doppelt');
-      for(const goal of rest) assert.ok(one('#root').textContent.includes(goal),'Offenes Ziel unsichtbar');
+      for(const goal of rest) assert.ok(one('#root').textContent.includes('Schritt '+(goal+1)+')'),'Offenes Ziel unsichtbar');
     }
     assert.match(one('h1').textContent,/Durchlaufen · noch offen/);
     assert.equal(read('Object.keys(state.aids).length'),aids,'Hilfe doppelt oder verloren');
@@ -220,7 +220,7 @@ function misses(number, config, expectWords, expectRules=0) {
   const rest=Array.from(read('(state.correction?.rest||[]).filter(q=>q.la).map(q=>q.key)'));
   assert.deepEqual([...repeated,...rest].sort(),skipped.sort(),'Verlorene oder doppelte Richtung');
   const remaining=Array.from(read('state.correction.rest'));
-  assert.equal(remaining.length,rest.length+(everything?3-expectRules:0));
+  assert.equal(remaining.length,rest.length+(everything?8-expectRules:0));
   const notice=doc.querySelectorAll('#root .hint').find(x=>x.textContent.includes('Noch offen ohne Nachprobe'));
   assert.equal(!!notice,remaining.length>0,'Falsche Anzeige offener Nachproben');
   for(const q of remaining) assert.ok(notice.textContent.includes(q.la?q.la+' · '+(q.phase==='wortde'?'Deutsch':'Latein'):q.ziel));
@@ -235,7 +235,7 @@ function misses(number, config, expectWords, expectRules=0) {
 misses(0,null,0);
 misses(1,null,1);
 misses(3,null,3);
-misses('alle',null,15,3);
+misses('alle',null,10,5);
 misses(3,{sitzung:{wort:0,grammatik:5,sekunden:300}},0);
 misses(3,{sitzung:{wort:15,grammatik:5,sekunden:23}},1);
 misses(3,{sitzung:{wort:15,grammatik:5,sekunden:24}},2);

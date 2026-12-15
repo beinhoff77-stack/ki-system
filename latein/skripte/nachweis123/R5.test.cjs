@@ -141,7 +141,7 @@ if(process.argv.includes('--bestand')||process.argv.includes('--auszug')){
  for(const la of refs.values())assert.ok(allowed.has(la),la)
  const variants=new Set([...allowed,...stems].map(norm))
  const checkedStems=new Set()
- for(const [i,d] of ds.entries())for(const q of [...qs[i],...d.parallel]){
+ for(const [i,d] of ds.entries())for(const q of [...qs[i],...d.parallel,...d.tasks.map(x=>x.nachprobe).filter(Boolean)]){
   const s=visible(q)+(q.join?' '+q.ok[0].replaceAll(' ',''):'')
   for(const x of words(s)){
    if(!variants.has(norm(x)))continue

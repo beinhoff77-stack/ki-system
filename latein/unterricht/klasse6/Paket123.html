@@ -343,7 +343,24 @@ const DATA=[
      "gaudēre und dēbēre"
     ],
     "hilfe": "Prüfe für jedes der beiden Wörter, ob es ein Verb ist.",
-    "warum": "Sich freuen und müssen sind Verben. et und nōn sind keine Verben."
+    "warum": "Sich freuen und müssen sind Verben. et und nōn sind keine Verben.",
+    "nachprobe": {
+     "ziel": "Grundform",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Schreibe die beiden Grundformen in der Reihenfolge ab. Verbinde sie mit „und“.",
+     "beispiel": "sedēre · nōn · clāmāre · et",
+     "optionen": [],
+     "ok": [
+      "sedēre und clāmāre"
+     ],
+     "alternativen": [
+      "sedēre und et",
+      "nōn und clāmāre"
+     ],
+     "hilfe": "Prüfe für jedes Wort, ob es ein Verb ist.",
+     "warum": "Sitzen und rufen sind Verben. nōn und et sind keine Verben."
+    }
    },
    {
     "ziel": "Stamm",
@@ -360,7 +377,23 @@ const DATA=[
     "alternativen": [
      "properāre",
      "re"
-    ]
+    ],
+    "nachprobe": {
+     "ziel": "Stamm",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Schreibe nur den Stamm ohne Trennstrich.",
+     "beispiel": "clāmāre",
+     "ok": [
+      "clāmā"
+     ],
+     "hilfe": "Entferne bei dieser Grundform die Endung -re.",
+     "warum": "clāmā-re: Das ā gehört noch zum Stamm.",
+     "alternativen": [
+      "clāmāre",
+      "re"
+     ]
+    }
    },
    {
     "ziel": "Stamm",
@@ -377,7 +410,23 @@ const DATA=[
     "alternativen": [
      "re",
      "ē"
-    ]
+    ],
+    "nachprobe": {
+     "ziel": "Stamm",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Schreibe den Stamm ohne Trennstrich.",
+     "beispiel": "sedēre",
+     "ok": [
+      "sedē"
+     ],
+     "hilfe": "Trenne die Endung -re ab.",
+     "warum": "sedē-re: Das ē gehört noch zum Stamm.",
+     "alternativen": [
+      "sedēre",
+      "re"
+     ]
+    }
    },
    {
     "ziel": "Übersetzen",
@@ -397,7 +446,28 @@ const DATA=[
     "alternativen": [
      "arbeiten",
      "nicht rufen"
-    ]
+    ],
+    "nachprobe": {
+     "ziel": "Übersetzen",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Übersetze die Wortgruppe ins Deutsche.",
+     "beispiel": "nōn sedēre",
+     "optionen": [],
+     "ok": [
+      "nicht sitzen",
+      "nicht dasitzen",
+      "nicht da sitzen",
+      "nicht still sitzen",
+      "nicht zu sitzen"
+     ],
+     "alternativen": [
+      "sitzen",
+      "nicht rufen"
+     ],
+     "hilfe": "Achte auf nōn.",
+     "warum": "nōn verneint die Tätigkeit. sedēre bedeutet „sitzen“."
+    }
    },
    {
     "ziel": "Übersetzen",
@@ -430,7 +500,24 @@ const DATA=[
     "warum": "„Wollen“ ist ein Verb. „Das Meer“ nennt ein Ding. Die Endung -re allein reicht hier nicht.",
     "alternativen": [
      "mare"
-    ]
+    ],
+    "nachprobe": {
+     "ziel": "Grundform",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Welches der beiden lateinischen Wörter ist ein Verb? Tippe es ab.",
+     "beispiel": "mare (das Meer) · posse (können)",
+     "optionen": [],
+     "ok": [
+      "posse"
+     ],
+     "alternativen": [
+      "mare",
+      "können"
+     ],
+     "hilfe": "Was passt in „Ich möchte das auch …“?",
+     "warum": "„Können“ ist ein Verb. „Das Meer“ nennt ein Ding. Die Endung -re allein reicht nicht."
+    }
    },
    {
     "ziel": "Stamm",
@@ -511,38 +598,37 @@ const DATA=[
   "parallel": [
    {
     "ziel": "Grundform",
-    "frage": "Wie lautet die Grundform des Verbs?",
-    "beispiel": "Du springst. Du möchtest …",
+    "frage": "Ergänze die Lücke mit zwei deutschen Wörtern. Verwende das markierte Verb.",
+    "beispiel": "Du SPRINGST. Du versuchst …",
     "ok": [
-     "springen"
+     "zu springen"
     ],
-    "warum": "Die Grundform passt nach „möchtest“.",
-    "hilfe": "Die Grundform passt nach „möchtest“.",
+    "warum": "Du möchtest springen. Du versuchst zu springen. Vor der Grundform steht hier „zu“.",
+    "hilfe": "Was passt nach „du möchtest“? Was steht bei „du versuchst“ davor?",
     "phase": "pruefen",
     "typ": "tippen",
     "alternativen": [
-     "springst",
-     "springt"
+     "springen",
+     "zu springst"
     ]
    },
    {
     "ziel": "Stamm",
-    "frage": "Schreibe den Stamm und danach die Konjugation. Trenne beide mit einem Leerzeichen. Für die Gruppe genügt ein Buchstabe.",
+    "frage": "Wie heißt die Konjugation? Schreibe den Namen mit dem Vokal wie in der Etappe.",
     "beispiel": "gaudēre",
     "ok": [
-     "gaudē e",
-     "gaudē e-Konjugation",
-     "gaudē e Konjugation",
-     "gaudē- e",
-     "gaudē- e-Konjugation"
+     "e-Konjugation",
+     "e Konjugation",
+     "eKonjugation",
+     "e"
     ],
     "warum": "Es bleibt gaudē-. Das ē am Ende zeigt die e-Konjugation.",
     "hilfe": "Entferne -re. Der letzte Laut des Stamms zeigt dir die Gruppe.",
     "phase": "pruefen",
     "typ": "tippen",
     "alternativen": [
-     "gaudē a",
-     "gaudēre e"
+     "a-Konjugation",
+     "kein Verb"
     ]
    },
    {
@@ -897,7 +983,25 @@ const DATA=[
     "alternativen": [
      "Singular",
      "Plural"
-    ]
+    ],
+    "nachprobe": {
+     "ziel": "Nominativ",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Wie heißt der Fall des Nomens in der Antwort? Schreibe den Fachbegriff.",
+     "beispiel": "Wer ist da? Die Freundin.",
+     "optionen": [],
+     "ok": [
+      "Nominativ",
+      "der Nominativ"
+     ],
+     "alternativen": [
+      "Singular",
+      "Plural"
+     ],
+     "hilfe": "Mit welcher Frage findest du den Fall?",
+     "warum": "Der Wer-oder-was-Fall heißt Nominativ."
+    }
    },
    {
     "ziel": "Nominativ",
@@ -948,7 +1052,23 @@ const DATA=[
     "alternativen": [
      "familia",
      "amīcae"
-    ]
+    ],
+    "nachprobe": {
+     "ziel": "Mehrzahl auf -ae",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Übersetze ins Lateinische. Schreibe ein Wort im Nominativ Plural.",
+     "beispiel": "mehrere Freundinnen",
+     "ok": [
+      "amīcae"
+     ],
+     "hilfe": "Die Einzahl heißt amīca. Welche Endung zeigt die Mehrzahl?",
+     "warum": "Aus amīca wird amīcae. Bei diesen Nomen wird -a zu -ae.",
+     "alternativen": [
+      "amīca",
+      "amīcī"
+     ]
+    }
    },
    {
     "ziel": "Mehrzahl auf -ī",
@@ -982,7 +1102,23 @@ const DATA=[
     "alternativen": [
      "dominus",
      "dominae"
-    ]
+    ],
+    "nachprobe": {
+     "ziel": "Mehrzahl auf -ī",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Übersetze ins Lateinische. Schreibe ein Wort im Nominativ Plural.",
+     "beispiel": "mehrere Freunde",
+     "ok": [
+      "amīcī"
+     ],
+     "hilfe": "Die Einzahl heißt amīcus. Wie wird aus -us die Endung der Mehrzahl?",
+     "warum": "Aus amīcus wird amīcī. Bei diesen Nomen wird -us zu -ī.",
+     "alternativen": [
+      "amīcus",
+      "amīcae"
+     ]
+    }
    },
    {
     "ziel": "Nominativ",
@@ -1001,7 +1137,26 @@ const DATA=[
     "alternativen": [
      "der Freund und der Herr",
      "die Freundin und die Herrin"
-    ]
+    ],
+    "nachprobe": {
+     "ziel": "Nominativ",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Übersetze die ganze Wortgruppe ins Deutsche. Verwende beide Male den bestimmten Artikel.",
+     "beispiel": "serva et amīcus",
+     "optionen": [],
+     "ok": [
+      "die Sklavin und der Freund",
+      "die Dienerin und der Freund",
+      "die versklavte Frau und der Freund"
+     ],
+     "alternativen": [
+      "der Sklave und die Freundin",
+      "die Sklavin und die Freundin"
+     ],
+     "hilfe": "Prüfe die Endungen und übersetze et.",
+     "warum": "serva bezeichnet die Sklavin, amīcus den Freund."
+    }
    },
    {
     "ziel": "Genus",
@@ -1075,7 +1230,25 @@ const DATA=[
      "Maskulinum die"
     ],
     "hilfe": "Decke die Übersetzung ab und prüfe die Endung. Decke dann das lateinische Wort ab und ergänze den deutschen Artikel.",
-    "warum": "servus endet auf -us. Auf Deutsch sagst du „der Sklave“."
+    "warum": "servus endet auf -us. Auf Deutsch sagst du „der Sklave“.",
+    "nachprobe": {
+     "ziel": "Genus",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Schreibe das lateinische Genus als Fachbegriff und danach den bestimmten deutschen Artikel.",
+     "beispiel": "amīcus (Freund)",
+     "optionen": [],
+     "ok": [
+      "Maskulinum der",
+      "Masculinum der"
+     ],
+     "alternativen": [
+      "Femininum der",
+      "Maskulinum die"
+     ],
+     "hilfe": "Prüfe zuerst die Endung, dann den deutschen Artikel.",
+     "warum": "amīcus ist ein Maskulinum. Auf Deutsch heißt es der Freund."
+    }
    },
    {
     "ziel": "Artikel",
@@ -1133,7 +1306,24 @@ const DATA=[
      "der Sklave"
     ],
     "hilfe": "Prüfe die Situation und die Anzahl.",
-    "warum": "Wer die Geschichte hört, erfährt erst jetzt von ihr. „Die Sklavin“ würde eine bestimmte, schon bekannte Person meinen."
+    "warum": "Wer die Geschichte hört, erfährt erst jetzt von ihr. „Die Sklavin“ würde eine bestimmte, schon bekannte Person meinen.",
+    "nachprobe": {
+     "ziel": "Artikel",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Übersetze nur das Wort in der Lücke mit passendem Artikel.",
+     "beispiel": "Die Geschichte beginnt. Vor der Tür steht ___ (amīca). Von ihr war bisher keine Rede.",
+     "optionen": [],
+     "ok": [
+      "eine Freundin"
+     ],
+     "alternativen": [
+      "die Freundin",
+      "ein Freund"
+     ],
+     "hilfe": "Ist die Person schon bekannt?",
+     "warum": "Eine Freundin wird hier neu eingeführt."
+    }
    },
    {
     "ziel": "Artikel",
@@ -1153,7 +1343,26 @@ const DATA=[
      "die Hausherrin"
     ],
     "hilfe": "Prüfe die Situation und die Anzahl.",
-    "warum": "Zeige gedanklich auf den Mann aus dem ersten Satz. „Ein Hausherr“ könnte auch jemand anderes sein."
+    "warum": "Zeige gedanklich auf den Mann aus dem ersten Satz. „Ein Hausherr“ könnte auch jemand anderes sein.",
+    "nachprobe": {
+     "ziel": "Artikel",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Übersetze nur das Wort in der Lücke mit passendem Artikel.",
+     "beispiel": "Eine Sklavin wartet im Haus. Jetzt öffnet ___ (serva) die Tür. Es ist dieselbe Person.",
+     "optionen": [],
+     "ok": [
+      "die Sklavin",
+      "die Dienerin",
+      "die versklavte Frau"
+     ],
+     "alternativen": [
+      "eine Sklavin",
+      "der Sklave"
+     ],
+     "hilfe": "Wer öffnet die Tür?",
+     "warum": "Die Sklavin wurde bereits erwähnt."
+    }
    },
    {
     "ziel": "Artikel",
@@ -1196,7 +1405,7 @@ const DATA=[
     "phase": "pruefen",
     "ziel": "Artikel",
     "typ": "tippen",
-    "frage": "Übersetze das Wort in der Lücke. Begründe deine Artikelwahl direkt dahinter mit einem Wort. Trenne beides durch ein Leerzeichen.",
+    "frage": "Übersetze das Wort in der Lücke mit dem passenden Artikel. Schreibe dahinter mit einem Leerzeichen „neu“ oder „bekannt“.",
     "beispiel": "Eine Familie zieht ein. Am Abend packt ___ (familia) die Kisten aus. Es sind dieselben Menschen.",
     "optionen": [],
     "ok": [
@@ -1225,7 +1434,41 @@ const DATA=[
      "eine Familie bekannt"
     ],
     "hilfe": "Wer zieht ein? Wer packt die Kisten aus? Frage dich, ob die Leser die Gruppe schon kennen.",
-    "warum": "Die Leser kennen die Familie aus dem ersten Satz. „Eine Familie“ könnte eine andere meinen. Darum passt „die Familie“ mit der Begründung „bekannt“."
+    "warum": "Die Leser kennen die Familie aus dem ersten Satz. „Eine Familie“ könnte eine andere meinen. Darum passt „die Familie“ mit der Begründung „bekannt“.",
+    "nachprobe": {
+     "ziel": "Artikel",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Übersetze das Wort in der Lücke mit dem passenden Artikel. Schreibe dahinter mit einem Leerzeichen „neu“ oder „bekannt“.",
+     "beispiel": "Ein Freund kommt ins Haus. Danach setzt sich ___ (amīcus). Es ist derselbe Freund.",
+     "optionen": [],
+     "ok": [
+      "der Freund bekannt",
+      "der Freund schon bekannt",
+      "der Freund bereits bekannt",
+      "der Freund erwähnt",
+      "der Freund schon erwähnt",
+      "der Freund bereits erwähnt",
+      "der Freund vorher erwähnt",
+      "der Freund eingeführt",
+      "der Freund vorgestellt",
+      "der Freund genannt",
+      "der Freund wiedererwähnt",
+      "der Freund derselbe",
+      "der Freund bereits eingeführt",
+      "der Freund schon eingeführt",
+      "der Freund bereits genannt",
+      "der Freund schon genannt",
+      "der Freund bereits vorgestellt",
+      "der Freund schon vorgestellt"
+     ],
+     "alternativen": [
+      "ein Freund bekannt",
+      "der Freund neu"
+     ],
+     "hilfe": "Kennen die Leser den Freund schon?",
+     "warum": "Der Freund ist bereits eingeführt."
+    }
    },
    {
     "slot": "fach-kasus",
@@ -1448,18 +1691,18 @@ const DATA=[
   "parallel": [
    {
     "ziel": "Nominativ",
-    "frage": "Tippe nur das Nomen ab.",
-    "beispiel": "amīcus · labōrāre · nōn",
+    "frage": "Schreibe beide Nomen im Nominativ in der Reihenfolge ab. Verbinde sie mit „und“.",
+    "beispiel": "domina · labōrāre · servus · nōn",
     "ok": [
-     "amīcus"
+     "domina und servus"
     ],
-    "warum": "Ein Freund ist eine Person.",
-    "hilfe": "Ein Freund ist eine Person.",
+    "warum": "Die Hausherrin und der Sklave sind Personen. Beide Namenwörter stehen hier im Nominativ.",
+    "hilfe": "Frage „Wer oder was?“ und achte auf die Wortart.",
     "phase": "pruefen",
     "typ": "tippen",
     "alternativen": [
-     "labōrāre",
-     "nōn"
+     "domina und nōn",
+     "labōrāre und servus"
     ]
    },
    {
@@ -1480,18 +1723,18 @@ const DATA=[
    },
    {
     "ziel": "Mehrzahl auf -ī",
-    "frage": "Schreibe den Nominativ Singular.",
-    "beispiel": "amīcī",
+    "frage": "Bilde den Nominativ Plural.",
+    "beispiel": "dominus",
     "ok": [
-     "amīcus"
+     "dominī"
     ],
-    "warum": "Aus -ī wird hier -us.",
-    "hilfe": "Aus -ī wird hier -us.",
+    "warum": "Aus dominus wird dominī. Bei diesen Nomen wird -us zu -ī.",
+    "hilfe": "Welche Endung ersetzt -us in der Mehrzahl?",
     "phase": "pruefen",
     "typ": "tippen",
     "alternativen": [
-     "amīcī",
-     "amīca"
+     "dominus",
+     "dominae"
     ]
    },
    {
@@ -1988,7 +2231,23 @@ const DATA=[
     "alternativen": [
      "ōtium",
      "negōtia"
-    ]
+    ],
+    "nachprobe": {
+     "ziel": "Neutrum",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Übersetze mit dem Lernwort dieser Etappe. Schreibe ein Wort im Nominativ Plural.",
+     "beispiel": "mehrere Aufgaben oder Geschäfte",
+     "ok": [
+      "negōtia"
+     ],
+     "hilfe": "Gehe von negōtium aus. Welche Endung zeigt die Mehrzahl?",
+     "warum": "Aus negōtium wird negōtia. Hier ersetzt -a die Endung -um.",
+     "alternativen": [
+      "negōtium",
+      "ōtia"
+     ]
+    }
    },
    {
     "ziel": "Neutrum",
@@ -2081,7 +2340,24 @@ const DATA=[
     "alternativen": [
      "Sedent",
      "Amīcus"
-    ]
+    ],
+    "nachprobe": {
+     "ziel": "Satzrollen",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Schreibe nur das Subjekt des zweiten Satzes ab.",
+     "beispiel": "Amīca properat. Servī labōrant.",
+     "optionen": [],
+     "ok": [
+      "servī"
+     ],
+     "alternativen": [
+      "amīca",
+      "labōrant"
+     ],
+     "hilfe": "Wer arbeitet im zweiten Satz?",
+     "warum": "servī sind die Sklaven. Sie sind das Subjekt von labōrant."
+    }
    },
    {
     "ziel": "Satzrollen",
@@ -2163,7 +2439,38 @@ const DATA=[
     "alternativen": [
      "Die Freundinnen arbeiten, aber die Freundin sitzt.",
      "Die Freundin sitzt, aber die Freundinnen arbeiten."
-    ]
+    ],
+    "nachprobe": {
+     "ziel": "Satzrollen",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Übersetze mit bestimmten Artikeln und „aber“.",
+     "beispiel": "Amīcus sedet, sed dominae properant.",
+     "optionen": [],
+     "ok": [
+      "Der Freund sitzt, aber die Hausherrinnen beeilen sich.",
+      "Der Freund sitzt, aber die Hausherrinnen eilen.",
+      "Der Freund sitzt, aber die Hausherrinnen hasten.",
+      "Der Freund sitzt, aber die Hausherrinnen sputen sich.",
+      "Der Freund sitzt, aber die Hausherrinnen hetzen sich ab.",
+      "Der Freund sitzt, aber die Herrinnen beeilen sich.",
+      "Der Freund sitzt, aber die Herrinnen eilen.",
+      "Der Freund sitzt, aber die Herrinnen hasten.",
+      "Der Freund sitzt, aber die Herrinnen sputen sich.",
+      "Der Freund sitzt, aber die Herrinnen hetzen sich ab.",
+      "Der Freund sitzt, aber die Herrinnen des Hauses beeilen sich.",
+      "Der Freund sitzt, aber die Herrinnen des Hauses eilen.",
+      "Der Freund sitzt, aber die Herrinnen des Hauses hasten.",
+      "Der Freund sitzt, aber die Herrinnen des Hauses sputen sich.",
+      "Der Freund sitzt, aber die Herrinnen des Hauses hetzen sich ab."
+     ],
+     "alternativen": [
+      "Die Freunde sitzen, aber die Hausherrin eilt.",
+      "Der Freund eilt, aber die Hausherrinnen sitzen."
+     ],
+     "hilfe": "Prüfe die Endungen der beiden Verben.",
+     "warum": "amīcus ist einer, dominae sind mehrere. sed verbindet hier die beiden Sätze mit „aber“."
+    }
    },
    {
     "ziel": "Verbzahl",
@@ -2320,7 +2627,24 @@ const DATA=[
      "gaudēre"
     ],
     "hilfe": "Schau auch auf die Person vor et. Wie viele freuen sich insgesamt?",
-    "warum": "Die Herrin und die Sklavin freuen sich beide. An gaudē- tritt -nt. Dabei wird das ē kurz."
+    "warum": "Die Herrin und die Sklavin freuen sich beide. An gaudē- tritt -nt. Dabei wird das ē kurz.",
+    "nachprobe": {
+     "ziel": "Gemeinsames Subjekt",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Ergänze das passende Verb im Präsens. Schreibe nur die lateinische Form.",
+     "beispiel": "Dominus et amīcus … (sedēre)",
+     "optionen": [],
+     "ok": [
+      "sedent"
+     ],
+     "alternativen": [
+      "sedet",
+      "sedēre"
+     ],
+     "hilfe": "Wie viele Personen sitzen?",
+     "warum": "Hausherr und Freund sitzen. Deshalb steht das Verb in der Mehrzahl."
+    }
    },
    {
     "slot": "subjekt-uebersetzung",
@@ -2397,7 +2721,26 @@ const DATA=[
      "die Hausherrin"
     ],
     "hilfe": "Suche das Verb innerhalb der Anführungszeichen.",
-    "warum": "Das Wort serva ist das Subjekt von sedet. Der Hausherr ist der Sprecher."
+    "warum": "Das Wort serva ist das Subjekt von sedet. Der Hausherr ist der Sprecher.",
+    "nachprobe": {
+     "ziel": "Wörtliche Rede",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Wer ruft? Schreibe den deutschen Ausdruck mit bestimmtem Artikel.",
+     "beispiel": "Serva: „Clāmat dominus.“",
+     "optionen": [],
+     "ok": [
+      "der Hausherr",
+      "der Herr",
+      "der Herr des Hauses"
+     ],
+     "alternativen": [
+      "die Sklavin",
+      "die Dienerin"
+     ],
+     "hilfe": "Suche das Verb in den Anführungszeichen.",
+     "warum": "dominus ist das Subjekt von clāmat. Die Sklavin spricht."
+    }
    },
    {
     "slot": "rede-uebersetzung",
@@ -2449,50 +2792,58 @@ const DATA=[
   "parallel": [
    {
     "ziel": "Neutrum",
-    "frage": "Bilde den Nominativ Singular.",
-    "beispiel": "negōtia",
+    "frage": "Ordne die Nomen. Schreibe zuerst die Einzahl und dann die Mehrzahl. Verbinde sie mit „und“.",
+    "beispiel": "ōtia · serva",
     "ok": [
-     "negōtium"
+     "serva und ōtia",
+     "serva ōtia"
     ],
-    "warum": "Die Mehrzahl endet auf -a, die Einzahl hier auf -um.",
-    "hilfe": "Gehe von der Mehrzahl zur Einzahl zurück.",
+    "warum": "serva steht hier in der Einzahl. ōtia gehört zu ōtium. Bei diesem Neutrum zeigt -a die Mehrzahl.",
+    "hilfe": "Überlege, wie die Wörter in der Einzahl heißen.",
     "phase": "pruefen",
     "typ": "tippen",
     "alternativen": [
-     "negōtia",
-     "ōtium"
+     "ōtia und serva",
+     "serva und ōtium"
     ]
    },
    {
     "ziel": "Verbzahl",
-    "frage": "Setze für mehrere Freunde das passende Verb ein.",
-    "beispiel": "Amīcī … (properāre)",
-    "ok": [
-     "properant"
-    ],
-    "warum": "Mehrere brauchen -nt.",
-    "hilfe": "Mehrere brauchen -nt.",
     "phase": "pruefen",
     "typ": "tippen",
+    "frage": "Übersetze das Verb mit einem deutschen Pronomen.",
+    "beispiel": "Clāmant.",
+    "optionen": [],
+    "ok": [
+     "sie rufen",
+     "sie rufen laut",
+     "sie schreien",
+     "sie schreien laut",
+     "sie brüllen",
+     "sie brüllen laut"
+    ],
     "alternativen": [
-     "properat",
-     "properāre"
-    ]
+     "sie ruft",
+     "sie sitzen"
+    ],
+    "hilfe": "Welche Anzahl zeigt -nt?",
+    "warum": "-nt zeigt die dritte Person der Mehrzahl. clāmāre bedeutet „rufen“."
    },
    {
     "ziel": "Satzrollen",
-    "frage": "Schreibe nur das Prädikat ab.",
-    "beispiel": "Nunc sedent amīcī.",
+    "frage": "Schreibe beide Prädikate in der Reihenfolge ab. Verbinde sie mit „und“.",
+    "beispiel": "Amīcus properat, sed dominae sedent.",
     "ok": [
-     "sedent"
+     "properat und sedent",
+     "properat sedent"
     ],
-    "warum": "Was machen die Freunde? Sie sitzen.",
-    "hilfe": "Was machen die Freunde? Sie sitzen.",
+    "warum": "properat sagt, was der Freund tut. sedent sagt, was die Hausherrinnen tun.",
+    "hilfe": "Was tut der Freund? Was tun die Hausherrinnen?",
     "phase": "pruefen",
     "typ": "tippen",
     "alternativen": [
-     "Nunc",
-     "amīcī"
+     "amīcus und dominae",
+     "properat und dominae"
     ]
    },
    {
@@ -2621,7 +2972,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-tagesrunde-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-teilfragen-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 // Für die Redeeinleitung zählt das ergänzte Verb. Satzzeichen werden nicht bewertet.
@@ -2886,27 +3237,47 @@ function correctionPlan(st,d,config={}){
  const plan={items:[],rest:[],seconds:0}
  const evidence=learningEvidence(st,d)
  const missed=evidence.required.filter(q=>!evidence.firstRight(q))
- const rules=new Map()
- for(const q of missed)if(q.phase==='pruefen'&&!rules.has(q.ziel))rules.set(q.ziel,q)
- function add(q,kind){
-   if(free[kind]>0&&plan.seconds+cost[kind]<=budget){
-     plan.items.push(q)
-     free[kind]--
-     plan.seconds+=cost[kind]
-   }else plan.rest.push(q)
+ const rules=missed.filter(q=>q.phase==='pruefen')
+ const covered=new Set(), used=new Set()
+ const signature=q=>JSON.stringify([q.frage,q.beispiel])
+ function add(q,kind,original){
+   if(free[kind]<=0||plan.seconds+cost[kind]>budget)return false
+   plan.items.push(q)
+   free[kind]--
+   plan.seconds+=cost[kind]
+   if(original)covered.add(original.key)
+   return true
  }
- for(const [ziel,original] of rules){
-   const p=original.nachprobe||d.parallel.find(x=>x.ziel===ziel)
-   if(p)add({...p,key:'vertiefung-'+original.key,vertiefung:true},'grammatik')
-   else plan.rest.push(original)
+ function probe(original,p){
+   if(!p||used.has(signature(p)))return false
+   if(!add({...p,key:'vertiefung-'+original.key,originalKey:original.key,vertiefung:true},'grammatik',original))return false
+   used.add(signature(p))
+   return true
  }
- for(const q of missed)if(q.la)add(q,'wort')
+ // Zuerst je Lernziel eine Nachprobe, danach die übrigen Aufgaben reihum.
+ const groups=new Map()
+ for(const q of rules){
+   if(!groups.has(q.ziel))groups.set(q.ziel,[])
+   groups.get(q.ziel).push(q)
+ }
+ const queues=[...groups.values()]
+ while(queues.some(group=>group.length)&&free.grammatik>0&&plan.seconds+cost.grammatik<=budget){
+   for(const group of queues){
+     while(group.length){
+       const q=group.shift()
+       const p=q.nachprobe||d.parallel.find(x=>x.ziel===q.ziel)
+       if(probe(q,p))break
+     }
+   }
+ }
+ for(const q of rules)if(!covered.has(q.key))plan.rest.push(q)
+ for(const q of missed)if(q.la&&!add(q,'wort'))plan.rest.push(q)
  return plan
 }
 function remaining(st){
  const rest=st.correction?.rest
  if(!rest?.length)return ''
- const names=rest.map(q=>q.la?q.la+' · '+(q.phase==='wortde'?'Deutsch':'Latein'):q.ziel)
+ const names=rest.map(q=>q.la?q.la+' · '+(q.phase==='wortde'?'Deutsch':'Latein'):q.ziel+' (Schritt '+(q.key+1)+')')
  return '<div class="hint">Noch offen ohne Nachprobe in diesem Durchgang · '+el(names.join(', '))+'</div>'
 }
 function evaluate(){
@@ -2923,7 +3294,9 @@ function evaluate(){
      })
      btn('Später üben',()=>{
        state.added=true
-       state.correction={items:[],rest:[...items,...state.correction.rest],seconds:0}
+       const originals=items.map(q=>q.vertiefung?state.queue.find(o=>o.key===q.originalKey):q)
+       if(originals.some(q=>!q))throw Error('Originalaufgabe fehlt')
+       state.correction={items:[],rest:[...originals,...state.correction.rest],seconds:0}
        state.done=true
        finish()
      },'wide')
@@ -2962,7 +3335,7 @@ function learningEvidence(st, data) {
    if (word && q.phase !== 'pruefen') {
      return word.la + ' · ' + (q.phase === 'wortde' ? 'Deutsch' : 'Latein');
    }
-   return String(q.ziel || q.frage);
+   return String(q.ziel || q.frage)+' (Schritt '+(q.key+1)+')';
  });
  return {
    passed: !!st.done && !st.replayed && complete && open.length === 0,

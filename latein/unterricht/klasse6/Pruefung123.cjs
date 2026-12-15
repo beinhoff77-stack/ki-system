@@ -24,6 +24,8 @@ for(const x of 'fehlt dialog lateinischen sprecherangabe anführungszeichen arti
 for(const x of 'sätze anfang einfache einleiten einleitet einzeln erzählt folgt gelesen gerade geändert handlungen könntest mühen nun prüfen satzrollen seit strengen verneinst verschiedene verwendet wann weiter weiterhin wäre'.split(' '))de.add(x)
 // G2F/G4F und Übung 7/8 · gesichtete Fachwörter und deutsche Hinweise.
 for(const x of 'anderen art basisteil begriff beispiel bestimmter bildest bildet braucht dagegen dazwischen deklination deklinationen deklinieren deklinierst demselben eigenes eilt eines erklärung fachwort fachwörter fehlenden fragt fälle haben hin kasus konjugieren konjugierst konjugiert lücken mehr muster nenne nimm nomens nötig o passendes personalendung reihe setzen trennst verbformen verschwindet verändern wechselt weist wortstock zahlen zerlege zweimal'.split(' '))de.add(x)
+// Gesicherte deutsche Zusätze aus den Nachproben je Teilfrage.
+for(const x of 'ordne ekonjugation dasitzen still wortart findest passendem tür war wartet öffnet wurde derselbe überlege lernwort geschäfte schreien brüllen'.split(' '))de.add(x)
 const wrong=new Set()
 const chunks=['re āre ēre ā ē','a ae us ī domin amīc serv','um t nt clāma negōti ōti'].map(s=>s.split(' '))
 const forms=new Map(), latin=new Set(), errors=[],manual=[],distractors=[]
@@ -47,6 +49,11 @@ function check(s,i,where,allowError=false){
     }else if(chunks.slice(0,i+1).flat().includes(x)||de.has(x)||(x==='um'&&s.includes('geht es um mehrere Gruppen'))) continue
     else if(i===0&&((x==='a'&&(s.includes('a-Konjugation')||where==='E1 Aufgabe 18 Lösung'||where==='E1 Nachprobe 2 Ersatz'))||(x==='um'&&(s.includes('um den Bus')||s.includes('um eine Schuld')||s.includes('um Arbeit')))))continue
     else if(i===0&&where.includes('Erklärung')&&s.includes('posse heißt „können“')&&x==='posse')continue
+    else if(i===0&&where.startsWith('E1 Nachprobe ')&&(
+      (where.endsWith(' beispiel')&&s==='mare (das Meer) · posse (können)'&&['mare','posse'].includes(x))||
+      (where.endsWith(' Ersatz')&&s==='mare'&&x==='mare')||
+      (where.endsWith(' Lösung')&&s==='posse'&&x==='posse')
+    )&&tasks[0].some(q=>q.nachprobe?.beispiel==='mare (das Meer) · posse (können)'&&q.nachprobe.ziel==='Grundform'))continue
     else if(allowError&&wrong.has(x))distractors.push(where+' '+x)
     else if(i===0 && ['mare','velle'].includes(x) && tasks[i].some((a,j)=>
       a.beispiel==='velle (wollen) · mare (das Meer)'&&a.ziel==='Grundform'&&
@@ -141,7 +148,7 @@ function test(){
  tap('.next')
  }
  verify(state.done&&n<95,'end')
- verify(seen===DATA[i].tasks.length+2*DATA[i].words.length+(ok?0:[18,15,15][i]),'count '+seen)
+ verify(seen===DATA[i].tasks.length+2*DATA[i].words.length+(ok?0:[15,15,15][i]),'count '+seen)
  verify(Object.values(state.results).every(r=>r.ok===ok),'result')
  report.push([i+1,ok,n,seen])
  }

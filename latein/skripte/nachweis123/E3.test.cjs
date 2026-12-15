@@ -53,7 +53,7 @@ for (const ziel of goals) {
   assert.equal(plan.items.length, 1)
   assert.equal(plan.items[0].ziel, ziel)
   assert.equal(plan.items[0].vertiefung, true)
-  assert.equal(plan.items[0].beispiel, parallel[0].beispiel)
+  assert.equal(plan.items[0].beispiel, (q.nachprobe||parallel[0]).beispiel)
   const after = JSON.stringify({...results, ['vertiefung-' + q.key]:{first:true,ok:true,vertiefung:true}})
   assert.equal(h.read('learningEvidence({queue:tasks(DATA[2]),results:' + after + ',done:true},DATA[2]).passed'), false)
 }
@@ -63,7 +63,8 @@ const plan = h.read('correctionPlan({queue:tasks(DATA[2]),results:{},done:true},
 assert.equal(plan.items.length, 15)
 assert.equal(plan.items.filter(x => x.vertiefung).length, 5)
 assert.equal(plan.items.filter(x => x.la).length, 10)
-assert.equal(plan.rest.length, 2)
+assert.equal(plan.rest.filter(x=>x.la).length, 2)
+assert.equal(plan.rest.filter(x=>!x.la).length, 7)
 assert.equal(plan.seconds, 5*35 + 10*12)
 const capped = h.read('correctionPlan({queue:tasks(DATA[2]),results:{},done:true},DATA[2],{sitzung:{wort:1,grammatik:1,sekunden:47}})')
 assert.equal(capped.items.length, 2)

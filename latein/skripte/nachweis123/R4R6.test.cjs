@@ -76,7 +76,9 @@ console.log('E'+(i+1)+' Pause und Rückkehr ohne Wertung OK')
 const contrasts=read('contrasts')
 for(const a of queues)for(const [j,q] of a.entries())if(q.la){
  for(const x of a.slice(0,j).filter(x=>x.phase!=='pause').slice(-2)){
-   const visible=JSON.stringify(x).toLowerCase().match(/\p{L}+/gu)||[]
+   // Erst am Etappenende sind die Nachproben sichtbar. Alle sichtbaren Hilfen bleiben im Test.
+   const {nachprobe,...shown}=x
+   const visible=JSON.stringify(shown).toLowerCase().match(/\p{L}+/gu)||[]
    if(x.phase==='wortla')visible.push(...contrasts[x.la])
    assert.ok(!visible.includes(q.la),'Unmittelbarer Hinweis auf '+q.la+' vor Schritt '+(j+1))
  }

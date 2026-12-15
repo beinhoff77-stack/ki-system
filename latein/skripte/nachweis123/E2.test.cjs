@@ -44,7 +44,7 @@ for (const ziel of ['Genus', 'Artikel']) {
   const st = '{queue:tasks(DATA[1]),results:' + JSON.stringify(results) + ',done:true}'
   assert.equal(h.read('learningEvidence(' + st + ', DATA[1]).passed'), false)
   const plan = h.read('correctionPlan(' + st + ', DATA[1])')
-  const parallel = ds[1].parallel.find(p => p.ziel === ziel)
+  const parallel = q.nachprobe || ds[1].parallel.find(p => p.ziel === ziel)
   assert.ok(parallel && parallel.typ === 'tippen' && parallel.ok.length && parallel.hilfe)
   assert.equal(plan.items.length, 1)
   assert.equal(plan.rest.length, 0)

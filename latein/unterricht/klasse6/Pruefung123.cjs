@@ -16,6 +16,8 @@ de.add('springst').add('springen')
 for(const x of 'sitz versuche ähnlichen formen konjugation bus erreichen bist spät dran schnell wenig hast beeilen szene bäcker brot geholt bezahlst morgen bekommt schuld schuldest geld freust substantive geschäft einzahlform satzenden ganz hinten andere richtiges übst verbindung erklärt'.split(' '))de.add(x)
 // R5 · Nur gesichtete deutsche Texte. Lateinische Ausnahmen gesondert am Fundort.
 for(const x of 'springt probiere laufen garten keinen sinn ort reicht blick sogar angegebene versucht kommt lücke markierte malst versuchst malen werkstatt heute geschlossen passend arbeit kurze tätig leisten buchstabe akonjugation lass sieh stamms daher kein leerzeichen meinst einzigen hausherrn denke sklaven entsteht freizeit frei ruhe einzahlendung'.split(' '))de.add(x)
+// 1934 · Deutsche Erklärungen, Aufgabentexte und Fachbegriffe einschließlich Schreibvariante.
+for(const x of 'abend artikelwahl begründe dahinter darum deine dieselbe dieselben genannt kennen kisten packt wiedererwähnt zieht leser bereits vorher erwähnt neuen allgemein anderes beginnen begründung bekannt bekannte bekannten bezug bisher buch decke dein deiner denken deshalb deutsch dienerin dort einander eingeführt einmal erfährst erfährt ergänzung etappe fachbegriffe femininum gedanken gedanklich gegenüber genus geschlecht grammatische halte haus hausherrin hausherrinnen helfen hilft hört ihm ihr jemand kinder kommen könnte lachen lebt leitet lässt mal maskulinum masculinum meinen männlich neu neue niemand oft pausen platz schau schon schreibst spiel spielen sprachen sprichst stellst tor unbestimmte unbestimmten vergleich verschieden vorgestellt warum weiblich weiß weißt wen winkt wohnt wortenden wählst würde zeige zweite übersetzen übersetzt'.split(' '))de.add(x)
 const wrong=new Set()
 const chunks=['re āre ēre ā ē','a ae us ī domin amīc serv','um t nt clāma negōti ōti'].map(s=>s.split(' '))
 const forms=new Map(), latin=new Set(), errors=[],manual=[],distractors=[]
@@ -55,7 +57,7 @@ for(let i=0;i<3;i++){
     if(!w||w.la!==la||!w.ok.includes(w.de))errors.push(p+' Wortzuordnung '+id+' '+la)
   }
   if(!lessons[i].length||!tasks[i].length)errors.push(p+' Inhalt fehlt')
-  for(const k of [['Grundform','Stamm','Übersetzen'],['Nominativ','Mehrzahl auf -ae','Mehrzahl auf -ī'],['Neutrum','Verbzahl','Satzrollen']][i]){
+  for(const k of [['Grundform','Stamm','Übersetzen'],['Nominativ','Genus','Artikel','Mehrzahl auf -ae','Mehrzahl auf -ī'],['Neutrum','Verbzahl','Satzrollen']][i]){
     if(!tasks[i].some(x=>x.ziel===k))manual.push(p+' Kernziel fehlt oder umbenannt '+k)
   }
   lessons[i].forEach((l,j)=>Object.entries(l).forEach(([k,s])=>check(s,i,p+'Erklärung '+(j+1)+' '+k)))
@@ -123,7 +125,7 @@ function test(){
  tap('.next')
  }
  verify(state.done&&n<95,'end')
- verify(seen===DATA[i].tasks.length+2*DATA[i].words.length+(ok?0:[18,17,15][i]),'count '+seen)
+ verify(seen===DATA[i].tasks.length+2*DATA[i].words.length+(ok?0:[18,15,15][i]),'count '+seen)
  verify(Object.values(state.results).every(r=>r.ok===ok),'result')
  report.push([i+1,ok,n,seen])
  }

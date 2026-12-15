@@ -729,6 +729,30 @@ const DATA=[
     "body": "Eine Familie kann aus vielen Menschen bestehen. Für die Wortform zählt, wie viele Familien gemeint sind.",
     "example": "familia → eine Familie",
     "why": "Selbst zehn Menschen können zusammen eine einzige familia sein."
+   },
+   {
+    "title": "Genus im Deutschen",
+    "body": "„Der Herr“ und „die Herrin“ sind Beispiele für das grammatische Geschlecht. Es heißt Genus. Männlich heißt Maskulinum, weiblich heißt Femininum.",
+    "example": "der Herr · Maskulinum | die Herrin · Femininum",
+    "why": "Achte im Deutschen auf „der“ oder „die“ im Nominativ Singular, also im Wer-oder-was-Fall der Einzahl. „Die“ in der Mehrzahl hilft hier nicht."
+   },
+   {
+    "title": "Latein und Deutsch vergleichen",
+    "body": "Schau im Lateinischen auf die Endung. Bei den Nomen dieser Etappe zeigt -us im Nominativ Singular das Maskulinum und -a das Femininum. Das gilt nur für unsere Beispiele.",
+    "example": "dominus → Maskulinum · der Herr. Für den Vergleich schreibst du „Maskulinum der“.",
+    "why": "domina → Femininum · die Herrin. Prüfe beide Sprachen getrennt. Das Genus kann sich beim Übersetzen ändern."
+   },
+   {
+    "title": "Artikel im Zusammenhang",
+    "body": "Latein hat keine Artikel. Im Deutschen wählst du beim Übersetzen selbst. Weiß dein Gegenüber schon, wen du meinst? Dann passt der bestimmte Artikel. Stellst du jemanden neu vor, passt oft der unbestimmte Artikel „ein“ oder „eine“.",
+    "example": "Am Tor steht ein Freund. Der Freund winkt.",
+    "why": "Beim ersten Mal erfährst du von ihm. Beim zweiten Mal weißt du genau, wer winkt. Für Übersetzung und Grund schreibst du kurz „ein Freund neu“ oder „der Freund bekannt“."
+   },
+   {
+    "title": "Mehrere auf einmal",
+    "body": "In der Mehrzahl gibt es kein „ein“ oder „eine“. Wenn du von mehreren sprichst und offen bleibt, welche genau, lässt du den Artikel weg.",
+    "example": "Auf dem Platz spielen Kinder. Die Kinder lachen.",
+    "why": "Im ersten Satz kommen Kinder neu ins Spiel. Der zweite Satz meint genau diese Kinder. Deshalb steht jetzt „die“."
    }
   ],
   "tasks": [
@@ -972,6 +996,230 @@ const DATA=[
      "der Freund und der Herr",
      "die Freundin und die Herrin"
     ]
+   },
+   {
+    "ziel": "Genus",
+    "phase": "ueben",
+    "slot": "genus-uebung",
+    "typ": "tippen",
+    "frage": "Schreibe zuerst das lateinische Genus als Fachbegriff, dann den bestimmten deutschen Artikel. Trenne beide durch ein Leerzeichen.",
+    "beispiel": "amīcus (Freund)",
+    "optionen": [],
+    "ok": [
+     "Maskulinum der",
+     "Masculinum der"
+    ],
+    "alternativen": [
+     "Femininum der",
+     "Maskulinum die"
+    ],
+    "hilfe": "Decke die Übersetzung ab und prüfe die Endung. Decke dann das lateinische Wort ab und ergänze den deutschen Artikel.",
+    "warum": "amīcus endet auf -us. Auf Deutsch sagst du „der Freund“."
+   },
+   {
+    "ziel": "Genus",
+    "phase": "ueben",
+    "slot": "genus-begruendung",
+    "typ": "wahl",
+    "frage": "Warum ist amīca hier ein Femininum?",
+    "beispiel": "Vergleiche amīca und amīcus.",
+    "optionen": [
+     "Die Einzahl endet hier auf -a.",
+     "Der erste Buchstabe ist ein a.",
+     "Das Wort nennt eine Person."
+    ],
+    "ok": [
+     "Die Einzahl endet hier auf -a."
+    ],
+    "hilfe": "Vergleiche die Wortenden.",
+    "warum": "Beide beginnen mit a und nennen Personen. Den Unterschied zeigen hier -a und -us."
+   },
+   {
+    "ziel": "Genus",
+    "phase": "pruefen",
+    "slot": "genus-pruefung",
+    "typ": "tippen",
+    "frage": "Schreibe zuerst das lateinische Genus als Fachbegriff, dann den bestimmten deutschen Artikel. Trenne beide durch ein Leerzeichen.",
+    "beispiel": "familia (Familie)",
+    "optionen": [],
+    "ok": [
+     "Femininum die"
+    ],
+    "alternativen": [
+     "Maskulinum die",
+     "Femininum der"
+    ],
+    "hilfe": "Decke die Übersetzung ab und prüfe die Endung. Decke dann das lateinische Wort ab und ergänze den deutschen Artikel.",
+    "warum": "familia endet auf -a. Auf Deutsch sagst du „die Familie“."
+   },
+   {
+    "ziel": "Genus",
+    "phase": "pruefen",
+    "slot": "genus-nachprobe",
+    "typ": "tippen",
+    "frage": "Schreibe zuerst das lateinische Genus als Fachbegriff, dann den bestimmten deutschen Artikel. Trenne beide durch ein Leerzeichen.",
+    "beispiel": "servus (Sklave)",
+    "optionen": [],
+    "ok": [
+     "Maskulinum der",
+     "Masculinum der"
+    ],
+    "alternativen": [
+     "Femininum der",
+     "Maskulinum die"
+    ],
+    "hilfe": "Decke die Übersetzung ab und prüfe die Endung. Decke dann das lateinische Wort ab und ergänze den deutschen Artikel.",
+    "warum": "servus endet auf -us. Auf Deutsch sagst du „der Sklave“."
+   },
+   {
+    "ziel": "Artikel",
+    "phase": "ueben",
+    "slot": "artikel-uebung",
+    "typ": "tippen",
+    "frage": "Übersetze das lateinische Wort passend zur Situation. Schreibe nur, was in die Lücke gehört.",
+    "beispiel": "Du stellst eine neue Person vor. Hier ist ___ (domina).",
+    "optionen": [],
+    "ok": [
+     "eine Hausherrin",
+     "eine Herrin",
+     "eine Herrin des Hauses"
+    ],
+    "alternativen": [
+     "die Hausherrin",
+     "der Hausherr"
+    ],
+    "hilfe": "Prüfe die Situation und die Anzahl.",
+    "warum": "Die Person wird neu eingeführt."
+   },
+   {
+    "ziel": "Artikel",
+    "phase": "ueben",
+    "slot": "artikel-begruendung",
+    "typ": "wahl",
+    "frage": "Welche Begründung passt zur Ergänzung „eine Hausherrin“?",
+    "beispiel": "Wähle eine Begründung.",
+    "optionen": [
+     "Die Person wird neu vorgestellt.",
+     "Die Person ist schon bekannt.",
+     "Es sind mehrere Personen."
+    ],
+    "ok": [
+     "Die Person wird neu vorgestellt."
+    ],
+    "hilfe": "Prüfe, was die Situation über die Person sagt.",
+    "warum": "Eine neue Person wird hier mit einem unbestimmten Artikel eingeführt."
+   },
+   {
+    "ziel": "Artikel",
+    "phase": "pruefen",
+    "slot": "artikel-neu",
+    "typ": "tippen",
+    "frage": "Übersetze das lateinische Wort passend zur Situation. Schreibe nur, was in die Lücke gehört.",
+    "beispiel": "Eine Geschichte beginnt. Niemand weiß bisher, wer im Haus wohnt. Dort lebt ___ (serva).",
+    "optionen": [],
+    "ok": [
+     "eine Sklavin",
+     "eine Dienerin",
+     "eine versklavte Frau"
+    ],
+    "alternativen": [
+     "die Sklavin",
+     "der Sklave"
+    ],
+    "hilfe": "Prüfe die Situation und die Anzahl.",
+    "warum": "Wer die Geschichte hört, erfährt erst jetzt von ihr. „Die Sklavin“ würde eine bestimmte, schon bekannte Person meinen."
+   },
+   {
+    "ziel": "Artikel",
+    "phase": "pruefen",
+    "slot": "artikel-bekannt",
+    "typ": "tippen",
+    "frage": "Übersetze das lateinische Wort passend zur Situation. Schreibe nur, was in die Lücke gehört.",
+    "beispiel": "Ein Mann leitet das Haus. Genau dieser Mann kommt wieder. ___ (dominus) kommt zurück.",
+    "optionen": [],
+    "ok": [
+     "der Hausherr",
+     "der Herr",
+     "der Herr des Hauses"
+    ],
+    "alternativen": [
+     "ein Hausherr",
+     "die Hausherrin"
+    ],
+    "hilfe": "Prüfe die Situation und die Anzahl.",
+    "warum": "Zeige gedanklich auf den Mann aus dem ersten Satz. „Ein Hausherr“ könnte auch jemand anderes sein."
+   },
+   {
+    "ziel": "Artikel",
+    "phase": "pruefen",
+    "slot": "artikel-plural",
+    "typ": "tippen",
+    "frage": "Übersetze das lateinische Wort passend zur Situation. Schreibe nur, was in die Lücke gehört.",
+    "beispiel": "Ganz allgemein, ohne eine bestimmte Gruppe zu meinen. ___ (amīcī) helfen einander.",
+    "optionen": [],
+    "ok": [
+     "Freunde"
+    ],
+    "alternativen": [
+     "die Freunde",
+     "ein Freund"
+    ],
+    "hilfe": "Prüfe die Situation und die Anzahl.",
+    "warum": "Setze zum Vergleich „die Freunde“ ein. Dann würde man hier an eine bestimmte Gruppe denken. Gemeint sind Freunde ganz allgemein."
+   },
+   {
+    "slot": "artikel-kontrast",
+    "phase": "ueben",
+    "ziel": "Artikel",
+    "typ": "wahl",
+    "frage": "Du meinst genau die Freunde aus deiner Geschichte. Wie übersetzt du amīcī hier?",
+    "beispiel": "___ sind wieder da.",
+    "optionen": [
+     "Die Freunde",
+     "Freunde",
+     "Ein Freund"
+    ],
+    "ok": [
+     "Die Freunde"
+    ],
+    "hilfe": "Zeige in Gedanken auf die Gruppe aus der Geschichte.",
+    "warum": "Bei dieser bekannten Gruppe steht „die“. Sprichst du ganz allgemein von Freunden, passt auch „Freunde“ ohne Artikel."
+   },
+   {
+    "slot": "artikel-grund",
+    "phase": "pruefen",
+    "ziel": "Artikel",
+    "typ": "tippen",
+    "frage": "Übersetze das Wort in der Lücke. Begründe deine Artikelwahl direkt dahinter mit einem Wort. Trenne beides durch ein Leerzeichen.",
+    "beispiel": "Eine Familie zieht ein. Am Abend packt ___ (familia) die Kisten aus. Es sind dieselben Menschen.",
+    "optionen": [],
+    "ok": [
+     "die Familie bekannt",
+     "die Familie schon bekannt",
+     "die Familie bereits bekannt",
+     "die Familie erwähnt",
+     "die Familie schon erwähnt",
+     "die Familie bereits erwähnt",
+     "die Familie vorher erwähnt",
+     "die Familie eingeführt",
+     "die Familie vorgestellt",
+     "die Familie genannt",
+     "die Familie wiedererwähnt",
+     "die Familie dieselbe",
+     "die Familie dieselben",
+     "die Familie bereits eingeführt",
+     "die Familie schon eingeführt",
+     "die Familie bereits genannt",
+     "die Familie schon genannt",
+     "die Familie bereits vorgestellt",
+     "die Familie schon vorgestellt"
+    ],
+    "alternativen": [
+     "die Familie neu",
+     "eine Familie bekannt"
+    ],
+    "hilfe": "Wer zieht ein? Wer packt die Kisten aus? Frage dich, ob die Leser die Gruppe schon kennen.",
+    "warum": "Die Leser kennen die Familie aus dem ersten Satz. „Eine Familie“ könnte eine andere meinen. Darum passt „die Familie“ mit der Begründung „bekannt“."
    }
   ],
   "parallel": [
@@ -1022,6 +1270,43 @@ const DATA=[
      "amīcī",
      "amīca"
     ]
+   },
+   {
+    "ziel": "Genus",
+    "phase": "pruefen",
+    "slot": "genus-vertiefung",
+    "typ": "tippen",
+    "frage": "Schreibe zuerst das lateinische Genus als Fachbegriff, dann den bestimmten deutschen Artikel. Trenne beide durch ein Leerzeichen.",
+    "beispiel": "serva (Sklavin)",
+    "optionen": [],
+    "ok": [
+     "Femininum die"
+    ],
+    "alternativen": [
+     "Maskulinum die",
+     "Femininum der"
+    ],
+    "hilfe": "Decke die Übersetzung ab und prüfe die Endung. Decke dann das lateinische Wort ab und ergänze den deutschen Artikel.",
+    "warum": "serva endet auf -a. Auf Deutsch sagst du „die Sklavin“."
+   },
+   {
+    "ziel": "Artikel",
+    "phase": "pruefen",
+    "slot": "artikel-vertiefung",
+    "typ": "tippen",
+    "frage": "Übersetze das lateinische Wort passend zur Situation. Schreibe nur, was in die Lücke gehört.",
+    "beispiel": "Du sprichst allgemein über eine Gruppe, ohne einzelne Personen zu meinen. Auch ___ (dominae) brauchen Pausen.",
+    "optionen": [],
+    "ok": [
+     "Hausherrinnen",
+     "Herrinnen"
+    ],
+    "alternativen": [
+     "die Hausherrinnen",
+     "eine Herrin"
+    ],
+    "hilfe": "Prüfe die Situation und die Anzahl.",
+    "warum": "Hier sind mehrere Personen ohne bestimmten Bezug gemeint."
    }
   ]
  },
@@ -1151,8 +1436,8 @@ const DATA=[
   "lessons": [
    {
     "title": "Noch eine Mehrzahl",
-    "body": "negōtium heißt „Aufgabe“ oder „Geschäft“, ōtium „freie Zeit“. Beide gehören zu den sächlichen Nomen. Bei diesen Wörtern wird im Nominativ aus -um ein -a. Sächlich heißt auf Latein Neutrum.",
-    "example": "negōtium → negōtia   ·   eine Aufgabe → mehrere Aufgaben",
+    "body": "„Das Buch“ ist sächlich. Dieses Genus heißt Neutrum. Bei den beiden neuen Nomen dieser Etappe zeigt -um im Nominativ Singular das Neutrum. Im Nominativ Plural wird hier aus -um ein -a.",
+    "example": "negōtium → negōtia · eine Aufgabe → mehrere Aufgaben. Das Genus kann in beiden Sprachen verschieden sein. Hier steht im Deutschen „die Aufgabe“ (Femininum).",
     "why": "Ein -a am Ende kann beides sein. amīca ist eine Freundin. negōtia sind mehrere Aufgaben. Vergleiche immer mit der Einzahlform im Nominativ."
    },
    {
@@ -1498,6 +1783,28 @@ const DATA=[
     ],
     "hilfe": "Welche Verbindung zeigt den Gegensatz zwischen Sitzen und Arbeiten?",
     "warum": "sed zeigt einen Gegensatz. et verbindet mit „und“, nam erklärt einen Grund."
+   },
+   {
+    "slot": "vergleich",
+    "ziel": "Neutrum",
+    "phase": "ueben",
+    "typ": "tippen",
+    "frage": "Vergleiche die beiden Sprachen. Schreibe zuerst das lateinische Genus, dann das deutsche Genus. Verwende die Fachbegriffe.",
+    "beispiel": "ōtium → die Freizeit",
+    "optionen": [],
+    "ok": [
+     "Neutrum Femininum",
+     "Neutrum und Femininum",
+     "Neutrum / Femininum",
+     "Neutrum – Femininum",
+     "Neutrum/Femininum"
+    ],
+    "alternativen": [
+     "Femininum Neutrum",
+     "Femininum Femininum"
+    ],
+    "hilfe": "Halte beide Wörter getrennt. Was zeigt hier -um? Welcher Artikel steht vor Freizeit?",
+    "warum": "ōtium ist wie negōtium ein Neutrum. Im Deutschen heißt es „die Freizeit“. Das ist im Nominativ Singular ein Femininum."
    }
   ],
   "parallel": [
@@ -1551,7 +1858,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-r11-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-e2-genus-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 const valid=(s,item)=>!!norm(s)&&item.ok.some(x=>norm(x)===norm(s))
@@ -1592,15 +1899,18 @@ function tasks(d){
    card(6);rule(0);task(0);card(0);task(1);
    card(3);rule(1);task(2);task(3);
    card(5);card(4);rule(2);task(4);task(5);
-   D(6);card(1);card(2);task(6);rule(3);
+   D(6);rule(4);rule(5);slot("genus-uebung");slot("genus-begruendung");
+   card(1);card(2);task(6);rule(3);
+   rule(6);slot("artikel-uebung");slot("artikel-begruendung");rule(7);slot("artikel-kontrast");
    P(0);D(5);D(2);D(3);P(1);D(1);D(4);
    P(2);L(3);P(3);P(4);P(5);L(6);D(0);
-   L(1);P(6);L(5);L(2);L(0);L(4);
+   L(1);P(6);slot("genus-pruefung");L(5);slot("genus-nachprobe");
+   L(2);L(0);L(4);slot("artikel-neu");slot("artikel-bekannt");slot("artikel-plural");slot("artikel-grund");
  }else if(index===2){
    card(0);card(5);rule(0);task(0);task(1);
    rule(2);task(2);rule(4);card(3);slot('nunc');
    D(5);D(0);task(3);P(0);P(1);P(2);P(3);pause();
-   rule(1);rule(3);task(4);task(5);
+   slot('vergleich');rule(1);rule(3);task(4);task(5);
    card(4);card(1);card(2);rule(5);slot('sed');task(6);task(7);
    D(4);P(4);D(2);D(1);L(4);P(5);L(5);
    D(3);P(6);L(1);P(7);L(0);L(2);L(3);

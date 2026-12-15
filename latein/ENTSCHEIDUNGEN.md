@@ -49,3 +49,13 @@ Bei jeder Übernahme prüft die Projektleitung von sich aus, welche offenen Aufg
 Nach jedem Ergebnis prüft die Leitung Qualität, Abhängigkeiten und sinnvolle Folgeaufgaben. Bei Entscheidungen stellt sie Vor- und Nachteile sowie eine begründete Empfehlung vor.
 
 Bei der Übergabe hält sie in PROJEKTSTATUS.json zu den betroffenen Aufgaben fest, was vorgeschlagen, beauftragt, geprüft oder noch offen ist, wo Ergebnisse liegen und was als Nächstes ansteht. Die neue Leitung prüft vor einer erneuten Vergabe, ob ein Helfer noch aktiv ist oder bereits Ergebnisse vorliegen.
+
+## Unterricht jeder Etappe · verbindliche Doppelprüfung
+
+Vor der Vorlage einer Etappe müssen mindestens zwei am Entwurf unbeteiligte Prüfer die gleiche spielbare Fassung unabhängig beurteilen. ChatGPT und Claude prüfen jeweils alle drei Bereiche. Zwei interne Helfer können vorprüfen. Die externe Gegenprüfung bleibt erforderlich.
+
+- Erklären. Kann ein Anfänger ohne Elternhilfe die Begriffe verstehen und den Lösungsweg an einem Beispiel nachvollziehen? Zeigt die Fehlerhilfe bei einem typischen Irrtum einen anderen Zugang?
+- Üben. Bearbeitet das Kind schrittweise selbst Aufgaben mit wechselnden Beispielen, abnehmenden Hilfen und gezielter Rückmeldung? Für jedes Lernziel einen richtigen und einen typischen falschen Weg durchspielen.
+- Prüfen. Für jedes Kernziel eine eigenständige Leistung ohne verratende Hinweise verlangen. Geprüft wird auch an unbekannten Beispielen. Blindes Raten, Wiedererkennen derselben Lösungen und das Ansammeln von Zufallstreffern gezielt testen. Erfolg mit Hilfe getrennt ausweisen.
+
+Beide Prüfberichte nennen Fassung, konkrete Aufgaben, Testwege, Befunde und ein Ja oder Nein je Bereich. Ein Nein oder eine fehlende Prüfung verhindert die Freigabe. Geänderte Teile und ihre Abhängigkeiten erneut prüfen lassen. Die Projektleitung spielt die Fassung vor der Vorlage selbst auf kleinem Bildschirm durch. Technische Selbsttests allein reichen nicht.

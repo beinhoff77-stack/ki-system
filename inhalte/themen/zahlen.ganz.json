@@ -660,15 +660,19 @@
    {
     "lernziel": "subtrahieren",
     "titel": "Ganze Zahlen subtrahieren",
-    "regel": "Minus eine Zahl heißt: plus die ⟦Gegenzahl⟧. 3 − 8 = 3 + (−8) und 5 − (−3) = 5 + 3.",
+    "regel": "Minus eine Zahl heißt: plus die ⟦Gegenzahl⟧. Aus − (−3) wird + 3. Erst umschreiben, dann rechnen: 5 − (−3) = 5 + 3.",
     "schritte": [
      {
-      "text": "3 − 8: Starte bei 3 und gehe 8 Schritte nach links.",
+      "text": "3 − 8: Von 3 gehst du 8 Schritte nach links, zu ⟦−5⟧.",
       "bild": {
        "punkte": [
         {
          "wert": 3,
          "name": "Start"
+        },
+        {
+         "wert": -5,
+         "name": "Ziel"
         }
        ],
        "boegen": [
@@ -681,27 +685,62 @@
       }
      },
      {
-      "text": "Du landest bei ⟦−5⟧. Dir fehlen 5 €.",
+      "text": "Beobachte: Wird die abgezogene Zahl um 1 kleiner, wird das Ergebnis um 1 größer.",
       "bild": {
-       "punkte": [
-        {
-         "wert": 3,
-         "name": "Start"
-        },
-        {
-         "wert": -5,
-         "name": "Ziel"
-        }
+       "typ": "tabelle",
+       "kopf": [
+        "Rechnung",
+        "5 − 2",
+        "5 − 1",
+        "5 − 0",
+        "5 − (−1)",
+        "5 − (−2)"
+       ],
+       "zeilen": [
+        [
+         "Ergebnis",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7"
+        ]
        ]
       }
      },
      {
-      "text": "5 − (−3): Werden dir 3 € Schulden erlassen, hast du 3 € mehr.",
+      "text": "Also gilt 5 − (−2) = 5 + 2 = ⟦7⟧: Minus minus wird plus.",
       "bild": {
        "punkte": [
         {
          "wert": 5,
          "name": "Start"
+        },
+        {
+         "wert": 7,
+         "name": "Ziel"
+        }
+       ],
+       "boegen": [
+        {
+         "von": 5,
+         "bis": 7,
+         "name": "+2"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Schulden-Bild: Bei 5 − (−3) werden dir 3 € Schulden erlassen. Du hast ⟦8 €⟧.",
+      "bild": {
+       "punkte": [
+        {
+         "wert": 5,
+         "name": "Start"
+        },
+        {
+         "wert": 8,
+         "name": "Ziel"
         }
        ],
        "boegen": [
@@ -714,23 +753,30 @@
       }
      },
      {
-      "text": "Minus minus 3 wird plus 3: 5 + 3 = ⟦8⟧.",
+      "text": "−4 − (−6): Erst umschreiben zu −4 + 6, dann rechnen. Ergebnis: ⟦2⟧.",
       "bild": {
        "punkte": [
         {
-         "wert": 5,
+         "wert": -4,
          "name": "Start"
         },
         {
-         "wert": 8,
+         "wert": 2,
          "name": "Ziel"
+        }
+       ],
+       "boegen": [
+        {
+         "von": -4,
+         "bis": 2,
+         "name": "+6"
         }
        ]
       }
      }
     ],
-    "fehler": "5 − (−3) = 2 ist falsch. Abgezogen werden 3 € Schulden, nicht 3 €. Weniger Schulden heißt mehr Geld.",
-    "einstieg": "Du hast 3 € und kaufst etwas für 8 €. Danach fehlen dir 5 €. Abziehen heißt ⟦subtrahieren⟧ – auch negative Zahlen kann man abziehen.",
+    "fehler": "5 − (−3) = 2 ist falsch: Wer Schulden erlassen bekommt, hat mehr. −18 − (−21) = −39 ist falsch: Beträge addieren gilt nicht. Rechne −18 + 21 = 3.",
+    "einstieg": "Du hast 5 €. Dir werden 3 € Schulden erlassen, das heißt: −3 wird abgezogen. Abziehen heißt ⟦subtrahieren⟧, auch bei negativen Zahlen.",
     "woerter": [
      [
       "subtrahieren",
@@ -9801,6 +9847,312 @@
    "o": {
     "index": 1
    }
+  },
+  {
+   "l": "subtrahieren",
+   "t": "subtrahieren",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Berechne (−9) − (−14)."
+   },
+   "o": {
+    "wert": 5
+   },
+   "c": "(-9) - (-14)",
+   "w": "Gegenzahl addieren: (−9) − (−14) = (−9) + 14. Verschiedene Vorzeichen: Beträge subtrahieren, 14 − 9 = 5. Der größere Betrag (14) ist positiv, also 5.",
+   "h": "Schreibe zuerst um: Aus − (−14) wird + 14. Dann gelten die Regeln fürs Addieren.",
+   "g": "direkt"
+  },
+  {
+   "l": "subtrahieren",
+   "t": "subtrahieren",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Rechnung hat dasselbe Ergebnis wie (−25) − (−6)?"
+   },
+   "a": [
+    "(−25) + 6",
+    "(−25) − 6",
+    "25 + 6",
+    "(−25) + (−6)"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Minus eine negative Zahl heißt: plus die Gegenzahl. Aus (−25) − (−6) wird (−25) + 6 = −19.",
+   "h": "Was wird aus „− (−6)“, wenn du die Subtraktion als Addition schreibst?",
+   "g": "erkennen"
+  },
+  {
+   "l": "subtrahieren",
+   "t": "subtrahieren",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Auf einem Konto stehen −40 €. Die Bank nimmt eine Abbuchung von 25 € zurück. Wie viel Euro zeigt das Konto danach?"
+   },
+   "o": {
+    "wert": -15
+   },
+   "c": "(-40) - (-25)",
+   "w": "Die Abbuchung ist −25 €. Sie wird zurückgenommen, also abgezogen: (−40) − (−25) = (−40) + 25 = −15.",
+   "h": "Eine Abbuchung ist eine negative Zahl. Zurücknehmen heißt: diese Zahl abziehen.",
+   "g": "einkleidung"
+  },
+  {
+   "l": "subtrahieren",
+   "t": "subtrahieren",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Berechne (−12) − (−30) − 25."
+   },
+   "o": {
+    "wert": -7
+   },
+   "c": "(-12) - (-30) - 25",
+   "w": "Erst umschreiben: (−12) − (−30) − 25 = (−12) + 30 − 25. Dann von links: (−12) + 30 = 18 und 18 − 25 = −7.",
+   "h": "Schreibe zuerst um: Aus − (−30) wird + 30. Rechne dann von links nach rechts.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "subtrahieren",
+   "t": "subtrahieren",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Schreibe die Subtraktion als Addition und rechne. Trage die fehlenden Zahlen in der Reihenfolge der Lücken ein.",
+    "schablone": "(−32) − (−19) = (−32) + □ = □",
+    "hinweis": "Trage beide Zahlen ein (mit Minus, falls negativ)."
+   },
+   "o": {
+    "werte": [
+     19,
+     -13
+    ]
+   },
+   "c": [
+    "19",
+    "(-32) + 19"
+   ],
+   "w": "Aus − (−19) wird + 19: (−32) − (−19) = (−32) + 19. Verschiedene Vorzeichen: 32 − 19 = 13, der größere Betrag gehört zu −32, also −13.",
+   "h": "Die erste Lücke ist die Gegenzahl von −19.",
+   "g": "darstellung"
+  },
+  {
+   "l": "subtrahieren",
+   "t": "subtrahieren",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Berechne 35 − (8 − 19)."
+   },
+   "o": {
+    "wert": 46
+   },
+   "c": "35 - (8 - 19)",
+   "w": "Erst die Klammer: 8 − 19 = −11. Dann 35 − (−11) = 35 + 11 = 46.",
+   "h": "Rechne zuerst in der Klammer. Was wird dann aus „35 − (…)“?",
+   "g": "verknuepfen"
+  },
+  {
+   "l": "subtrahieren",
+   "t": "subtrahieren",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Berechne −(15 + 36) − [−98 − (14 + 126)]."
+   },
+   "o": {
+    "wert": 187
+   },
+   "c": "-(15 + 36) - (-98 - (14 + 126))",
+   "w": "Innen zuerst: 15 + 36 = 51 und 14 + 126 = 140. Dann −51 − (−98 − 140) = −51 − (−238) = −51 + 238 = 187.",
+   "h": "Rechne zuerst in den runden Klammern, dann in der eckigen. Das Minus vor einer Klammer gehört zu ihrem Ergebnis.",
+   "g": "pruefung"
+  },
+  {
+   "l": "subtrahieren",
+   "t": "subtrahieren",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Jemand rechnet −(6 − 15) − (−4) = 9 − 4 = 5. Was ist falsch?"
+   },
+   "a": [
+    "Nichts, 5 stimmt.",
+    "Aus − (−4) wird + 4, richtig ist 9 + 4 = 13.",
+    "Die Klammer ergibt −9, es muss −9 − (−4) = −5 heißen."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Die Klammer ist 6 − 15 = −9, mit dem Minus davor wird daraus 9. Dann gilt: 9 − (−4) = 9 + 4 = 13. Der Fehler liegt im letzten Schritt: − (−4) ist + 4.",
+   "h": "Prüfe jeden Schritt einzeln: erst die Klammer, dann das letzte Minus.",
+   "g": "fehler"
+  },
+  {
+   "l": "umkehraufgabe",
+   "t": "gleichungen",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Löse die Gleichung x − (−9) = 4. Wie groß ist x?"
+   },
+   "o": {
+    "wert": -5
+   },
+   "c": "4 - 9",
+   "w": "Aus − (−9) wird + 9, also x + 9 = 4. Umkehraufgabe von plus 9 ist minus 9: x = 4 − 9 = −5. Probe: (−5) − (−9) = 4 ✓",
+   "h": "Schreibe zuerst um: Aus − (−9) wird + 9. Dann kehrst du plus mit minus um.",
+   "g": "direkt"
+  },
+  {
+   "l": "umkehraufgabe",
+   "t": "gleichungen",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Rechnung löst die Gleichung x − (−12) = 5?"
+   },
+   "a": [
+    "x = 5 + 12",
+    "x = 5 − 12",
+    "x = 12 − 5",
+    "x = −5 − 12"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Aus − (−12) wird + 12, also x + 12 = 5. Umkehraufgabe: x = 5 − 12 = −7. Probe: (−7) − (−12) = 5 ✓",
+   "h": "Schreibe die Gleichung zuerst um. Aus − (−12) wird + 12.",
+   "g": "erkennen"
+  },
+  {
+   "l": "umkehraufgabe",
+   "t": "gleichungen",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Auf einem Konto steht nach einer Rückbuchung von 18 € der Kontostand 7 €. Die Bank hat eine Abbuchung von 18 € zurückgenommen. Wie viel Euro standen vorher auf dem Konto?"
+   },
+   "o": {
+    "wert": -11
+   },
+   "c": "7 - 18",
+   "w": "Zurückgenommen heißt: − (−18) wurde gerechnet. Also x − (−18) = 7, das ist x + 18 = 7. Umkehraufgabe: x = 7 − 18 = −11. Probe: (−11) + 18 = 7 ✓",
+   "h": "Die zurückgenommene Abbuchung ist −18. Aufgabe: x − (−18) = 7.",
+   "g": "einkleidung"
+  },
+  {
+   "l": "umkehraufgabe",
+   "t": "gleichungen",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Löse die Gleichung x − (−16) = −7 − 12. Wie groß ist x?"
+   },
+   "o": {
+    "wert": -35
+   },
+   "c": "(-7 - 12) - 16",
+   "w": "Rechts: −7 − 12 = −19. Links: x − (−16) = x + 16, also x + 16 = −19. Umkehraufgabe: x = −19 − 16 = −35. Probe: (−35) − (−16) = −19 ✓",
+   "h": "Rechne zuerst die rechte Seite aus. Schreibe dann links um: Aus − (−16) wird + 16.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "umkehraufgabe",
+   "t": "gleichungen",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Löse durch Umkehren. Trage die fehlenden Zahlen in der Reihenfolge der Lücken ein.",
+    "schablone": "x − (−21) = −8 wird zu x = −8 − □ = □",
+    "hinweis": "Trage beide Zahlen ein (mit Minus, falls negativ)."
+   },
+   "o": {
+    "werte": [
+     21,
+     -29
+    ]
+   },
+   "c": [
+    "21",
+    "-8 - 21"
+   ],
+   "w": "Aus − (−21) wird + 21, also x + 21 = −8. Umkehraufgabe: x = −8 − 21 = −29. Probe: (−29) − (−21) = −8 ✓",
+   "h": "Die erste Lücke ist die Zahl, die in x + □ = −8 steht.",
+   "g": "darstellung"
+  },
+  {
+   "l": "umkehraufgabe",
+   "t": "gleichungen",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Von einer Zahl wird −9 abgezogen, danach werden 14 addiert. Das Ergebnis ist −20. Wie heißt die Zahl?"
+   },
+   "o": {
+    "wert": -43
+   },
+   "c": "-20 - 14 - 9",
+   "w": "Rückwärts: Erst − 14 (Umkehrung von + 14): −20 − 14 = −34. Dann Umkehrung von − (−9): minus 9. −34 − 9 = −43. Probe: (−43) − (−9) = −34 und −34 + 14 = −20 ✓",
+   "h": "Gehe die Schritte rückwärts. Die Umkehrung von „− (−9)“ ist „− 9“.",
+   "g": "rueckwaerts"
+  },
+  {
+   "l": "umkehraufgabe",
+   "t": "gleichungen",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Jemand löst x − (−8) = −3 so: x = −3 + 8 = 5. Was ist falsch?"
+   },
+   "a": [
+    "Nichts, x = 5 stimmt.",
+    "Rückwärts wird aus + 8 ein − 8: x = −3 − 8 = −11.",
+    "Es muss x = 3 − 8 = −5 heißen."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Aus − (−8) wird + 8, also x + 8 = −3. Die Umkehraufgabe von plus 8 ist minus 8: x = −3 − 8 = −11. Probe: (−11) − (−8) = −3 ✓. Mit x = 5 käme 5 + 8 = 13 heraus.",
+   "h": "Mach die Probe: Setze x = 5 in die Gleichung ein.",
+   "g": "fehler"
+  },
+  {
+   "l": "umkehraufgabe",
+   "t": "gleichungen",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Für welche Zahl a hat die Gleichung x − (−a) = 10 die Lösung x = 3?"
+   },
+   "o": {
+    "wert": 7
+   },
+   "c": "10 - 3",
+   "w": "Mit x = 3 gilt 3 − (−a) = 10, also 3 + a = 10. Umkehraufgabe: a = 10 − 3 = 7. Probe: 3 − (−7) = 10 ✓",
+   "h": "Setze x = 3 ein und schreibe um: Aus − (−a) wird + a.",
+   "g": "parameter"
   }
  ]
 }

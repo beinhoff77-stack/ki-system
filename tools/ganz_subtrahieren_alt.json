@@ -1,0 +1,73 @@
+{
+ "GS/einstieg": "Du hast 3 € und kaufst etwas für 8 €. Danach fehlen dir 5 €. Abziehen heißt ⟦subtrahieren⟧ – auch negative Zahlen kann man abziehen.",
+ "GS/regel": "Minus eine Zahl heißt: plus die ⟦Gegenzahl⟧. 3 − 8 = 3 + (−8) und 5 − (−3) = 5 + 3.",
+ "GS/schritte": [
+  {
+   "text": "3 − 8: Starte bei 3 und gehe 8 Schritte nach links.",
+   "bild": {
+    "punkte": [
+     {
+      "wert": 3,
+      "name": "Start"
+     }
+    ],
+    "boegen": [
+     {
+      "von": 3,
+      "bis": -5,
+      "name": "−8"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Du landest bei ⟦−5⟧. Dir fehlen 5 €.",
+   "bild": {
+    "punkte": [
+     {
+      "wert": 3,
+      "name": "Start"
+     },
+     {
+      "wert": -5,
+      "name": "Ziel"
+     }
+    ]
+   }
+  },
+  {
+   "text": "5 − (−3): Werden dir 3 € Schulden erlassen, hast du 3 € mehr.",
+   "bild": {
+    "punkte": [
+     {
+      "wert": 5,
+      "name": "Start"
+     }
+    ],
+    "boegen": [
+     {
+      "von": 5,
+      "bis": 8,
+      "name": "+3"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Minus minus 3 wird plus 3: 5 + 3 = ⟦8⟧.",
+   "bild": {
+    "punkte": [
+     {
+      "wert": 5,
+      "name": "Start"
+     },
+     {
+      "wert": 8,
+      "name": "Ziel"
+     }
+    ]
+   }
+  }
+ ],
+ "GS/fehler": "5 − (−3) = 2 ist falsch. Abgezogen werden 3 € Schulden, nicht 3 €. Weniger Schulden heißt mehr Geld."
+}

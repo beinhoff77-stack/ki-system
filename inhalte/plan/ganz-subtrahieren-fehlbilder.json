@@ -1,0 +1,550 @@
+{
+ "stand": "2026-12-15",
+ "auftrag": "helfer-ganz-subtrahieren",
+ "hinweis": "Fehlbilder der 19 neuen Aufgaben (3 Test, 16 Übungen; in_themen_datei = steht schon in der Themen-Datei). antwort = falsche Antwort (zahl, luecken: Zahl; auswahl: Text der Option mit index, 0-basiert), luecke 1-basiert, c = Rechnung (exakt nachgerechnet beim Erzeugen), beschreibung = Rückmeldung an das Kind (Prüfauftrag, keine Diagnose). platz folgt aus der Datenbank (reihenfolge nach dem Einspielen).",
+ "aufgaben": [
+  {
+   "frage": "Berechne (−15) − (−23).",
+   "thema": "zahlen.ganz",
+   "lernkarte": "subtrahieren",
+   "pool": "test",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "platz": null,
+   "in_themen_datei": false,
+   "fehlbilder": [
+    {
+     "antwort": -38,
+     "c": "-15-23",
+     "beschreibung": "Prüfe das zweite Minus: Aus − (−23) wird + 23. Schreibe um in (−15) + 23 und rechne dann.",
+     "fehlfall": "nicht_gedreht"
+    },
+    {
+     "antwort": 38,
+     "c": "15+23",
+     "beschreibung": "Kann es sein, dass du die Beträge 15 und 23 addiert hast? Das gilt nur bei gleichen Vorzeichen. Schreibe erst um in (−15) + 23: Die Vorzeichen sind verschieden.",
+     "fehlfall": "betraege_addiert"
+    }
+   ]
+  },
+  {
+   "frage": "Berechne 38 − (−17).",
+   "thema": "zahlen.ganz",
+   "lernkarte": "subtrahieren",
+   "pool": "test",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "platz": null,
+   "in_themen_datei": false,
+   "fehlbilder": [
+    {
+     "antwort": 21,
+     "c": "38-17",
+     "beschreibung": "Prüfe das zweite Minus: Aus − (−17) wird + 17. Schreibe um in 38 + 17 und rechne dann.",
+     "fehlfall": "nicht_gedreht"
+    },
+    {
+     "antwort": -21,
+     "c": "17-38",
+     "beschreibung": "Kann es sein, dass du die kleinere von der größeren Zahl abgezogen hast? Es wird die −17 von der 38 abgezogen, nicht umgekehrt.",
+     "fehlfall": "vertauscht"
+    }
+   ]
+  },
+  {
+   "frage": "Berechne (−9) − (−14).",
+   "thema": "zahlen.ganz",
+   "lernkarte": "subtrahieren",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "zahl",
+   "platz": null,
+   "in_themen_datei": true,
+   "fehlbilder": [
+    {
+     "antwort": -23,
+     "c": "-9-14",
+     "beschreibung": "Prüfe das zweite Minus: Aus − (−14) wird + 14. Schreibe um in (−9) + 14 und rechne dann.",
+     "fehlfall": "nicht_gedreht"
+    },
+    {
+     "antwort": 23,
+     "c": "9+14",
+     "beschreibung": "Kann es sein, dass du die Beträge 9 und 14 addiert hast? Das gilt nur bei gleichen Vorzeichen. Schreibe erst um in (−9) + 14: Die Vorzeichen sind verschieden.",
+     "fehlfall": "betraege_addiert"
+    },
+    {
+     "antwort": -5,
+     "c": "-(14-9)",
+     "beschreibung": "Prüfe das Vorzeichen des Ergebnisses: Der größere Betrag 14 gehört zur positiven Zahl +14, nicht zur negativen.",
+     "fehlfall": "vorzeichen_falsch"
+    }
+   ]
+  },
+  {
+   "frage": "Welche Rechnung hat dasselbe Ergebnis wie (−25) − (−6)?",
+   "thema": "zahlen.ganz",
+   "lernkarte": "subtrahieren",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "platz": null,
+   "in_themen_datei": true,
+   "fehlbilder": [
+    {
+     "c": "-25-6",
+     "beschreibung": "Prüfe das zweite Minus: Bei − (−6) wird aus den zwei Minuszeichen ein Plus. Hier ist es ein Minus geblieben.",
+     "fehlfall": "nicht_gedreht",
+     "index": 1,
+     "antwort": "(−25) − 6"
+    },
+    {
+     "c": "25+6",
+     "beschreibung": "Kann es sein, dass du nur die Beträge 25 und 6 addiert hast? Die −25 bleibt negativ.",
+     "fehlfall": "betraege_addiert",
+     "index": 2,
+     "antwort": "25 + 6"
+    },
+    {
+     "c": "-25+(-6)",
+     "beschreibung": "Prüfe die zweite Zahl: Bei − (−6) wird die −6 abgezogen, also kommt + 6 dazu, nicht + (−6).",
+     "fehlfall": "falsch_umgekehrt",
+     "index": 3,
+     "antwort": "(−25) + (−6)"
+    }
+   ]
+  },
+  {
+   "frage": "Auf einem Konto stehen −40 €. Die Bank nimmt eine Abbuchung von 25 € zurück. Wie viel Euro zeigt das Konto danach?",
+   "thema": "zahlen.ganz",
+   "lernkarte": "subtrahieren",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "antwortform": "zahl",
+   "platz": null,
+   "in_themen_datei": true,
+   "fehlbilder": [
+    {
+     "antwort": -65,
+     "c": "-40-25",
+     "beschreibung": "Kann es sein, dass du noch einmal 25 € abgezogen hast? Die Abbuchung wird zurückgenommen, das Konto wird besser, nicht schlechter.",
+     "fehlfall": "nicht_gedreht"
+    },
+    {
+     "antwort": 65,
+     "c": "40+25",
+     "beschreibung": "Prüfe das Vorzeichen: Das Konto steht im Minus und bleibt es, denn die Rückbuchung von 25 € gleicht nicht die ganzen 40 € aus.",
+     "fehlfall": "betraege_addiert"
+    },
+    {
+     "antwort": 15,
+     "c": "40-25",
+     "beschreibung": "Kann es sein, dass du das Minus des Ergebnisses vergessen hast? Es fehlen weiterhin Euro auf dem Konto.",
+     "fehlfall": "minus_vergessen"
+    }
+   ]
+  },
+  {
+   "frage": "Berechne (−12) − (−30) − 25.",
+   "thema": "zahlen.ganz",
+   "lernkarte": "subtrahieren",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "antwortform": "zahl",
+   "platz": null,
+   "in_themen_datei": true,
+   "fehlbilder": [
+    {
+     "antwort": -67,
+     "c": "-12-30-25",
+     "beschreibung": "Prüfe das zweite Minus: Aus − (−30) wird + 30. Schreibe um in (−12) + 30 und rechne dann.",
+     "fehlfall": "nicht_gedreht"
+    },
+    {
+     "antwort": 7,
+     "c": "25-18",
+     "beschreibung": "Kann es sein, dass du 25 − 18 gerechnet hast? Von 18 werden 25 abgezogen, das Ergebnis liegt unter null.",
+     "fehlfall": "vertauscht"
+    }
+   ]
+  },
+  {
+   "frage": "Schreibe die Subtraktion als Addition und rechne. Trage die fehlenden Zahlen in der Reihenfolge der Lücken ein.",
+   "thema": "zahlen.ganz",
+   "lernkarte": "subtrahieren",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "antwortform": "luecken",
+   "platz": null,
+   "in_themen_datei": true,
+   "fehlbilder": [
+    {
+     "antwort": -19,
+     "c": "-19",
+     "beschreibung": "Prüfe das zweite Minus: Aus − (−19) wird + 19. Die Gegenzahl von −19 ist 19.",
+     "fehlfall": "nicht_gedreht",
+     "luecke": 1
+    },
+    {
+     "antwort": -51,
+     "c": "-32-19",
+     "beschreibung": "Kann es sein, dass du −32 − 19 gerechnet hast? Aus − (−19) wird + 19: Rechne (−32) + 19.",
+     "fehlfall": "nicht_gedreht",
+     "luecke": 2
+    },
+    {
+     "antwort": 51,
+     "c": "32+19",
+     "beschreibung": "Kann es sein, dass du die Beträge 32 und 19 addiert hast? Die Vorzeichen von −32 und +19 sind verschieden.",
+     "fehlfall": "betraege_addiert",
+     "luecke": 2
+    },
+    {
+     "antwort": 13,
+     "c": "32-19",
+     "beschreibung": "Prüfe das Vorzeichen: Der größere Betrag 32 gehört zur negativen Zahl −32.",
+     "fehlfall": "minus_vergessen",
+     "luecke": 2
+    }
+   ]
+  },
+  {
+   "frage": "Berechne 35 − (8 − 19).",
+   "thema": "zahlen.ganz",
+   "lernkarte": "subtrahieren",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "verknuepfen",
+   "antwortform": "zahl",
+   "platz": null,
+   "in_themen_datei": true,
+   "fehlbilder": [
+    {
+     "antwort": 24,
+     "c": "35-11",
+     "beschreibung": "Prüfe das Ergebnis der Klammer: 8 − 19 ist negativ. Aus 35 − (−11) wird 35 + 11.",
+     "fehlfall": "nicht_gedreht"
+    },
+    {
+     "antwort": 8,
+     "c": "35-8-19",
+     "beschreibung": "Kann es sein, dass du die Klammer weggelassen hast? Das Minus vor der Klammer gilt für die ganze Klammer.",
+     "fehlfall": "klammer_nicht_beachtet"
+    }
+   ]
+  },
+  {
+   "frage": "Berechne −(15 + 36) − [−98 − (14 + 126)].",
+   "thema": "zahlen.ganz",
+   "lernkarte": "subtrahieren",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "pruefung",
+   "antwortform": "zahl",
+   "platz": null,
+   "in_themen_datei": true,
+   "fehlbilder": [
+    {
+     "antwort": 289,
+     "c": "15+36+98+14+126",
+     "beschreibung": "Kann es sein, dass du alle Zahlen addiert hast? Rechne klammerweise von innen nach außen und beachte jedes Minus vor einer Klammer.",
+     "fehlfall": "alle_addiert"
+    },
+    {
+     "antwort": -289,
+     "c": "-51-238",
+     "beschreibung": "Prüfe das letzte Minus: Vor der eckigen Klammer steht − (−238). Daraus wird + 238.",
+     "fehlfall": "nicht_gedreht"
+    }
+   ]
+  },
+  {
+   "frage": "Jemand rechnet −(6 − 15) − (−4) = 9 − 4 = 5. Was ist falsch?",
+   "thema": "zahlen.ganz",
+   "lernkarte": "subtrahieren",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "fehler",
+   "antwortform": "auswahl",
+   "platz": null,
+   "in_themen_datei": true,
+   "fehlbilder": [
+    {
+     "c": "5",
+     "beschreibung": "Prüfe den letzten Schritt: Was wird aus „9 − (−4)“? Rechne die Aufgabe noch einmal selbst.",
+     "fehlfall": "rechnung_stimmt",
+     "index": 0,
+     "antwort": "Nichts, 5 stimmt."
+    },
+    {
+     "c": "-5",
+     "beschreibung": "Prüfe das Minus vor der Klammer: −(6 − 15) ist −(−9) und damit +9, nicht −9.",
+     "fehlfall": "minus_vor_klammer_vergessen",
+     "index": 2,
+     "antwort": "Die Klammer ergibt −9, es muss −9 − (−4) = −5 heißen."
+    }
+   ]
+  },
+  {
+   "frage": "In der Rechnung fehlen zwei Vorzeichen: (? 13) − (−26) = ? 13. Welche Vorzeichen gehören an die Stellen?",
+   "thema": "zahlen.ganz",
+   "lernkarte": "umkehraufgabe",
+   "pool": "test",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "platz": null,
+   "in_themen_datei": false,
+   "fehlbilder": [
+    {
+     "c": "13-(-26)",
+     "beschreibung": "Prüfe die Rechnung links: Mit +13 am Anfang kommt 13 − (−26) = 13 + 26 heraus. Passt das Ergebnis?",
+     "fehlfall": "vorzeichen_verloren",
+     "index": 1,
+     "antwort": "erstes +, zweites +"
+    },
+    {
+     "c": "-13-(-26)",
+     "beschreibung": "Prüfe das Ergebnis rechts: Rechne die linke Seite aus. Kommt −13 oder 13 heraus?",
+     "fehlfall": "falsch_umgekehrt",
+     "index": 2,
+     "antwort": "erstes −, zweites −"
+    },
+    {
+     "c": "13-(-26)",
+     "beschreibung": "Prüfe die linke Seite: Mit +13 am Anfang wird 13 + 26 gerechnet. Das kann weder 13 noch −13 sein.",
+     "fehlfall": "vorzeichen_verloren",
+     "index": 3,
+     "antwort": "erstes +, zweites −"
+    }
+   ]
+  },
+  {
+   "frage": "Löse die Gleichung x − (−9) = 4. Wie groß ist x?",
+   "thema": "zahlen.ganz",
+   "lernkarte": "umkehraufgabe",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "zahl",
+   "platz": null,
+   "in_themen_datei": true,
+   "fehlbilder": [
+    {
+     "antwort": 13,
+     "c": "4+9",
+     "beschreibung": "Kann es sein, dass du 4 + 9 gerechnet hast? Die Gleichung heißt x + 9 = 4, also wird 9 abgezogen.",
+     "fehlfall": "nicht_umgekehrt"
+    },
+    {
+     "antwort": -13,
+     "c": "-(4+9)",
+     "beschreibung": "Prüfe die Probe: Setze dein Ergebnis für x ein und rechne x − (−9) aus.",
+     "fehlfall": "vorzeichen_falsch"
+    }
+   ]
+  },
+  {
+   "frage": "Welche Rechnung löst die Gleichung x − (−12) = 5?",
+   "thema": "zahlen.ganz",
+   "lernkarte": "umkehraufgabe",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "platz": null,
+   "in_themen_datei": true,
+   "fehlbilder": [
+    {
+     "c": "5+12",
+     "beschreibung": "Prüfe die Umkehrung: Aus x + 12 = 5 wird x = 5 − 12, nicht 5 + 12. Probe: Setze x ein.",
+     "fehlfall": "nicht_umgekehrt",
+     "index": 0,
+     "antwort": "x = 5 + 12"
+    },
+    {
+     "c": "12-5",
+     "beschreibung": "Kann es sein, dass du die Zahlen vertauscht hast? Gesucht ist x = 5 − 12.",
+     "fehlfall": "vertauscht",
+     "index": 2,
+     "antwort": "x = 12 − 5"
+    },
+    {
+     "c": "-5-12",
+     "beschreibung": "Prüfe das Vorzeichen der 5: Die Zahl rechts vom Gleichheitszeichen ist +5.",
+     "fehlfall": "vorzeichen_falsch",
+     "index": 3,
+     "antwort": "x = −5 − 12"
+    }
+   ]
+  },
+  {
+   "frage": "Auf einem Konto steht nach einer Rückbuchung von 18 € der Kontostand 7 €. Die Bank hat eine Abbuchung von 18 € zurückgenommen. Wie viel Euro standen vorher auf dem Konto?",
+   "thema": "zahlen.ganz",
+   "lernkarte": "umkehraufgabe",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "antwortform": "zahl",
+   "platz": null,
+   "in_themen_datei": true,
+   "fehlbilder": [
+    {
+     "antwort": 25,
+     "c": "7+18",
+     "beschreibung": "Kann es sein, dass du 7 + 18 gerechnet hast? Vorher war weniger auf dem Konto, nicht mehr.",
+     "fehlfall": "nicht_umgekehrt"
+    },
+    {
+     "antwort": 11,
+     "c": "18-7",
+     "beschreibung": "Prüfe die Probe: Mit 11 € vorher hätte die Rückbuchung von 18 € das Konto nicht auf 7 € gebracht.",
+     "fehlfall": "vertauscht"
+    }
+   ]
+  },
+  {
+   "frage": "Löse die Gleichung x − (−16) = −7 − 12. Wie groß ist x?",
+   "thema": "zahlen.ganz",
+   "lernkarte": "umkehraufgabe",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "antwortform": "zahl",
+   "platz": null,
+   "in_themen_datei": true,
+   "fehlbilder": [
+    {
+     "antwort": -3,
+     "c": "-19+16",
+     "beschreibung": "Kann es sein, dass du −19 + 16 gerechnet hast? Aus x + 16 = −19 wird x = −19 − 16.",
+     "fehlfall": "nicht_umgekehrt"
+    },
+    {
+     "antwort": 35,
+     "c": "19+16",
+     "beschreibung": "Prüfe das Vorzeichen: Die rechte Seite ist −19, nicht 19.",
+     "fehlfall": "vorzeichen_falsch"
+    }
+   ]
+  },
+  {
+   "frage": "Löse durch Umkehren. Trage die fehlenden Zahlen in der Reihenfolge der Lücken ein.",
+   "thema": "zahlen.ganz",
+   "lernkarte": "umkehraufgabe",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "antwortform": "luecken",
+   "platz": null,
+   "in_themen_datei": true,
+   "fehlbilder": [
+    {
+     "antwort": -21,
+     "c": "-21",
+     "beschreibung": "Prüfe das zweite Minus: Aus − (−21) wird + 21. Die Zahl, die abgezogen wird, ist 21.",
+     "fehlfall": "nicht_gedreht",
+     "luecke": 1
+    },
+    {
+     "antwort": 13,
+     "c": "-8+21",
+     "beschreibung": "Kann es sein, dass du −8 + 21 gerechnet hast? Aus x + 21 = −8 wird x = −8 − 21.",
+     "fehlfall": "nicht_umgekehrt",
+     "luecke": 2
+    },
+    {
+     "antwort": 29,
+     "c": "8+21",
+     "beschreibung": "Prüfe das Vorzeichen: Die rechte Seite ist −8, nicht 8.",
+     "fehlfall": "vorzeichen_falsch",
+     "luecke": 2
+    }
+   ]
+  },
+  {
+   "frage": "Von einer Zahl wird −9 abgezogen, danach werden 14 addiert. Das Ergebnis ist −20. Wie heißt die Zahl?",
+   "thema": "zahlen.ganz",
+   "lernkarte": "umkehraufgabe",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "rueckwaerts",
+   "antwortform": "zahl",
+   "platz": null,
+   "in_themen_datei": true,
+   "fehlbilder": [
+    {
+     "antwort": -25,
+     "c": "-20-14+9",
+     "beschreibung": "Kann es sein, dass du bei „− (−9)“ plus 9 zurückgerechnet hast? Aus x + 9 wird beim Rückwärtsrechnen − 9.",
+     "fehlfall": "falsch_umgekehrt"
+    },
+    {
+     "antwort": 3,
+     "c": "-20+14+9",
+     "beschreibung": "Prüfe die Richtung: Rückwärts wird aus plus 14 ein minus 14.",
+     "fehlfall": "nicht_umgekehrt"
+    }
+   ]
+  },
+  {
+   "frage": "Jemand löst x − (−8) = −3 so: x = −3 + 8 = 5. Was ist falsch?",
+   "thema": "zahlen.ganz",
+   "lernkarte": "umkehraufgabe",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "fehler",
+   "antwortform": "auswahl",
+   "platz": null,
+   "in_themen_datei": true,
+   "fehlbilder": [
+    {
+     "c": "5-(-8)",
+     "beschreibung": "Prüfe mit der Probe: Setze x = 5 ein und rechne 5 − (−8) aus. Kommt −3 heraus?",
+     "fehlfall": "rechnung_stimmt",
+     "index": 0,
+     "antwort": "Nichts, x = 5 stimmt."
+    },
+    {
+     "c": "3-8",
+     "beschreibung": "Prüfe das Vorzeichen der 3: Rechts vom Gleichheitszeichen steht −3.",
+     "fehlfall": "vorzeichen_falsch",
+     "index": 2,
+     "antwort": "Es muss x = 3 − 8 = −5 heißen."
+    }
+   ]
+  },
+  {
+   "frage": "Für welche Zahl a hat die Gleichung x − (−a) = 10 die Lösung x = 3?",
+   "thema": "zahlen.ganz",
+   "lernkarte": "umkehraufgabe",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "parameter",
+   "antwortform": "zahl",
+   "platz": null,
+   "in_themen_datei": true,
+   "fehlbilder": [
+    {
+     "antwort": 13,
+     "c": "10+3",
+     "beschreibung": "Kann es sein, dass du 10 + 3 gerechnet hast? Aus 3 + a = 10 wird a = 10 − 3.",
+     "fehlfall": "nicht_umgekehrt"
+    },
+    {
+     "antwort": -7,
+     "c": "3-10",
+     "beschreibung": "Kann es sein, dass du 3 − 10 gerechnet hast? Gesucht ist die Zahl, die zu 3 addiert 10 ergibt. Probe: Setze a ein.",
+     "fehlfall": "vertauscht"
+    }
+   ]
+  }
+ ]
+}

@@ -708,27 +708,27 @@ const DATA=[
   "lessons": [
    {
     "title": "Ein Name für jemanden oder etwas",
-    "body": "„Freundin“ nennt eine Person. „Familie“ nennt eine Gruppe. Solche Wörter heißen Nomen, Namenwörter oder Substantive. Ihre Form kann sich je nach Rolle im Satz ändern. Das nennen wir Fall. Der Nominativ ist der Wer-oder-was-Fall.",
+    "body": "„Freundin“ und „Familie“ sind Namenwörter. Sie heißen auch Nomen oder Substantive. Je nach Rolle im Satz ändert sich ihr Fall. Das Fachwort für Fall ist Kasus. Der Wer-oder-was-Fall heißt Nominativ.",
     "example": "Wer ist da? Die Freundin. → amīca",
-    "why": "Ein lateinisches Wort wie amīca kann „eine Freundin“ oder „die Freundin“ bedeuten. Welches besser passt, zeigt die Situation. „Der“, „die“ und „das“ heißen bestimmte Artikel."
+    "why": "Der Kasus ist der Fall. Der Nominativ ist ein bestimmter Fall. „Der“, „die“ und „das“ heißen bestimmte Artikel. Sie stehen im Deutschen vor einem Nomen."
    },
    {
     "title": "Aus einer werden mehrere",
     "body": "Eine Freundin ist Einzahl. Dafür sagt man auch Singular. Mehrere Freundinnen sind Mehrzahl oder Plural. Bei unseren Nomen auf -a wird im Nominativ aus -a ein -ae.",
     "example": "amīca → amīcae   ·   eine Freundin → mehrere Freundinnen",
-    "why": "Vergleiche amīc-a und amīc-ae. Der gemeinsame Teil ist amīc-. Nur die Endung ändert sich."
+    "why": "Die grammatische Zahl heißt Numerus. Bei amīc-a und amīc-ae ändert sich der Numerus. Der Kasus bleibt gleich. Beide Formen stehen hier im Nominativ."
    },
    {
     "title": "Wenn das Wort auf -us endet",
-    "body": "Unsere Nomen auf -us bilden den Nominativ Plural anders. Tausche das ganze -us gegen -ī.",
+    "body": "Bei unseren Nomen auf -us wird im Nominativ Plural aus -us ein langes -ī. Der Teil vor der Endung bleibt gleich. Diesen Basisteil nennt man Wortstock.",
     "example": "amīc | us → amīc | ī",
-    "why": "amīcī bedeutet hier „Freunde“. Am Schluss steht ein langes ī."
+    "why": "Bei amīcus und amīcī bleibt amīc gleich. Wenn du Wortstock und Endung trennst, schreibst du zum Beispiel „amīc us“."
    },
    {
     "title": "Eine Gruppe zählt als eins",
     "body": "Eine Familie kann aus vielen Menschen bestehen. Für die Wortform zählt, wie viele Familien gemeint sind.",
     "example": "familia → eine Familie",
-    "why": "Selbst zehn Menschen können zusammen eine einzige familia sein."
+    "why": "Selbst zehn Menschen können zusammen eine einzige familia sein. Für die Zahl der Formen zählt hier, wie viele Familien du meinst."
    },
    {
     "title": "Genus im Deutschen",
@@ -753,6 +753,12 @@ const DATA=[
     "body": "In der Mehrzahl gibt es kein „ein“ oder „eine“. Wenn du von mehreren sprichst und offen bleibt, welche genau, lässt du den Artikel weg.",
     "example": "Auf dem Platz spielen Kinder. Die Kinder lachen.",
     "why": "Im ersten Satz kommen Kinder neu ins Spiel. Der zweite Satz meint genau diese Kinder. Deshalb steht jetzt „die“."
+   },
+   {
+    "title": "Wie ändern sich Nomen?",
+    "body": "„Der Freund“ und „dem Freund“ zeigen zwei Fälle. „Der Freund“ und „die Freunde“ zeigen zwei Zahlen. Ein Nomen nach Fall und Zahl zu verändern heißt deklinieren.",
+    "example": "amīca → amīcae · amīcus → amīcī",
+    "why": "Eine Gruppe mit demselben Muster heißt Deklination. Bei den Nomen dieser Etappe erkennst du die a-Deklination an -a und die o-Deklination an -us im Nominativ Singular."
    }
   ],
   "tasks": [
@@ -1220,6 +1226,223 @@ const DATA=[
     ],
     "hilfe": "Wer zieht ein? Wer packt die Kisten aus? Frage dich, ob die Leser die Gruppe schon kennen.",
     "warum": "Die Leser kennen die Familie aus dem ersten Satz. „Eine Familie“ könnte eine andere meinen. Darum passt „die Familie“ mit der Begründung „bekannt“."
+   },
+   {
+    "slot": "fach-kasus",
+    "ziel": "Fachsprache",
+    "phase": "ueben",
+    "typ": "wahl",
+    "frage": "Welche beiden Fachwörter bedeuten Fall und Zahl? Achte auf die Reihenfolge.",
+    "beispiel": "Fall · Zahl",
+    "ok": [
+     "Kasus und Numerus"
+    ],
+    "optionen": [
+     "Kasus und Numerus",
+     "Numerus und Kasus",
+     "Nominativ und Singular"
+    ],
+    "hilfe": "Der Nominativ ist ein Beispiel für einen Fall.",
+    "warum": "Kasus fragt nach dem Fall, Numerus nach Einzahl oder Mehrzahl."
+   },
+   {
+    "slot": "fach-zahl",
+    "ziel": "Fachsprache",
+    "phase": "ueben",
+    "typ": "wahl",
+    "frage": "Was ändert sich hier?",
+    "beispiel": "amīca → amīcae · eine Freundin → mehrere Freundinnen",
+    "ok": [
+     "Der Numerus"
+    ],
+    "optionen": [
+     "Der Numerus",
+     "Der Kasus",
+     "Kasus und Numerus"
+    ],
+    "hilfe": "Frage zweimal „Wer ist da?“.",
+    "warum": "Beide Formen stehen hier im Nominativ. Nur die Zahl wechselt."
+   },
+   {
+    "slot": "fach-stock",
+    "ziel": "Fachsprache",
+    "phase": "ueben",
+    "typ": "tippen",
+    "frage": "Trenne Wortstock und Endung durch ein Leerzeichen.",
+    "beispiel": "domina",
+    "ok": [
+     "domin a",
+     "domin-a",
+     "domin | a",
+     "domin+a",
+     "domin + a"
+    ],
+    "alternativen": [
+     "domina",
+     "domin"
+    ],
+    "hilfe": "Nimm die Endung der Einzahl ab und behalte beide Teile.",
+    "warum": "domin ist der Wortstock. Das letzte a ist die Endung."
+   },
+   {
+    "slot": "fach-pruefstock",
+    "ziel": "Fachsprache",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Trenne Wortstock und Endung durch ein Leerzeichen.",
+    "beispiel": "Zerlege servus.",
+    "ok": [
+     "serv us",
+     "serv-us",
+     "serv | us",
+     "serv + us",
+     "serv+us"
+    ],
+    "alternativen": [
+     "serv",
+     "servus"
+    ],
+    "hilfe": "Welche Endung verschwindet, wenn du die Mehrzahl bildest?",
+    "warum": "serv bleibt gleich. Das ganze -us bildet die Endung."
+   },
+   {
+    "slot": "fach-pruefgruppe",
+    "ziel": "Fachsprache",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Zu welchen Deklinationen gehören die Nomen? Schreibe für jedes Nomen den Buchstaben seiner Gruppe. Trenne mit einem Leerzeichen.",
+    "beispiel": "familia · dominus",
+    "ok": [
+     "a o",
+     "a und o",
+     "a / o",
+     "a/o",
+     "a-Deklination o-Deklination"
+    ],
+    "alternativen": [
+     "o a",
+     "a a"
+    ],
+    "hilfe": "Vergleiche jeweils die Endung im Nominativ Singular.",
+    "warum": "familia folgt der a-Deklination. dominus gehört wie amīcus zur o-Deklination.",
+    "nachprobe": {
+     "ziel": "Fachsprache",
+     "slot": "gruppe-neu",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Schreibe die Buchstaben der beiden Deklinationen der Reihe nach mit Leerzeichen.",
+     "beispiel": "servus · serva",
+     "optionen": [],
+     "ok": [
+      "o a",
+      "o und a",
+      "o / a",
+      "o/a",
+      "o-Deklination a-Deklination"
+     ],
+     "alternativen": [
+      "a o",
+      "o o"
+     ],
+     "hilfe": "Lies nur die Endungen der Einzahl.",
+     "warum": "Bei unseren Wörtern weist -us auf die o-Deklination und -a auf die a-Deklination hin."
+    }
+   },
+   {
+    "slot": "fach-pruefwort",
+    "ziel": "Fachsprache",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Welches deutsche Verb bedeutet „ein Nomen nach Fall und Zahl verändern“? Schreibe den Infinitiv.",
+    "beispiel": "Du bildest verschiedene Formen von serva.",
+    "ok": [
+     "deklinieren"
+    ],
+    "alternativen": [
+     "Kasus",
+     "Numerus"
+    ],
+    "hilfe": "Gesucht ist ein Verb. Die Gruppe heißt Deklination.",
+    "warum": "Wenn du die Formen eines Nomens bildest, deklinierst du es.",
+    "nachprobe": {
+     "ziel": "Fachsprache",
+     "slot": "formen-neu",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Wie heißt es, verschiedene Formen eines Nomens zu bilden? Schreibe ein Verb in der Grundform.",
+     "beispiel": "Einzahl und Mehrzahl von familia",
+     "optionen": [],
+     "ok": [
+      "deklinieren"
+     ],
+     "alternativen": [
+      "Deklination",
+      "Numerus"
+     ],
+     "hilfe": "Die Tätigkeit hat einen anderen Namen als die Gruppe.",
+     "warum": "Die Gruppe ist die Deklination. Die Tätigkeit heißt deklinieren."
+    }
+   },
+   {
+    "ziel": "Fachsprache",
+    "slot": "fach-muster",
+    "phase": "ueben",
+    "typ": "tippen",
+    "frage": "Welche Gruppe passt zu amīcus? Schreibe den Buchstaben der Deklination.",
+    "beispiel": "amīcus → amīcī",
+    "optionen": [],
+    "ok": [
+     "o",
+     "o-Deklination",
+     "o Deklination"
+    ],
+    "alternativen": [
+     "a",
+     "ī"
+    ],
+    "hilfe": "Schau auf den Nominativ Singular.",
+    "warum": "Das -us zeigt hier die o-Deklination. Das -ī gehört zur Mehrzahl."
+   },
+   {
+    "ziel": "Fachsprache",
+    "slot": "fach-ordnung",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Übersetze die beiden Fachbegriffe ins Deutsche. Schreibe je ein Wort in der angegebenen Reihenfolge.",
+    "beispiel": "Numerus · Kasus",
+    "optionen": [],
+    "ok": [
+     "Zahl Fall",
+     "Zahl und Fall",
+     "Anzahl Fall",
+     "grammatische Zahl Fall",
+     "grammatische Zahl und Fall"
+    ],
+    "alternativen": [
+     "Fall Zahl",
+     "Geschlecht Zahl"
+    ],
+    "hilfe": "Welcher Begriff entscheidet zwischen Einzahl und Mehrzahl?",
+    "warum": "Numerus heißt Zahl. Kasus heißt Fall. Das Genus ist das grammatische Geschlecht.",
+    "nachprobe": {
+     "ziel": "Fachsprache",
+     "slot": "ordnung-neu",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Wie heißen die Fachbegriffe für Fall und Zahl? Schreibe beide in dieser Reihenfolge mit einem Leerzeichen.",
+     "beispiel": "Der Nominativ ist ein Fall. Der Singular steht für eine Zahl.",
+     "optionen": [],
+     "ok": [
+      "Kasus Numerus",
+      "Kasus und Numerus"
+     ],
+     "alternativen": [
+      "Numerus Kasus",
+      "Nominativ Singular"
+     ],
+     "hilfe": "Ist der Nominativ ein Fall oder eine Zahl?",
+     "warum": "Auf den Fall folgt hier die Zahl. Die Reihenfolge ist Kasus und Numerus."
+    }
    }
   ],
   "parallel": [
@@ -1307,6 +1530,28 @@ const DATA=[
     ],
     "hilfe": "Prüfe die Situation und die Anzahl.",
     "warum": "Hier sind mehrere Personen ohne bestimmten Bezug gemeint."
+   },
+   {
+    "ziel": "Fachsprache",
+    "slot": "fach-nachprobe",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Schreibe Wortstock und Endung mit einem Leerzeichen dazwischen.",
+    "beispiel": "Zerlege dominae.",
+    "optionen": [],
+    "ok": [
+     "domin ae",
+     "domin-ae",
+     "domin | ae",
+     "domin + ae",
+     "domin+ae"
+    ],
+    "alternativen": [
+     "domina e",
+     "domin a"
+    ],
+    "hilfe": "Welche beiden Buchstaben zeigen die Mehrzahl?",
+    "warum": "Bei dominae ist domin der Wortstock und -ae die Endung."
    }
   ]
  },
@@ -1436,7 +1681,7 @@ const DATA=[
   "lessons": [
    {
     "title": "Noch eine Mehrzahl",
-    "body": "„Das Buch“ ist sächlich. Dieses Genus heißt Neutrum. Bei den beiden neuen Nomen dieser Etappe zeigt -um im Nominativ Singular das Neutrum. Im Nominativ Plural wird hier aus -um ein -a.",
+    "body": "„Das Buch“ ist sächlich. Dieses Genus heißt Neutrum. Die beiden neuen Nomen auf -um gehören zum Neutrum und zur o-Deklination. Ihr Nominativ Plural endet auf -a.",
     "example": "negōtium → negōtia · eine Aufgabe → mehrere Aufgaben. Das Genus kann in beiden Sprachen verschieden sein. Hier steht im Deutschen „die Aufgabe“ (Femininum).",
     "why": "Ein -a am Ende kann beides sein. amīca ist eine Freundin. negōtia sind mehrere Aufgaben. Vergleiche immer mit der Einzahlform im Nominativ."
    },
@@ -1448,9 +1693,9 @@ const DATA=[
    },
    {
     "title": "Vom Stamm zum Satz",
-    "body": "Wenn du von jemandem erzählst, sagst du „er“, „sie“ oder „es“. Für mehrere sagst du „sie“. Das ist die dritte Person. In der Gegenwart, dem Präsens, setzt du bei unseren Verben -t oder -nt an den Stamm. Hier zeigt -t die Einzahl und -nt die Mehrzahl an.",
+    "body": "„Er sitzt“ und „sie sitzen“ zeigen zwei Verbformen. Ein Verb in verschiedene Formen zu setzen heißt konjugieren. In der Gegenwart, dem Präsens, bildest du hier die dritte Person mit -t für eine Person (er, sie, es) oder -nt für mehrere (sie).",
     "example": "sedēre → sedet (er sitzt) · sedent (sie sitzen)",
-    "why": "Vor -t und -nt wird der lange Stammvokal hier kurz. Vergleiche sedē- mit sedet und sedent. Auch bei clāmāre wird das letzte ā kurz. clāmat heißt „er ruft“."
+    "why": "Setze die Endung an den Stamm. Vor -t und -nt wird der lange Stammvokal hier kurz. Aus clāmā- und -t wird clāmat. Nomen deklinierst du, Verben konjugierst du."
    },
    {
     "title": "Ein Team im Satz",
@@ -1462,7 +1707,7 @@ const DATA=[
     "title": "Ein Verb als ganzer Satz",
     "body": "Wenn klar ist, von wem du erzählst, kann im Lateinischen das Namenwort fehlen. Die Endung steckt immer noch am Verb.",
     "example": "Sedet. → Er sitzt.   ·   Sedent. → Sie sitzen.",
-    "why": "Sedet kann ebenso „Sie sitzt“ oder „Es sitzt“ heißen. Die Endung zeigt hier die Einzahl. Wer genau sitzt, verrät erst die Geschichte. Ein Pronomen ist ein Wort wie „er“, „sie“ oder „es“, das ein Nomen vertritt."
+    "why": "Auch „Sie sitzt“ oder „Es sitzt“ passt zu sedet. Im Deutschen ergänzt du ein Pronomen, also ein Wort wie „er“, „sie“ oder „es“. Im Lateinischen zeigt die Endung bereits die Person und die Zahl."
    },
    {
     "title": "Zwei Aussagen verbinden",
@@ -1529,7 +1774,7 @@ const DATA=[
      "clāmant"
     ],
     "hilfe": "Gehe von der Grundform zum Stamm zurück. Welche Endung zeigt die Mehrzahl an?",
-    "warum": "clāmat heißt „er ruft“. Bei mehreren endet das Verb auf -nt. Vor -nt ist das a kurz. So wird aus clāmāre die Form clāmant.",
+    "warum": "clāmat heißt „er ruft“. Bei mehreren endet das Verb auf -nt. Vor -nt ist das a kurz. So wird aus clāmāre die Form clāmant. Du hast ein Verb konjugiert.",
     "alternativen": [
      "clāmat",
      "clāmāre"
@@ -1760,7 +2005,7 @@ const DATA=[
      "amīca und negōtia"
     ],
     "hilfe": "Die Endung -a verrät nicht alles. Rufe dir zu jedem Wort die Einzahl ins Gedächtnis.",
-    "warum": "amīca ist eine einzelne Freundin. negōtia ist die Mehrzahl von negōtium. Auch ōtia ist Mehrzahl."
+    "warum": "Bei amīca zeigt -a hier die Einzahl der a-Deklination. Bei den sächlichen Nomen der o-Deklination wie negōtium und ōtium zeigt -a dagegen die Mehrzahl."
    },
    {
     "ziel": "Verbzahl",
@@ -1785,20 +2030,41 @@ const DATA=[
    },
    {
     "ziel": "Verbzahl",
+    "slot": "konjugieren",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Eine einzige Freundin arbeitet. Setze die richtige Form von labōrāre ein.",
-    "beispiel": "Amīca …",
+    "frage": "Welches deutsche Verb bedeutet „ein Verb in verschiedene Formen setzen“? Schreibe zuerst den deutschen Infinitiv und dann die fehlende lateinische Form. Trenne mit einem Leerzeichen.",
+    "beispiel": "Eine Freundin arbeitet. Amīca … (labōrāre)",
     "optionen": [],
     "ok": [
-     "labōrat"
+     "konjugieren labōrat",
+     "konjugieren und labōrat"
     ],
-    "hilfe": "Wähle die Endung für genau eine Person.",
-    "warum": "In labōrat steht -t für die Einzahl. Das a direkt davor ist kurz.",
     "alternativen": [
-     "labōrant",
-     "labōrāre"
-    ]
+     "deklinieren labōrat",
+     "konjugieren labōrant"
+    ],
+    "hilfe": "Geht es um ein Nomen oder ein Verb? Wie viele arbeiten?",
+    "warum": "Verben konjugieren wir. Eine Freundin braucht die Endung -t. Das a davor ist kurz.",
+    "nachprobe": {
+     "ziel": "Verbzahl",
+     "slot": "verb-neu",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Nenne das deutsche Verb für das Bilden von Verbformen im Infinitiv. Schreibe danach die fehlende lateinische Form. Trenne mit einem Leerzeichen.",
+     "beispiel": "Mehrere Freunde sitzen. Amīcī … (sedēre)",
+     "optionen": [],
+     "ok": [
+      "konjugieren sedent",
+      "konjugieren und sedent"
+     ],
+     "alternativen": [
+      "deklinieren sedent",
+      "konjugieren sedet"
+     ],
+     "hilfe": "Schau auf die Zahl der Freunde.",
+     "warum": "Du musst das Verb konjugieren. Für mehrere Freunde brauchst du -nt."
+    }
    },
    {
     "ziel": "Satzrollen",
@@ -1836,19 +2102,50 @@ const DATA=[
    },
    {
     "ziel": "Satzrollen",
+    "slot": "wortvergleich",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Wer ist das Subjekt? Schreibe den deutschen Ausdruck mit Artikel.",
-    "beispiel": "Den Freund ruft die Herrin.",
+    "frage": "Warum haben die deutschen Sätze je ein Wort mehr? Ergänze die Erklärung. Schreibe nur die beiden fehlenden Wörter mit einem Leerzeichen.",
+    "beispiel": "Serva properat. Clāmat. → Die Sklavin eilt. Sie ruft. Im Lateinischen gibt es keinen ___. An der ___ -t erkennst du die dritte Person in der Einzahl.",
     "optionen": [],
     "ok": [
-     "die Herrin"
+     "Artikel Verbendung",
+     "Artikel Endung",
+     "Artikel und Verbendung",
+     "Artikel und Endung",
+     "Artikel Personalendung",
+     "Artikel und Personalendung"
     ],
-    "hilfe": "Wer ruft? Der Freund oder die Herrin?",
-    "warum": "Die Herrin ruft. Der Freund wird gerufen. Die Wortstellung allein genügt nicht.",
     "alternativen": [
-     "den Freund"
-    ]
+     "Artikel Grundform",
+     "Nominativ Endung"
+    ],
+    "hilfe": "Was für ein Wort ist „die“ vor „Sklavin“? Vergleiche dann clāmat mit clāmant.",
+    "warum": "„Die“ ist der deutsche Artikel. Latein hat keine Artikel. Die Verbendung -t zeigt die dritte Person in der Einzahl. Im Deutschen ergänzt du das Pronomen „sie“. Wer gemeint ist, zeigt der erste Satz.",
+    "nachprobe": {
+     "ziel": "Satzrollen",
+     "slot": "vergleich-neu",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Warum sind im Deutschen zwei Wörter mehr nötig? Schreibe nur die beiden fehlenden Wörter in der Reihenfolge der Lücken.",
+     "beispiel": "Sedent. Dominus labōrat. → Sie sitzen. Der Herr arbeitet. Die ___ -nt zeigt schon, dass mehrere sitzen. Vor „Herr“ steht im Deutschen ein ___.",
+     "optionen": [],
+     "ok": [
+      "Endung Artikel",
+      "Verbendung Artikel",
+      "Personalendung Artikel",
+      "Endung und Artikel",
+      "Verbendung und Artikel",
+      "Endung bestimmter Artikel",
+      "Verbendung bestimmter Artikel"
+     ],
+     "alternativen": [
+      "Grundform Artikel",
+      "Endung Pronomen"
+     ],
+     "hilfe": "Schau auf -nt. Welche Art von Wort ist „der“ vor „Herr“?",
+     "warum": "Die Endung -nt zeigt mehrere Personen. Im Deutschen ergänzt du das Pronomen „sie“. Der Artikel „der“ hat hier kein eigenes lateinisches Wort."
+    }
    },
    {
     "ziel": "Satzrollen",
@@ -1873,7 +2170,7 @@ const DATA=[
     "phase": "ueben",
     "typ": "wahl",
     "slot": "nunc",
-    "frage": "Welche Übersetzung passt zu diesem Satz?",
+    "frage": "Welche Übersetzung ergänzt ein passendes Pronomen und gibt die Zeit richtig wieder?",
     "beispiel": "Nunc sedet.",
     "optionen": [
      "Jetzt sitzen sie.",
@@ -2146,7 +2443,7 @@ const DATA=[
      "Die Sklaven sitzen."
     ],
     "hilfe": "Schau zuerst auf -nt. Prüfe dann bei servī, ob die Endung dazu passt.",
-    "warum": "Das -ī bei servī und das -nt bei labōrant zeigen beide die Mehrzahl. Setze im Deutschen „die“ davor."
+    "warum": "Die Endungen -ī und -nt zeigen die Mehrzahl. Im Deutschen kommt der Artikel „die“ dazu. Im Lateinischen gibt es dafür kein eigenes Wort."
    }
   ],
   "parallel": [
@@ -2324,7 +2621,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-mix-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-begriffe-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 // Für die Redeeinleitung zählt das ergänzte Verb. Satzzeichen werden nicht bewertet.
@@ -2368,15 +2665,16 @@ function tasks(d){
    P(7);L(2);L(7);
  }else if(index===1){
    card(6);rule(0);task(0);card(0);task(1);
-   card(3);rule(1);task(2);task(3);
-   card(5);card(4);rule(2);task(4);task(5);
+   card(3);rule(1);task(2);task(3);slot("fach-kasus");slot("fach-zahl");
+   card(5);card(4);rule(2);task(4);task(5);slot("fach-stock");
    D(6);rule(4);rule(5);slot("genus-uebung");slot("genus-begruendung");
-   card(1);card(2);task(6);rule(3);
+   card(1);card(2);task(6);rule(3);rule(8);slot("fach-muster");pause();
    rule(6);slot("artikel-uebung");slot("artikel-begruendung");rule(7);slot("artikel-kontrast");
    P(0);D(5);D(2);D(3);P(1);D(1);D(4);
    P(2);L(3);P(3);P(4);P(5);L(6);D(0);
    L(1);P(6);slot("genus-pruefung");L(5);slot("genus-nachprobe");
    L(2);L(0);L(4);slot("artikel-neu");slot("artikel-bekannt");slot("artikel-plural");slot("artikel-grund");
+   slot("fach-pruefstock");slot("fach-pruefgruppe");slot("fach-pruefwort");slot("fach-ordnung");
  }else if(index===2){
    card(0);card(5);rule(0);task(0);task(1);
    rule(2);task(2);rule(4);card(3);slot('nunc');
@@ -2425,7 +2723,7 @@ function render(){
  locked=false;step=state.queue[state.at]
  if(!step)return evaluate()
  if(step.phase==='pause'){
-   box('Etappe '+(current+1),'Eine Pause','<p>Du hast ganze Sätze übersetzt. Nach der Pause geht es mit der wörtlichen Rede weiter.</p><p class="quiet">Solange diese Seite offen bleibt, kannst du über die Etappenübersicht zurückkehren.</p>',state.at+1,state.queue.length);
+   box('Etappe '+(current+1),'Eine Pause','<p>'+(current===1?'Du hast Nomen und ihre Formen untersucht. Weiter geht es mit den Artikeln.':'Du hast ganze Sätze übersetzt. Nach der Pause geht es mit der wörtlichen Rede weiter.')+'</p><p class="quiet">Solange diese Seite offen bleibt, kannst du über die Etappenübersicht zurückkehren.</p>',state.at+1,state.queue.length);
    btn('Weiter',next);
    btn('Pause machen',nav,'wide');
    return;
@@ -2595,7 +2893,7 @@ function correctionPlan(st,d,config={}){
    }else plan.rest.push(q)
  }
  for(const [ziel,original] of rules){
-   const p=d.parallel.find(x=>x.ziel===ziel)
+   const p=original.nachprobe||d.parallel.find(x=>x.ziel===ziel)
    if(p)add({...p,key:'vertiefung-'+original.key,vertiefung:true},'grammatik')
    else plan.rest.push(original)
  }

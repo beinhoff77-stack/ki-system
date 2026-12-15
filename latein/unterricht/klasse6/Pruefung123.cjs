@@ -22,6 +22,8 @@ for(const x of 'abend artikelwahl begründe dahinter darum deine dieselbe diesel
 for(const x of 'fehlt dialog lateinischen sprecherangabe anführungszeichen artikeln berichtet bestimmtem bis brüllt dabei diener doppelpunkt eilen einfach ergänzt ersetze ganzen geben gelernt gemeinsam gemeinsames handeln handelt hasten hetzen ihrer innerhalb insgesamt jede kongruenz mensch männer müht numerus passenden plagt rede regelkarte schreit schuftet sprechen sprecher spricht sputen strengt subjekts tritt verbendung vollständig weil werte wörtliche zusammenpassen äußerung übereinstimmung'.split(' '))de.add(x)
 // Mischtext E3 · Gesichtet in deutschen Aufträgen, Hilfen und Übersetzungen.
 for(const x of 'sätze anfang einfache einleiten einleitet einzeln erzählt folgt gelesen gerade geändert handlungen könntest mühen nun prüfen satzrollen seit strengen verneinst verschiedene verwendet wann weiter weiterhin wäre'.split(' '))de.add(x)
+// G2F/G4F und Übung 7/8 · gesichtete Fachwörter und deutsche Hinweise.
+for(const x of 'anderen art basisteil begriff beispiel bestimmter bildest bildet braucht dagegen dazwischen deklination deklinationen deklinieren deklinierst demselben eigenes eilt eines erklärung fachwort fachwörter fehlenden fragt fälle haben hin kasus konjugieren konjugierst konjugiert lücken mehr muster nenne nimm nomens nötig o passendes personalendung reihe setzen trennst verbformen verschwindet verändern wechselt weist wortstock zahlen zerlege zweimal'.split(' '))de.add(x)
 const wrong=new Set()
 const chunks=['re āre ēre ā ē','a ae us ī domin amīc serv','um t nt clāma negōti ōti'].map(s=>s.split(' '))
 const forms=new Map(), latin=new Set(), errors=[],manual=[],distractors=[]
@@ -61,12 +63,16 @@ for(let i=0;i<3;i++){
     if(!w||w.la!==la||!w.ok.includes(w.de))errors.push(p+' Wortzuordnung '+id+' '+la)
   }
   if(!lessons[i].length||!tasks[i].length)errors.push(p+' Inhalt fehlt')
-  for(const k of [['Grundform','Stamm','Übersetzen'],['Nominativ','Genus','Artikel','Mehrzahl auf -ae','Mehrzahl auf -ī'],['Neutrum','Verbzahl','Satzrollen','Gemeinsames Subjekt','Wörtliche Rede']][i]){
+  for(const k of [['Grundform','Stamm','Übersetzen'],['Nominativ','Genus','Artikel','Mehrzahl auf -ae','Mehrzahl auf -ī','Fachsprache'],['Neutrum','Verbzahl','Satzrollen','Gemeinsames Subjekt','Wörtliche Rede']][i]){
     if(!tasks[i].some(x=>x.ziel===k))manual.push(p+' Kernziel fehlt oder umbenannt '+k)
   }
   lessons[i].forEach((l,j)=>Object.entries(l).forEach(([k,s])=>check(s,i,p+'Erklärung '+(j+1)+' '+k)))
   const parallel=data[i].parallel
-  ;[...tasks[i],...parallel].forEach((a,j)=>{
+  const gezielt=tasks[i].filter(a=>a.nachprobe).map(a=>{
+    if(a.nachprobe.ziel!==a.ziel||a.beispiel===a.nachprobe.beispiel)errors.push(p+' unpassende Nachprobe '+a.slot)
+    return a.nachprobe
+  })
+  ;[...tasks[i],...parallel,...gezielt].forEach((a,j)=>{
     const extra=j>=tasks[i].length
     const loc=p+(extra?'Nachprobe '+(j+1-tasks[i].length):'Aufgabe '+(j+1))+' '
     if(!a.ziel||!['ueben','pruefen'].includes(a.phase)||!a.ok.length)errors.push(loc+' Format')
@@ -94,7 +100,7 @@ for(let i=0;i<3;i++){
   })
   for(const [k,z] of goals)if(!z.ueben||z.pruefen<2||!z.frei)manual.push(p+k+' Abdeckung '+JSON.stringify(z))
   for(const k of goals.keys())if(parallel.filter(a=>a.ziel===k).length!==1)errors.push(p+' fehlende oder doppelte Nachprobe für '+k)
-  console.log(p,words[i].length,'Wörter,',tasks[i].length,'Aufgaben',parallel.length,'Nachproben',Object.fromEntries(goals))
+  console.log(p,words[i].length,'Wörter,',tasks[i].length,'Aufgaben',parallel.length,'Standardnachproben',gezielt.length,'gezielte Varianten',Object.fromEntries(goals))
 }
 console.log('Erlaubte Formen im Inhalt:',[...latin].join(' '))
 console.log('Als Fehlformen markiert:',distractors)

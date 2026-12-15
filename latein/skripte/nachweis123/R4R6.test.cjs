@@ -25,8 +25,8 @@ for(const [i,d] of ds.entries())for(const {la} of d.words){
 const at=(a,p)=>{const xs=a.flatMap((q,j)=>p(q)?[j]:[]);assert.equal(xs.length,1,'Nicht eindeutig: '+p+' → '+xs);return xs[0]}
 for(const [i,d] of ds.entries()){
  const a=queues[i],e='E'+(i+1)
- assert.equal(a.filter(q=>q.phase==='pause').length,i===2?1:0)
- assert.equal(a.length,d.words.length*3+d.tasks.length+d.lessons.length+(i===2?1:0))
+ assert.equal(a.filter(q=>q.phase==='pause').length,i>0?1:0)
+ assert.equal(a.length,d.words.length*3+d.tasks.length+d.lessons.length+(i>0?1:0))
  for(const l of d.lessons)at(a,q=>q.phase==='regel'&&q.x===l)
  for(const t of d.tasks)at(a,q=>q.ok===t.ok)
  let n=0
@@ -59,17 +59,19 @@ for(const [i,d] of ds.entries()){
  }
 }
 assert.equal(known.size,21)
-read('session[0].done=session[1].done=true; start(2)')
+for(const i of [1,2]){
+read('session[0].done=true;session[1].done='+(i===2)+';start('+i+')')
 click('#root','Etappe beginnen')
-const pause=at(queues[2],q=>q.phase==='pause')
+const pause=at(queues[i],q=>q.phase==='pause')
 read('state.at='+pause+';render()')
 click('#root','Pause machen')
-doc.querySelectorAll('#list button')[2].click()
+doc.querySelectorAll('#list button')[i].click()
 assert.equal(read('step.phase'),'pause')
 click('#root','Weiter')
 assert.equal(read('state.at'),pause+1)
 assert.equal(read('Object.keys(state.results).length'),0)
-console.log('E3 Pause und Rückkehr ohne Wertung OK')
+console.log('E'+(i+1)+' Pause und Rückkehr ohne Wertung OK')
+}
 // Auch dazwischen liegende Aufgaben und Ersatzoptionen können die Antwort zeigen.
 const contrasts=read('contrasts')
 for(const a of queues)for(const [j,q] of a.entries())if(q.la){

@@ -46,7 +46,7 @@ function route(mode) {
         assert.ok(one('#result .right'),where);
         continue;
       }
-      // Alle Ziele verfehlen, damit auch die neun Vertiefungen spielbar werden.
+      // Alle Ziele verfehlen. Der Sitzungsdeckel gilt auch bei sechs offenen Zielen.
       if(q.typ!=='tippen') {click('#act','Weiß ich noch nicht');continue;}
       const result=()=>read('state.results[step.key]');
       const at=read('state.at'), prev=JSON.stringify(result());
@@ -105,7 +105,15 @@ function route(mode) {
       click('#root','Weiter');
     }
     assert.equal(count,single?1:expected,'Abdeckung freie Eingaben');
-    if(!single) assert.equal(extra,read('DATA[current].parallel.length'),'Abdeckung Vertiefung');
+    if(!single) {
+      const goals=Array.from(read('DATA[current].parallel'),q=>q.ziel).sort();
+      const played=Array.from(read('state.queue.filter(q=>q.vertiefung)'),q=>q.ziel);
+      const rest=Array.from(read('state.correction.rest.filter(q=>!q.la)'),q=>q.ziel);
+      assert.equal(extra,Math.min(5,goals.length),'Sofortgrenze für Regeln');
+      assert.equal(played.length,extra);
+      assert.deepEqual([...played,...rest].sort(),goals,'Offene Regeln fehlen oder sind doppelt');
+      for(const goal of rest) assert.ok(one('#root').textContent.includes(goal),'Offenes Ziel unsichtbar');
+    }
     assert.match(one('h1').textContent,/Durchlaufen · noch offen/);
     assert.equal(read('Object.keys(state.aids).length'),aids,'Hilfe doppelt oder verloren');
     const line=[single||mode==='right'?aids:0,mode==='wrong'?aids:0,mode==='skip'?aids:0];

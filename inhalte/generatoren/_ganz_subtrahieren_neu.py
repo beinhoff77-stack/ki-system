@@ -2,12 +2,10 @@
 
 Enthält an EINER Stelle
   KARTE      die neuen Wortlaute der Erklärkarte (Etappe `subtrahieren`: einstieg, regel, schritte, fehler, woerter; bild und fehler_bild bleiben),
-  ALLE       17 neue Aufgaben: 16 Übungen (8 je Etappe `subtrahieren` und `umkehraufgabe`) und GENAU EINE Ersatz-Testaufgabe (Pool test, Etappe `subtrahieren`)
-  NEU        die 16 Übungen,
-  ERSATZ_TEST die eine Test-Aufgabe; sie ERSETZT die bisherige Test-Aufgabe der Etappe `subtrahieren` (Abstand −7 und 25), die Zahl der Test-Aufgaben je Etappe bleibt 1
-             (Auflage des Prüfers; tools/vtest_pruefen.py bricht bei mehreren Test-Aufgaben je Etappe ab),
+  ALLE       16 neue Übungen (8 je Etappe `subtrahieren` und `umkehraufgabe`); NEU = ALLE. KEINE Test-Aufgabe: der Ersatz-Test wurde vom Prüfer am 17.12. abgelehnt, die bisherige
+             Test-Aufgabe der Etappe `subtrahieren` (Abstand −7 und 25, Datenbank-Aufgabe 11408) bleibt freigegeben und unverändert (Entwurf des Ersatz-Tests: inhalte/plan/ganz-subtrahieren-ersatztest-entwurf-abgelehnt.md),
   FEHLBILD   je Aufgabe die Fehlbilder (typische falsche Antworten mit Rückmeldungstext),
-  anhaengen  hängt NEU an die fertige Themen-Datei an und tauscht die alte Test-Aufgabe gegen ERSATZ_TEST (wie _frisch_2211.py: sonst nichts Bestehendes ändern; zweiter Lauf ändert nichts).
+  anhaengen  hängt NEU an die fertige Themen-Datei an (wie _frisch_2211.py: sonst nichts Bestehendes ändern; zweiter Lauf ändert nichts).
 
 Alle Lösungen und alle Fehlbild-Antworten werden hier aus dem Rechenausdruck `c` berechnet (Ganzzahlen, exakt); nichts ist von Hand eingetragen.
 Der Modul rechnet beim Import nach (assert) und bricht bei jedem Widerspruch ab.
@@ -150,26 +148,20 @@ def neu(a, fbs):
 
 
 S = 'subtrahieren'
-# -- Ersatz-Testaufgabe (genau eine): negativer Start UND negativer Subtrahend, Ergebnis mit Vorzeichenwechsel
-neu(zahl(S, S, 'test', 2, 'Berechne (−15) − (−23).', '(-15) - (-23)',
-         'Gegenzahl addieren: (−15) − (−23) = (−15) + 23. Verschiedene Vorzeichen: Beträge subtrahieren, 23 − 15 = 8. Der größere Betrag (23) ist positiv, also 8.'),
-    [FB(-38, '-15-23', 'nicht_gedreht', umschreiben(-15, 23)), FB(38, '15+23', 'betraege_addiert', betraege(-15, 23)),
-     FB(-8, '-(23-15)', 'vorzeichen_falsch', 'Prüfe das Vorzeichen des Ergebnisses: Der größere Betrag 23 gehört zur positiven Zahl +23, nicht zu −15.')])
-
 # -- Übungen Stufe 1
 neu(zahl(S, S, 'uebung', 1, 'Berechne (−9) − (−14).', '(-9) - (-14)',
-         'Gegenzahl addieren: (−9) − (−14) = (−9) + 14. Verschiedene Vorzeichen: Beträge subtrahieren, 14 − 9 = 5. Der größere Betrag (14) ist positiv, also 5.',
+         'Gegenzahl addieren: (−9) − (−14) = (−9) + 14. Verschiedene Vorzeichen: Beträge subtrahieren, 14 − 9 = 5. Der größere Betrag 14 gehört zur positiven Zahl +14, also ist das Ergebnis +5.',
          h='Schreibe zuerst um: Aus − (−14) wird + 14. Dann gelten die Regeln fürs Addieren.', g='direkt'),
     [FB(-23, '-9-14', 'nicht_gedreht', umschreiben(-9, 14)), FB(23, '9+14', 'betraege_addiert', betraege(-9, 14)),
      FB(-5, '-(14-9)', 'vorzeichen_falsch', 'Prüfe das Vorzeichen des Ergebnisses: Der größere Betrag 14 gehört zur positiven Zahl +14, nicht zur negativen.')])
-_opt = ['(−25) + 6', '(−25) − 6', '25 + 6', '(−25) + (−6)']
+_opt = ['(−25) + 6', '(−25) − 6', '25 + 6', '(−6) − (−25)']
 neu(wahl(S, S, 'uebung', 1, 'Welche Rechnung hat dasselbe Ergebnis wie (−25) − (−6)?', _opt, 0,
          'Minus eine negative Zahl heißt: plus die Gegenzahl. Aus (−25) − (−6) wird (−25) + 6 = −19.',
          h='Was wird aus „− (−6)“, wenn du die Subtraktion als Addition schreibst?', g='erkennen',
-         pruefung=[('-25 - (-6)', '-25 + 6'), ('-25 - (-6)', '-25 - 6'), ('-25 - (-6)', '25 + 6'), ('-25 - (-6)', '-25 + (-6)')]),
+         pruefung=[('-25 - (-6)', '-25 + 6'), ('-25 - (-6)', '-25 - 6'), ('-25 - (-6)', '25 + 6'), ('-25 - (-6)', '-6 - (-25)')]),
     [FB(index=1, c='-25-6', fehlfall='nicht_gedreht', beschreibung='Prüfe das zweite Minus: Bei − (−6) wird aus den zwei Minuszeichen ein Plus. Hier ist es ein Minus geblieben.'),
      FB(index=2, c='25+6', fehlfall='betraege_addiert', beschreibung='Kann es sein, dass du nur die Beträge 25 und 6 addiert hast? Die −25 bleibt negativ.'),
-     FB(index=3, c='-25+(-6)', fehlfall='falsch_umgekehrt', beschreibung='Prüfe die zweite Zahl: Bei − (−6) wird die −6 abgezogen, also kommt + 6 dazu, nicht + (−6).')])
+     FB(index=3, c='-6+25', fehlfall='vertauscht', beschreibung='Kann es sein, dass du die beiden Zahlen vertauscht hast? Bei (−25) − (−6) wird die −6 von −25 abgezogen, nicht umgekehrt.')])
 
 # -- Übungen Stufe 2
 neu(zahl(S, S, 'uebung', 2, 'Auf einem Konto stehen −40 €. Die Bank nimmt eine Abbuchung von 25 € zurück. Wie viel Euro zeigt das Konto danach?', '(-40) - (-25)',
@@ -181,7 +173,7 @@ neu(zahl(S, S, 'uebung', 2, 'Auf einem Konto stehen −40 €. Die Bank nimmt ei
 neu(zahl(S, S, 'uebung', 2, 'Berechne (−12) − (−30) − 25.', '(-12) - (-30) - 25',
          'Erst umschreiben: (−12) − (−30) − 25 = (−12) + 30 − 25. Dann von links: (−12) + 30 = 18 und 18 − 25 = −7.',
          h='Schreibe zuerst um: Aus − (−30) wird + 30. Rechne dann von links nach rechts.', g='mehrschritt'),
-    [FB(-67, '-12-30-25', 'nicht_gedreht', umschreiben(-12, 30)), FB(7, '25-18', 'vertauscht', 'Kann es sein, dass du 25 − 18 gerechnet hast? Von 18 werden 25 abgezogen, das Ergebnis liegt unter null.')])
+    [FB(-67, '-12-30-25', 'nicht_gedreht', umschreiben(-12, 30)[:-1] + '; danach noch − 25 rechnen.'), FB(7, '25-18', 'vertauscht', 'Kann es sein, dass du 25 − 18 gerechnet hast? Von 18 werden 25 abgezogen, das Ergebnis liegt unter null.')])
 neu(luecken(S, S, 'uebung', 2, 'Schreibe die Subtraktion als Addition und rechne. Trage die fehlenden Zahlen in der Reihenfolge der Lücken ein.', '(−32) − (−19) = (−32) + □ = □',
             ['19', '(-32) + 19'], 'Aus − (−19) wird + 19: (−32) − (−19) = (−32) + 19. Verschiedene Vorzeichen: 32 − 19 = 13, der größere Betrag gehört zu −32, also −13.',
             h='Die erste Lücke ist die Gegenzahl von −19.', g='darstellung'),
@@ -196,18 +188,19 @@ neu(zahl(S, S, 'uebung', 3, 'Berechne 35 − (8 − 19).', '35 - (8 - 19)',
          h='Rechne zuerst in der Klammer. Was wird dann aus „35 − (…)“?', g='verknuepfen'),
     [FB(24, '35-11', 'nicht_gedreht', 'Prüfe das Ergebnis der Klammer: 8 − 19 ist negativ. Aus 35 − (−11) wird 35 + 11.'),
      FB(8, '35-8-19', 'klammer_nicht_beachtet', 'Kann es sein, dass du die Klammer weggelassen hast? Das Minus vor der Klammer gilt für die ganze Klammer.')])
-neu(zahl(S, S, 'uebung', 3, 'Berechne −(15 + 36) − [−98 − (14 + 126)].', '-(15 + 36) - (-98 - (14 + 126))',
-         'Innen zuerst: 15 + 36 = 51 und 14 + 126 = 140. Dann −51 − (−98 − 140) = −51 − (−238) = −51 + 238 = 187.',
-         h='Rechne zuerst in den runden Klammern, dann in der eckigen. Das Minus vor einer Klammer gehört zu ihrem Ergebnis.', g='pruefung'),
-    [FB(289, '15+36+98+14+126', 'alle_addiert', 'Kann es sein, dass du alle Zahlen addiert hast? Rechne klammerweise von innen nach außen und beachte jedes Minus vor einer Klammer.'),
-     FB(-289, '-51-238', 'nicht_gedreht', 'Prüfe das letzte Minus: Vor der eckigen Klammer steht − (−238). Daraus wird + 238.')])
-_opt = ['Nichts, 5 stimmt.', 'Aus − (−4) wird + 4, richtig ist 9 + 4 = 13.', 'Die Klammer ergibt −9, es muss −9 − (−4) = −5 heißen.']
-neu(wahl(S, S, 'uebung', 3, 'Jemand rechnet −(6 − 15) − (−4) = 9 − 4 = 5. Was ist falsch?', _opt, 1,
-         'Die Klammer ist 6 − 15 = −9, mit dem Minus davor wird daraus 9. Dann gilt: 9 − (−4) = 9 + 4 = 13. Der Fehler liegt im letzten Schritt: − (−4) ist + 4.',
-         h='Prüfe jeden Schritt einzeln: erst die Klammer, dann das letzte Minus.', g='fehler',
-         pruefung=[None, ('-(6-15) - (-4)', '9 + 4'), None]),
-    [FB(index=0, c='5', fehlfall='rechnung_stimmt', beschreibung='Prüfe den letzten Schritt: Was wird aus „9 − (−4)“? Rechne die Aufgabe noch einmal selbst.'),
-     FB(index=2, c='-5', fehlfall='minus_vor_klammer_vergessen', beschreibung='Prüfe das Minus vor der Klammer: −(6 − 15) ist −(−9) und damit +9, nicht −9.')])
+neu(zahl(S, S, 'uebung', 3, 'Um wie viel ist (−18) − (−41) größer als (−24) − (−38)?', '((-18) - (-41)) - ((-24) - (-38))',
+         'Erst einzeln: (−18) − (−41) = (−18) + 41 = 23 und (−24) − (−38) = (−24) + 38 = 14. Der Unterschied ist 23 − 14 = 9.',
+         h='Rechne beide Differenzen einzeln aus. Gefragt ist der Unterschied der beiden Ergebnisse.', g='verknuepfen'),
+    [FB(3, '(-18-41)-(-24-38)', 'nicht_gedreht', 'Prüfe die zweiten Minuszeichen: Aus − (−41) wird + 41 und aus − (−38) wird + 38. Rechne beide Differenzen einzeln aus.'),
+     FB(-9, '14-23', 'vertauscht', 'Kann es sein, dass du die beiden Ergebnisse in falscher Reihenfolge abgezogen hast? Gefragt ist, um wie viel die erste Rechnung größer ist.'),
+     FB(37, '23+14', 'zahlen_addiert', 'Kann es sein, dass du die beiden Ergebnisse addiert hast? Gefragt ist der Unterschied, also eine Subtraktion.')])
+_opt = ['Nichts, 85 stimmt.', 'Die erste Zahl bleibt −34, richtig ist (−34) + 51 = 17.', 'Aus − (−51) wird − 51, richtig ist −34 − 51 = −85.']
+neu(wahl(S, S, 'uebung', 3, 'Jemand rechnet (−34) − (−51) = 34 + 51 = 85. Was ist falsch?', _opt, 1,
+         'Aus − (−51) wird + 51, die erste Zahl bleibt aber −34: (−34) − (−51) = (−34) + 51 = 17. Der größere Betrag 51 gehört zur positiven Zahl +51. Mit 34 + 51 ging das Minus der −34 verloren.',
+         h='Prüfe jeden Schritt einzeln: Welches Vorzeichen hat die erste Zahl im zweiten Schritt noch?', g='fehler',
+         pruefung=[('-34 - (-51)', '85'), ('-34 - (-51)', '-34 + 51'), ('-34 - (-51)', '-34 - 51')]),
+    [FB(index=0, c='85', fehlfall='rechnung_stimmt', beschreibung='Prüfe den zweiten Schritt: Was ist aus dem Minus der −34 geworden? Rechne die Aufgabe noch einmal selbst.'),
+     FB(index=2, c='-85', fehlfall='nicht_gedreht', beschreibung='Prüfe das zweite Minus: Bei − (−51) wird aus den zwei Minuszeichen ein Plus, nicht ein Minus.')])
 
 # ---------------------------------------------------------------- Aufgaben: Etappe umkehraufgabe
 U = 'umkehraufgabe'
@@ -260,14 +253,13 @@ neu(zahl(U, G, 'uebung', 3, 'Für welche Zahl a hat die Gleichung x − (−a) =
     [FB(13, '10+3', 'nicht_umgekehrt', 'Kann es sein, dass du 10 + 3 gerechnet hast? Aus 3 + a = 10 wird a = 10 − 3.'),
      FB(-7, '3-10', 'vertauscht', 'Kann es sein, dass du 3 − 10 gerechnet hast? Gesucht ist die Zahl, die zu 3 addiert 10 ergibt. Probe: Setze a ein.')])
 
-assert len(ALLE) == 17 and len(FEHLBILD) == 17
-assert [a['p'] for a in ALLE].count('test') == 1 and [a['p'] for a in ALLE].count('uebung') == 16
-assert sum(1 for a in ALLE if a['l'] == 'subtrahieren') == 9 and sum(1 for a in ALLE if a['l'] == 'umkehraufgabe') == 8
-
-# Genau EINE Test-Aufgabe: sie ersetzt die bisherige Test-Aufgabe der Etappe subtrahieren (Auflage des Prüfers). Die Zahl der Test-Aufgaben je Etappe bleibt 1,
-# darum läuft tools/vtest_pruefen.py (bricht bei mehreren Test-Aufgaben je Etappe ab) und der Blocktest behält gleich viele Fragen.
-ERSATZ_TEST = [a for a in ALLE if a['p'] == 'test'][0]
-NEU = [a for a in ALLE if a['p'] != 'test']   # 16 Übungen
+assert len(ALLE) == 16 and len(FEHLBILD) == 16
+assert [a['p'] for a in ALLE].count('uebung') == 16 and 'test' not in [a['p'] for a in ALLE]
+assert sum(1 for a in ALLE if a['l'] == 'subtrahieren') == 8 and sum(1 for a in ALLE if a['l'] == 'umkehraufgabe') == 8
+for _l in ('subtrahieren', 'umkehraufgabe'):   # je Etappe 2 x Stufe 1, 3 x Stufe 2, 3 x Stufe 3
+    assert sorted(a['s'] for a in ALLE if a['l'] == _l) == [1, 1, 2, 2, 2, 3, 3, 3], _l
+NEU = list(ALLE)   # die 16 Übungen
+# Die bisherige Test-Aufgabe der Etappe subtrahieren bleibt freigegeben und unverändert (Urteil des Prüfers 17.12.: Ersatz-Test abgelehnt, nicht einspielen).
 ALT_TEST_TEXT = 'Wie groß ist der Abstand zwischen −7 und 25 auf der Zahlengeraden?'   # bisherige Test-Aufgabe der Etappe subtrahieren (Datenbank-Aufgabe 11408)
 
 
@@ -280,24 +272,17 @@ ENTWURF_ENTFERNT = 'Jemand löst x − (−8) = −3 so: x = −3 + 8 = 5. Was i
 
 
 def anhaengen_dict(d):
-    """Auf dem geladenen Themen-Dict: tauscht die bisherige Test-Aufgabe der Etappe subtrahieren (ALT_TEST_TEXT) an ihrem Platz gegen ERSATZ_TEST und hängt NEU an.
-    Alle anderen Aufgaben bleiben unverändert; gibt (angehängt, getauscht) zurück, zweiter Lauf (0, 0)."""
+    """Auf dem geladenen Themen-Dict: stellt NEU geschlossen ans Ende. Die Test-Aufgabe der Etappe subtrahieren bleibt die bisherige (ALT_TEST_TEXT; sonst Abbruch).
+    Alle anderen Aufgaben bleiben unverändert; gibt (angehängt, 0) zurück, zweiter Lauf (0, 0)."""
     d['aufgaben'] = [a for a in d['aufgaben'] if a['f']['text'] != ENTWURF_ENTFERNT]
-    tests = [i for i, a in enumerate(d['aufgaben']) if a['l'] == LERNZIEL and a['p'] == 'test']
-    assert len(tests) == 1, f'{len(tests)} Test-Aufgaben der Etappe {LERNZIEL}, erwartet 1'
-    t = d['aufgaben'][tests[0]]
-    tausch = 0
-    if t['f']['text'] == ALT_TEST_TEXT:
-        d['aufgaben'][tests[0]] = json.loads(json.dumps(ERSATZ_TEST))
-        tausch = 1
-    else:
-        assert _schluessel(t) == _schluessel(ERSATZ_TEST), 'Test-Aufgabe weder die alte noch die Ersatz-Aufgabe'
+    tests = [a for a in d['aufgaben'] if a['l'] == LERNZIEL and a['p'] == 'test']
+    assert len(tests) == 1 and tests[0]['f']['text'] == ALT_TEST_TEXT, f'Test-Aufgabe der Etappe {LERNZIEL} ist nicht die bisherige ({len(tests)} Treffer)'
     schl = {_schluessel(a) for a in NEU}
     rest = [a for a in d['aufgaben'] if _schluessel(a) not in schl]
     neu = json.loads(json.dumps(NEU))
     n = 0 if d['aufgaben'] == rest + neu else len(neu)
     d['aufgaben'] = rest + neu       # NEU steht immer geschlossen am Ende (Entwürfe aus früheren Ständen werden ersetzt)
-    return n, tausch
+    return n, 0
 
 
 def anhaengen(thema=THEMA, pfad=None):
@@ -308,5 +293,5 @@ def anhaengen(thema=THEMA, pfad=None):
     d = json.loads(roh)
     n, tausch = anhaengen_dict(d)
     pfad.write_text(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if roh.endswith('\n') else ''), encoding='utf-8')
-    print(f'  GANZ-SUBTRAHIEREN {thema}: {n} neue Aufgaben angehängt, {tausch} Test-Aufgabe getauscht')
+    print(f'  GANZ-SUBTRAHIEREN {thema}: {n} neue Aufgaben angehängt')
     return n

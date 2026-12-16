@@ -140,10 +140,6 @@
      [
       "Abschnitt",
       "das Stück zwischen zwei Strichen; alle sind gleich lang"
-     ],
-     [
-      "Gegenzahl",
-      "die Zahl auf der anderen Seite der Null, gleich weit weg: die Gegenzahl von 7 ist −7"
      ]
     ],
     "bild": {
@@ -5824,13 +5820,13 @@
    "s": 2,
    "y": "zahl",
    "f": {
-    "text": "Berechne (−15) − (−23)."
+    "text": "Wie groß ist der Abstand zwischen −7 und 25 auf der Zahlengeraden?"
    },
    "o": {
-    "wert": 8
+    "wert": 32
    },
-   "c": "(-15) - (-23)",
-   "w": "Gegenzahl addieren: (−15) − (−23) = (−15) + 23. Verschiedene Vorzeichen: Beträge subtrahieren, 23 − 15 = 8. Der größere Betrag (23) ist positiv, also 8."
+   "c": "(25) - (-7)",
+   "w": "Abstand = größere Zahl − kleinere Zahl: 25 − (−7) = 25 + 7 = 32."
   },
   {
    "l": "subtrahieren",
@@ -9876,7 +9872,7 @@
     "wert": 5
    },
    "c": "(-9) - (-14)",
-   "w": "Gegenzahl addieren: (−9) − (−14) = (−9) + 14. Verschiedene Vorzeichen: Beträge subtrahieren, 14 − 9 = 5. Der größere Betrag (14) ist positiv, also 5.",
+   "w": "Gegenzahl addieren: (−9) − (−14) = (−9) + 14. Verschiedene Vorzeichen: Beträge subtrahieren, 14 − 9 = 5. Der größere Betrag 14 gehört zur positiven Zahl +14, also ist das Ergebnis +5.",
    "h": "Schreibe zuerst um: Aus − (−14) wird + 14. Dann gelten die Regeln fürs Addieren.",
    "g": "direkt"
   },
@@ -9893,7 +9889,7 @@
     "(−25) + 6",
     "(−25) − 6",
     "25 + 6",
-    "(−25) + (−6)"
+    "(−6) − (−25)"
    ],
    "o": {
     "index": 0
@@ -9986,15 +9982,15 @@
    "s": 3,
    "y": "zahl",
    "f": {
-    "text": "Berechne −(15 + 36) − [−98 − (14 + 126)]."
+    "text": "Um wie viel ist (−18) − (−41) größer als (−24) − (−38)?"
    },
    "o": {
-    "wert": 187
+    "wert": 9
    },
-   "c": "-(15 + 36) - (-98 - (14 + 126))",
-   "w": "Innen zuerst: 15 + 36 = 51 und 14 + 126 = 140. Dann −51 − (−98 − 140) = −51 − (−238) = −51 + 238 = 187.",
-   "h": "Rechne zuerst in den runden Klammern, dann in der eckigen. Das Minus vor einer Klammer gehört zu ihrem Ergebnis.",
-   "g": "pruefung"
+   "c": "((-18) - (-41)) - ((-24) - (-38))",
+   "w": "Erst einzeln: (−18) − (−41) = (−18) + 41 = 23 und (−24) − (−38) = (−24) + 38 = 14. Der Unterschied ist 23 − 14 = 9.",
+   "h": "Rechne beide Differenzen einzeln aus. Gefragt ist der Unterschied der beiden Ergebnisse.",
+   "g": "verknuepfen"
   },
   {
    "l": "subtrahieren",
@@ -10003,18 +9999,18 @@
    "s": 3,
    "y": "auswahl",
    "f": {
-    "text": "Jemand rechnet −(6 − 15) − (−4) = 9 − 4 = 5. Was ist falsch?"
+    "text": "Jemand rechnet (−34) − (−51) = 34 + 51 = 85. Was ist falsch?"
    },
    "a": [
-    "Nichts, 5 stimmt.",
-    "Aus − (−4) wird + 4, richtig ist 9 + 4 = 13.",
-    "Die Klammer ergibt −9, es muss −9 − (−4) = −5 heißen."
+    "Nichts, 85 stimmt.",
+    "Die erste Zahl bleibt −34, richtig ist (−34) + 51 = 17.",
+    "Aus − (−51) wird − 51, richtig ist −34 − 51 = −85."
    ],
    "o": {
     "index": 1
    },
-   "w": "Die Klammer ist 6 − 15 = −9, mit dem Minus davor wird daraus 9. Dann gilt: 9 − (−4) = 9 + 4 = 13. Der Fehler liegt im letzten Schritt: − (−4) ist + 4.",
-   "h": "Prüfe jeden Schritt einzeln: erst die Klammer, dann das letzte Minus.",
+   "w": "Aus − (−51) wird + 51, die erste Zahl bleibt aber −34: (−34) − (−51) = (−34) + 51 = 17. Der größere Betrag 51 gehört zur positiven Zahl +51. Mit 34 + 51 ging das Minus der −34 verloren.",
+   "h": "Prüfe jeden Schritt einzeln: Welches Vorzeichen hat die erste Zahl im zweiten Schritt noch?",
    "g": "fehler"
   },
   {

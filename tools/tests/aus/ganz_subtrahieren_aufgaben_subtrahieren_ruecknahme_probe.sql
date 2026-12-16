@@ -7,7 +7,7 @@ declare
   v_probe boolean := true;
   v_b constant jsonb := $gsb${"format":"ganz_subtrahieren_aufgaben_bindung_v1","aufgabe":{"n":556,"md5":"8eeb0d72c64e02400928233daaeab1cf"},"einheit":{"id":39,"md5":"747348146c84066c23fbda7a82d8d00a","thema":"zahlen.ganz","status":"freigegeben","version":1,"thema_id":16},"trigger":"1f900da7cccc361d207f1dce89c849a0","funktionen":"ceaaac0d2307f55db27eae43967b3a8e"}$gsb$;
   v_d constant jsonb := $gsd$[90794,90795,90796,90797,90798,90799,90800,90801]$gsd$;
-  v_m constant text := '115df8cb981e6aca8efe02dbdc0f1213';
+  v_m constant text := '0a9691a3ce322cae08b348580b42bbb2';
   v_q constant text := $gsq$select jsonb_build_object('format', 'ganz_subtrahieren_aufgaben_bindung_v1', 'einheit', (select jsonb_build_object('id', e.id, 'status', e.status, 'version', e.version, 'thema', t.schluessel, 'thema_id', e.thema_id, 'md5', md5(to_jsonb(e)::text)) from schule.einheit e join schule.thema t on t.id = e.thema_id where e.id = 39),
   'aufgabe', (select jsonb_build_object('n', count(*), 'md5', md5(coalesce(string_agg(to_jsonb(a)::text, ',' order by a.id), ''))) from schule.aufgabe a where a.einheit_id = 39 and a.pool <> 'test' and not (a.pool = 'uebung' and a.reihenfolge between 90794 and 90809)),
   'trigger', (select md5(string_agg(c.relname || '.' || t.tgname || '.' || t.tgenabled::text || '.' || pg_get_triggerdef(t.oid) || '.' || md5(p.prosrc), ' ; ' order by c.relname, t.tgname)) from pg_trigger t join pg_class c on c.oid = t.tgrelid join pg_proc p on p.oid = t.tgfoid where c.relnamespace = 'schule'::regnamespace and not t.tgisinternal and c.relname in ('aufgabe', 'einheit', 'aufgabe_fehlbild', 'aufgabe_regel', 'aufgabe_vtest', 'aufgabe_nicht_schwer', 'lernziel_stand')),

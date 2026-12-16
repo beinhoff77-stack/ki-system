@@ -1,6 +1,6 @@
 # Ganze Zahlen subtrahieren: Nacharbeit „Abziehen einer negativen Zahl“ (Vorschlag)
 
-Stand 17.12.2026 (Karte 15.12.), Zweig `helfer-ganz-subtrahieren`. **Vorschlag, nichts eingespielt; die echte Datenbank wurde nur gelesen (SELECT), keine App-Datei, keine Versionsnummer.** Aufgaben: zwei Paketfamilien (Übungen, Ersatz-Test) getrennt von der Karte; Erzeuger `tools/ganz_subtrahieren_aufgaben.py`, Test `tools/tests/ganz_subtrahieren_aufgaben_test.py`. Erzeuger: `tools/ganz_subtrahieren.py`, Wortlaute und Aufgaben: `inhalte/generatoren/_ganz_subtrahieren_neu.py`, Test: `tools/tests/ganz_subtrahieren_test.py`.
+Stand 17.12.2026 (Karte 15.12.), Zweig `helfer-ganz-subtrahieren`. **Vorschlag, nichts eingespielt; die echte Datenbank wurde nur gelesen (SELECT), keine App-Datei, keine Versionsnummer.** Aufgaben: zwei Paketfamilien (je 8 Übungen der Etappen `subtrahieren` und `umkehraufgabe`) getrennt von der Karte; **Stand 17.12. nach dem Urteil des Prüfers:** `umkehr`-Paket freigegeben und unverändert; `subtrahieren`-Paket neu gebaut (Abschnitt 3a); der Ersatz-Test ist **abgelehnt und kein Paket mehr** (`ganz-subtrahieren-ersatztest-entwurf-abgelehnt.md`); die Aufgaben 90800/90801 sind als Entwürfe für `ketten` getrennt abgelegt (`ganz-subtrahieren-entwuerfe-ketten.md`). Erzeuger `tools/ganz_subtrahieren_aufgaben.py`, Test `tools/tests/ganz_subtrahieren_aufgaben_test.py`. Erzeuger: `tools/ganz_subtrahieren.py`, Wortlaute und Aufgaben: `inhalte/generatoren/_ganz_subtrahieren_neu.py`, Test: `tools/tests/ganz_subtrahieren_test.py`.
 
 ## 1. Anlass
 
@@ -54,35 +54,32 @@ Jedes Wort der Liste kommt im Einstieg oder in den Schritten vor (Test). Der alt
 
 Fachlich: 5 − 2 … 5 − (−2) = 3, 4, 5, 6, 7; 3 − 8 = −5; 5 − (−3) = 8; −4 − (−6) = −4 + 6 = 2; −18 − (−21) = −18 + 21 = 3 (nicht −39). Alles im Test nachgerechnet.
 
-## 3. Neue Aufgaben (17: 1 Ersatz-Test, 16 Übungen)
+## 3. Neue Aufgaben (16 Übungen; kein Ersatz-Test)
 
-Alle Lösungen und Fehlbild-Antworten werden aus dem Rechenausdruck `c` berechnet (Ganzzahlen) und im Test von einem zweiten, unabhängigen Rechner (Brüche über `ast`) nachgerechnet: 17 Aufgaben, 42 Fehlbilder, 0 Abweichungen. Auswahl-Aufgaben: genau eine Option erfüllt die Behauptung (je Aufgabe nachgerechnet). Typen und Stufen nach inhalte/README.md („Stufe folgt aus dem Typ“). Fehlbild-Texte sind Prüfaufträge oder Möglichkeiten („Prüfe …“, „Kann es sein, dass …“), nie gesicherte Diagnosen. Fehlfall-Namen: `nicht_gedreht` = Vorzeichen des zweiten Minus nicht gedreht (− (−b) als − b gerechnet), `betraege_addiert` = Beträge addiert (bei negativem Start mit verlorenem Vorzeichen).
+Alle Lösungen und Fehlbild-Antworten werden aus dem Rechenausdruck `c` berechnet (Ganzzahlen) und im Test von einem zweiten, unabhängigen Rechner (Brüche über `ast`) nachgerechnet: 16 Aufgaben, 40 Fehlbilder, 0 Abweichungen. Auswahl-Aufgaben: genau eine Option erfüllt die Behauptung (je Aufgabe nachgerechnet). Typen und Stufen nach inhalte/README.md („Stufe folgt aus dem Typ“). Fehlbild-Texte sind Prüfaufträge oder Möglichkeiten („Prüfe …“, „Kann es sein, dass …“), nie gesicherte Diagnosen. Fehlfall-Namen: `nicht_gedreht` = Vorzeichen des zweiten Minus nicht gedreht (− (−b) als − b gerechnet), `betraege_addiert` = Beträge addiert (bei negativem Start mit verlorenem Vorzeichen).
 
 Alle Fehlbilder maschinenlesbar: `inhalte/plan/ganz-subtrahieren-fehlbilder.json` (Format wie `h3-luecken-t1-fehlbilder.json`; `platz` = geplante `reihenfolge`, `regel` = Regelbezug; erzeugt von `tools/ganz_subtrahieren_aufgaben.py --fehlbilder`).
 
-### 3a. Etappe `subtrahieren`: 9 Aufgaben (1 Test, 8 Übungen)
-- **Berechne (−15) − (−23).** (ERSATZ-TEST, ersetzt „Wie groß ist der Abstand zwischen −7 und 25 auf der Zahlengeraden?“)
-  Pool test, Stufe 2, Typ –, Antwortform zahl, Lösung **8**, c `(-15) - (-23)`
-  Lösungsweg: Gegenzahl addieren: (−15) − (−23) = (−15) + 23. Verschiedene Vorzeichen: Beträge subtrahieren, 23 − 15 = 8. Der größere Betrag (23) ist positiv, also 8.
-  Fehlbilder:
-   - Antwort −38 (Rechnung -15-23): [nicht_gedreht] Prüfe das zweite Minus: Aus − (−23) wird + 23. Schreibe um in (−15) + 23 und rechne dann.
-   - Antwort 38 (Rechnung 15+23): [betraege_addiert] Kann es sein, dass du die Beträge 15 und 23 addiert hast? Das gilt nur bei gleichen Vorzeichen. Schreibe erst um in (−15) + 23: Die Vorzeichen sind verschieden.
-- **Berechne (−9) − (−14).**
+### 3a. Etappe `subtrahieren`: 8 Aufgaben (Plätze 90794 bis 90801; 2 × Stufe 1, 3 × Stufe 2, 3 × Stufe 3; keine Test-Aufgabe)
+
+Änderungen nach dem Urteil des Prüfers vom 17.12. sind mit GEÄNDERT / NEU markiert. Stufe 3 nicht als „nicht schwer“ gekennzeichnet.
+
+- **Berechne (−9) − (−14).** — GEÄNDERT (Lösungsweg)
   Pool uebung, Stufe 1, Typ direkt, Antwortform zahl, Lösung **5**, c `(-9) - (-14)`
-  Lösungsweg: Gegenzahl addieren: (−9) − (−14) = (−9) + 14. Verschiedene Vorzeichen: Beträge subtrahieren, 14 − 9 = 5. Der größere Betrag (14) ist positiv, also 5.
+  Lösungsweg: Gegenzahl addieren: (−9) − (−14) = (−9) + 14. Verschiedene Vorzeichen: Beträge subtrahieren, 14 − 9 = 5. Der größere Betrag 14 gehört zur positiven Zahl +14, also ist das Ergebnis +5.
   Tipp: Schreibe zuerst um: Aus − (−14) wird + 14. Dann gelten die Regeln fürs Addieren.
   Fehlbilder:
    - Antwort −23 (Rechnung -9-14): [nicht_gedreht] Prüfe das zweite Minus: Aus − (−14) wird + 14. Schreibe um in (−9) + 14 und rechne dann.
    - Antwort 23 (Rechnung 9+14): [betraege_addiert] Kann es sein, dass du die Beträge 9 und 14 addiert hast? Das gilt nur bei gleichen Vorzeichen. Schreibe erst um in (−9) + 14: Die Vorzeichen sind verschieden.
    - Antwort −5 (Rechnung -(14-9)): [vorzeichen_falsch] Prüfe das Vorzeichen des Ergebnisses: Der größere Betrag 14 gehört zur positiven Zahl +14, nicht zur negativen.
-- **Welche Rechnung hat dasselbe Ergebnis wie (−25) − (−6)?**
-  Pool uebung, Stufe 1, Typ erkennen, Antwortform auswahl, Lösung **Option 1** („(−25) + 6“); Optionen: (−25) + 6 / (−25) − 6 / 25 + 6 / (−25) + (−6)
+- **Welche Rechnung hat dasselbe Ergebnis wie (−25) − (−6)?** — GEÄNDERT (Optionen)
+  Pool uebung, Stufe 1, Typ erkennen, Antwortform auswahl, Lösung **Option 1** („(−25) + 6“); Optionen: (−25) + 6 / (−25) − 6 / 25 + 6 / (−6) − (−25)
   Lösungsweg: Minus eine negative Zahl heißt: plus die Gegenzahl. Aus (−25) − (−6) wird (−25) + 6 = −19.
   Tipp: Was wird aus „− (−6)“, wenn du die Subtraktion als Addition schreibst?
   Fehlbilder:
    - Option 2 „(−25) − 6“: [nicht_gedreht] Prüfe das zweite Minus: Bei − (−6) wird aus den zwei Minuszeichen ein Plus. Hier ist es ein Minus geblieben.
    - Option 3 „25 + 6“: [betraege_addiert] Kann es sein, dass du nur die Beträge 25 und 6 addiert hast? Die −25 bleibt negativ.
-   - Option 4 „(−25) + (−6)“: [falsch_umgekehrt] Prüfe die zweite Zahl: Bei − (−6) wird die −6 abgezogen, also kommt + 6 dazu, nicht + (−6).
+   - Option 4 „(−6) − (−25)“: [vertauscht] Kann es sein, dass du die beiden Zahlen vertauscht hast? Bei (−25) − (−6) wird die −6 von −25 abgezogen, nicht umgekehrt.
 - **Auf einem Konto stehen −40 €. Die Bank nimmt eine Abbuchung von 25 € zurück. Wie viel Euro zeigt das Konto danach?**
   Pool uebung, Stufe 2, Typ einkleidung, Antwortform zahl, Lösung **−15**, c `(-40) - (-25)`
   Lösungsweg: Die Abbuchung ist −25 €. Sie wird zurückgenommen, also abgezogen: (−40) − (−25) = (−40) + 25 = −15.
@@ -91,15 +88,16 @@ Alle Fehlbilder maschinenlesbar: `inhalte/plan/ganz-subtrahieren-fehlbilder.json
    - Antwort −65 (Rechnung -40-25): [nicht_gedreht] Kann es sein, dass du noch einmal 25 € abgezogen hast? Die Abbuchung wird zurückgenommen, das Konto wird besser, nicht schlechter.
    - Antwort 65 (Rechnung 40+25): [betraege_addiert] Prüfe das Vorzeichen: Das Konto steht im Minus und bleibt es, denn die Rückbuchung von 25 € gleicht nicht die ganzen 40 € aus.
    - Antwort 15 (Rechnung 40-25): [minus_vergessen] Kann es sein, dass du das Minus des Ergebnisses vergessen hast? Es fehlen weiterhin Euro auf dem Konto.
-- **Berechne (−12) − (−30) − 25.**
+- **Berechne (−12) − (−30) − 25.** — GEÄNDERT (Fehlbild-Hinweis zu −67)
   Pool uebung, Stufe 2, Typ mehrschritt, Antwortform zahl, Lösung **−7**, c `(-12) - (-30) - 25`
   Lösungsweg: Erst umschreiben: (−12) − (−30) − 25 = (−12) + 30 − 25. Dann von links: (−12) + 30 = 18 und 18 − 25 = −7.
   Tipp: Schreibe zuerst um: Aus − (−30) wird + 30. Rechne dann von links nach rechts.
   Fehlbilder:
-   - Antwort −67 (Rechnung -12-30-25): [nicht_gedreht] Prüfe das zweite Minus: Aus − (−30) wird + 30. Schreibe um in (−12) + 30 und rechne dann.
+   - Antwort −67 (Rechnung -12-30-25): [nicht_gedreht] Prüfe das zweite Minus: Aus − (−30) wird + 30. Schreibe um in (−12) + 30 und rechne dann; danach noch − 25 rechnen.
    - Antwort 7 (Rechnung 25-18): [vertauscht] Kann es sein, dass du 25 − 18 gerechnet hast? Von 18 werden 25 abgezogen, das Ergebnis liegt unter null.
-- **Schreibe die Subtraktion als Addition und rechne. Trage die fehlenden Zahlen in der Reihenfolge der Lücken ein.** Schablone: `(−32) − (−19) = (−32) + □ = □`
+- **Schreibe die Subtraktion als Addition und rechne. Trage die fehlenden Zahlen in der Reihenfolge der Lücken ein.**
   Pool uebung, Stufe 2, Typ darstellung, Antwortform luecken, Lösung **19 ; −13**, c `19; (-32) + 19`
+  Schablone: `(−32) − (−19) = (−32) + □ = □`
   Lösungsweg: Aus − (−19) wird + 19: (−32) − (−19) = (−32) + 19. Verschiedene Vorzeichen: 32 − 19 = 13, der größere Betrag gehört zu −32, also −13.
   Tipp: Die erste Lücke ist die Gegenzahl von −19.
   Fehlbilder:
@@ -114,20 +112,21 @@ Alle Fehlbilder maschinenlesbar: `inhalte/plan/ganz-subtrahieren-fehlbilder.json
   Fehlbilder:
    - Antwort 24 (Rechnung 35-11): [nicht_gedreht] Prüfe das Ergebnis der Klammer: 8 − 19 ist negativ. Aus 35 − (−11) wird 35 + 11.
    - Antwort 8 (Rechnung 35-8-19): [klammer_nicht_beachtet] Kann es sein, dass du die Klammer weggelassen hast? Das Minus vor der Klammer gilt für die ganze Klammer.
-- **Berechne −(15 + 36) − [−98 − (14 + 126)].**
-  Pool uebung, Stufe 3, Typ pruefung, Antwortform zahl, Lösung **187**, c `-(15 + 36) - (-98 - (14 + 126))`
-  Lösungsweg: Innen zuerst: 15 + 36 = 51 und 14 + 126 = 140. Dann −51 − (−98 − 140) = −51 − (−238) = −51 + 238 = 187.
-  Tipp: Rechne zuerst in den runden Klammern, dann in der eckigen. Das Minus vor einer Klammer gehört zu ihrem Ergebnis.
+- **Um wie viel ist (−18) − (−41) größer als (−24) − (−38)?** — NEU (ersetzt Platz 90800)
+  Pool uebung, Stufe 3, Typ verknuepfen, Antwortform zahl, Lösung **9**, c `((-18) - (-41)) - ((-24) - (-38))`
+  Lösungsweg: Erst einzeln: (−18) − (−41) = (−18) + 41 = 23 und (−24) − (−38) = (−24) + 38 = 14. Der Unterschied ist 23 − 14 = 9.
+  Tipp: Rechne beide Differenzen einzeln aus. Gefragt ist der Unterschied der beiden Ergebnisse.
   Fehlbilder:
-   - Antwort 289 (Rechnung 15+36+98+14+126): [alle_addiert] Kann es sein, dass du alle Zahlen addiert hast? Rechne klammerweise von innen nach außen und beachte jedes Minus vor einer Klammer.
-   - Antwort −289 (Rechnung -51-238): [nicht_gedreht] Prüfe das letzte Minus: Vor der eckigen Klammer steht − (−238). Daraus wird + 238.
-- **Jemand rechnet −(6 − 15) − (−4) = 9 − 4 = 5. Was ist falsch?**
-  Pool uebung, Stufe 3, Typ fehler, Antwortform auswahl, Lösung **Option 2** („Aus − (−4) wird + 4, richtig ist 9 + 4 = 13.“); Optionen: Nichts, 5 stimmt. / Aus − (−4) wird + 4, richtig ist 9 + 4 = 13. / Die Klammer ergibt −9, es muss −9 − (−4) = −5 heißen.
-  Lösungsweg: Die Klammer ist 6 − 15 = −9, mit dem Minus davor wird daraus 9. Dann gilt: 9 − (−4) = 9 + 4 = 13. Der Fehler liegt im letzten Schritt: − (−4) ist + 4.
-  Tipp: Prüfe jeden Schritt einzeln: erst die Klammer, dann das letzte Minus.
+   - Antwort 3 (Rechnung (-18-41)-(-24-38)): [nicht_gedreht] Prüfe die zweiten Minuszeichen: Aus − (−41) wird + 41 und aus − (−38) wird + 38. Rechne beide Differenzen einzeln aus.
+   - Antwort −9 (Rechnung 14-23): [vertauscht] Kann es sein, dass du die beiden Ergebnisse in falscher Reihenfolge abgezogen hast? Gefragt ist, um wie viel die erste Rechnung größer ist.
+   - Antwort 37 (Rechnung 23+14): [zahlen_addiert] Kann es sein, dass du die beiden Ergebnisse addiert hast? Gefragt ist der Unterschied, also eine Subtraktion.
+- **Jemand rechnet (−34) − (−51) = 34 + 51 = 85. Was ist falsch?** — NEU (ersetzt Platz 90801)
+  Pool uebung, Stufe 3, Typ fehler, Antwortform auswahl, Lösung **Option 2** („Die erste Zahl bleibt −34, richtig ist (−34) + 51 = 17.“); Optionen: Nichts, 85 stimmt. / Die erste Zahl bleibt −34, richtig ist (−34) + 51 = 17. / Aus − (−51) wird − 51, richtig ist −34 − 51 = −85.
+  Lösungsweg: Aus − (−51) wird + 51, die erste Zahl bleibt aber −34: (−34) − (−51) = (−34) + 51 = 17. Der größere Betrag 51 gehört zur positiven Zahl +51. Mit 34 + 51 ging das Minus der −34 verloren.
+  Tipp: Prüfe jeden Schritt einzeln: Welches Vorzeichen hat die erste Zahl im zweiten Schritt noch?
   Fehlbilder:
-   - Option 1 „Nichts, 5 stimmt.“: [rechnung_stimmt] Prüfe den letzten Schritt: Was wird aus „9 − (−4)“? Rechne die Aufgabe noch einmal selbst.
-   - Option 3 „Die Klammer ergibt −9, es muss −9 − (−4) = −5 heißen.“: [minus_vor_klammer_vergessen] Prüfe das Minus vor der Klammer: −(6 − 15) ist −(−9) und damit +9, nicht −9.
+   - Option 1 „Nichts, 85 stimmt.“: [rechnung_stimmt] Prüfe den zweiten Schritt: Was ist aus dem Minus der −34 geworden? Rechne die Aufgabe noch einmal selbst.
+   - Option 3 „Aus − (−51) wird − 51, richtig ist −34 − 51 = −85.“: [nicht_gedreht] Prüfe das zweite Minus: Bei − (−51) wird aus den zwei Minuszeichen ein Plus, nicht ein Minus.
 
 ### 3b. Etappe `umkehraufgabe`: 8 Übungen
 
@@ -187,22 +186,21 @@ Alle Fehlbilder maschinenlesbar: `inhalte/plan/ganz-subtrahieren-fehlbilder.json
    - Antwort 13 (Rechnung 10+3): [nicht_umgekehrt] Kann es sein, dass du 10 + 3 gerechnet hast? Aus 3 + a = 10 wird a = 10 − 3.
    - Antwort −7 (Rechnung 3-10): [vertauscht] Kann es sein, dass du 3 − 10 gerechnet hast? Gesucht ist die Zahl, die zu 3 addiert 10 ergibt. Probe: Setze a ein.
 
-Prüfung gegen den Auftrag (17.12.): (a) **Test: genau EINE Ersatz-Aufgabe** mit negativem Subtrahend und negativem Minuend, (−15) − (−23) = 8, Stufe 2 wie die ersetzte; die zwei weiteren Entwürfe (38 − (−17); Vorzeichen-Aufgabe der Etappe umkehraufgabe) entfallen als Test. Grund: Auflage des Prüfers (keine zusätzlichen Test-Fragen) und `tools/vtest_pruefen.py` bricht bei mehr als einer Test-Aufgabe je Etappe ab. Als Übung sind sie nicht übernommen, weil die 16 Übungen die Muster schon abdecken (38 − (−17) ist die Standardform von (−9) − (−14) mit positivem Start; die Vorzeichen-Aufgabe prüft dieselbe Umkehrung wie „x − (−9) = 4“ und hatte eine knappe Eindeutigkeitsbegründung). (b) Übungen mit negativem Subtrahend: alle 16; mit negativem Minuend UND negativem Subtrahend in `subtrahieren`: (−9)−(−14), (−25)−(−6), (−40)−(−25), (−12)−(−30)−25, (−32)−(−19), −(15+36)−[−98−(14+126)] (6 von 8). Stufen: je Etappe 2 × S1, 3 × S2, 3 × S3. (c) umkehraufgabe: 8 Übungen. Alle Lösungen und Fehlbilder mit zweitem Rechner nachgerechnet. Regelbezug: `subtrahieren` → `rr.plusminus`, `umkehraufgabe` → `rr.gegenrechnung`; Fehlbild-Kennungen (`fb.plusminus.doppelminus_uebersehen`, `fb.plusminus.zeichen_des_ergebnisses`, `fb.gegenrechnung.gleiche_rechnung`) nur dort, wo die Zuordnung eindeutig ist, sonst leer. Keine Dubletten zu Datenbank-Aufgaben (Fragetext-Vergleich in den Paketen: „fremde Aufgabe gleichen Textes“ = Abbruch).
+Prüfung gegen das Urteil des Prüfers (17.12.): (a) **Keine Test-Aufgabe**: Die bisherige Test-Aufgabe (Abstand −7 und 25) bleibt freigegeben, die VTEST-Verknüpfung unverändert; der Entwurf des Ersatz-Tests liegt in `ganz-subtrahieren-ersatztest-entwurf-abgelehnt.md` (nicht einspielen). (b) Übungen mit negativem Subtrahend: alle 16; in `subtrahieren` mit negativem Minuend UND negativem Subtrahend: (−9)−(−14), (−25)−(−6), (−40)−(−25), (−12)−(−30)−25, (−32)−(−19), (−18)−(−41) und (−24)−(−38), (−34)−(−51). Stufen: je Etappe 2 × S1, 3 × S2, 3 × S3. (c) `subtrahieren`: 90795 hat vier Optionen mit vier verschiedenen Ergebnissen (−19 richtig; −31, 31, 19 für „Minus nicht gedreht“, „Beträge addiert“, „Zahlen vertauscht“); 90794 Lösungsweg ohne „Betrag ist positiv“; 90797 Hinweis „danach noch − 25 rechnen“; 90799 bleibt; 90800/90801 (verschachtelte Klammern, Minus vor ganzer Differenz) sind raus (Entwürfe für `ketten`), dafür zwei S3-Aufgaben ohne neuen Klammerstoff. (d) `umkehraufgabe`: 8 Übungen, vom Prüfer freigegeben, unverändert (md5 der vier Dateien unverändert). (e) Alle Lösungen und Fehlbilder mit zweitem Rechner nachgerechnet. Regelbezug: `subtrahieren` → `rr.plusminus`, `umkehraufgabe` → `rr.gegenrechnung`; Fehlbild-Kennungen (`fb.plusminus.doppelminus_uebersehen`, `fb.plusminus.zeichen_des_ergebnisses`, `fb.gegenrechnung.gleiche_rechnung`) nur dort, wo die Zuordnung eindeutig ist, sonst leer. (f) **Dublettenprüfung 17.12.** (SELECT auf die echte Datenbank, alle Einheiten, Fragetext und Optionen): kein Treffer für (−18) − (−41), (−24) − (−38), (−34) − (−51), 34 + 51 = 85, (−25) − (−6), (−6) − (−25), (−12) − (−30), (−9) − (−14); einziger Treffer auf „Um wie viel ist … größer als …“ in Einheit 39 ist „Um wie viel ist −6 größer als −20?“ (andere Zahlen, keine Klammerrechnung); gegen die übrigen neuen Aufgaben: keine gleichen Fragetexte, Optionen je Aufgabe verschieden. Zusätzlich beim Einspielen: „fremde Aufgabe gleichen Textes“ = Abbruch.
 
 Nicht ergänzt, aber erwägenswert: Pool `sicherung` (Nachtest-Material) hat in `subtrahieren` nur 3 von 6 Aufgaben mit „− (−“, und `korrektur` 2 von 3. Auftrag war nur test und uebung.
 
 ## 4. Generator und Themen-Datei
 
-- `inhalte/generatoren/zahlen_ganz.py`: Karte `subtrahieren` aus `_ganz_subtrahieren_neu.KARTE` (fünf Felder); am Ende `anhaengen('zahlen.ganz')`: tauscht die bisherige Test-Aufgabe (Abstand −7 und 25) an ihrem Platz gegen `ERSATZ_TEST` und stellt die 16 Übungen geschlossen ans Ende (zweiter Lauf ändert nichts). Themen-Datei: 481 Aufgaben (465 bisherige, davon 1 getauscht, + 16), 1 Test-Aufgabe je Etappe.
-- Vorher/nachher-Vergleich im Test `tools/tests/ganz_subtrahieren_test.py`: 464 bisherige Aufgaben unverändert (Fingerabdruck), nur die Test-Aufgabe getauscht, Generator und Themen-Datei gleich.
+- `inhalte/generatoren/zahlen_ganz.py`: Karte `subtrahieren` aus `_ganz_subtrahieren_neu.KARTE` (fünf Felder); am Ende `anhaengen('zahlen.ganz')`: stellt die 16 Übungen geschlossen ans Ende (zweiter Lauf ändert nichts); die Test-Aufgabe der Etappe bleibt die bisherige (Abstand −7 und 25, Platz 243 der Datei; bricht ab, wenn sie nicht die bisherige ist). Themen-Datei: 481 Aufgaben (465 bisherige unverändert + 16), 1 Test-Aufgabe je Etappe, und zwar die bisherige.
+- Vorher/nachher-Vergleich im Test `tools/tests/ganz_subtrahieren_test.py`: 465 bisherige Aufgaben unverändert (Fingerabdruck, auch die Test-Aufgabe), Generator und Themen-Datei gleich.
 - `tools/vtest_pruefen.py --runde 1a` und `--runde 3`: „OK – keine Fehler“ (genau eine Test-Aufgabe je Etappe).
 - `einheit_abgleichen` ist **nicht** der Einspielweg (Abschnitt 6).
 
 ## 5. Auswirkung auf den Test (aus der echten Datenbank gelesen, 17.12.)
 
 - Regel `verstehen_test_an` = 1 (Verstehens-Modus für alle), `verstehen_landung_an` = 0. In `schule.test_starten_intern` gilt im Modus 1: Hat eine Etappe eine freigegebene Test-Aufgabe mit `aufgabe_vtest.ersetzt_test`, wird nur die erste solche VTEST-Aufgabe gestellt; gewöhnliche Test-Aufgaben dieser Etappe werden NICHT gestellt. Im Modus 0 werden alle freigegebenen Test-Aufgaben ohne `aufgabe_vtest`-Eintrag gestellt.
-- Etappe `subtrahieren` hat in der Datenbank 2 freigegebene Test-Aufgaben: die bisherige „Abstand zwischen −7 und 25“ und eine VTEST-Aufgabe (Typ begruenden, ersetzt die bisherige). **Folge: Im jetzigen Modus 1 wird die bisherige Test-Aufgabe gar nicht gestellt; die Ersatz-Aufgabe wirkt erst im Modus 0 (oder wenn die VTEST-Aufgabe zurückgezogen wird).** Die Fragenzahl des Blocktests bleibt in beiden Modi unverändert (eine je Etappe, 11 Etappen). Variante B′ (nicht gebaut, Entscheidung offen): die neue Aufgabe zusätzlich in `aufgabe_vtest` mit `ersetzt_test` = bisherige Aufgabe und kleinerer `reihenfolge` als die VTEST-Aufgabe eintragen; sie würde dann im Modus 1 die VTEST-Aufgabe verdrängen. Das ist eine inhaltliche Entscheidung (die VTEST-Aufgabe prüft das Begründen), deshalb nicht ohne Freigabe.
-- Gentlere Art des Ersetzens: Die bisherige Test-Aufgabe wird **gesperrt** (`freigegeben = false`), nicht gelöscht und nicht umgehängt: Sie hat Antworten (insgesamt 1 Versuch, 1 abgeschlossene Test-Sitzung, 0 laufende), `aufgabe_vtest.ersetzt_test` verweist per Fremdschlüssel auf sie, und Aufgaben einer freigegebenen Einheit sind durch Auslöser geschützt. Sperren erhält den Verlauf, ist mit dem Paket-Rücknahme-Weg umkehrbar.
+- Etappe `subtrahieren` hat in der Datenbank 2 freigegebene Test-Aufgaben: die bisherige „Abstand zwischen −7 und 25“ und eine VTEST-Aufgabe (Typ begruenden, ersetzt die bisherige). Im jetzigen Modus 1 wird die bisherige Test-Aufgabe nicht gestellt. **Entscheidung des Prüfers 17.12.: Der Ersatz-Test wird nicht eingespielt; die bisherige Test-Aufgabe bleibt freigegeben, die VTEST-Verknüpfung bleibt unverändert.** Die Test-Aufgaben und die Fragenzahl des Blocktests ändern sich durch diese Arbeit nicht. Der abgelehnte Entwurf (samt Überlegungen zu Variante B′): `ganz-subtrahieren-ersatztest-entwurf-abgelehnt.md`.
 - Korrektur nimmt je Etappe die erste noch nicht gestellte Aufgabe aus `test` oder `korrektur`; Nachtest nur Pool `sicherung`; unverändert.
 - **Nicht geprüft:** `test_abschliessen_intern` (nicht im Repository); `bewertung.testaufgaben_je_lernziel`; Anzeige in App.
 
@@ -229,26 +227,26 @@ md5 des jsonb-Textes (Stand der Pakete; alt = Bindung, neu = Ziel; `woerter`-alt
 
 Test im lokalen Nachbau (`tools/tests/ganz_subtrahieren_test.py`): Probe rollt zurück; Einspielen ändert genau die 5 Felder; zweites Einspielen ändert nichts; Rücknahme stellt den Vorzustand in allen Tabellen her; 17 Abbruchfälle (abweichender Text je Feld, null, Version, zwei Treffer, kein Treffer, Transaktions-ID in allen 4 Paketen, Rücknahme im falschen Zustand, gemischter Zustand, zwei Nebenwirkungen).
 
-### Aufgaben und Ersatz-Test (zwei getrennte Paketfamilien, nicht Teil des Karten-Pakets)
+### Aufgaben (zwei getrennte Paketfamilien, nicht Teil des Karten-Pakets)
 Erzeuger `tools/ganz_subtrahieren_aufgaben.py` (Flags `--abfragen`, `--fehlbilder`, `--pakete [--pruefen]`). Pro Paket vier Dateien in `tools/tests/aus/` (Probe, Einspielen, Rücknahme-Probe, Rücknahme; Probe und Einspielen nur in der Zeile `v_probe` verschieden). Ein do-Block, kein BEGIN/COMMIT, kein BEGIN/EXCEPTION, Abbruch bei vergebener Transaktions-ID, Bindung (md5 aller übrigen Aufgaben der Einheit, Einheitszeile, Auslöser, drei Bewertungsfunktionen) vor und nach den Änderungen, Fingerabdruck aller übrigen Tabellen, Schreibprüfung per xmin, Prüfung jeder neuen Aufgabe (Lösung richtig, jedes Fehlbild wird als falsch und eindeutig erkannt), zweiter Lauf schreibt nichts, Rücknahme bricht ab, wenn eine neue Aufgabe schon benutzt wurde. Neue Aufgaben werden **freigegeben** eingefügt (INSERT ist in freigegebenen Einheiten erlaubt); die Pakete schalten den Status der Einheit nur beim Sperren/Löschen kurz auf `geprueft` und zurück, Einheitszeile danach byte-gleich.
 
-**Aufteilung wegen der 20-KB-Grenze:** 16 Übungen mit Daten und Prüfungen sind rund 28 KB; deshalb je Etappe ein Paket: `ganz_subtrahieren_aufgaben_subtrahieren_*` (8 Übungen, Plätze 90794–90801), `ganz_subtrahieren_aufgaben_umkehr_*` (8 Übungen, Plätze 90802–90809), `ganz_subtrahieren_testersatz_*` (1 Test-Aufgabe, Platz 489; sperrt die bisherige). Alle zusammen = 12 Dateien. Bindungen: `tools/ganz_subtrahieren_aufgaben_bindung.json` (Übungen, beide Pakete gemeinsam) und `tools/ganz_subtrahieren_testersatz_bindung.json`, jeweils unverändert aus der echten Datenbank (SELECT) gelesen mit den Abfragen `tools/tests/aus/ganz_subtrahieren_aufgaben_abfragen.sql` und `…_testersatz_abfragen.sql`; Ist-Stand-Abfragen: `…_ist_stand_abfragen.sql`.
+**Aufteilung wegen der 20-KB-Grenze:** 16 Übungen mit Daten und Prüfungen sind rund 28 KB; deshalb je Etappe ein Paket: `ganz_subtrahieren_aufgaben_subtrahieren_*` (8 Übungen, Plätze 90794–90801), `ganz_subtrahieren_aufgaben_umkehr_*` (8 Übungen, Plätze 90802–90809; vom Prüfer freigegeben, unverändert). Zusammen 8 Dateien. Bindung: `tools/ganz_subtrahieren_aufgaben_bindung.json` (beide Pakete gemeinsam; sie nimmt alle 16 Plätze aus, deshalb ändert der Umbau des `subtrahieren`-Pakets die Bindung und das `umkehr`-Paket nicht), unverändert aus der echten Datenbank (SELECT) gelesen mit der Abfrage `tools/tests/aus/ganz_subtrahieren_aufgaben_abfragen.sql`; Ist-Stand-Abfragen: `…_ist_stand_abfragen.sql`. Das frühere Ersatz-Test-Paket (4 Dateien, Abfrage, Bindung) ist entfernt (nur noch im Git-Stand 678214e0).
 
-**Reihenfolge:** Karte → Übungen (beide Pakete, beliebige Reihenfolge) → Ersatz-Test. Rücknahme umgekehrt. Jeweils Probe, dann Einspielen, frische Transaktion. Ändert sich die Datenbank zwischen Lesen und Einspielen, brechen die Pakete ab; dann Bindung neu lesen und `--pakete` neu erzeugen. (Die Bindung des Test-Pakets enthält einen Fingerabdruck der ganzen Tabelle `aufgabe_vtest`; jede fremde Änderung dort lässt das Paket abbrechen, ist also sicher, aber empfindlich.)
+**Reihenfolge:** Karte → Übungen (beide Pakete, beliebige Reihenfolge). Rücknahme umgekehrt. Jeweils Probe, dann Einspielen, frische Transaktion. Ändert sich die Datenbank zwischen Lesen und Einspielen, brechen die Pakete ab; dann Bindung neu lesen und `--pakete` neu erzeugen.
 
-Test im lokalen Nachbau: `tools/tests/ganz_subtrahieren_aufgaben_test.py` (Probe rollt zurück; Einspielen ändert nur aufgabe, aufgabe_regel, aufgabe_fehlbild; zweiter Lauf nichts; Rücknahme md5-gleich in allen Tabellen; 26 Abbruchfälle).
+Test im lokalen Nachbau: `tools/tests/ganz_subtrahieren_aufgaben_test.py` (Probe rollt zurück; Einspielen ändert nur aufgabe, aufgabe_regel, aufgabe_fehlbild; zweiter Lauf nichts; Rücknahme md5-gleich in allen Tabellen; 18 Abbruchfälle).
 
 ## 7. Offene Fragen und Entscheidungen des Projektleiters
 
-1. **Ersatz-Test im Verstehens-Modus:** Solange `verstehen_test_an` = 1 und die VTEST-Aufgabe freigegeben ist, wird die Ersatz-Aufgabe nicht gestellt (Abschnitt 5). Variante B′ bauen oder bewusst so lassen?
+1. **Ersatz-Test:** vom Prüfer abgelehnt (17.12.), bleibt offen als Entwurf; die bisherige Test-Aufgabe bleibt. Neuer Entwurf nur auf Wunsch.
 2. Darstellung der Tabelle als Schritt-Bild in der App (nur Checker geprüft); falls nicht darstellbar: Musterreihe als zwei Text-Schritte.
-3. Ist-Zahlen der Datenbank (17.12., Regex `− (−` in Frage und Optionen): subtrahieren Übung 36, davon 28 freigegeben, davon 14 mit „− (−“; umkehraufgabe Übung 35, 34 freigegeben, 2 mit „− (−“. Nach den Paketen: +8 je Etappe. Test je Etappe 2 freigegeben (bisherige/Ersatz + VTEST), Themen-Datei 1.
+3. Ist-Zahlen der Datenbank (17.12., Regex `− (−` in Frage und Optionen): subtrahieren Übung 36, davon 28 freigegeben, davon 14 mit „− (−“; umkehraufgabe Übung 35, 34 freigegeben, 2 mit „− (−“. Nach den Paketen: +8 je Etappe. Test je Etappe 2 freigegeben (bisherige + VTEST), Themen-Datei 1.
 4. `bewertung.testaufgaben_je_lernziel = 1`: bleibt, da die Zahl der Test-Aufgaben je Etappe gleich bleibt.
 5. Pool `sicherung` und `korrektur` der Etappe `subtrahieren` mit weiteren „− (−“-Aufgaben auffüllen (nicht Teil dieses Auftrags)?
 6. Wort „erlassen“ bleibt (Karte `ketten` setzt es voraus, bleibt unverändert; ihr Einstieg nennt weiter „Schulden erlassen“); soll der Einstieg dort langfristig anders formuliert werden?
 7. Fehlerbild für den zweiten Fall (−18 − (−21)) auf der Karte: eigenes `fehler_bild` gewünscht?
-8. Aufgaben mit Klammer-Ketten (35 − (8 − 19), −(15 + 36) − [ … ]) setzen „Minus vor Klammer“ voraus; die Karte `ketten` behandelt Klammern auflösen. Wenn Kinder die Aufgaben vor `ketten` sehen: Karte oder Lehrplan (LehrplanPLUS M5) auf Passung prüfen.
+8. Die Aufgabe 35 − (8 − 19) (Platz 90799) bleibt im Paket (Prüfer). −(15 + 36) − [ … ] und −(6 − 15) − (−4) sind als Entwürfe für `ketten` abgelegt (`ganz-subtrahieren-entwuerfe-ketten.md`, nicht eingespielt).
 
 ## 8. Nicht geprüft
 
-Die Pakete wurden NICHT gegen die echte Datenbank ausgeführt (nur die Bindungsabfragen und Ist-Stand-Abfragen als SELECT); Paketläufe nur im lokalen Postgres-Nachbau, dessen Bewertungsfunktionen mit den echten Definitionen (Stand 17.12.) nachgebaut sind. Keine App ausgeführt (Darstellung von Karte, Tabellen-Schritt, Lücken- und Auswahl-Aufgaben nicht gesehen). Stufe-3-Kennzeichnung „nicht schwer“ (`aufgabe_nicht_schwer`) nicht gesetzt. Fehlbild-Kennungen aus dem Katalog nach eigener Zuordnung. Keine fachdidaktische Zweitprüfung durch eine zweite Person.
+Die Pakete wurden NICHT gegen die echte Datenbank ausgeführt (nur die Bindungsabfragen und Ist-Stand-Abfragen als SELECT); Paketläufe nur im lokalen Postgres-Nachbau, dessen Bewertungsfunktionen mit den echten Definitionen (Stand 17.12.) nachgebaut sind. App-Nachweis 17.12. (Headless-Chrome, 390 px, Attrappen-Server aus `tests/lernen.test.cjs`, Aufgaben aus den Paketdateien; Prüfskript nicht im Repo): Auswahl- und Lücken-Aufgaben beider Etappen (Plätze 90795, 90798, 90803, 90806) werden richtig dargestellt, negative Eingaben (ASCII- und Unicode-Minus) gehen als „-29“ an den Server; die Wertung machte dabei die ATTRAPPE. Die echten Bewertungsfunktionen im lokalen Postgres-Nachbau (`antwort_bewerten`, `fehlbild_finden`) werten negative Eingaben und Fehlbilder richtig. **Befund:** `lernen.js` zeigt den Fehlbild-Text (`regelbezug.text`) dem Kind nicht an (kein Verweis auf `regelbezug` in `lernen.js`); sichtbar sind nur der allgemeine „Noch nicht“-Text mit Tipp, bei 2. Fehler die Lösung und der Fehler-Detektiv der Karte. Karte, Tabellen-Schritt der Erklärung nicht angesehen. Stufe-3-Kennzeichnung „nicht schwer“ (`aufgabe_nicht_schwer`) nicht gesetzt. Fehlbild-Kennungen aus dem Katalog nach eigener Zuordnung. Keine fachdidaktische Zweitprüfung durch eine zweite Person.

@@ -282,7 +282,7 @@ def pakete(bs):
 
 
 def themen(pruefen):
-    """Karte (5 Felder), 16 neue Übungen und der Tausch der Test-Aufgabe in die Themen-Datei. Gibt die noch offenen Posten zurück."""
+    """Karte (5 Felder) und 16 neue Übungen in die Themen-Datei (die Test-Aufgabe bleibt die bisherige). Gibt die noch offenen Posten zurück."""
     snap = alt_snapshot()
     offen = []
     p = E.datei(THEMA)
@@ -296,7 +296,7 @@ def themen(pruefen):
         if not pruefen: e[it['feld']] = neu
     probe = json.loads(json.dumps(d))
     n_neu, n_tausch = G.anhaengen_dict(probe)
-    if n_neu or n_tausch: offen.append(f'{n_neu} Aufgaben und {n_tausch} Test-Tausch')
+    if n_neu: offen.append(f'{n_neu} Aufgaben')
     if not pruefen:
         G.anhaengen_dict(d)
         ende = '\n' if p.read_text(encoding='utf-8').endswith('\n') else ''
@@ -305,7 +305,7 @@ def themen(pruefen):
 
 
 def fehlbilder(pruefen):
-    """Die Fehlbilder-Datei gehört jetzt tools/ganz_subtrahieren_aufgaben.py (17 Aufgaben mit Plätzen und Regelbezug); hier nur noch weitergereicht."""
+    """Die Fehlbilder-Datei gehört jetzt tools/ganz_subtrahieren_aufgaben.py (16 Aufgaben mit Plätzen und Regelbezug); hier nur noch weitergereicht."""
     import ganz_subtrahieren_aufgaben as N
     return N.fehlbilder(pruefen)
 

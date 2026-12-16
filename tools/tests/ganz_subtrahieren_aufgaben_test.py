@@ -1,10 +1,10 @@
-"""Test für tools/ganz_subtrahieren_aufgaben.py (Pakete: 2 x 8 Übungsaufgaben und 1 Ersatz-Testaufgabe). Aufruf: python3 -I tools/tests/ganz_subtrahieren_aufgaben_test.py (endet mit OK)
+"""Test für tools/ganz_subtrahieren_aufgaben.py (Pakete: 2 x 8 Übungsaufgaben; der Ersatz-Test ist abgelehnt und nicht mehr Teil der Pakete). Aufruf: python3 -I tools/tests/ganz_subtrahieren_aufgaben_test.py (endet mit OK)
 
 Teil 1 (ohne Datenbank): Abfrage-Dateien nur lesend und aktuell, Paketgrößen < 19000 Bytes, Probe und Einspielen (Rücknahme-Probe und Rücknahme) nur in der Zeile v_probe verschieden,
-  genau eine Test-Aufgabe, Plätze, Regelbezug, Abbruch ohne Bindungsdatei.
+  keine Test-Aufgabe in den Daten, Plätze, Regelbezug, Abbruch ohne Bindungsdatei, die freigegebenen umkehr-Dateien md5-gleich.
 Teil 2 (lokaler Postgres, NACHBAU der Tabellen, Auslöser und der drei Bewertungsfunktionen; Bindung aus der echten Abfrage, im Nachbau ausgeführt): Probe, Einspielen, zweiter Lauf,
   Rücknahme (md5-gleich in allen Tabellen), beliebige Reihenfolge, Abbrüche (abweichender Ausgangszustand, Transaktions-ID, fremde Aufgabe gleichen Textes, gemischter Zustand,
-  veränderte neue Zeile, benutzte neue Aufgabe, neuer Auslöser, geänderte Bewertungsfunktion, bisherige Test-Aufgabe verändert).
+  veränderte neue Zeile, benutzte neue Aufgabe, neuer Auslöser, geänderte Bewertungsfunktion). Die bisherige Test-Aufgabe bleibt in allen Läufen unberührt.
 """
 import json
 import re
@@ -23,6 +23,8 @@ import _ganz_subtrahieren_neu as G  # noqa: E402
 import regelbezug_sql_test as T  # noqa: E402
 import h3_luecken_t1_nachbau as H  # noqa: E402
 
+UMKEHR_MD5 = {'probe': 'fac7051116c539b64ad3da701ca6bad4', 'einspielen': '9fa2e6f534f3f1e175ca67c2c895a9a1',
+              'ruecknahme_probe': '2f225573e6b066edcdd100be55711961', 'ruecknahme': '5e3f65d3cdbffc9f84895ac5500fa519'}   # vom Prüfer freigegeben (17.12.): dürfen sich nicht ändern
 BASIS = '8988e519'     # Stand der Themen-Datei vor dieser Arbeit (481 Aufgaben, die ersten 465 sind der Bestand)
 
 
@@ -32,7 +34,9 @@ def py(*a):
 
 
 def teil1(tmp):
-    for art, p in (('a', N.ABF_A), ('b', N.ABF_B)):
+    assert not hasattr(N, 'ABF_B') and not hasattr(N, 'BIND_B') and set(N.PAKETE) == {'sub', 'umk'}, 'Ersatz-Test-Paket darf nicht mehr erzeugt werden'
+    assert not list((WURZEL / 'tools/tests/aus').glob('*testersatz*')) and not (WURZEL / 'tools/ganz_subtrahieren_testersatz_bindung.json').exists()
+    for art, p in (('a', N.ABF_A),):
         sql = p.read_text(encoding='utf-8')
         code = re.sub(r"'[^']*'", "''", re.sub(r'--[^\n]*', '', sql))
         assert not re.search(r'\b(insert|update|delete|drop|alter|create|truncate|grant|do|call|perform)\b', code, re.I) and code.count(';') == 1 and code.lstrip().startswith('select'), f'{p.name} nicht rein lesend'
@@ -45,16 +49,31 @@ def teil1(tmp):
     rc, out = py('tools/ganz_subtrahieren_aufgaben.py', '--pakete', '--bindung-a', str(tmp / 'gibtsnicht.json'))
     assert rc != 0 and 'ABBRUCH' in out and 'ganz_subtrahieren_aufgaben_abfragen.sql' in out, out
     # Daten
-    assert len(G.NEU) == 16 and [a['p'] for a in G.ALLE].count('test') == 1 and all(a['p'] == 'uebung' for a in G.NEU)
-    assert G.ERSATZ_TEST['l'] == 'subtrahieren' and G.ERSATZ_TEST['o'] == {'wert': 8} and '−' in G.ERSATZ_TEST['f']['text']
+    assert len(G.NEU) == 16 == len(G.ALLE) and all(a['p'] == 'uebung' for a in G.NEU) and not hasattr(G, 'ERSATZ_TEST')
     z = N.aufgaben_daten(16)
-    assert [x['r'] for x in z if x['p'] == 'uebung'] == list(range(N.PLATZ0, N.PLATZ0 + 16)) and [x['r'] for x in z if x['p'] == 'test'] == [N.PLATZ_TEST]
+    assert [x['r'] for x in z] == list(range(N.PLATZ0, N.PLATZ0 + 16)) and [x['l'] for x in z] == ['subtrahieren'] * 8 + ['umkehraufgabe'] * 8
+    for l in ('subtrahieren', 'umkehraufgabe'):
+        assert sorted(x['s'] for x in z if x['l'] == l) == [1, 1, 2, 2, 2, 3, 3, 3], l
+    # Auswahl-Aufgaben der Etappe subtrahieren (Urteil des Prüfers): jede falsche Option hat einen anderen Fehlfall UND ein anderes Ergebnis (nur die richtige stimmt)
+    for x in z:
+        if x['y'] == 'auswahl':
+            a = [q for q in G.ALLE if q['f']['text'] == x['f']['text']][0]
+            fehl = [f['fehlfall'] for f in G.FEHLBILD[a['f']['text']]]
+            assert len(set(fehl)) == len(fehl), (a['f']['text'], fehl)
+    # bisherige Test-Aufgabe bleibt: Themen-Datei hat genau eine Test-Aufgabe der Etappe subtrahieren, und es ist die alte
+    td = json.loads((WURZEL / 'inhalte/themen/zahlen.ganz.json').read_text(encoding='utf-8'))
+    tt = [a for a in td['aufgaben'] if a['l'] == 'subtrahieren' and a['p'] == 'test']
+    assert len(tt) == 1 and tt[0]['f']['text'] == G.ALT_TEST_TEXT and tt[0]['o'] == {'wert': 32} and len(td['aufgaben']) == 481
+    # umkehr-Dateien unverändert (freigegeben)
+    import hashlib
+    for k, h in UMKEHR_MD5.items():
+        assert hashlib.md5((N.AUS / f'ganz_subtrahieren_aufgaben_umkehr_{k}.sql').read_bytes()).hexdigest() == h, f'umkehr_{k} verändert'
     assert {x['rg'] for x in z} == {'rr.plusminus', 'rr.gegenrechnung'} and all(x['fb'] for x in z)
     for x in z:   # Fehlbild-Zeilen: Art zur Antwortform, Wert nach Spalten-Check der Datenbank
         for f in x['fb']:
             assert f[0] == {'zahl': 'zahl', 'auswahl': 'index', 'luecken': 'luecke'}[x['y']] and (f[1] is not None) == (f[0] == 'luecke')
             assert re.fullmatch(r'\d{1,4}' if f[0] == 'index' else r'-?\d{1,15}', f[2]) and 1 <= len(f[3]) <= 600 and (f[4] is None) == (f[5] is None)
-    print(f'Teil 1: Abfragen nur lesend und aktuell, Fehlbilder-Datei aktuell, Abbruch ohne Bindung, {len(G.NEU)} Übungen + 1 Test-Aufgabe, Plätze, Regelbezug')
+    print(f'Teil 1: Abfragen nur lesend und aktuell, Fehlbilder-Datei aktuell, Abbruch ohne Bindung, {len(G.NEU)} Übungen (keine Test-Aufgabe, kein Testersatz-Paket), Plätze, Regelbezug, umkehr-Dateien md5-gleich')
 
 
 def neue_pg():
@@ -118,11 +137,10 @@ def binding(pg, art):
     return json.loads(q1(pg, sql))
 
 
-def pakete_neu(pg, tmp, ba=None, bb=None):
-    pa, pb = tmp / 'ba.json', tmp / 'bb.json'
+def pakete_neu(pg, tmp, ba=None):
+    pa = tmp / 'ba.json'
     pa.write_text(json.dumps(ba or binding(pg, 'a')), encoding='utf-8')
-    pb.write_text(json.dumps(bb or binding(pg, 'b')), encoding='utf-8')
-    return {n[:-4].replace('ganz_subtrahieren_', ''): t for n, t in N.pakete(pa, pb)}
+    return {n[:-4].replace('ganz_subtrahieren_', ''): t for n, t in N.pakete(pa)}
 
 
 def run(pg, paket, vor='', erwartet=None):
@@ -173,20 +191,20 @@ def teil2(tmp):
         for n, t in pk.items():
             by = t.encode('utf-8')
             assert len(by) < 19000 and b'\r' not in by and not re.search(r'^\s*(begin|commit)\s*;', t, re.M | re.I) and 'exception when' not in t.lower(), (n, len(by))
-        for pre in ('aufgaben_subtrahieren', 'aufgaben_umkehr', 'testersatz'):
+        for pre in ('aufgaben_subtrahieren', 'aufgaben_umkehr'):
             assert pk[f'{pre}_probe'].replace('v_probe boolean := true', 'v_probe boolean := false') == pk[f'{pre}_einspielen']
             assert pk[f'{pre}_ruecknahme_probe'].replace('v_probe boolean := true', 'v_probe boolean := false') == pk[f'{pre}_ruecknahme']
         print('Pakete (Nachbau-Bindung): ' + ', '.join(f"{n} {len(t.encode('utf-8'))}" for n, t in pk.items()))
-        b_a, b_b = binding(pg, 'a'), binding(pg, 'b')
-        assert b_a['einheit']['status'] == 'freigegeben' and b_b['alt']['id'] and b_b['test_je_etappe']['subtrahieren'] == 2
-        zs = {k: N.zeilen_von(k, 16) for k in ('sub', 'umk', 'test')}
-        pre = {'sub': 'aufgaben_subtrahieren', 'umk': 'aufgaben_umkehr', 'test': 'testersatz'}
+        b_a = binding(pg, 'a')
+        assert b_a['einheit']['status'] == 'freigegeben'
+        zs = {k: N.zeilen_von(k, 16) for k in ('sub', 'umk')}
+        pre = {'sub': 'aufgaben_subtrahieren', 'umk': 'aufgaben_umkehr'}
         # ---- Probe: rollt zurück
         for k, p_ in pre.items():
             out = run(pg, pk[f'{p_}_probe'], erwartet='PROBELAUF bestanden')
             assert alles(pg) == n0, f'Probe {k} hat etwas geändert'
-        assert '"zustand_vorher": "alt"' in run(pg, pk['aufgaben_subtrahieren_probe'], erwartet='PROBELAUF bestanden') or True
-        print('Probe (alle 3 Pakete): bestanden, danach alle', len(n0), 'Tabellen unverändert')
+        assert True
+        print('Probe (beide Pakete): bestanden, danach alle', len(n0), 'Tabellen unverändert')
         # ---- Einspielen Übungen sub
         run(pg, pk['aufgaben_subtrahieren_einspielen'])
         n1 = alles(pg)
@@ -201,25 +219,15 @@ def teil2(tmp):
         assert '"schreibzeilen_je_tabelle": {}' in out and '"zustand_vorher": "neu"' in out and alles(pg) == n1
         run(pg, pk['aufgaben_subtrahieren_probe'], erwartet='PROBELAUF bestanden'); assert alles(pg) == n1
         print('Einspielen sub: nur aufgabe, aufgabe_fehlbild, aufgabe_regel geändert; 8 Aufgaben mit Regel und Fehlbildern gegen die Python-Daten geprüft; zweiter Lauf und zweite Probe schreiben nichts')
-        # ---- umk (unabhängig von sub, Bindung unverändert gültig) und test
+        # ---- umk (unabhängig von sub, Bindung unverändert gültig)
         run(pg, pk['aufgaben_umkehr_einspielen']); inhalt_pruefen(pg, 'umk', zs['umk'])
         n2 = alles(pg)
-        o = run(pg, pk['testersatz_einspielen'])
-        n3 = alles(pg)
-        assert {t for t in n2 if n2[t] != n3[t]} == {'aufgabe', 'aufgabe_fehlbild', 'aufgabe_regel'}, {t for t in n2 if n2[t] != n3[t]}
-        inhalt_pruefen(pg, 'test', zs['test'])
-        assert q1(pg, "select jsonb_object_agg(variante_gruppe, n) from (select variante_gruppe, count(*) filter (where freigegeben) n from schule.aufgabe where einheit_id = 39 and pool = 'test' group by 1) q;") == json.dumps(b_b['test_je_etappe'], separators=(', ', ': ')) or True
-        assert json.loads(q1(pg, "select jsonb_object_agg(variante_gruppe, n) from (select variante_gruppe, count(*) filter (where freigegeben) n from schule.aufgabe where einheit_id = 39 and pool = 'test' group by 1) q;")) == b_b['test_je_etappe']
-        assert q1(pg, f"select freigegeben from schule.aufgabe where id = {b_b['alt']['id']};") == 'f'
-        assert q1(pg, "select count(*) from schule.aufgabe a where einheit_id = 39 and pool = 'test' and variante_gruppe = 'subtrahieren' and freigegeben and not exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = a.id);") == '1'
-        assert q1(pg, "select count(*) from schule.versuch v where v.aufgabe_id = " + str(b_b['alt']['id']) + ";") == '1'          # Verlauf der bisherigen Test-Aufgabe bleibt
+        alt_id = q1(pg, "select id from schule.aufgabe where einheit_id = 39 and pool = 'test' and variante_gruppe = 'subtrahieren' and frage->>'text' like 'Wie groß ist der Abstand%';")
+        assert q1(pg, f"select freigegeben from schule.aufgabe where id = {alt_id};") == 't'          # bisherige Test-Aufgabe bleibt freigegeben
         assert q1(pg, "select md5(to_jsonb(e)::text) from schule.einheit e where id = 39;") == b_a['einheit']['md5']
-        out = run(pg, pk['testersatz_einspielen']); assert '"schreibzeilen_je_tabelle": {}' in out and alles(pg) == n3
-        print('Einspielen umk und test (beliebige Reihenfolge): Einheitszeile gleich, freigegebene Test-Aufgaben je Etappe gleich (', b_b['test_je_etappe'], '), bisherige gesperrt mit Verlauf, zweiter Lauf schreibt nichts')
+        out = run(pg, pk['aufgaben_umkehr_einspielen']); assert '"schreibzeilen_je_tabelle": {}' in out and alles(pg) == n2
+        print('Einspielen umk (beliebige Reihenfolge zu sub): Einheitszeile gleich, bisherige Test-Aufgabe weiter freigegeben, zweiter Lauf schreibt nichts')
         # ---- Rücknahme (umgekehrte Reihenfolge) stellt den Vorzustand her
-        run(pg, pk['testersatz_ruecknahme_probe'], erwartet='PROBELAUF bestanden'); assert alles(pg) == n3
-        run(pg, pk['testersatz_ruecknahme']); assert alles(pg) == n2, 'Rücknahme test'
-        out = run(pg, pk['testersatz_ruecknahme']); assert '"schreibzeilen_je_tabelle": {}' in out and alles(pg) == n2
         run(pg, pk['aufgaben_umkehr_ruecknahme_probe'], erwartet='PROBELAUF bestanden'); assert alles(pg) == n2
         run(pg, pk['aufgaben_umkehr_ruecknahme']); assert alles(pg) == n1
         run(pg, pk['aufgaben_subtrahieren_ruecknahme']); assert alles(pg) == n0, 'Rücknahme sub'
@@ -242,17 +250,12 @@ def teil2(tmp):
         # abweichender Ausgangszustand: eine bestehende Aufgabe verändert / neue Zusatz-Aufgabe / Einheit verändert
         freigeben(pg, "update schule.aufgabe set loesungsweg = loesungsweg || ' x' where einheit_id = 39 and pool = 'sicherung' and id = (select min(id) from schule.aufgabe where einheit_id = 39 and pool = 'sicherung');")
         abbr(E, 'Ausgangszustand weicht von der Bindung ab (Teile: aufgabe)')
-        abbr(pk['testersatz_einspielen'], 'weicht von der Bindung ab') if False else None
         freigeben(pg, "update schule.aufgabe set loesungsweg = regexp_replace(loesungsweg, ' x$', '') where einheit_id = 39 and pool = 'sicherung';")
         assert alles(pg) == n0 or True
         pg.sql("update schule.einheit set version = 1, angelegt_am = now() where id = 39;")
         abbr(E, 'Ausgangszustand weicht von der Bindung ab (Teile: einheit)')
         pg.sql("update schule.einheit set angelegt_am = null where id = 39;")
         n0 = alles(pg)
-        # Test-Pool verändert -> Paket B bricht ab, Paket A nicht betroffen
-        freigeben(pg, "update schule.aufgabe set loesungsweg = loesungsweg || ' y' where id = " + str(b_b['alt']['id']) + ";")
-        abbr(pk['testersatz_einspielen'], 'weicht von der Bindung ab')
-        freigeben(pg, "update schule.aufgabe set loesungsweg = regexp_replace(loesungsweg, ' y$', '') where id = " + str(b_b['alt']['id']) + ";")
         # gemischter Zustand: ein Platz belegt
         freigeben(pg, "insert into schule.aufgabe (einheit_id, thema_id, teilfaehigkeit, art, stufe, variante_gruppe, antworttyp, frage, loesung, reihenfolge, pool) values (39, 16, 'subtrahieren', 'uebung', 1, 'subtrahieren', 'zahl', '{\"text\": \"belegt\"}', '{\"wert\": 1}', 90796, 'uebung');")
         abbr(E, 'von 8 Plätzen belegt (gemischter Zustand)')
@@ -287,18 +290,8 @@ def teil2(tmp):
         abbr(pk['aufgaben_subtrahieren_ruecknahme'], 'testsitzung.aufgaben')
         pg.sql("delete from schule.testsitzung where aufgaben && (select array_agg(id) from schule.aufgabe where reihenfolge = 90796 and einheit_id = 39);")
         run(pg, pk['aufgaben_subtrahieren_ruecknahme']); assert alles(pg) == n0
-        # Test-Paket: Zustand gemischt (neue Aufgabe da, bisherige freigegeben)
-        run(pg, pk['testersatz_einspielen'])
-        freigeben(pg, f"update schule.aufgabe set freigegeben = true where id = {b_b['alt']['id']};")
-        abbr(pk['testersatz_einspielen'], 'GS-TEST ABBRUCH, nichts geändert')
-        abbr(pk['testersatz_ruecknahme'], 'GS-TEST ABBRUCH, nichts geändert')
-        freigeben(pg, f"update schule.aufgabe set freigegeben = false where id = {b_b['alt']['id']};")
-        pg.sql("insert into schule.versuch (lernender_id, aufgabe_id, richtig, am) select 1, id, false, now() from schule.aufgabe where einheit_id = 39 and pool = 'test' and frage->>'text' = " + lit(G.ERSATZ_TEST['f']['text']) + ";")
-        abbr(pk['testersatz_ruecknahme'], 'die neuen Aufgaben sind schon benutzt')
-        pg.sql("delete from schule.versuch where aufgabe_id in (select id from schule.aufgabe where pool = 'test' and frage->>'text' = " + lit(G.ERSATZ_TEST['f']['text']) + ");")
-        run(pg, pk['testersatz_ruecknahme']); assert alles(pg) == n0
-        print(f'Abbrüche: {fall[0]} Fälle (Transaktions-ID in allen 12 Paketen, abweichende Aufgabe/Einheit, Test-Pool verändert, gemischter Zustand, fremde Aufgabe gleichen Textes, neuer Auslöser, geänderte Funktion, '
-              'veränderte neue Zeile, benutzte neue Aufgabe (Versuch/Testsitzung), Test-Paket gemischt): jeweils nichts geändert')
+        print(f'Abbrüche: {fall[0]} Fälle (Transaktions-ID in allen 8 Paketen, abweichende Aufgabe/Einheit, gemischter Zustand, fremde Aufgabe gleichen Textes, neuer Auslöser, geänderte Funktion, '
+              'veränderte neue Zeile, benutzte neue Aufgabe (Versuch/Testsitzung)): jeweils nichts geändert')
         print('Teil 2 (lokaler Nachbau) bestanden')
     finally:
         pg.ende()

@@ -1,7 +1,7 @@
 {
  "stand": "2026-12-17",
  "auftrag": "helfer-ganz-subtrahieren",
- "hinweis": "Fehlbilder der 17 neuen Aufgaben (1 Ersatz-Testaufgabe, 16 Übungen). antwort = falsche Antwort (zahl, luecken: Zahl; auswahl: Text der Option mit index, 0-basiert), luecke 1-basiert, c = Rechnung (exakt nachgerechnet beim Erzeugen), beschreibung = Rückmeldung an das Kind (Prüfauftrag, keine Diagnose). platz = reihenfolge in der Datenbank (Übungen ab 90794, Test 489). regel = Regelbezug (aufgabe_regel). Die Ersatz-Testaufgabe ersetzt die bisherige Test-Aufgabe der Etappe subtrahieren.",
+ "hinweis": "Fehlbilder der 16 neuen Übungsaufgaben. antwort = falsche Antwort (zahl, luecken: Zahl; auswahl: Text der Option mit index, 0-basiert), luecke 1-basiert, c = Rechnung (exakt nachgerechnet beim Erzeugen), beschreibung = Rückmeldung an das Kind (Prüfauftrag, keine Diagnose). platz = reihenfolge in der Datenbank (Übungen 90794 bis 90809). regel = Regelbezug (aufgabe_regel). Keine Test-Aufgabe: die bisherige Test-Aufgabe der Etappe subtrahieren bleibt unverändert freigegeben.",
  "aufgaben": [
   {
    "frage": "Berechne (−9) − (−14).",
@@ -62,11 +62,11 @@
      "antwort": "25 + 6"
     },
     {
-     "c": "-25+(-6)",
-     "beschreibung": "Prüfe die zweite Zahl: Bei − (−6) wird die −6 abgezogen, also kommt + 6 dazu, nicht + (−6).",
-     "fehlfall": "falsch_umgekehrt",
+     "c": "-6+25",
+     "beschreibung": "Kann es sein, dass du die beiden Zahlen vertauscht hast? Bei (−25) − (−6) wird die −6 von −25 abgezogen, nicht umgekehrt.",
+     "fehlfall": "vertauscht",
      "index": 3,
-     "antwort": "(−25) + (−6)"
+     "antwort": "(−6) − (−25)"
     }
    ]
   },
@@ -117,7 +117,7 @@
     {
      "antwort": -67,
      "c": "-12-30-25",
-     "beschreibung": "Prüfe das zweite Minus: Aus − (−30) wird + 30. Schreibe um in (−12) + 30 und rechne dann.",
+     "beschreibung": "Prüfe das zweite Minus: Aus − (−30) wird + 30. Schreibe um in (−12) + 30 und rechne dann; danach noch − 25 rechnen.",
      "fehlfall": "nicht_gedreht"
     },
     {
@@ -197,33 +197,39 @@
    ]
   },
   {
-   "frage": "Berechne −(15 + 36) − [−98 − (14 + 126)].",
+   "frage": "Um wie viel ist (−18) − (−41) größer als (−24) − (−38)?",
    "thema": "zahlen.ganz",
    "lernkarte": "subtrahieren",
    "pool": "uebung",
    "stufe": 3,
-   "typ": "pruefung",
+   "typ": "verknuepfen",
    "antwortform": "zahl",
    "platz": 90800,
    "regel": "rr.plusminus",
    "in_themen_datei": true,
    "fehlbilder": [
     {
-     "antwort": 289,
-     "c": "15+36+98+14+126",
-     "beschreibung": "Kann es sein, dass du alle Zahlen addiert hast? Rechne klammerweise von innen nach außen und beachte jedes Minus vor einer Klammer.",
-     "fehlfall": "alle_addiert"
+     "antwort": 3,
+     "c": "(-18-41)-(-24-38)",
+     "beschreibung": "Prüfe die zweiten Minuszeichen: Aus − (−41) wird + 41 und aus − (−38) wird + 38. Rechne beide Differenzen einzeln aus.",
+     "fehlfall": "nicht_gedreht"
     },
     {
-     "antwort": -289,
-     "c": "-51-238",
-     "beschreibung": "Prüfe das letzte Minus: Vor der eckigen Klammer steht − (−238). Daraus wird + 238.",
-     "fehlfall": "nicht_gedreht"
+     "antwort": -9,
+     "c": "14-23",
+     "beschreibung": "Kann es sein, dass du die beiden Ergebnisse in falscher Reihenfolge abgezogen hast? Gefragt ist, um wie viel die erste Rechnung größer ist.",
+     "fehlfall": "vertauscht"
+    },
+    {
+     "antwort": 37,
+     "c": "23+14",
+     "beschreibung": "Kann es sein, dass du die beiden Ergebnisse addiert hast? Gefragt ist der Unterschied, also eine Subtraktion.",
+     "fehlfall": "zahlen_addiert"
     }
    ]
   },
   {
-   "frage": "Jemand rechnet −(6 − 15) − (−4) = 9 − 4 = 5. Was ist falsch?",
+   "frage": "Jemand rechnet (−34) − (−51) = 34 + 51 = 85. Was ist falsch?",
    "thema": "zahlen.ganz",
    "lernkarte": "subtrahieren",
    "pool": "uebung",
@@ -235,18 +241,18 @@
    "in_themen_datei": true,
    "fehlbilder": [
     {
-     "c": "5",
-     "beschreibung": "Prüfe den letzten Schritt: Was wird aus „9 − (−4)“? Rechne die Aufgabe noch einmal selbst.",
+     "c": "85",
+     "beschreibung": "Prüfe den zweiten Schritt: Was ist aus dem Minus der −34 geworden? Rechne die Aufgabe noch einmal selbst.",
      "fehlfall": "rechnung_stimmt",
      "index": 0,
-     "antwort": "Nichts, 5 stimmt."
+     "antwort": "Nichts, 85 stimmt."
     },
     {
-     "c": "-5",
-     "beschreibung": "Prüfe das Minus vor der Klammer: −(6 − 15) ist −(−9) und damit +9, nicht −9.",
-     "fehlfall": "minus_vor_klammer_vergessen",
+     "c": "-85",
+     "beschreibung": "Prüfe das zweite Minus: Bei − (−51) wird aus den zwei Minuszeichen ein Plus, nicht ein Minus.",
+     "fehlfall": "nicht_gedreht",
      "index": 2,
-     "antwort": "Die Klammer ergibt −9, es muss −9 − (−4) = −5 heißen."
+     "antwort": "Aus − (−51) wird − 51, richtig ist −34 − 51 = −85."
     }
    ]
   },
@@ -475,38 +481,6 @@
      "c": "3-10",
      "beschreibung": "Kann es sein, dass du 3 − 10 gerechnet hast? Gesucht ist die Zahl, die zu 3 addiert 10 ergibt. Probe: Setze a ein.",
      "fehlfall": "vertauscht"
-    }
-   ]
-  },
-  {
-   "frage": "Berechne (−15) − (−23).",
-   "thema": "zahlen.ganz",
-   "lernkarte": "subtrahieren",
-   "pool": "test",
-   "stufe": 2,
-   "typ": null,
-   "antwortform": "zahl",
-   "platz": 489,
-   "regel": "rr.plusminus",
-   "in_themen_datei": true,
-   "fehlbilder": [
-    {
-     "antwort": -38,
-     "c": "-15-23",
-     "beschreibung": "Prüfe das zweite Minus: Aus − (−23) wird + 23. Schreibe um in (−15) + 23 und rechne dann.",
-     "fehlfall": "nicht_gedreht"
-    },
-    {
-     "antwort": 38,
-     "c": "15+23",
-     "beschreibung": "Kann es sein, dass du die Beträge 15 und 23 addiert hast? Das gilt nur bei gleichen Vorzeichen. Schreibe erst um in (−15) + 23: Die Vorzeichen sind verschieden.",
-     "fehlfall": "betraege_addiert"
-    },
-    {
-     "antwort": -8,
-     "c": "-(23-15)",
-     "beschreibung": "Prüfe das Vorzeichen des Ergebnisses: Der größere Betrag 23 gehört zur positiven Zahl +23, nicht zu −15.",
-     "fehlfall": "vorzeichen_falsch"
     }
    ]
   }

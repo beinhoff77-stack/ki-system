@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 """Ganze Zahlen subtrahieren, Nacharbeit: AUFGABEN als Einspiel-Pakete (getrennt von der Erklärkarte, tools/ganz_subtrahieren.py).
 
-Zwei Pakete mit je vier Dateien (Probe, Einspielen, Rücknahme-Probe, Rücknahme) unter tools/tests/aus/:
-  A  ganz_subtrahieren_aufgaben_*     16 neue ÜBUNGSAUFGABEN in Einheit 39 (je 8 Etappe `subtrahieren` und `umkehraufgabe`), mit Regelbezug (aufgabe_regel) und Fehlbildern
-                                      (aufgabe_fehlbild); sichtbar (freigegeben = true) gleich beim Einspielen; die Erklärkarte muss vorher eingespielt sein (Bindung auf den Einheits-Stand).
-  B  ganz_subtrahieren_testersatz_*   GENAU EINE Ersatz-Testaufgabe (−15 − (−23)) für die Etappe `subtrahieren`: neue Test-Aufgabe einfügen (mit Regel und Fehlbildern) und die bisherige
-                                      Test-Aufgabe (Abstand −7 und 25) SPERREN (freigegeben = false, nichts gelöscht: Versuche, Testsitzung und aufgabe_vtest.ersetzt_test bleiben gültig).
-                                      Die Zahl der freigegebenen Test-Aufgaben der Etappe bleibt 1.
-Beide Pakete sind voneinander und von der Karte unabhängig (die Bindungen umfassen nur den eigenen Pool: A alles außer Pool test, B nur Pool test).
+Zwei Pakete mit je vier Dateien (Probe, Einspielen, Rücknahme-Probe, Rücknahme) unter tools/tests/aus/ (Stand 17.12., Urteil des Prüfers):
+  ganz_subtrahieren_aufgaben_subtrahieren_*   8 neue ÜBUNGSAUFGABEN in Einheit 39, Etappe `subtrahieren` (Plätze 90794-90801)
+  ganz_subtrahieren_aufgaben_umkehr_*         8 neue ÜBUNGSAUFGABEN in Einheit 39, Etappe `umkehraufgabe` (Plätze 90802-90809; vom Prüfer FREIGEGEBEN, Paketdateien dürfen sich nicht ändern)
+mit Regelbezug (aufgabe_regel) und Fehlbildern (aufgabe_fehlbild); sichtbar (freigegeben = true) gleich beim Einspielen; die Erklärkarte muss vorher eingespielt sein (Bindung auf den Einheits-Stand).
+Beide Pakete haben DIESELBE Bindung (alle Aufgaben außer Pool test und außer den 16 Plätzen) und sind in beliebiger Reihenfolge einspielbar.
+KEIN Ersatz-Test-Paket mehr: Der Ersatz-Test wurde vom Prüfer am 17.12. abgelehnt; die bisherige Test-Aufgabe (Abstand −7 und 25) bleibt freigegeben. Entwurf getrennt dokumentiert:
+inhalte/plan/ganz-subtrahieren-ersatztest-entwurf-abgelehnt.md (nicht einspielen, wird von diesem Erzeuger nicht mehr ausgegeben).
 Beschreibung, Befund der Datenbank, Entscheidungen: inhalte/plan/ganz-subtrahieren-nacharbeit.md (Abschnitt 6).
 
-Bindung: tools/ganz_subtrahieren_aufgaben_bindung.json bzw. tools/ganz_subtrahieren_testersatz_bindung.json = Ergebnis der rein lesenden Abfrage
-tools/tests/aus/ganz_subtrahieren_aufgaben_abfragen.sql bzw. ganz_subtrahieren_testersatz_abfragen.sql (EIN SELECT, EINE Zeile, Spalte "bindung"), unverändert gespeichert.
+Bindung: tools/ganz_subtrahieren_aufgaben_bindung.json = Ergebnis der rein lesenden Abfrage
+tools/tests/aus/ganz_subtrahieren_aufgaben_abfragen.sql (EIN SELECT, EINE Zeile, Spalte "bindung"), unverändert gespeichert.
 Dieselbe Abfrage steckt als Text im Paket und wird im Paket vor und nach den Änderungen ausgeführt; jede Abweichung = Abbruch (alles zurück).
 
 Aufruf:  python3 -I tools/ganz_subtrahieren_aufgaben.py                         -> Übersicht
-         python3 -I tools/ganz_subtrahieren_aufgaben.py --abfragen [--pruefen]  -> schreibt die beiden Abfrage-Dateien
-         python3 -I tools/ganz_subtrahieren_aufgaben.py --pakete [--pruefen] [--bindung-a PFAD] [--bindung-b PFAD]
+         python3 -I tools/ganz_subtrahieren_aufgaben.py --abfragen [--pruefen]  -> schreibt die Abfrage-Dateien (Bindungsabfrage, Ist-Stand)
+         python3 -I tools/ganz_subtrahieren_aufgaben.py --pakete [--pruefen] [--bindung-a PFAD]
                                                                                  -> schreibt/prüft die 8 Paket-Dateien (ohne Bindungsdatei: Abbruch)
          python3 -I tools/ganz_subtrahieren_aufgaben.py --fehlbilder [--pruefen] -> inhalte/plan/ganz-subtrahieren-fehlbilder.json (mit Plätzen)
 """
@@ -35,11 +35,8 @@ import _ganz_subtrahieren_neu as G  # noqa: E402
 
 EID = 39
 PLATZ0 = 90794                                    # erster Platz (reihenfolge) der Übungen: Höchstwert der Einheit war 90793
-PLATZ_TEST = 489                                  # Platz der bisherigen Test-Aufgabe (bleibt für die Ersatz-Aufgabe)
 BIND_A = WURZEL / 'tools/ganz_subtrahieren_aufgaben_bindung.json'
-BIND_B = WURZEL / 'tools/ganz_subtrahieren_testersatz_bindung.json'
 ABF_A = AUS / 'ganz_subtrahieren_aufgaben_abfragen.sql'
-ABF_B = AUS / 'ganz_subtrahieren_testersatz_abfragen.sql'
 IST_ABF = AUS / 'ganz_subtrahieren_ist_stand_abfragen.sql'
 FEHLBILD_DATEI = GS.FEHLBILD_DATEI
 REGEL = {'subtrahieren': 'rr.plusminus', 'umkehraufgabe': 'rr.gegenrechnung'}            # Regelbezug je Etappe (Katalog inhalte/mathe-profi/regeln-uebersicht/kennungen.json)
@@ -77,24 +74,6 @@ def abfrage_a():
             "  'trigger', " + SQL_TRIGGER + ",\n  'funktionen', " + SQL_FUNK + ") as bindung"), A_WO
 
 
-ALT_TEXT = G.ALT_TEST_TEXT
-NEU_TEXT = G.ERSATZ_TEST['f']['text']
-B_OLD = (f"a.einheit_id = {EID} and a.pool = 'test' and a.variante_gruppe = 'subtrahieren' and a.frage->>'text' = '{ALT_TEXT}'")
-B_NEW_TXT = f"a.frage->>'text' = '{NEU_TEXT}'"
-B_NICHT = f"not (a.variante_gruppe = 'subtrahieren' and (a.frage->>'text' = '{ALT_TEXT}' or {B_NEW_TXT}))"
-B_WO = f"a.einheit_id = {EID} and a.pool = 'test' and {B_NICHT}"
-
-
-def abfrage_b():
-    return ("select jsonb_build_object('format', 'ganz_subtrahieren_testersatz_bindung_v1', 'einheit', " + SQL_EINHEIT + ",\n"
-            "  'alt', (select jsonb_build_object('id', a.id, 'md5', md5((to_jsonb(a) || '{\"freigegeben\": true}'::jsonb)::text)) from schule.aufgabe a where " + B_OLD + "),\n"
-            "  'test_je_etappe', (select jsonb_object_agg(g, n) from (select a.variante_gruppe g, count(*) filter (where a.freigegeben) n from schule.aufgabe a "
-            f"where a.einheit_id = {EID} and a.pool = 'test' group by 1) q),\n"
-            "  'vtest', (select jsonb_build_object('n', count(*), 'md5', md5(coalesce(string_agg(md5(to_jsonb(k)::text), ',' order by k.aufgabe_id), ''))) from schule.aufgabe_vtest k),\n"
-            "  'test_rest', " + fp('aufgabe', B_WO, 'a.id', 'a') + ",\n"
-            "  'trigger', " + SQL_TRIGGER + ",\n  'funktionen', " + SQL_FUNK + ") as bindung"), B_WO
-
-
 KOPF_ABF = """-- Ganz-subtrahieren-Nacharbeit, {was}: Bindungsabfrage. NUR LESEND (ein SELECT, keine Schreib- und keine DDL-Befehle). Liefert genau EINE Zeile mit EINER Spalte "bindung" (JSON).
 -- Der Projektleiter führt dieses eine Statement unverändert aus und speichert den JSON-Wert der Spalte (ohne Umhüllung, ohne Kürzung) unverändert als {datei}.
 -- Danach: python3 -I tools/ganz_subtrahieren_aufgaben.py --pakete   (bricht ab, wenn die Datei fehlt oder nicht das Format {fmt} hat).
@@ -103,15 +82,10 @@ KOPF_ABF = """-- Ganz-subtrahieren-Nacharbeit, {was}: Bindungsabfrage. NUR LESEN
 """
 
 
-def abfragen_text(art):
-    if art == 'a':
-        sel, _ = abfrage_a()
-        kopf = KOPF_ABF.format(was='Paket A (16 Übungsaufgaben)', datei='tools/ganz_subtrahieren_aufgaben_bindung.json', fmt='ganz_subtrahieren_aufgaben_bindung_v1',
-                               wo=f'Umfang: Einheit {EID}, alle Aufgaben außer Pool test und außer den Plätzen {PLATZ0} bis {PLATZ0 + 15} (Pool uebung), Einheitszeile, Auslöser, drei Bewertungsfunktionen.')
-    else:
-        sel, _ = abfrage_b()
-        kopf = KOPF_ABF.format(was='Paket B (eine Ersatz-Testaufgabe)', datei='tools/ganz_subtrahieren_testersatz_bindung.json', fmt='ganz_subtrahieren_testersatz_bindung_v1',
-                               wo=f'Umfang: Einheit {EID}, Pool test (außer der bisherigen und der neuen Test-Aufgabe der Etappe subtrahieren), die bisherige Test-Aufgabe (Id, md5), freigegebene Test-Aufgaben je Etappe, aufgabe_vtest, Einheitszeile, Auslöser, Funktionen.')
+def abfragen_text():
+    sel, _ = abfrage_a()
+    kopf = KOPF_ABF.format(was='Paket A (16 Übungsaufgaben)', datei='tools/ganz_subtrahieren_aufgaben_bindung.json', fmt='ganz_subtrahieren_aufgaben_bindung_v1',
+                           wo=f'Umfang: Einheit {EID}, alle Aufgaben außer Pool test und außer den Plätzen {PLATZ0} bis {PLATZ0 + 15} (Pool uebung), Einheitszeile, Auslöser, drei Bewertungsfunktionen.')
     return kopf + sel + ';\n'
 
 
@@ -160,11 +134,10 @@ def zahltext(v):
 
 
 def aufgaben_daten(binding_thema_id):
-    """Die 16 Übungen (Plätze ab PLATZ0) und die Ersatz-Testaufgabe als Paket-Zeilen (kompakte Schlüssel) mit Regel, Fehlbildern und den beiden Signaturen m1 (Zeile) und m2 (Regel + Fehlbilder)."""
+    """Die 16 Übungen (Plätze ab PLATZ0) als Paket-Zeilen (kompakte Schlüssel) mit Regel, Fehlbildern und den beiden Signaturen m1 (Zeile) und m2 (Regel + Fehlbilder)."""
     zeilen = []
-    for i, a in enumerate(G.NEU + [G.ERSATZ_TEST]):
-        test = a['p'] == 'test'
-        x = {'r': PLATZ_TEST if test else PLATZ0 + i, 't': a['t'], 'l': a['l'], 'p': a['p'], 's': a['s'], 'y': a['y'], 'f': a['f'], 'o': a['o'], 'w': a['w']}
+    for i, a in enumerate(G.NEU):
+        x = {'r': PLATZ0 + i, 't': a['t'], 'l': a['l'], 'p': a['p'], 's': a['s'], 'y': a['y'], 'f': a['f'], 'o': a['o'], 'w': a['w']}
         if 'a' in a: x['a'] = a['a']
         if a.get('h'): x['h'] = a['h']
         if a.get('g'): x['g'] = a['g']
@@ -208,10 +181,10 @@ def js(x):
 
 
 # ---------------------------------------------------------------- Bindung
-def bindung_laden(pfad, fmt, wer):
+def bindung_laden(pfad, fmt):
     p = Path(pfad)
     if not p.exists():
-        raise SystemExit(f'ABBRUCH: {p} fehlt. Der Projektleiter führt die rein lesende Abfrage aus {(ABF_A if wer == "a" else ABF_B).relative_to(WURZEL)} gegen die Datenbank aus '
+        raise SystemExit(f'ABBRUCH: {p} fehlt. Der Projektleiter führt die rein lesende Abfrage aus {ABF_A.relative_to(WURZEL)} gegen die Datenbank aus '
                          f'und speichert den JSON-Wert unverändert unter diesem Namen; dann --pakete erneut.')
     d = json.loads(p.read_text(encoding='utf-8'))
     if isinstance(d, list) and len(d) == 1: d = d[0]
@@ -229,11 +202,10 @@ def bindung_laden(pfad, fmt, wer):
 
 # ---------------------------------------------------------------- Pakete
 # Aufteilung: Ein do-Block darf nicht über 19 000 Bytes (20-KB-Grenze der Pakete). Die 16 Übungen passen mit Daten und Prüfungen nicht in eine Datei; darum je Etappe ein Paket:
-#   sub = 8 Übungen der Etappe subtrahieren (Plätze 90794-90801), umk = 8 Übungen der Etappe umkehraufgabe (90802-90809), test = die Ersatz-Testaufgabe.
+#   sub = 8 Übungen der Etappe subtrahieren (Plätze 90794-90801), umk = 8 Übungen der Etappe umkehraufgabe (90802-90809).
 # sub und umk haben DIESELBE Bindung (alle 16 Plätze ausgenommen) und sind in beliebiger Reihenfolge einspielbar.
 PAKETE = {'sub': dict(pre='ganz_subtrahieren_aufgaben_subtrahieren', name='GS-AUF-SUB', titel='8 Übungsaufgaben der Etappe subtrahieren', lz='subtrahieren', bind='a'),
-          'umk': dict(pre='ganz_subtrahieren_aufgaben_umkehr', name='GS-AUF-UMK', titel='8 Übungsaufgaben der Etappe umkehraufgabe', lz='umkehraufgabe', bind='a'),
-          'test': dict(pre='ganz_subtrahieren_testersatz', name='GS-TEST', titel='eine Ersatz-Testaufgabe der Etappe subtrahieren', lz='subtrahieren', bind='b')}
+          'umk': dict(pre='ganz_subtrahieren_aufgaben_umkehr', name='GS-AUF-UMK', titel='8 Übungsaufgaben der Etappe umkehraufgabe', lz='umkehraufgabe', bind='a')}
 
 KOPF = """-- Ganz-subtrahieren-Nacharbeit, {titel} ({modus}; die Probe unterscheidet sich nur in der Zeile v_probe). Einheit 39 (zahlen.ganz). Erzeugt von tools/ganz_subtrahieren_aufgaben.py; Beschreibung: inhalte/plan/ganz-subtrahieren-nacharbeit.md. NICHT ohne den Satz des Projektleiters einspielen.
 -- Aufruf: begin; set local statement_timeout = '120s'; do-Block mit execute des Pakettextes; commit;  (frische Transaktion, ohne eigene Schreibvorgänge davor)
@@ -313,55 +285,29 @@ VERWEISE = """    for r in select c.conrelid::regclass::text rel, a.attname::tex
 """
 AUF = "    if v_st = 'freigegeben' then update schule.einheit set status = 'geprueft' where id = 39; end if;\n"
 ZU = "    if v_st = 'freigegeben' then update schule.einheit set status = 'freigegeben' where id = 39; end if;\n"
-FEST = ("  select count(*) into v_n from schule.aufgabe a where a.einheit_id = 39 and a.pool = 'test' and a.variante_gruppe = 'subtrahieren' and a.freigegeben"
-        " and not exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = a.id);\n"
-        "  if v_n <> 1 then v_f := v_f || format('freigegebene Test-Aufgaben der Etappe subtrahieren ohne aufgabe_vtest-Kennzeichen: %s statt 1', v_n); end if;\n")
-
 
 def teile(key, zeilen):
     """(Platzbedingung der neuen Zeilen, Bedingung 'nicht unsere' für die Fingerabdrücke)"""
-    if key == 'test':
-        wo = f"a.einheit_id = {EID} and a.pool = 'test' and a.variante_gruppe = 'subtrahieren' and {B_NEW_TXT}"
-        return wo, f"not (a.einheit_id = {EID} and a.pool = 'test' and a.variante_gruppe = 'subtrahieren' and (a.frage->>'text' = '{ALT_TEXT}' or {B_NEW_TXT}))"
     rs = [x['r'] for x in zeilen]
     wo = f"a.einheit_id = {EID} and a.pool = 'uebung' and a.reihenfolge between {min(rs)} and {max(rs)}"
     return wo, f"not ({wo})"
 
 
 def koerper(key, art, wo):
-    t = key == 'test'
-    if t:
-        vor = (f"  select count(*) into v_n from schule.aufgabe a where {B_OLD};\n"
-               "  if v_n <> 1 then raise exception '{name} ABBRUCH, nichts geändert: bisherige Test-Aufgabe nicht eindeutig (% Treffer)', v_n; end if;\n"
-               f"  select a.id, a.freigegeben into v_oid, v_ofrei from schule.aufgabe a where {B_OLD};\n"
-               f"  v_ids := array(select a.id from schule.aufgabe a where {wo});\n"
-               "  v_zust := case when cardinality(v_ids) = 0 and v_ofrei then 'alt' when cardinality(v_ids) = 1 and not v_ofrei then 'neu' else 'gemischt' end;\n"
-               "  if v_zust = 'gemischt' then raise exception '{name} ABBRUCH, nichts geändert: gemischter Zustand (neue Aufgaben %, bisherige freigegeben %)', cardinality(v_ids), v_ofrei; end if;\n")
-    else:
-        vor = (f"  v_ids := array(select a.id from schule.aufgabe a where {wo} order by a.reihenfolge);\n"
-               "  v_zust := case cardinality(v_ids) when 0 then 'alt' when jsonb_array_length(v_d) then 'neu' else 'gemischt' end;\n"
-               "  if v_zust = 'gemischt' then raise exception '{name} ABBRUCH, nichts geändert: % von % Plätzen belegt (gemischter Zustand)', cardinality(v_ids), jsonb_array_length(v_d); end if;\n")
+    vor = (f"  v_ids := array(select a.id from schule.aufgabe a where {wo} order by a.reihenfolge);\n"
+           "  v_zust := case cardinality(v_ids) when 0 then 'alt' when jsonb_array_length(v_d) then 'neu' else 'gemischt' end;\n"
+           "  if v_zust = 'gemischt' then raise exception '{name} ABBRUCH, nichts geändert: % von % Plätzen belegt (gemischter Zustand)', cardinality(v_ids), jsonb_array_length(v_d); end if;\n")
     if art == 'ein':
         vor += ("  if exists (select 1 from schule.aufgabe a join jsonb_array_elements(v_d) x on a.frage = x->'f' where a.einheit_id = 39 and a.id <> all(v_ids)) then\n"
                 "    raise exception '{name} ABBRUCH, nichts geändert: fremde Aufgabe gleichen Textes in Einheit 39'; end if;\n")
         neu = f"    v_ids := array(select a.id from schule.aufgabe a where {wo} order by a.reihenfolge);\n"
-        if t:
-            tun = ("  if v_zust = 'alt' then\n" + INSERT + neu + AUF + "    update schule.aufgabe set freigegeben = false where id = v_oid;\n" + ZU + "  end if;\n"
-                   "  v_soll := case v_zust when 'alt' then jsonb_build_object('aufgabe', 2, 'aufgabe_regel', 1, 'aufgabe_fehlbild', jsonb_array_length(v_d->0->'fb'), 'einheit', 1) else '{}'::jsonb end;\n"
-                   + PRUEF + FEST + "  if (select freigegeben from schule.aufgabe where id = v_oid) then v_f := array_append(v_f, 'bisherige Test-Aufgabe noch freigegeben'); end if;\n")
-        else:
-            tun = ("  if v_zust = 'alt' then\n" + INSERT + neu + "  end if;\n"
-                   "  v_soll := case v_zust when 'alt' then jsonb_build_object('aufgabe', jsonb_array_length(v_d), 'aufgabe_regel', jsonb_array_length(v_d),\n"
-                   "    'aufgabe_fehlbild', (select sum(jsonb_array_length(x->'fb')) from jsonb_array_elements(v_d) x)) else '{}'::jsonb end;\n" + PRUEF)
+        tun = ("  if v_zust = 'alt' then\n" + INSERT + neu + "  end if;\n"
+               "  v_soll := case v_zust when 'alt' then jsonb_build_object('aufgabe', jsonb_array_length(v_d), 'aufgabe_regel', jsonb_array_length(v_d),\n"
+               "    'aufgabe_fehlbild', (select sum(jsonb_array_length(x->'fb')) from jsonb_array_elements(v_d) x)) else '{}'::jsonb end;\n" + PRUEF)
     else:
         loeschen = AUF + "    delete from schule.aufgabe_fehlbild where aufgabe_id = any(v_ids);\n    delete from schule.aufgabe_regel where aufgabe_id = any(v_ids);\n    delete from schule.aufgabe where id = any(v_ids);\n"
-        if t:
-            tun = ("  if v_zust = 'neu' then\n" + PRUEF + VERWEISE + loeschen + "    update schule.aufgabe set freigegeben = true where id = v_oid;\n" + ZU + "    v_ids := '{}';\n  end if;\n"
-                   "  v_soll := case v_zust when 'neu' then jsonb_build_object('aufgabe', 1, 'einheit', 1) else '{}'::jsonb end;\n" + FEST
-                   + "  if not (select freigegeben from schule.aufgabe where id = v_oid) then v_f := array_append(v_f, 'bisherige Test-Aufgabe nicht wieder freigegeben'); end if;\n")
-        else:
-            tun = ("  if v_zust = 'neu' then\n" + PRUEF + VERWEISE + loeschen + ZU + "    v_ids := '{}';\n  end if;\n"
-                   "  v_soll := case v_zust when 'neu' then jsonb_build_object('einheit', 1) else '{}'::jsonb end;\n")
+        tun = ("  if v_zust = 'neu' then\n" + PRUEF + VERWEISE + loeschen + ZU + "    v_ids := '{}';\n  end if;\n"
+               "  v_soll := case v_zust when 'neu' then jsonb_build_object('einheit', 1) else '{}'::jsonb end;\n")
     return vor, tun
 
 
@@ -370,9 +316,7 @@ def paket(key, art, probe, bindung, zeilen, abfrage, m):
     wo, afremd = teile(key, zeilen)
     d = zeilen if art == 'ein' else [x['r'] for x in zeilen]
     modus = 'Einspielen' if art == 'ein' else 'Rücknahme'
-    b = BIND_A if c['bind'] == 'a' else BIND_B
-    ab = ABF_A if c['bind'] == 'a' else ABF_B
-    kopf = KOPF.format(titel=c['titel'], modus=modus, kopf2=EIN if art == 'ein' else RUE, bind=b.name, abf=ab.name)
+    kopf = KOPF.format(titel=c['titel'], modus=modus, kopf2=EIN if art == 'ein' else RUE, bind=BIND_A.name, abf=ABF_A.name)
     decl = DECL.format(probe='true' if probe else 'false', bindung=js(bindung), daten=js(d), sig=m, abfrage=abfrage)
     vor, tun = koerper(key, art, wo)
     kurz = 'Einspielen' if art == 'ein' else 'Rücknahme'
@@ -387,17 +331,15 @@ def gesamt_sig(zeilen):
 
 def zeilen_von(key, thema_id):
     z = aufgaben_daten(thema_id)
-    if key == 'test': return [x for x in z if x['p'] == 'test']
     return [x for x in z if x['p'] != 'test' and x['l'] == PAKETE[key]['lz']]
 
 
-def pakete(pfad_a=BIND_A, pfad_b=BIND_B):
+def pakete(pfad_a=BIND_A):
     out = []
-    bind = {'a': bindung_laden(pfad_a, 'ganz_subtrahieren_aufgaben_bindung_v1', 'a'), 'b': bindung_laden(pfad_b, 'ganz_subtrahieren_testersatz_bindung_v1', 'b')}
+    b = bindung_laden(pfad_a, 'ganz_subtrahieren_aufgaben_bindung_v1')
     for key, c in PAKETE.items():
-        b = bind[c['bind']]
         z = zeilen_von(key, int(b['einheit']['thema_id']))
-        sel, _ = abfrage_a() if c['bind'] == 'a' else abfrage_b()
+        sel, _ = abfrage_a()
         for suffix, art, probe in (('probe', 'ein', True), ('einspielen', 'ein', False), ('ruecknahme_probe', 'rueck', True), ('ruecknahme', 'rueck', False)):
             out.append((f"{c['pre']}_{suffix}.sql", paket(key, art, probe, b, z, sel, gesamt_sig(z))))
     return out
@@ -409,9 +351,9 @@ def fehlbilder(pruefen):
         ziele.append({'frage': x['f']['text'], 'thema': G.THEMA, 'lernkarte': x['l'], 'pool': x['p'], 'stufe': x['s'], 'typ': x.get('g'), 'antwortform': x['y'], 'platz': x['r'],
                       'regel': x['rg'], 'in_themen_datei': True, 'fehlbilder': G.FEHLBILD[x['f']['text']]})
     text = json.dumps({'stand': '2026-12-17', 'auftrag': 'helfer-ganz-subtrahieren',
-                       'hinweis': 'Fehlbilder der 17 neuen Aufgaben (1 Ersatz-Testaufgabe, 16 Übungen). antwort = falsche Antwort (zahl, luecken: Zahl; auswahl: Text der Option mit index, 0-basiert), luecke 1-basiert, '
-                                  'c = Rechnung (exakt nachgerechnet beim Erzeugen), beschreibung = Rückmeldung an das Kind (Prüfauftrag, keine Diagnose). platz = reihenfolge in der Datenbank (Übungen ab 90794, Test 489). '
-                                  'regel = Regelbezug (aufgabe_regel). Die Ersatz-Testaufgabe ersetzt die bisherige Test-Aufgabe der Etappe subtrahieren.',
+                       'hinweis': 'Fehlbilder der 16 neuen Übungsaufgaben. antwort = falsche Antwort (zahl, luecken: Zahl; auswahl: Text der Option mit index, 0-basiert), luecke 1-basiert, '
+                                  'c = Rechnung (exakt nachgerechnet beim Erzeugen), beschreibung = Rückmeldung an das Kind (Prüfauftrag, keine Diagnose). platz = reihenfolge in der Datenbank (Übungen 90794 bis 90809). '
+                                  'regel = Regelbezug (aufgabe_regel). Keine Test-Aufgabe: die bisherige Test-Aufgabe der Etappe subtrahieren bleibt unverändert freigegeben.',
                        'aufgaben': ziele}, ensure_ascii=False, indent=1) + '\n'
     if pruefen: return FEHLBILD_DATEI.exists() and FEHLBILD_DATEI.read_text(encoding='utf-8') == text
     FEHLBILD_DATEI.write_text(text, encoding='utf-8')
@@ -423,7 +365,7 @@ def main():
     pr = '--pruefen' in a
     if '--abfragen' in a:
         ok = True
-        for p, t in ((ABF_A, abfragen_text('a')), (ABF_B, abfragen_text('b')), (IST_ABF, ist_stand_text())):
+        for p, t in ((ABF_A, abfragen_text()), (IST_ABF, ist_stand_text())):
             if pr: ok &= p.exists() and p.read_text(encoding='utf-8') == t
             else: p.write_text(t, encoding='utf-8')
         if pr: print('Abfragen aktuell' if ok else 'Abfragen veraltet'); sys.exit(0 if ok else 1)
@@ -434,13 +376,12 @@ def main():
         return
     if '--pakete' in a:
         pa = Path(a[a.index('--bindung-a') + 1]) if '--bindung-a' in a else BIND_A
-        pb = Path(a[a.index('--bindung-b') + 1]) if '--bindung-b' in a else BIND_B
-        ps = pakete(pa, pb)
+        ps = pakete(pa)
         for n, t in ps:
             assert len(t.encode('utf-8')) < 19000, (n, len(t.encode('utf-8')))
         E.schreiben([(AUS / n, t) for n, t in ps], pr)
         return
-    print(f'{len(G.NEU)} Übungen (Plätze {PLATZ0}..{PLATZ0 + len(G.NEU) - 1}) und 1 Ersatz-Testaufgabe (Platz {PLATZ_TEST}); Regel: {REGEL}')
+    print(f'{len(G.NEU)} Übungen (Plätze {PLATZ0}..{PLATZ0 + len(G.NEU) - 1}), keine Test-Aufgabe; Regel: {REGEL}')
 
 
 if __name__ == '__main__':

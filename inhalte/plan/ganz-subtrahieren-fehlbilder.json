@@ -1,58 +1,8 @@
 {
- "stand": "2026-12-15",
+ "stand": "2026-12-17",
  "auftrag": "helfer-ganz-subtrahieren",
- "hinweis": "Fehlbilder der 19 neuen Aufgaben (3 Test, 16 Übungen; in_themen_datei = steht schon in der Themen-Datei). antwort = falsche Antwort (zahl, luecken: Zahl; auswahl: Text der Option mit index, 0-basiert), luecke 1-basiert, c = Rechnung (exakt nachgerechnet beim Erzeugen), beschreibung = Rückmeldung an das Kind (Prüfauftrag, keine Diagnose). platz folgt aus der Datenbank (reihenfolge nach dem Einspielen).",
+ "hinweis": "Fehlbilder der 17 neuen Aufgaben (1 Ersatz-Testaufgabe, 16 Übungen). antwort = falsche Antwort (zahl, luecken: Zahl; auswahl: Text der Option mit index, 0-basiert), luecke 1-basiert, c = Rechnung (exakt nachgerechnet beim Erzeugen), beschreibung = Rückmeldung an das Kind (Prüfauftrag, keine Diagnose). platz = reihenfolge in der Datenbank (Übungen ab 90794, Test 489). regel = Regelbezug (aufgabe_regel). Die Ersatz-Testaufgabe ersetzt die bisherige Test-Aufgabe der Etappe subtrahieren.",
  "aufgaben": [
-  {
-   "frage": "Berechne (−15) − (−23).",
-   "thema": "zahlen.ganz",
-   "lernkarte": "subtrahieren",
-   "pool": "test",
-   "stufe": 2,
-   "typ": null,
-   "antwortform": "zahl",
-   "platz": null,
-   "in_themen_datei": false,
-   "fehlbilder": [
-    {
-     "antwort": -38,
-     "c": "-15-23",
-     "beschreibung": "Prüfe das zweite Minus: Aus − (−23) wird + 23. Schreibe um in (−15) + 23 und rechne dann.",
-     "fehlfall": "nicht_gedreht"
-    },
-    {
-     "antwort": 38,
-     "c": "15+23",
-     "beschreibung": "Kann es sein, dass du die Beträge 15 und 23 addiert hast? Das gilt nur bei gleichen Vorzeichen. Schreibe erst um in (−15) + 23: Die Vorzeichen sind verschieden.",
-     "fehlfall": "betraege_addiert"
-    }
-   ]
-  },
-  {
-   "frage": "Berechne 38 − (−17).",
-   "thema": "zahlen.ganz",
-   "lernkarte": "subtrahieren",
-   "pool": "test",
-   "stufe": 2,
-   "typ": null,
-   "antwortform": "zahl",
-   "platz": null,
-   "in_themen_datei": false,
-   "fehlbilder": [
-    {
-     "antwort": 21,
-     "c": "38-17",
-     "beschreibung": "Prüfe das zweite Minus: Aus − (−17) wird + 17. Schreibe um in 38 + 17 und rechne dann.",
-     "fehlfall": "nicht_gedreht"
-    },
-    {
-     "antwort": -21,
-     "c": "17-38",
-     "beschreibung": "Kann es sein, dass du die kleinere von der größeren Zahl abgezogen hast? Es wird die −17 von der 38 abgezogen, nicht umgekehrt.",
-     "fehlfall": "vertauscht"
-    }
-   ]
-  },
   {
    "frage": "Berechne (−9) − (−14).",
    "thema": "zahlen.ganz",
@@ -61,7 +11,8 @@
    "stufe": 1,
    "typ": "direkt",
    "antwortform": "zahl",
-   "platz": null,
+   "platz": 90794,
+   "regel": "rr.plusminus",
    "in_themen_datei": true,
    "fehlbilder": [
     {
@@ -92,7 +43,8 @@
    "stufe": 1,
    "typ": "erkennen",
    "antwortform": "auswahl",
-   "platz": null,
+   "platz": 90795,
+   "regel": "rr.plusminus",
    "in_themen_datei": true,
    "fehlbilder": [
     {
@@ -126,7 +78,8 @@
    "stufe": 2,
    "typ": "einkleidung",
    "antwortform": "zahl",
-   "platz": null,
+   "platz": 90796,
+   "regel": "rr.plusminus",
    "in_themen_datei": true,
    "fehlbilder": [
     {
@@ -157,7 +110,8 @@
    "stufe": 2,
    "typ": "mehrschritt",
    "antwortform": "zahl",
-   "platz": null,
+   "platz": 90797,
+   "regel": "rr.plusminus",
    "in_themen_datei": true,
    "fehlbilder": [
     {
@@ -182,7 +136,8 @@
    "stufe": 2,
    "typ": "darstellung",
    "antwortform": "luecken",
-   "platz": null,
+   "platz": 90798,
+   "regel": "rr.plusminus",
    "in_themen_datei": true,
    "fehlbilder": [
     {
@@ -223,7 +178,8 @@
    "stufe": 3,
    "typ": "verknuepfen",
    "antwortform": "zahl",
-   "platz": null,
+   "platz": 90799,
+   "regel": "rr.plusminus",
    "in_themen_datei": true,
    "fehlbilder": [
     {
@@ -248,7 +204,8 @@
    "stufe": 3,
    "typ": "pruefung",
    "antwortform": "zahl",
-   "platz": null,
+   "platz": 90800,
+   "regel": "rr.plusminus",
    "in_themen_datei": true,
    "fehlbilder": [
     {
@@ -273,7 +230,8 @@
    "stufe": 3,
    "typ": "fehler",
    "antwortform": "auswahl",
-   "platz": null,
+   "platz": 90801,
+   "regel": "rr.plusminus",
    "in_themen_datei": true,
    "fehlbilder": [
     {
@@ -293,40 +251,6 @@
    ]
   },
   {
-   "frage": "In der Rechnung fehlen zwei Vorzeichen: (? 13) − (−26) = ? 13. Welche Vorzeichen gehören an die Stellen?",
-   "thema": "zahlen.ganz",
-   "lernkarte": "umkehraufgabe",
-   "pool": "test",
-   "stufe": 2,
-   "typ": null,
-   "antwortform": "auswahl",
-   "platz": null,
-   "in_themen_datei": false,
-   "fehlbilder": [
-    {
-     "c": "13-(-26)",
-     "beschreibung": "Prüfe die Rechnung links: Mit +13 am Anfang kommt 13 − (−26) = 13 + 26 heraus. Passt das Ergebnis?",
-     "fehlfall": "vorzeichen_verloren",
-     "index": 1,
-     "antwort": "erstes +, zweites +"
-    },
-    {
-     "c": "-13-(-26)",
-     "beschreibung": "Prüfe das Ergebnis rechts: Rechne die linke Seite aus. Kommt −13 oder 13 heraus?",
-     "fehlfall": "falsch_umgekehrt",
-     "index": 2,
-     "antwort": "erstes −, zweites −"
-    },
-    {
-     "c": "13-(-26)",
-     "beschreibung": "Prüfe die linke Seite: Mit +13 am Anfang wird 13 + 26 gerechnet. Das kann weder 13 noch −13 sein.",
-     "fehlfall": "vorzeichen_verloren",
-     "index": 3,
-     "antwort": "erstes +, zweites −"
-    }
-   ]
-  },
-  {
    "frage": "Löse die Gleichung x − (−9) = 4. Wie groß ist x?",
    "thema": "zahlen.ganz",
    "lernkarte": "umkehraufgabe",
@@ -334,7 +258,8 @@
    "stufe": 1,
    "typ": "direkt",
    "antwortform": "zahl",
-   "platz": null,
+   "platz": 90802,
+   "regel": "rr.gegenrechnung",
    "in_themen_datei": true,
    "fehlbilder": [
     {
@@ -359,7 +284,8 @@
    "stufe": 1,
    "typ": "erkennen",
    "antwortform": "auswahl",
-   "platz": null,
+   "platz": 90803,
+   "regel": "rr.gegenrechnung",
    "in_themen_datei": true,
    "fehlbilder": [
     {
@@ -393,7 +319,8 @@
    "stufe": 2,
    "typ": "einkleidung",
    "antwortform": "zahl",
-   "platz": null,
+   "platz": 90804,
+   "regel": "rr.gegenrechnung",
    "in_themen_datei": true,
    "fehlbilder": [
     {
@@ -418,7 +345,8 @@
    "stufe": 2,
    "typ": "mehrschritt",
    "antwortform": "zahl",
-   "platz": null,
+   "platz": 90805,
+   "regel": "rr.gegenrechnung",
    "in_themen_datei": true,
    "fehlbilder": [
     {
@@ -443,7 +371,8 @@
    "stufe": 2,
    "typ": "darstellung",
    "antwortform": "luecken",
-   "platz": null,
+   "platz": 90806,
+   "regel": "rr.gegenrechnung",
    "in_themen_datei": true,
    "fehlbilder": [
     {
@@ -477,7 +406,8 @@
    "stufe": 3,
    "typ": "rueckwaerts",
    "antwortform": "zahl",
-   "platz": null,
+   "platz": 90807,
+   "regel": "rr.gegenrechnung",
    "in_themen_datei": true,
    "fehlbilder": [
     {
@@ -495,29 +425,30 @@
    ]
   },
   {
-   "frage": "Jemand löst x − (−8) = −3 so: x = −3 + 8 = 5. Was ist falsch?",
+   "frage": "Jemand löst x − (−6) = −2 so: x = −2 + 6 = 4. Was ist falsch?",
    "thema": "zahlen.ganz",
    "lernkarte": "umkehraufgabe",
    "pool": "uebung",
    "stufe": 3,
    "typ": "fehler",
    "antwortform": "auswahl",
-   "platz": null,
+   "platz": 90808,
+   "regel": "rr.gegenrechnung",
    "in_themen_datei": true,
    "fehlbilder": [
     {
-     "c": "5-(-8)",
-     "beschreibung": "Prüfe mit der Probe: Setze x = 5 ein und rechne 5 − (−8) aus. Kommt −3 heraus?",
+     "c": "4-(-6)",
+     "beschreibung": "Prüfe mit der Probe: Setze x = 4 ein und rechne 4 − (−6) aus. Kommt −2 heraus?",
      "fehlfall": "rechnung_stimmt",
      "index": 0,
-     "antwort": "Nichts, x = 5 stimmt."
+     "antwort": "Nichts, x = 4 stimmt."
     },
     {
-     "c": "3-8",
-     "beschreibung": "Prüfe das Vorzeichen der 3: Rechts vom Gleichheitszeichen steht −3.",
+     "c": "2-6",
+     "beschreibung": "Prüfe das Vorzeichen der 2: Rechts vom Gleichheitszeichen steht −2.",
      "fehlfall": "vorzeichen_falsch",
      "index": 2,
-     "antwort": "Es muss x = 3 − 8 = −5 heißen."
+     "antwort": "Es muss x = 2 − 6 = −4 heißen."
     }
    ]
   },
@@ -529,7 +460,8 @@
    "stufe": 3,
    "typ": "parameter",
    "antwortform": "zahl",
-   "platz": null,
+   "platz": 90809,
+   "regel": "rr.gegenrechnung",
    "in_themen_datei": true,
    "fehlbilder": [
     {
@@ -543,6 +475,38 @@
      "c": "3-10",
      "beschreibung": "Kann es sein, dass du 3 − 10 gerechnet hast? Gesucht ist die Zahl, die zu 3 addiert 10 ergibt. Probe: Setze a ein.",
      "fehlfall": "vertauscht"
+    }
+   ]
+  },
+  {
+   "frage": "Berechne (−15) − (−23).",
+   "thema": "zahlen.ganz",
+   "lernkarte": "subtrahieren",
+   "pool": "test",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "platz": 489,
+   "regel": "rr.plusminus",
+   "in_themen_datei": true,
+   "fehlbilder": [
+    {
+     "antwort": -38,
+     "c": "-15-23",
+     "beschreibung": "Prüfe das zweite Minus: Aus − (−23) wird + 23. Schreibe um in (−15) + 23 und rechne dann.",
+     "fehlfall": "nicht_gedreht"
+    },
+    {
+     "antwort": 38,
+     "c": "15+23",
+     "beschreibung": "Kann es sein, dass du die Beträge 15 und 23 addiert hast? Das gilt nur bei gleichen Vorzeichen. Schreibe erst um in (−15) + 23: Die Vorzeichen sind verschieden.",
+     "fehlfall": "betraege_addiert"
+    },
+    {
+     "antwort": -8,
+     "c": "-(23-15)",
+     "beschreibung": "Prüfe das Vorzeichen des Ergebnisses: Der größere Betrag 23 gehört zur positiven Zahl +23, nicht zu −15.",
+     "fehlfall": "vorzeichen_falsch"
     }
    ]
   }

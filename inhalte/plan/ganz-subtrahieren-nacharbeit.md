@@ -1,6 +1,6 @@
 # Ganze Zahlen subtrahieren: Nacharbeit „Abziehen einer negativen Zahl“ (Vorschlag)
 
-Stand 15.12.2026, Zweig `helfer-ganz-subtrahieren` (von `helfer-ee1-nacharbeit`, Kopf 193c95e4). **Vorschlag, nichts eingespielt, keine Datenbank angefasst, keine App-Datei, keine Versionsnummer.** Erzeuger: `tools/ganz_subtrahieren.py`, Wortlaute und Aufgaben: `inhalte/generatoren/_ganz_subtrahieren_neu.py`, Test: `tools/tests/ganz_subtrahieren_test.py`.
+Stand 17.12.2026 (Karte 15.12.), Zweig `helfer-ganz-subtrahieren`. **Vorschlag, nichts eingespielt; die echte Datenbank wurde nur gelesen (SELECT), keine App-Datei, keine Versionsnummer.** Aufgaben: zwei Paketfamilien (Übungen, Ersatz-Test) getrennt von der Karte; Erzeuger `tools/ganz_subtrahieren_aufgaben.py`, Test `tools/tests/ganz_subtrahieren_aufgaben_test.py`. Erzeuger: `tools/ganz_subtrahieren.py`, Wortlaute und Aufgaben: `inhalte/generatoren/_ganz_subtrahieren_neu.py`, Test: `tools/tests/ganz_subtrahieren_test.py`.
 
 ## 1. Anlass
 
@@ -54,25 +54,19 @@ Jedes Wort der Liste kommt im Einstieg oder in den Schritten vor (Test). Der alt
 
 Fachlich: 5 − 2 … 5 − (−2) = 3, 4, 5, 6, 7; 3 − 8 = −5; 5 − (−3) = 8; −4 − (−6) = −4 + 6 = 2; −18 − (−21) = −18 + 21 = 3 (nicht −39). Alles im Test nachgerechnet.
 
-## 3. Neue Aufgaben (19: 3 Test, 16 Übungen)
+## 3. Neue Aufgaben (17: 1 Ersatz-Test, 16 Übungen)
 
-Alle Lösungen und Fehlbild-Antworten werden aus dem Rechenausdruck `c` berechnet (Ganzzahlen) und im Test von einem zweiten, unabhängigen Rechner (Brüche über `ast`) nachgerechnet: 19 Aufgaben, 46 Fehlbilder, 0 Abweichungen. Auswahl-Aufgaben: genau eine Option erfüllt die Behauptung (je Aufgabe nachgerechnet). Typen und Stufen nach inhalte/README.md („Stufe folgt aus dem Typ“). Fehlbild-Texte sind Prüfaufträge oder Möglichkeiten („Prüfe …“, „Kann es sein, dass …“), nie gesicherte Diagnosen. Fehlfall-Namen: `nicht_gedreht` = Vorzeichen des zweiten Minus nicht gedreht (− (−b) als − b gerechnet), `betraege_addiert` = Beträge addiert (bei negativem Start mit verlorenem Vorzeichen).
+Alle Lösungen und Fehlbild-Antworten werden aus dem Rechenausdruck `c` berechnet (Ganzzahlen) und im Test von einem zweiten, unabhängigen Rechner (Brüche über `ast`) nachgerechnet: 17 Aufgaben, 42 Fehlbilder, 0 Abweichungen. Auswahl-Aufgaben: genau eine Option erfüllt die Behauptung (je Aufgabe nachgerechnet). Typen und Stufen nach inhalte/README.md („Stufe folgt aus dem Typ“). Fehlbild-Texte sind Prüfaufträge oder Möglichkeiten („Prüfe …“, „Kann es sein, dass …“), nie gesicherte Diagnosen. Fehlfall-Namen: `nicht_gedreht` = Vorzeichen des zweiten Minus nicht gedreht (− (−b) als − b gerechnet), `betraege_addiert` = Beträge addiert (bei negativem Start mit verlorenem Vorzeichen).
 
-Alle Fehlbilder maschinenlesbar: `inhalte/plan/ganz-subtrahieren-fehlbilder.json` (Format wie `h3-luecken-t1-fehlbilder.json`, `platz` leer, bis die Datenbank gelesen ist).
+Alle Fehlbilder maschinenlesbar: `inhalte/plan/ganz-subtrahieren-fehlbilder.json` (Format wie `h3-luecken-t1-fehlbilder.json`; `platz` = geplante `reihenfolge`, `regel` = Regelbezug; erzeugt von `tools/ganz_subtrahieren_aufgaben.py --fehlbilder`).
 
-### 3a. Etappe `subtrahieren`: 10 Aufgaben (2 Test, 8 Übungen)
-- **Berechne (−15) − (−23).**
+### 3a. Etappe `subtrahieren`: 9 Aufgaben (1 Test, 8 Übungen)
+- **Berechne (−15) − (−23).** (ERSATZ-TEST, ersetzt „Wie groß ist der Abstand zwischen −7 und 25 auf der Zahlengeraden?“)
   Pool test, Stufe 2, Typ –, Antwortform zahl, Lösung **8**, c `(-15) - (-23)`
   Lösungsweg: Gegenzahl addieren: (−15) − (−23) = (−15) + 23. Verschiedene Vorzeichen: Beträge subtrahieren, 23 − 15 = 8. Der größere Betrag (23) ist positiv, also 8.
   Fehlbilder:
    - Antwort −38 (Rechnung -15-23): [nicht_gedreht] Prüfe das zweite Minus: Aus − (−23) wird + 23. Schreibe um in (−15) + 23 und rechne dann.
    - Antwort 38 (Rechnung 15+23): [betraege_addiert] Kann es sein, dass du die Beträge 15 und 23 addiert hast? Das gilt nur bei gleichen Vorzeichen. Schreibe erst um in (−15) + 23: Die Vorzeichen sind verschieden.
-- **Berechne 38 − (−17).**
-  Pool test, Stufe 2, Typ –, Antwortform zahl, Lösung **55**, c `38 - (-17)`
-  Lösungsweg: Gegenzahl addieren: 38 − (−17) = 38 + 17. Gleiche Vorzeichen: Beträge addieren, 38 + 17 = 55.
-  Fehlbilder:
-   - Antwort 21 (Rechnung 38-17): [nicht_gedreht] Prüfe das zweite Minus: Aus − (−17) wird + 17. Schreibe um in 38 + 17 und rechne dann.
-   - Antwort −21 (Rechnung 17-38): [vertauscht] Kann es sein, dass du die kleinere von der größeren Zahl abgezogen hast? Es wird die −17 von der 38 abgezogen, nicht umgekehrt.
 - **Berechne (−9) − (−14).**
   Pool uebung, Stufe 1, Typ direkt, Antwortform zahl, Lösung **5**, c `(-9) - (-14)`
   Lösungsweg: Gegenzahl addieren: (−9) − (−14) = (−9) + 14. Verschiedene Vorzeichen: Beträge subtrahieren, 14 − 9 = 5. Der größere Betrag (14) ist positiv, also 5.
@@ -135,15 +129,8 @@ Alle Fehlbilder maschinenlesbar: `inhalte/plan/ganz-subtrahieren-fehlbilder.json
    - Option 1 „Nichts, 5 stimmt.“: [rechnung_stimmt] Prüfe den letzten Schritt: Was wird aus „9 − (−4)“? Rechne die Aufgabe noch einmal selbst.
    - Option 3 „Die Klammer ergibt −9, es muss −9 − (−4) = −5 heißen.“: [minus_vor_klammer_vergessen] Prüfe das Minus vor der Klammer: −(6 − 15) ist −(−9) und damit +9, nicht −9.
 
-### 3b. Etappe `umkehraufgabe`: 9 Aufgaben (1 Test, 8 Übungen)
+### 3b. Etappe `umkehraufgabe`: 8 Übungen
 
-- **In der Rechnung fehlen zwei Vorzeichen: (? 13) − (−26) = ? 13. Welche Vorzeichen gehören an die Stellen?**
-  Pool test, Stufe 2, Typ –, Antwortform auswahl, Lösung **Option 1** („erstes −, zweites +“); Optionen: erstes −, zweites + / erstes +, zweites + / erstes −, zweites − / erstes +, zweites −
-  Lösungsweg: Probe: (−13) − (−26) = (−13) + 26 = 13. Mit +13 am Anfang käme 13 + 26 = 39 heraus, das ist weder 13 noch −13.
-  Fehlbilder:
-   - Option 2 „erstes +, zweites +“: [vorzeichen_verloren] Prüfe die Rechnung links: Mit +13 am Anfang kommt 13 − (−26) = 13 + 26 heraus. Passt das Ergebnis?
-   - Option 3 „erstes −, zweites −“: [falsch_umgekehrt] Prüfe das Ergebnis rechts: Rechne die linke Seite aus. Kommt −13 oder 13 heraus?
-   - Option 4 „erstes +, zweites −“: [vorzeichen_verloren] Prüfe die linke Seite: Mit +13 am Anfang wird 13 + 26 gerechnet. Das kann weder 13 noch −13 sein.
 - **Löse die Gleichung x − (−9) = 4. Wie groß ist x?**
   Pool uebung, Stufe 1, Typ direkt, Antwortform zahl, Lösung **−5**, c `4 - 9`
   Lösungsweg: Aus − (−9) wird + 9, also x + 9 = 4. Umkehraufgabe von plus 9 ist minus 9: x = 4 − 9 = −5. Probe: (−5) − (−9) = 4 ✓
@@ -188,13 +175,10 @@ Alle Fehlbilder maschinenlesbar: `inhalte/plan/ganz-subtrahieren-fehlbilder.json
   Fehlbilder:
    - Antwort −25 (Rechnung -20-14+9): [falsch_umgekehrt] Kann es sein, dass du bei „− (−9)“ plus 9 zurückgerechnet hast? Aus x + 9 wird beim Rückwärtsrechnen − 9.
    - Antwort 3 (Rechnung -20+14+9): [nicht_umgekehrt] Prüfe die Richtung: Rückwärts wird aus plus 14 ein minus 14.
-- **Jemand löst x − (−8) = −3 so: x = −3 + 8 = 5. Was ist falsch?**
-  Pool uebung, Stufe 3, Typ fehler, Antwortform auswahl, Lösung **Option 2** („Rückwärts wird aus + 8 ein − 8: x = −3 − 8 = −11.“); Optionen: Nichts, x = 5 stimmt. / Rückwärts wird aus + 8 ein − 8: x = −3 − 8 = −11. / Es muss x = 3 − 8 = −5 heißen.
-  Lösungsweg: Aus − (−8) wird + 8, also x + 8 = −3. Die Umkehraufgabe von plus 8 ist minus 8: x = −3 − 8 = −11. Probe: (−11) − (−8) = −3 ✓. Mit x = 5 käme 5 + 8 = 13 heraus.
-  Tipp: Mach die Probe: Setze x = 5 in die Gleichung ein.
-  Fehlbilder:
-   - Option 1 „Nichts, x = 5 stimmt.“: [rechnung_stimmt] Prüfe mit der Probe: Setze x = 5 ein und rechne 5 − (−8) aus. Kommt −3 heraus?
-   - Option 3 „Es muss x = 3 − 8 = −5 heißen.“: [vorzeichen_falsch] Prüfe das Vorzeichen der 3: Rechts vom Gleichheitszeichen steht −3.
+- **Jemand löst x − (−6) = −2 so: x = −2 + 6 = 4. Was ist falsch?**
+  Pool uebung, Stufe 3, Typ fehler, Antwortform auswahl, Lösung **Option 2** („Rückwärts wird aus + 6 ein − 6: x = −2 − 6 = −8.“); Optionen: Nichts, x = 4 stimmt. / Rückwärts wird aus + 6 ein − 6: x = −2 − 6 = −8. / Es muss x = 2 − 6 = −4 heißen.
+  Lösungsweg: Aus − (−6) wird + 6, also x + 6 = −2. Umkehraufgabe von plus 6 ist minus 6: x = −2 − 6 = −8. Probe: (−8) − (−6) = −2 ✓. (Früherer Entwurf mit −8/−3 war zu nah an der bestehenden Aufgabe „x + 8 = −3“ und wurde ersetzt.)
+  Fehlbilder: Option 1 (Rechnung stimmt), Option 3 (Vorzeichen der 2); Texte in `ganz-subtrahieren-fehlbilder.json`.
 - **Für welche Zahl a hat die Gleichung x − (−a) = 10 die Lösung x = 3?**
   Pool uebung, Stufe 3, Typ parameter, Antwortform zahl, Lösung **7**, c `10 - 3`
   Lösungsweg: Mit x = 3 gilt 3 − (−a) = 10, also 3 + a = 10. Umkehraufgabe: a = 10 − 3 = 7. Probe: 3 − (−7) = 10 ✓
@@ -203,26 +187,24 @@ Alle Fehlbilder maschinenlesbar: `inhalte/plan/ganz-subtrahieren-fehlbilder.json
    - Antwort 13 (Rechnung 10+3): [nicht_umgekehrt] Kann es sein, dass du 10 + 3 gerechnet hast? Aus 3 + a = 10 wird a = 10 − 3.
    - Antwort −7 (Rechnung 3-10): [vertauscht] Kann es sein, dass du 3 − 10 gerechnet hast? Gesucht ist die Zahl, die zu 3 addiert 10 ergibt. Probe: Setze a ein.
 
-Anforderungen aus dem Auftrag: (a) Test subtrahieren: 2 neue, beide mit „− (−“, eine mit negativem Start (−15). (b) Übungen mit negativem Start und „− (−“: Stufe 1 (2), Stufe 2 (3), Stufe 3 (3, davon zwei mit Minus vor einer Klammer, in der wieder subtrahiert wird: 35 − (8 − 19) und −(6 − 15) − (−4), dazu eine Prüfungsaufgabe mit verschachtelten Klammern). (c) umkehraufgabe: 8 Übungen (verlangt: mindestens 6) und 1 Testaufgabe „Welche Vorzeichen fehlen?“ (eindeutig lösbar: nur −13 − (−26) = 13; mit +13 käme 39 heraus). Die Lücken-Aufgabe „x − (−21) = −8“ ist ebenfalls eindeutig (zwei Lücken, beide durch die Umkehrung festgelegt). Eine Lücken-Aufgabe der Form „(□) − (−26) = □“ ohne vorgegebene Beträge wäre NICHT eindeutig lösbar und wurde deshalb nicht gebaut.
+Prüfung gegen den Auftrag (17.12.): (a) **Test: genau EINE Ersatz-Aufgabe** mit negativem Subtrahend und negativem Minuend, (−15) − (−23) = 8, Stufe 2 wie die ersetzte; die zwei weiteren Entwürfe (38 − (−17); Vorzeichen-Aufgabe der Etappe umkehraufgabe) entfallen als Test. Grund: Auflage des Prüfers (keine zusätzlichen Test-Fragen) und `tools/vtest_pruefen.py` bricht bei mehr als einer Test-Aufgabe je Etappe ab. Als Übung sind sie nicht übernommen, weil die 16 Übungen die Muster schon abdecken (38 − (−17) ist die Standardform von (−9) − (−14) mit positivem Start; die Vorzeichen-Aufgabe prüft dieselbe Umkehrung wie „x − (−9) = 4“ und hatte eine knappe Eindeutigkeitsbegründung). (b) Übungen mit negativem Subtrahend: alle 16; mit negativem Minuend UND negativem Subtrahend in `subtrahieren`: (−9)−(−14), (−25)−(−6), (−40)−(−25), (−12)−(−30)−25, (−32)−(−19), −(15+36)−[−98−(14+126)] (6 von 8). Stufen: je Etappe 2 × S1, 3 × S2, 3 × S3. (c) umkehraufgabe: 8 Übungen. Alle Lösungen und Fehlbilder mit zweitem Rechner nachgerechnet. Regelbezug: `subtrahieren` → `rr.plusminus`, `umkehraufgabe` → `rr.gegenrechnung`; Fehlbild-Kennungen (`fb.plusminus.doppelminus_uebersehen`, `fb.plusminus.zeichen_des_ergebnisses`, `fb.gegenrechnung.gleiche_rechnung`) nur dort, wo die Zuordnung eindeutig ist, sonst leer. Keine Dubletten zu Datenbank-Aufgaben (Fragetext-Vergleich in den Paketen: „fremde Aufgabe gleichen Textes“ = Abbruch).
 
 Nicht ergänzt, aber erwägenswert: Pool `sicherung` (Nachtest-Material) hat in `subtrahieren` nur 3 von 6 Aufgaben mit „− (−“, und `korrektur` 2 von 3. Auftrag war nur test und uebung.
 
 ## 4. Generator und Themen-Datei
 
-- `inhalte/generatoren/zahlen_ganz.py`: Karte `subtrahieren` aus `_ganz_subtrahieren_neu.KARTE` (fünf Felder), am Ende ein Aufruf `anhaengen('zahlen.ganz')` (wie `_frisch_2211.py`: nur anhängen, zweiter Lauf hängt nichts doppelt an). Der Zufallsgenerator `R` wird nicht berührt; die neuen Aufgaben sind fest berechnet, nicht gewürfelt.
-- **Vorher/nachher-Vergleich** (im Test, in einer Kopie): Die 465 bisherigen Aufgaben sind nach dem Lauf Byte für Byte gleich und in gleicher Reihenfolge (Plätze bleiben); alle Karten außer `subtrahieren` unverändert; bei `subtrahieren` ändern sich genau die fünf Felder. Die Themen-Datei im Zweig hat dieselben Aufgaben wie der Generator-Lauf. (Bekannte, schon vorher bestehende Abweichung zwischen Generator und Themen-Datei: das von EE1 eingespielte Wort „Gegenzahl“ in der Karte `zahlengerade`; die Themen-Datei wurde nicht aus dem Generator neu geschrieben, sondern mit `tools/ganz_subtrahieren.py --themen` nachgezogen.)
-- **Die 3 Test-Aufgaben stehen vorerst nicht in Themen-Datei und Generator** (`TEST_IN_THEMENDATEI = False`). Grund: Mit mehr als einer Test-Aufgabe je Etappe bricht `tools/vtest_pruefen.py` (Verstehens-Test, Runde 3) ab („zahlen.ganz/subtrahieren und /umkehraufgabe: mehrere Test-Aufgaben im Bestand – welche ersetzt wird, ist nicht eindeutig“), und `tools/tests/vtest6_test.py` wird rot (mit False grün, geprüft). Daten, Lösung und Fehlbilder der 3 Test-Aufgaben liegen vollständig in dieser Datei und in `ganz-subtrahieren-fehlbilder.json` (`in_themen_datei: false`).
-- `einheit_abgleichen` (aus der Themen-Datei) ist **nicht** der Einspielweg für die Aufgaben (Abschnitt 6).
+- `inhalte/generatoren/zahlen_ganz.py`: Karte `subtrahieren` aus `_ganz_subtrahieren_neu.KARTE` (fünf Felder); am Ende `anhaengen('zahlen.ganz')`: tauscht die bisherige Test-Aufgabe (Abstand −7 und 25) an ihrem Platz gegen `ERSATZ_TEST` und stellt die 16 Übungen geschlossen ans Ende (zweiter Lauf ändert nichts). Themen-Datei: 481 Aufgaben (465 bisherige, davon 1 getauscht, + 16), 1 Test-Aufgabe je Etappe.
+- Vorher/nachher-Vergleich im Test `tools/tests/ganz_subtrahieren_test.py`: 464 bisherige Aufgaben unverändert (Fingerabdruck), nur die Test-Aufgabe getauscht, Generator und Themen-Datei gleich.
+- `tools/vtest_pruefen.py --runde 1a` und `--runde 3`: „OK – keine Fehler“ (genau eine Test-Aufgabe je Etappe).
+- `einheit_abgleichen` ist **nicht** der Einspielweg (Abschnitt 6).
 
-## 5. Auswirkung auf den Test
+## 5. Auswirkung auf den Test (aus der echten Datenbank gelesen, 17.12.)
 
-Gelesen in `supabase/migrations/20261218_fta_flugtest_alle_etappen.sql` (`schule.test_starten_intern`, Stand des Zweigs) und `20261212_vtest_s.sql`:
-- **Blocktest (Flugtest) = ALLE freigegebenen Aufgaben des Pools `test` der Einheit**, geordnet nach `reihenfolge`; nicht „eine je Etappe“ und nicht zufällig aus einem Pool. Heute 11 Fragen (eine je Etappe). Mit den 3 neuen Test-Aufgaben: **14 Fragen** (subtrahieren 3, umkehraufgabe 2). Kinder, die den Blocktest dieser Einheit schon abgeschlossen haben, sind nicht betroffen; alle anderen bekommen die längere Fassung. Eine laufende Sitzung behält ihre Aufgaben.
-- **Korrektur** nimmt je Etappe mit Status „fehler“ die erste noch nicht gestellte Aufgabe aus `test` oder `korrektur` (test zuerst). Nach dem Blocktest sind die Test-Aufgaben gestellt; es ändert sich dort nichts.
-- **Nachtest** nimmt nur Aufgaben des Pools `sicherung` (`nachtest_auswahl`); unverändert.
-- **Verstehens-Test (VTEST-S):** siehe Abschnitt 4: mit mehreren Test-Aufgaben je Etappe nicht eindeutig.
-- `inhalt.bewertung.testaufgaben_je_lernziel` steht für die Einheit auf 1. In den gelesenen Funktionen wird der Wert nicht ausgewertet (nur bei Etappen-Verschiebungen kopiert); ob etwas anderes (App, Lehreransicht) ihn liest: **nicht geprüft**.
-- **Nicht geprüft:** Wie `test_abschliessen_intern` (Funktion steht nicht im Repository) eine Etappe bewertet, wenn zwei Test-Aufgaben derselben Etappe verschieden beantwortet werden (eine falsch: Etappe „fehler“?), und ob der Blocktest-Ausgang von der Fragenzahl abhängt.
+- Regel `verstehen_test_an` = 1 (Verstehens-Modus für alle), `verstehen_landung_an` = 0. In `schule.test_starten_intern` gilt im Modus 1: Hat eine Etappe eine freigegebene Test-Aufgabe mit `aufgabe_vtest.ersetzt_test`, wird nur die erste solche VTEST-Aufgabe gestellt; gewöhnliche Test-Aufgaben dieser Etappe werden NICHT gestellt. Im Modus 0 werden alle freigegebenen Test-Aufgaben ohne `aufgabe_vtest`-Eintrag gestellt.
+- Etappe `subtrahieren` hat in der Datenbank 2 freigegebene Test-Aufgaben: die bisherige „Abstand zwischen −7 und 25“ und eine VTEST-Aufgabe (Typ begruenden, ersetzt die bisherige). **Folge: Im jetzigen Modus 1 wird die bisherige Test-Aufgabe gar nicht gestellt; die Ersatz-Aufgabe wirkt erst im Modus 0 (oder wenn die VTEST-Aufgabe zurückgezogen wird).** Die Fragenzahl des Blocktests bleibt in beiden Modi unverändert (eine je Etappe, 11 Etappen). Variante B′ (nicht gebaut, Entscheidung offen): die neue Aufgabe zusätzlich in `aufgabe_vtest` mit `ersetzt_test` = bisherige Aufgabe und kleinerer `reihenfolge` als die VTEST-Aufgabe eintragen; sie würde dann im Modus 1 die VTEST-Aufgabe verdrängen. Das ist eine inhaltliche Entscheidung (die VTEST-Aufgabe prüft das Begründen), deshalb nicht ohne Freigabe.
+- Gentlere Art des Ersetzens: Die bisherige Test-Aufgabe wird **gesperrt** (`freigegeben = false`), nicht gelöscht und nicht umgehängt: Sie hat Antworten (insgesamt 1 Versuch, 1 abgeschlossene Test-Sitzung, 0 laufende), `aufgabe_vtest.ersetzt_test` verweist per Fremdschlüssel auf sie, und Aufgaben einer freigegebenen Einheit sind durch Auslöser geschützt. Sperren erhält den Verlauf, ist mit dem Paket-Rücknahme-Weg umkehrbar.
+- Korrektur nimmt je Etappe die erste noch nicht gestellte Aufgabe aus `test` oder `korrektur`; Nachtest nur Pool `sicherung`; unverändert.
+- **Nicht geprüft:** `test_abschliessen_intern` (nicht im Repository); `bewertung.testaufgaben_je_lernziel`; Anzeige in App.
 
 ## 6. Einspielweg
 
@@ -247,21 +229,21 @@ md5 des jsonb-Textes (Stand der Pakete; alt = Bindung, neu = Ziel; `woerter`-alt
 
 Test im lokalen Nachbau (`tools/tests/ganz_subtrahieren_test.py`): Probe rollt zurück; Einspielen ändert genau die 5 Felder; zweites Einspielen ändert nichts; Rücknahme stellt den Vorzustand in allen Tabellen her; 17 Abbruchfälle (abweichender Text je Feld, null, Version, zwei Treffer, kein Treffer, Transaktions-ID in allen 4 Paketen, Rücknahme im falschen Zustand, gemischter Zustand, zwei Nebenwirkungen).
 
-### Aufgaben (noch nicht gebaut; Daten liegen vor)
-Passendes vorhandenes Muster: die Lücken-Pakete auf dem Zweig `helfer-h3-luecken` (`tools/h3_luecken_t2.py`, Fehlbilder `tools/h3_nachweis/fb_t2.py`, Nachrechnen `nw_fb_t2.py`): Aufgaben UNSICHTBAR einfügen, Regel und Fehlbilder anhängen, dann in einer Transaktion freischalten. Vorschlag in Schritten:
-1. **Lesen (nur SELECT):** `reihenfolge` und Zahl der Aufgaben je Etappe in Einheit 39 (höchster Platz; die neuen bekommen die folgenden Plätze, bestehende bleiben); ob die 16 Fragetexte schon vorkommen; Trigger-Fingerabdruck wie in `h3_luecken_t2.py`; Zahl der Aufgaben mit `aufgabe_vtest`-Eintrag in diesen Etappen; welche Regel (`aufgabe_regel`) die bestehenden Aufgaben der beiden Etappen tragen.
-2. **Pakete AUF (unsichtbar):** 16 Übungen (und, falls entschieden, die 3 Test-Aufgaben) mit allen Feldern (Pool, Stufe, Typ `g`, Antwortform, Lösung, Tipp, Lösungsweg) als nicht freigegebene Zeilen einfügen; je Paket unter 20 KB, voraussichtlich 2 bis 3 Pakete.
-3. **Paket RF:** Regel (`aufgabe_regel`) und die 46 Fehlbilder (`aufgabe_fehlbild`, Rechnung `c`, Beschreibung) an die unsichtbaren Aufgaben hängen; Plätze aus Schritt 1 in `ganz-subtrahieren-fehlbilder.json` eintragen; unabhängiges Nachrechnen mit zwei Rechnern wie `nw_fb_t2.py`.
-4. **Paket ETAPPE (Freischalten):** in EINER Transaktion alle neuen Aufgaben sichtbar machen, nachdem die genaue Gesamtmenge per Hash geprüft ist; Kennzeichnung „nicht schwer“ nur dort, wo die Regel `stufe3_regel` es verlangt (die Stufe-3-Typen `fehler`, `verknuepfen`, `pruefung`, `rueckwaerts`, `parameter` zählen als schwer).
-5. **Reihenfolge Karte/Aufgaben:** erst Aufgaben unsichtbar (Schritte 2 und 3), dann Karte einspielen, dann freischalten (Schritt 4): So tauchen die neuen Aufgaben nie vor der neuen Erklärung auf. Rücknahme in umgekehrter Reihenfolge.
-6. Nach Freigabe der Test-Aufgaben: Blocktest hat 14 statt 11 Fragen (Abschnitt 5); VTEST-Planung für Runde 3 vorher klären.
+### Aufgaben und Ersatz-Test (zwei getrennte Paketfamilien, nicht Teil des Karten-Pakets)
+Erzeuger `tools/ganz_subtrahieren_aufgaben.py` (Flags `--abfragen`, `--fehlbilder`, `--pakete [--pruefen]`). Pro Paket vier Dateien in `tools/tests/aus/` (Probe, Einspielen, Rücknahme-Probe, Rücknahme; Probe und Einspielen nur in der Zeile `v_probe` verschieden). Ein do-Block, kein BEGIN/COMMIT, kein BEGIN/EXCEPTION, Abbruch bei vergebener Transaktions-ID, Bindung (md5 aller übrigen Aufgaben der Einheit, Einheitszeile, Auslöser, drei Bewertungsfunktionen) vor und nach den Änderungen, Fingerabdruck aller übrigen Tabellen, Schreibprüfung per xmin, Prüfung jeder neuen Aufgabe (Lösung richtig, jedes Fehlbild wird als falsch und eindeutig erkannt), zweiter Lauf schreibt nichts, Rücknahme bricht ab, wenn eine neue Aufgabe schon benutzt wurde. Neue Aufgaben werden **freigegeben** eingefügt (INSERT ist in freigegebenen Einheiten erlaubt); die Pakete schalten den Status der Einheit nur beim Sperren/Löschen kurz auf `geprueft` und zurück, Einheitszeile danach byte-gleich.
+
+**Aufteilung wegen der 20-KB-Grenze:** 16 Übungen mit Daten und Prüfungen sind rund 28 KB; deshalb je Etappe ein Paket: `ganz_subtrahieren_aufgaben_subtrahieren_*` (8 Übungen, Plätze 90794–90801), `ganz_subtrahieren_aufgaben_umkehr_*` (8 Übungen, Plätze 90802–90809), `ganz_subtrahieren_testersatz_*` (1 Test-Aufgabe, Platz 489; sperrt die bisherige). Alle zusammen = 12 Dateien. Bindungen: `tools/ganz_subtrahieren_aufgaben_bindung.json` (Übungen, beide Pakete gemeinsam) und `tools/ganz_subtrahieren_testersatz_bindung.json`, jeweils unverändert aus der echten Datenbank (SELECT) gelesen mit den Abfragen `tools/tests/aus/ganz_subtrahieren_aufgaben_abfragen.sql` und `…_testersatz_abfragen.sql`; Ist-Stand-Abfragen: `…_ist_stand_abfragen.sql`.
+
+**Reihenfolge:** Karte → Übungen (beide Pakete, beliebige Reihenfolge) → Ersatz-Test. Rücknahme umgekehrt. Jeweils Probe, dann Einspielen, frische Transaktion. Ändert sich die Datenbank zwischen Lesen und Einspielen, brechen die Pakete ab; dann Bindung neu lesen und `--pakete` neu erzeugen. (Die Bindung des Test-Pakets enthält einen Fingerabdruck der ganzen Tabelle `aufgabe_vtest`; jede fremde Änderung dort lässt das Paket abbrechen, ist also sicher, aber empfindlich.)
+
+Test im lokalen Nachbau: `tools/tests/ganz_subtrahieren_aufgaben_test.py` (Probe rollt zurück; Einspielen ändert nur aufgabe, aufgabe_regel, aufgabe_fehlbild; zweiter Lauf nichts; Rücknahme md5-gleich in allen Tabellen; 26 Abbruchfälle).
 
 ## 7. Offene Fragen und Entscheidungen des Projektleiters
 
-1. **Test-Aufgaben:** 3 zusätzliche Test-Aufgaben (Blocktest 11 → 14 Fragen) einspielen, und dann `vtest_pruefen`/Verstehens-Test Runde 3 für `subtrahieren` und `umkehraufgabe` anpassen? Oder die Zusatzfragen als `korrektur`/`sicherung` einspielen (Vorschlag der Alternative: gleiche Aufgaben, anderer Pool; Fehlbilder gelten unverändert)? Schalter im Generator: `TEST_IN_THEMENDATEI`.
+1. **Ersatz-Test im Verstehens-Modus:** Solange `verstehen_test_an` = 1 und die VTEST-Aufgabe freigegeben ist, wird die Ersatz-Aufgabe nicht gestellt (Abschnitt 5). Variante B′ bauen oder bewusst so lassen?
 2. Darstellung der Tabelle als Schritt-Bild in der App (nur Checker geprüft); falls nicht darstellbar: Musterreihe als zwei Text-Schritte.
-3. Zahlen der Datenbank (28 Übungen / 13 mit „− (−“; Test 2, Korrektur 5, Sicherung 8) und der Themen-Datei (30 / 14; Test 1, Korrektur 3, Sicherung 6) weichen ab; Ursache klären (freigegeben/gesperrt, Zählweise).
-4. `bewertung.testaufgaben_je_lernziel = 1`: bei mehreren Test-Aufgaben je Etappe anpassen oder bewusst lassen.
+3. Ist-Zahlen der Datenbank (17.12., Regex `− (−` in Frage und Optionen): subtrahieren Übung 36, davon 28 freigegeben, davon 14 mit „− (−“; umkehraufgabe Übung 35, 34 freigegeben, 2 mit „− (−“. Nach den Paketen: +8 je Etappe. Test je Etappe 2 freigegeben (bisherige/Ersatz + VTEST), Themen-Datei 1.
+4. `bewertung.testaufgaben_je_lernziel = 1`: bleibt, da die Zahl der Test-Aufgaben je Etappe gleich bleibt.
 5. Pool `sicherung` und `korrektur` der Etappe `subtrahieren` mit weiteren „− (−“-Aufgaben auffüllen (nicht Teil dieses Auftrags)?
 6. Wort „erlassen“ bleibt (Karte `ketten` setzt es voraus, bleibt unverändert; ihr Einstieg nennt weiter „Schulden erlassen“); soll der Einstieg dort langfristig anders formuliert werden?
 7. Fehlerbild für den zweiten Fall (−18 − (−21)) auf der Karte: eigenes `fehler_bild` gewünscht?
@@ -269,4 +251,4 @@ Passendes vorhandenes Muster: die Lücken-Pakete auf dem Zweig `helfer-h3-luecke
 
 ## 8. Nicht geprüft
 
-Keine echte Datenbank gelesen oder beschrieben; Bindung, Paketlauf und Abbrüche nur im lokalen Postgres-Nachbau mit Pseudo-Bindung. Keine App ausgeführt (Darstellung von Karte und Tabellen-Schritt, Aufgaben-Oberfläche für Lücken- und Auswahl-Aufgaben nicht gesehen). Aufgaben-Pakete nicht gebaut. Keine fachdidaktische Zweitprüfung durch eine zweite Person.
+Die Pakete wurden NICHT gegen die echte Datenbank ausgeführt (nur die Bindungsabfragen und Ist-Stand-Abfragen als SELECT); Paketläufe nur im lokalen Postgres-Nachbau, dessen Bewertungsfunktionen mit den echten Definitionen (Stand 17.12.) nachgebaut sind. Keine App ausgeführt (Darstellung von Karte, Tabellen-Schritt, Lücken- und Auswahl-Aufgaben nicht gesehen). Stufe-3-Kennzeichnung „nicht schwer“ (`aufgabe_nicht_schwer`) nicht gesetzt. Fehlbild-Kennungen aus dem Katalog nach eigener Zuordnung. Keine fachdidaktische Zweitprüfung durch eine zweite Person.

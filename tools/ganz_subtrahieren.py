@@ -282,7 +282,7 @@ def pakete(bs):
 
 
 def themen(pruefen):
-    """Karte (5 Felder) und die 19 neuen Aufgaben in die Themen-Datei. Gibt die noch offenen Posten zurück."""
+    """Karte (5 Felder), 16 neue Übungen und der Tausch der Test-Aufgabe in die Themen-Datei. Gibt die noch offenen Posten zurück."""
     snap = alt_snapshot()
     offen = []
     p = E.datei(THEMA)
@@ -294,29 +294,20 @@ def themen(pruefen):
         assert gleich(e.get(it['feld']), snap[it['fk']]), (it['fk'], 'Themen-Datei weder alt noch neu')
         offen.append(it['fk'])
         if not pruefen: e[it['feld']] = neu
-    da = {G._schluessel(a) for a in d['aufgaben']}
-    fehlt = [a for a in G.NEU if G._schluessel(a) not in da]
-    if fehlt: offen.append(f'{len(fehlt)} Aufgaben')
+    probe = json.loads(json.dumps(d))
+    n_neu, n_tausch = G.anhaengen_dict(probe)
+    if n_neu or n_tausch: offen.append(f'{n_neu} Aufgaben und {n_tausch} Test-Tausch')
     if not pruefen:
-        for a in fehlt: d['aufgaben'].append(json.loads(json.dumps(a)))
+        G.anhaengen_dict(d)
         ende = '\n' if p.read_text(encoding='utf-8').endswith('\n') else ''
         p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + ende, encoding='utf-8')
     return offen
 
 
 def fehlbilder(pruefen):
-    """inhalte/plan/ganz-subtrahieren-fehlbilder.json (Format wie h3-luecken-t1-fehlbilder.json; Plätze erst nach dem Lesen der Datenbank)."""
-    ziele = []
-    for a in G.ALLE:
-        ziele.append({'frage': a['f']['text'], 'thema': THEMA, 'lernkarte': a['l'], 'pool': a['p'], 'stufe': a['s'], 'typ': a.get('g'), 'antwortform': a['y'],
-                      'platz': None, 'in_themen_datei': a in G.NEU, 'fehlbilder': G.FEHLBILD[a['f']['text']]})
-    text = json.dumps({'stand': '2026-12-15', 'auftrag': 'helfer-ganz-subtrahieren',
-                       'hinweis': 'Fehlbilder der 19 neuen Aufgaben (3 Test, 16 Übungen; in_themen_datei = steht schon in der Themen-Datei). antwort = falsche Antwort (zahl, luecken: Zahl; auswahl: Text der Option mit index, 0-basiert), luecke 1-basiert, '
-                                  'c = Rechnung (exakt nachgerechnet beim Erzeugen), beschreibung = Rückmeldung an das Kind (Prüfauftrag, keine Diagnose). platz folgt aus der Datenbank (reihenfolge nach dem Einspielen).',
-                       'aufgaben': ziele}, ensure_ascii=False, indent=1) + '\n'
-    if pruefen: return FEHLBILD_DATEI.exists() and FEHLBILD_DATEI.read_text(encoding='utf-8') == text
-    FEHLBILD_DATEI.write_text(text, encoding='utf-8')
-    return True
+    """Die Fehlbilder-Datei gehört jetzt tools/ganz_subtrahieren_aufgaben.py (17 Aufgaben mit Plätzen und Regelbezug); hier nur noch weitergereicht."""
+    import ganz_subtrahieren_aufgaben as N
+    return N.fehlbilder(pruefen)
 
 
 def main():

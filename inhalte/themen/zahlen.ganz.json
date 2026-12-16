@@ -5824,13 +5824,13 @@
    "s": 2,
    "y": "zahl",
    "f": {
-    "text": "Wie groß ist der Abstand zwischen −7 und 25 auf der Zahlengeraden?"
+    "text": "Berechne (−15) − (−23)."
    },
    "o": {
-    "wert": 32
+    "wert": 8
    },
-   "c": "(25) - (-7)",
-   "w": "Abstand = größere Zahl − kleinere Zahl: 25 − (−7) = 25 + 7 = 32."
+   "c": "(-15) - (-23)",
+   "w": "Gegenzahl addieren: (−15) − (−23) = (−15) + 23. Verschiedene Vorzeichen: Beträge subtrahieren, 23 − 15 = 8. Der größere Betrag (23) ist positiv, also 8."
   },
   {
    "l": "subtrahieren",
@@ -9912,7 +9912,8 @@
     "text": "Auf einem Konto stehen −40 €. Die Bank nimmt eine Abbuchung von 25 € zurück. Wie viel Euro zeigt das Konto danach?"
    },
    "o": {
-    "wert": -15
+    "wert": -15,
+    "einheit": "€"
    },
    "c": "(-40) - (-25)",
    "w": "Die Abbuchung ist −25 €. Sie wird zurückgenommen, also abgezogen: (−40) − (−25) = (−40) + 25 = −15.",
@@ -10065,7 +10066,8 @@
     "text": "Auf einem Konto steht nach einer Rückbuchung von 18 € der Kontostand 7 €. Die Bank hat eine Abbuchung von 18 € zurückgenommen. Wie viel Euro standen vorher auf dem Konto?"
    },
    "o": {
-    "wert": -11
+    "wert": -11,
+    "einheit": "€"
    },
    "c": "7 - 18",
    "w": "Zurückgenommen heißt: − (−18) wurde gerechnet. Also x − (−18) = 7, das ist x + 18 = 7. Umkehraufgabe: x = 7 − 18 = −11. Probe: (−11) + 18 = 7 ✓",
@@ -10138,18 +10140,18 @@
    "s": 3,
    "y": "auswahl",
    "f": {
-    "text": "Jemand löst x − (−8) = −3 so: x = −3 + 8 = 5. Was ist falsch?"
+    "text": "Jemand löst x − (−6) = −2 so: x = −2 + 6 = 4. Was ist falsch?"
    },
    "a": [
-    "Nichts, x = 5 stimmt.",
-    "Rückwärts wird aus + 8 ein − 8: x = −3 − 8 = −11.",
-    "Es muss x = 3 − 8 = −5 heißen."
+    "Nichts, x = 4 stimmt.",
+    "Rückwärts wird aus + 6 ein − 6: x = −2 − 6 = −8.",
+    "Es muss x = 2 − 6 = −4 heißen."
    ],
    "o": {
     "index": 1
    },
-   "w": "Aus − (−8) wird + 8, also x + 8 = −3. Die Umkehraufgabe von plus 8 ist minus 8: x = −3 − 8 = −11. Probe: (−11) − (−8) = −3 ✓. Mit x = 5 käme 5 + 8 = 13 heraus.",
-   "h": "Mach die Probe: Setze x = 5 in die Gleichung ein.",
+   "w": "Aus − (−6) wird + 6, also x + 6 = −2. Die Umkehraufgabe von plus 6 ist minus 6: x = −2 − 6 = −8. Probe: (−8) − (−6) = −2 ✓. Mit x = 4 käme 4 + 6 = 10 heraus.",
+   "h": "Mach die Probe: Setze x = 4 in die Gleichung ein.",
    "g": "fehler"
   },
   {

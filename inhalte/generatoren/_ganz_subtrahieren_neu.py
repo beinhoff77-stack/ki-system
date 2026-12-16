@@ -2,10 +2,12 @@
 
 Enthält an EINER Stelle
   KARTE      die neuen Wortlaute der Erklärkarte (Etappe `subtrahieren`: einstieg, regel, schritte, fehler, woerter; bild und fehler_bild bleiben),
-  ALLE       19 neue Aufgaben (3 Pool test, 16 uebung)
-  NEU        die davon, die in Themen-Datei und Generator stehen (16 Übungen; die 3 Test-Aufgaben erst nach Entscheidung, TEST_IN_THEMENDATEI) für die Etappen `subtrahieren` und `umkehraufgabe`,
+  ALLE       17 neue Aufgaben: 16 Übungen (8 je Etappe `subtrahieren` und `umkehraufgabe`) und GENAU EINE Ersatz-Testaufgabe (Pool test, Etappe `subtrahieren`)
+  NEU        die 16 Übungen,
+  ERSATZ_TEST die eine Test-Aufgabe; sie ERSETZT die bisherige Test-Aufgabe der Etappe `subtrahieren` (Abstand −7 und 25), die Zahl der Test-Aufgaben je Etappe bleibt 1
+             (Auflage des Prüfers; tools/vtest_pruefen.py bricht bei mehreren Test-Aufgaben je Etappe ab),
   FEHLBILD   je Aufgabe die Fehlbilder (typische falsche Antworten mit Rückmeldungstext),
-  anhaengen  hängt NEU an die fertige Themen-Datei an (wie _frisch_2211.py: nur anhängen, nichts Bestehendes ändern; zweiter Lauf hängt nichts doppelt an).
+  anhaengen  hängt NEU an die fertige Themen-Datei an und tauscht die alte Test-Aufgabe gegen ERSATZ_TEST (wie _frisch_2211.py: sonst nichts Bestehendes ändern; zweiter Lauf ändert nichts).
 
 Alle Lösungen und alle Fehlbild-Antworten werden hier aus dem Rechenausdruck `c` berechnet (Ganzzahlen, exakt); nichts ist von Hand eingetragen.
 Der Modul rechnet beim Import nach (assert) und bricht bei jedem Widerspruch ab.
@@ -82,9 +84,9 @@ def auf(l, t, p, s, y, text, w, **x):
     return a
 
 
-def zahl(l, t, p, s, text, c, w, h=None, g=None):
+def zahl(l, t, p, s, text, c, w, h=None, g=None, einheit=None):
     wert = ev(c)
-    return auf(l, t, p, s, 'zahl', text, w, o={'wert': wert}, c=c, **({'h': h} if h else {}), **({'g': g} if g else {}))
+    return auf(l, t, p, s, 'zahl', text, w, o={'wert': wert, **({'einheit': einheit} if einheit else {})}, c=c, **({'h': h} if h else {}), **({'g': g} if g else {}))
 
 
 def wahl(l, t, p, s, text, optionen, richtig, w, h=None, g=None, pruefung=None):
@@ -115,7 +117,7 @@ def betraege(a, b):
 
 
 # ---------------------------------------------------------------- Aufgaben: Etappe subtrahieren
-ALLE = []   # alle 19 Aufgaben (Daten für Plan und Fehlbilder)
+ALLE = []   # alle 17 Aufgaben (Daten für Plan und Fehlbilder)
 FEHLBILD = {}    # Frage-Text -> Liste Fehlbilder
 
 
@@ -148,13 +150,11 @@ def neu(a, fbs):
 
 
 S = 'subtrahieren'
-# -- Test (2): negativer Start und positiver Start
+# -- Ersatz-Testaufgabe (genau eine): negativer Start UND negativer Subtrahend, Ergebnis mit Vorzeichenwechsel
 neu(zahl(S, S, 'test', 2, 'Berechne (−15) − (−23).', '(-15) - (-23)',
          'Gegenzahl addieren: (−15) − (−23) = (−15) + 23. Verschiedene Vorzeichen: Beträge subtrahieren, 23 − 15 = 8. Der größere Betrag (23) ist positiv, also 8.'),
-    [FB(-38, '-15-23', 'nicht_gedreht', umschreiben(-15, 23)), FB(38, '15+23', 'betraege_addiert', betraege(-15, 23))])
-neu(zahl(S, S, 'test', 2, 'Berechne 38 − (−17).', '38 - (-17)',
-         'Gegenzahl addieren: 38 − (−17) = 38 + 17. Gleiche Vorzeichen: Beträge addieren, 38 + 17 = 55.'),
-    [FB(21, '38-17', 'nicht_gedreht', umschreiben(38, 17)), FB(-21, '17-38', 'vertauscht', 'Kann es sein, dass du die kleinere von der größeren Zahl abgezogen hast? Es wird die −17 von der 38 abgezogen, nicht umgekehrt.')])
+    [FB(-38, '-15-23', 'nicht_gedreht', umschreiben(-15, 23)), FB(38, '15+23', 'betraege_addiert', betraege(-15, 23)),
+     FB(-8, '-(23-15)', 'vorzeichen_falsch', 'Prüfe das Vorzeichen des Ergebnisses: Der größere Betrag 23 gehört zur positiven Zahl +23, nicht zu −15.')])
 
 # -- Übungen Stufe 1
 neu(zahl(S, S, 'uebung', 1, 'Berechne (−9) − (−14).', '(-9) - (-14)',
@@ -174,7 +174,7 @@ neu(wahl(S, S, 'uebung', 1, 'Welche Rechnung hat dasselbe Ergebnis wie (−25) �
 # -- Übungen Stufe 2
 neu(zahl(S, S, 'uebung', 2, 'Auf einem Konto stehen −40 €. Die Bank nimmt eine Abbuchung von 25 € zurück. Wie viel Euro zeigt das Konto danach?', '(-40) - (-25)',
          'Die Abbuchung ist −25 €. Sie wird zurückgenommen, also abgezogen: (−40) − (−25) = (−40) + 25 = −15.',
-         h='Eine Abbuchung ist eine negative Zahl. Zurücknehmen heißt: diese Zahl abziehen.', g='einkleidung'),
+         h='Eine Abbuchung ist eine negative Zahl. Zurücknehmen heißt: diese Zahl abziehen.', g='einkleidung', einheit='€'),
     [FB(-65, '-40-25', 'nicht_gedreht', 'Kann es sein, dass du noch einmal 25 € abgezogen hast? Die Abbuchung wird zurückgenommen, das Konto wird besser, nicht schlechter.'),
      FB(65, '40+25', 'betraege_addiert', 'Prüfe das Vorzeichen: Das Konto steht im Minus und bleibt es, denn die Rückbuchung von 25 € gleicht nicht die ganzen 40 € aus.'),
      FB(15, '40-25', 'minus_vergessen', 'Kann es sein, dass du das Minus des Ergebnisses vergessen hast? Es fehlen weiterhin Euro auf dem Konto.')])
@@ -212,15 +212,6 @@ neu(wahl(S, S, 'uebung', 3, 'Jemand rechnet −(6 − 15) − (−4) = 9 − 4 =
 # ---------------------------------------------------------------- Aufgaben: Etappe umkehraufgabe
 U = 'umkehraufgabe'
 G = 'gleichungen'
-_opt = ['erstes −, zweites +', 'erstes +, zweites +', 'erstes −, zweites −', 'erstes +, zweites −']
-neu(wahl(U, G, 'test', 2, 'In der Rechnung fehlen zwei Vorzeichen: (? 13) − (−26) = ? 13. Welche Vorzeichen gehören an die Stellen?', _opt, 0,
-         'Probe: (−13) − (−26) = (−13) + 26 = 13. Mit +13 am Anfang käme 13 + 26 = 39 heraus, das ist weder 13 noch −13.',
-         pruefung=[('-13 - (-26)', '13'), ('13 - (-26)', '13'), ('-13 - (-26)', '-13'), ('13 - (-26)', '-13')]),
-    [FB(index=1, c='13-(-26)', fehlfall='vorzeichen_verloren', beschreibung='Prüfe die Rechnung links: Mit +13 am Anfang kommt 13 − (−26) = 13 + 26 heraus. Passt das Ergebnis?'),
-     FB(index=2, c='-13-(-26)', fehlfall='falsch_umgekehrt', beschreibung='Prüfe das Ergebnis rechts: Rechne die linke Seite aus. Kommt −13 oder 13 heraus?'),
-     FB(index=3, c='13-(-26)', fehlfall='vorzeichen_verloren', beschreibung='Prüfe die linke Seite: Mit +13 am Anfang wird 13 + 26 gerechnet. Das kann weder 13 noch −13 sein.')])
-# Die 3 Fehlbilder des Tests müssen unterschiedliche Optionen betreffen (Index 1, 2, 3); Rechnungen siehe pruefung oben.
-
 neu(zahl(U, G, 'uebung', 1, 'Löse die Gleichung x − (−9) = 4. Wie groß ist x?', '4 - 9',
          'Aus − (−9) wird + 9, also x + 9 = 4. Umkehraufgabe von plus 9 ist minus 9: x = 4 − 9 = −5. Probe: (−5) − (−9) = 4 ✓',
          h='Schreibe zuerst um: Aus − (−9) wird + 9. Dann kehrst du plus mit minus um.', g='direkt'),
@@ -237,7 +228,7 @@ neu(wahl(U, G, 'uebung', 1, 'Welche Rechnung löst die Gleichung x − (−12) =
 neu(zahl(U, G, 'uebung', 2, 'Auf einem Konto steht nach einer Rückbuchung von 18 € der Kontostand 7 €. Die Bank hat eine Abbuchung von 18 € zurückgenommen. Wie viel Euro standen vorher auf dem Konto?',
          '7 - 18',
          'Zurückgenommen heißt: − (−18) wurde gerechnet. Also x − (−18) = 7, das ist x + 18 = 7. Umkehraufgabe: x = 7 − 18 = −11. Probe: (−11) + 18 = 7 ✓',
-         h='Die zurückgenommene Abbuchung ist −18. Aufgabe: x − (−18) = 7.', g='einkleidung'),
+         h='Die zurückgenommene Abbuchung ist −18. Aufgabe: x − (−18) = 7.', g='einkleidung', einheit='€'),
     [FB(25, '7+18', 'nicht_umgekehrt', 'Kann es sein, dass du 7 + 18 gerechnet hast? Vorher war weniger auf dem Konto, nicht mehr.'),
      FB(11, '18-7', 'vertauscht', 'Prüfe die Probe: Mit 11 € vorher hätte die Rückbuchung von 18 € das Konto nicht auf 7 € gebracht.')])
 neu(zahl(U, G, 'uebung', 2, 'Löse die Gleichung x − (−16) = −7 − 12. Wie groß ist x?', '(-7 - 12) - 16',
@@ -256,30 +247,28 @@ neu(zahl(U, G, 'uebung', 3, 'Von einer Zahl wird −9 abgezogen, danach werden 1
          h='Gehe die Schritte rückwärts. Die Umkehrung von „− (−9)“ ist „− 9“.', g='rueckwaerts'),
     [FB(-25, '-20-14+9', 'falsch_umgekehrt', 'Kann es sein, dass du bei „− (−9)“ plus 9 zurückgerechnet hast? Aus x + 9 wird beim Rückwärtsrechnen − 9.'),
      FB(3, '-20+14+9', 'nicht_umgekehrt', 'Prüfe die Richtung: Rückwärts wird aus plus 14 ein minus 14.')])
-_opt = ['Nichts, x = 5 stimmt.', 'Rückwärts wird aus + 8 ein − 8: x = −3 − 8 = −11.', 'Es muss x = 3 − 8 = −5 heißen.']
-neu(wahl(U, G, 'uebung', 3, 'Jemand löst x − (−8) = −3 so: x = −3 + 8 = 5. Was ist falsch?', _opt, 1,
-         'Aus − (−8) wird + 8, also x + 8 = −3. Die Umkehraufgabe von plus 8 ist minus 8: x = −3 − 8 = −11. Probe: (−11) − (−8) = −3 ✓. Mit x = 5 käme 5 + 8 = 13 heraus.',
-         h='Mach die Probe: Setze x = 5 in die Gleichung ein.', g='fehler',
-         pruefung=[None, ('(-3 - 8) - (-8)', '-3'), None]),
-    [FB(index=0, c='5-(-8)', fehlfall='rechnung_stimmt', beschreibung='Prüfe mit der Probe: Setze x = 5 ein und rechne 5 − (−8) aus. Kommt −3 heraus?'),
-     FB(index=2, c='3-8', fehlfall='vorzeichen_falsch', beschreibung='Prüfe das Vorzeichen der 3: Rechts vom Gleichheitszeichen steht −3.')])
+_opt = ['Nichts, x = 4 stimmt.', 'Rückwärts wird aus + 6 ein − 6: x = −2 − 6 = −8.', 'Es muss x = 2 − 6 = −4 heißen.']
+neu(wahl(U, G, 'uebung', 3, 'Jemand löst x − (−6) = −2 so: x = −2 + 6 = 4. Was ist falsch?', _opt, 1,
+         'Aus − (−6) wird + 6, also x + 6 = −2. Die Umkehraufgabe von plus 6 ist minus 6: x = −2 − 6 = −8. Probe: (−8) − (−6) = −2 ✓. Mit x = 4 käme 4 + 6 = 10 heraus.',
+         h='Mach die Probe: Setze x = 4 in die Gleichung ein.', g='fehler',
+         pruefung=[None, ('(-2 - 6) - (-6)', '-2'), None]),
+    [FB(index=0, c='4-(-6)', fehlfall='rechnung_stimmt', beschreibung='Prüfe mit der Probe: Setze x = 4 ein und rechne 4 − (−6) aus. Kommt −2 heraus?'),
+     FB(index=2, c='2-6', fehlfall='vorzeichen_falsch', beschreibung='Prüfe das Vorzeichen der 2: Rechts vom Gleichheitszeichen steht −2.')])
 neu(zahl(U, G, 'uebung', 3, 'Für welche Zahl a hat die Gleichung x − (−a) = 10 die Lösung x = 3?', '10 - 3',
          'Mit x = 3 gilt 3 − (−a) = 10, also 3 + a = 10. Umkehraufgabe: a = 10 − 3 = 7. Probe: 3 − (−7) = 10 ✓',
          h='Setze x = 3 ein und schreibe um: Aus − (−a) wird + a.', g='parameter'),
     [FB(13, '10+3', 'nicht_umgekehrt', 'Kann es sein, dass du 10 + 3 gerechnet hast? Aus 3 + a = 10 wird a = 10 − 3.'),
      FB(-7, '3-10', 'vertauscht', 'Kann es sein, dass du 3 − 10 gerechnet hast? Gesucht ist die Zahl, die zu 3 addiert 10 ergibt. Probe: Setze a ein.')])
 
-assert len(ALLE) == 19 and len(FEHLBILD) == 19
-assert [a['p'] for a in ALLE].count('test') == 3
-assert sum(1 for a in ALLE if a['l'] == 'subtrahieren') == 10 and sum(1 for a in ALLE if a['l'] == 'umkehraufgabe') == 9
+assert len(ALLE) == 17 and len(FEHLBILD) == 17
+assert [a['p'] for a in ALLE].count('test') == 1 and [a['p'] for a in ALLE].count('uebung') == 16
+assert sum(1 for a in ALLE if a['l'] == 'subtrahieren') == 9 and sum(1 for a in ALLE if a['l'] == 'umkehraufgabe') == 8
 
-# Die 3 Test-Aufgaben stehen vorerst NICHT in Themen-Datei und Generator: Mit mehr als einer Test-Aufgabe je Etappe bricht tools/vtest_pruefen.py (Verstehens-Test, Runde 3,
-# zahlen.ganz/subtrahieren und /umkehraufgabe) mit „mehrere Test-Aufgaben im Bestand“ ab (tools/tests/vtest6_test.py wird rot). Entscheidung des Projektleiters, siehe Plan.
-# Auf True stellen, wenn die Entscheidung gefallen ist; dann erzeugt der Generator alle 19.
-TEST_IN_THEMENDATEI = False
-NEU = [a for a in ALLE if TEST_IN_THEMENDATEI or a['p'] != 'test']   # 16 Übungen
-# Probe der Fehlbilder des Tests (auswahl): die Rechnung c ergibt für Option 2 und 3 den im Text behaupteten Wert
-assert ev('13-(-26)') == 39 and ev('-13-(-26)') == 13
+# Genau EINE Test-Aufgabe: sie ersetzt die bisherige Test-Aufgabe der Etappe subtrahieren (Auflage des Prüfers). Die Zahl der Test-Aufgaben je Etappe bleibt 1,
+# darum läuft tools/vtest_pruefen.py (bricht bei mehreren Test-Aufgaben je Etappe ab) und der Blocktest behält gleich viele Fragen.
+ERSATZ_TEST = [a for a in ALLE if a['p'] == 'test'][0]
+NEU = [a for a in ALLE if a['p'] != 'test']   # 16 Übungen
+ALT_TEST_TEXT = 'Wie groß ist der Abstand zwischen −7 und 25 auf der Zahlengeraden?'   # bisherige Test-Aufgabe der Etappe subtrahieren (Datenbank-Aufgabe 11408)
 
 
 # ---------------------------------------------------------------- Anhängen an die Themen-Datei
@@ -287,20 +276,37 @@ def _schluessel(a):
     return (a['f']['text'], json.dumps(a.get('a'), ensure_ascii=False))
 
 
+ENTWURF_ENTFERNT = 'Jemand löst x − (−8) = −3 so: x = −3 + 8 = 5. Was ist falsch?'   # früherer Entwurf (zu nah an einer bestehenden Aufgabe), nie eingespielt
+
+
+def anhaengen_dict(d):
+    """Auf dem geladenen Themen-Dict: tauscht die bisherige Test-Aufgabe der Etappe subtrahieren (ALT_TEST_TEXT) an ihrem Platz gegen ERSATZ_TEST und hängt NEU an.
+    Alle anderen Aufgaben bleiben unverändert; gibt (angehängt, getauscht) zurück, zweiter Lauf (0, 0)."""
+    d['aufgaben'] = [a for a in d['aufgaben'] if a['f']['text'] != ENTWURF_ENTFERNT]
+    tests = [i for i, a in enumerate(d['aufgaben']) if a['l'] == LERNZIEL and a['p'] == 'test']
+    assert len(tests) == 1, f'{len(tests)} Test-Aufgaben der Etappe {LERNZIEL}, erwartet 1'
+    t = d['aufgaben'][tests[0]]
+    tausch = 0
+    if t['f']['text'] == ALT_TEST_TEXT:
+        d['aufgaben'][tests[0]] = json.loads(json.dumps(ERSATZ_TEST))
+        tausch = 1
+    else:
+        assert _schluessel(t) == _schluessel(ERSATZ_TEST), 'Test-Aufgabe weder die alte noch die Ersatz-Aufgabe'
+    schl = {_schluessel(a) for a in NEU}
+    rest = [a for a in d['aufgaben'] if _schluessel(a) not in schl]
+    neu = json.loads(json.dumps(NEU))
+    n = 0 if d['aufgaben'] == rest + neu else len(neu)
+    d['aufgaben'] = rest + neu       # NEU steht immer geschlossen am Ende (Entwürfe aus früheren Ständen werden ersetzt)
+    return n, tausch
+
+
 def anhaengen(thema=THEMA, pfad=None):
-    """Hängt NEU an die Themen-Datei an. Vorhandene Aufgaben bleiben unverändert (Platz und Reihenfolge); zweiter Lauf hängt nichts doppelt an."""
+    """Themen-Datei: siehe anhaengen_dict. Zweiter Lauf ändert nichts."""
     assert thema == THEMA
     pfad = pfad or THEMEN / f'{thema}.json'
     roh = pfad.read_text(encoding='utf-8')
     d = json.loads(roh)
-    da = {_schluessel(a) for a in d['aufgaben']}
-    n = 0
-    for a in NEU:
-        if _schluessel(a) in da:
-            continue
-        d['aufgaben'].append(json.loads(json.dumps(a)))
-        da.add(_schluessel(a))
-        n += 1
+    n, tausch = anhaengen_dict(d)
     pfad.write_text(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if roh.endswith('\n') else ''), encoding='utf-8')
-    print(f'  GANZ-SUBTRAHIEREN {thema}: {n} neue Aufgaben angehängt')
+    print(f'  GANZ-SUBTRAHIEREN {thema}: {n} neue Aufgaben angehängt, {tausch} Test-Aufgabe getauscht')
     return n

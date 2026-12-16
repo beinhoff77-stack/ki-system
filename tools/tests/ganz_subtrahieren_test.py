@@ -1,4 +1,4 @@
-"""Test für tools/ganz_subtrahieren.py (Karte Etappe subtrahieren, 19 neue Aufgaben, davon 16 in der Themen-Datei). Aufruf: python3 -I tools/tests/ganz_subtrahieren_test.py (endet mit OK)
+"""Test für tools/ganz_subtrahieren.py (Karte Etappe subtrahieren, 16 Übungen und den Test-Tausch, davon 16 in der Themen-Datei). Aufruf: python3 -I tools/tests/ganz_subtrahieren_test.py (endet mit OK)
 
 Teil 1: Wortlaute (Längenregeln der Erklärkarten aus inhalte/README.md), Themen-Datei (5 Felder + 19 Aufgaben; die bisherigen 465 Aufgaben unverändert), unabhängiges Nachrechnen
   aller neuen Aufgaben und Fehlbilder, Generator erzeugt dieselbe Datei (vorher/nachher-Vergleich), Bindungs-Abfrage nur lesend, Abbruch ohne Bindung, Paketgrößen < 19000 Bytes,
@@ -24,7 +24,8 @@ import erklaerung_sql as E  # noqa: E402
 import regelbezug_sql_test as T  # noqa: E402
 
 IDS = {'zahlen.ganz': 39}
-ALT_AUFGABEN_MD5 = 'b150f58fa870ee7955e2260904397814'
+ALT_AUFGABEN_MD5 = 'cc3a76b8ff0e700b62fac1589be7e4fa'   # die 464 bisherigen Aufgaben ohne die (getauschte) Test-Aufgabe der Etappe subtrahieren (Stand 8988e519; mit ihr: b150f58f…)
+TEST_PLATZ = 242
 
 
 def py(*a):
@@ -55,7 +56,7 @@ def nachrechnen():
         raise ValueError(ast.dump(n))
     ev = lambda c: auswerten(ast.parse(c, mode='eval'))
     d = E.lesen(E.datei('zahlen.ganz'))
-    assert d['aufgaben'][465:] == G.NEU and len(G.NEU) == 16 and not G.TEST_IN_THEMENDATEI
+    assert d['aufgaben'][465:] == G.NEU and len(G.NEU) == 16 and d['aufgaben'][242] == G.ERSATZ_TEST and len(G.ALLE) == 17
     neu = G.ALLE
     n_fb = 0
     for a in neu:
@@ -82,9 +83,6 @@ def nachrechnen():
     f2 = 'Welche Rechnung löst die Gleichung x − (−12) = 5?'
     lös = [5 + 12, 5 - 12, 12 - 5, -5 - 12]
     assert [x for x in lös if x - (-12) == 5] == [-7] and lös.index(-7) == [a for a in neu if a['f']['text'] == f2][0]['o']['index']
-    f3 = 'In der Rechnung fehlen zwei Vorzeichen: (? 13) − (−26) = ? 13. Welche Vorzeichen gehören an die Stellen?'
-    paare = [(-13, 13), (13, 13), (-13, -13), (13, -13)]   # Reihenfolge der Optionen
-    assert [p for p in paare if p[0] + 26 == p[1]] == [(-13, 13)] and [a for a in neu if a['f']['text'] == f3][0]['o']['index'] == 0
     # Gleichungen: eindeutig lösbar (lineare Gleichung x + b = c hat genau eine Lösung); Probe der Lösung
     assert -5 + 9 == 4 and -11 + 18 == 7 and -35 + 16 == -7 - 12 and -29 + 21 == -8 and -43 + 9 + 14 == -20 and 3 + 7 == 10 and -11 + 8 == -3
     assert (-32) + 19 == -13 and 5 - 12 == -7 and -3 + 8 == 5
@@ -119,7 +117,7 @@ def teil1(tmp):
     assert rc == 0, out
     # Themen-Datei: übrige Karten und die bisherigen 465 Aufgaben unverändert (Fingerabdruck vom Stand vor dieser Arbeit)
     d = E.lesen(E.datei('zahlen.ganz'))
-    assert hashlib.md5(json.dumps(d['aufgaben'][:465], ensure_ascii=False, sort_keys=True).encode()).hexdigest() == ALT_AUFGABEN_MD5
+    assert hashlib.md5(json.dumps([x for i, x in enumerate(d['aufgaben'][:465]) if i != TEST_PLATZ], ensure_ascii=False, sort_keys=True).encode()).hexdigest() == ALT_AUFGABEN_MD5
     e = E.etappe(d, 'subtrahieren')
     assert e['woerter'] == [['subtrahieren', 'minus rechnen, abziehen'], ['5 − (−3)', 'gelesen „fünf minus minus drei“: Die −3 wird abgezogen'],
                             ['erlassen', 'Du musst einen Betrag nicht mehr bezahlen.']] and e['woerter'] == k['woerter'] and e['titel'] == 'Ganze Zahlen subtrahieren'
@@ -132,7 +130,7 @@ def teil1(tmp):
     assert E.etappe(d, 'ketten')['woerter'] == [['Rechenkette', 'mehrere Plus- und Minusrechnungen hintereinander'], ['Klammer auflösen', '„+ (−9)“ als „− 9“ schreiben und „− (−5)“ als „+ 5“']]
     assert e['fehler_bild']['boegen'][0]['bis'] == 2 and e['bild']['abschnitte'] == 20
     assert 'Schulden erlassen' in json.dumps(E.etappe(d, 'ketten')['einstieg'], ensure_ascii=False) and 'Schuld' not in json.dumps([e[f] for f in ('einstieg', 'regel', 'schritte', 'fehler')], ensure_ascii=False)   # ketten setzt „erlassen“ voraus: Wort bleibt in woerter (oben geprüft); die Karte selbst nutzt kein Schulden-Bild mehr (Nutzerentscheidung 15.12.: Zahlenreihe + Abo)
-    # Generator: vorher/nachher in einer Kopie (bestehende Aufgaben unverändert, nur Karte und 19 neue Aufgaben, Rest der Datei gleich)
+    # Generator: vorher/nachher in einer Kopie (bestehende Aufgaben unverändert, nur Karte und 16 Übungen und den Test-Tausch, Rest der Datei gleich)
     kopie = tmp / 'gen'
     shutil.copytree(WURZEL / 'inhalte/generatoren', kopie / 'inhalte/generatoren', ignore=shutil.ignore_patterns('__pycache__'))
     shutil.copytree(WURZEL / 'inhalte/themen', kopie / 'inhalte/themen')
@@ -147,7 +145,7 @@ def teil1(tmp):
         assert p.returncode == 0, p.stderr[-1500:]
         neu_gen[nm] = json.loads(ziel.read_text(encoding='utf-8'))
     v, n = neu_gen['vorher'], neu_gen['nachher']
-    assert len(v['aufgaben']) == 465 and n['aufgaben'][:465] == v['aufgaben'] and n['aufgaben'][465:] == G.NEU, 'Generator: bestehende Aufgaben verändert oder neue abweichend'
+    assert len(v['aufgaben']) == 465 and [x for i, x in enumerate(n['aufgaben'][:465]) if i != TEST_PLATZ] == [x for i, x in enumerate(v['aufgaben']) if i != TEST_PLATZ] and v['aufgaben'][TEST_PLATZ]['f']['text'] == G.ALT_TEST_TEXT and n['aufgaben'][TEST_PLATZ] == G.ERSATZ_TEST and n['aufgaben'][465:] == G.NEU, 'Generator: bestehende Aufgaben verändert oder neue abweichend'
     for x, y in zip(v['inhalt']['etappen'], n['inhalt']['etappen']):
         assert (x == y) == (x['lernziel'] != 'subtrahieren'), x['lernziel']
     assert {kk for kk in E.etappe(n, 'subtrahieren') if E.etappe(n, 'subtrahieren')[kk] != E.etappe(v, 'subtrahieren')[kk]} == set(G.KARTE_FELDER)
@@ -163,7 +161,7 @@ def teil1(tmp):
     # ohne Bindung: Abbruch mit Meldung
     rc, out = py('tools/ganz_subtrahieren.py', '--pakete', '--bindung', str(tmp / 'gibtsnicht.json'))
     assert rc != 0 and 'ABBRUCH' in out and 'ganz_subtrahieren_bindung_abfragen.sql' in out, out
-    print(f'Teil 1: Karte (Längenregeln, Rechnungen, Bilder), 19 Aufgaben (16 in der Themen-Datei) und {n_fb} Fehlbilder unabhängig nachgerechnet, 465 bisherige Aufgaben unverändert, Generator vorher/nachher, Abfrage nur lesend, Abbruch ohne Bindung')
+    print(f'Teil 1: Karte (Längenregeln, Rechnungen, Bilder), 17 Aufgaben (16 Übungen + 1 Ersatz-Test, alle in der Themen-Datei) und {n_fb} Fehlbilder unabhängig nachgerechnet, 465 bisherige Aufgaben unverändert, Generator vorher/nachher, Abfrage nur lesend, Abbruch ohne Bindung')
 
 
 def pakete_bauen(tmp):

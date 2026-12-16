@@ -1,0 +1,146 @@
+{
+  "stand": "2026-12-16",
+  "status": "Pilotplanung, nicht in Prüffassung 1948 eingebunden",
+  "gruppen": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "maxAufstiegeJeWortUndTag": 1,
+  "plusNachDiamant": 0,
+  "stufen": [
+    {
+      "ziel": "Entdeckung",
+      "lernzielABCD": [
+        4,
+        4,
+        3,
+        2
+      ],
+      "faktorBisZiel": 1,
+      "maxNettoProTagBisZielABCD": [
+        4,
+        4,
+        3,
+        2
+      ],
+      "tageBisNaechsteAbfrageNachErreichen": 1,
+      "mindestquote": {
+        "aktiv": false,
+        "prozent": null,
+        "zaehlfenster": null,
+        "zaehlweise": null
+      }
+    },
+    {
+      "ziel": "Bronze",
+      "lernzielABCD": [
+        7,
+        6,
+        5,
+        4
+      ],
+      "faktorBisZiel": 1,
+      "maxNettoProTagBisZielABCD": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "tageBisNaechsteAbfrageNachErreichen": 3,
+      "mindestquote": {
+        "aktiv": false,
+        "prozent": null,
+        "zaehlfenster": null,
+        "zaehlweise": null
+      }
+    },
+    {
+      "ziel": "Silber",
+      "lernzielABCD": [
+        14,
+        12,
+        10,
+        8
+      ],
+      "faktorBisZiel": 2,
+      "maxNettoProTagBisZielABCD": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "tageBisNaechsteAbfrageNachErreichen": 5,
+      "mindestquote": {
+        "aktiv": false,
+        "prozent": null,
+        "zaehlfenster": null,
+        "zaehlweise": null
+      }
+    },
+    {
+      "ziel": "Gold",
+      "lernzielABCD": [
+        19,
+        16,
+        14,
+        11
+      ],
+      "faktorBisZiel": 3,
+      "maxNettoProTagBisZielABCD": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "tageBisNaechsteAbfrageNachErreichen": 14,
+      "mindestquote": {
+        "aktiv": false,
+        "prozent": null,
+        "zaehlfenster": null,
+        "zaehlweise": null
+      }
+    },
+    {
+      "ziel": "Diamant",
+      "lernzielABCD": [
+        23,
+        19,
+        17,
+        14
+      ],
+      "faktorBisZiel": 4,
+      "maxNettoProTagBisZielABCD": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "tageBisNaechsteAbfrageNachErreichen": 30,
+      "mindestquote": {
+        "aktiv": false,
+        "prozent": null,
+        "zaehlfenster": null,
+        "zaehlweise": null
+      }
+    }
+  ],
+  "lernwerte": {
+    "richtig": 1,
+    "falsch": -1
+  },
+  "stoppBeiAufstieg": true,
+  "stoppBeiTagesmaximum": true,
+  "abstandOhneAufstiegTage": 1,
+  "offeneEinstellungen": {
+    "versuchslimitProWort": null,
+    "untergrenze": null,
+    "fehlerBeiEntdeckung": null,
+    "hilfen": null,
+    "rueckstufung": null,
+    "wiederaufstieg": null,
+    "diamantFehler": null,
+    "weitereDiamantKontrollenTage": null
+  }
+}

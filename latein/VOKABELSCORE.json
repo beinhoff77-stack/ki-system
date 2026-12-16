@@ -142,5 +142,13 @@
     "wiederaufstieg": null,
     "diamantFehler": null,
     "weitereDiamantKontrollenTage": null
+  },
+  "zeitbasis": {
+    "einheit": "Latein-Lerntag",
+    "zaehlung": "jeLernendemEinmalProDatumMitLateinlernen",
+    "wortabfrageErforderlich": false,
+    "lernfreieTageZaehlen": false,
+    "bezugNachAufstieg": "tatsaechlicherAufstiegslerntag",
+    "diamantAbstandGiltFuer": "ersteErhaltungskontrolle"
   }
 }

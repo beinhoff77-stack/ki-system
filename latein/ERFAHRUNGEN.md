@@ -91,3 +91,10 @@ Helferangaben aus Logiktests im Speicher, keine Browserprüfung oder Änderung d
 - Eine plausible andere Vokabel wie ancilla ist keine verlässliche Fehlantwort auf eine Frage nach „Sklavin“. Bei der gezielten Abfrage einer Karte ausdrücklich das gelernte Wort verlangen. Eine nicht erkannte Eingabe bleibt ungeklärt.
 - Die Abstände im Unterricht bleiben beim Filtern auf offene Aufgaben nicht erhalten. Die Lösung einer Wortgruppe kann die nächste Antwort bereits enthalten. Unpassende Wortfragen für später behalten, ohne Auffüllen. Die Prüfung gilt innerhalb der jeweiligen Runde.
 - Eine Aufgabe mit zwei Lücken hinter Nunc prüft nur die Verbformen. In der überarbeiteten Übung schreiben die Lernenden das Zeitadverb selbst. Der erste freie Abruf der Bedeutung bleibt getrennt.
+
+## 16.12.2026 · E1–3 · Fällige Wiederholungen im Unterricht
+
+- Eine freiwillig wiederholte Etappe konnte selbst beim Überspringen zehn fällige Ziele verschwinden lassen. Beide manuellen Übungswege jetzt von der Anrechnung im Unterricht ausschließen. Das erste Ergebnis bleibt unverändert.
+- Nach dem Wechsel von 35 auf 50 Sekunden passte die neue Variante nicht mehr in 40 Sekunden Restzeit. Die schon begonnene Kurzfrage bleibt erhalten. Ein Platz im neu berechneten Plan ist kein zuverlässiger Test dafür, ob eine Aufgabe bereits gelöst wurde.
+- Reguläre Eingaben nach Mitternacht am Abgabetag berücksichtigen. Sonst kann die gerade aufgelöste Antwort sofort als neuer Tageserfolg zählen. Eine Vergleichsaufgabe und schon gezeigtes Feedback gehören zum vorigen Versuch.
+- Bei passender Fälligkeit lieferte die freie E3 neun unterschiedliche Wortbedeutungen. Bei „Wer sitzt?“ ist nur die Person selbst zu übersetzen. Die Zahl neun ist keine Vorgabe. Der Nachweis steht in unterricht/klasse6/Transfer123.md.

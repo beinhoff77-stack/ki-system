@@ -324,10 +324,10 @@
    {
     "lernziel": "produkt",
     "titel": "Schranken bei Produkten und Quotienten",
-    "regel": "Größtes Produkt: ⟦obere · obere⟧. Größter Quotient: obere : untere.",
+    "regel": "Bei positiven Größen gilt: Obere Schranke für das Produkt = ⟦obere · obere⟧. Für den Quotienten Länge : Breite teilst du für die untere Schranke die kleinste mögliche Länge durch die obere Schranke der Breite. Für die obere Schranke rechnest du umgekehrt mit der oberen Schranke der Länge und der unteren der Breite.",
     "schritte": [
      {
-      "text": "Größte Fläche: obere mal obere, 8,5 cm · 5,5 cm.",
+      "text": "Die Fläche ist mindestens 33,75 cm² (wird erreicht) und kleiner als ⟦46,75 cm²⟧ (wird nicht erreicht); das Rechteck im Bild, 8,5 cm · 5,5 cm, zeigt diese Grenze. Länge : Breite ist größer als 7,5 : 5,5 = 15/11 und kleiner als 8,5 : 4,5 = 17/9. Beide Grenzen des Quotienten sind ausgeschlossen.",
       "bild": {
        "typ": "figur",
        "punkte": {
@@ -375,9 +375,6 @@
         ]
        ]
       }
-     },
-     {
-      "text": "Das sind ⟦46,75 cm²⟧."
      },
      {
       "text": "Kleinste Fläche: 7,5 cm · 4,5 cm = 33,75 cm².",
@@ -430,11 +427,11 @@
       }
      },
      {
-      "text": "Beim Quotienten a : b ist der größte Wert obere(a) : untere(b)."
+      "text": "Bei positiven Größen ist die obere Schranke für a : b die obere Schranke von a geteilt durch die untere Schranke von b, sofern diese positiv ist."
      }
     ],
-    "fehler": "Größte Geschwindigkeit als obere Strecke : obere Zeit ist falsch. Durch ⟦weniger⟧ teilen ergibt mehr: obere Strecke : untere Zeit.",
-    "einstieg": "Eine Fliese ist 8 cm lang und 5 cm breit, beides auf ganze cm gerundet. Wie groß ist sie höchstens? Man rechnet mit den ⟦Schranken⟧.",
+    "fehler": "Obere Schranke für die Geschwindigkeit = obere Wegschranke geteilt durch die positive untere Zeitschranke. Obere Strecke : obere Zeit ist falsch, denn durch ⟦weniger⟧ teilen ergibt mehr.",
+    "einstieg": "Eine Fliese ist 8 cm lang und 5 cm breit, beides auf ganze cm gerundet. Wie klein kann die Fläche sein und unter welcher Grenze bleibt sie? Man rechnet mit den ⟦Schranken⟧.",
     "woerter": [
      [
       "Quotient",

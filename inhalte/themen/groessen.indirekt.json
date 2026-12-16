@@ -621,6 +621,10 @@
      [
       "weder noch",
       "weder direkt noch indirekt proportional"
+     ],
+     [
+      "=A2*B2",
+      "Schreibe in C2 die Formel =A2*B2. Sie multipliziert die Zahlen in A2 und B2. A2 bedeutet Spalte A, Zeile 2. Kopierst du die Formel eine Zeile nach unten, steht in C3 automatisch =A3*B3."
      ]
     ]
    },

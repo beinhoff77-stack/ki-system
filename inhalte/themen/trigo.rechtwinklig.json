@@ -330,6 +330,9 @@
         ]
        ]
       }
+     },
+     {
+      "text": "Neue Aufgabe: Die Gegenkathete ist genau 5,7 m lang, der Winkel α beträgt 35°. Wie lang ist die Hypotenuse c? Aus sin 35° = 5,7 m : c folgt c = 5,7 m : sin 35° ≈ 9,9 m. Das ist länger als die Gegenkathete."
      }
     ],
     "fehler": "a = 10 : sin 35° ≈ 17,4 m ist falsch. Die Höhe wäre länger als die ganze Rampe.",

@@ -105,3 +105,10 @@ Helferangaben aus Logiktests im Speicher, keine Browserprüfung oder Änderung d
 - Die Vorlage am Rundenbeginn genügt nicht. Während des Übens kann eine Hilfswahl eine weitere Antwort verraten. Auch eine nach der Pause erneut angezeigte Lösung muss geschützt bleiben, ohne einen weiteren Versuch zu zählen. Einen weggefallenen Platz im Rest erhalten.
 - Die nächste Runde nur nach der zuletzt gespielten Auswahl zu sortieren kann bei einem Platz zwischen zwei Aufgaben pendeln. Nach Zahl der tatsächlichen Übungsversuche ordnen. Alle 80 Aufgaben kamen im Test auch unter engen Grenzen an die Reihe.
 - Den Abschlussbericht selbst auf Lösungen prüfen. Bei offenen Wortfragen reichen Schritt und Richtung. Nachweise unter skripte/nachweis123/Abstand.test.cjs.
+
+## 16.12.2026 · E1–3 · G4 i und unabhängige Prüfung
+
+- Eine Aufgabe „Sedent dominae“ mit übersetztem Satz lässt das Subjekt abschreiben. Für den Schluss vom Verb auf den Numerus jetzt zwei Lücken in wechselnder Reihenfolge und eine deutsche Teilübersetzung. Den deutschen Satzteil in Schritt 43 bestimmen lassen, damit beim Wechsel der Aufgabe kein Lernziel entfällt.
+- Gezeigte Ersatzantworten in beiden Sprachen abgleichen. Der lateinische Wortvergleich allein übersah „arbeiten“ vor der Übersetzung und „die Freundin“ in einer Auswahlhilfe. Die echte Auswahlfunktion auch im Test verwenden.
+- Auch eine Regelkarte kann in einer Pause die Lösung einer Tagesfrage zeigen. Bei familia war trotz einer eingeblendeten Übersetzung ein Aufstieg möglich. Die Regelkarte zählt jetzt als Hinweis. Die richtige Antwort nach der Pause erhöht die Stufe nicht.
+- Das Formenlernen aus einer deutschen Vorgabe und das Zurückbilden aus einem lateinischen Plural getrennt belegen. Beim Gesamtvergleich fiel außerdem ein Fachwort auf, das erst zwei Schritte nach seiner Verwendung in der Rückmeldung erklärt wurde.

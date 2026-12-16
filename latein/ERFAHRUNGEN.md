@@ -85,3 +85,9 @@ Helferangaben aus Logiktests im Speicher, keine Browserprüfung oder Änderung d
 - Übung 8 verlangt, den Unterschied in der Wortzahl zu erklären. Ein richtig ergänzter Lückentext zeigt nur die Fachwörter. Erst schreiben lassen, dann den Vergleich aufklappen. Den eigenen Text nicht als automatisch geprüft ausweisen.
 - Bei gleicher Wortwahl nur die Stellung ändern. Auf die Rollenbestimmung folgt eine Übersetzung mit Verb vor dem Subjekt. Die Nachprobe setzt diesen Wechsel in den anderen Satzteil.
 - In E1 akzeptierte Bedeutungen wie „schuften“ auch in E3 in die passende deutsche Verbform setzen. Korrekte freie Lösungen dürfen nicht unnötig in die Auswahlhilfe führen. Die getesteten Varianten decken nicht alle freien Formulierungen ab.
+
+## 16.12.2026 · Deutsch → Latein · 51003d3
+- Eine Sammelsumme von 16 richtigen Antworten nach einer Nachprobe verdeckte im Test 8 von 8 Bedeutungen und 7 von 8 selbst gebildete Lernwörter im ersten Versuch. Beide Richtungen direkt aus dem ursprünglichen Ergebnis anzeigen.
+- Eine plausible andere Vokabel wie ancilla ist keine verlässliche Fehlantwort auf eine Frage nach „Sklavin“. Bei der gezielten Abfrage einer Karte ausdrücklich das gelernte Wort verlangen. Eine nicht erkannte Eingabe bleibt ungeklärt.
+- Die Abstände im Unterricht bleiben beim Filtern auf offene Aufgaben nicht erhalten. Die Lösung einer Wortgruppe kann die nächste Antwort bereits enthalten. Unpassende Wortfragen für später behalten, ohne Auffüllen. Die Prüfung gilt innerhalb der jeweiligen Runde.
+- Eine Aufgabe mit zwei Lücken hinter Nunc prüft nur die Verbformen. In der überarbeiteten Übung schreiben die Lernenden das Zeitadverb selbst. Der erste freie Abruf der Bedeutung bleibt getrennt.

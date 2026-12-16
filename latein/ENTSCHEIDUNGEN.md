@@ -130,3 +130,7 @@ Aufstieg nur bei erreichter Schwelle und zwei zuletzt richtigen Abfragen desselb
 ### Rechenprobe und offene Empfehlung
 
 Alle 20 Tabellenwerte nachgerechnet. Bei +1/−1 ab null alle 65.536 Folgen von 16 Antworten auf erstes Erreichen von A-Bronze geprüft. 5.034 Folgen erreichten sieben, alle mit mindestens zwei richtigen Antworten am Ende des Aufstiegswegs. Eine falsche vor der letzten richtigen Antwort würde bedeuten, dass die Schwelle zuvor schon erreicht war. Nach einem Rückfall von 7 auf 6 und der Rückkehr auf 7 kann die Zweierregel dagegen greifen. Als nächste Option prüfen, ob die zweite Bestätigung an einem späteren Lerntag ohne Hilfe erfolgen soll. Offen, keine Umsetzung.
+
+## Wiederholungen · Anrechnung am 17.12.2026
+
+Verbindlich entschieden. Löst ein Kind eine fällige Teilkompetenz im Unterricht oder in einem Test selbstständig richtig, ist dieser Abruf für genau dieses Kind und Teilziel erledigt. In der Tagesrunde entfällt die entsprechende Wiederholungsfrage für diesen Abruf. Derselbe Beleg zählt nur einmal. Andere fällige Teilziele bleiben offen. Beispielsweise belegt eine selbstständig gebildete Pluralform allein keine Wortbedeutung. Die nächste reguläre Fälligkeit bleibt bestehen. Die vollständige Umsetzung über alle Testarten ist noch nachzuweisen.

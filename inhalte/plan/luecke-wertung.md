@@ -1,21 +1,22 @@
 # Lücke Wertung: `uebung_pruefen_intern` wertet versteckte Aufgaben und nicht angebotene Expeditionen
 
-Stand 17.12.2026. Befund, Einordnung, Änderung, Risiken: siehe Bericht des Helfers; die Zahlen kommen aus `tools/tests/aus/luecke_wertung_abfragen.sql` (rein lesend).
+Stand 17.12.2026, überarbeitet nach Urteil 1959 (Prüfer: NEIN zur ersten Fassung). Zahlen: `tools/tests/aus/luecke_wertung_abfragen.sql` (rein lesend) und Nacharbeits-Abfragen vom 17.12.2026 (SELECT).
 
 ## Befund in einfachen Worten
 - Einziger Eingang: `api.schule_uebung_pruefen` -> `uebung_pruefen_wd` -> `uebung_pruefen_intern`. Der Einstieg prüft nur die Einheit (geprüft/freigegeben), nicht die einzelne Aufgabe.
-- Pool `uebung`, `bonus`, `expedition` werden angenommen, andere Pools nicht (Zeile 11).
-- Zeilen 21-23: eine versteckte Aufgabe (`freigegeben = false`) wird in geprüften/freigegebenen Einheiten trotzdem gewertet (bewusst seit 18.11.: gesperrt, nachdem das Kind sie geladen hatte). Ein Kind, das die Kennung kennt, kann sie also beantworten und bekommt die Lösung zurück.
-- Expedition: Entwürfe sind für echte Kinder schon abgelehnt (Zeilen 18-20, `expedition_sichtbar`). Nur das Testkonto sieht Entwürfe. Offen war: freigegebene Expedition, Voraussetzung erfüllt, aber ohne Angebotszeile (`expedition_angebot`) -> wurde gewertet.
+- Eine versteckte Aufgabe (`freigegeben = false`) wurde in geprüften/freigegebenen Einheiten trotzdem gewertet (bewusst seit 18.11.: gesperrt, nachdem das Kind sie geladen hatte). Wer die Kennung kennt, konnte sie beantworten und bekam die Lösung zurück.
+- Expedition: Entwürfe sind für echte Kinder schon abgelehnt. Offen war: freigegebene Expedition ohne Angebotszeile (`expedition_angebot`) wurde gewertet; `expedition_zustand` zählt außerdem eine Expedition als „begonnen“, wenn irgendein Versuch da ist – auch einer aus einer Testsitzung.
 
-## Änderung (kleinste sichere)
-1. Expedition (nur echte Kinder): nur wenn `expedition_zustand(Kind, Expedition)` nicht null ist (angeboten, begonnen, geschafft = genau, was `expeditionen_kind` zeigt).
-2. Versteckte Aufgabe (nur echte Kinder): nur noch, wenn die Einheit geprüft/freigegeben ist UND das Kind sie schon einmal beantwortet hat (außerhalb einer Testsitzung) ODER sie als offene Mischkarte / offene Wiederholungs-Runde-Aufgabe bekam.
+## Änderung (Minimalregel nach Urteil 1959)
+1. Versteckte Aufgabe, echte Kinder: **keine neue Buchung, nie** – auch nicht bei früherem Versuch, offener Misch-/Wiederholungs-Ausgabe, fehlender Etappe, zweitem Anlauf. Einzige Ausnahme: exakt derselbe schon gespeicherte Nicht-Test-Versuch (Kind + Aufgabe + gleiche `client_id`); der bestehende Dedupe-Zweig gibt seine gespeicherte Antwort wieder, ohne Schreibvorgang. Die Ausnahmen „offene Mischkarte“ und „offene Wiederholungs-Runde“ sind gestrichen.
+2. Expedition, echte Kinder: nur wenn `expedition_zustand` nicht null ist UND (Angebotszeile ODER ein früherer echter Versuch des Kindes außerhalb einer Testsitzung auf einen Teil dieser Expedition = Bestandsschutz begonnen/geschafft). Eine nur über eine Testsitzung „begonnene“ Expedition zählt nicht. Meldung: „Diese Expedition ist noch nicht freigegeben“ (der Text, den die App schon still behandelt).
 3. Testkonto: unverändert.
-
-Restrisiko (bewusst): Aufgabe geladen, dann gesperrt, noch nie beantwortet, keine Ausgabe-Zeile -> wird abgelehnt (Meldung „Diese Aufgabe ist noch nicht freigegeben“, Seite neu laden). Das ist der Fall von 18.11. ohne Vorgeschichte; er tritt nur auf, wenn eine Einheit eingespielt wird, während ein Kind sie offen hat.
+- Zweiter Anlauf: ein „noch laufender erster Fehlversuch“ ist technisch erkennbar (Zeile mit `wertung_offen`, Anlauf 1, falsch, < 30 min, kein späterer Versuch), wird aber bewusst NICHT als Ausnahme zugelassen: abgelehnt, Seite lädt neu. Der erste Fehlversuch bleibt gebucht und wird nach 30 min bzw. beim nächsten Versuch wie bisher endgültig.
+- Restrisiko (bewusst, Entscheidung des Prüfers): Aufgabe geladen, dann versteckt -> Antwort wird abgelehnt („Diese Aufgabe ist noch nicht freigegeben“), die App lädt still neu und zeigt die nächste reguläre Karte (Nachweis unten). Bereits gebuchter Fortschritt bleibt. Ein gleichzeitig laufender Antwortaufruf, der die Aufgabe vor dem Verstecken noch sichtbar liest, wird regulär gebucht (Momentaufnahme, keine Sperre).
 
 ## Dateien
-- Erzeuger `tools/luecke_wertung.py`; Pakete `tools/tests/aus/luecke_wertung_{probe,einspielen,ruecknahme_probe,ruecknahme}.sql`; Test `tools/tests/luecke_wertung_test.py` (Fixture: `tools/tests/luecke_wertung_echt.sql`, echte Funktionstexte).
-- Bindung: md5 des heutigen Funktionstexts 50cd286313bee9902a2a8437bee97dce, danach 53ac4b6257c3b8181b5fb0f3425c08bc.
+- Erzeuger `tools/luecke_wertung.py`; Pakete `tools/tests/aus/luecke_wertung_{probe,einspielen,ruecknahme_probe,ruecknahme}.sql`; Test `tools/tests/luecke_wertung_test.py`.
+- Fixtures: `luecke_wertung_echt.sql` + `luecke_wertung_echt2.sql` (echte Funktionstexte, md5-geprüft), `luecke_wertung_schema.sql` (Tabellen wie in der Datenbank). Auslöser auf `versuch`, `karte_stand`, `lerntag`, `lernziel_stand`, `sterne` sind echt.
+- Bindung: md5 des heutigen Funktionstexts 50cd286313bee9902a2a8437bee97dce, danach 2ae0d814a2afc3cb700610bc55b11745.
 - Reihenfolge: Probe -> Einspielen (frische Transaktion) -> bei Problemen Rücknahme-Probe -> Rücknahme. Nichts davon wurde ausgeführt.
+- App-Nachweis (Meldung, Neuladen): Skript und Bilder liegen außerhalb des Repos unter /tmp/luecke-nachweis/ (Test-Server-Gerüst aus tests/lernen.test.cjs, App-Stand origin/lernen-app); die App ändert sich nicht.

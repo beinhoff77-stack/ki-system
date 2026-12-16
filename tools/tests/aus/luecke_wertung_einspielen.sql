@@ -2,7 +2,7 @@
 -- Erzeugt von tools/luecke_wertung.py; Beschreibung: inhalte/plan/luecke-wertung.md. NICHT ohne den ausdruecklichen Satz des Projektleiters einspielen.
 -- Aufruf: eine frische Transaktion, ohne eigene Schreibvorgaenge davor; Pakettext in einem execute innerhalb eines do-Blocks.
 -- Probe und Einspielen sind byte-gleich bis auf die Zeile v_probe. Zweiter Lauf: schon im Zielzustand (md5) = nichts schreiben.
--- Bindung: md5 des Funktionstexts (pg_get_functiondef) vor dem Lauf = 50cd286313bee9902a2a8437bee97dce; danach = 53ac4b6257c3b8181b5fb0f3425c08bc; alles andere = Abbruch ohne Aenderung.
+-- Bindung: md5 des Funktionstexts (pg_get_functiondef) vor dem Lauf = 50cd286313bee9902a2a8437bee97dce; danach = 2ae0d814a2afc3cb700610bc55b11745; alles andere = Abbruch ohne Aenderung.
 do $lw$
 declare
   v_probe boolean := false;
@@ -14,16 +14,16 @@ declare
     raise exception 'Diese Aufgabe ist noch nicht freigegeben' using errcode = 'P0001';
   end if;
 $lwa$;
-  c_nach constant text := $lwb$  if a.pool = 'expedition' and not exists (select 1 from schule.expedition x where x.id = a.expedition_id and schule.expedition_zustand(p_lernender, x) is not null)
-     and not exists (select 1 from schule.lernender l where l.id = p_lernender and l.ist_test) then -- LW: nur Expeditionen, die das Kind regulär sieht (angeboten, begonnen, geschafft); Testkonto wie bisher
-    raise exception 'Diese Expedition ist noch nicht angeboten' using errcode = 'P0001';
+  c_nach constant text := $lwb$  if a.pool = 'expedition' and not exists (select 1 from schule.lernender l where l.id = p_lernender and l.ist_test)
+     and not (exists (select 1 from schule.expedition x where x.id = a.expedition_id and schule.expedition_zustand(p_lernender, x) is not null)
+              and (exists (select 1 from schule.expedition_angebot g where g.lernender_id = p_lernender and g.expedition_id = a.expedition_id)
+                   or exists (select 1 from schule.versuch v join schule.aufgabe t on t.id = v.aufgabe_id where v.lernender_id = p_lernender and t.expedition_id = a.expedition_id and v.testsitzung_id is null))) then
+    -- LW: nur Expeditionen, die das Kind regulär sieht: Angebotszeile (angeboten) oder echter früherer Versuch (begonnen/geschafft = Bestandsschutz; eine Testsitzung zählt nicht); Testkonto wie bisher
+    raise exception 'Diese Expedition ist noch nicht freigegeben' using errcode = 'P0001';
   end if;
   if not a.freigegeben and not exists (select 1 from schule.lernender l where l.id = p_lernender and l.ist_test)
-     and not (exists (select 1 from schule.einheit e where e.id = a.einheit_id and e.status in ('geprueft', 'freigegeben'))
-              and (exists (select 1 from schule.versuch v where v.lernender_id = p_lernender and v.aufgabe_id = a.id and v.testsitzung_id is null)
-                   or exists (select 1 from schule.misch_ausgabe m where m.lernender_id = p_lernender and m.aufgabe_id = a.id and m.eingeloest_am is null and m.verfallen_am is null)
-                   or exists (select 1 from schule.wdh_runde_etappe r where r.lernender_id = p_lernender and r.np_aufgabe_id = a.id and r.bearbeitet_am is null))) then
-    -- LW: versteckt (gesperrt) = nur noch, was das Kind schon beantwortet hat oder als offene Mischkarte / Wiederholungs-Aufgabe bekam (gesperrt nach dem Laden, 18.11.); sonst nie
+     and not (p_daten ? 'client_id' and exists (select 1 from schule.versuch v where v.lernender_id = p_lernender and v.aufgabe_id = a.id and v.client_id = v_cid and v.testsitzung_id is null)) then
+    -- LW: versteckte Aufgabe = für echte Kinder keine neue Buchung, nie; nur genau derselbe gespeicherte Versuch (Kind + Aufgabe + gleiche client_id, nicht Testsitzung) gibt unten seine gespeicherte Antwort wieder
     raise exception 'Diese Aufgabe ist noch nicht freigegeben' using errcode = 'P0001';
   end if;
 $lwb$;
@@ -36,14 +36,14 @@ begin
   if v_oid is null then raise exception 'LW ABBRUCH, nichts geaendert: Funktion nicht gefunden'; end if;
   perform 1 from pg_proc where oid = v_oid for no key update;
   v_def := pg_get_functiondef(v_oid); v_md5 := md5(v_def);
-  if v_md5 = '53ac4b6257c3b8181b5fb0f3425c08bc' then null;   -- schon im Zielzustand: nichts schreiben
+  if v_md5 = '2ae0d814a2afc3cb700610bc55b11745' then null;   -- schon im Zielzustand: nichts schreiben
   elsif v_md5 = '50cd286313bee9902a2a8437bee97dce' then
     v_n := (length(v_def) - length(replace(v_def, c_von, ''))) / length(c_von);
     if v_n <> 1 then raise exception 'LW ABBRUCH, nichts geaendert: Ersatzstelle kommt % mal vor, erwartet 1', v_n; end if;
     v_neu := replace(v_def, c_von, c_nach);
-    if md5(v_neu) <> '53ac4b6257c3b8181b5fb0f3425c08bc' then raise exception 'LW ABBRUCH, nichts geaendert: neuer Funktionstext hat nicht den erwarteten md5 (%)', md5(v_neu); end if;
+    if md5(v_neu) <> '2ae0d814a2afc3cb700610bc55b11745' then raise exception 'LW ABBRUCH, nichts geaendert: neuer Funktionstext hat nicht den erwarteten md5 (%)', md5(v_neu); end if;
     v_arbeit := true;
-  else raise exception 'LW ABBRUCH, nichts geaendert: Funktionstext weicht ab (md5 %, erwartet % oder %)', v_md5, '50cd286313bee9902a2a8437bee97dce', '53ac4b6257c3b8181b5fb0f3425c08bc'; end if;
+  else raise exception 'LW ABBRUCH, nichts geaendert: Funktionstext weicht ab (md5 %, erwartet % oder %)', v_md5, '50cd286313bee9902a2a8437bee97dce', '2ae0d814a2afc3cb700610bc55b11745'; end if;
   -- Fingerabdruck vorher: alle uebrigen Funktionen (schule, api, council), Eigenschaften dieser Funktion, alle Tabellen des Schemas schule (Zeilenzahl + Summe der Zeilen-Hashes)
   select md5(coalesce(string_agg(p.oid::regprocedure::text || ':' || md5(pg_get_functiondef(p.oid)), '|' order by p.oid::regprocedure::text), '')) into v_fun_vor
     from pg_proc p where p.pronamespace in (select oid from pg_namespace where nspname in ('schule', 'api', 'council')) and p.prokind = 'f' and p.oid <> v_oid;
@@ -55,7 +55,7 @@ begin
   end loop;
   if v_arbeit then execute v_neu; end if;
   v_def := pg_get_functiondef(v_oid);
-  if v_def is distinct from (case when v_arbeit then v_neu else v_def end) or md5(v_def) <> '53ac4b6257c3b8181b5fb0f3425c08bc' then v_f := v_f || format('Endzustand: md5 des Funktionstexts %s, erwartet 53ac4b6257c3b8181b5fb0f3425c08bc', md5(v_def)); end if;
+  if v_def is distinct from (case when v_arbeit then v_neu else v_def end) or md5(v_def) <> '2ae0d814a2afc3cb700610bc55b11745' then v_f := v_f || format('Endzustand: md5 des Funktionstexts %s, erwartet 2ae0d814a2afc3cb700610bc55b11745', md5(v_def)); end if;
   select md5(coalesce(string_agg(p.oid::regprocedure::text || ':' || md5(pg_get_functiondef(p.oid)), '|' order by p.oid::regprocedure::text), '')) into v_fun_nach
     from pg_proc p where p.pronamespace in (select oid from pg_namespace where nspname in ('schule', 'api', 'council')) and p.prokind = 'f' and p.oid <> v_oid;
   select md5(row(proowner, proacl::text, proconfig::text, prosecdef, provolatile, proparallel, prolang, prorettype::text, proargtypes::text, proisstrict, proleakproof, proretset, procost, prorows)::text)

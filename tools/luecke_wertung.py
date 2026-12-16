@@ -2,9 +2,11 @@
 """Luecke Wertung: schule.uebung_pruefen_intern nimmt Antworten auf versteckte Aufgaben und auf nicht angebotene Expeditionen an. Erzeuger der Einspiel-Pakete.
 
 Aenderung (zwei Stellen, ein Textersatz im Funktionstext, siehe NEU unten; Beschreibung: inhalte/plan/luecke-wertung.md):
-  1. Pool expedition: nur wenn expedition_zustand(Kind, Expedition) nicht null ist (angeboten / begonnen / geschafft = genau die, die expeditionen_kind dem Kind zeigt). Testkonto wie bisher.
-  2. Versteckte Aufgabe (freigegeben = false): nur noch, wenn die Einheit geprueft/freigegeben ist UND das Kind sie schon einmal beantwortet hat (Wiederholung, 2. Anlauf, Nachbessern,
-     doppelt gesendete Antwort) ODER sie ihm als offene Mischkarte / offene Wiederholungs-Runde-Aufgabe ausgegeben wurde. Testkonto wie bisher.
+  1. Pool expedition (nur echte Kinder): nur wenn expedition_zustand(Kind, Expedition) nicht null ist UND eine Angebotszeile besteht ODER das Kind frueher selbst (nicht in einer Testsitzung) auf einen Teil
+     der Expedition geantwortet hat (Bestandsschutz begonnen/geschafft). Testkonto wie bisher.
+  2. Versteckte Aufgabe (freigegeben = false, nur echte Kinder): KEINE neue Buchung, nie (auch nicht bei frueherem Versuch, offener Misch-/Wiederholungs-Ausgabe, fehlender Etappe).
+     Einzige Ausnahme: genau derselbe schon gespeicherte Nicht-Test-Versuch (Kind + Aufgabe + gleiche client_id) -> der bestehende Zweig gibt seine gespeicherte Antwort wieder, ohne Schreibvorgang.
+     Ein zweiter Anlauf nach offenem ersten Fehlversuch wird NICHT zugelassen (abgelehnt, Seite neu laden). Testkonto wie bisher.
 
 Paket: tools/tests/aus/luecke_wertung_{probe,einspielen,ruecknahme_probe,ruecknahme}.sql (je < 19000 Bytes, ein do-Block, kein begin/commit, kein begin/exception).
 Bindung: md5 des heutigen Funktionstexts (pg_get_functiondef) steht in tools/tests/luecke_wertung_echt.sql (echte Kopie aus der Datenbank, 17.12.2026).
@@ -27,16 +29,16 @@ ALT = """  if not a.freigegeben and not exists (select 1 from schule.einheit e w
   end if;
 """
 
-NEU = """  if a.pool = 'expedition' and not exists (select 1 from schule.expedition x where x.id = a.expedition_id and schule.expedition_zustand(p_lernender, x) is not null)
-     and not exists (select 1 from schule.lernender l where l.id = p_lernender and l.ist_test) then -- LW: nur Expeditionen, die das Kind regulär sieht (angeboten, begonnen, geschafft); Testkonto wie bisher
-    raise exception 'Diese Expedition ist noch nicht angeboten' using errcode = 'P0001';
+NEU = """  if a.pool = 'expedition' and not exists (select 1 from schule.lernender l where l.id = p_lernender and l.ist_test)
+     and not (exists (select 1 from schule.expedition x where x.id = a.expedition_id and schule.expedition_zustand(p_lernender, x) is not null)
+              and (exists (select 1 from schule.expedition_angebot g where g.lernender_id = p_lernender and g.expedition_id = a.expedition_id)
+                   or exists (select 1 from schule.versuch v join schule.aufgabe t on t.id = v.aufgabe_id where v.lernender_id = p_lernender and t.expedition_id = a.expedition_id and v.testsitzung_id is null))) then
+    -- LW: nur Expeditionen, die das Kind regulär sieht: Angebotszeile (angeboten) oder echter früherer Versuch (begonnen/geschafft = Bestandsschutz; eine Testsitzung zählt nicht); Testkonto wie bisher
+    raise exception 'Diese Expedition ist noch nicht freigegeben' using errcode = 'P0001';
   end if;
   if not a.freigegeben and not exists (select 1 from schule.lernender l where l.id = p_lernender and l.ist_test)
-     and not (exists (select 1 from schule.einheit e where e.id = a.einheit_id and e.status in ('geprueft', 'freigegeben'))
-              and (exists (select 1 from schule.versuch v where v.lernender_id = p_lernender and v.aufgabe_id = a.id and v.testsitzung_id is null)
-                   or exists (select 1 from schule.misch_ausgabe m where m.lernender_id = p_lernender and m.aufgabe_id = a.id and m.eingeloest_am is null and m.verfallen_am is null)
-                   or exists (select 1 from schule.wdh_runde_etappe r where r.lernender_id = p_lernender and r.np_aufgabe_id = a.id and r.bearbeitet_am is null))) then
-    -- LW: versteckt (gesperrt) = nur noch, was das Kind schon beantwortet hat oder als offene Mischkarte / Wiederholungs-Aufgabe bekam (gesperrt nach dem Laden, 18.11.); sonst nie
+     and not (p_daten ? 'client_id' and exists (select 1 from schule.versuch v where v.lernender_id = p_lernender and v.aufgabe_id = a.id and v.client_id = v_cid and v.testsitzung_id is null)) then
+    -- LW: versteckte Aufgabe = für echte Kinder keine neue Buchung, nie; nur genau derselbe gespeicherte Versuch (Kind + Aufgabe + gleiche client_id, nicht Testsitzung) gibt unten seine gespeicherte Antwort wieder
     raise exception 'Diese Aufgabe ist noch nicht freigegeben' using errcode = 'P0001';
   end if;
 """

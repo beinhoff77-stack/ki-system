@@ -2,23 +2,23 @@
 -- Erzeugt von tools/luecke_wertung.py; Beschreibung: inhalte/plan/luecke-wertung.md. NICHT ohne den ausdruecklichen Satz des Projektleiters einspielen.
 -- Aufruf: eine frische Transaktion, ohne eigene Schreibvorgaenge davor; Pakettext in einem execute innerhalb eines do-Blocks.
 -- Ruecknahme und Ruecknahme-Probe sind byte-gleich bis auf die Zeile v_probe. Stellt den alten Funktionstext md5-gleich wieder her; schon im alten Zustand = nichts zu tun.
--- Bindung: md5 des Funktionstexts (pg_get_functiondef) vor dem Lauf = 53ac4b6257c3b8181b5fb0f3425c08bc; danach = 50cd286313bee9902a2a8437bee97dce; alles andere = Abbruch ohne Aenderung.
+-- Bindung: md5 des Funktionstexts (pg_get_functiondef) vor dem Lauf = 2ae0d814a2afc3cb700610bc55b11745; danach = 50cd286313bee9902a2a8437bee97dce; alles andere = Abbruch ohne Aenderung.
 do $lw$
 declare
   v_probe boolean := true;
   v_oid oid; v_def text; v_neu text; v_xid xid; v_f text[] := '{}'; v_md5 text; v_arbeit boolean := false; v_n int;
   v_fun_vor text; v_fun_nach text; v_eig_vor text; v_eig_nach text; v_tab_vor jsonb := '{}'; v_tab_nach jsonb := '{}'; v_audit jsonb := '{}';
   tab text; t text; cnt bigint; v_bericht jsonb;
-  c_von constant text := $lwa$  if a.pool = 'expedition' and not exists (select 1 from schule.expedition x where x.id = a.expedition_id and schule.expedition_zustand(p_lernender, x) is not null)
-     and not exists (select 1 from schule.lernender l where l.id = p_lernender and l.ist_test) then -- LW: nur Expeditionen, die das Kind regulär sieht (angeboten, begonnen, geschafft); Testkonto wie bisher
-    raise exception 'Diese Expedition ist noch nicht angeboten' using errcode = 'P0001';
+  c_von constant text := $lwa$  if a.pool = 'expedition' and not exists (select 1 from schule.lernender l where l.id = p_lernender and l.ist_test)
+     and not (exists (select 1 from schule.expedition x where x.id = a.expedition_id and schule.expedition_zustand(p_lernender, x) is not null)
+              and (exists (select 1 from schule.expedition_angebot g where g.lernender_id = p_lernender and g.expedition_id = a.expedition_id)
+                   or exists (select 1 from schule.versuch v join schule.aufgabe t on t.id = v.aufgabe_id where v.lernender_id = p_lernender and t.expedition_id = a.expedition_id and v.testsitzung_id is null))) then
+    -- LW: nur Expeditionen, die das Kind regulär sieht: Angebotszeile (angeboten) oder echter früherer Versuch (begonnen/geschafft = Bestandsschutz; eine Testsitzung zählt nicht); Testkonto wie bisher
+    raise exception 'Diese Expedition ist noch nicht freigegeben' using errcode = 'P0001';
   end if;
   if not a.freigegeben and not exists (select 1 from schule.lernender l where l.id = p_lernender and l.ist_test)
-     and not (exists (select 1 from schule.einheit e where e.id = a.einheit_id and e.status in ('geprueft', 'freigegeben'))
-              and (exists (select 1 from schule.versuch v where v.lernender_id = p_lernender and v.aufgabe_id = a.id and v.testsitzung_id is null)
-                   or exists (select 1 from schule.misch_ausgabe m where m.lernender_id = p_lernender and m.aufgabe_id = a.id and m.eingeloest_am is null and m.verfallen_am is null)
-                   or exists (select 1 from schule.wdh_runde_etappe r where r.lernender_id = p_lernender and r.np_aufgabe_id = a.id and r.bearbeitet_am is null))) then
-    -- LW: versteckt (gesperrt) = nur noch, was das Kind schon beantwortet hat oder als offene Mischkarte / Wiederholungs-Aufgabe bekam (gesperrt nach dem Laden, 18.11.); sonst nie
+     and not (p_daten ? 'client_id' and exists (select 1 from schule.versuch v where v.lernender_id = p_lernender and v.aufgabe_id = a.id and v.client_id = v_cid and v.testsitzung_id is null)) then
+    -- LW: versteckte Aufgabe = für echte Kinder keine neue Buchung, nie; nur genau derselbe gespeicherte Versuch (Kind + Aufgabe + gleiche client_id, nicht Testsitzung) gibt unten seine gespeicherte Antwort wieder
     raise exception 'Diese Aufgabe ist noch nicht freigegeben' using errcode = 'P0001';
   end if;
 $lwa$;
@@ -37,13 +37,13 @@ begin
   perform 1 from pg_proc where oid = v_oid for no key update;
   v_def := pg_get_functiondef(v_oid); v_md5 := md5(v_def);
   if v_md5 = '50cd286313bee9902a2a8437bee97dce' then null;   -- schon im Zielzustand: nichts schreiben
-  elsif v_md5 = '53ac4b6257c3b8181b5fb0f3425c08bc' then
+  elsif v_md5 = '2ae0d814a2afc3cb700610bc55b11745' then
     v_n := (length(v_def) - length(replace(v_def, c_von, ''))) / length(c_von);
     if v_n <> 1 then raise exception 'LW ABBRUCH, nichts geaendert: Ersatzstelle kommt % mal vor, erwartet 1', v_n; end if;
     v_neu := replace(v_def, c_von, c_nach);
     if md5(v_neu) <> '50cd286313bee9902a2a8437bee97dce' then raise exception 'LW ABBRUCH, nichts geaendert: neuer Funktionstext hat nicht den erwarteten md5 (%)', md5(v_neu); end if;
     v_arbeit := true;
-  else raise exception 'LW ABBRUCH, nichts geaendert: Funktionstext weicht ab (md5 %, erwartet % oder %)', v_md5, '53ac4b6257c3b8181b5fb0f3425c08bc', '50cd286313bee9902a2a8437bee97dce'; end if;
+  else raise exception 'LW ABBRUCH, nichts geaendert: Funktionstext weicht ab (md5 %, erwartet % oder %)', v_md5, '2ae0d814a2afc3cb700610bc55b11745', '50cd286313bee9902a2a8437bee97dce'; end if;
   -- Fingerabdruck vorher: alle uebrigen Funktionen (schule, api, council), Eigenschaften dieser Funktion, alle Tabellen des Schemas schule (Zeilenzahl + Summe der Zeilen-Hashes)
   select md5(coalesce(string_agg(p.oid::regprocedure::text || ':' || md5(pg_get_functiondef(p.oid)), '|' order by p.oid::regprocedure::text), '')) into v_fun_vor
     from pg_proc p where p.pronamespace in (select oid from pg_namespace where nspname in ('schule', 'api', 'council')) and p.prokind = 'f' and p.oid <> v_oid;

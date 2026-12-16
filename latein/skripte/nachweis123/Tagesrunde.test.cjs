@@ -59,7 +59,7 @@ test('Nur fällige Bedeutungen aus der freien Übersetzung, kein Extra-Platz',()
  const nachher=status(h)
  const la=h.read('DATA.flatMap(d=>d.words)')
  const w=z=>la.find(x=>x.id+'/bedeutung'===z.id)?.la
- const erwartet=['amīca','amīcus','et','labōrāre','properāre','sedēre','servus'].sort()
+ const erwartet=['amīca','amīcus','et','gaudēre','labōrāre','properāre','sedēre','serva','servus'].sort()
  a.deepEqual(nachher.ziele.filter(z=>z.stufe===2).map(w).sort(),erwartet)
  a.deepEqual(nachher.heute,vorher.heute)
  a.ok(due(h).every(z=>!erwartet.includes(w(z))))

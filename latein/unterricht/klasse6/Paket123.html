@@ -3090,7 +3090,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-rueckrichtung-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-transfer-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 // Für die Redeeinleitung zählt das ergänzte Verb. Satzzeichen werden nicht bewertet.
@@ -3353,7 +3353,7 @@ function feedback(s,skip,assisted=false){
  const old=state.results[step.key]
  const ok=correct&&!assisted
  state.results[step.key]={vertiefung:!!step.vertiefung,pendingCheck:assisted,assisted:aid,ok,first:old?old.first:ok,word:!!step.la,title:step.la||step.ziel}
- if(tracked&&!old&&!step.retry&&!state.focused) tagesbeleg(step,ok,aid)
+ if(tracked&&!old&&!step.retry&&!state.focused&&!state.replayed) tagesbeleg(step,ok,aid)
  }
  if(step.retry && tracked && practice[id]?.left>0){
    const left=practice[id].left
@@ -4282,14 +4282,82 @@ function tagesbeleg(q,ok,aid){
  // Keine Gutschrift für das vorgegebene „aber“, Genus oder Formenbildung.
  if(!ok)return
  const treffer={
-   '1:13':['et'],
+   '0:12':['nōn'], // „Arbeit“ ist schon genannt
+   '1:13':['amīca','et','dominus'],
+   '1:20':['serva'],
+   // 1:21 umschreibt den Hausherrn bereits.
+   '1:22':['amīcus'],
+   // 1:24 nennt die Familie bereits im deutschen Text.
+   '2:10':['gaudēre'],
    '2:15':['amīca','labōrāre','sedēre'],
-   '2:24':['servus','et','amīcus','properāre']
+   '2:24':['servus','et','amīcus','properāre'],
+   '2:25':['serva'], // „sitzt“ steht in der Frage
+   '2:26':['amīcus','amīca','labōrāre']
  }
  for(const la of treffer[current+':'+index]||[]){
    const wort=DATA.flatMap(x=>x.words).find(x=>x.la===la)
    unterrichtsziel(wort.id+'/bedeutung','wort','frei',false)
  }
+}
+// Kontext ersetzt nur ein fälliges Ziel. Weitere Wörter im Satz bringen keine Punkte.
+// Form, Beispiel, gegebenenfalls eine engere Auswahl passender Bedeutungen.
+const wortKontext={
+ 'et':['et','Amīcus et domina sedent.',['und']],
+ 'nōn':['nōn','Serva nōn clāmat.'],
+ 'properāre':['properat','Properat dominus.'],
+ 'labōrāre':['labōrat','In der Werkstatt gibt es viel zu tun. Serva labōrat.',
+   ['arbeiten','schuften','sich anstrengen','sich abmühen','sich plagen','tätig sein']],
+ 'clāmāre':['clāmat','Clāmat amīca.'],
+ 'sedēre':['sedet','Dominus sedet.'],
+ 'gaudēre':['gaudet','Gaudet servus.'],
+ 'dēbēre':['dēbēre','Beim Einkauf fehlt Geld. Den Rest zahlst du morgen. · dēbēre',
+   ['schulden','etwas schulden','jemandem etwas schulden','Geld schulden','jemandem Geld schulden']],
+ 'familia':['familia','Familia gaudet.'],
+ 'servus':['servus','Servus sedet.'],
+ 'serva':['serva','Serva gaudet.'],
+ 'domina':['domina','Domina properat.'],
+ 'dominus':['dominus','Dominus clāmat.'],
+ 'amīcus':['amīcus','Amīcus labōrat.'],
+ 'amīca':['amīca','Amīca properat.'],
+ 'negōtium':['negōtium','Du sollst etwas erledigen. · negōtium',
+   ['Aufgabe','die Aufgabe','eine Aufgabe','Auftrag','der Auftrag','ein Auftrag','Arbeit','die Arbeit','eine Arbeit','Angelegenheit','die Angelegenheit','eine Angelegenheit','Geschäft','ein Geschäft','das Geschäft']],
+ 'nam':['nam','Amīcus gaudet. Nam domina nōn labōrat.'],
+ 'etiam':['etiam','Amīca sedet. Etiam servus sedet.'],
+ 'nunc':['nunc','Nunc gaudet domina.'],
+ 'sed':['sed','Domina sedet, sed servus labōrat.',['aber','jedoch','doch','allerdings','hingegen','dagegen']],
+ 'ōtium':['ōtium','Nach der Arbeit hast du Zeit für dich. · ōtium']
+}
+function wortImKontext(w){
+ const [form,beispiel,ok=w.ok]=wortKontext[w.la]
+ const verb=w.la.endsWith('re')
+ return {form,beispiel,ok,
+   frage:'Was bedeutet „'+form+'“ hier? Schreibe nur '+(verb?'die deutsche Grundform des Verbs.':'eine passende deutsche Bedeutung.'),
+   warum:(form===w.la?'':form+' gehört zu '+w.la+'. ')+'Hier passt „'+ok[0]+'“.',
+   hilfe:verb?'Denke an die Grundform auf -re.':'Lies die Stelle noch einmal mit der deutschen Bedeutung.'}
+}
+function zahlAusVerb(beispiel,ok,warum){
+ return {beispiel,ok:[ok],formenpaar:true,
+   frage:'Setze das Nomen in beide Lücken im passenden Nominativ ein. Schreibe nur die zwei Formen in der Reihenfolge der Lücken, getrennt durch ein Leerzeichen.',
+   hilfe:'Schau zuerst auf das Verb. -nt zeigt mehrere an, -t ohne n hier eine Person.',
+   warum}
+}
+const regelKontext={
+ 'e2-ae':zahlAusVerb('Properant ___. Properat ___. (domina)','dominae domina',
+   'Mehrere eilen, dann eilt eine. Zu properant passt dominae, zu properat passt domina.'),
+ 'e2-i':zahlAusVerb('Labōrat ___. Labōrant ___. (amīcus)','amīcus amīcī',
+   'Erst arbeitet einer, dann arbeiten mehrere. Auf amīcus folgt deshalb amīcī.'),
+ 'e1-stamm':{beispiel:'Sedent. (sedēre)',frage:'Schreibe nur den Stamm der Grundform.',ok:['sedē'],
+   hilfe:'Trenne -re vom Infinitiv ab.',warum:'In sedē-re gehört das ē zum Stamm. Sedent heißt „sie sitzen“.'},
+ 'e1-gruppe':{beispiel:'Labōrat. (labōrāre)',frage:'Zu welcher Konjugation gehört das Verb? Der Buchstabe genügt.',ok:['a-Konjugation','a Konjugation','aKonjugation','a'],
+   hilfe:'Trenne -re ab. Wie endet der Stamm?',warum:'Der Stamm labōrā- endet auf ā. Das Verb gehört zur a-Konjugation.'},
+ 'e3-neutrum':{beispiel:'Zwei Aufgaben warten auf dich. (negōtium)',frage:'Schreibe das Nomen im Nominativ Plural auf Latein.',ok:['negōtia'],
+   hilfe:'Das Lernwort ist ein Neutrum. Ersetze -um.',warum:'Aus negōtium wird in der Mehrzahl negōtia.'},
+ 'e3-et':{beispiel:'Amīcus et serva ___. (gaudēre)',frage:'Setze das Verb im Präsens ein. Schreibe nur das fehlende Wort.',ok:['gaudent'],
+   hilfe:'Zähle die Personen, die sich freuen.',warum:'Freund und Sklavin freuen sich zusammen. Zu beiden gehört gaudent mit -nt.'},
+ 'e2-genus-f':{beispiel:'Serva clāmat. (serva, Sklavin)',frage:'Schreibe das lateinische Genus als Fachbegriff und dann den bestimmten deutschen Artikel für das Nomen. Trenne beide durch ein Leerzeichen.',ok:['Femininum die'],
+   hilfe:'Welche Endung hat serva? Welcher Artikel passt zu Sklavin?',warum:'Serva ist hier ein Femininum. Es heißt „die Sklavin ruft“.'},
+ 'e2-genus-m':{beispiel:'Amīcus properat. (amīcus, Freund)',frage:'Schreibe das lateinische Genus als Fachbegriff und dann den bestimmten deutschen Artikel für das Nomen. Trenne beide durch ein Leerzeichen.',ok:['Maskulinum der','Masculinum der'],
+   hilfe:'Welche Endung hat amīcus? Welcher Artikel passt zu Freund?',warum:'Amīcus ist ein Maskulinum. Es heißt „der Freund eilt“.'}
 }
 // Die Satzvariante ersetzt einen fälligen Artikelabruf. Erst nach der freien
 // Satzübersetzung in E3 und bei fälliger Wiederholung im Pilottakt. Kein Extra-Platz.
@@ -4310,14 +4378,20 @@ function tagesplan(s=tagesstand){
  const auswahl=ziele.map(z=>{
    if(!bereit||z.stufe<2||z.offen||z.vergleichAm===s.tag||!Number.isInteger(takt)||takt<2||z.variante%takt!==takt-1)return z
    const regel=tagesregeln.find(r=>r.id===z.id)
-   if(!regel?.satz)return z
+   if(!regel?.satz){
+     if(z.art==='grammatik'&&!regelKontext[z.id])return z
+     const dauer=z.art==='wort'?limits.dauer?.wortKontext??25:limits.dauer?.formenKontext??45
+     return {...z,transfer:true,sekunden:Math.max(z.sekunden??limits.dauer?.[z.art]??Faelligkeit.pilot.dauer[z.art],dauer)}
+   }
    return {...z,satz:true,sekunden:Math.max(z.sekunden??limits.dauer?.grammatik??Faelligkeit.pilot.dauer.grammatik,limits.dauer?.satz??50)}
  })
  return Faelligkeit.plan({...s,ziele:auswahl},limits)
 }
 function tagesMenue(){
  neuerTag()
- if(tagesfrage&&!tagesplan().some(z=>z.id===tagesfrage.z.id)){
+ // Neu geschätzte Dauer oder andere Priorität dürfen keinen Entwurf löschen.
+ const ziel=tagesfrage&&tagesstand.ziele.find(z=>z.id===tagesfrage.z.id)
+ if(ziel&&ziel.versuchAm===tagesstand.tag&&!tagesfrage.z.vergleich){
    // Inzwischen im Unterricht erledigt. Die angefangene Zeit zählt, kein zweiter Versuch.
    for(const b of [tagesstand.heute,tagesstand.runde])b.sekunden+=tagesfrage.ms/1000
    tagesfrage=null
@@ -4335,11 +4409,13 @@ function tagesinhalt(z){
  const nr=z.variante||0
  if(z.art==='grammatik'){
    const regel=tagesregeln.find(x=>x.id===z.id)
+   if(z.transfer)return regelKontext[z.id]
    if(z.satz)return regel.satz
    const arr=regel.varianten
    return arr[nr%arr.length]
  }
  const w=DATA[z.etappe-1].words.find(w=>w.id+'/bedeutung'===z.id)
+ if(z.transfer)return wortImKontext(w)
  if(z.vergleich)return {frage:'Jetzt umgekehrt. Wie heißt das Wort aus der Etappe auf Latein?',beispiel:w.frage,ok:[w.la],warum:w.szene,hilfe:w.hinweis}
  return {frage:'Schreibe eine deutsche Bedeutung.',beispiel:w.la,ok:w.ok,warum:w.szene,hilfe:w.hinweis}
 }
@@ -4387,8 +4463,8 @@ function tagesaufgabe(){
  f.pausiert=false
  const q=f.q
  box('Tagesrunde · Übung · '+(z.art==='wort'?'Wortschatz':'Grammatik')+(z.vergleich?' · Vergleich':''),
-   q.form?(q.verb?'Im Satz':'Im Zusammenhang'):q.frage,
-   (q.form?'<p>'+el(q.frage)+'</p><p class="example">':'<p class="word">')+el(q.beispiel)+'</p><form><label for="tagesantwort">Deine Antwort</label><input id="tagesantwort" autocomplete="off" autocapitalize="off" spellcheck="false" required autocorrect="off"><div class="quiet">'+(q.grund?'Satz und Grund mit Leerzeichen trennen.':'Längenstriche sind freiwillig.')+'</div><button type="submit" class="next">Prüfen</button></form>')
+   (q.form||z.transfer)?(q.verb?'Im Satz':'Im Zusammenhang'):q.frage,
+   (q.form||z.transfer?'<p>'+el(q.frage)+'</p><p class="example">':'<p class="word">')+el(q.beispiel)+'</p><form><label for="tagesantwort">Deine Antwort</label><input id="tagesantwort" autocomplete="off" autocapitalize="off" spellcheck="false" required autocorrect="off"><div class="quiet">'+(q.grund?'Satz und Grund mit Leerzeichen trennen.':'Längenstriche sind freiwillig.')+'</div><button type="submit" class="next">Prüfen</button></form>')
  const feld=$('tagesantwort')
  feld.value=f.entwurf
  root.querySelector('form').onsubmit=e=>{
@@ -4401,6 +4477,9 @@ function tagesaufgabe(){
 }
 function tagesloesung(f,s){
  if(f!==tagesfrage||f.ergebnis||f.pausiert)return
+ // Der Abgabetag zählt. Ein schon angezeigtes Ergebnis und ein Vergleich
+ // bleiben beim ursprünglichen Versuch.
+ if(!f.z.vergleich)neuerTag()
  const q=f.q,ok=valid(s,q)
  const artikel=f.z.id.startsWith('e2-artikel-')
  const nurGrund=!ok&&passtOhneGrund(s,q)

@@ -98,3 +98,10 @@ Helferangaben aus Logiktests im Speicher, keine Browserprüfung oder Änderung d
 - Nach dem Wechsel von 35 auf 50 Sekunden passte die neue Variante nicht mehr in 40 Sekunden Restzeit. Die schon begonnene Kurzfrage bleibt erhalten. Ein Platz im neu berechneten Plan ist kein zuverlässiger Test dafür, ob eine Aufgabe bereits gelöst wurde.
 - Reguläre Eingaben nach Mitternacht am Abgabetag berücksichtigen. Sonst kann die gerade aufgelöste Antwort sofort als neuer Tageserfolg zählen. Eine Vergleichsaufgabe und schon gezeigtes Feedback gehören zum vorigen Versuch.
 - Bei passender Fälligkeit lieferte die freie E3 neun unterschiedliche Wortbedeutungen. Bei „Wer sitzt?“ ist nur die Person selbst zu übersetzen. Die Zahl neun ist keine Vorgabe. Der Nachweis steht in unterricht/klasse6/Transfer123.md.
+
+## 16.12.2026 · Abstand beim Wechsel in die nächste Übungsrunde
+
+- Vor der Änderung kam bei 49 von 1.041 Aufgabenpaaren eine zurückgestellte Wortfrage direkt nach einem Lösungshinweis wieder. Bei nōn waren beide Richtungen allein aus der letzten Rückmeldung lösbar. Die zwei letzten bearbeiteten Aufgaben deshalb über den Rundenwechsel hinweg berücksichtigen. Reine Menüklicks schaffen keinen Abstand.
+- Die Vorlage am Rundenbeginn genügt nicht. Während des Übens kann eine Hilfswahl eine weitere Antwort verraten. Auch eine nach der Pause erneut angezeigte Lösung muss geschützt bleiben, ohne einen weiteren Versuch zu zählen. Einen weggefallenen Platz im Rest erhalten.
+- Die nächste Runde nur nach der zuletzt gespielten Auswahl zu sortieren kann bei einem Platz zwischen zwei Aufgaben pendeln. Nach Zahl der tatsächlichen Übungsversuche ordnen. Alle 80 Aufgaben kamen im Test auch unter engen Grenzen an die Reihe.
+- Den Abschlussbericht selbst auf Lösungen prüfen. Bei offenen Wortfragen reichen Schritt und Richtung. Nachweise unter skripte/nachweis123/Abstand.test.cjs.

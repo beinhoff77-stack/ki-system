@@ -76,8 +76,15 @@ test('Auslassen, Auswahl und Nachprobe sind kein freier Tageserfolg',()=>{
    h.doc.querySelectorAll('#list button')[0].click()
    h.doc.querySelectorAll('#root button').find(x=>x.textContent.startsWith('Nur offene')).click()
    h.doc.getElementById('home').click();run(h,0,'right',true)
-   a.equal(due(h).length,10)
-   a.ok(status(h).ziele.every(z=>z.stufe===0))
+   const ziele=status(h).ziele
+   a.equal(ziele.length,10)
+   a.ok(ziele.every(z=>z.stufe===0&&z.faellig<='2026-12-16'))
+   const blockiert=ziele.filter(z=>!due(h).some(y=>y.id===z.id))
+   const ids=mode==='skip'?['12','15','23']:['09','12','15','16','17']
+   a.deepEqual(blockiert.map(z=>z.id).sort(),ids.map(id=>'W-B1-L01-'+id+'/bedeutung'))
+   open(h);solve(h);solve(h)
+   a.equal(due(h).length,8)
+   a.ok(blockiert.every(z=>due(h).some(y=>y.id===z.id)||status(h).ziele.find(y=>y.id===z.id).erfolgAm==='2026-12-16'))
  }
 })
 test('Falsche Antwort nur nach Bestätigung, Vergleich ohne Aufstieg, morgen erneut',()=>{
@@ -650,6 +657,89 @@ test('Übung 6 · Kontexte nach Blindtest, kein Erfolg nur für Grund oder Satz'
    for(const x of q.ok){
      const s=x.slice(0,-q.grund.length-1)
      for(const g of ['neu','bekannt','allgemein'])a.equal(valid(s+'. '+g,q),g===q.grund)
+   }
+ }
+})
+
+test('dēbēre als einziges fälliges Wort nach Neuüben bleibt ohne Füllfrage vorgemerkt',()=>{
+ const h=start()
+ day(h,'2026-12-16')
+ const id='W-B1-L01-23/bedeutung'
+ h.read('for(const z of tagesstand.ziele)if(z.id!=='+JSON.stringify(id)+')z.faellig="2027-01-01";nav()')
+ a.equal(due(h).length,1)
+ const before=status(h)
+ h.doc.querySelectorAll('#list button')[0].click()
+ h.click('#root','Diese Etappe neu üben');h.doc.getElementById('home').click();run(h,0,'right')
+ a.equal(h.read('rueckblick().at(-1).la'),'dēbēre')
+ a.equal(due(h).length,0)
+ a.equal(h.doc.getElementById('tagesstart'),null)
+ a.deepEqual(status(h),before)
+ day(h,'2026-12-17')
+ a.deepEqual(due(h).map(z=>z.id),[id])
+ open(h);solve(h)
+ a.equal(status(h).ziele.find(z=>z.id===id).stufe,2)
+})
+test('Hinweis beim Pausieren · Entwurf erhalten, korrekt als Hilfe statt Aufstieg verbuchen',()=>{
+ const h=start()
+ day(h,'2026-12-16')
+ const id='W-B1-L01-23/bedeutung'
+ h.read('for(const z of tagesstand.ziele)if(z.id!=='+JSON.stringify(id)+')z.faellig="2027-01-01";nav()')
+ open(h);h.doc.getElementById('tagesantwort').value='muss'
+ h.read('window.ms+=2500');h.doc.getElementById('home').click()
+ h.doc.querySelectorAll('#list button')[0].click()
+ h.click('#root','Diese Etappe neu üben');h.doc.getElementById('home').click();run(h,0,'skip')
+ open(h);a.equal(h.doc.getElementById('tagesantwort').value,'muss')
+ a.match(h.doc.querySelector('#root').textContent,/Hinweis/)
+ h.read('window.ms+=500');answer(h,'schulden')
+ a.equal(h.read('tagesfrage.ergebnis'),'hilfe')
+ h.click('#root','Weiter')
+ const s=status(h),z=s.ziele.find(x=>x.id===id)
+ a.equal(z.stufe,1);a.equal(z.faellig,'2026-12-17');a.ok(z.offen)
+ a.equal(s.heute.wort,1);a.equal(s.heute.sekunden,3)
+})
+test('Grammatik · identisches Ergebnis zurückstellen, anderes fälliges Ziel zulassen',()=>{
+ const h=start()
+ day(h,'2026-12-16')
+ const before=status(h)
+ h.read('merkeAntwort({...tagesregeln.find(r=>r.id==="e1-stamm").varianten[0],phase:"ueben"});nav()')
+ a.ok(!due(h).some(z=>z.id==='e1-stamm'))
+ a.ok(due(h).some(z=>z.id==='e1-gruppe'))
+ a.deepEqual(status(h),before)
+ open(h);solve(h);solve(h)
+ a.ok(due(h).some(z=>z.id==='e1-stamm'))
+})
+
+test('E2 · Tagesfrage zu familia und Regelkarte 26 mit sichtbarer Bedeutung',()=>{
+ for(const pause of [true,false]){
+   const h=start()
+   run(h,1,'right')
+   const etappe=()=>h.doc.querySelectorAll('#list button')[1].click()
+   const home=()=>h.doc.getElementById('home').click()
+   etappe();h.click('#root','Diese Etappe neu üben');h.click('#root','Etappe beginnen')
+   for(let i=0;i<25;i++){
+     if(h.btn('#act','Weiß ich noch nicht'))h.click('#act','Weiß ich noch nicht')
+     if(i<24)h.click('#root','Weiter')
+   }
+   home()
+   day(h,'2026-12-16')
+   const id='W-B1-L01-01/bedeutung'
+   h.read('for(const z of tagesstand.ziele)if(z.id!=='+JSON.stringify(id)+')z.faellig="2027-01-01";nav()')
+   a.equal(due(h).length,1)
+   const before=status(h)
+   if(pause){open(h);home()}
+   etappe();h.click('#root','Weiter')
+   a.match(h.doc.querySelector('#root').textContent,/familia → eine Familie/)
+   home()
+   a.deepEqual(status(h),before)
+   if(pause){
+     open(h);answer(h,'die Familie')
+     a.equal(h.read('tagesfrage.ergebnis'),'hilfe')
+     h.click('#root','Weiter')
+     const z=status(h).ziele.find(x=>x.id===id)
+     a.equal(z.stufe,1);a.equal(z.faellig,'2026-12-17')
+   }else{
+     a.equal(due(h).length,0)
+     day(h,'2026-12-17');a.equal(due(h).length,1)
    }
  }
 })

@@ -163,8 +163,8 @@ const blind={
  "3-9": "ōtium · domina",
  "3-10": "sie rufen",
  "3-11": "konjugieren sedent",
- "3-12": "Die Freunde – amīcī",
- "3-13": "properat und sedent",
+ "3-12": "amīcus amīcī – die Freunde",
+ "3-13": "Properat sedent die Herrinnen",
  "3-14": "Personalendung – Personalpronomen – Artikel",
  "3-15": "Der Freund sitzt, aber die Herrinnen eilen",
  "3-23": "sedent",
@@ -179,8 +179,8 @@ const blind={
  const valid=read('valid')
  for(const [at,antwort,fehler] of [
   [21,'properat – eilt',['eilt properat','properat','amīca die Freundin']],
-  [37,'dominae – Die Herrinnen',['dominae','dominae Herrinnen','die Herrinnen dominae','sedent sitzen']],
-  [43,'sedet und clāmant',['clāmant und sedet','sedet','sedet servae']]
+  [37,'dominae domina – die Herrinnen',['dominae','dominae Herrinnen','die Herrinnen dominae','sedent sitzen']],
+  [43,'sedet clāmant – die Sklavinnen',['clāmant sedet die Sklavinnen','sedet clāmant','sedet servae die Sklavinnen']]
  ]){
   const q=queue[at-1]
   assert.equal(q.typ,'tippen')
@@ -197,7 +197,7 @@ const blind={
  }
  for(const q of [s,s.nachprobe])for(const a of q.alternativen)assert.ok(!valid(a,q))
  const p=queue[36].nachprobe
- assert.ok(valid('die Freunde amici',p))
+ assert.ok(valid('amicus amici die Freunde',p))
  for(const s of ['amīcī','Freunde amīcī','amīcī die Freunde',...p.alternativen])assert.ok(!valid(s,p),s)
 }
 let checks=0, pairs=0

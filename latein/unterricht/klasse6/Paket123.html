@@ -876,7 +876,7 @@ const DATA=[
      "familia"
     ],
     "hilfe": "Ein Wort bezeichnet eine ganze Gruppe, ist aber nur ein einziges Namenwort.",
-    "warum": "familia bezeichnet eine Familie. Das ist hier der Nominativ Singular.",
+    "warum": "familia bezeichnet eine Familie. Das Namenwort steht hier im Nominativ.",
     "alternativen": [
      "et",
      "sedēre"
@@ -1942,7 +1942,7 @@ const DATA=[
    },
    {
     "title": "Ein Team im Satz",
-    "body": "Subjekt und Prädikat passen in der Zahl zusammen. Achte zuerst auf -nt. Das sind mehrere. Ein -t ohne n zeigt hier eine Person an.",
+    "body": "Subjekt und Prädikat passen in der Zahl zusammen. Achte zuerst auf -nt. Das sind mehrere. Ein -t ohne n zeigt hier eine Person an. Fehlt das Subjekt, lies zuerst die Verbendung. Wähle dann den passenden Nominativ.",
     "example": "Amīca clāmat. / Clāmat amīca. → Die Freundin ruft. Auch im Plural geht beides. Amīcae clāmant. / Clāmant amīcae. → Die Freundinnen rufen.",
     "why": "Im Deutschen steht „ruft“ hier an zweiter Stelle. „Die Freundin“ zählt zusammen als ein Teil. Im Lateinischen kann das Verb hier auch vorne stehen. Mit nōn verneinst du die Aussage. Amīca nōn clāmat. → Die Freundin ruft nicht."
    },
@@ -2125,8 +2125,8 @@ const DATA=[
     "ziel": "Satzrollen",
     "phase": "ueben",
     "typ": "tippen",
-    "frage": "Wer handelt? Was tun sie? Übersetze nur den zweiten Satz mit bestimmtem Artikel.",
-    "beispiel": "Amīca sedet. Labōrant servī.",
+    "frage": "Wähle im Kopf servus oder servī. Achte auf die Endung von labōrant. Schreibe nur den zweiten Satz auf Deutsch mit bestimmtem Artikel.",
+    "beispiel": "Amīca sedet. Labōrant ___.",
     "optionen": [],
     "ok": [
      "Die Sklaven arbeiten.",
@@ -2158,8 +2158,8 @@ const DATA=[
      "Der Sklave arbeitet.",
      "Die Sklaven sitzen."
     ],
-    "hilfe": "Schau zuerst auf -nt. Prüfe dann bei servī, ob die Endung dazu passt.",
-    "warum": "Die Freundin sitzt. Im zweiten Satz steht das Prädikat labōrant vorne. Wer arbeitet? servī ist das Subjekt. Die Endungen -ī und -nt zeigen die Mehrzahl. Im Deutschen steht hier zuerst das Subjekt mit dem Artikel „die“. Der Artikel „die“ kommt beim Übersetzen hinzu. Auch „Labōrant.“ ist ein ganzer Satz. Bei „Sie arbeiten“ kommt das Pronomen „sie“ hinzu. Die Endung -nt zeigt schon die Mehrzahl."
+    "hilfe": "Die Endung -nt zeigt mehrere Personen. Welcher Nominativ passt dazu?",
+    "warum": "Die Freundin sitzt. Labōrant servī. → Die Sklaven arbeiten. Im zweiten Satz steht das Prädikat labōrant vorne. Wer arbeitet? servī ist das Subjekt. Zu -nt passt die Mehrzahl mit -ī. Im Deutschen steht hier zuerst das Subjekt mit dem Artikel „die“. Auch „Labōrant.“ ist ein ganzer Satz. Bei „Sie arbeiten“ kommt das Pronomen „sie“ hinzu."
    },
    {
     "ziel": "Satzrollen",
@@ -2357,36 +2357,37 @@ const DATA=[
     "ziel": "Satzrollen",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Schreibe beide Subjekte ab, zuerst das lateinische, dann das deutsche mit Artikel. Trenne sie mit einem Leerzeichen.",
-    "beispiel": "Sedent dominae. → Die Herrinnen sitzen.",
+    "frage": "Schreibe die beiden fehlenden Subjekte in der Reihenfolge der Lücken auf Latein im Nominativ. Übersetze danach nur das erste Subjekt mit bestimmtem Artikel. Trenne die Teile mit Leerzeichen.",
+    "beispiel": "Sedent ___. Sedet ___. (domina)",
     "optionen": [],
     "ok": [
-     "dominae die Herrinnen",
-     "dominae und die Herrinnen"
+     "dominae domina die Herrinnen",
+     "dominae domina die Hausherrinnen",
+     "dominae domina die Herrinnen des Hauses",
+     "dominae domina die Damen"
     ],
-    "hilfe": "Wer sitzt? Frage in beiden Sprachen und achte auf den Artikel.",
-    "warum": "dominae steht hinter dem Prädikat sedent. „Die Herrinnen“ steht als Wortgruppe vor „sitzen“. Beide Subjekte antworten auf „Wer sitzt?“. Die Stellung wechselt, die Rolle bleibt gleich.",
+    "hilfe": "Lies zuerst die Verbendungen. -nt zeigt mehrere Personen, -t ohne n eine Person. Welche Endung braucht das Nomen?",
+    "warum": "Sedent dominae. → Die Herrinnen sitzen. Sedet domina. → Die Herrin sitzt. Zu -nt passt die Mehrzahl dominae, zu -t die Einzahl domina. Wer sitzt? Im ersten Satz steht das Subjekt dominae hinter dem Prädikat. Im Deutschen steht „die Herrinnen“ vor „sitzen“.",
     "alternativen": [
-     "sedent sitzen",
-     "dominae sitzen"
+     "domina dominae die Herrin",
+     "dominae domina die Herrin"
     ],
     "nachprobe": {
      "ziel": "Satzrollen",
      "phase": "pruefen",
      "typ": "tippen",
-     "frage": "Schreibe beide Subjekte ab, zuerst das deutsche mit Artikel, dann das lateinische. Trenne sie mit einem Leerzeichen.",
-     "beispiel": "Die Freunde freuen sich. → Gaudent amīcī.",
+     "frage": "Schreibe die beiden fehlenden Subjekte in der Reihenfolge der Lücken auf Latein im Nominativ. Übersetze danach nur das zweite Subjekt mit bestimmtem Artikel. Trenne die Teile mit Leerzeichen.",
+     "beispiel": "Gaudet ___. Gaudent ___. (amīcus)",
      "optionen": [],
      "ok": [
-      "die Freunde amīcī",
-      "die Freunde und amīcī"
+      "amīcus amīcī die Freunde"
      ],
      "alternativen": [
-      "freuen sich gaudent",
-      "die Freunde gaudent"
+      "amīcī amīcus der Freund",
+      "amīcus amīcī der Freund"
      ],
-     "hilfe": "Wer freut sich? Suche in beiden Sätzen die ganze Antwort.",
-     "warum": "„Die Freunde“ und amīcī sind die Subjekte. Im deutschen Satz steht das Subjekt vorne, im lateinischen hier hinter gaudent. Das Verb zeigt mit -nt die Mehrzahl.",
+     "hilfe": "Lies zuerst die Verbendungen. -nt zeigt mehrere Personen, -t ohne n eine Person. Welche Endung braucht das Nomen?",
+     "warum": "Gaudet amīcus. → Der Freund freut sich. Gaudent amīcī. → Die Freunde freuen sich. Zu -t passt die Einzahl amīcus, zu -nt die Mehrzahl amīcī. Im zweiten Satz steht das Subjekt amīcī hinter gaudent. Im Deutschen steht „die Freunde“ vorne.",
      "rollenpaar": true
     },
     "rollenpaar": true
@@ -2395,19 +2396,20 @@ const DATA=[
     "ziel": "Satzrollen",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Schreibe beide lateinischen Prädikate in der Reihenfolge im Satz ab. Verbinde sie mit „und“.",
-    "beispiel": "Dominus sedet, sed clāmant servae.",
+    "frage": "Schreibe beide lateinischen Prädikate in der Reihenfolge im Satz. Schreibe danach das deutsche Subjekt nach „aber“ mit Artikel. Trenne die Teile durch Leerzeichen.",
+    "beispiel": "Dominus sedet, sed clāmant servae. → Der Herr sitzt, aber die Sklavinnen rufen.",
     "optionen": [],
     "ok": [
-     "sedet und clāmant",
-     "sedet clāmant"
+     "sedet clāmant die Sklavinnen",
+     "sedet und clāmant die Sklavinnen"
     ],
-    "hilfe": "Frage für beide Satzteile, was die genannten Personen tun.",
-    "warum": "sedet sagt, was der Herr tut. clāmant sagt, was die Sklavinnen tun. Das erste Prädikat steht hinter seinem Subjekt, das zweite davor. sed heißt „aber“.",
+    "hilfe": "Was tun die Personen? Suche beide Verben im Lateinischen. Frage dann im Deutschen nach „aber“ mit „Wer oder was?“",
+    "warum": "sedet sagt, was der Herr tut. clāmant sagt, was die Sklavinnen tun. Das erste Prädikat steht hinter seinem Subjekt, das zweite davor. sed heißt „aber“. Wer handelt nach „aber“? „die Sklavinnen“ ist das zweite deutsche Subjekt.",
     "alternativen": [
-     "dominus und servae",
-     "sedet und servae"
-    ]
+     "sedet clāmant der Herr",
+     "sedet servae die Sklavinnen"
+    ],
+    "rollenpaar": true
    },
    {
     "ziel": "Satzrollen",
@@ -2949,20 +2951,21 @@ const DATA=[
    },
    {
     "ziel": "Satzrollen",
-    "frage": "Schreibe beide Prädikate in der Reihenfolge ab. Verbinde sie mit „und“.",
-    "beispiel": "Properat amīcus, sed dominae sedent.",
+    "frage": "Schreibe beide lateinischen Prädikate in der Reihenfolge im Satz. Schreibe danach das deutsche Subjekt nach „aber“ mit Artikel. Trenne die Teile durch Leerzeichen.",
+    "beispiel": "Properat amīcus, sed dominae sedent. → Der Freund eilt, aber die Herrinnen sitzen.",
     "ok": [
-     "properat und sedent",
-     "properat sedent"
+     "properat sedent die Herrinnen",
+     "properat und sedent die Herrinnen"
     ],
-    "warum": "properat sagt, was der Freund tut. sedent sagt, was die Hausherrinnen tun.",
-    "hilfe": "Was tut der Freund? Was tun die Hausherrinnen?",
+    "warum": "properat sagt, was der Freund tut. sedent sagt, was die Herrinnen tun. Wer handelt nach „aber“? „die Herrinnen“ ist das zweite deutsche Subjekt.",
+    "hilfe": "Was tun die Personen? Suche beide Verben im Lateinischen. Frage dann im Deutschen nach „aber“ mit „Wer oder was?“",
     "phase": "pruefen",
     "typ": "tippen",
     "alternativen": [
-     "amīcus und dominae",
-     "properat und dominae"
-    ]
+     "properat sedent der Freund",
+     "properat dominae die Herrinnen"
+    ],
+    "rollenpaar": true
    },
    {
     "slot": "subjekt-nachprobe",
@@ -3090,7 +3093,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-runden-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-g4i-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 // Für die Redeeinleitung zählt das ergänzte Verb. Satzzeichen werden nicht bewertet.
@@ -3138,7 +3141,7 @@ function tasks(d){
    task(1);card(3);rule(2);task(3);task(4);card(2);
    slot('proper');card(7);task(5);slot('debere');card(6);
    task(6);slot('gruppenuebung');task(7);rule(3);
-   D(4);D(3);D(1);P(0);D(0);L(3);D(6);
+   D(4);D(3);D(1);P(0);L(3);D(0);D(6);
    P(1);P(2);L(4);L(1);D(5);P(3);D(7);
    P(4);P(5);D(2);P(6);L(5);L(0);L(6);
    P(7);L(2);L(7);
@@ -3149,7 +3152,7 @@ function tasks(d){
    D(6);rule(4);rule(5);slot("genus-uebung");slot("genus-begruendung");
    card(1);card(2);task(6);rule(3);rule(8);slot("fach-muster");pause();
    rule(6);slot("artikel-uebung");slot("artikel-begruendung");rule(7);slot("artikel-kontrast");
-   P(0);D(5);D(2);D(3);P(1);D(1);D(4);
+   P(0);D(2);D(5);D(3);P(1);D(1);D(4);
    P(2);L(3);P(3);P(4);P(5);L(6);D(0);
    L(1);P(6);slot("genus-pruefung");L(5);slot("genus-nachprobe");
    L(2);L(4);L(0);slot("artikel-neu");slot("artikel-bekannt");slot("artikel-plural");slot("artikel-grund");
@@ -3179,7 +3182,7 @@ function start(i){
  if(window.speechSynthesis&&window.SpeechSynthesisUtterance)btn('Vorlesen',()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance([p.name,p.tat,p.bedeutung].join('. '));u.lang='de-DE';speechSynthesis.speak(u)},'sp',$('voice'))
  btn('Etappe beginnen',()=>{state.active=true;state.queue=tasks(d);render()})
 }
-// Nur bereits gezeigte Wörter als Ablenkung. Beide Richtungen nutzen dieselben Paare.
+// Nur bereits gezeigte Wörter als Ablenkung. Deutsche Hilfen dürfen keine folgende Lösung vorwegnehmen.
 const contrasts = {
  et:['nōn'], 'nōn':['et'], 'properāre':['labōrāre','clāmāre'],
  'labōrāre':['properāre','sedēre'], 'clāmāre':['properāre','gaudēre'],
@@ -3189,8 +3192,16 @@ const contrasts = {
  'negōtium':['familia','amīca'], nam:['etiam','nunc'], etiam:['nam','sed'],
  nunc:['nam','sed'], sed:['nam','etiam'], 'ōtium':['negōtium','familia']
 }
+const bedeutungsAlternativen={
+ 'dēbēre':['gaudēre','properāre'],
+ serva:['amīca','familia'], dominus:['servus','amīcus'], familia:['domina','serva'],
+ 'ōtium':['familia','dominus'], sed:['nunc','et'], etiam:['nunc','nōn'], nunc:['sed','etiam']
+}
+function hilfswoerter(q){
+ return q.phase==='wortde'&&bedeutungsAlternativen[q.la]||contrasts[q.la]
+}
 function choiceOptions(q){
- const others=q.la?contrasts[q.la].map(la=>{
+ const others=q.la?hilfswoerter(q).map(la=>{
    const w=DATA.flatMap(d=>d.words).find(w=>w.la===la)
    return q.phase==='wortde'?w.de:w.la
  }):q.alternativen
@@ -3225,10 +3236,12 @@ function render(){
  function page(title,html){box(tag,title,html,n,total)}
  const x=step.x
  if(step.phase==='karte'){
+ erneutSichtbar(x)
  page('Wort '+(step.index+1)+' von '+DATA[current].words.length,'<div class="word" lang="la">'+el(x.la)+'</div><h2>'+el(x.de)+'</h2><p>'+el(x.szene)+'</p><div class="hint">'+el(x.hinweis)+'</div>')
  btn('Weiter',next);return
  }
  if(step.phase==='regel'){
+ erneutSichtbar(step)
  page(x.title,'<p>'+el(x.body)+'</p><div class="example">'+el(x.example)+'</div><p>'+el(x.why)+'</p>')
  btn('Weiter',next);return
  }
@@ -3258,7 +3271,7 @@ function render(){
    const assisted=!!state.choice
    if(!assisted&&!skip&&step.typ==='tippen'&&!valid(s,step)){
      state.choice=choiceOptions(step)
-     if(step.la)step.auswahl=contrasts[step.la]
+     if(step.la)step.auswahl=hilfswoerter(step)
      const notiz=step.selbstvergleich?$('erklaerung')?.value:null
      render()
      if(notiz){
@@ -3539,12 +3552,14 @@ function rueckblick(){
  return antwortTag===lerntag()?letzteAntworten:[]
 }
 function merkeAntwort(q){
+ pruefeTagespause(q)
  letzteAntworten=[...rueckblick().slice(-1),q]
  antwortTag=lerntag()
 }
 // Nach einem Wechsel erneut eingeblendete Lösungen schützen, ohne eine
 // zusätzliche Aufgabe zu zählen oder einen anderen Hinweis zu verdrängen.
 function erneutSichtbar(q){
+ pruefeTagespause(q)
  const letzte=rueckblick().at(-1)
  if(!letzte){merkeAntwort(q);return}
  if(letzte===q||letzte.gezeigt?.includes(q))return
@@ -3553,6 +3568,12 @@ function erneutSichtbar(q){
 function zuNah(q,folge){
  return folge.slice(-2).flatMap(x=>[x,...x.gezeigt||[]]).some(x=>{
    if(x.ok===q.ok||(!q.la&&q.ok?.[0]&&norm(x.ok?.[0]||'')===norm(q.ok[0])))return true
+   if(x.phase==='regel'){
+     const inhalt=norm([x.x.title,x.x.body,x.x.example,x.x.why].join(' '))
+     const muster=norm(q.la||q.ok[0])
+     const tokens=(inhalt.match(/\p{L}+/gu)||[]).join(' ')
+     return (' '+tokens+' ').includes(' '+(muster.match(/\p{L}+/gu)||[]).join(' ')+' ')
+   }
    if(!q.la)return false
    if(x.la===q.la||x.auswahl?.includes(q.la))return true
    const text=[x.frage,x.beispiel,...x.ok||[],...x.alternativen||[],...x.optionen||[],x.warum,x.hilfe].join(' ')
@@ -4425,6 +4446,16 @@ function satzbereit(){
  const q=basis.queue.find(x=>!x.retry&&x.ok===DATA[2].tasks[15].ok)
  return !!q&&(basis.results[q.key]?.first===true||st.practice?.[q.key]?.left===0)
 }
+// Ein gerade im Unterricht gezeigtes Ergebnis ist kein freier Tagesabruf.
+// Auch ein in der Pause gezeigter Hinweis darf keinen Aufstieg ermöglichen.
+function tageshinweis(z,q,folge){
+ const la=z.art==='wort'?DATA[z.etappe-1].words.find(w=>w.id+'/bedeutung'===z.id)?.la:null
+ return folge.some(x=>(x.phase||x.id)&&zuNah({...q,la},[x]))
+}
+function pruefeTagespause(x){
+ const f=tagesfrage
+ if(f?.pausiert&&!f.z.vergleich&&tageshinweis(f.z,f.q,[x]))f.hinweis=true
+}
 function tagesplan(s=tagesstand){
  const ziele=s.ziele.filter(z=>{
    const st=session[z.etappe-1]
@@ -4443,7 +4474,10 @@ function tagesplan(s=tagesstand){
    }
    return {...z,satz:true,sekunden:Math.max(z.sekunden??limits.dauer?.grammatik??Faelligkeit.pilot.dauer.grammatik,limits.dauer?.satz??50)}
  })
- return Faelligkeit.plan({...s,ziele:auswahl},limits)
+ const kuerzlich=rueckblick().flatMap(x=>[x,...x.gezeigt||[]]).filter(x=>x.phase||x.id)
+ const frei=kuerzlich.length?auswahl.filter(z=>z.vergleichAm===s.tag||z.faellig>s.tag||
+   z.versuchAm===s.tag||!tageshinweis(z,tagesinhalt(z),kuerzlich)):auswahl
+ return Faelligkeit.plan({...s,ziele:frei},limits)
 }
 function tagesMenue(){
  neuerTag()
@@ -4523,6 +4557,11 @@ function tagesaufgabe(){
  box('Tagesrunde · Übung · '+(z.art==='wort'?'Wortschatz':'Grammatik')+(z.vergleich?' · Vergleich':''),
    (q.form||z.transfer)?(q.verb?'Im Satz':'Im Zusammenhang'):q.frage,
    (q.form||z.transfer?'<p>'+el(q.frage)+'</p><p class="example">':'<p class="word">')+el(q.beispiel)+'</p><form><label for="tagesantwort">Deine Antwort</label><input id="tagesantwort" autocomplete="off" autocapitalize="off" spellcheck="false" required autocorrect="off"><div class="quiet">'+(q.grund?'Satz und Grund mit Leerzeichen trennen.':'Längenstriche sind freiwillig.')+'</div><button type="submit" class="next">Prüfen</button></form>')
+ if(f.hinweis){
+   const info=document.createElement('p')
+   info.textContent='In der Pause war ein Hinweis zu sehen. Diese Antwort zählt als Übung. Morgen versuchst du es wieder ohne Hilfe.'
+   root.querySelector('.inner').append(info)
+ }
  const feld=$('tagesantwort')
  feld.value=f.entwurf
  root.querySelector('form').onsubmit=e=>{
@@ -4543,8 +4582,8 @@ function tagesloesung(f,s){
  const artikel=f.z.id.startsWith('e2-artikel-')
  const nurGrund=!ok&&passtOhneGrund(s,q)
  const muster=q.grund?q.ok[0].slice(0,-q.grund.length-1)+'. — '+q.grund:q.ok[0]
- f.ergebnis=ok?'frei':'offen'
- box('Tagesrunde',ok?'Richtig':s?'Antwort noch offen':'Schau noch einmal hin',
+ f.ergebnis=ok?(f.hinweis?'hilfe':'frei'):'offen'
+ box('Tagesrunde',ok?(f.hinweis?'Richtig mit Hinweis':'Richtig'):s?'Antwort noch offen':'Schau noch einmal hin',
    (s?'<p>Deine Antwort · '+el(s)+'</p>':'')+
    '<p>'+el(q.beispiel)+' → <strong>'+el(muster)+'</strong></p>'+
    '<p>'+el(q.warum)+'</p>'+
@@ -4552,7 +4591,7 @@ function tagesloesung(f,s){
    (nurGrund?'<p>Deine Übersetzung stimmt. Der Grund fehlt oder passt noch nicht. Die Aufgabe bleibt offen.</p>':s&&!ok&&artikel?'<p>Ich konnte die Übersetzung nicht sicher prüfen. Ging es nur um ein Wort oder eine andere Formulierung? Tippe auf „Weiter“. Die Aufgabe bleibt offen.</p>':s&&!ok?'<p>Ich konnte deine Antwort nicht sicher erkennen. Sie bleibt offen. War sie falsch, kannst du das selbst angeben.</p>':'')+
    (f.z.vergleich?'<p>Das war eine Übung. Morgen kommt das Ziel wieder.</p>':''))
  const weiter=()=>{tagesbuchung();tagesaufgabe()}
- if(!f.z.vergleich&&s&&!nurGrund){
+ if(!f.z.vergleich&&s&&!nurGrund&&!(ok&&f.hinweis)){
    btn(ok?'Richtig, aber unsicher':artikel?'Meine Artikelwahl war falsch':'Meine Antwort war falsch',()=>{
      f.ergebnis=ok?'unsicher':'fehler'
      weiter()

@@ -73,13 +73,13 @@ assert.equal(read('Object.keys(state.results).length'),0)
 console.log('E'+(i+1)+' Pause und Rückkehr ohne Wertung OK')
 }
 // Auch dazwischen liegende Aufgaben und Ersatzoptionen können die Antwort zeigen.
-const contrasts=read('contrasts')
+const hilfswoerter=read('hilfswoerter')
 for(const a of queues)for(const [j,q] of a.entries())if(q.la){
  for(const x of a.slice(0,j).filter(x=>x.phase!=='pause').slice(-2)){
    // Erst am Etappenende sind die Nachproben sichtbar. Alle sichtbaren Hilfen bleiben im Test.
    const {nachprobe,...shown}=x
    const visible=JSON.stringify(shown).toLowerCase().match(/\p{L}+/gu)||[]
-   if(x.phase==='wortla')visible.push(...contrasts[x.la])
+   if(x.la)visible.push(...hilfswoerter(x))
    assert.ok(!visible.includes(q.la),'Unmittelbarer Hinweis auf '+q.la+' vor Schritt '+(j+1))
  }
 }

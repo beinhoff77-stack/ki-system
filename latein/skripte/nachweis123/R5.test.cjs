@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const prefix=fs.readFileSync(__dirname+'/R1.test.cjs','utf8').split('function run(')[0]
 const {setup,original}=vm.runInThisContext('(function(require,__dirname){'+prefix+';return {setup,original}})')(require,__dirname)
 const {read}=setup(original)
-const ds=read('DATA'), qs=read('DATA.map(tasks)'), contrasts=read('contrasts')
+const ds=read('DATA'), qs=read('DATA.map(tasks)'), hilfswoerter=read('hilfswoerter')
 const errors=[]
 const check=(ok,msg)=>{if(!ok)errors.push(msg)}
 const words=s=>String(s??'').toLowerCase().match(/\p{L}+/gu)||[]
@@ -21,7 +21,7 @@ function visible(q){
  const s=[q.frage,q.beispiel,q.hilfe,q.warum,...q.ok||[],...q.alternativen||[],...q.optionen||[]]
  if(q.la){
   s.push(q.la)
-  for(const la of contrasts[q.la]||[]){
+  for(const la of hilfswoerter(q)){
    const w=ds.flatMap(d=>d.words).find(w=>w.la===la)
    if(w)s.push(q.phase==='wortde'?w.de:w.la)
   }

@@ -2,7 +2,7 @@
 
 Neueste Meldung oben.
 
-## 2026-11-18 02:00 (Adelaide) – FERTIG
+## 2026-11-18 02:00 (Ortszeit) – FERTIG
 Ergebnis: `inhalte/pruefung/klassen/vorschlag-mindeststand.md`, ein Commit auf `plan-mindeststand`. Nur Vorschlag: Themenliste, Themendateien, Datenbank (nur gelesen) und App unverändert, kein Merge.
 
 **Kern (Tatsachen, gerechnet):**

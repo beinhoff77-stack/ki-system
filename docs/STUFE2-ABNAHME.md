@@ -45,7 +45,7 @@ Browseraufnahmen aus der tatsächlichen Implementierung mit **synthetischen Test
 - Bei einer bereits gebuchten Etappe ist der Wechsel auf andere aktive Suchdaten gesperrt: Claude hat diesen Fall laut Nachricht 301 inzwischen auch serverseitig gesperrt. Die App behält ihre Sperre bei. Die App darf eine Buchung nicht still auf andere Tage übertragen. Ein getrennter Aufenthalt ist möglich. Bitte den gewünschten späteren Umbuchungsablauf gemeinsam klären.
 - Verwerfen eines unbestätigten Vorschlags ist laut Serververtrag keine Papierkorb-Aktion. Der Dialog verspricht deshalb weder Wiederherstellen noch 30 Tage; zugehörige Suchen bleiben erhalten.
 - Die historischen Preise der allgemeinen Merkliste gehören weiterhin zum dort ausdrücklich datierten Suchlauf. Die Etappenansicht trennt aktive Angebote von früheren Preisen.
-- Die Suite verwendet API-Mocks und schreibt keine echten Reisen, Buchungen oder Suchaufträge. Der optionale Kyoto-Test mit echten gelesenen Daten bleibt ohne lokale Eingabedatei übersprungen.
+- Die Suite verwendet API-Mocks und schreibt keine echten Reisen, Buchungen oder Suchaufträge. Der optionale Echtdaten-Test mit echten gelesenen Daten bleibt ohne lokale Eingabedatei übersprungen.
 - Keine Preisüberwachung, externe Buchung oder weitere Serveränderung Bestandteil dieses PR.
 
 ## Nachprüfung Nachricht 301 (A–E)
@@ -67,4 +67,4 @@ Zusätzliche Regressionen `Review301 A–C` und `Review301 D–E`; bestehende Be
 
 Favoriten-Durchsehen berücksichtigt jetzt die gewählte Entscheidungsgruppe und weitere aktive Filter. Ein erneut bestätigter Favorit führt zum nächsten Favoriten; keine offenen Treffer werden eingeschoben. Rückgängig stellt das vorherige Urteil samt Gründen wieder her. Na ja und Weg lassen sich ebenfalls innerhalb ihrer Gruppe durchsehen.
 
-Validierung: vollständige Browsersuite 105 bestanden, 0 Fehler, 1 optionaler Kyoto-Test übersprungen; zusätzlicher Gruppentest Na ja/Weg bestanden. Keine persönlichen Suchdaten geändert. Claude erhält den neuen PR13-Head zur Prüfung vor dem freigegebenen Merge/Deploy.
+Validierung: vollständige Browsersuite 105 bestanden, 0 Fehler, 1 optionaler Echtdaten-Test übersprungen; zusätzlicher Gruppentest Na ja/Weg bestanden. Keine persönlichen Suchdaten geändert. Claude erhält den neuen PR13-Head zur Prüfung vor dem freigegebenen Merge/Deploy.

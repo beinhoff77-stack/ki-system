@@ -4,7 +4,7 @@ Annahme: Der Auftrag kam mit „Klasse N“ ohne Zahl. Gewählt: Klasse 8 (erste
 
 ## Status
 
-## 2026-11-15 15:55 (Adelaide) – STATUS
+## 2026-11-15 15:55 (Ortszeit) – STATUS
 Zweiter Chat mit demselben Auftrag (Klasse 8) hat den fertigen Zweig vorgefunden und nicht neu geschrieben, sondern geprüft:
 - Alle 13 Generatoren neu ausgeführt: JSON identisch mit dem Stand im Zweig.
 - Aufgaben aller 13 Themen wörtlich gleich wie in lernen-app (61e1dde), inhalt_pruefen: OK für alle.

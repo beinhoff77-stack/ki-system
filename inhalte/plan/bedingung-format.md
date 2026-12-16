@@ -74,7 +74,7 @@ Gerechnet wird exakt mit Brüchen. `pruefe` muss wahr oder falsch liefern.
 
 **Offen aus dem Gegenlesen des Mathe-Profis:** In der Muster-Aufgabe 6-K8-1 verraten die Namen der Bedingungen den Lösungsgedanken; Namen werden nach dem ersten Fehlversuch gezeigt. Regel für Autoren: Der Name nennt die Forderung aus dem Aufgabentext, nicht den Weg.
 
-## Teil 1 ist eingespielt (27.11.2026, 10:10 Adelaide)
+## Teil 1 ist eingespielt (27.11.2026, 10:10 Ortszeit)
 Satz des Nutzers: „Rechner Teil 1 einspielen“. Gegenprüfung: Werkstatt 1011 („Ja“). Das Paket war bytegleich mit dem geprüften Stand (lernen-app 24557245). Ein Aufruf, eine Transaktion, alle Prüfungen bestanden:
 - 16 Prüfsummen gleich der Referenz (15 Aufgaben über den echten Bewertungsweg, dazu die Formurteile).
 - Alte Antworttypen ohne Abweichung: auswahl 922, zahl 1 082, text 569, luecken 701, markierung 617 Bewertungen verglichen.

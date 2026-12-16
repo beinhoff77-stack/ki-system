@@ -1699,7 +1699,7 @@ Quelle: Werkstatt-Nachricht 843 (Prüfergebnis ChatGPT zur Prüfbitte 841, Stand
 ## Sollte
 
 **H5 – Rauchtest-Lücken:** Der Test ruft `karte_buchen` direkt auf und setzt `sitzt` künstlich. Ergänzen als zurückgerollte Durchläufe über die echten Wege (`uebung_pruefen_intern`, Trigger `versuch_karte`): erster Fehler → zweiter Versuch; 2 falsche Wiederholungen → offen → wieder gelandet; „sicher“; Bestandsübernahme der Folge; doppelte Aufgabe; Etappe mit wenigen Übungen als echter Fall statt Hinweis.
-**H6 – „heute X Aufgaben selbst gelöst“:** Der Tageswechsel liegt in UTC (`new Date().toISOString().slice(0, 10)`), in Adelaide also am Vormittag. Auf den lokalen Tag des Kindes umstellen (Zeitzone des Kindes aus `lernender.zeitzone`) oder aus den bestätigten Versuchen des Lerntags zählen (dann geräteunabhängig – bevorzugt).
+**H6 – „heute X Aufgaben selbst gelöst“:** Der Tageswechsel liegt in UTC (`new Date().toISOString().slice(0, 10)`), in Zeitzonen östlich von Europa also z. B. erst am Vormittag. Auf den lokalen Tag des Kindes umstellen (Zeitzone des Kindes aus `lernender.zeitzone`) oder aus den bestätigten Versuchen des Lerntags zählen (dann geräteunabhängig – bevorzugt).
 **H7 – Texte:** Tipp-Hinweis sagt noch „zählt nicht für die Serie“ → „zählt nicht als eigene Lösung; unterbricht deine Folge nicht“. Überall prüfen, dass „Serie“ und „Punkte“ aus den Kinder- und Elterntexten verschwunden sind.
 
 ## Bau-Auftrag H, Teil 2: Befunde aus der Prüfung von ChatGPT zu Teil 3 (Mischkarten) und Teil 4 (Expeditionen) – Werkstatt-Nachricht 848

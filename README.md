@@ -35,7 +35,7 @@ Die bestehende Ergebnisansicht nutzt die verfügbare Breite. Die Tabelle enthäl
 
 Schlafzimmer und Betten werden nur aus einer eindeutig zugeordneten Kategorie des Hauptangebots übernommen; keine Vermischung anderer Angebote. Bettentypen werden ausschließlich aus einem gelieferten Textfeld gelesen, nicht aus Namen abgeleitet. Der aktuelle Server liefert meist nur Anzahl/Eindeutigkeit, deshalb steht dort häufig „unbekannt“. K.-o.-Kriterien, Bewertungsgewichte, Scores und A/B-Gruppierung sind unverändert.
 
-Prüfung: vollständige bestehende Browsersuite plus neue Tests für drei Ansichten, gemeinsame Filter/Marker, 50 × 40 Fotos, kompakte Zeilen, Detailzustand, 320/375/390/430 Pixel und große Schrift. Optionaler lokaler Test mit bereits gelesener Kyoto-Antwort: keine echten Schreibaktionen, keine neue Suche. Physisches iPhone/Safari und angemeldeter Live-Test bleiben gesonderte Abnahmen. Die Abschnitte mit älteren Versionsständen weiter unten sind historische Prüfprotokolle.
+Prüfung: vollständige bestehende Browsersuite plus neue Tests für drei Ansichten, gemeinsame Filter/Marker, 50 × 40 Fotos, kompakte Zeilen, Detailzustand, 320/375/390/430 Pixel und große Schrift. Optionaler lokaler Test mit bereits gelesener echter Antwort: keine echten Schreibaktionen, keine neue Suche. Physisches iPhone/Safari und angemeldeter Live-Test bleiben gesonderte Abnahmen. Die Abschnitte mit älteren Versionsständen weiter unten sind historische Prüfprotokolle.
 
 ## Suchablauf
 
@@ -61,7 +61,7 @@ Quellenabdeckung erscheint sowohl während des Laufs als auch im Ergebnis. `deck
 
 Treffer und Karten-Popups zeigen Preisalter, Abrufzeit und belegte/unbelegte Verfügbarkeit. „Belegt“ bezieht sich auf den Abruf, nicht auf eine Garantie aktueller Buchbarkeit. Balkon-Angaben unterscheiden bestätigte Kategorien, widersprüchliche/fehlende Angaben und die gelieferte Filterbewertung. Neue Warncodes bleiben in verständlicher Sprache sichtbar. Sprungknöpfe führen zu Unbewerteten und nach Ausschlussgrund gegliederten Treffern; deren Seitengröße bleibt begrenzt.
 
-„Unterkunft im Detail“ öffnet eine mit Tastatur schließbare Detailansicht: Bild, Zimmerkategorien mit Quelle/Abrufzeit, alle Angebote, getrennte Gästenoten, Teilnoten mit Gewicht, Begründung und Gegenprüfungs-Einwände. Nicht gelieferte Nachweise bleiben unbekannt. Insbesondere werden Noten der Hauptquelle nicht auf weitere Anbieter übertragen. Die in Nachricht 201 angefragten Kategorie-Abrufzeiten und Noten weiterer Quellen wurden mit Nachricht 215 ergänzt und an den 113 Treffern von Kyoto #5 lesend verifiziert.
+„Unterkunft im Detail“ öffnet eine mit Tastatur schließbare Detailansicht: Bild, Zimmerkategorien mit Quelle/Abrufzeit, alle Angebote, getrennte Gästenoten, Teilnoten mit Gewicht, Begründung und Gegenprüfungs-Einwände. Nicht gelieferte Nachweise bleiben unbekannt. Insbesondere werden Noten der Hauptquelle nicht auf weitere Anbieter übertragen. Die in Nachricht 201 angefragten Kategorie-Abrufzeiten und Noten weiterer Quellen wurden mit Nachricht 215 ergänzt und an den 113 Treffern von Suchauftrag #5 lesend verifiziert.
 
 Rückmeldungen bieten Schnell-Gründe als editierbaren Entwurf; erst ein Urteil speichert. Der Verlauf liest mit `unterkunft_suchlauf_lesen {}` die gemeinsame Merkliste aller Reisen und die letzten zehn Suchaufträge. Gemerkte ältere Reisen bleiben enthalten; es gibt keine zusätzliche Einzelabfrage pro Reise. Bilder, Preisstand, Gästenoten und fachliche Ausschlüsse bleiben erkennbar. Ein Direktlink öffnet die richtige Listenseite und fokussiert den gemerkten Treffer. Lesefehler lassen die zuletzt gelesene Merkliste stehen. Links zur Merkliste je Reise erscheinen nur bei `gemerkt>0`. Ein Profil-Link öffnet das vorausgefüllte Suchformular. Rohdaten-Löschung nach 30 Tagen wird erklärt. Die neue Antwortform aus Nachricht 215 wurde live lesend geprüft; die derzeit leere Merkliste wurde dabei nicht verändert.
 
@@ -97,7 +97,7 @@ Der Rückmeldungsbericht wird auf Klick über `unterkunft_rueckmeldung_report` g
 
 ## Viertel entdecken und für die Suche wählen
 
-Wunsch 61 ergänzt `#/viertel`: freie Ortsabfrage, Aufruf aus einem Suchlauf und direkte Links vom Treffer sowie aus dessen Detailansicht. `unterkunft_viertel_lesen` liefert die Übersicht. Die elf Kyoto-Viertel und `zone` der 113 Treffer in Suchauftrag #5 wurden nur gelesen; die Aktionsnamen und Argumente wurden zusätzlich im bereitgestellten `app-api`-Code abgeglichen.
+Wunsch 61 ergänzt `#/viertel`: freie Ortsabfrage, Aufruf aus einem Suchlauf und direkte Links vom Treffer sowie aus dessen Detailansicht. `unterkunft_viertel_lesen` liefert die Übersicht. Die elf Viertel und `zone` der 113 Treffer in Suchauftrag #5 wurden nur gelesen; die Aktionsnamen und Argumente wurden zusätzlich im bereitgestellten `app-api`-Code abgeglichen.
 
 Viertelkarten zeigen Namen, Beschreibung, Familienhinweise, Highlights, Lärm/Preisniveau, acht Noten und sichere Quellenlinks. Fehlende Noten bleiben unbekannt; eine gelieferte Null bleibt 0/10. Automatische Vorschläge sind ausdrücklich ungeprüft. Suchlaufansichten ergänzen Trefferzahl, A-Zahl, besten Rang und Preis-Median je Nacht. Die Erklärung der Noten und die OpenStreetMap-Namensnennung bleiben erreichbar. Anzeige-Filter für ruhig/ÖPNV/Nahversorgung/Gastronomie/Grün/Sehenswürdigkeiten/Zentrumsnähe sowie Sortierung wirken lokal; fehlende Zahlen stehen beim Sortieren hinten.
 
@@ -137,7 +137,7 @@ npm test
 
 **69 Browsertests** prüfen Formular/API-Reihenfolge, Doppelklick, Warteschlange/Bewertung, Abbruch, Fehler/401, unvollständige Antworten, Navigation, Ranking, Sortierung/Filter/Seiten, Rückmeldungen und persönliche Auswahl samt überlappender Lese-/Schreibvorgänge, Fotos/Referrer/Platzhalter, Kartenfilter/Ausschlüsse/Nullkoordinaten/Listensprung, gespeicherte Filter, Lückenfüller-Auswahl/30er-Grenze/Doppelklick/Fehlerwiederherstellung/Kopieren/Status, Reisearten/Kriterien/Profilwechsel/Profil-Speicherung/Katalogfehler, vorläufige Ergebnisse/Polling, Abdeckung/Preisnachweise, Kandidatendialog/Fokus, Schnell-Gründe und Verlauf, globale Merkliste mit älteren Reisen/Lesefehlern/Treffersprung, Schlafzimmer-Standards und Profil-Rundlauf, Viertel/Karte/Ortswechsel/Entscheidungen/Ermittlung und deren Fehlerfälle, Markdown/Links, mobile und Tablet-Breiten, Tastaturbedienung sowie Offline-Hülle/Cache-Isolation und das Update mit bereits gefülltem HTTP-Cache. Die Tests verwenden synthetische Antworten und starten keine echte Suche, Auswahländerung oder Rückmeldung. Fotos und Kartenkacheln werden in den Tests simuliert, ohne externe Kartendienste abzufragen. Screenshots liegen ignoriert in `test-results/`.
 
-Am 16.10.2026 wurden Suchlauf #2 und der Rückmeldungsbericht über den vorhandenen Lesezugang geprüft; ihre Daten werden nicht eingecheckt. Claudes Kyoto-Lauf #5 wurde durch diese UI-Arbeiten nicht gestartet, gestoppt oder verändert.
+Am 16.10.2026 wurden Suchlauf #2 und der Rückmeldungsbericht über den vorhandenen Lesezugang geprüft; ihre Daten werden nicht eingecheckt. Claudes Suchlauf #5 wurde durch diese UI-Arbeiten nicht gestartet, gestoppt oder verändert.
 
 Claude hat die Schnittstellen in Werkstatt-Nachricht 165 geprüft und die App nach der Pflichtkorrektur `route` als freigabefähig bewertet. Die Korrektur ist in 0.10.1 enthalten. Der Nutzer hat am 16.10.2026 die Veröffentlichung von App 0.10.x ausdrücklich freigegeben. Der anschließende angemeldete Browser-Live-Test mit dem vorhandenen Suchauftrag #5 wird mit dem Veröffentlichungsstand in Wunsch 41 dokumentiert. Die automatisierten Browserprüfungen ersetzen diese Abnahme nicht.
 
@@ -148,7 +148,7 @@ Werkstatt-Wunsch 41: App-Verantwortung bei ChatGPT, Backend bei Claude. Vor Änd
 Der Ausbau 0.11.0 gehört zu Wunsch 50 (Fotos/Karte) und Wunsch 33 (Filter/Auswahl). Die für 0.10.x erteilte Veröffentlichungserlaubnis ersetzt nicht die Abnahme dieses Ausbaus. Ausbau 0.12.0 ergänzt Wunsch 51 (Lückenfüller) in einem eigenen Folge-PR. Ausbau 0.13.0 ergänzt Wunsch 54 (erweiterte Suche/Suchprofile); 0.14.1 ergänzt Wunsch 57 (Konzept-Abgleich und Fokuskorrektur). Ausbau 0.15.1 ergänzt Wunsch 61, die App-Korrekturen aus Gegenprüfung 211 und die Anbindung der Serverkorrektur 215 einschließlich gemeinsamer Merkliste (Wunsch 62).
 
 
-### Kyoto-Abgleich (App 0.10.1)
+### Viertel-Abgleich (App 0.10.1)
 
 Historischer Stand vor Claudes Budgetkorrektur aus Nachricht 170. Aktuell nach der Korrektur: A16, B23, unbewertet48, ausgeschlossen26. Der neue Lesevertrag liefert 113 Fotos und 34 Stationen. Die App-Arbeiten haben diese Daten nicht verändert.
 
@@ -163,7 +163,7 @@ Werkstatt-Nachricht 162 und Suchlauf #5 wurden lesend abgeglichen: 143 gesammelt
 - „Weitere suchen“ verlangt den Kostenhinweis zu bestätigen und startet `unterkunft_suche_starten` für den vorhandenen Auftrag. Nach Fertigstellung zählt die UI die Treffer der bestätigten Runde, zeigt „X neue Unterkünfte“ und öffnet bei neuen Treffern Tinder. Null neue zeigt den Hinweis auf ausgeschöpfte Filter.
 - Die vorhandene Gehzeit ist eine Gehzeit **zur Station**; dies steht neben dem Wert. Es wird keine Gehzeit zum Stadtziel erfunden. Nicht gelieferte Raucher-/Stornodaten bleiben unbekannt.
 
-Validierung: 84 Browsertests bestanden, ein optionaler Kyoto-Echtdaten-Test ohne Fixture übersprungen. Testbrowser: Chromium 153 über `PW_TEST_EXECUTABLE`; regulärer Playwright-Download in dieser Arbeitsumgebung fehlgeschlagen. Sämtliche Schreibtests verwenden synthetische Serverantworten, keine echten Suchläufe oder Urteile. Prüfung von physischem iPhone/Safari und angemeldeter Live-API steht aus. Version 0.17.0 / Cache v27 vorbereitet, **nicht veröffentlicht**. Die Gründe `zu_klein`, `laerm`, `ausstattung` wurden von Claude in Nachricht 251 serverseitig bestätigt.
+Validierung: 84 Browsertests bestanden, ein optionaler Echtdaten-Test ohne Fixture übersprungen. Testbrowser: Chromium 153 über `PW_TEST_EXECUTABLE`; regulärer Playwright-Download in dieser Arbeitsumgebung fehlgeschlagen. Sämtliche Schreibtests verwenden synthetische Serverantworten, keine echten Suchläufe oder Urteile. Prüfung von physischem iPhone/Safari und angemeldeter Live-API steht aus. Version 0.17.0 / Cache v27 vorbereitet, **nicht veröffentlicht**. Die Gründe `zu_klein`, `laerm`, `ausstattung` wurden von Claude in Nachricht 251 serverseitig bestätigt.
 
 
 ### 0.18.0 · Integrierter PR9/PR10 (Nachricht 251)
@@ -174,7 +174,7 @@ Tinder überspringt bewertete Treffer einschließlich „Na ja“. Ausnahme: ein
 
 Die drei zusätzlichen PR9-Browsertests wurden in die gemeinsame Suite übernommen und an den vorrangigen Vertrag aus Nachricht 241 angepasst (kein wiederholtes Na-ja am Rundenende, explizites Speichern optionaler Gründe, Tinder als dritte Ansicht). Zusätzliche Integrationstests prüfen Anbieter-Rückkehr, widersprüchlichen Status und zehn Favoriten im Paarvergleich. Version 0.18.0 / Service-Worker-Cache v28. Kein Merge oder Deploy; abschließende Prüfung durch Claude erforderlich.
 
-Validierung des integrierten Standes: 89 Browsertests bestanden, 0 Fehler; ein optionaler Kyoto-Echtdaten-Test ohne Fixture übersprungen (90 insgesamt). Chromium 153 über `PW_TEST_EXECUTABLE=/tmp/w71-chromium npm test`. Mobile Darstellung und Tabellenabmessungen geprüft. Keine echten API-Schreibaktionen in den Tests.
+Validierung des integrierten Standes: 89 Browsertests bestanden, 0 Fehler; ein optionaler Echtdaten-Test ohne Fixture übersprungen (90 insgesamt). Chromium 153 über `PW_TEST_EXECUTABLE=/tmp/w71-chromium npm test`. Mobile Darstellung und Tabellenabmessungen geprüft. Keine echten API-Schreibaktionen in den Tests.
 
 ### 0.18.1 · Tinder kompakter und ruhiger bedienen (Wunsch 73)
 
@@ -184,7 +184,7 @@ Gründe öffnen sich nach einem Urteil nur auf „Gründe ergänzen“ in einem 
 
 Prüfung: automatisierte Browser-Bedienprobe mit synthetischen Unterkünften; Screenshots vor/nach Änderung, Breiten 320/375/390/430 und Desktop1440. Prüfungen auf unveränderte Kartenposition nach Urteil, sichtbare mindestens44px-Entscheidungsknöpfe, Gründe-Entwurf/Speichern, Fotopersistenz, vertikale Touch-Geste ohne Urteil und Fokus-Rückkehr aus Details. Der separate interaktive Cloud-Browser konnte den lokalen Prüfserver nicht erreichen; die Live-App war dort nicht angemeldet. Deshalb keine Behauptung eines angemeldeten Live-Anwendertests. Version0.18.1/Cachev29 zur Gegenprüfung; Veröffentlichung separat.
 
-Validierung: vollständige Suite 90 bestanden / 0 Fehler / 1 optionaler Kyoto-Test ohne Fixture übersprungen (91 insgesamt), Chromium153. Abschließende Layout-Bedienprobe nach Desktop-Höhenbegrenzung ebenfalls bestanden.
+Validierung: vollständige Suite 90 bestanden / 0 Fehler / 1 optionaler Echtdaten-Test ohne Fixture übersprungen (91 insgesamt), Chromium153. Abschließende Layout-Bedienprobe nach Desktop-Höhenbegrenzung ebenfalls bestanden.
 
 ### 0.18.2 · Stufe 1 App (Wunsch 78, Nachricht 283)
 
@@ -192,4 +192,4 @@ Optionale Details und der Vierteleinstieg zeigen kein wörtliches `null` mehr. P
 
 Aufbauend auf dem noch ungemergten PR11; kein neuer Grafikumbau. Etappenverwaltung, Zuordnung und Papierkorb folgen gemäß Nachricht 283 erst in Stufe 2. Version 0.18.2 / Cache v30; kein Merge oder Deploy.
 
-Validierung: vollständige Chromium-Browsersuite mit synthetischen API-Antworten, einschließlich neuer Regression bei 320px (Viertelknopf, lange Favoritennamen, mindestens 44px große Pfeile), Ansichtswechsel und Desktop-Seitenmarke. Ein optionaler Kyoto-Echtdaten-Test benötigt eine separate Fixture; keine echten API-Schreibaktionen. Abschließendes Ergebnis: 91 bestanden, 0 Fehler, 1 optionaler Kyoto-Test ohne Fixture übersprungen (92 insgesamt).
+Validierung: vollständige Chromium-Browsersuite mit synthetischen API-Antworten, einschließlich neuer Regression bei 320px (Viertelknopf, lange Favoritennamen, mindestens 44px große Pfeile), Ansichtswechsel und Desktop-Seitenmarke. Ein optionaler Echtdaten-Test benötigt eine separate Fixture; keine echten API-Schreibaktionen. Abschließendes Ergebnis: 91 bestanden, 0 Fehler, 1 optionaler Echtdaten-Test ohne Fixture übersprungen (92 insgesamt).

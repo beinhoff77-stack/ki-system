@@ -1,6 +1,6 @@
 # Postfach potenz-teilen (Sechsundzwanzigste Runde: Potenzgesetze in zwei eigene Flüge teilen)
 
-Neueste Meldung oben. Zeiten: Sechsundzwanzigste Runde Ortszeit Adelaide (UTC+10:30), ab der Achtundzwanzigsten Runde Europe/Berlin.
+Neueste Meldung oben. Zeiten: Sechsundzwanzigste Runde Ortszeit des Nutzers, ab der Achtundzwanzigsten Runde Europe/Berlin.
 
 ## 2026-11-21 01:09 – FERTIG: Potenz Runde 29
 

@@ -3293,7 +3293,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-g5-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-g5a-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 // Für die Redeeinleitung zählt das ergänzte Verb. Satzzeichen werden nicht bewertet.
@@ -4775,7 +4775,7 @@ function tagesaufgabe(){
  const f=tagesfrage??={z,q:tagesinhalt(z),ms:0,entwurf:''}
  f.pausiert=false
  const q=f.q
- box('Tagesrunde · Übung · '+(z.art==='wort'?'Wortschatz':'Grammatik')+(z.vergleich?' · Vergleich':''),
+ box('Tagesrunde · Übung · '+(z.art==='wort'?'Wortschatz':'Grammatik')+(z.vergleich?' · Vergleich ohne Wertung':''),
    (q.form||z.transfer)?(q.verb?'Im Satz':'Im Zusammenhang'):q.frage,
    (q.form||z.transfer?'<p>'+el(q.frage)+'</p><p class="example">':'<p class="word">')+el(q.beispiel)+'</p><form><label for="tagesantwort">Deine Antwort</label><input id="tagesantwort" autocomplete="off" autocapitalize="off" spellcheck="false" required autocorrect="off"><div class="quiet">'+(q.grund?'Satz und Grund mit Leerzeichen trennen.':'Längenstriche sind freiwillig.')+'</div><button type="submit" class="next">Prüfen</button></form>')
  if(f.hinweis){
@@ -4793,26 +4793,52 @@ function tagesaufgabe(){
  btn('Weiß ich noch nicht',()=>tagesloesung(f,''),'wide')
  tageszeit(true)
 }
+// Nur eindeutige Gegenbeispiele automatisch als Fehler buchen.
+// Freie Alternativen, unklare Texte und Antworten mit Hilfe nicht abwerten.
+function eindeutigerTagesfehler(q,s,z){
+ const x=norm(s)
+ if(!x||z.vergleich||q.grund||valid(s,q))return false
+ if(knownWrong(s,q))return true
+ if(z.art==='wort'){
+   if(z.transfer)return false
+   const woerter=DATA.flatMap(d=>d.words)
+   const w=woerter.find(w=>w.id+'/bedeutung'===z.id)
+   if(!w||w.ok.some(v=>norm(v)===x))return false
+   const kontraste=hilfswoerter({la:w.la,phase:'wortde'})||[]
+   return woerter.some(v=>kontraste.includes(v.la)&&norm(v.de)===x)
+ }
+ const ziel=norm(q.ok[0])
+ switch(z.id){
+  case 'e3-et':return ziel.endsWith('nt')&&[ziel.slice(0,-2)+'t',ziel.slice(0,-2)+'re'].includes(x)
+  case 'e1-stamm':return x===ziel+'re'
+  case 'e1-gruppe':return /^(a|e)([- ]?konjugation)?$/.test(x)&&ziel[0]!==x[0]
+  case 'e2-ae':case 'e2-i':case 'e3-neutrum':
+   if(q.formenpaar)return valid(s,{...q,ok:[ziel.split(' ').reverse().join(' ')]})
+   return x===({'e2-ae':ziel.slice(0,-1),'e2-i':ziel.slice(0,-1)+'us','e3-neutrum':ziel.slice(0,-1)+'um'})[z.id]
+  default:return false
+ }
+}
 function tagesloesung(f,s){
  if(f!==tagesfrage||f.ergebnis||f.pausiert)return
  // Der Abgabetag zählt. Ein schon angezeigtes Ergebnis und ein Vergleich
  // bleiben beim ursprünglichen Versuch.
  if(!f.z.vergleich)neuerTag()
  const q=f.q,ok=valid(s,q)
+ const falsch=!ok&&!f.hinweis&&eindeutigerTagesfehler(q,s,f.z)
  merkeAntwort({...q,la:DATA.flatMap(d=>d.words).find(w=>w.id+'/bedeutung'===f.z.id)?.la})
  const artikel=f.z.id.startsWith('e2-artikel-')
  const nurGrund=!ok&&passtOhneGrund(s,q)
  const muster=q.grund?q.ok[0].slice(0,-q.grund.length-1)+'. — '+q.grund:q.ok[0]
- f.ergebnis=ok?(f.hinweis?'hilfe':'frei'):'offen'
- box('Tagesrunde',ok?(f.hinweis?'Richtig mit Hinweis':'Richtig'):s?'Antwort noch offen':'Schau noch einmal hin',
+ f.ergebnis=ok?(f.hinweis?'hilfe':'frei'):falsch&&!f.z.vergleich?'fehler':'offen'
+ box('Tagesrunde',falsch?'Diese Antwort ist falsch':ok?(f.hinweis?'Richtig mit Hinweis':'Richtig'):s?'Antwort noch offen':'Schau noch einmal hin',
    (s?'<p>Deine Antwort · '+el(s)+'</p>':'')+
    '<p>'+el(q.beispiel)+' → <strong>'+el(muster)+'</strong></p>'+
    '<p>'+el(q.warum)+'</p>'+
    (ok?'':'<p>'+el(q.hilfe)+'</p>')+
-   (nurGrund?'<p>Deine Übersetzung stimmt. Der Grund fehlt oder passt noch nicht. Die Aufgabe bleibt offen.</p>':s&&!ok&&artikel?'<p>Ich konnte die Übersetzung nicht sicher prüfen. Ging es nur um ein Wort oder eine andere Formulierung? Tippe auf „Weiter“. Die Aufgabe bleibt offen.</p>':s&&!ok?'<p>Ich konnte deine Antwort nicht sicher erkennen. Sie bleibt offen. War sie falsch, kannst du das selbst angeben.</p>':'')+
+   (falsch?'':nurGrund?'<p>Deine Übersetzung stimmt. Der Grund fehlt oder passt noch nicht. Die Aufgabe bleibt offen.</p>':s&&!ok&&artikel?'<p>Ich konnte die Übersetzung nicht sicher prüfen. Ging es nur um ein Wort oder eine andere Formulierung? Tippe auf „Weiter“. Die Aufgabe bleibt offen.</p>':s&&!ok?'<p>Ich konnte deine Antwort nicht sicher erkennen. Sie bleibt offen. War sie falsch, kannst du das selbst angeben.</p>':'')+
    (f.z.vergleich?'<p>Das war eine Übung. Morgen kommt das Ziel wieder.</p>':''))
  const weiter=()=>{tagesbuchung();tagesaufgabe()}
- if(!f.z.vergleich&&s&&!nurGrund&&!(ok&&f.hinweis)){
+ if(!f.z.vergleich&&!falsch&&s&&!nurGrund&&!(ok&&f.hinweis)){
    btn(ok?'Richtig, aber unsicher':artikel?'Meine Artikelwahl war falsch':'Meine Antwort war falsch',()=>{
      f.ergebnis=ok?'unsicher':'fehler'
      weiter()

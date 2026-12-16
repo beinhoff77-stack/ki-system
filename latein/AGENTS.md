@@ -41,3 +41,8 @@ Für kritische und wichtige Änderungen im Regelfall eine unabhängige Prüfrund
 
 ## Selbstoptimierung
 Erkannte Fehler sofort nach Risiko behandeln. Nach jeweils fünf größeren Arbeitspaketen die Kennzahlen aus rollen/LIESMICH.md auswerten, zusätzlich Erreichbarkeit bei Zwischenfragen und Nutzen der Prüfrunden bewerten. Fehlende Messwerte offenlassen. Bei Meilensteinen die Arbeitsweise insgesamt prüfen, einschließlich neuer Modelle, Werkzeuge und fertiger Software. Nutzen, Umstellungsaufwand und Risiken mit der bisherigen Lösung vergleichen. Kleine operative Verbesserungen eigenständig umsetzen und Erkenntnisse in ERFAHRUNGEN.md festhalten. Grundlegende Änderungen mit dem Nutzer abstimmen. Keine automatische Zeitplanung allein aufgrund dieser Regel.
+
+## Getrennte Prüfungen durch Claude · 17.12.2026
+Für jede neue oder geänderte Unterrichtsfassung mit Code zwei getrennte Prüfbitten und zwei unabhängige Urteile zur selben unveränderlichen Fassung. Erst die fachliche und didaktische Prüfung mit Blindlauf, dann die technische Codeprüfung mit eigener Bewertung. Bei reinen Codeänderungen immer die technische Prüfung, betroffene Lernwege zusätzlich fachlich prüfen.
+Die Codeprüfung umfasst Architektur, Wartbarkeit, Konfiguration, Lernlogik, Zustandswechsel, Fehlerfälle, Datenhaltung, Kindertrennung, Datenschutz, Sicherheit, Leistung und Testlücken. Nicht vorhandene Funktionen als ungeprüft kennzeichnen. Technische Entscheidungen ausdrücklich hinterfragen.
+Je Befund Ort, Auswirkung, Schwere, Korrektur oder begründete Abweichung und Nachtest dokumentieren. Offene Punkte im Projektstatus fortführen. Ändert sich die Prüffassung, betroffene Teile und Abhängigkeiten erneut unabhängig prüfen. Eine fehlende oder negative Pflichtprüfung schließt die Freigabe aus.

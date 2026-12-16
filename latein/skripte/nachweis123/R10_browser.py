@@ -22,6 +22,11 @@ with sync_playwright() as engine:
    const key=state.queue.find(q=>q.typ==='wahl'&&q.phase==='pruefen')?.key
    const word=state.queue.find(q=>q.phase==='wortla').key
    const submit=(q,fail)=>{
+     if(q.selbstvergleich){
+       check(!$('abgleich').open,'Erklärung vorab sichtbar')
+       $('erklaerung').value='Probe'
+       $('abgleich').open=true
+     }
      if(fail&&q.key===key)click(q.optionen.find(x=>!valid(x,q)))
      else if(fail&&q.key===word){
        $('answer').value='?';click('Prüfen')
@@ -39,10 +44,13 @@ with sync_playwright() as engine:
    while(step&&n++<120){
      if(!step.typ){click('Weiter');continue}
      submit(step,true)
-     check(!document.querySelector('details[open]'),'first answer expanded')
+     check(!document.querySelector('#result details[open]'),'first answer expanded')
      click('Weiter')
    }
    click('Später üben')
+   for(const label of ['Latein → Deutsch','Deutsch → Latein']){
+     check($('root').innerText.replace(/ +/g,' ').includes(label+' · 0 von '+DATA[i].words.length),'Erstbericht '+label)
+   }
    const snapshot=JSON.stringify(state.results),initial=practiceList(state).length
    check(initial===learningEvidence(state,DATA[i]).required.length,'missing first misses')
    let counts=[]
@@ -54,7 +62,7 @@ with sync_playwright() as engine:
      while(!state.done){
        const q=step,fail=round===0&&(q.key===word||q.key===key)
        submit(q,fail)
-       check(!!document.querySelector('details[open]')===(fail&&q.key===key),'extra explanation '+JSON.stringify([i,q.key,key,word,state.practice[q.key],document.querySelector('details')?.outerHTML]))
+       check(!!document.querySelector('#result details[open]')===(fail&&q.key===key),'extra explanation '+JSON.stringify([i,q.key,key,word,state.practice[q.key],document.querySelector('details')?.outerHTML]))
        const before=JSON.stringify(state.practice)
        resume()
        check(before===JSON.stringify(state.practice),'pause counted twice')

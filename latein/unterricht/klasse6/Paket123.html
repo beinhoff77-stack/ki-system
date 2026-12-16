@@ -473,7 +473,7 @@ const DATA=[
     "ziel": "Übersetzen",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Schreibe diese Wortgruppe auf Latein. Behalte die Reihenfolge bei.",
+    "frage": "Schreibe die Wortgruppe mit deinen lateinischen Lernwörtern. Behalte die Reihenfolge bei.",
     "beispiel": "sitzen und rufen",
     "optionen": [],
     "ok": [
@@ -807,8 +807,8 @@ const DATA=[
    {
     "title": "Wenn das Wort auf -us endet",
     "body": "Bei unseren Nomen auf -us wird im Nominativ Plural aus -us ein langes -ī. Der Teil vor der Endung bleibt gleich. Diesen Basisteil nennt man Wortstock.",
-    "example": "amīc | us → amīc | ī",
-    "why": "Bei amīcus und amīcī bleibt amīc gleich. Wenn du Wortstock und Endung trennst, schreibst du zum Beispiel „amīc us“."
+    "example": "amīc | us · Wortstock amīc und Endung -us",
+    "why": "Lass bei amīcus den Wortstock stehen und ersetze -us durch -ī. Wenn du Wortstock und Endung trennst, schreibst du zum Beispiel „amīc us“."
    },
    {
     "title": "Eine Gruppe zählt als eins",
@@ -825,7 +825,7 @@ const DATA=[
    {
     "title": "Latein und Deutsch vergleichen",
     "body": "Schau im Lateinischen auf die Endung. Bei den Nomen dieser Etappe zeigt -us im Nominativ Singular das Maskulinum und -a das Femininum. Das gilt nur für unsere Beispiele.",
-    "example": "dominus → Maskulinum · der Herr. Für den Vergleich schreibst du „Maskulinum der“.",
+    "example": "dominus → Maskulinum · der Herr. Für den Vergleich schreibst du zuerst das lateinische Genus und dann den deutschen Artikel.",
     "why": "domina → Femininum · die Herrin. Prüfe beide Sprachen getrennt. Das Genus kann sich beim Übersetzen ändern."
    },
    {
@@ -919,19 +919,19 @@ const DATA=[
    {
     "ziel": "Mehrzahl auf -ī",
     "phase": "ueben",
-    "typ": "wahl",
-    "frage": "Welches Schild passt zu mehreren Freunden?",
+    "typ": "tippen",
+    "frage": "Schreibe den Nominativ Plural für mehrere Freunde.",
     "beispiel": "amīcus → mehrere",
-    "optionen": [
-     "amīcae",
-     "amīcī",
-     "amīcus"
-    ],
+    "optionen": [],
     "ok": [
      "amīcī"
     ],
     "hilfe": "Die Angabe „Freunde“ soll zu amīcus passen. Achte auf die Gruppe auf -us.",
-    "warum": "Aus amīc-us wird amīc-ī. amīcae bezeichnet Freundinnen."
+    "warum": "Aus amīc-us wird amīc-ī. amīcae bezeichnet Freundinnen.",
+    "alternativen": [
+     "amīcae",
+     "amīcus"
+    ]
    },
    {
     "ziel": "Mehrzahl auf -ī",
@@ -1024,7 +1024,7 @@ const DATA=[
     "ziel": "Mehrzahl auf -ae",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Übersetze ins Lateinische. Schreibe ein Wort im Nominativ Plural.",
+    "frage": "Nimm das passende Lernwort. Schreibe es auf Latein im Nominativ Plural.",
     "beispiel": "mehrere Sklavinnen",
     "optionen": [],
     "ok": [
@@ -1041,7 +1041,7 @@ const DATA=[
     "ziel": "Mehrzahl auf -ae",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Übersetze ins Lateinische. Schreibe ein Wort im Nominativ Plural.",
+    "frage": "Nimm das passende Lernwort. Schreibe es auf Latein im Nominativ Plural.",
     "beispiel": "mehrere Familien",
     "optionen": [],
     "ok": [
@@ -1057,7 +1057,7 @@ const DATA=[
      "ziel": "Mehrzahl auf -ae",
      "phase": "pruefen",
      "typ": "tippen",
-     "frage": "Übersetze ins Lateinische. Schreibe ein Wort im Nominativ Plural.",
+     "frage": "Nimm das passende Lernwort. Schreibe es auf Latein im Nominativ Plural.",
      "beispiel": "mehrere Freundinnen",
      "ok": [
       "amīcae"
@@ -1074,7 +1074,7 @@ const DATA=[
     "ziel": "Mehrzahl auf -ī",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Übersetze ins Lateinische. Schreibe ein Wort im Nominativ Plural.",
+    "frage": "Nimm das passende Lernwort. Schreibe es auf Latein im Nominativ Plural.",
     "beispiel": "mehrere Sklaven",
     "optionen": [],
     "ok": [
@@ -1091,7 +1091,7 @@ const DATA=[
     "ziel": "Mehrzahl auf -ī",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Übersetze ins Lateinische. Schreibe ein Wort im Nominativ Plural.",
+    "frage": "Nimm das passende Lernwort. Schreibe es auf Latein im Nominativ Plural.",
     "beispiel": "mehrere Herren",
     "optionen": [],
     "ok": [
@@ -1107,7 +1107,7 @@ const DATA=[
      "ziel": "Mehrzahl auf -ī",
      "phase": "pruefen",
      "typ": "tippen",
-     "frage": "Übersetze ins Lateinische. Schreibe ein Wort im Nominativ Plural.",
+     "frage": "Nimm das passende Lernwort. Schreibe es auf Latein im Nominativ Plural.",
      "beispiel": "mehrere Freunde",
      "ok": [
       "amīcī"
@@ -1925,8 +1925,8 @@ const DATA=[
    {
     "title": "Noch eine Mehrzahl",
     "body": "„Das Buch“ ist sächlich. Dieses Genus heißt Neutrum. Im Deutschen zeigt „das“ im Nominativ Singular ein Neutrum an. Die beiden neuen Nomen auf -um gehören zum Neutrum und zur o-Deklination. Ihr Nominativ Plural endet auf -a.",
-    "example": "negōtium → negōtia · eine Aufgabe → mehrere Aufgaben. Das Genus kann in beiden Sprachen verschieden sein. Hier steht im Deutschen „die Aufgabe“ (Femininum).",
-    "why": "Ein -a am Ende kann beides sein. amīca ist eine Freundin. negōtia sind mehrere Aufgaben. Vergleiche immer mit der Einzahlform im Nominativ."
+    "example": "negōtium (eine Aufgabe) · Tausche für mehrere Aufgaben -um gegen -a. Das Genus kann in beiden Sprachen verschieden sein. Hier steht im Deutschen „die Aufgabe“ (Femininum).",
+    "why": "Am Ende kann -a Einzahl oder Mehrzahl zeigen. Vergleiche mit der Lernform. Zurück zur Einzahl geht es hier so: amīcae → amīca. Bei den Lernwörtern auf -us wird -ī wieder zu -us, beim Neutrum -a wieder zu -um."
    },
    {
     "title": "Wer macht was?",
@@ -1975,19 +1975,19 @@ const DATA=[
    {
     "ziel": "Neutrum",
     "phase": "ueben",
-    "typ": "wahl",
-    "frage": "Wähle die richtige Form für mehrere Aufgaben.",
+    "typ": "tippen",
+    "frage": "Schreibe den Nominativ Plural für mehrere Aufgaben.",
     "beispiel": "negōtium",
-    "optionen": [
-     "negōtia",
-     "negōtium",
-     "amīca"
-    ],
+    "optionen": [],
     "ok": [
      "negōtia"
     ],
     "hilfe": "Behalte den Wortanfang. Welche Endung ersetzt -um?",
-    "warum": "negōti-um wird zu negōti-a. Die Endung -a zeigt hier eine Mehrzahl."
+    "warum": "negōti-um wird zu negōti-a. Die Endung -a zeigt hier eine Mehrzahl.",
+    "alternativen": [
+     "negōtium",
+     "amīca"
+    ]
    },
    {
     "ziel": "Neutrum",
@@ -2246,7 +2246,7 @@ const DATA=[
     "ziel": "Neutrum",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Übersetze ins Lateinische. Schreibe ein Wort im Nominativ Plural.",
+    "frage": "Nimm das passende Lernwort. Schreibe es auf Latein im Nominativ Plural.",
     "beispiel": "freie Zeiten (mehrere Zeiten der Ruhe)",
     "optionen": [],
     "ok": [
@@ -2278,19 +2278,21 @@ const DATA=[
    {
     "ziel": "Neutrum",
     "phase": "pruefen",
-    "typ": "wahl",
-    "frage": "Bei welchem Paar steht zuerst Einzahl und danach Mehrzahl?",
-    "beispiel": "",
-    "optionen": [
-     "amīca und negōtia",
-     "ōtia und serva",
-     "negōtia und ōtia"
-    ],
+    "typ": "tippen",
+    "frage": "Alle Formen stehen im Nominativ. Finde die beiden Mehrzahlformen. Schreibe nur ihre lateinischen Einzahlformen in derselben Reihenfolge mit einem Leerzeichen.",
+    "formenpaar": true,
+    "beispiel": "amīca · amīcī · negōtia",
+    "optionen": [],
     "ok": [
-     "amīca und negōtia"
+     "amīcus negōtium",
+     "amīcus und negōtium"
     ],
-    "hilfe": "Die Endung -a verrät nicht alles. Rufe dir zu jedem Wort die Einzahl ins Gedächtnis.",
-    "warum": "Bei amīca zeigt -a hier die Einzahl der a-Deklination. Bei den sächlichen Nomen der o-Deklination wie negōtium und ōtium zeigt -a dagegen die Mehrzahl."
+    "hilfe": "Welche Wörter nennen mehrere Freunde oder Aufgaben? Gehe jeweils zur Lernform zurück.",
+    "warum": "amīca ist schon Einzahl. Aus amīcī wird amīcus. Das Neutrum negōtia hat im Singular die Endung -um. Es heißt negōtium.",
+    "alternativen": [
+     "amīcī negōtia",
+     "amīca negōtium"
+    ]
    },
    {
     "ziel": "Verbzahl",
@@ -2574,20 +2576,21 @@ const DATA=[
    {
     "ziel": "Verbzahl",
     "phase": "ueben",
-    "typ": "wahl",
+    "typ": "tippen",
     "slot": "nunc",
-    "frage": "Welche Übersetzung ergänzt ein passendes Pronomen und gibt die Zeit richtig wieder?",
-    "beispiel": "Nunc sedet.",
-    "optionen": [
-     "Jetzt sitzen sie.",
-     "Jetzt sitzt er.",
-     "Er sitzt nicht."
-    ],
+    "frage": "Übersetze beide Sätze mit den Lernwörtern. Beginne jeden Satz mit dem Wort für „jetzt“. Schreibe jeweils zwei Wörter.",
+    "formenpaar": true,
+    "beispiel": "properāre (eilen) · Jetzt eilt sie. Jetzt eilen sie.",
+    "optionen": [],
     "ok": [
-     "Jetzt sitzt er."
+     "Nunc properat. Nunc properant."
     ],
-    "hilfe": "Achte auf die Zeitangabe und auf die Endung des Verbs.",
-    "warum": "nunc bedeutet „jetzt“. Das -t ohne n zeigt die Einzahl. Je nach Geschichte passt auch „Jetzt sitzt sie“."
+    "hilfe": "Nimm -re weg. Welche Endung brauchst du für eine Person und welche für mehrere?",
+    "warum": "Der Stamm ist properā-. Vor -t und -nt ist das a kurz. Nunc properat. → Jetzt eilt sie. Nunc properant. → Jetzt eilen sie. nunc heißt „jetzt“. Das Pronomen ergänzt du im Deutschen.",
+    "alternativen": [
+     "Nunc properant. Nunc properat.",
+     "Nunc properat. Nunc properat."
+    ]
    },
    {
     "slot": "sed",
@@ -2906,19 +2909,20 @@ const DATA=[
   "parallel": [
    {
     "ziel": "Neutrum",
-    "frage": "Ordne die Nomen. Schreibe zuerst die Einzahl und dann die Mehrzahl. Verbinde sie mit „und“.",
-    "beispiel": "ōtia · serva",
+    "frage": "Alle Formen stehen im Nominativ. Finde die beiden Mehrzahlformen. Schreibe nur ihre lateinischen Einzahlformen in derselben Reihenfolge mit einem Leerzeichen.",
+    "formenpaar": true,
+    "beispiel": "ōtia · serva · dominae",
     "ok": [
-     "serva und ōtia",
-     "serva ōtia"
+     "ōtium domina",
+     "ōtium und domina"
     ],
-    "warum": "serva steht hier in der Einzahl. ōtia gehört zu ōtium. Bei diesem Neutrum zeigt -a die Mehrzahl.",
-    "hilfe": "Überlege, wie die Wörter in der Einzahl heißen.",
+    "warum": "ōtia bezeichnet mehrere freie Zeiten. Die Einzahl ist ōtium. serva ist bereits Einzahl. Zu dominae gehört domina.",
+    "hilfe": "Suche die Mehrzahl des Neutrums und die Mehrzahl auf -ae. Wie heißen beide im Singular?",
     "phase": "pruefen",
     "typ": "tippen",
     "alternativen": [
-     "ōtia und serva",
-     "serva und ōtium"
+     "ōtia dominae",
+     "serva domina"
     ]
    },
    {
@@ -3086,7 +3090,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-satzrollen-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-rueckrichtung-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 // Für die Redeeinleitung zählt das ergänzte Verb. Satzzeichen werden nicht bewertet.
@@ -3100,7 +3104,7 @@ function passtOhneGrund(s,q){
 }
 const valid=(s,item)=>{
  const clean=x=>norm(item.ziel==='Wörtliche Rede'?x.replace(/[‚‘’'‹›:]/g,' '):x)
- const input=item.grund?satzEingabe(s):clean((item.genusvergleich||item.rollenpaar||['wortvergleich','vergleich-neu'].includes(item.slot))?s.replace(/[–—/|]+/g,' '):s)
+ const input=item.grund?satzEingabe(s):clean((item.genusvergleich||item.rollenpaar||item.formenpaar||['wortvergleich','vergleich-neu'].includes(item.slot))?s.replace(/[·–—/|]+/g,' '):s)
  return !!input&&item.ok.some(x=>clean(x)===input)
 }
 const session=DATA.map(()=>({at:0,results:{},added:false,done:false,active:false,queue:[]}));let current=0,state,step,locked=false
@@ -3124,7 +3128,7 @@ function tasks(d){
  const task=i=>queue.push(t[i]);
  const slot=s=>{const q=t.find(x=>x.slot===s);if(!q)throw Error('Aufgabe fehlt: '+s);queue.push(q)};
  const pause=()=>queue.push({phase:'pause'});
- const word=(i,back)=>{const x=w[i];queue.push({phase:back?'wortla':'wortde',typ:'tippen',ziel:x.id,frage:back?'Schreibe das Wort auf Latein.':'Schreibe eine passende Bedeutung auf Deutsch.',beispiel:back?x.frage:x.la,ok:back?[x.la]:x.ok,hilfe:x.hinweis,warum:x.szene,la:x.la})};
+ const word=(i,back)=>{const x=w[i];queue.push({phase:back?'wortla':'wortde',typ:'tippen',ziel:x.id,frage:back?'Schreibe das lateinische Lernwort von deiner Karte.':'Schreibe eine passende Bedeutung auf Deutsch.',beispiel:back?x.frage:x.la,ok:back?[x.la]:x.ok,hilfe:x.hinweis,warum:x.szene,la:x.la})};
  const index=DATA.indexOf(d);
  const proof=t.filter(q=>q.phase==='pruefen');
  // Indizes ab null. P = Prüfung, D = Deutsch, L = Latein.
@@ -3407,7 +3411,13 @@ function correctionPlan(st,d,config={}){
    }
  }
  for(const q of rules)if(!covered.has(q.key))plan.rest.push(q)
- for(const q of missed)if(q.la&&!add(q,'wort'))plan.rest.push(q)
+ const woerter=missed.filter(q=>q.la)
+ while(woerter.length){
+   const i=woerter.findIndex(q=>!zuNah(q,plan.items))
+   if(i<0||!add(woerter[i],'wort'))break
+   woerter.splice(i,1)
+ }
+ plan.rest.push(...woerter)
  return plan
 }
 function remaining(st){
@@ -3488,14 +3498,49 @@ function practiceList(st){
 function originalResult(st){
  return st.snapshot||{done:st.done, queue:st.queue.slice(), results:{...st.results}, aids:{...st.aids}, correction:st.correction}
 }
+// Für den aktiven Wortabruf auch Antworten aus einer vorherigen Wortgruppe berücksichtigen.
+function zuNah(q,folge){
+ if(!q.la)return false
+ return folge.slice(-2).some(x=>{
+   if(x.la)return x.la===q.la
+   const text=[x.beispiel,...x.ok||[],...x.alternativen||[],...x.optionen||[],x.warum,x.hilfe].join(' ')
+   return (norm(text).match(/\p{L}+/gu)||[]).includes(norm(q.la))
+ })
+}
+function practiceBatch(st){
+ const pending=practiceList(st)
+ // Zwei andere Aufgaben zwischen den Seiten desselben Wortes.
+ // Zu eng benachbarte Gegenrichtungen bleiben offen, ohne zusätzliche Füllfragen.
+ const queue=[]
+ const last=st.focused?new Set(st.queue.map(q=>q.key)):new Set()
+ // Bei erneuter Übung zurückgestellte Seiten zuerst.
+ pending.sort((a,b)=>Number(last.has(a.key))-Number(last.has(b.key)))
+ while(pending.length){
+   const index=pending.findIndex(q=>!zuNah(q,queue))
+   if(index<0)break
+   const [q]=pending.splice(index,1)
+   queue.push({...q,retry:true})
+ }
+ return queue
+}
 function practiceOpen(){
- const pending=practiceList(state)
- if(!pending.length)return
- const queue=pending.map(q=>({...q,retry:true}))
+ const queue=practiceBatch(state)
+ if(!queue.length)return
  session[current]={at:0,results:{},added:true,done:false,active:true,queue,replayed:true,
    focused:true,snapshot:originalResult(state),practice:state.practice}
  state=session[current]
  render()
+}
+function richtungsbericht(evidence,data){
+ if(!evidence.complete)return '<p>Die Wortabrufe sind noch nicht vollständig auswertbar.</p>'
+ const zeile=(phase,label)=>{
+   const fragen=evidence.required.filter(q=>q.phase===phase)
+   const treffer=fragen.filter(evidence.firstRight).length
+   return '<p>'+label+' · <strong>'+treffer+' von '+data.words.length+'</strong></p>'
+ }
+ return '<h2>Wörter beim ersten Versuch ohne Hilfe</h2>'+
+   zeile('wortde','Latein → Deutsch')+zeile('wortla','Deutsch → Latein')+
+   '<p class="quiet">Für „Heute selbst gelöst“ zählen beide Richtungen und die Prüfaufgaben. Nachproben ändern diese Zahlen nicht.</p>'
 }
 function finish(){
  const original = state.snapshot || state;
@@ -3524,9 +3569,9 @@ function finish(){
    (state.replayed ? '<p>Diese Runde zählt als Übung. Dein erstes Ergebnis bleibt erhalten.</p>' : '') +
    (pending.length?'<p>Zum Üben übrig · <strong>'+pending.length+'</strong>. Du kannst auch später weitermachen.</p>':
      open?'<p>Du hast die offenen Aufgaben geübt. Ob sie schon sitzen, zeigt sich beim nächsten Mal.</p>':'')+
+   richtungsbericht(evidence,DATA[current]) +
    (open?'<details><summary>Dein erster Durchgang</summary>':'')+
    '<p>' + reason + '</p>' +
-   report(regular.filter(x => x.word), 'Wortabrufe') +
    report(regular.filter(x => !x.word), 'Aufgaben zum Lernziel') +
    aidReport(original) +
    (plus.length ? report(plus, 'Vertiefung') + '<p class="quiet">Die Vertiefung zählt extra.</p>' : '') +
@@ -3542,7 +3587,15 @@ function finish(){
      (Object.values(state.results).some(x => x.vertiefung)
        ? report(Object.values(state.results).filter(x => x.vertiefung), 'Vertiefung') : '') : '') +
    '<p class="quiet">Das zeigt deinen Lernstand von heute. Beim Wiederholen merkst du, was du noch weißt.</p>');
- if(pending.length) btn('Nur offene Aufgaben üben ('+pending.length+')',practiceOpen)
+ if(pending.length){
+   const count=practiceBatch(state).length
+   if(count<pending.length){
+     const p=document.createElement('p')
+     p.textContent='Wortfragen für eine spätere Runde · '+(pending.length-count)+'.'
+     root.querySelector('.inner').append(p)
+   }
+   btn('Nur offene Aufgaben üben ('+count+')',practiceOpen)
+ }
  if(current < 2) btn('Zur nächsten Etappe', () => start(current + 1));
  btn('Zur Übersicht', nav, 'wide');
  btn('Diese Etappe neu üben', () => {

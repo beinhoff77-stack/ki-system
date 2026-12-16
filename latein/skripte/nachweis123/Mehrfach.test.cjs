@@ -160,7 +160,7 @@ const blind={
  "2-30": "deklinieren",
  "2-32": "Kasus Numerus",
  "3-8": "negōtia",
- "3-9": "serva und ōtia",
+ "3-9": "ōtium · domina",
  "3-10": "sie rufen",
  "3-11": "konjugieren sedent",
  "3-12": "Die Freunde – amīcī",

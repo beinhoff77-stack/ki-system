@@ -22,6 +22,8 @@ for(const x of 'abend artikelwahl begründe dahinter darum deine dieselbe diesel
 for(const x of 'fehlt dialog lateinischen sprecherangabe anführungszeichen artikeln berichtet bestimmtem bis brüllt dabei diener doppelpunkt eilen einfach ergänzt ersetze ganzen geben gelernt gemeinsam gemeinsames handeln handelt hasten hetzen ihrer innerhalb insgesamt jede kongruenz mensch männer müht numerus passenden plagt rede regelkarte schreit schuftet sprechen sprecher spricht sputen strengt subjekts tritt verbendung vollständig weil werte wörtliche zusammenpassen äußerung übereinstimmung'.split(' '))de.add(x)
 // Satzrollen im Sprachvergleich, deutsche Erklärungen und Fragen.
 for(const x of 'passiert subjekte antworten stellung seinem zweiter hinzu länger personalpronomen beginnst ersetzen ersetzt ergänzen'.split(' '))de.add(x)
+// Rückrichtung und Wechsel vom Plural zum Singular.
+for(const x of 'lernwörtern lernform mehrzahlformen einzahlformen neutrums jeden'.split(' '))de.add(x)
 // Mischtext E3 · Gesichtet in deutschen Aufträgen, Hilfen und Übersetzungen.
 for(const x of 'sätze anfang einfache einleiten einleitet einzeln erzählt folgt gelesen gerade geändert handlungen könntest mühen nun prüfen satzrollen seit strengen verneinst verschiedene verwendet wann weiter weiterhin wäre'.split(' '))de.add(x)
 // G2F/G4F und Übung 7/8 · gesichtete Fachwörter und deutsche Hinweise.

@@ -167,3 +167,34 @@ for(const [i,q] of fragen.entries()){
   for(const falsch of q.alternativen||[])assert.ok(!valid(falsch,q))
 }
 console.log('E3 · Freier Genusvergleich, Artikel, Trennzeichen und Satzrollen OK')
+
+// G3f und G4j. Die Reihenfolge ist Teil der Aufgabe.
+const paar=aufgabe('nunc'), rueck=queue[13], erneut=data.parallel.find(x=>x.ziel==='Neutrum')
+const erste=h.read('tasks(DATA[1])')[14], zweite=queue[3]
+for(const [q,antwort,unpassend] of [
+  [erste,'amīcī','amīcus'],
+  [zweite,'negōtia','negōtium'],
+  [paar,'Nunc properat. Nunc properant.','Nunc properant. Nunc properat.'],
+  [rueck,'amīcus · negōtium','amīcī negōtia'],
+  [erneut,'ōtium · domina','ōtia dominae']
+]){
+  assert.equal(q.typ,'tippen')
+  assert.ok(valid(antwort,q)&&valid(h.read('norm')(antwort),q),antwort)
+  assert.ok(!valid(unpassend,q))
+  for(const falsch of q.alternativen)assert.ok(!valid(falsch,q))
+}
+assert.equal(paar.phase,'ueben')
+for(const q of [rueck,erneut]){
+  assert.equal(q.phase,'pruefen')
+  assert.match(q.frage,/Nominativ/)
+  assert.ok(!valid(q.ok[0].split(' ')[0],q))
+}
+console.log('G3f, G4j und beide Pluralübungen mit unbekannten Antworten OK')
+// Keine vollständige Musterantwort in der direkten Vorgängerkarte.
+for(const [i,at] of [[1,15],[1,21],[2,4]]){
+ const folge=h.read('tasks(DATA['+i+'])')
+ const davor=Object.values(folge[at-2].x).join(' ').toLowerCase()
+ assert.ok(!davor.includes(folge[at-1].ok[0].toLowerCase()))
+}
+assert.ok(!valid('properat properant',paar))
+assert.ok(!valid('Nunc properat. Nunc properat.',paar))

@@ -85,7 +85,9 @@ function run(h,stage,mode,resume=false) {
       const q=read('step');
       if(q.retry) retries++;
       if(q.vertiefung) deep++;
-      if(mode==='skip' || (mode==='rule' && !rule && q.phase==='pruefen' && read('DATA[current].parallel').some(p=>p.ziel===q.ziel))) {
+      if(!q.retry && ((mode==='only'+q.phase && !missedWords.length)||(mode==='pair'&&q.la==='nōn'))){
+        missedWords.push(q.la);skip.click()
+      } else if(mode==='skip' || (mode==='rule' && !rule && q.phase==='pruefen' && read('DATA[current].parallel').some(p=>p.ziel===q.ziel))) {
         if(mode==='rule') rule=true;
         skip.click();
       } else if(mode==='words' && !q.retry && q.phase==='wortla' && missedWords.length<4) {
@@ -162,3 +164,82 @@ for(let stage=0;stage<3;stage++) for(const mode of ['skip','right','rule','words
   } catch(e) { failures.push({stage:stage+1,mode,error:e.message}); }
 }
 assert.deepEqual(failures,[],'Fehlgeschlagene Lernwege');
+
+// Getrennte Erstversuche. Auch eine erfolgreiche Nachprobe behält den ersten Stand.
+const blindWort=[
+ 'laborare clamare non sedere et gaudere properare debere',
+ 'domina amica servus amicus serva familia dominus',
+ 'otium sed nam negotium etiam nunc'
+]
+for(const [stage,zeile] of blindWort.entries()){
+ const w=zeile.split(' '), n=w.length
+ for(const phase of ['wortde','wortla']){
+  const h=setup(html)
+  for(let i=0;i<stage;i++)run(h,i,'right')
+  const {read,doc,click}=h
+  const lat=read('tasks(DATA['+stage+']).filter(q=>q.phase==="wortla")')
+  assert.equal(lat.length,n)
+  for(const [j,q] of lat.entries()){
+    assert.match(q.frage,/Lernwort/)
+    assert.ok(read('valid')(w[j],q),w[j])
+  }
+  const mode='only'+phase
+  const result=run(h,stage,mode)
+  assert.equal(result.retries,1)
+  const seen=body=>{
+   for(const [p,label] of [['wortla','Deutsch → Latein'],['wortde','Latein → Deutsch']]){
+     assert.ok(body.includes(label+' · '+(p===phase?n-1:n)+' von '+n),body)
+   }
+  }
+  seen(result.body)
+  doc.querySelectorAll('#list button')[stage].click()
+  const snapshot=read('JSON.stringify(originalResult(state))')
+  click('#root','Nur offene Aufgaben üben (1)')
+  doc.getElementById('answer').value=read('step.ok[0]')
+  click('#act','Prüfen');click('#root','Weiter')
+  seen(doc.querySelector('#root').textContent)
+  assert.equal(read('JSON.stringify(state.snapshot)'),snapshot)
+  assert.equal(read('practiceList(state).length'),0)
+  assert.equal(read('learningEvidence(state.snapshot,DATA[current]).passed'),false)
+ }
+}
+{
+ const h=setup(html),{read,click,doc}=h
+ const result=run(h,0,'pair')
+ assert.equal(result.retries,1)
+ assert.equal(read("state.correction.rest.length"),1)
+ doc.querySelectorAll('#list button')[0].click()
+ const base=read('JSON.stringify(originalResult(state))')
+ for(const phase of ['wortde','wortla']){
+   click('#root','Nur offene Aufgaben üben (1)')
+   assert.equal(read('step.phase'),phase)
+   assert.equal(read('step.la'),'nōn')
+   doc.getElementById('answer').value=read('step.ok[0]')
+   click('#act','Prüfen');click('#root','Weiter')
+   assert.equal(read('JSON.stringify(state.snapshot)'),base)
+ }
+ assert.equal(read('practiceList(state).length'),0)
+ for(const gap of [0,1,2]){
+   const sample=read('tasks(DATA[0])')
+   const both=sample.filter(q=>q.la==='nōn')
+   const queue=[both[0],...[sample[26],sample[31]].slice(0,gap),both[1]]
+   const practice=Object.fromEntries(queue.map(q=>[q.key,{left:1}]))
+   const batch=read('practiceBatch')
+   const first=batch({queue,practice})
+   assert.equal(first.length,gap+(gap<2?1:2))
+   const second=batch({focused:true,queue:first,practice,snapshot:{queue}})
+   if(gap<2)assert.equal(second[0].phase,'wortla')
+ }
+}
+console.log('21 Rückrichtungen, sechs getrennte Erstberichte und beide offenen Wortseiten OK')
+
+// Auch die Lösung einer Wortgruppe kann die Antwort der nächsten Wortkarte sein.
+{
+ const h=setup(html),queue=h.read('tasks(DATA[0])')
+ const batch=h.read('practiceBatch')
+ for(const [steps,expected] of [[[39,42],[39]],[[39,42,27,32],[39,27,32,42]],[[26,27,31,34],[26,27,31]]]){
+   const subset=steps.map(n=>queue[n-1])
+   const practice=Object.fromEntries(subset.map(q=>[q.key,{left:1}]))
+   assert.deepEqual(Array.from(batch({queue:subset,practice}),q=>q.key+1),expected)
+ }
+}

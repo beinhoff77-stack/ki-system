@@ -1,16 +1,16 @@
-# Vokabelscore · 16.12.2026 · Wunsch 183
+# Vokabelscore · 17.12.2026 · Wunsch 183
 
 Aktueller Gesprächsstand. Ersetzt für den Aufstieg die Zweierregel aus 510320d. Die pauschale Zweierregel ist gestrichen. Bei Schritten von +1 und −1 folgen beim erstmaligen Erreichen einer Schwelle ab zwei Punkten automatisch zwei richtige Antworten in Folge. Der Wiederaufstieg nach einem Rückfall bleibt gesondert zu klären.
 
 | Ziel | Lernpunkte A/B/C/D | Faktor bis zum Ziel | Score A/B/C/D |
 |---|---|---:|---|
 | Entdeckung bei fehlerfreiem Verlauf | 4/4/3/2 | 1 | 4/4/3/2 |
-| Bronze | 7/6/5/4 | 1 | 7/6/5/4 |
-| Silber | 14/12/10/8 | 2 | 21/18/15/12 |
-| Gold | 19/16/14/11 | 3 | 36/30/27/21 |
-| Diamant | 23/19/17/14 | 4 | 52/42/39/33 |
+| Bronze | 7/6/5/4 | 2 | 10/8/7/6 |
+| Silber | 14/12/10/8 | 4 | 38/32/27/22 |
+| Gold | 19/16/14/11 | 8 | 78/64/59/46 |
+| Diamant | 23/19/17/14 | 16 | 142/112/107/94 |
 
-Je Wort zählen richtige minus falsche Antworten über Runden hinweg. Der Score folgt dem Saldo. Jeder Schritt hat in beiden Richtungen denselben Wert. Bei A führen 14 → 13 → 14 Lernpunkte zu 21 → 19 → 21 Scorepunkten. Diamant ist das Ende. Mehrere Wertungen am Tag möglich, höchstens ein Aufstieg je Wort am Tag. Nach Tagesmaximum aus der Abfrage nehmen.
+Je Wort zählen richtige minus falsche Antworten über Runden hinweg. Der Score folgt dem Saldo. Jeder Schritt hat in beiden Richtungen denselben Wert. Bei A führen 14 → 13 → 14 Lernpunkte zu 38 → 34 → 38 Scorepunkten. Diamant ist das Ende. Mehrere Wertungen am Tag möglich, höchstens ein Aufstieg je Wort am Tag. Nach Tagesmaximum aus der Abfrage nehmen.
 
 ## Was als Lerntag zählt
 
@@ -60,10 +60,16 @@ Die Rechenprobe prüft die Planung. Für die spätere Integration stehen Tests d
 
 Jede Zielstufe hat einen eigenen Schalter und einen Prozentwert. Alle Schalter sind aus, alle Prozentwerte unbelegt. Aktuell gibt es keine zusätzliche Hürde. Vor Aktivierung den Wertebereich 0 bis 100, das Zählfenster, Hilfen, Korrekturen, den Fall ohne Wertungen und die weitere Fälligkeit bei verfehlter Quote festlegen. Vorschlag zur Diskussion ist der Anteil richtiger selbstständiger Erstversuche je Fälligkeit seit dem letzten Aufstieg. Bei wenigen Terminen können unterschiedliche Prozentwerte dieselbe Wirkung haben. Keine automatische Übertragung auf Grammatik.
 
-Offen bleiben Versuchslimit, Untergrenze, Behandlung von Hilfen und Fehlern, Rückstufung und Wiederaufstieg sowie weitere Kontrollen nach Diamant. Alle Zahlen sind Pilotwerte. Nur tatsächlich fällige Ziele bis zu den bestehenden Zeit- und Mengengrenzen einplanen, ohne Mindestmenge.
+Offen bleiben Versuchslimit, Untergrenze, Behandlung von Hilfen und Fehlern, Wiederaufstieg sowie weitere Kontrollen nach Diamant. Alle Zahlen sind Pilotwerte. Nur tatsächlich fällige Ziele bis zu den bestehenden Zeit- und Mengengrenzen einplanen, ohne Mindestmenge.
 
 ## Verbindliche Anforderung an das Tool
 
 Alle Regeln müssen im Tool ohne Code- oder Dateibearbeitung veränderbar sein. Das umfasst Gruppen und Wortzuordnung, Zielwerte je Gruppe und Stufe, Punkte für richtig und falsch, Faktoren, Tagesplus, Aufstiegslimit, Stopps, alle Abstände und Kontrollen einschließlich Diamant, Quoten mit Schalter, Prozentwert und Zählweise, Fehler-, Hilfe-, Abbruch- und Abstiegsregeln sowie Zeit- und Mengengrenzen der Wiederholung für Wortschatz und Grammatik. Offene Einstellungen mit null sind unentschieden. Keine versteckten Standardwerte dafür verwenden.
 
 Empfohlene Abnahme für die spätere Bedienoberfläche: Vor dem Speichern berechnete Scores und früheste Aufstiegstage anzeigen, widersprüchliche Eingaben melden, Änderungen versionieren und Rückkehr zu vorigen Einstellungen erlauben. Auswirkungen auf vorhandene Lernstände vor Übernahme klären. Die JSON-Datei enthält die aktuellen Vokabelwerte, die Bedienoberfläche und Anbindung sind noch offen.
+
+## Ergänzung 17.12.2026 · verbindliche Bedienvorgabe
+
+Jede veränderliche Zahl und jeder Schalter gehört in die Verwaltung, zentral und individuell überschreibbar. Dazu gehören auch Stopps nach einzelnen Etappen in tatsächlichen Lerntagen, unabhängig von Wortpausen. Noch keine pauschale Etappensperre. Ebenso einstellbar sind Mischanteile, Testumfang, Fristen, Bestehensgrenzen und Nachprüfungen. Bei fehlender Einstellung keine zusätzliche Sperre. Keine im Quelltext verstreuten Zweitwerte.
+
+Pilot ohne Rückfallschutz. Den Rang unmittelbar aus den kumulierten Lernpunkten ableiten. Score je Teilintervall bis zur nächsten Schwelle berechnen und addieren. Beim Rückweg genau das zuletzt durchlaufene Intervall abziehen. Beispiel A 20 → 19 → 18 → 19 Lernpunkte entspricht 94 → 78 → 70 → 78 Score, Gold → Gold → Silber → Gold. Kein doppelter Bonus. Puffer und Schutz separat konfigurierbar vorsehen. Noch keine Schutzlogik aktiviert. Die Behandlung einer Diamantkontrolle und der erneute Pausenbeginn beim Wiederaufstieg bleiben offen.

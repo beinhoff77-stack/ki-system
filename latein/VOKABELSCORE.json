@@ -1,6 +1,6 @@
 {
-  "stand": "2026-12-16",
-  "status": "Pilotplanung, nicht in Prüffassung 1948 eingebunden",
+  "stand": "2026-12-17",
+  "status": "Pilotkonfiguration, noch nicht in den Unterricht eingebunden",
   "gruppen": [
     "A",
     "B",
@@ -41,7 +41,7 @@
         5,
         4
       ],
-      "faktorBisZiel": 1,
+      "faktorBisZiel": 2,
       "maxNettoProTagBisZielABCD": [
         2,
         2,
@@ -64,7 +64,7 @@
         10,
         8
       ],
-      "faktorBisZiel": 2,
+      "faktorBisZiel": 4,
       "maxNettoProTagBisZielABCD": [
         2,
         2,
@@ -87,7 +87,7 @@
         14,
         11
       ],
-      "faktorBisZiel": 3,
+      "faktorBisZiel": 8,
       "maxNettoProTagBisZielABCD": [
         1,
         1,
@@ -110,7 +110,7 @@
         17,
         14
       ],
-      "faktorBisZiel": 4,
+      "faktorBisZiel": 16,
       "maxNettoProTagBisZielABCD": [
         1,
         1,
@@ -138,7 +138,6 @@
     "untergrenze": null,
     "fehlerBeiEntdeckung": null,
     "hilfen": null,
-    "rueckstufung": null,
     "wiederaufstieg": null,
     "diamantFehler": null,
     "weitereDiamantKontrollenTage": null
@@ -150,5 +149,25 @@
     "lernfreieTageZaehlen": false,
     "bezugNachAufstieg": "tatsaechlicherAufstiegslerntag",
     "diamantAbstandGiltFuer": "ersteErhaltungskontrolle"
+  },
+  "rueckfall": {
+    "schutzAktiv": false,
+    "pufferLernpunkte": 0,
+    "modus": "stufeAusLernpunkten",
+    "score": "SummeDerDurchlaufenenIntervalle"
+  },
+  "verwaltung": {
+    "zentral": true,
+    "jeLernendem": true,
+    "alleLernparameterEditierbar": true,
+    "pausenNachEtappeInLerntagen": {
+      "standard": null,
+      "jeEtappe": {}
+    },
+    "wiederholungen": {
+      "wortUndGrammatikGetrennt": true,
+      "zeitUndMengengrenzenEditierbar": true,
+      "auffuellen": false
+    }
   }
 }

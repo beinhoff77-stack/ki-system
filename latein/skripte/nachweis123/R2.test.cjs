@@ -223,7 +223,7 @@ function misses(number, config, expectWords, expectRules=0) {
   assert.equal(remaining.length,rest.length+(everything?8-expectRules:0));
   const notice=doc.querySelectorAll('#root .hint').find(x=>x.textContent.includes('Noch offen ohne Nachprobe'));
   assert.equal(!!notice,remaining.length>0,'Falsche Anzeige offener Nachproben');
-  for(const q of remaining) assert.ok(notice.textContent.includes(q.la?q.la+' · '+(q.phase==='wortde'?'Deutsch':'Latein'):q.ziel));
+  for(const q of remaining) assert.ok(notice.textContent.includes(q.la?'Schritt '+(q.key+1)+' · '+(q.phase==='wortde'?'Deutsch':'Latein'):q.ziel));
   const expectedSeconds=expectWords*12+expectRules*35;
   assert.equal(read('state.correction?.seconds||0'),expectedSeconds);
   assert.ok(expectedSeconds<=(config?.sitzung?.sekunden??300));

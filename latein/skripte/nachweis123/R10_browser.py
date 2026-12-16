@@ -17,6 +17,8 @@ with sync_playwright() as engine:
  const focused=()=>buttons().find(b=>b.textContent.startsWith('Nur offene'))
  const resume=()=>{const i=current;$('home').click();document.querySelectorAll('#list button')[i].click()}
  const stats=[]
+ let day=0
+ window.VIA_Tag=()=>new Date(Date.UTC(2099,0,1+day)).toISOString().slice(0,10)
  for(let i=0;i<3;i++){
    document.querySelectorAll('#list button')[i].click();click('Etappe beginnen')
    const key=state.queue.find(q=>q.typ==='wahl'&&q.phase==='pruefen')?.key
@@ -54,13 +56,18 @@ with sync_playwright() as engine:
    const snapshot=JSON.stringify(state.results),initial=practiceList(state).length
    check(initial===learningEvidence(state,DATA[i]).required.length,'missing first misses')
    let counts=[]
-   for(let round=0;round<3;round++){
+   const failed=new Set()
+   for(let round=0;practiceList(state).length;round++){
+     check(round<20,'no progress')
+     if(!focused()){day++;resume()}
      focused().click()
      counts.push(state.queue.length)
-     check(state.queue.length===(round===0?initial:key==null?1:2),'wrong selection')
+     const words=state.queue.filter(q=>q.la).length,rules=state.queue.length-words
+     check(words<=15&&rules<=5&&words*12+rules*35<=300,'budget')
      check(new Set(state.queue.map(q=>q.key)).size===state.queue.length,'duplicates')
      while(!state.done){
-       const q=step,fail=round===0&&(q.key===word||q.key===key)
+       const q=step,fail=!failed.has(q.key)&&(q.key===word||q.key===key)
+       if(fail)failed.add(q.key)
        submit(q,fail)
        check(!!document.querySelector('#result details[open]')===(fail&&q.key===key),'extra explanation '+JSON.stringify([i,q.key,key,word,state.practice[q.key],document.querySelector('details')?.outerHTML]))
        const before=JSON.stringify(state.practice)

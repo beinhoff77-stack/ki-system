@@ -1,6 +1,6 @@
 # Deutsch → Latein in Etappe 1 bis 3
 
-Stand 16.12.2026 · 1.0.0-rc3-rueckrichtung-intern · Wunsch 183 · keine Abnahme
+Stand 16.12.2026 · 1.0.0-rc3-runden-intern · Wunsch 183 · keine Abnahme
 
 **Befund.** Die erfassten Aufträge aus Lektion 1 enthalten Formenbildung und das Übersetzen lateinischer Sätze. Eine Pflicht zur Rückübersetzung jedes einzelnen Lernwortes ist daraus nicht ableitbar. Das gilt für die ausgewerteten Aufzeichnungen. Das Druckbild und weitere schulische Aufgaben sind damit nicht geprüft.
 
@@ -40,11 +40,11 @@ Jede Zeile steht für das Wort W-B1-L01 mit der Nummer aus dem Bestand. Die Schr
 | E1 | 17 | sedēre | 1 | 12 | 35 | 42 |
 | E1 | 18 | gaudēre | 19 | 20 | 30 | 44 |
 | E1 | 23 | dēbēre | 16 | 18 | 37 | 47 |
-| E2 | 01 | familia | 4 | 5 | 48 | 55 |
+| E2 | 01 | familia | 4 | 5 | 48 | 56 |
 | E2 | 02 | servus | 23 | 25 | 40 | 49 |
 | E2 | 03 | serva | 24 | 25 | 37 | 54 |
 | E2 | 04 | domina | 6 | 8 | 38 | 43 |
-| E2 | 05 | dominus | 13 | 16 | 41 | 56 |
+| E2 | 05 | dominus | 13 | 16 | 41 | 55 |
 | E2 | 08 | amīcus | 12 | 15 | 36 | 52 |
 | E2 | 10 | amīca | 1 | 3 | 18 | 47 |
 | E3 | 06 | negōtium | 1 | 4 | 12 | 48 |
@@ -58,5 +58,17 @@ Jede Zeile steht für das Wort W-B1-L01 mit der Nummer aus dem Bestand. Die Schr
 
 - 1932 und 1935–1937. Lernwörter im Zusammenhang, erste aktive Übung vor dem Wortabruf. Der erste Bedeutungsabruf bleibt frei, Auswahl ist Hilfe. Keine feste Gruppengröße oder feste Zahl zusätzlicher Aufgaben.
 - 1939. Nur fällige Ziele, getrennte Grenzen für Wörter, Grammatik und Zeit. Die Tagesrunde umfasst 21 Bedeutungen und 13 Grammatikteilziele. Die 21 Rückrichtungen sind keine 21 zusätzlichen täglichen Pflichtfragen. Die Erklärungen und Übungsfragen erzeugen keine Fälligkeit. Zahlen und der Abstand von zwei anderen Aufgaben sind Pilotwerte.
-- Bei zu engem Abstand bleibt eine Wortseite für eine weitere Runde offen. Zwischen zwei Runden ist kein Mindestabstand garantiert. Keine Speicherung nach Neuladen. Keine Ableitung von sicherer Beherrschung aus dem Erstbericht.
-- Wiederholbar mit R4R6.test.cjs, R5.test.cjs --bestand, E3.test.cjs, R1.test.cjs, Mehrfach.test.cjs und Tagesrunde.test.cjs --bestand unter skripte/nachweis123. Bezugsdateien für Formen sind plan/formen_erzeugung/formen_L01-L12.json und W. Das ist ein Abgleich mit erzeugten Formen, keine unabhängige inhaltliche Abnahme.
+- Bei zu engem Abstand bleibt eine Wortseite für eine weitere Runde offen. Der Pilotabstand gilt auch beim Wechsel in die nächste Nachprobe und beim gezielten Üben. Keine Speicherung nach Neuladen. Keine Ableitung von sicherer Beherrschung aus dem Erstbericht.
+- Wiederholbar mit Abstand.test.cjs, R4R6.test.cjs, R5.test.cjs --bestand, E3.test.cjs, R1.test.cjs, Mehrfach.test.cjs und Tagesrunde.test.cjs --bestand unter skripte/nachweis123. Bezugsdateien für Formen sind plan/formen_erzeugung/formen_L01-L12.json und W. Das ist ein Abgleich mit erzeugten Formen, keine unabhängige inhaltliche Abnahme.
+
+## Nach gezeigter Lösung
+
+Lernende konnten beim Wechsel der Übungsrunde die gerade angezeigte Antwort übernehmen. In der Blindlösung war etwa nōn direkt ablesbar. Bei sedēre et clāmāre genügte schon die Wahl zwischen zwei sichtbaren Verben. Das prüft keinen unabhängigen Wortabruf.
+
+- Im Pilot bleiben die beiden zuletzt bearbeiteten Aufgaben am selben Lerntag für die nächste Nachprobe und gezielte Übung berücksichtigt. Das betrifft identische Musterlösungen sowie sichtbare lateinische Lernwörter. Die Prüfung sucht nach dem ganzen Wort. Sie erkennt nicht automatisch jede verwandte Form, Umschreibung oder sinngleiche deutsche Lösung.
+- Ein Beispiel ist die Hilfe zu labōrāre mit der Alternative sedēre. Erscheint sie erst nach der Planung, bleibt die folgende Frage nach sedēre vorgemerkt. Auch eine nach der Pause erneut gezeigte Lösung wird berücksichtigt. Das Öffnen der Übersicht zählt nicht als Aufgabe.
+- Wenn kein passendes Ziel frei ist, gibt es keine Füllfrage. Andere Aufgaben können aus einer anderen Etappe stammen. Mit dem nächsten lokalen Lerntag endet der kurze Abstandsschutz. Beim Neuladen geht der Zustand verloren. Die Tagesplanung nach 1939 ist von diesen freiwilligen Übungsrunden getrennt.
+- Für jede gezielte Runde gelten dieselben geschätzten Obergrenzen wie für die direkte Nachprobe. Im Pilot sind das bis zu 15 Wortfragen und 5 Grammatikaufgaben in zusammen 300 Sekunden bei 12 und 35 Sekunden je Aufgabe. Diese Planung misst keine tatsächliche Dauer. Wiederholt ausgelassene Aufgaben verdrängen seltener geübte Aufgaben nicht dauerhaft. Der Erstbericht und die Tagesstufen bleiben unverändert.
+- In E2 bleiben alle 64 Schritte erhalten. Nach der Übersetzung in 50 kann man pausieren und bei 51 fortsetzen. Die Rückrichtungen von dominus und familia stehen nun bei 55 und 56. Zwischen dem deutschen Hinweis auf den Hausherrn und der Übersetzung in 58 liegen zwei andere Aufgaben. Die Beispiele für Einführung und Anwendung bleiben dieselben.
+
+Abstand.test.cjs prüft neun Fälle einschließlich 1.041 Paaren der 80 ursprünglichen Prüf- und Wortaufgaben innerhalb ihrer jeweiligen Etappe. In der Paarprobe gibt es nur diese beiden offenen Aufgaben. Die Prüfung belegt den unmittelbaren Übergang. Sie ersetzt keine Langzeitmessung. Die letzte freie Bearbeitung im Unterricht, eine Nachprobe und die fällige Tagesfrage bleiben getrennt zu beurteilen.

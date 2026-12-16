@@ -3090,7 +3090,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-transfer-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-runden-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 // Für die Redeeinleitung zählt das ergänzte Verb. Satzzeichen werden nicht bewertet.
@@ -3152,7 +3152,7 @@ function tasks(d){
    P(0);D(5);D(2);D(3);P(1);D(1);D(4);
    P(2);L(3);P(3);P(4);P(5);L(6);D(0);
    L(1);P(6);slot("genus-pruefung");L(5);slot("genus-nachprobe");
-   L(2);L(0);L(4);slot("artikel-neu");slot("artikel-bekannt");slot("artikel-plural");slot("artikel-grund");
+   L(2);L(4);L(0);slot("artikel-neu");slot("artikel-bekannt");slot("artikel-plural");slot("artikel-grund");
    slot("fach-pruefstock");slot("fach-pruefgruppe");slot("fach-pruefwort");slot("fach-ordnung");
  }else if(index===2){
    card(0);card(5);rule(0);task(0);task(1);
@@ -3199,6 +3199,20 @@ function choiceOptions(q){
  return options
 }
 function render(){
+ // Bei einer Unterbrechung können andere Antworten inzwischen die Lösung verraten.
+ // Verschobene Aufgaben bleiben über den unveränderten Erstbericht erreichbar.
+ if(!state.pending&&!state.choice){
+   while(state.queue[state.at]?.retry&&zuNah(state.queue[state.at],rueckblick())){
+     const [q]=state.queue.splice(state.at,1)
+     if(!state.focused){
+       const plan=state.correction
+       const original=state.queue.find(x=>!x.retry&&x.key===(q.originalKey??q.key))
+       plan.items=plan.items.filter(x=>x.key!==q.key)
+       plan.rest.push(original)
+       plan.seconds-=rundenBudget(limits).cost[q.la?'wort':'grammatik']
+     }
+   }
+ }
  locked=false;step=state.queue[state.at]
  if(!step)return evaluate()
  if(step.phase==='pause'){
@@ -3244,6 +3258,7 @@ function render(){
    const assisted=!!state.choice
    if(!assisted&&!skip&&step.typ==='tippen'&&!valid(s,step)){
      state.choice=choiceOptions(step)
+     if(step.la)step.auswahl=contrasts[step.la]
      const notiz=step.selbstvergleich?$('erklaerung')?.value:null
      render()
      if(notiz){
@@ -3258,6 +3273,7 @@ function render(){
    feedback(...state.pending)
  }
  if(state.choice){
+   erneutSichtbar(step)
    area.innerHTML='<p class="hint">Ich kann deine Eingabe nicht sicher prüfen. Welche Antwort passt? Die Auswahl ist eine Hilfe. Sie zählt nicht als selbstständige Lösung.</p>'
    state.choice.forEach(v=>btn(v,()=>send(v),'wide',area))
    btn('Auswahl überspringen',()=>send('',true),'reset',area)
@@ -3292,6 +3308,11 @@ function feedback(s,skip,assisted=false){
  // Feedback can be rendered again after a pause. Count only submitted answers.
  const practice=state.practice??={}
  const id=step.key
+ if(state.gesehen!==state.at){
+   state.gesehen=state.at
+   merkeAntwort(step)
+   if(state.focused)practice[id].runden=(practice[id].runden||0)+1
+ }else erneutSichtbar(step)
  const tracked=!step.vertiefung && ['pruefen','wortde','wortla'].includes(step.phase)
  if(tracked && state.recordedAt!==state.at){
    state.recordedAt=state.at
@@ -3365,15 +3386,24 @@ function feedback(s,skip,assisted=false){
    target.append(hint)
  }
  btn('Weiter',next,'next',target)
+ if(current===1&&!step.retry&&state.at===49){
+   btn('Pause machen',()=>{
+     state.feedbackShown=false;state.pending=null;state.at++;nav()
+   },'wide',target)
+ }
 }
 // Sofortige Nachprobe dieser Etappe. Pilotwerte für den geschätzten Aufwand,
 // unabhängig von der späteren Planung nach Kalendertagen. Kein Mindestumfang.
-function correctionPlan(st,d,config={}){
+function rundenBudget(config){
  const cap=(n,fallback)=>n==null?fallback:Number.isInteger(n)&&n>=0?n:0
  const duration=(n,fallback)=>Number.isFinite(n)&&n>0?n:fallback
  const free={wort:cap(config.sitzung?.wort,15),grammatik:cap(config.sitzung?.grammatik,5)}
  const budget=cap(config.sitzung?.sekunden,300)
  const cost={wort:duration(config.dauer?.wort,12),grammatik:duration(config.dauer?.grammatik,35)}
+ return {free,budget,cost}
+}
+function correctionPlan(st,d,config={}){
+ const {free,budget,cost}=rundenBudget(config)
  const plan={items:[],rest:[],seconds:0}
  const evidence=learningEvidence(st,d)
  const missed=evidence.required.filter(q=>!evidence.firstRight(q))
@@ -3389,7 +3419,7 @@ function correctionPlan(st,d,config={}){
    return true
  }
  function probe(original,p){
-   if(!p||used.has(signature(p)))return false
+   if(!p||used.has(signature(p))||zuNah(p,[...rueckblick(),...plan.items]))return false
    if(!add({...p,key:'vertiefung-'+original.key,originalKey:original.key,vertiefung:true},'grammatik',original))return false
    used.add(signature(p))
    return true
@@ -3412,18 +3442,22 @@ function correctionPlan(st,d,config={}){
  }
  for(const q of rules)if(!covered.has(q.key))plan.rest.push(q)
  const woerter=missed.filter(q=>q.la)
+ const vorher=rueckblick()
  while(woerter.length){
-   const i=woerter.findIndex(q=>!zuNah(q,plan.items))
+   const i=woerter.findIndex(q=>!zuNah(q,[...vorher,...plan.items]))
    if(i<0||!add(woerter[i],'wort'))break
    woerter.splice(i,1)
  }
  plan.rest.push(...woerter)
  return plan
 }
+function wortstelle(q){
+ return 'Schritt '+(q.key+1)+' · '+(q.phase==='wortde'?'Deutsch':'Latein')
+}
 function remaining(st){
  const rest=st.correction?.rest
  if(!rest?.length)return ''
- const names=rest.map(q=>q.la?q.la+' · '+(q.phase==='wortde'?'Deutsch':'Latein'):q.ziel+' (Schritt '+(q.key+1)+')')
+ const names=rest.map(q=>q.la?wortstelle(q):q.ziel+' (Schritt '+(q.key+1)+')')
  return '<div class="hint">Noch offen ohne Nachprobe in diesem Durchgang · '+el(names.join(', '))+'</div>'
 }
 function evaluate(){
@@ -3479,7 +3513,7 @@ function learningEvidence(st, data) {
  const open = required.filter(q => !firstRight(q)).map(q => {
    const word = data.words.find(w => w.id === q.ziel);
    if (word && q.phase !== 'pruefen') {
-     return word.la + ' · ' + (q.phase === 'wortde' ? 'Deutsch' : 'Latein');
+     return wortstelle(q);
    }
    return String(q.ziel || q.frage)+' (Schritt '+(q.key+1)+')';
  });
@@ -3498,27 +3532,50 @@ function practiceList(st){
 function originalResult(st){
  return st.snapshot||{done:st.done, queue:st.queue.slice(), results:{...st.results}, aids:{...st.aids}, correction:st.correction}
 }
-// Für den aktiven Wortabruf auch Antworten aus einer vorherigen Wortgruppe berücksichtigen.
+// Pilotabstand über Runden hinweg. Nur die letzten beiden Aufgaben, keine Eingaben.
+// Nach einer Pause zählt erneutes Anzeigen derselben Rückmeldung nicht noch einmal.
+let letzteAntworten=[],antwortTag
+function rueckblick(){
+ return antwortTag===lerntag()?letzteAntworten:[]
+}
+function merkeAntwort(q){
+ letzteAntworten=[...rueckblick().slice(-1),q]
+ antwortTag=lerntag()
+}
+// Nach einem Wechsel erneut eingeblendete Lösungen schützen, ohne eine
+// zusätzliche Aufgabe zu zählen oder einen anderen Hinweis zu verdrängen.
+function erneutSichtbar(q){
+ const letzte=rueckblick().at(-1)
+ if(!letzte){merkeAntwort(q);return}
+ if(letzte===q||letzte.gezeigt?.includes(q))return
+ letzteAntworten[letzteAntworten.length-1]={...letzte,gezeigt:[...letzte.gezeigt||[],q]}
+}
 function zuNah(q,folge){
- if(!q.la)return false
- return folge.slice(-2).some(x=>{
-   if(x.la)return x.la===q.la
-   const text=[x.beispiel,...x.ok||[],...x.alternativen||[],...x.optionen||[],x.warum,x.hilfe].join(' ')
+ return folge.slice(-2).flatMap(x=>[x,...x.gezeigt||[]]).some(x=>{
+   if(x.ok===q.ok||(!q.la&&q.ok?.[0]&&norm(x.ok?.[0]||'')===norm(q.ok[0])))return true
+   if(!q.la)return false
+   if(x.la===q.la||x.auswahl?.includes(q.la))return true
+   const text=[x.frage,x.beispiel,...x.ok||[],...x.alternativen||[],...x.optionen||[],x.warum,x.hilfe].join(' ')
    return (norm(text).match(/\p{L}+/gu)||[]).includes(norm(q.la))
  })
 }
-function practiceBatch(st){
+function practiceBatch(st,config=limits){
  const pending=practiceList(st)
- // Zwei andere Aufgaben zwischen den Seiten desselben Wortes.
- // Zu eng benachbarte Gegenrichtungen bleiben offen, ohne zusätzliche Füllfragen.
+ const vorher=rueckblick()
+ const {free,cost,budget}=rundenBudget(config)
  const queue=[]
+ let rest=budget
+ // Selten geübte Aufgaben zuerst, auch bei mehr als zwei kleinen Runden.
  const last=st.focused?new Set(st.queue.map(q=>q.key)):new Set()
- // Bei erneuter Übung zurückgestellte Seiten zuerst.
- pending.sort((a,b)=>Number(last.has(a.key))-Number(last.has(b.key)))
+ pending.sort((a,b)=>(st.practice[a.key].runden||0)-(st.practice[b.key].runden||0)||
+   Number(last.has(a.key))-Number(last.has(b.key)))
+ const art=q=>q.la?'wort':'grammatik'
  while(pending.length){
-   const index=pending.findIndex(q=>!zuNah(q,queue))
+   const index=pending.findIndex(q=>free[art(q)]>0&&cost[art(q)]<=rest&&!zuNah(q,[...vorher,...queue]))
    if(index<0)break
    const [q]=pending.splice(index,1)
+   free[art(q)]--
+   rest-=cost[art(q)]
    queue.push({...q,retry:true})
  }
  return queue
@@ -3591,10 +3648,11 @@ function finish(){
    const count=practiceBatch(state).length
    if(count<pending.length){
      const p=document.createElement('p')
-     p.textContent='Wortfragen für eine spätere Runde · '+(pending.length-count)+'.'
+     p.textContent='Für später vorgemerkt · '+(pending.length-count)+'.'+
+       (pending.some(q=>zuNah(q,rueckblick()))?' Die Lösung war gerade zu sehen. Bearbeite erst zwei andere Aufgaben oder öffne die Etappe morgen erneut. Lass die Seite dafür geöffnet.':'')
      root.querySelector('.inner').append(p)
    }
-   btn('Nur offene Aufgaben üben ('+count+')',practiceOpen)
+   if(count)btn('Nur offene Aufgaben üben ('+count+')',practiceOpen)
  }
  if(current < 2) btn('Zur nächsten Etappe', () => start(current + 1));
  btn('Zur Übersicht', nav, 'wide');
@@ -4481,6 +4539,7 @@ function tagesloesung(f,s){
  // bleiben beim ursprünglichen Versuch.
  if(!f.z.vergleich)neuerTag()
  const q=f.q,ok=valid(s,q)
+ merkeAntwort({...q,la:DATA.flatMap(d=>d.words).find(w=>w.id+'/bedeutung'===f.z.id)?.la})
  const artikel=f.z.id.startsWith('e2-artikel-')
  const nurGrund=!ok&&passtOhneGrund(s,q)
  const muster=q.grund?q.ok[0].slice(0,-q.grund.length-1)+'. — '+q.grund:q.ok[0]

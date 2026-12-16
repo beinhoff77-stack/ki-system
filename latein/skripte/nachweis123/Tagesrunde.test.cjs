@@ -486,7 +486,7 @@ for(const mode of ['right','skip','hilfe']){
    if(mode!=='right'){
      a.equal(h.read('learningEvidence(session[2],DATA[2]).passed'),false)
      a.equal(h.read('session[2].results[session[2].queue.find(q=>q.ok===DATA[2].tasks[27].ok).key].first'),false)
-     const plan=h.read('correctionPlan(session[2],DATA[2])')
+     const plan=h.read('session[2].correction')
      a.ok(plan.items.some(q=>q.beispiel===h.read('DATA[2].tasks[27].nachprobe.beispiel')))
    }
    const z=status(h).ziele.find(z=>z.id===neutId)

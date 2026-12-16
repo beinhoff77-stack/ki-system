@@ -146,7 +146,11 @@ for(let stage=0;stage<3;stage++) for(const mode of ['skip','right','rule','words
   if(mode==='rule') assert.ok(r.rule && r.deep>0,'Vertiefung fehlt');
   if(mode==='words') {
     assert.equal(r.missedWords.length,4); assert.ok(r.retries>0);
-    for(const word of r.missedWords) assert.ok(r.body.includes(word),'Offenes Wort fehlt: '+word);
+    for(const word of r.missedWords){
+      const q=h.read('state.queue').find(x=>x.la===word&&x.phase==='wortla')
+      assert.ok(r.body.includes('Schritt '+(q.key+1)+' · Latein'))
+      assert.ok(!r.body.includes(word+' · Latein'))
+    }
   }
   if(mode==='nonsense') assert.ok(r.nonsense>0);
   if(mode==='right') {
@@ -168,7 +172,7 @@ assert.deepEqual(failures,[],'Fehlgeschlagene Lernwege');
 // Getrennte Erstversuche. Auch eine erfolgreiche Nachprobe behält den ersten Stand.
 const blindWort=[
  'laborare clamare non sedere et gaudere properare debere',
- 'domina amica servus amicus serva familia dominus',
+ 'domina amica servus amicus serva dominus familia',
  'otium sed nam negotium etiam nunc'
 ]
 for(const [stage,zeile] of blindWort.entries()){
@@ -194,6 +198,8 @@ for(const [stage,zeile] of blindWort.entries()){
   seen(result.body)
   doc.querySelectorAll('#list button')[stage].click()
   const snapshot=read('JSON.stringify(originalResult(state))')
+  assert.ok(!h.btn('#root','Nur offene Aufgaben üben (1)'))
+  read('window.VIA_Tag=()=>"2099-01-01";finish()')
   click('#root','Nur offene Aufgaben üben (1)')
   doc.getElementById('answer').value=read('step.ok[0]')
   click('#act','Prüfen');click('#root','Weiter')
@@ -211,6 +217,8 @@ for(const [stage,zeile] of blindWort.entries()){
  doc.querySelectorAll('#list button')[0].click()
  const base=read('JSON.stringify(originalResult(state))')
  for(const phase of ['wortde','wortla']){
+   assert.ok(!h.btn('#root','Nur offene Aufgaben üben (1)'))
+   read('window.VIA_Tag=()=>"2099-01-0'+(phase==='wortde'?1:2)+'";finish()')
    click('#root','Nur offene Aufgaben üben (1)')
    assert.equal(read('step.phase'),phase)
    assert.equal(read('step.la'),'nōn')
@@ -219,6 +227,7 @@ for(const [stage,zeile] of blindWort.entries()){
    assert.equal(read('JSON.stringify(state.snapshot)'),base)
  }
  assert.equal(read('practiceList(state).length'),0)
+ read('window.VIA_Tag=()=>"2099-01-03"')
  for(const gap of [0,1,2]){
    const sample=read('tasks(DATA[0])')
    const both=sample.filter(q=>q.la==='nōn')

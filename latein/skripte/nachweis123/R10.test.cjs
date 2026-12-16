@@ -52,6 +52,9 @@ function openPractice(h){
  const b=h.doc.querySelectorAll('#root button').find(b=>b.textContent.startsWith('Nur offene Aufgaben üben'));
  assert.ok(b,'Offene Übung fehlt');b.click()
 }
+function naechsterTag(h){
+ h.read('window.testTag=(window.testTag||0)+1;window.VIA_Tag=()=>new Date(Date.UTC(2099,0,window.testTag)).toISOString().slice(0,10);finish()')
+}
 function round(h,target,action){
  let seen=0;
  for(let i=0;i<500;i++){
@@ -84,8 +87,17 @@ test('Falsche Auswahl zweimal verlangt zwei getrennte freie Erfolge',()=>{
  const h=setup(html);h.doc.querySelectorAll('#list button')[0].click();h.click('#root','Etappe beginnen');finish(h);
  const key=h.read("practiceList(state).find(q=>q.typ==='wahl' && q.phase==='pruefen')?.key");
  assert.notEqual(key,undefined);
+ function bisZumZiel(){
+  // Nur dieses Ziel durchgängig falsch lösen. Die übrigen Aufgaben bleiben
+  // unter den normalen Grenzen erreichbar, auch wenn die Auswahl rotiert.
+  naechsterTag(h)
+  for(let i=0;!h.read('practiceBatch(state).some(q=>q.key==='+key+')');i++){
+   assert.ok(i<10);openPractice(h);finish(h,'skip');naechsterTag(h)
+  }
+  openPractice(h)
+ }
  for(let i=0;i<2;i++){
-  openPractice(h);assert.equal(round(h,key,(h,q)=>{
+  bisZumZiel();assert.equal(round(h,key,(h,q)=>{
    const b=h.doc.querySelectorAll('#act button').find(b=>!q.ok.includes(b.textContent)&&b.textContent!=='Weiß ich noch nicht');
    assert.ok(b);b.click()
   }),1)
@@ -93,7 +105,7 @@ test('Falsche Auswahl zweimal verlangt zwei getrennte freie Erfolge',()=>{
  assert.equal(h.read('state.practice['+key+'].left'),2);
  const original=h.read('JSON.stringify(state.snapshot)');
  for(const left of [1,0]){
-  openPractice(h);
+  bisZumZiel();
   assert.equal(round(h,key,(h,q)=>{
    h.click('#act',q.ok[0]);
    const before=h.read('JSON.stringify(state.practice)');
@@ -122,22 +134,27 @@ test('Einzelne Wortseite, Hilfe und erfolgreicher Abschluss ohne Aufwertung',()=
  assert.equal(h.read('practiceList(state).length'),4,'Direkte Wiederholung nach Lösung ist keine eigene Runde');
  const original=h.read('JSON.stringify(originalResult(state))');
  for(let i=0;i<4;i++){
-  openPractice(h);
-  assert.equal(h.read('state.queue.length'),4);
-  assert.ok(h.read("state.queue.every(q=>q.phase==='wortla'&&q.retry)"));
-  for(let j=0;j<4;j++){
-   const q=h.read('step');
-   if(i<2){
-    h.doc.getElementById('answer').value='?';h.click('#act','Prüfen');
-    h.click('#act',h.read('state.choice.find(v=>!valid(v,step))'));
-   }else{
-    h.doc.getElementById('answer').value=q.ok[0];h.click('#act','Prüfen');
+  const offen=new Set(h.read('practiceList(state).map(q=>q.key)'))
+  assert.equal(offen.size,4)
+  // Gezeigte Auswahlalternativen können weitere Wörter vorwegnehmen.
+  for(let r=0;offen.size;r++){
+   assert.ok(r<6)
+   naechsterTag(h);openPractice(h)
+   assert.ok(h.read("state.queue.every(q=>q.phase==='wortla'&&q.retry)"))
+   while(!h.read('state.done')){
+    const q=h.read('step')
+    if(!offen.delete(q.key))h.click('#act','Weiß ich noch nicht')
+    else if(i<2){
+     h.doc.getElementById('answer').value='?';h.click('#act','Prüfen')
+     h.click('#act',h.read('state.choice.find(v=>!valid(v,step))'))
+    }else{
+     h.doc.getElementById('answer').value=q.ok[0];h.click('#act','Prüfen')
+    }
+    h.click('#root','Weiter')
    }
-   h.click('#root','Weiter');
+   assert.equal(h.read('JSON.stringify(state.snapshot)'),original)
   }
-  assert.ok(h.read('state.done'));
-  assert.equal(h.read('JSON.stringify(state.snapshot)'),original);
-  assert.equal(h.read('practiceList(state).length'),i===3?0:4);
+  assert.equal(h.read('practiceList(state).length'),i===3?0:4)
  }
  assert.ok(!h.read('learningEvidence(state.snapshot,DATA[0]).passed'));
  assert.ok(!h.doc.querySelectorAll('#root button').some(b=>b.textContent.startsWith('Nur offene')));

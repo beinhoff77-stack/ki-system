@@ -108,3 +108,25 @@ Kartenpunkte = Grundwert der Übungsgruppe × Faktor des aktuellen Kartenlevels.
 | 4 – Reduziert | 20 | 0 | 20 | 40 | 60 | 80 | 100 |
 
 Die Faktoren stammen aus dem früheren Kartenentwurf. Die vier Grundwerte sind ein Vorschlag zur Vereinfachung der früheren neun Kombinationen. Der Punktestand allein bestimmt weder die nächste Abfrage noch den Aufstieg.
+
+## 16.12.2026 · Vokabeln · Lernpunkte, Score und Aufstieg
+
+Gesprächsstand für Wunsch 183. Nur Dokumentation. Prüffassung 44e1a55 zu 1948 unverändert. Die frühere Grundwert-Tabelle oben ist kein Multiplikator für diesen Lernscore. Ein etwaiger separater Sammelwert bleibt offen.
+
+A bis D bezeichnen hier Übungsgruppen 1 bis 4, unabhängig von den Buchstaben zur Erlernbarkeit. Je Wort laufen die Lernpunkte über Runden hinweg weiter. Gewertete richtige Antwort +1, falsche −1. Sieben richtige und sieben falsche ergeben netto null. Bei der Entdeckung gelten 4/4/3/2 richtige Antworten, die zum Weg bis Bronze gehören. Noch festzulegen ist, ob bei der Entdeckung die reine Zahl richtiger Antworten oder schon der Saldo zählt, falls Fehler vorkommen.
+
+| Ziel | Lernpunkte A/B/C/D | Faktor auf dem Weg dorthin | Score A/B/C/D |
+|---|---|---:|---|
+| Entdeckung (fehlerfrei) | 4/4/3/2 | 1 | 4/4/3/2 |
+| Bronze | 7/6/5/4 | 1 | 7/6/5/4 |
+| Silber | 14/12/10/8 | 2 | 21/18/15/12 |
+| Gold | 19/16/14/11 | 3 | 36/30/27/21 |
+| Diamant | 23/19/17/14 | 4 | 52/42/39/33 |
+
+Den Score aus dem aktuellen Lernpunktestand ableiten. Jede Strecke zwischen zwei benachbarten Punkten hat in beiden Richtungen den gleichen Wert. Bei A ergeben 14 → 13 → 14 Lernpunkte genau 21 → 19 → 21 Scorepunkte. Diamant ist die Obergrenze, keine weiteren Pluspunkte. Fehlerbehandlung bei Diamant offen.
+
+Aufstieg nur bei erreichter Schwelle und zwei zuletzt richtigen Abfragen desselben Wortes in Folge, für alle Gruppen und Ränge. Mehrere Antworten pro Tag möglich. Mehrere Aufstiege desselben Wortes an einem Tag ausschließen. Bei erreichtem Tagesmaximum aus der Abfrage nehmen. Zeitabstände, Tagesgrenzen, Abbruch nach Fehlern, Untergrenze, Abstieg, Hilfe, Abfrageformen und Umgang mit Fehlversuchen nach einer Pause gesondert entscheiden. Keine festen Tagesmengen. Die Werte sind Pilotwerte. Keine Übertragung auf Grammatik beschlossen.
+
+### Rechenprobe und offene Empfehlung
+
+Alle 20 Tabellenwerte nachgerechnet. Bei +1/−1 ab null alle 65.536 Folgen von 16 Antworten auf erstes Erreichen von A-Bronze geprüft. 5.034 Folgen erreichten sieben, alle mit mindestens zwei richtigen Antworten am Ende des Aufstiegswegs. Eine falsche vor der letzten richtigen Antwort würde bedeuten, dass die Schwelle zuvor schon erreicht war. Nach einem Rückfall von 7 auf 6 und der Rückkehr auf 7 kann die Zweierregel dagegen greifen. Als nächste Option prüfen, ob die zweite Bestätigung an einem späteren Lerntag ohne Hilfe erfolgen soll. Offen, keine Umsetzung.

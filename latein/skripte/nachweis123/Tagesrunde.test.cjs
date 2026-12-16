@@ -709,16 +709,16 @@ test('Grammatik · identisches Ergebnis zurückstellen, anderes fälliges Ziel z
  a.ok(due(h).some(z=>z.id==='e1-stamm'))
 })
 
-test('E2 · Tagesfrage zu familia und Regelkarte 26 mit sichtbarer Bedeutung',()=>{
+test('E2 · Tagesfrage zu familia und Regelkarte 28 mit sichtbarer Bedeutung',()=>{
  for(const pause of [true,false]){
    const h=start()
    run(h,1,'right')
    const etappe=()=>h.doc.querySelectorAll('#list button')[1].click()
    const home=()=>h.doc.getElementById('home').click()
    etappe();h.click('#root','Diese Etappe neu üben');h.click('#root','Etappe beginnen')
-   for(let i=0;i<25;i++){
+   for(let i=0;i<27;i++){
      if(h.btn('#act','Weiß ich noch nicht'))h.click('#act','Weiß ich noch nicht')
-     if(i<24)h.click('#root','Weiter')
+     if(i<26)h.click('#root','Weiter')
    }
    home()
    day(h,'2026-12-16')

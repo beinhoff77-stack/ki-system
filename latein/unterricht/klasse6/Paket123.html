@@ -195,10 +195,14 @@ const DATA=[
    {
     "ziel": "Grundform",
     "phase": "ueben",
-    "typ": "tippen",
-    "frage": "Ergänze „zu“ und die deutsche Grundform des Verbs.",
+    "typ": "wahl",
+    "frage": "Wie ergänzt du den Satz mit „zu“ und der Grundform?",
     "beispiel": "Sie arbeitet. Sie versucht …",
-    "optionen": [],
+    "optionen": [
+     "zu arbeiten",
+     "zu arbeitet",
+     "arbeiten"
+    ],
     "ok": [
      "zu arbeiten"
     ],
@@ -297,10 +301,14 @@ const DATA=[
    {
     "ziel": "Übersetzen",
     "phase": "ueben",
-    "typ": "tippen",
-    "frage": "Schreibe das fehlende lateinische Wort.",
+    "typ": "wahl",
+    "frage": "Welches Wort fehlt?",
     "beispiel": "nicht sitzen → … sedēre",
-    "optionen": [],
+    "optionen": [
+     "nōn",
+     "et",
+     "labōrāre"
+    ],
     "ok": [
      "nōn"
     ],
@@ -794,9 +802,9 @@ const DATA=[
   "lessons": [
    {
     "title": "Ein Name für jemanden oder etwas",
-    "body": "„Freundin“ und „Familie“ sind Namenwörter. Sie heißen auch Nomen oder Substantive. Je nach Rolle im Satz ändert sich ihr Fall. Das Fachwort für Fall ist Kasus. Der Wer-oder-was-Fall heißt Nominativ.",
-    "example": "Wer ist da? Die Freundin. → amīca",
-    "why": "Der Kasus ist der Fall. Der Nominativ ist ein bestimmter Fall. „Der“, „die“ und „das“ heißen bestimmte Artikel. Sie stehen im Deutschen vor einem Nomen."
+    "body": "„Freundin“ und „Familie“ sind Namenwörter. Ein Namenwort heißt auch Nomen oder Substantiv.",
+    "example": "die Freundin → amīca",
+    "why": "Ein Nomen kann zum Beispiel eine Person, eine Gruppe oder eine Sache bezeichnen."
    },
    {
     "title": "Aus einer werden mehrere",
@@ -820,7 +828,7 @@ const DATA=[
     "title": "Genus im Deutschen",
     "body": "„Der Herr“ und „die Herrin“ sind Beispiele für das grammatische Geschlecht. Es heißt Genus. Männlich heißt Maskulinum, weiblich heißt Femininum.",
     "example": "der Herr · Maskulinum | die Herrin · Femininum",
-    "why": "Achte im Deutschen auf „der“ oder „die“ im Nominativ Singular, also im Wer-oder-was-Fall der Einzahl. „Die“ in der Mehrzahl hilft hier nicht."
+    "why": "„Der“, „die“ und „das“ heißen bestimmte Artikel. Achte auf den Nominativ Singular. „Die“ im Plural hilft dir beim Genus nicht."
    },
    {
     "title": "Latein und Deutsch vergleichen",
@@ -845,6 +853,12 @@ const DATA=[
     "body": "„Der Freund“ und „dem Freund“ zeigen zwei Fälle. „Der Freund“ und „die Freunde“ zeigen zwei Zahlen. Ein Nomen nach Fall und Zahl zu verändern heißt deklinieren.",
     "example": "amīca → amīcae · amīcus → amīcī",
     "why": "Eine Gruppe mit demselben Muster heißt Deklination. Bei den Nomen dieser Etappe erkennst du die a-Deklination an -a und die o-Deklination an -us im Nominativ Singular."
+   },
+   {
+    "title": "Wer oder was?",
+    "body": "Ein Nomen kann im Satz verschiedene Rollen haben. Dazu passen verschiedene Fälle. Das Fachwort für Fall ist Kasus.",
+    "example": "Wer ist da? Die Freundin. → amīca",
+    "why": "Der Fall, nach dem du hier mit „Wer oder was?“ fragst, heißt Nominativ."
    }
   ],
   "tasks": [
@@ -868,10 +882,14 @@ const DATA=[
    {
     "ziel": "Nominativ",
     "phase": "ueben",
-    "typ": "tippen",
-    "frage": "Tippe nur das Namenwort im Nominativ ab.",
+    "typ": "wahl",
+    "frage": "Welches Wort ist ein Namenwort im Nominativ?",
     "beispiel": "familia · et · sedēre",
-    "optionen": [],
+    "optionen": [
+     "familia",
+     "et",
+     "sedēre"
+    ],
     "ok": [
      "familia"
     ],
@@ -1162,10 +1180,14 @@ const DATA=[
     "ziel": "Genus",
     "phase": "ueben",
     "slot": "genus-uebung",
-    "typ": "tippen",
-    "frage": "Schreibe zuerst das lateinische Genus als Fachbegriff, dann den bestimmten deutschen Artikel. Trenne beide durch ein Leerzeichen.",
+    "typ": "wahl",
+    "frage": "Welches Paar zeigt das lateinische Genus und den passenden bestimmten deutschen Artikel?",
     "beispiel": "amīcus (Freund)",
-    "optionen": [],
+    "optionen": [
+     "Maskulinum der",
+     "Femininum der",
+     "Maskulinum die"
+    ],
     "ok": [
      "Maskulinum der",
      "Masculinum der"
@@ -1211,7 +1233,11 @@ const DATA=[
      "Femininum der"
     ],
     "hilfe": "Decke die Übersetzung ab und prüfe die Endung. Decke dann das lateinische Wort ab und ergänze den deutschen Artikel.",
-    "warum": "familia endet auf -a. Auf Deutsch sagst du „die Familie“."
+    "warum": "familia endet auf -a. Auf Deutsch sagst du „die Familie“.",
+    "teile": [
+     "Lateinisches Genus",
+     "Deutscher Artikel"
+    ]
    },
    {
     "ziel": "Genus",
@@ -1247,8 +1273,16 @@ const DATA=[
       "Maskulinum die"
      ],
      "hilfe": "Prüfe zuerst die Endung, dann den deutschen Artikel.",
-     "warum": "amīcus ist ein Maskulinum. Auf Deutsch heißt es der Freund."
-    }
+     "warum": "amīcus ist ein Maskulinum. Auf Deutsch heißt es der Freund.",
+     "teile": [
+      "Lateinisches Genus",
+      "Deutscher Artikel"
+     ]
+    },
+    "teile": [
+     "Lateinisches Genus",
+     "Deutscher Artikel"
+    ]
    },
    {
     "ziel": "Artikel",
@@ -1275,18 +1309,18 @@ const DATA=[
     "phase": "ueben",
     "slot": "artikel-begruendung",
     "typ": "wahl",
-    "frage": "Welche Begründung passt zur Ergänzung „eine Hausherrin“?",
-    "beispiel": "Wähle eine Begründung.",
+    "frage": "Warum heißt es im zweiten Satz „der Freund“?",
+    "beispiel": "Ein Freund wartet am Tor. Der Freund ruft.",
     "optionen": [
      "Die Person wird neu vorgestellt.",
      "Die Person ist schon bekannt.",
      "Es sind mehrere Personen."
     ],
     "ok": [
-     "Die Person wird neu vorgestellt."
+     "Die Person ist schon bekannt."
     ],
     "hilfe": "Prüfe, was die Situation über die Person sagt.",
-    "warum": "Eine neue Person wird hier mit einem unbestimmten Artikel eingeführt."
+    "warum": "Der erste Satz hat den Freund schon eingeführt. Jetzt weißt du, welcher Freund ruft."
    },
    {
     "ziel": "Artikel",
@@ -1546,7 +1580,11 @@ const DATA=[
      "servus"
     ],
     "hilfe": "Welche Endung verschwindet, wenn du die Mehrzahl bildest?",
-    "warum": "serv bleibt gleich. Das ganze -us bildet die Endung."
+    "warum": "serv bleibt gleich. Das ganze -us bildet die Endung.",
+    "teile": [
+     "Wortstock",
+     "Endung"
+    ]
    },
    {
     "slot": "fach-pruefgruppe",
@@ -1588,8 +1626,16 @@ const DATA=[
       "o o"
      ],
      "hilfe": "Lies nur die Endungen der Einzahl.",
-     "warum": "Bei unseren Wörtern weist -us auf die o-Deklination und -a auf die a-Deklination hin."
-    }
+     "warum": "Bei unseren Wörtern weist -us auf die o-Deklination und -a auf die a-Deklination hin.",
+     "teile": [
+      "servus",
+      "serva"
+     ]
+    },
+    "teile": [
+     "familia",
+     "dominus"
+    ]
    },
    {
     "slot": "fach-pruefwort",
@@ -1630,10 +1676,14 @@ const DATA=[
     "ziel": "Fachsprache",
     "slot": "fach-muster",
     "phase": "ueben",
-    "typ": "tippen",
-    "frage": "Welche Gruppe passt zu amīcus? Schreibe den Buchstaben der Deklination.",
+    "typ": "wahl",
+    "frage": "Welcher Buchstabe bezeichnet die Deklination von amīcus?",
     "beispiel": "amīcus → amīcī",
-    "optionen": [],
+    "optionen": [
+     "o",
+     "a",
+     "ī"
+    ],
     "ok": [
      "o",
      "o-Deklination",
@@ -1684,8 +1734,50 @@ const DATA=[
       "Nominativ Singular"
      ],
      "hilfe": "Ist der Nominativ ein Fall oder eine Zahl?",
-     "warum": "Auf den Fall folgt hier die Zahl. Die Reihenfolge ist Kasus und Numerus."
-    }
+     "warum": "Auf den Fall folgt hier die Zahl. Die Reihenfolge ist Kasus und Numerus.",
+     "teile": [
+      "Fall",
+      "Zahl"
+     ]
+    },
+    "teile": [
+     "Numerus",
+     "Kasus"
+    ]
+   },
+   {
+    "slot": "genus-de",
+    "ziel": "Genus",
+    "phase": "ueben",
+    "typ": "wahl",
+    "frage": "Welches Genus hat das deutsche Wort?",
+    "beispiel": "die Freundin (Einzahl)",
+    "optionen": [
+     "Femininum",
+     "Maskulinum"
+    ],
+    "ok": [
+     "Femininum"
+    ],
+    "hilfe": "„Die“ vor „Freundin“ zeigt in der Einzahl das Femininum.",
+    "warum": ""
+   },
+   {
+    "slot": "familienzahl",
+    "ziel": "Numerus",
+    "phase": "ueben",
+    "typ": "wahl",
+    "frage": "Wie viele Familien sind gemeint?",
+    "beispiel": "Vier Personen bilden eine familia.",
+    "optionen": [
+     "Eine Familie",
+     "Vier Familien"
+    ],
+    "ok": [
+     "Eine Familie"
+    ],
+    "hilfe": "Die Zahl der Personen ändert die Einzahl von familia nicht.",
+    "warum": ""
    }
   ],
   "parallel": [
@@ -1861,7 +1953,7 @@ const DATA=[
      "ebenso"
     ],
     "hinweis": "Dieses Wort kann „auch“ bedeuten. Mit „sogar“ betonst du eine Überraschung.",
-    "szene": "Sogar der Hund hört zu.",
+    "szene": "Auch der Hund hört zu. Wenn dich das überrascht, sagst du „Sogar der Hund hört zu!“",
     "frage": "sogar (hebt eine Überraschung hervor)"
    },
    {
@@ -1925,8 +2017,8 @@ const DATA=[
    {
     "title": "Noch eine Mehrzahl",
     "body": "„Das Buch“ ist sächlich. Dieses Genus heißt Neutrum. Im Deutschen zeigt „das“ im Nominativ Singular ein Neutrum an. Die beiden neuen Nomen auf -um gehören zum Neutrum und zur o-Deklination. Ihr Nominativ Plural endet auf -a.",
-    "example": "negōtium (eine Aufgabe) · Tausche für mehrere Aufgaben -um gegen -a. Das Genus kann in beiden Sprachen verschieden sein. Hier steht im Deutschen „die Aufgabe“ (Femininum).",
-    "why": "Am Ende kann -a Einzahl oder Mehrzahl zeigen. Vergleiche mit der Lernform. Zurück zur Einzahl geht es hier so: amīcae → amīca. Bei den Lernwörtern auf -us wird -ī wieder zu -us, beim Neutrum -a wieder zu -um."
+    "example": "negōtium bedeutet hier „die Aufgabe“. Im Deutschen ist „Aufgabe“ ein Femininum.",
+    "why": "Tausche -um gegen -a. Das lateinische Genus bleibt gleich."
    },
    {
     "title": "Wer macht was?",
@@ -1969,6 +2061,12 @@ const DATA=[
     "body": "Die Freundin sagt: „Der Freund sitzt.“ Die Wörter zwischen den Anführungszeichen geben genau wieder, was sie sagt. Das heißt wörtliche Rede. Im lateinischen Dialog kann vor dem Doppelpunkt nur die Sprecherangabe stehen. Hier fehlt das Verb für das Sprechen.",
     "example": "Amīca: „Sedet amīcus.“ → Die Freundin sagt: „Der Freund sitzt.“",
     "why": "Ergänze im Deutschen hier „sagt“. Lies dann nur den Teil in den Anführungszeichen. Wer sitzt? Der Freund. Die Freundin spricht nur über ihn."
+   },
+   {
+    "title": "Zurück zur Einzahl",
+    "body": "Ein -a kann Einzahl oder Mehrzahl zeigen. Vergleiche mit der Lernform.",
+    "example": "amīcae → amīca",
+    "why": "Bei den Lernwörtern auf -us wird -ī wieder zu -us, beim Neutrum -a wieder zu -um."
    }
   ],
   "tasks": [
@@ -2164,10 +2262,14 @@ const DATA=[
    {
     "ziel": "Satzrollen",
     "phase": "ueben",
-    "typ": "tippen",
-    "frage": "Schreibe beide Prädikate ab, zuerst das lateinische, dann das deutsche. Trenne sie mit einem Leerzeichen.",
-    "beispiel": "Nunc properat amīca. → Jetzt eilt die Freundin.",
-    "optionen": [],
+    "typ": "wahl",
+    "frage": "Welches Paar nennt das lateinische Prädikat und seine deutsche Bedeutung?",
+    "beispiel": "Nunc properat amīca.",
+    "optionen": [
+     "properat eilt",
+     "amīca die Freundin",
+     "nunc jetzt"
+    ],
     "ok": [
      "properat eilt",
      "properat und eilt"
@@ -2292,6 +2394,10 @@ const DATA=[
     "alternativen": [
      "amīcī negōtia",
      "amīca negōtium"
+    ],
+    "teile": [
+     "Erste Einzahlform",
+     "Zweite Einzahlform"
     ]
    },
    {
@@ -2317,40 +2423,38 @@ const DATA=[
    },
    {
     "ziel": "Verbzahl",
-    "slot": "konjugieren",
+    "slot": "verb-form",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Welches deutsche Verb bedeutet „ein Verb in verschiedene Formen setzen“? Schreibe zuerst den deutschen Infinitiv und dann die fehlende lateinische Form. Trenne mit einem Leerzeichen.",
+    "frage": "Ergänze nur die fehlende lateinische Verbform im Präsens.",
     "beispiel": "Eine Freundin arbeitet. Amīca … (labōrāre)",
     "optionen": [],
     "ok": [
-     "konjugieren labōrat",
-     "konjugieren und labōrat"
+     "labōrat"
     ],
     "alternativen": [
-     "deklinieren labōrat",
-     "konjugieren labōrant"
+     "labōrant",
+     "labōrāre"
     ],
-    "hilfe": "Geht es um ein Nomen oder ein Verb? Wie viele arbeiten?",
-    "warum": "Verben konjugieren wir. Eine Freundin braucht die Endung -t. Das a davor ist kurz.",
+    "hilfe": "Wie viele arbeiten?",
+    "warum": "Eine Freundin braucht die Endung -t. Das a davor ist kurz.",
     "nachprobe": {
      "ziel": "Verbzahl",
      "slot": "verb-neu",
      "phase": "pruefen",
      "typ": "tippen",
-     "frage": "Nenne das deutsche Verb für das Bilden von Verbformen im Infinitiv. Schreibe danach die fehlende lateinische Form. Trenne mit einem Leerzeichen.",
-     "beispiel": "Mehrere Freunde sitzen. Amīcī … (sedēre)",
+     "frage": "Ergänze nur die fehlende lateinische Verbform im Präsens.",
+     "beispiel": "Mehrere Freunde rufen. Amīcī … (clāmāre)",
      "optionen": [],
      "ok": [
-      "konjugieren sedent",
-      "konjugieren und sedent"
+      "clāmant"
      ],
      "alternativen": [
-      "deklinieren sedent",
-      "konjugieren sedet"
+      "clāmat",
+      "clāmāre"
      ],
      "hilfe": "Schau auf die Zahl der Freunde.",
-     "warum": "Du musst das Verb konjugieren. Für mehrere Freunde brauchst du -nt."
+     "warum": "Für mehrere Freunde brauchst du -nt."
     }
    },
    {
@@ -2388,20 +2492,34 @@ const DATA=[
      ],
      "hilfe": "Lies zuerst die Verbendungen. -nt zeigt mehrere Personen, -t ohne n eine Person. Welche Endung braucht das Nomen?",
      "warum": "Gaudet amīcus. → Der Freund freut sich. Gaudent amīcī. → Die Freunde freuen sich. Zu -t passt die Einzahl amīcus, zu -nt die Mehrzahl amīcī. Im zweiten Satz steht das Subjekt amīcī hinter gaudent. Im Deutschen steht „die Freunde“ vorne.",
-     "rollenpaar": true
+     "rollenpaar": true,
+     "teile": [
+      "Erste Lücke",
+      "Zweite Lücke",
+      "Übersetzung"
+     ]
     },
-    "rollenpaar": true
+    "rollenpaar": true,
+    "teile": [
+     "Erste Lücke",
+     "Zweite Lücke",
+     "Übersetzung"
+    ]
    },
    {
     "ziel": "Satzrollen",
     "phase": "pruefen",
     "typ": "tippen",
-    "frage": "Schreibe beide lateinischen Prädikate in der Reihenfolge im Satz. Schreibe danach das deutsche Subjekt nach „aber“ mit Artikel. Trenne die Teile durch Leerzeichen.",
-    "beispiel": "Dominus sedet, sed clāmant servae. → Der Herr sitzt, aber die Sklavinnen rufen.",
+    "frage": "Nenne die beiden lateinischen Prädikate der Reihe nach. Übersetze dann nur das Subjekt nach „sed“ mit bestimmtem Artikel. Trenne die Teile mit Leerzeichen.",
+    "beispiel": "Dominus sedet, sed clāmant servae.",
     "optionen": [],
     "ok": [
      "sedet clāmant die Sklavinnen",
-     "sedet und clāmant die Sklavinnen"
+     "sedet und clāmant die Sklavinnen",
+     "sedet clāmant die Dienerinnen",
+     "sedet clāmant die versklavten Frauen",
+     "sedet und clāmant die Dienerinnen",
+     "sedet und clāmant die versklavten Frauen"
     ],
     "hilfe": "Was tun die Personen? Suche beide Verben im Lateinischen. Frage dann im Deutschen nach „aber“ mit „Wer oder was?“",
     "warum": "sedet sagt, was der Herr tut. clāmant sagt, was die Sklavinnen tun. Das erste Prädikat steht hinter seinem Subjekt, das zweite davor. sed heißt „aber“. Wer handelt nach „aber“? „die Sklavinnen“ ist das zweite deutsche Subjekt.",
@@ -2409,7 +2527,12 @@ const DATA=[
      "sedet clāmant der Herr",
      "sedet servae die Sklavinnen"
     ],
-    "rollenpaar": true
+    "rollenpaar": true,
+    "teile": [
+     "Erstes Prädikat",
+     "Zweites Prädikat",
+     "Deutsches Subjekt"
+    ]
    },
    {
     "ziel": "Satzrollen",
@@ -2455,9 +2578,19 @@ const DATA=[
      ],
      "hilfe": "Schau auf -nt. Was vertritt die Personen im Deutschen? Welche Art von Wort ist „der“ vor „Herr“?",
      "warum": "Die Endung -nt zeigt mehrere Personen. Im Deutschen ergänzt du das Pronomen „sie“. Der Artikel „der“ hat hier kein eigenes lateinisches Wort.",
-     "selbstvergleich": true
+     "selbstvergleich": true,
+     "teile": [
+      "Erste Lücke",
+      "Zweite Lücke",
+      "Dritte Lücke"
+     ]
     },
-    "selbstvergleich": true
+    "selbstvergleich": true,
+    "teile": [
+     "Erste Lücke",
+     "Zweite Lücke",
+     "Dritte Lücke"
+    ]
    },
    {
     "ziel": "Satzrollen",
@@ -2664,10 +2797,14 @@ const DATA=[
     "slot": "subjekt-grund",
     "ziel": "Gemeinsames Subjekt",
     "phase": "ueben",
-    "typ": "tippen",
-    "frage": "Wie heißt es, wenn Subjekt und Prädikat in der Zahl zusammenpassen? Schreibe den Fachbegriff.",
+    "typ": "wahl",
+    "frage": "Wie heißt die Übereinstimmung von Subjekt und Prädikat in der Zahl?",
     "beispiel": "Servus et dominus labōrant.",
-    "optionen": [],
+    "optionen": [
+     "Kongruenz",
+     "Numerus",
+     "Plural"
+    ],
     "ok": [
      "Kongruenz"
     ],
@@ -2682,10 +2819,14 @@ const DATA=[
     "slot": "rede-rolle",
     "ziel": "Wörtliche Rede",
     "phase": "ueben",
-    "typ": "tippen",
-    "frage": "Wer spricht? Schreibe den deutschen Ausdruck mit bestimmtem Artikel.",
+    "typ": "wahl",
+    "frage": "Wer spricht?",
     "beispiel": "Domina: „Clāmat servus.“",
-    "optionen": [],
+    "optionen": [
+     "die Hausherrin",
+     "der Sklave",
+     "die Freundin"
+    ],
     "ok": [
      "die Hausherrin",
      "die Herrin",
@@ -2702,10 +2843,14 @@ const DATA=[
     "slot": "rede-satz",
     "ziel": "Wörtliche Rede",
     "phase": "ueben",
-    "typ": "tippen",
-    "frage": "Welches Verb für das Sprechen hast du auf der Regelkarte gelernt? Setze es in der passenden Form ein.",
+    "typ": "wahl",
+    "frage": "Welches Verb ergänzt du für das Sprechen?",
     "beispiel": "Serva: „Sedet domina.“ → Die Sklavin …: „Die Hausherrin sitzt.“",
-    "optionen": [],
+    "optionen": [
+     "sagt",
+     "sitzt",
+     "arbeitet"
+    ],
     "ok": [
      "sagt"
     ],
@@ -2903,9 +3048,55 @@ const DATA=[
      ],
      "hilfe": "Prüfe die Endung und ergänze den Artikel vor Ruhe.",
      "warum": "ōtium ist ein Neutrum. Auf Deutsch heißt es „die Ruhe“, also Femininum.",
-     "genusvergleich": true
+     "genusvergleich": true,
+     "teile": [
+      "Lateinisches Genus",
+      "Deutsches Genus",
+      "Deutscher Artikel"
+     ]
     },
-    "genusvergleich": true
+    "genusvergleich": true,
+    "teile": [
+     "Lateinisches Genus",
+     "Deutsches Genus",
+     "Deutscher Artikel"
+    ]
+   },
+   {
+    "ziel": "Konjugieren",
+    "slot": "konjugieren",
+    "phase": "pruefen",
+    "typ": "tippen",
+    "frage": "Welches deutsche Verb bedeutet „ein Verb in verschiedene Formen setzen“? Schreibe den Infinitiv.",
+    "beispiel": "",
+    "optionen": [],
+    "ok": [
+     "konjugieren"
+    ],
+    "alternativen": [
+     "deklinieren",
+     "Deklination"
+    ],
+    "hilfe": "Wie heißt das Formenbilden beim Verb?",
+    "warum": "Verben konjugierst du. Nomen deklinierst du.",
+    "nachprobe": {
+     "ziel": "Konjugieren",
+     "slot": "konjugieren-neu",
+     "phase": "pruefen",
+     "typ": "tippen",
+     "frage": "Du bildest aus einer Grundform verschiedene Verbformen. Wie heißt diese Tätigkeit? Schreibe den deutschen Infinitiv.",
+     "beispiel": "gaudēre → gaudet, gaudent",
+     "optionen": [],
+     "ok": [
+      "konjugieren"
+     ],
+     "alternativen": [
+      "deklinieren",
+      "Deklination"
+     ],
+     "hilfe": "Wie heißt das Formenbilden beim Verb?",
+     "warum": "Verben konjugierst du. Nomen deklinierst du."
+    }
    }
   ],
   "parallel": [
@@ -2925,6 +3116,10 @@ const DATA=[
     "alternativen": [
      "ōtia dominae",
      "serva domina"
+    ],
+    "teile": [
+     "Erste Einzahlform",
+     "Zweite Einzahlform"
     ]
    },
    {
@@ -2965,7 +3160,12 @@ const DATA=[
      "properat sedent der Freund",
      "properat dominae die Herrinnen"
     ],
-    "rollenpaar": true
+    "rollenpaar": true,
+    "teile": [
+     "Erstes Prädikat",
+     "Zweites Prädikat",
+     "Deutsches Subjekt"
+    ]
    },
    {
     "slot": "subjekt-nachprobe",
@@ -3093,7 +3293,7 @@ const DATA=[
    }
   ]
  }
-], version='1.0.0-rc3-g4i-intern',limits={...window.VIA_Einstellungen}
+], version='1.0.0-rc3-g5-intern',limits={...window.VIA_Einstellungen}
 const $=i=>document.getElementById(i),root=$('root'),el=(s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u0304/g,'').normalize('NFC').replace(/ß/g,'ss').replace(/[.,!?„“”"«»]/g,' ').replace(/[–—-]+$/,'').trim().replace(/\s+/g,' ')
 // Für die Redeeinleitung zählt das ergänzte Verb. Satzzeichen werden nicht bewertet.
@@ -3141,33 +3341,33 @@ function tasks(d){
    task(1);card(3);rule(2);task(3);task(4);card(2);
    slot('proper');card(7);task(5);slot('debere');card(6);
    task(6);slot('gruppenuebung');task(7);rule(3);
-   D(4);D(3);D(1);P(0);L(3);D(0);D(6);
-   P(1);P(2);L(4);L(1);D(5);P(3);D(7);
+   D(4);D(3);D(1);P(0);D(5);D(0);D(6);
+   P(1);P(2);L(4);L(1);L(3);P(3);D(7);
    P(4);P(5);D(2);P(6);L(5);L(0);L(6);
    P(7);L(2);L(7);
  }else if(index===1){
-   card(6);rule(0);task(0);card(0);task(1);
+   card(6);rule(0);task(0);rule(9);card(0);task(1);
    card(3);rule(1);task(2);task(3);slot("fach-kasus");slot("fach-zahl");
    card(5);card(4);rule(2);task(4);task(5);slot("fach-stock");
-   D(6);rule(4);rule(5);slot("genus-uebung");slot("genus-begruendung");
-   card(1);card(2);task(6);rule(3);rule(8);slot("fach-muster");pause();
+   D(6);rule(4);slot("genus-de");rule(5);slot("genus-uebung");slot("genus-begruendung");
+   card(1);card(2);task(6);rule(3);slot("familienzahl");rule(8);slot("fach-muster");pause();
    rule(6);slot("artikel-uebung");slot("artikel-begruendung");rule(7);slot("artikel-kontrast");
    P(0);D(2);D(5);D(3);P(1);D(1);D(4);
-   P(2);L(3);P(3);P(4);P(5);L(6);D(0);
-   L(1);P(6);slot("genus-pruefung");L(5);slot("genus-nachprobe");
+   P(2);L(5);P(3);P(4);P(5);L(6);D(0);
+   L(1);P(6);slot("genus-pruefung");L(3);slot("genus-nachprobe");
    L(2);L(4);L(0);slot("artikel-neu");slot("artikel-bekannt");slot("artikel-plural");slot("artikel-grund");
    slot("fach-pruefstock");slot("fach-pruefgruppe");slot("fach-pruefwort");slot("fach-ordnung");
  }else if(index===2){
-   card(0);card(5);rule(0);task(0);task(1);
+   card(0);card(5);rule(0);task(0);rule(8);task(1);
    rule(2);task(2);rule(4);card(3);slot('nunc');
-   D(5);D(0);P(0);P(1);P(2);P(3);
-   slot('vergleich');rule(1);rule(3);slot('satz-gefuehrt');task(5);
+   D(5);D(0);P(0);P(1);P(2);slot('konjugieren');P(3);
+   slot('vergleich');rule(1);task(5);rule(3);slot('satz-gefuehrt');
    rule(6);slot('subjekt-form');slot('subjekt-grund');slot('mix-transfer');pause();
    rule(7);slot('rede-rolle');slot('rede-satz');
    card(4);card(1);card(2);rule(5);slot('sed');task(6);task(7);
-   P(4);L(5);D(4);D(2);D(1);L(4);P(5);
+   P(4);L(5);D(4);D(2);D(1);slot('genus-frei');P(5);
    D(3);P(6);L(1);P(7);L(0);slot('subjekt-pruefung');L(2);
-   slot('subjekt-uebersetzung');L(3);slot('rede-pruefung');slot('rede-uebersetzung');slot('genus-frei');
+   slot('subjekt-uebersetzung');L(3);slot('rede-pruefung');slot('rede-uebersetzung');L(4);
  }else throw Error('Unbekannte Etappe');
  if(queue.some(q=>!q))throw Error('Unbekannte Aufgabe');
  const original=queue.filter(q=>t.includes(q));
@@ -3188,17 +3388,21 @@ const contrasts = {
  'labōrāre':['properāre','sedēre'], 'clāmāre':['properāre','gaudēre'],
  'sedēre':['clāmāre','labōrāre'], 'gaudēre':['sedēre','dēbēre'], 'dēbēre':['gaudēre','labōrāre'],
  familia:['servus','serva'], servus:['serva','familia'], serva:['domina','servus'],
- domina:['serva','dominus'], dominus:['domina','amīcus'], 'amīcus':['amīca','dominus'], 'amīca':['amīcus','domina'],
+ domina:['servus','amīcus'], dominus:['domina','amīcus'], 'amīcus':['amīca','dominus'], 'amīca':['amīcus','domina'],
  'negōtium':['familia','amīca'], nam:['etiam','nunc'], etiam:['nam','sed'],
  nunc:['nam','sed'], sed:['nam','etiam'], 'ōtium':['negōtium','familia']
 }
 const bedeutungsAlternativen={
  'dēbēre':['gaudēre','properāre'],
- serva:['amīca','familia'], dominus:['servus','amīcus'], familia:['domina','serva'],
+ serva:['amīca','familia'], domina:['serva','amīca'], dominus:['serva','familia'], familia:['domina','serva'],
  'ōtium':['familia','dominus'], sed:['nunc','et'], etiam:['nunc','nōn'], nunc:['sed','etiam']
 }
 function hilfswoerter(q){
  return q.phase==='wortde'&&bedeutungsAlternativen[q.la]||contrasts[q.la]
+}
+function knownWrong(s,q){
+ if(valid(s,q))return false
+ return (q.alternativen||[]).some(x=>valid(s,{...q,ok:[x]}))
 }
 function choiceOptions(q){
  const others=q.la?hilfswoerter(q).map(la=>{
@@ -3228,8 +3432,8 @@ function render(){
  if(!step)return evaluate()
  if(step.phase==='pause'){
    box('Etappe '+(current+1),'Eine Pause','<p>'+(current===1?'Du hast Nomen und ihre Formen untersucht. Weiter geht es mit den Artikeln.':'Du hast ganze Sätze übersetzt. Nach der Pause geht es mit der wörtlichen Rede weiter.')+'</p><p class="quiet">Solange diese Seite offen bleibt, kannst du über die Etappenübersicht zurückkehren.</p>',state.at+1,state.queue.length);
-   btn('Weiter',next);
-   btn('Pause machen',nav,'wide');
+   btn('Pause machen',()=>{state.at++;nav()});
+   btn('Weiter',next,'wide');
    return;
  }
  const n=state.at+1,total=state.queue.length,tag='Etappe '+(current+1)+' · '+n+' von '+total
@@ -3269,8 +3473,9 @@ function render(){
    }
    locked=true
    const assisted=!!state.choice
-   if(!assisted&&!skip&&step.typ==='tippen'&&!valid(s,step)){
+   if(!assisted&&!skip&&step.typ==='tippen'&&!valid(s,step)&&!knownWrong(s,step)){
      state.choice=choiceOptions(step)
+     state.teilhinweis=teilhinweis(step,s)
      if(step.la)step.auswahl=hilfswoerter(step)
      const notiz=step.selbstvergleich?$('erklaerung')?.value:null
      render()
@@ -3282,18 +3487,20 @@ function render(){
      return
    }
    state.choice=null
+   state.teilhinweis=null
    state.pending=[s,skip,assisted]
    feedback(...state.pending)
  }
  if(state.choice){
    erneutSichtbar(step)
    area.innerHTML='<p class="hint">Ich kann deine Eingabe nicht sicher prüfen. Welche Antwort passt? Die Auswahl ist eine Hilfe. Sie zählt nicht als selbstständige Lösung.</p>'
+   if(state.teilhinweis){const note=document.createElement('p');note.textContent=state.teilhinweis;area.append(note)}
    state.choice.forEach(v=>btn(v,()=>send(v),'wide',area))
    btn('Auswahl überspringen',()=>send('',true),'reset',area)
    return
  }
  if(step.typ==='tippen'){
- area.innerHTML='<form><label for="answer">Deine Antwort</label><input id="answer" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" required><div class="quiet">Längenstriche sind freiwillig.</div><button class="next" type="submit">Prüfen</button></form>'
+ area.innerHTML='<form><label for="answer">Deine Antwort</label><input id="answer" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" required>'+(step.phase==='wortla'?'<div class="quiet">Längenstriche sind freiwillig.</div>':'')+'<button class="next" type="submit">Prüfen</button></form>'
  area.querySelector('form').onsubmit=e=>{e.preventDefault();send($('answer').value)}
  }else if(step.typ==='wahl'){
  options.forEach(v=>btn(v,()=>send(v),'wide',area))
@@ -3307,10 +3514,22 @@ function render(){
  btn('Weiß ich noch nicht',()=>send('',true),'reset',area)
 }
 function next(){state.feedbackShown=false;state.pending=null;state.at++;render()}
+// Teilhinweise erklären die Eingabe. Nur valid bewertet die vollständige Antwort.
+function teilhinweis(q,s){
+ if(!q.teile)return ''
+ function teile(x){
+   const words=norm(x.replace(/[·–—/|+]+/g,' ').replace(/-Deklination/gi,'').replace(/\bgrammatische +Zahl\b/gi,'Zahl')
+     .replace(/\bund\b/gi,' ').replace(/-/g,' ')).split(' ')
+   const n=q.teile.length-1
+   return [...words.slice(0,n),...(words.length>n?[words.slice(n).join(' ')]:[])]
+ }
+ const parts=teile(s),keys=q.ok.map(teile)
+ return q.teile.map((name,i)=>name+' · '+(!parts[i]?'fehlt':keys.some(k=>k[i]===parts[i])?'richtig':'noch einmal prüfen')).join('. ')+'.'
+}
 function feedback(s,skip,assisted=false){
  const correct=!skip&&valid(s,step)
  const label=assisted?(skip?'Auswahl übersprungen':correct?'Richtig mit Auswahl':'Diese Auswahl ist falsch'):
-   correct?'Richtig':skip?'Schau noch einmal hin':'Schau genau hin'
+   correct?'Richtig':skip?'Schau noch einmal hin':knownWrong(s,step)?'Noch nicht richtig':'Schau genau hin'
  const aid=assisted?(skip?'skip':correct?'right':'wrong'):null
  // Schritt statt Aufgabenkennung, damit eine Nachprobe den ersten Hilfseinsatz nicht löscht.
  if(assisted)(state.aids??={})[state.at]=aid
@@ -3351,8 +3570,9 @@ function feedback(s,skip,assisted=false){
  }
  target.innerHTML='<div class="fb '+(correct?'right':'')+'"><h2>'+label+'</h2>'+
    (correct||skip?'':'<p>Deine Antwort · '+el(value)+'</p>')+
+   (!skip&&step.teile?'<p>'+el(teilhinweis(step,s))+'</p>':'')+
    '<p><strong>'+el(answer)+'</strong></p>'+
-   (detail?'<details'+(!step.la&&tracked&&practice[id]?.repeat?' open':'')+'><summary>'+
+   (detail?'<details'+(knownWrong(s,step)||(!step.la&&tracked&&practice[id]?.repeat)?' open':'')+'><summary>'+
      (step.la?'Beispiel ansehen':'Warum?')+'</summary><p>'+el(detail)+'</p></details>':'')+'</div>'
  // Freiwillig nach der Auflösung. Kein zweiter Versuch und kein Tagesnachweis.
  if(step.teilfragen&&(skip||assisted)){
@@ -3375,7 +3595,7 @@ function feedback(s,skip,assisted=false){
  // Der gewählte Unterschied ist sichtbar. Aus nicht erkannten Eingaben folgt keine Fehlerdiagnose.
  if(step.unterschied&&!skip&&!correct){
    const wrong=step.alternativen||step.optionen.filter(x=>!valid(x,step))
-   const hint=step.unterschied[wrong.indexOf(s)]
+   const hint=step.unterschied[wrong.findIndex(x=>norm(x)===norm(s))]
    if(hint){
      const p=document.createElement('p')
      p.className='hint'
@@ -3399,7 +3619,7 @@ function feedback(s,skip,assisted=false){
    target.append(hint)
  }
  btn('Weiter',next,'next',target)
- if(current===1&&!step.retry&&state.at===49){
+ if(current===1&&!step.retry&&step.ok===DATA[1].tasks[13].ok){
    btn('Pause machen',()=>{
      state.feedbackShown=false;state.pending=null;state.at++;nav()
    },'wide',target)
@@ -3474,6 +3694,7 @@ function remaining(st){
  return '<div class="hint">Noch offen ohne Nachprobe in diesem Durchgang · '+el(names.join(', '))+'</div>'
 }
 function evaluate(){
+ if(!state.replayed)state.erstTag??=lerntag()
  if(!state.added){
    state.correction??=correctionPlan(state,DATA[current],limits)
    const {items}=state.correction
@@ -3514,8 +3735,8 @@ function learningEvidence(st, data) {
  const matchingProofs = required.filter(q => q.phase === 'pruefen');
  const complete = uniqueKeys && Object.entries(expected).every(([phase, count]) =>
    count > 0 && required.filter(q => q.phase === phase).length === count) &&
-   proofs.every((proof, i) => matchingProofs[i] &&
-     Object.keys(proof).every(key => matchingProofs[i][key] === proof[key])) &&
+   proofs.every(proof => matchingProofs.filter(item =>
+     Object.keys(proof).every(key => item[key] === proof[key])).length === 1) &&
    ['wortde', 'wortla'].every(phase => data.words.every(word =>
      required.filter(q => q.phase === phase && q.ziel === word.id).length === 1));
  const firstRight = q => {
@@ -3536,14 +3757,14 @@ function learningEvidence(st, data) {
  };
 }
 function completedStatus(st, data) {
- return learningEvidence(st, data).passed ? 'Heute selbst gelöst' : 'Durchlaufen · noch offen';
+ return learningEvidence(st, data).passed ? (st.erstTag&&st.erstTag!==lerntag()?'Im ersten Durchgang selbst gelöst':'Heute selbst gelöst') : 'Durchlaufen · noch offen';
 }
 function practiceList(st){
  const base=st.snapshot||st
  return base.queue.filter(q=>!q.retry && st.practice?.[q.key]?.left>0)
 }
 function originalResult(st){
- return st.snapshot||{done:st.done, queue:st.queue.slice(), results:{...st.results}, aids:{...st.aids}, correction:st.correction}
+ return st.snapshot||{erstTag:st.erstTag,done:st.done, queue:st.queue.slice(), results:{...st.results}, aids:{...st.aids}, correction:st.correction}
 }
 // Pilotabstand über Runden hinweg. Nur die letzten beiden Aufgaben, keine Eingaben.
 // Nach einer Pause zählt erneutes Anzeigen derselben Rückmeldung nicht noch einmal.
@@ -3618,7 +3839,7 @@ function richtungsbericht(evidence,data){
  }
  return '<h2>Wörter beim ersten Versuch ohne Hilfe</h2>'+
    zeile('wortde','Latein → Deutsch')+zeile('wortla','Deutsch → Latein')+
-   '<p class="quiet">Für „Heute selbst gelöst“ zählen beide Richtungen und die Prüfaufgaben. Nachproben ändern diese Zahlen nicht.</p>'
+   '<p class="quiet">Für „selbst gelöst“ zählen beide Wortrichtungen und alle Prüfaufgaben beim ersten Versuch. Auch übersprungene Fragen bleiben im ersten Ergebnis offen. Neu üben und Nachproben ändern es nicht.</p>'
 }
 function finish(){
  const original = state.snapshot || state;

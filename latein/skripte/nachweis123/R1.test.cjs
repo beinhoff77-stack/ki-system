@@ -171,9 +171,9 @@ assert.deepEqual(failures,[],'Fehlgeschlagene Lernwege');
 
 // Getrennte Erstversuche. Auch eine erfolgreiche Nachprobe behält den ersten Stand.
 const blindWort=[
- 'laborare clamare non sedere et gaudere properare debere',
- 'domina amica servus amicus serva dominus familia',
- 'otium sed nam negotium etiam nunc'
+ 'clamare non laborare sedere et gaudere properare debere',
+ 'amicus amica servus domina serva dominus familia',
+ 'otium nam negotium etiam nunc sed'
 ]
 for(const [stage,zeile] of blindWort.entries()){
  const w=zeile.split(' '), n=w.length

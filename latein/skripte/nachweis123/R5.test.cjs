@@ -94,13 +94,18 @@ const cases=[
  [1,11,'servi','servus'],[1,12,'domini','dominus'],[2,8,'otia','ōtium']
 ]
 for(const [i,t,yes,no] of cases){
- for(const correct of [true,false]){
+ for(const mode of ['frei','falsch','hilfe']){
+  const correct=mode==='frei'
+  const known=mode==='falsch'&&ds[i].tasks[t].alternativen.some(x=>norm(x)===norm(no))
   const h=setup(original)
   h.read('current='+i+';state=session[current];state.active=true;state.queue=tasks(DATA[current]);state.at='+index(i,t)+';render()')
   const key=h.read('step.key')
-  h.doc.getElementById('answer').value=correct?yes:no
+  h.doc.getElementById('answer').value=correct?yes:mode==="hilfe"?"qzxqzx":no
   h.click('#act','Prüfen')
-  if(!correct){
+  if(known){
+   assert.equal(h.read('state.choice'),null)
+   assert.match(h.doc.getElementById('result').textContent,/Noch nicht richtig/)
+  }else if(!correct){
    assert.equal(h.read('state.results[step.key]'),undefined)
    assert.ok(h.read('state.choice.length')>=2)
    h.click('#act',ds[i].tasks[t].ok[0])
@@ -108,10 +113,10 @@ for(const [i,t,yes,no] of cases){
   const r=h.read('state.results['+key+']')
   assert.equal(r.first,correct)
   assert.equal(r.ok,correct)
-  assert.equal(r.assisted,correct?null:'right')
+  assert.equal(r.assisted,correct||known?null:'right')
  }
 }
-console.log('R5: 5 Leck-Gegenproben und 18 Eingabewege OK')
+console.log('R5: 5 Leck-Gegenproben und 27 Eingabewege OK')
 
 // Mit --bestand im Repo gegen die vollständigen Dateien prüfen.
 // --auszug DATEI akzeptiert für isolierte Läufe [Wörter, Formenbestand] aus L1.

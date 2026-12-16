@@ -62,7 +62,7 @@ const blind = {
   'genus-uebung': 'Masculinum der',
   'genus-begruendung': 'Die Einzahl endet hier auf -a.',
   'artikel-uebung': 'eine Hausherrin',
-  'artikel-begruendung': 'Die Person wird neu vorgestellt.',
+  'artikel-begruendung': 'Die Person ist schon bekannt.',
   'artikel-kontrast': 'Die Freunde',
   'genus-pruefung': 'Femininum die',
   'genus-nachprobe': 'Masculinum der',

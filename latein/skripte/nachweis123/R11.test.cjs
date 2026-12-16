@@ -34,15 +34,15 @@ for(const [i,[goal,answer,wrong,question,cue]] of cases.entries()){
  for(const input of [answer,norm(answer),answer.toUpperCase()+'.'])assert.ok(valid(input,q),input)
  for(const input of wrong)assert.ok(!valid(input,q),input)
  // Übung samt Unterstützung darf weder den ersten Nachweis noch den Nachholbedarf verändern.
- for(const mode of ['frei','Hilfe','Fehler','auslassen']){
+ for(const mode of ['frei','Hilfe','Fehler','bekannt','auslassen']){
    read('current='+i+';state=session[current];state.queue=tasks(DATA[current]);state.at='+pos+';state.pending=null;state.choice=null;render()')
    const one=s=>doc.querySelector(s)
    assert.ok(one('#answer')&&!one('#pieces')&&!one('#act .wide'))
    if(mode==='auslassen')click('#act','Weiß ich noch nicht')
    else{
-     one('#answer').value=mode==='frei'?norm(answer):wrong[0]
+     one('#answer').value=mode==='frei'?norm(answer):mode==='bekannt'?wrong[0]:'qzxqzx'
      click('#act','Prüfen')
-     if(mode!=='frei'){
+     if(mode!=='frei'&&mode!=='bekannt'){
        const opts=doc.querySelectorAll('#act .wide').map(b=>b.textContent)
        assert.equal(new Set(opts.map(norm)).size,3)
        assert.equal(opts.filter(v=>valid(v,q)).length,1)
@@ -51,7 +51,7 @@ for(const [i,[goal,answer,wrong,question,cue]] of cases.entries()){
    }
    const result=one('#result').textContent
    assert.ok(result.includes(answer)&&result.includes(q.warum),label)
-   assert.ok(result.startsWith({frei:'Richtig',Hilfe:'Richtig mit Auswahl',Fehler:'Diese Auswahl ist falsch',auslassen:'Schau noch einmal hin'}[mode]),result)
+   assert.ok(result.startsWith({bekannt:'Noch nicht richtig',frei:'Richtig',Hilfe:'Richtig mit Auswahl',Fehler:'Diese Auswahl ist falsch',auslassen:'Schau noch einmal hin'}[mode]),result)
    assert.equal(read('Object.keys(state.results).length+Object.keys(state.practice).length'),0)
  }
  console.log(label,answer,'OK')

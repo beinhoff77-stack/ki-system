@@ -64,7 +64,7 @@ assert.equal(plan.items.length, 15)
 assert.equal(plan.items.filter(x => x.vertiefung).length, 5)
 assert.equal(plan.items.filter(x => x.la).length, 10)
 assert.equal(plan.rest.filter(x=>x.la).length, 2)
-assert.equal(plan.rest.filter(x=>!x.la).length, 8)
+assert.equal(plan.rest.filter(x=>!x.la).length, 9)
 assert.equal(plan.seconds, 5*35 + 10*12)
 const capped = h.read('correctionPlan({queue:tasks(DATA[2]),results:{},done:true},DATA[2],{sitzung:{wort:1,grammatik:1,sekunden:47}})')
 assert.equal(capped.items.length, 2)
@@ -138,7 +138,7 @@ assert.match(data.lessons.find(l => l.title === 'Wörtliche Rede').body, /Sprech
 const genus = aufgabe('genus-frei')
 const vergleich = aufgabe('vergleich')
 const satz = aufgabe('satz-gefuehrt')
-assert.equal(queue.length,55)
+assert.equal(queue.length,57)
 assert.ok(queue.indexOf(vergleich)<queue.indexOf(genus))
 assert.ok(queue.indexOf(genus)>queue.findIndex(x=>x.phase==='pause'))
 assert.ok(queue.findIndex(x=>x.phase==='regel'&&x.x.body.includes('Neutrum'))<queue.indexOf(vergleich))
@@ -169,8 +169,8 @@ for(const [i,q] of fragen.entries()){
 console.log('E3 · Freier Genusvergleich, Artikel, Trennzeichen und Satzrollen OK')
 
 // G3f und G4j. Die Reihenfolge ist Teil der Aufgabe.
-const paar=aufgabe('nunc'), rueck=queue[13], erneut=data.parallel.find(x=>x.ziel==='Neutrum')
-const erste=h.read('tasks(DATA[1])')[14], zweite=queue[3]
+const paar=aufgabe('nunc'), rueck=queue[14], erneut=data.parallel.find(x=>x.ziel==='Neutrum')
+const erste=h.read('tasks(DATA[1])')[15], zweite=queue[3]
 for(const [q,antwort,unpassend] of [
   [erste,'amīcī','amīcus'],
   [zweite,'negōtia','negōtium'],
@@ -191,7 +191,7 @@ for(const q of [rueck,erneut]){
 }
 console.log('G3f, G4j und beide Pluralübungen mit unbekannten Antworten OK')
 // Keine vollständige Musterantwort in der direkten Vorgängerkarte.
-for(const [i,at] of [[1,15],[1,21],[2,4]]){
+for(const [i,at] of [[1,16],[1,23],[2,4]]){
  const folge=h.read('tasks(DATA['+i+'])')
  const davor=Object.values(folge[at-2].x).join(' ').toLowerCase()
  assert.ok(!davor.includes(folge[at-1].ok[0].toLowerCase()))

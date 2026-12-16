@@ -116,10 +116,10 @@ test('1939 · Kasus, Numerus und Verbform getrennt fällig',()=>{
 
 test('Nach Änderungen erneut blind gelöst – klare Trennung von Begriff und Tätigkeit',()=>{
   const qs=queue(1).filter(q=>q.ziel==='Fachsprache')
-  const neu=[...qs,...queue(2).filter(q=>['konjugieren','wortvergleich'].includes(q.slot))]
+  const neu=[...qs,...queue(2).filter(q=>['konjugieren','verb-form','wortvergleich'].includes(q.slot))]
   const alle=[...neu,h.read('DATA[1].parallel').find(q=>q.ziel==='Fachsprache'),...neu.map(q=>q.nachprobe).filter(Boolean)]
   const blind=['Kasus und Numerus','Der Numerus','domin a','O','serv us','A O','deklinieren','Zahl Fall',
-    'konjugieren labōrat','Artikel – Personalpronomen – Personalendung','domin ae','O A','deklinieren','Kasus Numerus','konjugieren sedent','Personalendung – Personalpronomen – Artikel']
+    'konjugieren','labōrat','Artikel – Personalpronomen – Personalendung','domin ae','O A','deklinieren','Kasus Numerus','konjugieren','clāmant','Personalendung – Personalpronomen – Artikel']
   a.equal(alle.length,blind.length)
   for(const [i,q] of alle.entries()){
     a.ok(valid(blind[i],q),q.slot)
@@ -129,8 +129,8 @@ test('Nach Änderungen erneut blind gelöst – klare Trennung von Begriff und T
   a.ok(!valid('Deklination',alle[6]))
   a.ok(!valid('Konjugation labōrat',alle[8]))
   a.ok(!valid('konjugieren labōrant',alle[8]))
-  a.ok(!valid('Anzahl Artikel',alle[15]))
-  a.ok(valid('konjugieren laborat',alle[8]))
+  a.ok(!valid('Anzahl Artikel',alle[17]))
+  a.ok(valid('konjugieren',alle[8])&&valid('laborat',alle[9])&&!valid('laborant',alle[9]))
   a.ok(valid('serv-us',alle[4]))
   a.ok(!valid('ser vus',alle[4]))
 })
@@ -157,8 +157,8 @@ test('Jede neue Teilfrage erhält bei einem einzelnen Ausfall die passende Nachp
 test('U8 · eigener Text vor der Erklärung, keine Wertung oder Ablage der Notiz',()=>{
   for(const nachprobe of [false,true])for(const hilfe of [false,true]){
     const ui=setup(original)
-    ui.read('current=2;state=session[current];state.active=true;state.queue=tasks(DATA[2]);state.at=44')
-    if(nachprobe)ui.read('state.queue[44]={...state.queue[44].nachprobe,key:"test",vertiefung:true}')
+    ui.read('current=2;state=session[current];state.active=true;state.queue=tasks(DATA[2]);state.at=46')
+    if(nachprobe)ui.read('state.queue[46]={...state.queue[46].nachprobe,key:"test",vertiefung:true}')
     ui.read('render()')
     const get=id=>ui.doc.getElementById(id)
     const q=ui.read('step')

@@ -125,10 +125,10 @@ for (const stage of [1,2]) {
   const before=plain(surface.read('state.results'))
   surface.click('#root','Pause machen')
   surface.doc.querySelectorAll('#list button')[stage].click()
-  assert.equal(surface.read('state.at'),pause)
+  assert.equal(surface.read('state.at'),pause+1)
   assert.deepEqual(plain(surface.read('state.results')),before)
   surface.click('#root','Weiter')
-  assert.equal(surface.read('state.at'),pause+1)
+  assert.equal(surface.read('state.at'),pause+2)
   assert.deepEqual(plain(surface.read('state.results')),before)
 }
 
@@ -162,7 +162,8 @@ const blind={
  "3-8": "negōtia",
  "3-9": "ōtium · domina",
  "3-10": "sie rufen",
- "3-11": "konjugieren sedent",
+ "3-11": "clāmant",
+ "3-28": "konjugieren",
  "3-12": "amīcus amīcī – die Freunde",
  "3-13": "Properat sedent die Herrinnen",
  "3-14": "Personalendung – Personalpronomen – Artikel",
@@ -179,24 +180,24 @@ const blind={
  const valid=read('valid')
  for(const [at,antwort,fehler] of [
   [21,'properat – eilt',['eilt properat','properat','amīca die Freundin']],
-  [37,'dominae domina – die Herrinnen',['dominae','dominae Herrinnen','die Herrinnen dominae','sedent sitzen']],
-  [43,'sedet clāmant – die Sklavinnen',['clāmant sedet die Sklavinnen','sedet clāmant','sedet servae die Sklavinnen']]
+  [39,'dominae domina – die Herrinnen',['dominae','dominae Herrinnen','die Herrinnen dominae','sedent sitzen']],
+  [45,'sedet clāmant – die Sklavinnen',['clāmant sedet die Sklavinnen','sedet clāmant','sedet servae die Sklavinnen']]
  ]){
   const q=queue[at-1]
-  assert.equal(q.typ,'tippen')
+  assert.equal(q.typ,at===21?'wahl':'tippen')
   assert.equal(q.phase,at===21?'ueben':'pruefen')
   assert.equal(q.ziel,'Satzrollen')
   for(const s of [' – ',' / ',' ', ', '])assert.ok(valid(antwort.replace(' – ',s),q),antwort)
   for(const wrong of [...fehler,...q.alternativen])assert.ok(!valid(wrong,q),wrong)
  }
- const s=queue[46]
+ const s=queue[48]
  assert.equal(s.beispiel,'Labōrat amīca, sed amīcae sedent.')
  assert.equal(s.nachprobe.beispiel,'Amīcus sedet, sed properant dominae.')
  for(const v of ['arbeitet','schuftet','leidet','müht sich ab','strengt sich an','plagt sich']){
    assert.ok(valid('Die Freundin '+v+', aber die Freundinnen sitzen.',s))
  }
  for(const q of [s,s.nachprobe])for(const a of q.alternativen)assert.ok(!valid(a,q))
- const p=queue[36].nachprobe
+ const p=queue[38].nachprobe
  assert.ok(valid('amicus amici die Freunde',p))
  for(const s of ['amīcī','Freunde amīcī','amīcī die Freunde',...p.alternativen])assert.ok(!valid(s,p),s)
 }
@@ -256,18 +257,18 @@ for(const stage of [0,1,2]){
  assert.equal(surface.read('learningEvidence(state,DATA[current]).open.length'),rules.length)
  assert.equal(surface.read('learningEvidence(state,DATA[current]).passed'),false)
 }
-assert.equal(checks,38)
-assert.equal(pairs,242)
+assert.equal(checks,39)
+assert.equal(pairs,255)
 console.log(checks+' Blindlösungen und '+pairs+' Aufgabenpaare bei 0/1/2 Plätzen OK')
 
 {
  const q=fixture(2).queue,valid=read('valid')
- for(const [item,n] of [[q[19],24],[q[46],24],[q[46].nachprobe,60]]){
+ for(const [item,n] of [[q[22],24],[q[48],24],[q[48].nachprobe,60]]){
    assert.equal(new Set(item.ok).size,n)
    for(const s of item.ok)assert.ok(valid(s,item))
    for(const s of item.alternativen)assert.ok(!valid(s,item))
  }
- assert.ok(valid('Die Sklaven mühen sich ab.',q[19]))
- assert.ok(valid('Die Freundin arbeitet, aber die Freundinnen sitzen da.',q[46]))
- assert.ok(!valid('Die Freundin arbeitet, aber die Freundinnen sitzt da.',q[46]))
+ assert.ok(valid('Die Sklaven mühen sich ab.',q[22]))
+ assert.ok(valid('Die Freundin arbeitet, aber die Freundinnen sitzen da.',q[48]))
+ assert.ok(!valid('Die Freundin arbeitet, aber die Freundinnen sitzt da.',q[48]))
 }

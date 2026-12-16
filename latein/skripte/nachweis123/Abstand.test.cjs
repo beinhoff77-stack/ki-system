@@ -75,23 +75,23 @@ test('Alle Aufgabenpaare · keine Wiederholung einer eben gesehenen Lösung beim
      a.ok(queue.every(q=>practice[q.key].left===2))
    }
  }
- a.equal(paare,1041)
+ a.equal(paare,1066)
 })
-test('E2 · nach 50 pausieren, 51 fortsetzen, vor 58 zuerst zwei andere Aufgaben',()=>{
+test('E2 · nach 53 pausieren, 54 fortsetzen, vor 61 zuerst zwei andere Aufgaben',()=>{
  const h=start()
  run(h,0,'right');enter(h,1);h.click('#root','Etappe beginnen')
- for(let i=0;i<49;i++){
+ for(let i=0;i<52;i++){
    if(h.btn('#act','Weiß ich noch nicht'))skip(h)
    next(h)
  }
- a.equal(h.read('step.key'),49);skip(h)
+ a.equal(h.read('step.key'),52);skip(h)
  const vor=h.read('JSON.stringify([state.practice,state.results])')
  h.click('#root','Pause machen');enter(h,1)
- a.equal(h.read('step.key'),50)
+ a.equal(h.read('step.key'),53)
  a.equal(h.read('JSON.stringify([state.practice,state.results])'),vor)
  const q=h.read('state.queue')
- a.equal(q.length,64);a.equal(q[54].la,'dominus');a.equal(q[55].la,'familia')
- a.equal(q[57].slot,'artikel-bekannt')
+ a.equal(q.length,67);a.equal(q[57].la,'dominus');a.equal(q[58].la,'familia')
+ a.equal(q[60].slot,'artikel-bekannt')
 })
 test('Alle ausgelassen · Zeit und Platz begrenzen jede Runde, kein Verlust und keine Dauerverdrängung',()=>{
  for(const i of [0,1,2]){
@@ -99,7 +99,7 @@ test('Alle ausgelassen · Zeit und Platz begrenzen jede Runde, kein Verlust und 
    for(let j=0;j<i;j++)run(h,j,'right')
    run(h,i,'skip');enter(h,i)
    const total=pending(h),before=h.read('JSON.stringify(originalResult(state))')
-   a.equal(total,[24,31,25][i])
+   a.equal(total,[24,31,26][i])
    checkBudget(h.read('practiceBatch(state)'))
    for(const opt of [{sekunden:0},{wort:0,grammatik:0},{sekunden:11}]){
      a.equal(h.read('practiceBatch(state,{sitzung:'+JSON.stringify(opt)+'}).length'),0)
@@ -153,7 +153,7 @@ test('Erneut geöffnete Rückmeldung schützt die Lösung, zählt aber keine neu
 test('Gleiche Grammatiklösung unmittelbar nach der Erklärung bleibt vorgemerkt',()=>{
  const h=start()
  const d=h.read('DATA[1]'),queue=h.read('tasks')(d)
- const q=queue[62]
+ const q=queue[65]
  a.equal(q.ok[0],'deklinieren')
  const results=Object.fromEntries(queue.map(x=>[x.key,{first:x!==q,ok:x!==q}]))
  queue.slice(-2).forEach(h.read('merkeAntwort'))

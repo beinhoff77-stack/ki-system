@@ -1,0 +1,1030 @@
+{
+ "25": [
+  {
+   "etappe": "klammer",
+   "platz": 73,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-8",
+   "beschreibung": "Kann es sein, dass du nur die Wurzel gezogen hast? Die Klammer ist ± die Wurzel; zu x fehlt noch ein Schritt."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 73,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-17",
+   "beschreibung": "Kann es sein, dass du das Vorzeichen in der Klammer übersehen hast? Prüfe, für welches x die Klammer 0 wird."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 73,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-55",
+   "beschreibung": "Kann es sein, dass du die Wurzel nicht gezogen hast? Die Klammer ist ± die Wurzel aus der rechten Seite."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 74,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-7",
+   "beschreibung": "Kann es sein, dass du nur die Wurzel gezogen hast? Die Klammer ist ± die Wurzel; zu x fehlt noch ein Schritt."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 74,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-13",
+   "beschreibung": "Kann es sein, dass du das Vorzeichen in der Klammer übersehen hast? Prüfe, für welches x die Klammer 0 wird."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 74,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-43",
+   "beschreibung": "Kann es sein, dass du die Wurzel nicht gezogen hast? Die Klammer ist ± die Wurzel aus der rechten Seite."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 81,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-2",
+   "beschreibung": "Kann es sein, dass du nur die Wurzel gezogen hast? Die Klammer ist ± die Wurzel; zu x fehlt noch ein Schritt."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 81,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "4",
+   "beschreibung": "Kann es sein, dass du das Vorzeichen in der Klammer übersehen hast? Prüfe, für welches x die Klammer 0 wird."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 81,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-10",
+   "beschreibung": "Kann es sein, dass du die Wurzel nicht gezogen hast? Die Klammer ist ± die Wurzel aus der rechten Seite."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 82,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-5",
+   "beschreibung": "Kann es sein, dass du nur die Wurzel gezogen hast? Die Klammer ist ± die Wurzel; zu x fehlt noch ein Schritt."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 82,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du das Vorzeichen in der Klammer übersehen hast? Prüfe, für welches x die Klammer 0 wird."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 82,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-33",
+   "beschreibung": "Kann es sein, dass du die Wurzel nicht gezogen hast? Die Klammer ist ± die Wurzel aus der rechten Seite."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 89,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du die Wurzel aus 25 gezogen hast? Prüfe das Vorzeichen der rechten Seite."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 89,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe das Vorzeichen der rechten Seite: Kann ein Quadrat diesen Wert haben?"
+  },
+  {
+   "etappe": "klammer",
+   "platz": 89,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du die rechte Seite wie 0 behandelt hast? Prüfe, ob ein Quadrat negativ sein kann."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 398,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du die Wurzel nicht gezogen hast? Die Klammer ist ± die Wurzel aus der rechten Seite."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 398,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du die Klammer weggelassen hast? Die Wurzel gehört zur ganzen Klammer, nicht zu x allein."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 398,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe: Beim Wurzelziehen bleibt die Klammer gleich, nur die rechte Seite wird + oder −."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 86,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du nicht durch die Zahl vor der Klammer geteilt hast? Erst muss die Klammer² allein stehen."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 86,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-3",
+   "beschreibung": "Kann es sein, dass du nur die Wurzel gezogen hast? Die Klammer ist ± die Wurzel; zu x fehlt noch ein Schritt."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 86,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-10",
+   "beschreibung": "Kann es sein, dass du das Vorzeichen in der Klammer übersehen hast? Prüfe, für welches x die Klammer 0 wird."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 87,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-3",
+   "beschreibung": "Kann es sein, dass du nur die Wurzel gezogen hast? Die Klammer ist ± die Wurzel; zu x fehlt noch ein Schritt."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 87,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-1",
+   "beschreibung": "Kann es sein, dass du das Vorzeichen in der Klammer übersehen hast? Prüfe, für welches x die Klammer 0 wird."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 88,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-9",
+   "beschreibung": "Kann es sein, dass du nur die Wurzel gezogen hast? Die Klammer ist ± die Wurzel; zu x fehlt noch ein Schritt."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 88,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-11",
+   "beschreibung": "Kann es sein, dass du das Vorzeichen in der Klammer übersehen hast? Prüfe, für welches x die Klammer 0 wird."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 90,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-1",
+   "beschreibung": "Kann es sein, dass du nur die Wurzel gezogen hast? Die Klammer ist ± die Wurzel; zu x fehlt noch ein Schritt."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 90,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du das Vorzeichen in der Klammer übersehen hast? Prüfe, für welches x die Klammer 0 wird."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 351,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-5",
+   "beschreibung": "Kann es sein, dass du nur die Wurzel aus der rechten Seite gezogen hast? Links steht ein Binom, schreibe es als Klammer²."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 351,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-8",
+   "beschreibung": "Kann es sein, dass du das Vorzeichen in der Klammer übersehen hast? Prüfe, für welches x die Klammer 0 wird."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 399,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "5",
+   "beschreibung": "Kann es sein, dass du die neue Seitenlänge angegeben hast? Gefragt ist die Seite vorher."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 399,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "4",
+   "beschreibung": "Kann es sein, dass du nur 1 m abgezogen hast? Die Seite wächst an beiden Enden, zusammen um 2 m."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 399,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "23",
+   "beschreibung": "Kann es sein, dass du die Wurzel nicht gezogen hast? 25 m² ist ein Flächeninhalt, keine Seitenlänge."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 85,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe: Welche Zahlen ergeben zum Quadrat 4? Es gibt zwei."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 85,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe die gezeigte Lösung durch Einsetzen. Ist sie wirklich falsch, oder fehlt nur etwas?"
+  },
+  {
+   "etappe": "klammer",
+   "platz": 85,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe die gezeigte Lösung durch Einsetzen. Ist sie wirklich falsch, oder fehlt nur etwas?"
+  },
+  {
+   "etappe": "klammer",
+   "platz": 352,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "16",
+   "beschreibung": "Kann es sein, dass du q aus der Zahl in der Klammer berechnet hast? Prüfe, wann ± Wurzel nur einen Wert ergibt."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 352,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "4",
+   "beschreibung": "Kann es sein, dass du q und x verwechselt hast? q ist die rechte Seite der Gleichung."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 352,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "-4",
+   "beschreibung": "Kann es sein, dass du das Vorzeichen in der Klammer übersehen hast? Prüfe, für welches x die Klammer 0 wird."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 400,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe x = −1 in der zweiten Gleichung durch Einsetzen."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 400,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe: Welche Zahlen ergeben zum Quadrat 16? Die Klammer kann zwei Werte haben."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 400,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe die zweite Gleichung: Sie lässt sich in einem Schritt nach x auflösen."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 401,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du nur den Wert der Klammer angegeben hast? Zu t fehlt noch ein Schritt."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 401,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-1",
+   "beschreibung": "Kann es sein, dass du die andere Lösung gewählt hast? Prüfe, ob eine Zeit vor dem Wurf passt."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 401,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "5",
+   "beschreibung": "Kann es sein, dass du die Wurzel nicht gezogen hast? Erst ist die Klammer² bekannt, noch nicht die Klammer."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 402,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "4",
+   "beschreibung": "Kann es sein, dass du nur den Abstand vom Scheitel zu einem Schnittpunkt angegeben hast? Gefragt ist der Abstand beider."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 402,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "6",
+   "beschreibung": "Kann es sein, dass du bei der kleineren Lösung das Vorzeichen verloren hast? Prüfe beide Schnittstellen."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 402,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "16",
+   "beschreibung": "Kann es sein, dass du die Wurzel nicht gezogen hast? Gefragt ist der Abstand der beiden Schnittstellen."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 403,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du nur die Wurzel aus 9 angegeben hast? d liegt in der Mitte zwischen den beiden Lösungen."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 403,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "8",
+   "beschreibung": "Kann es sein, dass du die Lösungen nur addiert hast? d liegt genau in der Mitte."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 403,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "6",
+   "beschreibung": "Kann es sein, dass du den Abstand der Lösungen angegeben hast? d liegt genau in der Mitte."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 404,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du die Zahl aus der Klammer benutzt hast? Entscheidend ist nur, ob ein Quadrat diesen Wert haben kann."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 404,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe q = 0: Dann muss die Klammer 0 sein. Gibt es dafür ein x?"
+  },
+  {
+   "etappe": "klammer",
+   "platz": 404,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe ein Beispiel, etwa q = 9: Gibt es Zahlen, deren Quadrat 9 ist?"
+  },
+  {
+   "etappe": "klammer",
+   "platz": 405,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-7",
+   "beschreibung": "Kann es sein, dass du nur die Wurzel gezogen hast? Die Klammer ist ± die Wurzel; zu x fehlt noch ein Schritt."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 405,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-3",
+   "beschreibung": "Kann es sein, dass du das Vorzeichen in der Klammer übersehen hast? Prüfe, für welches x die Klammer 0 wird."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 405,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 3,
+   "wert": "-5",
+   "beschreibung": "Kann es sein, dass du in b) nur die Wurzel gezogen hast? Die Klammer ist ± die Wurzel; zu x fehlt noch ein Schritt."
+  },
+  {
+   "etappe": "klammer",
+   "platz": 405,
+   "nr": 4,
+   "art": "luecke",
+   "luecke": 3,
+   "wert": "-24",
+   "beschreibung": "Kann es sein, dass du in b) die Wurzel nicht gezogen hast? Die Klammer ist ± die Wurzel aus der rechten Seite."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 55,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "47",
+   "beschreibung": "Kann es sein, dass du die Zahl halbiert hast? Gesucht ist die Zahl, die mit sich selbst malgenommen diese Zahl ergibt."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 55,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-9.7",
+   "beschreibung": "Kann es sein, dass du die negative Lösung angegeben hast? Gefragt ist die positive."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 55,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "8836",
+   "beschreibung": "Kann es sein, dass du quadriert statt die Wurzel gezogen hast? Gesucht ist die Zahl, deren Quadrat die rechte Seite ist."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 56,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "17",
+   "beschreibung": "Kann es sein, dass du die Zahl halbiert hast? Gesucht ist die Zahl, die mit sich selbst malgenommen diese Zahl ergibt."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 56,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-5.8",
+   "beschreibung": "Kann es sein, dass du die negative Lösung angegeben hast? Gefragt ist die positive."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 56,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "1156",
+   "beschreibung": "Kann es sein, dass du quadriert statt die Wurzel gezogen hast? Gesucht ist die Zahl, deren Quadrat die rechte Seite ist."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 69,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du den gerundeten Wert gewählt hast? Gefragt ist die exakte Lösung."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 69,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du die Zahl halbiert hast? Gesucht ist die Zahl, die mit sich selbst malgenommen diese Zahl ergibt."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 69,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du quadriert statt die Wurzel gezogen hast? Gesucht ist die Zahl, deren Quadrat die rechte Seite ist."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 71,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du den gerundeten Wert gewählt hast? Gefragt ist die exakte Lösung."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 71,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du die Zahl halbiert hast? Gesucht ist die Zahl, die mit sich selbst malgenommen diese Zahl ergibt."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 71,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du quadriert statt die Wurzel gezogen hast? Gesucht ist die Zahl, deren Quadrat die rechte Seite ist."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 61,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "11.36",
+   "beschreibung": "Kann es sein, dass du die positive Lösung angegeben hast? Gefragt ist die negative."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 61,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-64.5",
+   "beschreibung": "Kann es sein, dass du die Zahl halbiert hast? Gesucht ist die Zahl, die mit sich selbst malgenommen diese Zahl ergibt."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 61,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-11.4",
+   "beschreibung": "Kann es sein, dass du auf eine Dezimale gerundet hast? Gefragt sind zwei Dezimalen."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 62,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "15.26",
+   "beschreibung": "Kann es sein, dass du die positive Lösung angegeben hast? Gefragt ist die negative."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 62,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-116.5",
+   "beschreibung": "Kann es sein, dass du die Zahl halbiert hast? Gesucht ist die Zahl, die mit sich selbst malgenommen diese Zahl ergibt."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 62,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-15.3",
+   "beschreibung": "Kann es sein, dass du auf eine Dezimale gerundet hast? Gefragt sind zwei Dezimalen."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 63,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "33.35",
+   "beschreibung": "Kann es sein, dass du nicht durch die Zahl vor x² geteilt hast? Erst muss x² allein stehen."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 63,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "16.45",
+   "beschreibung": "Kann es sein, dass du die Zahl ohne x auf die falsche Art weggebracht hast? Prüfe die Gegenrechnung."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 63,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "278",
+   "beschreibung": "Kann es sein, dass du x² angegeben hast? Zieh noch die Wurzel."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 64,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "36.26",
+   "beschreibung": "Kann es sein, dass du nicht durch die Zahl vor x² geteilt hast? Erst muss x² allein stehen."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 64,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "16.34",
+   "beschreibung": "Kann es sein, dass du die Zahl ohne x auf die falsche Art weggebracht hast? Prüfe die Gegenrechnung."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 64,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "263",
+   "beschreibung": "Kann es sein, dass du x² angegeben hast? Zieh noch die Wurzel."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 347,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "90",
+   "beschreibung": "Kann es sein, dass du den Flächeninhalt angegeben hast? Gesucht ist die Seitenlänge des Quadrats."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 347,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "45",
+   "beschreibung": "Kann es sein, dass du den Flächeninhalt halbiert hast? Gesucht ist die Zahl, die mit sich selbst malgenommen ihn ergibt."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 347,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "10.5",
+   "beschreibung": "Kann es sein, dass du den Mittelwert der Seiten genommen hast? Gleich sein soll der Flächeninhalt."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 350,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du 30 halbiert hast? Prüfe durch Quadrieren der Grenzen."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 350,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe durch Quadrieren: Liegt 5,5² unter oder über 30?"
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 350,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe durch Quadrieren: Wie weit ist 5,1² von 30 entfernt?"
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 391,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "9.9856",
+   "beschreibung": "Kann es sein, dass du 3,16² nicht gerundet hast? c ist eine ganze Zahl."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 391,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "9",
+   "beschreibung": "Kann es sein, dass du abgerundet hast? Prüfe, ob die Wurzel aus deiner Zahl gerundet 3,16 ergibt."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 391,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "6.32",
+   "beschreibung": "Kann es sein, dass du 3,16 verdoppelt hast? c ist das Quadrat der Lösung."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 67,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "11.1",
+   "beschreibung": "Kann es sein, dass du 1 addiert statt abgezogen hast? Prüfe, wie du x + 1 nach x auflöst."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 67,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-11.1",
+   "beschreibung": "Kann es sein, dass du die kleinere Lösung angegeben hast? Gefragt ist die größere."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 67,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "10.1",
+   "beschreibung": "Kann es sein, dass du nur die Wurzel gezogen hast? Die Klammer ist ± die Wurzel; zu x fehlt noch ein Schritt."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 68,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "22.11",
+   "beschreibung": "Kann es sein, dass du 4 addiert statt abgezogen hast? Prüfe, wie du x + 4 nach x auflöst."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 68,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-22.11",
+   "beschreibung": "Kann es sein, dass du die kleinere Lösung angegeben hast? Gefragt ist die größere."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 68,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "18.11",
+   "beschreibung": "Kann es sein, dass du nur die Wurzel gezogen hast? Die Klammer ist ± die Wurzel; zu x fehlt noch ein Schritt."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 348,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "31.83",
+   "beschreibung": "Kann es sein, dass du r² angegeben hast? Zieh noch die Wurzel."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 348,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "10",
+   "beschreibung": "Kann es sein, dass du die Seitenlänge übernommen hast? Gleich sein soll der Flächeninhalt, nicht die Breite."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 348,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "5",
+   "beschreibung": "Kann es sein, dass du die halbe Seitenlänge genommen hast? Setze π · r² gleich dem Flächeninhalt des Quadrats."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 349,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe selbst: 7,07 · 7,07. Stimmt die Rechnung der Probe?"
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 349,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe: Gibt es eine positive Zahl, deren Quadrat 50 ist? Denke an die Wurzel."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 349,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du 50 halbiert hast? Prüfe 25 · 25."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 392,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe die zweite Dezimale von 4,358: Ab welcher Ziffer wird aufgerundet?"
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 392,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe, wie viele Dezimalen gefragt sind."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 392,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe, wie viele Dezimalen gefragt sind: Eine Dezimale heißt eine Stelle nach dem Komma."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 393,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe auch c = 51: Was ergibt die Wurzel, auf eine Dezimale gerundet?"
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 393,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe c = 49: Die Wurzel ist genau 7. Wird daraus gerundet 7,1?"
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 393,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe auch c = 50: Was ergibt die Wurzel, auf eine Dezimale gerundet?"
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 394,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe 1,41 · 1,41 schriftlich. Kommt genau 2 heraus?"
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 394,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe 1,41 · 1,41 schriftlich."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 394,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe: Die Wurzel aus 2 ist die Zahl, die mit sich selbst malgenommen 2 ergibt."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 395,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "105",
+   "beschreibung": "Kann es sein, dass du nicht durch 3 geteilt hast? Gefragt ist x², nicht 3x²."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 395,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "591",
+   "beschreibung": "Kann es sein, dass du abgeschnitten statt gerundet hast? Prüfe die dritte Dezimale."
+  },
+  {
+   "etappe": "gerundet",
+   "platz": 395,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "59",
+   "beschreibung": "Kann es sein, dass du auf eine Dezimale gerundet hast? Gefragt sind Hundertstel, also drei Ziffern."
+  }
+ ]
+}

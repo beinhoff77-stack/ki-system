@@ -1,0 +1,113 @@
+{
+ "_hinweis": "pg_get_functiondef der echten Datenbank, reine Leseabfrage am 18.12.2026 (Auflage 2243 D): die bisher ersetzten aufgabe_bedingung_schutz, bed_gueltig, flug_abschluss und die Zusatzflug-/Schuljahr-/Kind-S1-Funktionen samt fehlender Aufrufziele. md5 = md5(pg_get_functiondef) der Datenbank.",
+ "funktionen": [
+  {
+   "datei": "aufgabe_bedingung_schutz.sql",
+   "name": "aufgabe_bedingung_schutz",
+   "md5": "57a42645b3f10ab56314c5652716cd24",
+   "zeichen": 669
+  },
+  {
+   "datei": "bed_baum.sql",
+   "name": "bed_baum",
+   "md5": "f70d31abdd7d71a33ab8cc39aac4e3ba",
+   "zeichen": 3019
+  },
+  {
+   "datei": "bed_gueltig.sql",
+   "name": "bed_gueltig",
+   "md5": "615154aa9dcd98f086891db98c57ead5",
+   "zeichen": 3218
+  },
+  {
+   "datei": "flug_abschluss.sql",
+   "name": "flug_abschluss",
+   "md5": "ba409ca55615285a4d822426f29007bb",
+   "zeichen": 3122
+  },
+  {
+   "datei": "kind_s1_landungen.sql",
+   "name": "kind_s1_landungen",
+   "md5": "897178414c44461d562727a535913baa",
+   "zeichen": 1246
+  },
+  {
+   "datei": "kind_s1_tage.sql",
+   "name": "kind_s1_tage",
+   "md5": "a3263bd95ff7dab941639bb0b461cbd6",
+   "zeichen": 2610
+  },
+  {
+   "datei": "naechster_flug.sql",
+   "name": "naechster_flug",
+   "md5": "6135b5688fa244cb49624e72da9afe49",
+   "zeichen": 1230
+  },
+  {
+   "datei": "schuljahr_fluege.sql",
+   "name": "schuljahr_fluege",
+   "md5": "23cd68dd0f4d021085cb2fc63b5cc3b5",
+   "zeichen": 2723
+  },
+  {
+   "datei": "schuljahr_fluege_alle.sql",
+   "name": "schuljahr_fluege_alle",
+   "md5": "eea1219f3aeb8e1bd9032cf1efc378b8",
+   "zeichen": 5432
+  },
+  {
+   "datei": "schuljahr_gruppe.sql",
+   "name": "schuljahr_gruppe",
+   "md5": "2ac8ff1b0c764fbbeaa4ebdbd213ac5d",
+   "zeichen": 393
+  },
+  {
+   "datei": "schuljahr_stand.sql",
+   "name": "schuljahr_stand",
+   "md5": "ef0015c738251358c488e7873157d565",
+   "zeichen": 4564
+  },
+  {
+   "datei": "zusatz_gelandet.sql",
+   "name": "zusatz_gelandet",
+   "md5": "39727c66d7238db7a73c96b0512b5aed",
+   "zeichen": 542
+  },
+  {
+   "datei": "zusatz_geschafft_buchen.sql",
+   "name": "zusatz_geschafft_buchen",
+   "md5": "a1cf632e750e9695884594df8991b57d",
+   "zeichen": 2021
+  },
+  {
+   "datei": "zusatz_gruppe_ausloesen.sql",
+   "name": "zusatz_gruppe_ausloesen",
+   "md5": "de38f7d0748be1f80d21650416a0a459",
+   "zeichen": 777
+  },
+  {
+   "datei": "zusatz_landung_ausloesen.sql",
+   "name": "zusatz_landung_ausloesen",
+   "md5": "7dc3c9d3276bd9867bcd38044ad0dd66",
+   "zeichen": 558
+  },
+  {
+   "datei": "zusatz_plan_abgleich.sql",
+   "name": "zusatz_plan_abgleich",
+   "md5": "ae9cf92b063850e685d8d7655d62ac5f",
+   "zeichen": 1072
+  },
+  {
+   "datei": "zusatz_plan_json.sql",
+   "name": "zusatz_plan_json",
+   "md5": "b6ca298dabe5b67a2c8098c3f77d4d95",
+   "zeichen": 1153
+  },
+  {
+   "datei": "zusatz_route_ausloesen.sql",
+   "name": "zusatz_route_ausloesen",
+   "md5": "99bcaba35f3980f9293c302ad7bae5d7",
+   "zeichen": 481
+  }
+ ]
+}

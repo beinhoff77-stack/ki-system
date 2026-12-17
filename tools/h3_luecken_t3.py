@@ -32,6 +32,17 @@ NS_QUELLE = 'h3-luecken-t3: nicht schwer'
 ART = {'uebung': 'uebung', 'bonus': 'uebung', 'test': 'blocktest'}
 STADT_HASH = {34: 'c77b09c8c0b7ab3c4f25297c5880f434', 42: '180d7f8830afb0c390a8980e82589711', 46: 'ec9ea7b5f7f4452a394f22dc4ffece60', 49: '4fcd2a4c7816f737ea44fdc5244bfc81',
               55: '69e4ff2ee8b6e7e6f9d45866b2a11bff', 85: 'bbb01c5c46a0409e337338e8de1bff74'}   # md5 der Etappen-Städte je Land, am 17.12.2026 per SELECT gelesen (Abfrage wie STM_SQL)
+FUNK = json.loads((W / 'tools/h3_nachweis/t3_funktionen.json').read_text(encoding='utf-8'))['funktionen']   # Auflage 2243 C: md5 von pg_get_functiondef, SELECT 18.12.2026
+FUNK_ZEILE = '  v_fn constant jsonb := '   # Anfang der EINEN Zeile mit der Bindung (Tests am Nachbau ersetzen genau diese Zeile durch die Werte des Nachbaus)
+FUNKBIND = """  -- Funktionsbindung (Auflage 2243 C/U2): ALLE Funktionen in schule und api, die schule.aufgabe, aufgabe_regel oder aufgabe_fehlbild nennen, md5 von pg_get_functiondef wie geprüft; keine neue, keine fehlende
+  if md5(coalesce(pg_get_functiondef(to_regprocedure('schule.uebung_pruefen_intern(bigint, jsonb)')), '')) is distinct from '""" + FUNK['schule.uebung_pruefen_intern(bigint,jsonb)'] + """'
+     or md5(coalesce(pg_get_functiondef(to_regprocedure('schule.wdh_aufgabe_waehlen(bigint, bigint, text, boolean)')), '')) is distinct from '""" + FUNK['schule.wdh_aufgabe_waehlen(bigint,bigint,text,boolean)'] + """' then
+    raise exception '% Wertungssperre/Wiederholung: uebung_pruefen_intern oder wdh_aufgabe_waehlen nicht wie geprüft', v_t; end if;
+  select coalesce(jsonb_object_agg(p.oid::regprocedure::text, md5(pg_get_functiondef(p.oid))), '{}'::jsonb) into v_fn_ist from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+   where n.nspname in ('schule', 'api') and p.prokind = 'f' and pg_get_functiondef(p.oid) ~ 'schule\\.(aufgabe|aufgabe_regel|aufgabe_fehlbild)\\M';
+  if v_fn_ist is distinct from v_fn then raise exception '% Funktionen, die Aufgaben lesen, nicht wie geprüft (md5 von pg_get_functiondef; % gebunden, % vorhanden): %', v_t, (select count(*) from jsonb_object_keys(v_fn)), (select count(*) from jsonb_object_keys(v_fn_ist)),
+    (select left(string_agg(k || case when v_fn ? k and v_fn_ist ? k then ' (md5 anders)' when v_fn ? k then ' (fehlt)' else ' (neu)' end, ', ' order by k), 900) from (select jsonb_object_keys(v_fn) k union select jsonb_object_keys(v_fn_ist)) q
+      where (v_fn->>k) is distinct from (v_fn_ist->>k)); end if;"""
 PF = '{bewertung,lernziele_pflicht}'; KUER = '{bewertung,lernziele_vertiefung}'
 
 
@@ -417,7 +428,7 @@ def FP(excl=None, einheit=False, stadt=False):
     return '$q$' + s + '$q$'
 
 
-def decl(name, T, probe, daten):
+def decl(name, T, probe, daten, bind=True):
     return ("do $" + name + "$\ndeclare\n  v_probe boolean := " + ('true' if probe else 'false') + ";\n  v_t constant text := '" + T + " ABBRUCH, unverändert:';\n" + daten +
             "  v_hz constant jsonb := '" + json.dumps(P['hz'], separators=(',', ':')) + "'::jsonb;\n"
             "  v_lz constant text[] := array[" + ', '.join(lit(x) for x in P['lz']) + "];\n"
@@ -425,10 +436,12 @@ def decl(name, T, probe, daten):
             "  v_m_alt constant text := '" + P['m_alt'] + "'; v_m_neu constant text := '" + P['m_neu'] + "';\n"
             "  v_n_auf constant int := " + str(len(P['rows'])) + "; v_n_fb constant int := " + str(len(P['fb'])) + "; v_fbh constant text := '" + fb_hash(P['fb']) + "';\n"
             "  v_tabs constant text[] := array[" + ','.join("'" + t + "'" for t in TABS) + "];\n"
-            "  v_f text[] := '{}'; v_xid xid; v_e bigint[]; v_row schule.einheit; v_vor jsonb; v_nach jsonb; v_fp_vor text[]; v_fp_nach text[]; v_n int; v_i int; v_j int; v_h text; v_ids bigint[]; v_net int;\n"
+            + (FUNK_ZEILE + "'" + json.dumps(FUNK, separators=(',', ':')) + "'::jsonb;\n  v_fn_ist jsonb;\n" if bind else '')
+            + "  v_f text[] := '{}'; v_xid xid; v_e bigint[]; v_row schule.einheit; v_vor jsonb; v_nach jsonb; v_fp_vor text[]; v_fp_nach text[]; v_n int; v_i int; v_j int; v_h text; v_ids bigint[]; v_net int;\n"
             "  v_audit jsonb := '{}'; r record; tab text; cnt bigint; v_z text; v_bericht jsonb; v_ist_h text; v_a schule.aufgabe; v_g schule.aufgabe_fehlbild; v_b jsonb; v_nrg int; v_nrx int; v_nfb int; v_land bigint[]; v_nst bigint[]; v_nls int; v_x2 jsonb; v_sh text;\n"
             "begin\n  if pg_current_xact_id_if_assigned() is not null then raise exception '% Transaktions-ID schon vergeben, Paket nur in frischer Transaktion ausführen', v_t; end if;\n"
             "  perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);\n  v_xid := pg_current_xact_id()::xid;\n"
+            + (FUNKBIND + "\n" if bind else '')
             + fill(VORBED, TRG=TRG_MD5, TRGTABS=', '.join("'" + t + "'" for t in TRG_TABS)) + "\n")
 
 
@@ -454,7 +467,7 @@ SELBST = """  if to_regprocedure('schule.fehlbild_finden(schule.aufgabe, jsonb)'
 def paket_u(mode):
     probe = mode == 'probe'; T = '@TAG@-U'; rows = P['rows']; fbz = P['fb']
     D = {'a': rows, 'f': [list(z) for z in fbz]} if mode != 'ruecknahme' else {}
-    d = decl('h3u', T, probe, "  v_d constant jsonb := " + J(D) + ";\n")
+    d = decl('h3u', T, probe, "  v_d constant jsonb := " + J(D) + ";\n", bind=mode != 'ruecknahme')
     fp = FP({'aufgabe': 'x.id <> all($1)', 'aufgabe_fehlbild': 'x.aufgabe_id <> all($1)', 'aufgabe_regel': 'x.aufgabe_id <> all($1)'})
     rfsoll = "v_nrg = v_n_auf and v_nrx = v_n_auf and v_nfb = v_n_fb and v_ist_h = v_fbh"
     if mode == 'ruecknahme':
@@ -539,7 +552,7 @@ def paket_s(mode):
     X['inhalt'] = P['inhalt_alt'] if mode == 'ruecknahme' else P['inhalt_neu']
     X['st_map'] = P['st_map_alt'] if mode == 'ruecknahme' else P['st_map_neu']
     nk = len(P['lz'])
-    d = decl('h3s', T, probe, "  v_x constant jsonb := " + J(X) + ";\n  v_sn constant text := $s$" + STM_SQL + "$s$; v_st_alt constant text := '" + P['st_alt'] + "'; v_st_neu constant text := '" + P['st_neu'] + "'; v_nsx constant text := " + (lit(P['ns_h']) if P['ns_h'] else 'null') + ";\n")
+    d = decl('h3s', T, probe, "  v_x constant jsonb := " + J(X) + ";\n  v_sn constant text := $s$" + STM_SQL + "$s$; v_st_alt constant text := '" + P['st_alt'] + "'; v_st_neu constant text := '" + P['st_neu'] + "'; v_nsx constant text := " + (lit(P['ns_h']) if P['ns_h'] else 'null') + ";\n", bind=mode != 'ruecknahme')
     rfsoll = "v_nrg = v_n_auf and v_nrx = v_n_auf and v_nfb = v_n_fb and v_ist_h = v_fbh"
     funk = "  if exists (select 1 from unnest(array[" + ', '.join("'" + f + "'" for f in PFLICHT_FUNKTIONEN) + "]) f where to_regprocedure('schule.' || f) is null) then raise exception '% Pflichtfunktion der App fehlt', v_t; end if;"
     land = """  v_land := array(select l.id from schule.reise_land l where l.thema_id = @TH@ and l.art = 'flug' order by l.id);

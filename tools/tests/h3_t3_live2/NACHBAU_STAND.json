@@ -1,5 +1,5 @@
 {
-"_hinweis": "Alle Funktionen des Wege-Nachbaus (h3_luecken_t3_wege_nachbau.py) mit md5 und Zeichenzahl von pg_get_functiondef. Am 17.12.2026 per SELECT gegen die echte Datenbank verglichen (Name + md5): 212 von 215 gleich; NICHT gleich (echt = false): aufgabe_bedingung_schutz, bed_gueltig (nur Antworttyp bedingung, kommt in den neuen Aufgaben nicht vor), flug_abschluss (Anzeige-Zusatz nach dem Testabschluss, Ersatz ohne Wirkung). Die echte Datenbank hat 338 Funktionen im Schema; die uebrigen 123 sind nicht nachgebaut.",
+"_hinweis": "Alle Funktionen des Wege-Nachbaus (h3_luecken_t3_wege_nachbau.py) mit md5 und Zeichenzahl von pg_get_functiondef. Am 18.12.2026 per SELECT gegen die echte Datenbank verglichen (Signatur + md5): 230 von 230 gleich (seit Auflage 2243 D auch aufgabe_bedingung_schutz, bed_gueltig, flug_abschluss echt; neu: Zusatzflug-, Schuljahr- und Kind-S1-Funktionen aus h3_t3_live3). Die echte Datenbank hat 338 Funktionen im Schema schule; die uebrigen 108 sind nicht nachgebaut.",
 "funktionen": [
 {
 "name": "antwort_bewerten",
@@ -25,9 +25,9 @@
 {
 "name": "aufgabe_bedingung_schutz",
 "args": "",
-"md5": "ff71b0fe7815eb01de494b15e5b825de",
-"zeichen": 646,
-"echt": false
+"md5": "57a42645b3f10ab56314c5652716cd24",
+"zeichen": 669,
+"echt": true
 },
 {
 "name": "aufgabe_schutz",
@@ -58,11 +58,18 @@
 "echt": true
 },
 {
+"name": "bed_baum",
+"args": "p_baum jsonb, p_felder integer, p_tiefe integer",
+"md5": "f70d31abdd7d71a33ab8cc39aac4e3ba",
+"zeichen": 3019,
+"echt": true
+},
+{
 "name": "bed_gueltig",
 "args": "p_frage jsonb, p_loesung jsonb",
-"md5": "e21aaef7d6122db7357beefee80f993c",
-"zeichen": 149,
-"echt": false
+"md5": "615154aa9dcd98f086891db98c57ead5",
+"zeichen": 3218,
+"echt": true
 },
 {
 "name": "cockpit_bearbeitungen",
@@ -494,9 +501,9 @@
 {
 "name": "flug_abschluss",
 "args": "p_l bigint, p_sitzung bigint",
-"md5": "2a495ace8ca7a77c727a7f3c09c62d2e",
-"zeichen": 183,
-"echt": false
+"md5": "ba409ca55615285a4d822426f29007bb",
+"zeichen": 3122,
+"echt": true
 },
 {
 "name": "flug_im_ort",
@@ -723,6 +730,20 @@
 "echt": true
 },
 {
+"name": "kind_s1_landungen",
+"args": "p_l bigint",
+"md5": "897178414c44461d562727a535913baa",
+"zeichen": 1246,
+"echt": true
+},
+{
+"name": "kind_s1_tage",
+"args": "p_l bigint, p_bis date",
+"md5": "a3263bd95ff7dab941639bb0b461cbd6",
+"zeichen": 2610,
+"echt": true
+},
+{
 "name": "kind_zweig",
 "args": "p_schulart text, p_zweig text",
 "md5": "b5cea0cfe0b5469d69f9b7fb35b20698",
@@ -933,6 +954,13 @@
 "echt": true
 },
 {
+"name": "naechster_flug",
+"args": "p_l bigint, p_ausser bigint",
+"md5": "6135b5688fa244cb49624e72da9afe49",
+"zeichen": 1230,
+"echt": true
+},
+{
 "name": "np_runde_ab",
 "args": "",
 "md5": "12f6c62b9e745dfe5f02a15418491a9c",
@@ -1014,6 +1042,34 @@
 "args": "p_l bigint",
 "md5": "bb04b376ed8e9d1c6045cba47171800f",
 "zeichen": 2594,
+"echt": true
+},
+{
+"name": "schuljahr_fluege",
+"args": "p_l bigint",
+"md5": "23cd68dd0f4d021085cb2fc63b5cc3b5",
+"zeichen": 2723,
+"echt": true
+},
+{
+"name": "schuljahr_fluege_alle",
+"args": "p_l bigint, p_voll boolean",
+"md5": "eea1219f3aeb8e1bd9032cf1efc378b8",
+"zeichen": 5432,
+"echt": true
+},
+{
+"name": "schuljahr_gruppe",
+"args": "p_l bigint, p_sa text",
+"md5": "2ac8ff1b0c764fbbeaa4ebdbd213ac5d",
+"zeichen": 393,
+"echt": true
+},
+{
+"name": "schuljahr_stand",
+"args": "p_l bigint",
+"md5": "ef0015c738251358c488e7873157d565",
+"zeichen": 4564,
 "echt": true
 },
 {
@@ -1500,10 +1556,59 @@
 "echt": true
 },
 {
+"name": "zusatz_gelandet",
+"args": "p_l bigint, p_e bigint",
+"md5": "39727c66d7238db7a73c96b0512b5aed",
+"zeichen": 542,
+"echt": true
+},
+{
+"name": "zusatz_geschafft_buchen",
+"args": "p_l bigint, p_thema bigint",
+"md5": "a1cf632e750e9695884594df8991b57d",
+"zeichen": 2021,
+"echt": true
+},
+{
+"name": "zusatz_gruppe_ausloesen",
+"args": "",
+"md5": "de38f7d0748be1f80d21650416a0a459",
+"zeichen": 777,
+"echt": true
+},
+{
+"name": "zusatz_landung_ausloesen",
+"args": "",
+"md5": "7dc3c9d3276bd9867bcd38044ad0dd66",
+"zeichen": 558,
+"echt": true
+},
+{
 "name": "zusatz_ort",
 "args": "p_l bigint, p_block bigint",
 "md5": "6fcce0db986a8ffca6af1a420d708240",
 "zeichen": 830,
+"echt": true
+},
+{
+"name": "zusatz_plan_abgleich",
+"args": "p_l bigint, p_thema bigint, p_wieder_auf bigint[]",
+"md5": "ae9cf92b063850e685d8d7655d62ac5f",
+"zeichen": 1072,
+"echt": true
+},
+{
+"name": "zusatz_plan_json",
+"args": "p_l bigint",
+"md5": "b6ca298dabe5b67a2c8098c3f77d4d95",
+"zeichen": 1153,
+"echt": true
+},
+{
+"name": "zusatz_route_ausloesen",
+"args": "",
+"md5": "99bcaba35f3980f9293c302ad7bae5d7",
+"zeichen": 481,
 "echt": true
 }
 ]

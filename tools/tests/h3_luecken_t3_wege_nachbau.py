@@ -22,6 +22,7 @@ import h3_luecken_t2_echt_nachbau as B  # noqa: E402
 import h3_luecken_t2_lesewege_nachbau as L  # noqa: E402
 
 LIVE3 = W / 'tools/tests/h3_t3_live2'
+LIVE4 = W / 'tools/tests/h3_t3_live3'   # Auflage 2243 D (18.12.2026): echte Texte der drei bisher ersetzten Funktionen, Zusatzflug-, Schuljahr- und Kind-S1-Funktionen
 EIDS = [int(k) for k in G.FERTIG]
 
 
@@ -41,6 +42,23 @@ def texte3():
         assert md5(s) == m['md5'] and len(s) == m['zeichen'], (m['datei'], md5(s), len(s))
         o.append(s.rstrip().rstrip(';') + ';')
     return o
+
+
+def texte4():
+    m = json.loads((LIVE4 / 'MANIFEST.json').read_text(encoding='utf-8'))['funktionen']; o = []
+    for x in m:
+        s = (LIVE4 / x['datei']).read_text(encoding='utf-8')
+        assert md5(s) == x['md5'] and len(s) == x['zeichen'], (x['datei'], md5(s), len(s))
+        o.append(s.rstrip().rstrip(';') + ';')
+    return o
+
+
+# Ausloeser der Zusatzfluege wie in der Datenbank (pg_get_triggerdef, SELECT 18.12.2026)
+ZUSATZ4 = """
+create trigger karte_zusatz_abschluss AFTER INSERT OR UPDATE OF sitzt, gesetzt_am ON schule.karte_stand FOR EACH ROW EXECUTE FUNCTION schule.zusatz_landung_ausloesen();
+create trigger route_zusatz_abschluss AFTER INSERT OR UPDATE OF art, status, ausgelassen, geaendert_von ON schule.route FOR EACH ROW EXECUTE FUNCTION schule.zusatz_route_ausloesen();
+create trigger lernender_zusatz_abgleich AFTER UPDATE OF schulart, zweig ON schule.lernender FOR EACH ROW EXECUTE FUNCTION schule.zusatz_gruppe_ausloesen();
+"""
 
 
 def cols():
@@ -68,7 +86,8 @@ delete from schule.karte_stand; delete from schule.lernziel_stand; delete from s
 
 def basis_sql():
     return [N1.DDL + N1.AW + N1.FB_FUNKTIONEN + 'drop function schule.aufgabe_zaehlt(schule.aufgabe) cascade; drop function schule.wd_regel(text, integer) cascade;' + NB.echt_sql() + '\n' + NB.daten_sql(G.FERTIG),
-            cols(), B.ROLLEN, B.sql_funktionen(), B.sql_trigger(), L.sql_texte(), L.DDL, 'set check_function_bodies = off;\n' + '\n'.join(texte3()) + '\nreset check_function_bodies;\n', ZUSATZ]
+            cols(), B.ROLLEN, B.sql_funktionen(), B.sql_trigger(), L.sql_texte(), L.DDL, 'set check_function_bodies = off;\n' + '\n'.join(texte3()) + '\nreset check_function_bodies;\n', ZUSATZ,
+            'set check_function_bodies = off;\n' + '\n'.join(texte4()) + '\nreset check_function_bodies;\n' + ZUSATZ4]
 
 
 if __name__ == '__main__':

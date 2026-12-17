@@ -67,7 +67,28 @@ def check(name, cond, info=''):
 def Z(key, p, m): return AUS / f"h3_luecken_t3_e{key}_{p}_{m}.sql"
 def probe_ok(rc, t): return rc != 0 and 'PROBELAUF bestanden' in t and 'ABBRUCH' not in t
 def abbruch(rc, t, wort=''): return rc != 0 and 'ABBRUCH' in t and 'PROBELAUF' not in t and wort in t
-def lauf(db, key, p, m, user=None): return psql_rc(db, f=Z(key, p, m), user=user)
+FNQ = r"""select coalesce(jsonb_object_agg(p.oid::regprocedure::text, md5(pg_get_functiondef(p.oid))), '{}'::jsonb)::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+   where n.nspname in ('schule', 'api') and p.prokind = 'f' and pg_get_functiondef(p.oid) ~ 'schule\.(aufgabe|aufgabe_regel|aufgabe_fehlbild)\M'"""
+
+
+def nb_text(db, s):
+    """Paket-Text fuer den Nachbau: GENAU die eine Zeile der Funktionsbindung (v_fn) wird durch die Werte des Nachbaus ersetzt (der Nachbau hat nicht alle 103 Funktionen der Datenbank).
+    Alles andere bleibt Byte fuer Byte gleich (geprueft). Die echte Bindung pruefen die Tests in bindung()."""
+    z = [i for i, x in enumerate(s.split('\n')) if x.startswith(G.FUNK_ZEILE)]
+    if not z: return s
+    assert len(z) == 1
+    a = s.split('\n'); a[z[0]] = G.FUNK_ZEILE + "'" + json.dumps(json.loads(psql_ok(db, FNQ)), separators=(',', ':')).replace("'", "''") + "'::jsonb;"
+    t = '\n'.join(a); assert [x for x, y in zip(s.split('\n'), a) if x != y] == [s.split('\n')[z[0]]]
+    return t
+
+
+def Znb(db, key, p, m):
+    d = Path(f'/tmp/h3t3nb{SUF}_{db}'); d.mkdir(exist_ok=True); os.chmod(d, 0o755); q = d / Z(key, p, m).name; q.write_text(nb_text(db, Z(key, p, m).read_text(encoding='utf-8')), encoding='utf-8'); return q
+
+
+def lauf(db, key, p, m, user=None, echt=False):
+    if echt: return psql_rc(db, f=Z(key, p, m), user=user)
+    q = Znb(db, key, p, m); os.chmod(q, 0o644); r = psql_rc(db, f=q, user=user); q.unlink(); return r
 def ok(rc, t): return rc == 0 and 'ABBRUCH' not in t
 TRGQ = """select md5(string_agg(c.relname || '.' || t.tgname || '.' || t.tgenabled::text || '.' || pg_get_triggerdef(t.oid) || '.' || md5(p.prosrc), ' ; ' order by c.relname, t.tgname)) from pg_trigger t join pg_class c on c.oid = t.tgrelid join pg_proc p on p.oid = t.tgfoid
        where c.relnamespace = 'schule'::regnamespace and not t.tgisinternal and c.relname in ('aufgabe', 'einheit', 'etappe_text', 'reise_stadt', 'aufgabe_fehlbild', 'aufgabe_regel', 'aufgabe_nicht_schwer', 'lernziel_stand')"""
@@ -80,6 +101,8 @@ def vorlage():
     with contextlib.redirect_stdout(buf):
         print(NB.N1.DDL); print('drop function schule.aufgabe_zaehlt(schule.aufgabe) cascade; drop function schule.wd_regel(text, integer) cascade;'); print(NB.echt_sql()); print(NB.daten_sql(KEYS))
     sql.write_text(buf.getvalue(), encoding='utf-8')
+    # Auflage 2243 C: die zwei ausdruecklich gebundenen Funktionen mit ihren echten Texten (pg_get_functiondef der Datenbank, tools/tests/h3_t3_live2), damit die Paketpruefung auf sie im Nachbau greift
+    sql.write_text(sql.read_text(encoding='utf-8') + '\nset check_function_bodies = off;\n' + '\n'.join((W / 'tools/tests/h3_t3_live2' / f).read_text(encoding='utf-8').rstrip().rstrip(';') + ';' for f in ('uebung_pruefen_intern.sql', 'wdh_aufgabe_waehlen.sql')) + '\nreset check_function_bodies;\n', encoding='utf-8')
     sh(['dropdb'] + PG + SU + ['--if-exists', TPL]); sh(['createdb'] + PG + SU + [TPL]); psql_ok(TPL, f=sql)
     check('Nachbau: Auslöser-md5 = Paketkonstante (= Datenbank)', psql_ok(TPL, TRGQ) == G.TRG_MD5)
     ist = dict(x.split('|', 1) for x in psql_ok(TPL, "select p.proname || '|' || md5(pg_get_functiondef(p.oid)) || ',' || length(pg_get_functiondef(p.oid)) from pg_proc p where p.pronamespace = 'schule'::regnamespace").split('\n'))
@@ -198,15 +221,15 @@ def waechter(key):
     G.use(key)
     for p, m in itertools.product(('u', 's'), ('probe', 'einspielen', 'ruecknahme')):
         db = neu('h3t3_w' + key); f = fp(db)
-        s = Z(key, p, m).read_text(encoding='utf-8'); q = Path('/tmp/h3t3_w' + SUF + '.sql'); q.write_text('begin;\ncreate temp table h3_x (a int);\ninsert into h3_x values (1);\n' + s + '\ncommit;\n', encoding='utf-8')
+        s = nb_text(db, Z(key, p, m).read_text(encoding='utf-8')); q = Path('/tmp/h3t3_w' + SUF + '.sql'); q.write_text('begin;\ncreate temp table h3_x (a int);\ninsert into h3_x values (1);\n' + s + '\ncommit;\n', encoding='utf-8')
         rc, t = psql_rc(db, f=q); check(f'{key} {p}_{m}: Abbruch, wenn die Transaktion schon eine ID hat', abbruch(rc, t, 'Transaktions-ID') and fp(db) == f, t)
     # dokumentierter Aufruf: Text aus einer Tabelle lesen (wie nach net.http_get), md5 prüfen, per execute ausführen
     db = neu('h3t3_w' + key); psql_ok(db, 'create schema h3_post; create table h3_post.antwort (name text primary key, content text)')
     for p, m in itertools.product(('u', 's'), ('probe', 'einspielen', 'ruecknahme')):
-        s = Z(key, p, m).read_text(encoding='utf-8'); assert '$zz$' not in s
+        s = nb_text(db, Z(key, p, m).read_text(encoding='utf-8')); assert '$zz$' not in s
         psql_ok(db, f"insert into h3_post.antwort values ('{p}_{m}', $zz${s}$zz$)")
         check(f'{key} {p}_{m}: md5 des Textes in der Datenbank = md5 der Datei', psql_ok(db, f"select md5(content) from h3_post.antwort where name = '{p}_{m}'") == hashlib.md5(s.encode()).hexdigest())
-    ruf = lambda n_: "begin; set local statement_timeout = '120s'; do $ruf$ declare t text; begin select content into t from h3_post.antwort where name = '%s'; if md5(t) is distinct from '%s' then raise exception 'md5 falsch'; end if; execute t; end $ruf$; commit;" % (n_, hashlib.md5(Z(key, *n_.split('_')).read_bytes()).hexdigest())
+    ruf = lambda n_: "begin; set local statement_timeout = '120s'; do $ruf$ declare t text; begin select content into t from h3_post.antwort where name = '%s'; if md5(t) is distinct from '%s' then raise exception 'md5 falsch'; end if; execute t; end $ruf$; commit;" % (n_, hashlib.md5(nb_text(db, Z(key, *n_.split('_')).read_text(encoding='utf-8')).encode()).hexdigest())
     f0 = fp(db)
     rc, t = psql_rc(db, ruf('u_probe')); check(f'{key} Aufruf über execute: U Probe', probe_ok(rc, t) and fp(db) == f0, t)
     rc, t = psql_rc(db, ruf('u_einspielen')); check(f'{key} Aufruf über execute: U Einspielen', ok(rc, t), t)
@@ -253,11 +276,41 @@ def ordnungen(keys):
     return n
 
 
+def bindung(key):
+    """Auflage 2243 C: Funktionsbindung der Pakete U und S (md5 von pg_get_functiondef aller Funktionen, die Aufgaben lesen)"""
+    G.use(key); fn = json.loads((W / 'tools/h3_nachweis/t3_funktionen.json').read_text(encoding='utf-8'))['funktionen']
+    for p, m in itertools.product(('u', 's'), ('probe', 'einspielen', 'ruecknahme')):
+        z = [x for x in Z(key, p, m).read_text(encoding='utf-8').split('\n') if x.startswith(G.FUNK_ZEILE)]
+        if m == 'ruecknahme': check(f'{key} {p}_{m}: Rücknahme ohne Funktionsbindung (muss auch nach einem App-Update laufen)', z == [])
+        else: check(f'{key} {p}_{m}: Funktionsbindung = {len(fn)} Funktionen wie SELECT 18.12. (t3_funktionen.json), darunter uebung_pruefen_intern 2ae0d814… und wdh_aufgabe_waehlen 2c3d5198…',
+                    len(z) == 1 and json.loads(z[0][len(G.FUNK_ZEILE) + 1:-len("'::jsonb;")]) == fn and fn['schule.uebung_pruefen_intern(bigint,jsonb)'] == '2ae0d814a2afc3cb700610bc55b11745'
+                    and fn['schule.wdh_aufgabe_waehlen(bigint,bigint,text,boolean)'] == '2c3d5198dfbd724c06d0349a22a01689')
+    db = neu('h3t3_f' + key); f0 = fp(db)
+    for p, m in (('u', 'probe'), ('u', 'einspielen')):
+        rc, t = lauf(db, key, p, m, echt=True); check(f'{key} {p}_{m} UNVERÄNDERT am Nachbau (andere Funktionen als die Datenbank): Abbruch „Funktionen, die Aufgaben lesen, nicht wie geprüft“, nichts geändert', abbruch(rc, t, 'Funktionen, die Aufgaben lesen') and fp(db) == f0, t)
+    rc, t = lauf(db, key, 'u', 'einspielen'); f1 = fp(db)
+    rc, t = lauf(db, key, 's', 'probe', echt=True); check(f'{key} s_probe UNVERÄNDERT am Nachbau: Abbruch, nichts geändert', abbruch(rc, t, 'Funktionen, die Aufgaben lesen') and fp(db) == f1, t)
+    fall = {'eine gebundene Funktion geändert (karte_ziel, nur ein Kommentar)': ("select pg_get_functiondef('schule.karte_ziel(bigint,text)'::regprocedure)", 'md5 anders'),
+            'neue Funktion, die schule.aufgabe liest': ("create function schule.h3_neu_liest() returns bigint language sql as $f$ select count(*) from schule.aufgabe $f$", 'neu')}
+    for name, (sql, wort) in fall.items():
+        d = neu('h3t3_f' + key)
+        q = Znb(d, key, 'u', 'probe')   # Bindung = Nachbau VOR der Änderung
+        if 'karte_ziel' in name: psql_ok(d, psql_ok(d, sql).replace('$function$\n', '$function$\n-- geaendert\n', 1))
+        else: psql_ok(d, sql)
+        f = fp(d); os.chmod(q, 0o644); rc, t = psql_rc(d, f=q); q.unlink()
+        check(f'{key} U Probe: {name} -> Abbruch ({wort}), nichts geändert', abbruch(rc, t, wort) and fp(d) == f, t)
+    d = neu('h3t3_f' + key); q = Znb(d, key, 'u', 'einspielen')
+    psql_ok(d, "select pg_get_functiondef('schule.uebung_pruefen_intern(bigint,jsonb)'::regprocedure)")
+    psql_ok(d, psql_ok(d, "select pg_get_functiondef('schule.uebung_pruefen_intern(bigint,jsonb)'::regprocedure)").replace('$function$\n', '$function$\n-- ohne Sperre\n', 1))
+    f = fp(d); os.chmod(q, 0o644); rc, t = psql_rc(d, f=q); q.unlink()
+    check(f'{key} U Einspielen: uebung_pruefen_intern geändert -> Abbruch (Wertungssperre), nichts geändert', abbruch(rc, t, 'Wertungssperre') and fp(d) == f, t)
+
+
 if __name__ == '__main__':
     vorlage()
     if '--nur-ordnungen' not in sys.argv:
         for k in KEYS:
-            dateien(k); kette(k); kette(k, user='h3_app'); abbrueche(k); waechter(k)
+            dateien(k); kette(k); kette(k, user='h3_app'); abbrueche(k); waechter(k); bindung(k)
     if '--ohne-ordnungen' not in sys.argv and len(KEYS) > 1: print('Reihenfolgen geprüft:', ordnungen(KEYS), 'Teil', TEIL)
     for d in sh(['psql'] + PG + SU + ['-d', 'postgres', '-At', '-c', "select datname from pg_database where datname like 'h3t3_%" + SUF + "'"]).stdout.split(): sh(['dropdb'] + PG + SU + [d])
     print('Laufzeit je Paket (längster Lauf, Sekunden):', {k: round(v, 2) for k, v in sorted(ZEIT.items()) if k.startswith('h3_luecken_t3')})

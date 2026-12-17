@@ -41,8 +41,24 @@ REGELN = {'anwenden_pflicht': 0, 'cockpit_fehler': 2, 'cockpit_lerntage': 20, 'c
 EXP_ECHT = [(122, 'verschiebung', 279), (19, 'zwei_punkte', 33), (15, 'aufstellen', 33), (15, 'graph_ablesen', 33), (16, 'schnittpunkte', 33), (17, 'aufstellen', 33), (20, 'schnittpunkte', 33), (22, 'schnittpunkte', 33)]
 
 
-def paket(S, db, key, p, m='einspielen'):
-    return S.datei(db, AUS / f'h3_luecken_t3_e{key}_{p}_{m}.sql')
+FNQ = r"""select coalesce(jsonb_object_agg(p.oid::regprocedure::text, md5(pg_get_functiondef(p.oid))), '{}'::jsonb)::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+   where n.nspname in ('schule', 'api') and p.prokind = 'f' and pg_get_functiondef(p.oid) ~ 'schule\.(aufgabe|aufgabe_regel|aufgabe_fehlbild)\M'"""
+BINDUNG = {}
+
+
+def paket(S, db, key, p, m='einspielen', echt=False):
+    """Paketdatei ausfuehren. Am Nachbau wird GENAU die Zeile der Funktionsbindung (v_fn) durch die Werte des Nachbaus ersetzt: der Nachbau hat 79 der 103 gebundenen Funktionen
+    (alle md5-gleich zur Bindung, im Test geprueft), die uebrigen 24 fehlen. Alles andere ist der unveraenderte Dateitext."""
+    f = AUS / f'h3_luecken_t3_e{key}_{p}_{m}.sql'
+    if echt: return S.datei(db, f)
+    t = f.read_text(encoding='utf-8'); a = t.split('\n'); z = [i for i, x in enumerate(a) if x.startswith(G.FUNK_ZEILE)]
+    if z:
+        nb = json.loads(S.ok(db, FNQ)); fn = json.loads(a[z[0]][len(G.FUNK_ZEILE) + 1:-len("'::jsonb;")])
+        BINDUNG['nachbau_gleich'] = sorted(k for k in nb if fn.get(k) == nb[k]); BINDUNG['nachbau_anders'] = sorted(k for k in nb if fn.get(k) != nb[k]); BINDUNG['fehlt_im_nachbau'] = sorted(k for k in fn if k not in nb)
+        a[z[0]] = G.FUNK_ZEILE + "'" + json.dumps(nb, separators=(',', ':')) + "'::jsonb;"
+    q = AUS.parent / f'.wege_{os.getpid()}.sql'; q.write_text('\n'.join(a), encoding='utf-8')
+    try: return S.datei(db, q)
+    finally: q.unlink()
 
 
 def neu_ids(S, db, e, lzs):
@@ -133,7 +149,7 @@ def basis(S):
     echt = [x for x in soll if x['echt']]
     check(f'Nachbau: alle {len(soll)} Funktionen wie im geprueften Stand NACHBAU_STAND.json ({len(echt)} davon md5-gleich zur echten Datenbank, SELECT 17.12.2026)', [{k: x[k] for k in ('name', 'args', 'md5', 'zeichen')} for x in soll] == ist,
           [x['name'] for x in ist if x not in [{k: y[k] for k in ('name', 'args', 'md5', 'zeichen')} for y in soll]][:8])
-    print('  NICHT ECHT im Nachbau (Ersatztexte): ' + ', '.join(x['name'] for x in soll if not x['echt']) + '; Tabellen sind Gerueste; nicht nachgebaute Ausloeser der Datenbank: karte_zusatz_abschluss, lernender_*, route_*, testsitzung_sterne')
+    print('  NICHT ECHT im Nachbau (Ersatztexte): ' + ', '.join(x['name'] for x in soll if not x['echt']) + '; Tabellen sind Gerueste; nicht nachgebaute Ausloeser der Datenbank: lernender_* (ausser lernender_zusatz_abgleich), route_* (ausser route_zusatz_abschluss), testsitzung_sterne')
     ist_md5 = {x['name']: x['md5'] for x in ist}
     check('Nachbau: uebung_pruefen_intern md5 2ae0d814a2afc3cb700610bc55b11745 und wdh_aufgabe_waehlen md5 2c3d5198dfbd724c06d0349a22a01689 (Wertungssperre und WDH-LESE vom 17.12.)',
           ist_md5['uebung_pruefen_intern'] == '2ae0d814a2afc3cb700610bc55b11745' and ist_md5['wdh_aufgabe_waehlen'] == '2c3d5198dfbd724c06d0349a22a01689')
@@ -171,6 +187,69 @@ def kinder(S, db, e, block, alt_lz, gruppe, basis_id):
     return k, ab
 
 
+ZUS_KIND = 7200
+
+
+def zusatz_lesen(S, db, kids, e, thema, block):
+    """Zusatzflug-, Schuljahr-, Kind-S1- und Flug-Auskuenfte (echte Texte aus h3_t3_live3) je Kind"""
+    o = {}
+    for nm, kid in kids.items():
+        p = nm + '/'
+        for f, a in (('zusatz_eingeplant', f'{kid}, {thema}'), ('zusatz_ort', f'{kid}, {block}'), ('zusatz_plan_json', kid), ('zusatz_gelandet', f'{kid}, {e}'), ('schuljahr_stand', kid), ('schuljahr_fluege', kid),
+                     ('schuljahr_fluege_alle', f'{kid}, true'), ('kind_s1_landungen', kid), ('kind_s1_tage', f'{kid}, current_date'), ('kind_s1_flug_gesetzt', f'{kid}, {e}'), ('naechster_flug', f'{kid}, null'),
+                     ('thema_stufe', f'{kid}, {thema}'), ('ort_stand', f'{kid}, {block}')):
+            o[p + f] = aufruf(S, db, f, a)
+        sz = S.ok(db, f"select coalesce(max(testsitzung_id), 0) from schule.versuch where lernender_id = {kid} and testsitzung_id is not null")
+        if sz != '0': o[p + 'flug_abschluss'] = aufruf(S, db, 'flug_abschluss', f'{kid}, {sz}')
+    return o
+
+
+ZUS_FP = """select md5(coalesce((select string_agg((to_jsonb(z) - 'am')::text, '|' order by z.lernender_id, z.thema_id) from schule.zusatz_geschafft z), '') || '#' ||
+  coalesce((select string_agg((to_jsonb(s) - 'id' - 'am')::text, '|' order by s.lernender_id, s.grund, s.bezug, s.menge) from schule.sterne s), '') || '#' ||
+  coalesce((select string_agg((to_jsonb(r) - 'id' - 'geaendert_am')::text, '|' order by r.lernender_id, r.block_id, r.art) from schule.route r), '') || '#' ||
+  coalesce((select string_agg((to_jsonb(f) - 'am')::text, '|' order by f.lernender_id, f.einheit_id) from schule.flug_erstabschluss f), ''))"""
+
+
+def zusatz(S, db, key, e, thema, block, alt_lz, lzs, kids):
+    """Auflage 2243 D: Zusatzflug (Thema der Einheit als Zusatz eingeplant, wie Einheit 85 bei Kind 1 und Kind 2 und 307 bei Kind 2) im Nachbau mit den echten Funktionstexten:
+    Stand V gegen Stand U wortgleich, Landung der letzten alten Etappe loest den Zusatz-Abschluss (Ausloeser karte_zusatz_abschluss) in V und U gleich aus."""
+    tag = f'Einheit {e} Zusatzflug'
+    dz = S.klon(db)
+    S.ok(dz, f"update schule.thema set zusatz = array['gym_by'] where id = {thema};")
+    kind(S, dz, ZUS_KIND, 'gym_by')
+    S.ok(dz, f"insert into schule.lerntag (lernender_id, fach, datum, zeitzone) select {ZUS_KIND}, 'Mathematik', current_date - n, 'Europe/Berlin' from generate_series(1, 8) n on conflict do nothing;"
+             f"insert into schule.route (lernender_id, block_id, position, art, status) values ({ZUS_KIND}, {block}, 3, 'normal', 'offen');")
+    lesen(S, dz, ZUS_KIND, e)
+    for l in alt_lz[:-1]: assert lande(S, dz, ZUS_KIND, e, l), ('Landung', l)
+    alle = dict(kids, zusatz=ZUS_KIND)
+    check(f'{tag}: Thema im Nachbau als Zusatz eingeplant (zusatz_eingeplant = true), Zusatz-Kind hat {len(alt_lz) - 1} von {len(alt_lz)} alten Etappen gelandet', aufruf(S, dz, 'zusatz_eingeplant', f'{ZUS_KIND}, {thema}') is True)
+    dzv = S.klon(dz)
+    V = zusatz_lesen(S, dz, alle, e, thema, block)
+    fehl = {n: v['FEHLER'] for n, v in V.items() if isinstance(v, dict) and 'FEHLER' in v}
+    check(f'{tag} V: alle {len(V)} Auskuenfte (zusatz_*, schuljahr_*, kind_s1_*, naechster_flug, flug_abschluss, thema_stufe, ort_stand) laufen ohne Fehler', not fehl, fehl)
+    rc, out = paket(S, dz, key, 'u'); assert rc == 0 and 'ABBRUCH' not in out, out[-300:]
+    nu = neu_ids(S, dz, e, lzs)
+    U = zusatz_lesen(S, dz, alle, e, thema, block)
+    ungleich = [n for n in V if jtext(V[n]) != jtext(U[n])]
+    check(f'{tag} U (Unsichtbar): alle {len(V)} Auskuenfte fuer {len(alle)} Kinder (davon eines mit Zusatzflug) WORTGLEICH zum Stand vor Paket U; keine Kennung einer neuen Aufgabe',
+          not ungleich and not any(alle_zahlen(v) & set(nu) for v in U.values()), [(n, diff(V[n], U[n])) for n in ungleich[:3]])
+    for d in (dzv, dz): assert lande(S, d, ZUS_KIND, e, alt_lz[-1]), 'Landung letzte Etappe'
+    gv, gu = S.ok(dzv, ZUS_FP), S.ok(dz, ZUS_FP)
+    zg = S.ok(dz, f"select count(*) from schule.zusatz_geschafft where lernender_id = {ZUS_KIND} and thema_id = {thema}")
+    check(f'{tag} U: Landung der letzten alten Etappe bucht den Zusatz-Abschluss (Ausloeser) ohne und mit Paket U GLEICH (zusatz_geschafft, Sterne, Route, Flug-Stempel md5-gleich); gebucht: {zg}', gv == gu and zg == '1', (gv, gu, zg))
+    V2, U2 = zusatz_lesen(S, dzv, alle, e, thema, block), zusatz_lesen(S, dz, alle, e, thema, block)
+    import re
+    oz = lambda x: re.sub(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?[+-]\d\d:\d\d', 'ZEIT', jtext(x))   # die Landung lief in zwei Klonen nacheinander: nur die Zeitstempel unterscheiden sich
+    ungleich = [n for n in V2 if oz(V2[n]) != oz(U2[n])]
+    check(f'{tag} U: nach dem Zusatz-Abschluss alle Auskuenfte ohne/mit Paket U wortgleich (bis auf die Zeitstempel der Landung)', not ungleich, [(n, diff(V2[n], U2[n])) for n in ungleich[:3]])
+    rc, out = paket(S, dz, key, 's'); assert rc == 0 and 'ABBRUCH' not in out, out[-300:]
+    S3 = zusatz_lesen(S, dz, alle, e, thema, block)
+    zp = [x for x in S3['zusatz/zusatz_plan_json'] if x.get('thema_id') == thema]
+    beob(f'{tag} S (Wirkung, nur beobachtet): Zusatz-Kind nach Paket S', {'zusatz_gelandet': S3['zusatz/zusatz_gelandet'], 'plan': [{k: x.get(k) for k in ('etappen', 'gelandet', 'geschafft')} for x in zp],
+         'zusatz_geschafft_bleibt': S.ok(dz, f"select count(*) from schule.zusatz_geschafft where lernender_id = {ZUS_KIND} and thema_id = {thema}")})
+    ZAHLEN.setdefault(key, {})['zusatzflug_nach_S'] = {'zusatz_gelandet': S3['zusatz/zusatz_gelandet'], 'plan': [{k: x.get(k) for k in ('etappen', 'gelandet', 'geschafft')} for x in zp]}
+
+
 def einheit(S, key):
     G.use(key); P = G.P; e = P['eid']; lzs = list(P['lz'])
     alt_lz = [x['lernziel'] for x in P['inhalt_alt']['etappen']]; neu_lz_alle = [x['lernziel'] for x in P['inhalt_neu']['etappen']]
@@ -193,14 +272,21 @@ def einheit(S, key):
     f0 = fpk(); V = lesewege(S, db, kids, e, thema, block, alt_lz + lzs)
     fehl = {n: v['FEHLER'] for n, v in V.items() if isinstance(v, dict) and 'FEHLER' in v}
     check(f'{tag} V: alle {len(V)} Lese-Aufrufe laufen ohne Fehler und aendern keine Zeile der {len(kids)} Kinder', not fehl and fpk() == f0, fehl)
+    zusatz(S, db, key, e, thema, block, alt_lz, lzs, kids)
+    Vz = zusatz_lesen(S, db, kids, e, thema, block)
     # ============ Paket U
+    rc, out = paket(S, db, key, 'u', echt=True)
+    check(f'{tag}: Paket U UNVERAENDERT am Nachbau bricht an der Funktionsbindung ab (Nachbau hat nur einen Teil der gebundenen Funktionen)', rc != 0 and 'Funktionen, die Aufgaben lesen' in out, out[-300:])
     rc, out = paket(S, db, key, 'u')
-    check(f'{tag}: ECHTES Paket U (unveraenderter Dateitext) eingespielt', rc == 0 and 'ABBRUCH' not in out, out[-300:])
+    check(f'{tag}: Paket U eingespielt (Dateitext unveraendert bis auf die Zeile der Funktionsbindung = Werte des Nachbaus); alle {len(BINDUNG["nachbau_gleich"])} gebundenen Funktionen des Nachbaus md5-gleich zur Bindung', not BINDUNG['nachbau_anders'] and len(BINDUNG['nachbau_gleich']) > 70 and rc == 0 and 'ABBRUCH' not in out, out[-300:])
     nu = neu_ids(S, db, e, lzs); n_neu = len(P['rows'])
     check(f'{tag} U: {n_neu} neue Aufgaben in der Tabelle, alle freigegeben = false; Inhalt, Staedte und Kann-Saetze unveraendert; keine Zeile der Kinder geaendert',
           len(nu) == n_neu and S.ok(db, f"select count(*) filter (where freigegeben) from schule.aufgabe where id = any(array{sorted(nu)}::bigint[])") == '0'
           and S.ok(db, f'select md5(inhalt::text) from schule.einheit where id = {e}') == P['m_alt'] and fpk() == f0, len(nu))
     U = lesewege(S, db, kids, e, thema, block, alt_lz + lzs)
+    Uz = zusatz_lesen(S, db, kids, e, thema, block)
+    ungleich_z = [n for n in Vz if jtext(Vz[n]) != jtext(Uz[n])]
+    check(f'{tag} U (Unsichtbar): Zusatzflug-, Schuljahr-, Kind-S1-, Flug-Auskuenfte ({len(Vz)}) wortgleich, keine neue Kennung', not ungleich_z and not any(alle_zahlen(v) & set(neu_ids(S, db, e, lzs)) for v in Uz.values()), ungleich_z[:4])
     ungleich = [n for n in V if jtext(V[n]) != jtext(U[n]) and not any(z in n for z in ZUFALL)]
     check(f'{tag} U (Unsichtbar): alle {len(V)} Lese-Auskuenfte (Etappenliste, Uebungsauswahl und Erklaerkarten in einheit_lesen_intern, Wiederholung, Mischkarten-Wahl, Nachpruefung, Nachtest-Auswahl, Flugtest-Auskunft, Cockpit, Eltern-Ueberblick, '
           f'Reisekarte, Lehrplan, Expeditionen) sind fuer alle {len(kids)} Kinder WORTGLEICH zum Stand vor dem Paket (ohne die {sum(1 for n in V if any(z in n for z in ZUFALL))} Auskuenfte mit Zufallswahl; fuer sie gilt die Suche nach Kennungen)', not ungleich and fpk() == f0, [(n, diff(V[n], U[n])[:2]) for n in ungleich[:3]])
@@ -250,7 +336,7 @@ def einheit(S, key):
     # ============ Paket S
     vorS = {n: S.ok(db, f"select coalesce(string_agg(lernziel || ':' || pflicht || ':' || status, ',' order by lernziel), '') from schule.lernziel_stand where lernender_id = {x} and einheit_id = {e}") for n, x in kids.items()}
     rc, out = paket(S, db, key, 's')
-    check(f'{tag}: ECHTES Paket S (unveraenderter Dateitext) eingespielt; Inhalt-md5 = Zielwert; keine Zeile der Kinder geaendert', rc == 0 and 'ABBRUCH' not in out and S.ok(db, f'select md5(inhalt::text) from schule.einheit where id = {e}') == P['m_neu'] and fpk() == f0, out[-300:])
+    check(f'{tag}: Paket S (Dateitext bis auf die Bindungszeile) eingespielt; Inhalt-md5 = Zielwert; keine Zeile der Kinder geaendert', rc == 0 and 'ABBRUCH' not in out and S.ok(db, f'select md5(inhalt::text) from schule.einheit where id = {e}') == P['m_neu'] and fpk() == f0, out[-300:])
     test_neu = {lz: [i for i in sorted(nu) if nu[i] == 'test' and S.ok(db, f'select variante_gruppe from schule.aufgabe where id = {i}') == lz] for lz in lzs}
     Sx = lesewege(S, db, kids, e, thema, block, alt_lz + lzs)
     fehl = {n: v['FEHLER'] for n, v in Sx.items() if isinstance(v, dict) and 'FEHLER' in v}
@@ -366,6 +452,7 @@ def main():
     finally:
         S.ende()
     print('\nZAHLEN ' + json.dumps(ZAHLEN, ensure_ascii=False))
+    print("BINDUNG " + json.dumps({k: (len(v) if k != "fehlt_im_nachbau" else v) for k, v in BINDUNG.items()}, ensure_ascii=False))
     print(f"ERGEBNIS Wege: {E.N['ok']} OK, {E.N['bad']} Fehler (Einheiten {KEYS})")
     sys.exit(1 if E.N['bad'] else 0)
 

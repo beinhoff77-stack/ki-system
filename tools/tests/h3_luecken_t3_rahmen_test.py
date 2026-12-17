@@ -44,24 +44,33 @@ def main():
     dateien = [(k, p, m) for k in keys for p in ('u', 's') for m in ('probe', 'einspielen', 'ruecknahme')]
     db = T.neu('h3t3_rahmen')
     T.psql_ok(db, "update schule.versuch set am = now() - interval '2 hours'; create schema net; create table net._http_response (id bigint primary key, content text);")
-    info = {}
+    info = {}; info_nb = {}
     for i, (k, p, m) in enumerate(dateien, 1):
-        f = T.Z(k, p, m); b = f.read_bytes(); info[(k, p, m)] = (i, hashlib.md5(b).hexdigest(), len(b))
+        f = T.Z(k, p, m); b = f.read_bytes(); info[(k, p, m)] = (i + 100, hashlib.md5(b).hexdigest(), len(b))
+        bn = T.nb_text(db, b.decode('utf-8')).encode('utf-8'); info_nb[(k, p, m)] = (i, hashlib.md5(bn).hexdigest(), len(bn))   # Nachbau-Fassung: nur die Zeile der Funktionsbindung ersetzt
         check(f'{f.name}: md5 und Bytes wie in der Tabelle des Plans', plan.get(f.name) == (len(b), hashlib.md5(b).hexdigest()), plan.get(f.name))
         check(f'{f.name}: enthaelt die Rahmen-Kennung $abs$ nicht und ist gueltiges UTF-8', b'$abs$' not in b and b.decode('utf-8').encode('utf-8') == b)
         lade = Path(f'/tmp/h3t3_rahmen_{os.getpid()}.sql')
-        lade.write_bytes(b"insert into net._http_response values (%d, $h3rahmenlade$" % i + b + b"$h3rahmenlade$);"); assert b'$h3rahmenlade$' not in b
+        lade.write_bytes(b"insert into net._http_response values (%d, $h3rahmenlade$" % (i + 100) + b + b"$h3rahmenlade$); insert into net._http_response values (%d, $h3rahmenlade$" % i + bn + b"$h3rahmenlade$);"); assert b'$h3rahmenlade$' not in b
         T.psql_ok(db, f=lade); lade.unlink()
     ist = dict(x.split('|') for x in T.psql_ok(db, "select id || '|' || md5(content) || ',' || octet_length(content) || ',' || length(content) from net._http_response order by id").split('\n'))
     umlaut = 0
     for (k, p, m), (i, h, n) in info.items():
         mm, oo, ll = ist[str(i)].split(','); umlaut += int(ll) < int(oo)
         check(f'e{k}_{p}_{m}: Text in der Tabelle hat md5 und octet_length der Datei', (mm, int(oo)) == (h, n), ist[str(i)])
+    for (k, p, m), (i, h, n) in info_nb.items():
+        mm, oo, ll = ist[str(i)].split(',')
+        check(f'e{k}_{p}_{m} (Nachbau-Fassung): Text in der Tabelle hat md5 und octet_length der Fassung', (mm, int(oo)) == (h, n), ist[str(i)])
     check(f'alle 36 Dateien enthalten Nicht-ASCII-Zeichen (Zeichenzahl kleiner als Bytezahl): octet_length ist das richtige Mass, length waere falsch', umlaut == 36, umlaut)
     f0 = T.fp(db)
-    ruf = lambda k, p, m, **kw: T.psql_rc(db, rahmen(*info[(k, p, m)], **kw))
+    ruf = lambda k, p, m, **kw: T.psql_rc(db, rahmen(*info_nb[(k, p, m)], **kw))
+    for k0_ in keys[:1]:
+        for p_, m_ in (('u', 'probe'), ('u', 'einspielen')):
+            rc, t = T.psql_rc(db, rahmen(*info[(k0_, p_, m_)]))
+            check(f'e{k0_} {p_.upper()} {m_}: UNVERAENDERTE Datei im Rahmen am Nachbau bricht an der Funktionsbindung ab (Nachbau hat andere Funktionen als die Datenbank), nichts geaendert',
+                  rc != 0 and 'Funktionen, die Aufgaben lesen' in t and T.fp(db) == f0, t)
     # Gegenproben am ersten Paket: der Rahmen lehnt ab, nichts geaendert
-    k0 = keys[0]; i0, h0, n0 = info[(k0, 'u', 'einspielen')]
+    k0 = keys[0]; i0, h0, n0 = info_nb[(k0, 'u', 'einspielen')]
     rc, t = T.psql_rc(db, rahmen(i0, '0' * 32, n0)); check('Gegenprobe falscher md5: RAHMEN: Text weicht ab, nichts geaendert', rc != 0 and 'RAHMEN: Text weicht ab' in t and T.fp(db) == f0, t)
     rc, t = T.psql_rc(db, rahmen(i0, h0, n0 + 1)); check('Gegenprobe falsche Bytezahl: RAHMEN: Text weicht ab, nichts geaendert', rc != 0 and 'RAHMEN: Text weicht ab' in t and T.fp(db) == f0, t)
     rc, t = T.psql_rc(db, rahmen(i0, h0, n0, vorab="create temp table rahmen_x (a int) on commit drop; "))

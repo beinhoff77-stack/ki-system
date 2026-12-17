@@ -125,6 +125,135 @@ SPEC = {'25': {
           L(2, 59, '59', 'rnd(sqrt((n[2] + n[1]) / n[0]), 1) * 10', 'Kann es sein, dass du auf eine Dezimale gerundet hast? Gefragt sind Hundertstel, also drei Ziffern.')]},
 }}
 
+DIV = 'Kann es sein, dass du durch die Basis geteilt hast? Der Logarithmus ist die Hochzahl: Basis hoch wie viel ergibt die Zahl?'
+WURZ = 'Kann es sein, dass du die Wurzel gezogen hast? Gesucht ist die Hochzahl: Basis hoch wie viel ergibt die Zahl?'
+POT = 'Kann es sein, dass du den Wert der Potenz angegeben hast? Gesucht ist die Hochzahl x.'
+TAUSCH = 'Kann es sein, dass du die Koordinaten nicht getauscht hast? Bei der Umkehrfunktion tauschen x und y die Plätze.'
+UVZ = 'Kann es sein, dass du das Rechenzeichen nicht umgekehrt hast? Beim Zurückrechnen wird aus plus minus und aus minus plus.'
+UREIHE = 'Prüfe die Reihenfolge: Was f zuletzt tut, wird beim Zurückrechnen zuerst rückgängig gemacht, dann erst der Logarithmus.'
+SPEC['60'] = {'exp_log': {
+    73: [Z(10, '100 / 10', 'n[1] / n[0]', 'Prüfe mit der Probe: 10 hoch deine Zahl muss 100 ergeben. Gesucht ist die Hochzahl.')],
+    74: [Z(25, '125 / 5', 'n[1] / n[0]', DIV)], 75: [Z(9, '27 / 3', 'n[1] / n[0]', DIV)],
+    76: [Z(125, '625 / 5', 'n[1] / n[0]', DIV), Z(25, 'sqrt(625)', 'sqrt(n[1])', WURZ)],
+    77: [Z(128, '256 / 2', 'n[1] / n[0]', DIV), Z(16, 'sqrt(256)', 'sqrt(n[1])', WURZ)],
+    78: [Z(0, '0', 'n[1] - n[0]', 'Kann es sein, dass du an 3 hoch 0 gedacht hast? Prüfe: 3 hoch 0 ist 1, nicht 3.'),
+         Z(3, '3', 'n[1]', 'Kann es sein, dass du die Zahl selbst angegeben hast? Gesucht ist die Hochzahl.')],
+    80: [I(0, 'f⁻¹(x) = x³', 'Kann es sein, dass du Basis und Hochzahl vertauscht hast? Prüfe mit einem Wertepaar von f, etwa (2 | 9).'),
+         I(1, 'f⁻¹(x) = (1/3)ˣ', 'Prüfe mit einem Wertepaar: f(2) = 9. Liefert deine Funktion aus 9 wieder 2?'),
+         I(3, 'f⁻¹(x) = x : 3', 'Kann es sein, dass du durch die Basis geteilt hast? Prüfe mit f(2) = 9: Die Umkehrung muss aus 9 wieder 2 machen.')],
+    79: [Z(32, '64 / 2', '(n[2] - n[1]) / n[0]', DIV), Z(64, '68 - 4', 'n[2] - n[1]', POT)],
+    81: [Z(25, '125 / 5', '(n[2] + n[1]) / n[0]', DIV), Z(125, '123 + 2', 'n[2] + n[1]', POT)],
+    82: [Z(64, '128 / 2', '(n[2] - n[1]) / n[0]', DIV), Z(128, '131 - 3', 'n[2] - n[1]', POT)],
+    83: [Z(64, '128 / 2', '(n[2] + n[1]) / n[0]', DIV), Z(128, '125 + 3', 'n[2] + n[1]', POT)],
+    87: [L(1, 2, '2', 'n[0]', TAUSCH)], 90: [L(1, 2, '2', 'n[0]', TAUSCH)],
+    354: [Z(4, '4', 'log(n[0], n[1])', 'Kann es sein, dass du nur die Hochzahl von 16 bestimmt hast? Die Hochzahl ist x − 1, nicht x.'),
+          Z(3, '4 - 1', 'log(n[0], n[1]) - 1', 'Kann es sein, dass du 1 abgezogen statt addiert hast? Prüfe, wie du x − 1 nach x auflöst.'),
+          Z(8, '16 / 2', 'n[1] / n[0]', DIV)],
+    355: [Z(8, '24 / 3', 'n[2] / n[0]', POT), Z(4, '24 / 6', 'n[2] / (n[0] * n[1])', 'Kann es sein, dass du 3 · 2 zuerst gerechnet hast? Die Hochzahl gehört nur zur 2.')],
+    389: [Z(32, '64 / 2', 'n[1] / n[0]', 'Kann es sein, dass du 64 durch 2 geteilt hast? Gesucht ist, wie oft verdoppelt wird, bis 64 erreicht ist.'), Z(8, 'sqrt(64)', 'sqrt(n[1])', WURZ)],
+    85: [I(3, 'Richtig.', 'Prüfe mit der Probe: 5 hoch 5 müsste 25 ergeben.'),
+         I(0, 'Falsch: log₅ 25 = 20.', 'Kann es sein, dass du 25 − 5 gerechnet hast? Der Logarithmus ist eine Hochzahl.'),
+         I(2, 'Falsch: log₅ 25 = 125.', 'Kann es sein, dass du 25 · 5 gerechnet hast? Der Logarithmus ist eine Hochzahl.')],
+    86: [I(1, 'f⁻¹(x) = log₅ (x − 2)', UVZ), I(3, 'f⁻¹(x) = log₅ x + 2', UREIHE), I(0, 'f⁻¹(x) = log₅ x − 2', 'Prüfe mit einem Wertepaar: f(1) = 3. Liefert deine Funktion aus 3 wieder 1?')],
+    88: [I(1, 'f⁻¹(x) = log₅ (x + 3)', UVZ), I(2, 'f⁻¹(x) = log₅ x − 3', UREIHE), I(0, 'f⁻¹(x) = log₅ x + 3', 'Prüfe mit einem Wertepaar: f(1) = 8. Liefert deine Funktion aus 8 wieder 1?')],
+    89: [I(2, 'f⁻¹(x) = lg (x + 3)', UVZ), I(0, 'f⁻¹(x) = lg x − 3', UREIHE), I(3, 'f⁻¹(x) = lg x + 3', 'Prüfe mit einem Wertepaar: f(1) = 13. Liefert deine Funktion aus 13 wieder 1?')],
+    356: [I(2, 'Doch: f⁻¹(−4) = −2.', 'Prüfe mit der Probe: 2 hoch −2 ist ein Viertel, nicht −4.'),
+          I(1, 'Weil −4 keine Zweierpotenz ist, aber 4 schon.', 'Prüfe: Auch für andere negative Zahlen gibt es keinen Wert. Woran liegt das?'),
+          I(0, 'Weil man durch 0 teilen müsste.', 'Prüfe: Kommt in 2ˣ eine Division durch 0 vor?')],
+    390: [Z(24.5, '49 / 2', 'n[0] / n[1]', 'Kann es sein, dass du 49 durch 2 geteilt hast? Gesucht ist die Basis b mit b hoch 2 gleich 49.'),
+          Z(2401, '49 * 49', 'n[0] ** n[1]', 'Kann es sein, dass du 49 quadriert hast? Gesucht ist die Basis b mit b hoch 2 gleich 49.')],
+    391: [Z(20, '2 * 10', 'n[0] * n[1]', 'Kann es sein, dass du 2 · 10 gerechnet hast? Gesucht ist die Zahl, deren Logarithmus zur Basis 2 gleich 10 ist.'),
+          Z(100, '10 * 10', 'n[1] ** n[0]', 'Kann es sein, dass du Basis und Hochzahl vertauscht hast? Die Basis ist 2.'),
+          Z(5, '10 / 2', 'n[1] / n[0]', 'Kann es sein, dass du 10 durch 2 geteilt hast? Gesucht ist die Zahl, deren Logarithmus zur Basis 2 gleich 10 ist.')],
+    392: [L(1, 5, '3 * 2 - 1', 'n[0] * n[2] - n[1]', 'Kann es sein, dass du 3 · 2 statt 3 hoch 2 gerechnet hast?'),
+          L(1, 9, '3 * 3', 'n[0] ** n[2]', 'Kann es sein, dass du die 1 nicht abgezogen hast? Prüfe die ganze Funktionsgleichung.'),
+          L(2, 9, '27 / 3', '(n[3] + n[1]) / n[0]', DIV), L(2, 27, '26 + 1', 'n[3] + n[1]', POT), L(3, 2, '2', 'n[2]', TAUSCH)]}}
+
+N1 = 'Kann es sein, dass du n = 1 eingesetzt hast? Die kleine Zahl am a ist die Platznummer; sie ersetzt n.'
+PVS = 'Kann es sein, dass du zuerst die Strichrechnung gemacht hast? Punkt vor Strich: erst mal, dann plus oder minus.'
+VZ = 'Kann es sein, dass ein Vorzeichen oder Rechenzeichen verloren ging? Prüfe jedes Minus in der Formel.'
+N0 = 'Kann es sein, dass du mit n = 0 begonnen hast? Das erste Glied hat die Platznummer 1.'
+DOPP = 'Kann es sein, dass du das erste Glied verdoppelt hast? Setze n = 2 in die Formel ein.'
+WERTN = 'Kann es sein, dass du den Wert für n eingesetzt hast? Er ist der Wert des Glieds; gesucht ist die Platznummer.'
+GEG = 'Kann es sein, dass du die Zahl ohne n auf die falsche Art weggebracht hast? Prüfe die Gegenrechnung.'
+NTEIL = 'Kann es sein, dass du nicht durch die Zahl vor n geteilt hast? Erst dann steht n allein.'
+VORG = 'Kann es sein, dass du das letzte Glied genannt hast, das noch nicht größer ist? Prüfe durch Einsetzen.'
+OHNEWU = 'Kann es sein, dass du die Wurzel nicht gezogen hast? Prüfe dein Ergebnis durch Einsetzen.'
+LDIFF = 'Kann es sein, dass du die letzte Differenz noch einmal benutzt hast? Prüfe, ob die Differenzen wirklich gleich sind.'
+VERD = 'Kann es sein, dass du verdoppelt hast? Prüfe Differenz und Quotient zweier Nachbarn.'
+ARI = 'Kann es sein, dass du die Formel der arithmetischen Folge benutzt hast? Geometrisch heißt: immer mal q.'
+RI = 'Prüfe die Formel aₙ = a₁ · q hoch (n − 1): Was wird potenziert?'
+P2 = 'Prüfe mit n = 2: Ergibt deine Formel 10?'
+MITTE = 'Kann es sein, dass du die Mitte genommen hast? Zwischen dem ersten und dem vierten Glied liegen 3 gleiche Schritte.'
+SPEC['85'] = {
+ 'explizit': {
+    1: [Z(14, '5 + 9', 'n[0] + n[1]', N1), Z(110, '5 * 22', 'n[0] * (u[0] + n[1])', PVS)],
+    2: [Z(-6, '-3 - 3', '-n[0] - n[1]', N1), Z(-33, '-36 + 3', '-n[0] * u[0] + n[1]', VZ), Z(39, '36 + 3', 'n[0] * u[0] + n[1]', VZ)],
+    3: [Z(16, '6 + 10', 'n[0] + n[1]', N1), Z(72, '6 * 12', 'n[0] * (u[0] + n[1])', PVS)],
+    4: [Z(-1, '-2 + 1', '-n[0] + n[1]', N1), Z(23, '22 + 1', 'n[0] * u[0] + n[1]', VZ), Z(-23, '-22 - 1', '-n[0] * u[0] - n[1]', VZ)],
+    5: [Z(8, '6 + 2', 'n[0] + n[1]', N1), Z(24, '6 * 4', 'n[0] * (u[0] + n[1])', PVS)],
+    6: [Z(0, '6 - 6', 'n[0] - n[1]', N1), Z(36, '6 * 6', 'n[0] * (u[0] - n[1])', PVS), Z(78, '72 + 6', 'n[0] * u[0] + n[1]', VZ)],
+    464: [I(1, 'für den Wert des Glieds', 'Kann es sein, dass du n und aₙ verwechselt hast? Prüfe: Was setzt man ein, und was kommt heraus?'),
+          I(0, 'für den Abstand zweier Glieder', 'Prüfe mit a₁ und a₂: Der Abstand ist die Zahl vor n, nicht n selbst.'),
+          I(2, 'für die Anzahl aller Glieder', 'Prüfe: Eine Folge hat beliebig viele Glieder. Was zählt n dann?')],
+    8: [Z(20, '16 + 4', 'u[0] ** 2 + n[0]', 'Kann es sein, dass du das Minus mitquadriert hast? −n² heißt: erst quadrieren, dann das Minus.'),
+        Z(-4, '-8 + 4', '-(2 * u[0]) + n[0]', 'Kann es sein, dass du 4 · 2 statt 4² gerechnet hast? Hoch 2 heißt 4 · 4.')],
+    332: [Z(443, '21 * 21 + 2', '(n[0] * u[0]) ** 2 + n[1]', 'Kann es sein, dass du 3 · 7 quadriert hast? Nur n wird quadriert, dann mal 3.'),
+          Z(44, '3 * 14 + 2', 'n[0] * (2 * u[0]) + n[1]', 'Kann es sein, dass du 7 · 2 statt 7² gerechnet hast? Hoch 2 heißt 7 · 7.')],
+    331: [L(1, 10, '10', 'n[1]', N0), L(2, 32, '16 * 2', '(n[0] + n[1]) * 2', DOPP)],
+    333: [L(1, -6, '-6', '-n[1]', N0), L(1, -4, '2 - 6', 'n[0] - n[1]', VZ), L(2, -16, '-8 * 2', '(-n[0] - n[1]) * 2', DOPP)],
+    334: [L(1, -3, '-3', '-n[1]', N0), L(1, 6, '3 + 3', 'n[0] + n[1]', VZ)],
+    336: [Z(130, '2 * 66 - 2', 'n[0] * n[2] - n[1]', WERTN), Z(32, '64 / 2', '(n[2] - n[1]) / n[0]', GEG), Z(68, '66 + 2', 'n[2] + n[1]', NTEIL)],
+    339: [Z(91, '2 * 41 + 9', 'n[0] * n[2] + n[1]', WERTN), Z(25, '50 / 2', '(n[2] + n[1]) / n[0]', GEG), Z(32, '41 - 9', 'n[2] - n[1]', NTEIL)],
+    343: [Z(143, '2 * 67 + 9', 'n[0] * n[2] + n[1]', WERTN), Z(38, '76 / 2', '(n[2] + n[1]) / n[0]', GEG), Z(58, '67 - 9', 'n[2] - n[1]', NTEIL)],
+    465: [Z(6, '5 + 1', 'n[0] + n[1]', 'Kann es sein, dass du n = 1 eingesetzt hast? Der Turm hat 12 Stockwerke.'), Z(65, '5 * 13', 'n[0] * (n[2] + n[1])', PVS),
+          Z(60, '5 * 12', 'n[0] * n[2]', 'Kann es sein, dass du die 1 am Ende vergessen hast? Prüfe die ganze Formel.')],
+    337: [Z(7, '7', 'ab(sqrt((n[2] + n[1]) / n[0]))', VORG), Z(52, '104 / 2', '(n[2] + n[1]) / n[0]', OHNEWU)],
+    341: [Z(14, '14', 'ab(sqrt(n[1] + n[0]))', VORG), Z(202, '200 + 2', 'n[1] + n[0]', OHNEWU)],
+    338: [I(0, 'Nein.', 'Prüfe: Löse 6n + 7 = 109 nach n auf. Ist n eine natürliche Zahl?'), I(2, 'Das kann man nicht entscheiden.', 'Prüfe: Löse 6n + 7 = 109 nach n auf. Daran lässt es sich entscheiden.')],
+    342: [I(1, 'Ja, es ist a₂₄.', 'Prüfe durch Einsetzen: Was ergibt 4 · 24 − 4?'), I(0, 'Das kann man nicht entscheiden.', 'Prüfe: Löse 4n − 4 = 91 nach n auf. Daran lässt es sich entscheiden.')],
+    340: [Z(1, '21 - 20', 'u[0] - u[1]', 'Kann es sein, dass du nur die Platznummern abgezogen hast? Gefragt ist der Unterschied der Glieder.'),
+          Z(12, '5 + 7', 'n[0] + n[1]', 'Kann es sein, dass du die Zahlen der Formel addiert hast? Berechne beide Glieder und zieh sie voneinander ab.'),
+          Z(7, '7', 'n[1]', 'Kann es sein, dass du die Zahl ohne n angegeben hast? Berechne beide Glieder und zieh sie voneinander ab.')],
+    466: [I(3, 'Richtig.', 'Prüfe die Reihenfolge: Was wird zuerst gerechnet, hoch oder mal?'),
+          I(0, 'Falsch: 2 · 3 · 2 = 12.', 'Kann es sein, dass du 3 · 2 statt 3² gerechnet hast? Hoch 2 heißt 3 · 3.'),
+          I(1, 'Falsch: 2² · 3 = 12.', 'Kann es sein, dass du die 2 statt n quadriert hast? In 2n² gehört die Hochzahl zu n.')],
+    467: [Z(7, '40 - 33', 'n[0] * n[1] - n[2]', 'Kann es sein, dass du 40 − 33 gerechnet hast? Prüfe: 40 + b soll 33 ergeben.'),
+          Z(73, '33 + 40', 'n[2] + n[0] * n[1]', 'Kann es sein, dass du 40 addiert hast? Prüfe die Gegenrechnung: 40 + b = 33.'),
+          Z(29, '33 - 4', 'n[2] - n[0]', 'Kann es sein, dass du n = 1 eingesetzt hast? Für das 10. Glied wird n durch 10 ersetzt.')],
+    468: [L(1, 4, '4', 'n[1]', 'Kann es sein, dass du das erste Glied vor n geschrieben hast? Vor n steht der Zuwachs von Bild zu Bild.'),
+          L(2, 4, '4', 'n[1]', 'Kann es sein, dass du das erste Glied als zweite Zahl genommen hast? Prüfe deine Formel mit n = 1.')]},
+ 'erkennen': {
+    79: [Z(-48, '-24 * 2', '-n[3] * 2', 'Kann es sein, dass du das Vorzeichen nicht gewechselt hast? Prüfe, wie die Vorzeichen abwechseln.'), Z(-36, '-24 - 12', '-n[3] - n[2]', LDIFF)],
+    437: [Z(2, '4 / 2', 'n[3] / 2', 'Kann es sein, dass du das letzte Glied halbiert hast? Prüfe die Differenzen aller Nachbarn.'),
+          Z(8, '4 + 4', 'n[3] + (n[2] - n[3])', 'Kann es sein, dass du 4 addiert statt abgezogen hast? Die Folge fällt.')],
+    438: [I(2, 'geometrisch', 'Prüfe die Quotienten: Ist 16 : 19 gleich 13 : 16?'), I(0, 'weder noch', 'Prüfe die Differenzen der Nachbarn: 16 − 19, 13 − 16, 10 − 13.')],
+    439: [I(2, 'arithmetisch', 'Prüfe die Differenzen der Nachbarn: Sind 2 − (−1), 7 − 2 und 14 − 7 gleich?'), I(0, 'geometrisch', 'Prüfe die Quotienten der Nachbarn: Sind 2 : (−1), 7 : 2 und 14 : 7 gleich?')],
+    488: [Z(90, '54 + 36', 'n[3] + (n[3] - n[2])', LDIFF), Z(108, '54 * 2', 'n[3] * 2', VERD), Z(3, '6 / 2', 'n[1] / n[0]', 'Kann es sein, dass du den Faktor q angegeben hast? Gefragt ist das nächste Glied.')],
+    489: [Z(180, '120 + 60', 'n[0] + n[2] * n[1]', 'Kann es sein, dass du addiert hast? Es steigen mehr aus als ein, die Zahl sinkt.'),
+          Z(105, '120 - 15', 'n[0] - n[1]', 'Kann es sein, dass du nur eine Haltestelle gerechnet hast? Gefragt ist nach der 4. Haltestelle.'),
+          Z(75, '120 - 45', 'n[0] - (n[2] - 1) * n[1]', 'Kann es sein, dass du nur 3 Schritte gerechnet hast? Nach der 4. Haltestelle sind es 4 Schritte.')],
+    490: [Z(64.8, '72.9 - 8.1', 'n[3] - (n[2] - n[3])', 'Kann es sein, dass du die letzte Differenz noch einmal abgezogen hast? Prüfe die Quotienten der Nachbarn.'),
+          Z(62.9, '72.9 - 10', 'n[3] - (n[0] - n[1])', 'Kann es sein, dass du 10 abgezogen hast? Prüfe, ob die Differenzen gleich sind.')],
+    491: [Z(8, '32 / 4', 'n[1] / 4', 'Kann es sein, dass du nur zweimal halbiert hast? Die 3. Kopie ist die Kopie der Kopie der Kopie.'),
+          Z(16, '32 / 2', 'n[1] / 2', 'Kann es sein, dass du nur einmal halbiert hast? Die 3. Kopie ist die Kopie der Kopie der Kopie.'),
+          Z(2, '32 / 16', 'n[1] / 16', 'Kann es sein, dass du viermal halbiert hast? Zähle: Original, dann 1., 2. und 3. Kopie.')],
+    492: [Z(1.5, '48 / 32', 'n[1] / n[2] ** n[0]', 'Kann es sein, dass du fünfmal durch 2 geteilt hast? Vom 1. bis zum 5. Glied sind es nur 4 Schritte.'),
+          Z(4.8, '48 / 10', 'n[1] / (n[0] * n[2])', 'Kann es sein, dass du durch 5 · 2 geteilt hast? Es wird mehrmals mit q malgenommen, also mehrmals geteilt.'),
+          Z(40, '48 - 8', 'n[1] - (n[0] - 1) * n[2]', 'Kann es sein, dass du wie bei einer arithmetischen Folge abgezogen hast? Geometrisch heißt: rückwärts durch q teilen.')],
+    493: [I(2, 'aₙ = 4n + 3', P2), I(0, 'aₙ = n + 6', P2), I(1, 'aₙ = 7n', P2)],
+    444: [I(1, 'Richtig.', RI), I(3, 'Falsch: richtig ist a₈ = 4 + (8 − 1) · 3 = 25.', ARI), I(0, 'Falsch: richtig ist a₈ = 3⁸ = 6 561.', 'Prüfe mit a₁: Deine Formel muss für n = 1 den Wert 4 liefern.')],
+    453: [I(3, 'Richtig.', RI), I(1, 'Falsch: richtig ist a₅ = 5 + (5 − 1) · 2 = 13.', ARI), I(0, 'Falsch: richtig ist a₅ = 2⁵ = 32.', 'Prüfe mit a₁: Deine Formel muss für n = 1 den Wert 5 liefern.')],
+    448: [I(3, 'aₙ = 5 · 2^n', 'Prüfe mit n = 1: Ergibt deine Formel das erste Glied 5?'), I(1, 'aₙ = 2 · 5^(n − 1)', 'Kann es sein, dass du a₁ und q vertauscht hast? Prüfe mit n = 2.'), I(0, 'aₙ = 5 + 5(n − 1)', 'Prüfe mit n = 3: Ergibt deine Formel 20?')],
+    451: [I(3, 'aₙ = 3 · 4^n', 'Prüfe mit n = 1: Ergibt deine Formel das erste Glied 3?'), I(0, 'aₙ = 4 · 3^(n − 1)', 'Kann es sein, dass du a₁ und q vertauscht hast? Prüfe mit n = 2.'), I(1, 'aₙ = 3 + 9(n − 1)', 'Prüfe mit n = 3: Ergibt deine Formel 48?')],
+    449: [Z(52, '37 + 15', 'n[3] + (n[3] - n[2])', 'Kann es sein, dass du die letzte Differenz noch einmal addiert hast? Prüfe, wie sich die Differenzen ändern.'), Z(74, '37 * 2', 'n[3] * 2', VERD)],
+    452: [Z(66, '48 + 18', 'n[3] + (n[3] - n[2])', 'Kann es sein, dass du die letzte Differenz noch einmal addiert hast? Prüfe, wie sich die Differenzen ändern.'), Z(96, '48 * 2', 'n[3] * 2', VERD)],
+    450: [I(3, 'Nein, das schließt sich aus.', 'Prüfe eine Folge, die sich gar nicht ändert, etwa 5; 5; 5: Welche Differenz und welchen Quotienten hat sie?'),
+          I(0, 'Ja, zum Beispiel 2; 4; 6; 8; …', 'Prüfe die Quotienten von 2; 4; 6; 8: Sind 4 : 2 und 6 : 4 gleich?'),
+          I(1, 'Ja, zum Beispiel 1; 2; 4; 8; …', 'Prüfe die Differenzen von 1; 2; 4; 8: Sind sie gleich?')],
+    454: [L(1, 17, '34 / 2', '(n[0] + n[1]) / 2', MITTE), L(1, 14, '11 + 3', 'n[0] + (n[1] - n[0]) / 4', 'Kann es sein, dass du durch 4 geteilt hast? Zwischen vier Gliedern liegen 3 Schritte.')],
+    455: [L(1, 7, '14 / 2', '(-n[0] + n[1]) / 2', MITTE), L(1, 6, '18 / 3', '(n[1] + n[0]) / 3', 'Kann es sein, dass du den Abstand d eingetragen hast? Gesucht ist das Glied: −2 plus d.')]}}
+
 
 def wert(a):
     if isinstance(a, int): return str(a)

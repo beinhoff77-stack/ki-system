@@ -65,12 +65,24 @@ CFG = {
  '25': dict(land=34, etappen=[
     ET('gerundet', 'gerundet', 'gleichungen.reinquadratisch', 74, 'reinquadratisch', [PF], 'eine Gleichung wie x² = 7 lösen, wenn die Wurzel nicht aufgeht, und beide Lösungen gerundet angeben',
        ST('Bucheon', 37.49889, 126.78306, 1838716, 'Bucheon-si'), 'id.algebra.gleichung_loesen', ['id.zahlen.hoch_zurueck'],
-       'Wie reinquadratisch: x² allein stellen und die Wurzel ziehen (Gegenrechnung zum Quadrieren); neu ist nur, dass die Wurzel gerundet angegeben wird.'),
+       'Wie reinquadratisch: x² allein stellen und die Wurzel ziehen (Gegenrechnung zum Quadrieren); neu ist nur, dass die Wurzel gerundet angegeben wird.',
+       ns=[(349, 'Eine Einsicht ohne Rechnung (gerundeter Wert gibt im Quadrat nur ungefähr 50); ein Schritt.'), (394, 'Eine Einsicht mit einer Probe-Rechnung (1,41 ist gerundet); ein Schritt.')]),
     ET('klammer', 'klammer', 'gleichungen.reinquadratisch', 74, 'gerundet', [PF], 'eine Gleichung wie (x − 3)² = 16 durch Wurzelziehen lösen und beide Lösungen angeben',
        ST('Goyang', 37.65639, 126.835, 1842485, 'Goyang-si'), 'id.algebra.gleichung_loesen', ['id.zahlen.hoch_zurueck'],
        'Die Klammer wird wie eine Unbekannte behandelt: Wurzel ziehen (Gegenrechnung zum Quadrieren), dann nach x auflösen.', karte=k_klammer)]),
+
+ '60': dict(land=46, etappen=[
+    ET('exp_log', 'exp_log', 'funktionen.umkehr', 77, 'logfunktion', [PF], 'die Umkehrfunktion von bˣ mit dem Logarithmus angeben und Werte wie f⁻¹(68) für f(x) = 2ˣ + 4 berechnen',
+       ST('Al-Ain', 24.19167, 55.76056, 292913, 'Al Ain City'), 'id.zahlen.hoch_zurueck', ['id.funktionen.zuordnung'],
+       'Der Logarithmus ist die Umkehrung von bˣ und fragt „b hoch wie viel?“; die Umkehrfunktion liest die Zuordnung rückwärts (wie logfunktion).', titel='Umkehrfunktion von bˣ: der Logarithmus',
+       ns=[(85, 'Eine Probe genügt (5 hoch 2 ist 25); ein Schritt.'), (356, 'Eine Einsicht ohne Rechnung (2ˣ ist nie negativ); ein Schritt.')])]),
+ '85': dict(land=49, etappen=[
+    ET('explizit', 'explizit', 'funktionen.folgen', 84, None, [KUER], 'mit einer Formel wie aₙ = 3n − 2 jedes Glied einer Folge direkt berechnen und prüfen, ob eine Zahl in der Folge vorkommt',
+       ST('Sumgait', 40.58972, 49.66861, 584923, 'Sumgayit'), 'id.funktionen.wachstum', [], 'Wie die übrigen Folgen-Karten des Themas: Die Formel aₙ = d · n + c beschreibt gleichen Zuwachs je Platz.'),
+    ET('erkennen', 'erkennen', 'funktionen.folgen', 84, 'geometrisch', [KUER], 'an Differenzen und Quotienten erkennen, ob eine Folge arithmetisch oder geometrisch ist, und sie fortsetzen',
+       ST('Göyçay', 40.65055, 47.74219, 586427, 'Göyçay'), 'id.funktionen.wachstum', [], 'Gleiche Differenz gegen gleichen Quotienten ist wörtlich die Regel „plus gleich viel oder mal gleich viel“.')]),
 }
-FERTIG = ['25']
+FERTIG = ['25', '60', '85']
 P = {}   # aktive Einheit (von use() gesetzt)
 
 

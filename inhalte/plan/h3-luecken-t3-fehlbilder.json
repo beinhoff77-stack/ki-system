@@ -1026,5 +1026,1467 @@
    "wert": "59",
    "beschreibung": "Kann es sein, dass du auf eine Dezimale gerundet hast? Gefragt sind Hundertstel, also drei Ziffern."
   }
+ ],
+ "60": [
+  {
+   "etappe": "exp_log",
+   "platz": 73,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "10",
+   "beschreibung": "Prüfe mit der Probe: 10 hoch deine Zahl muss 100 ergeben. Gesucht ist die Hochzahl."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 74,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "25",
+   "beschreibung": "Kann es sein, dass du durch die Basis geteilt hast? Der Logarithmus ist die Hochzahl: Basis hoch wie viel ergibt die Zahl?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 75,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "9",
+   "beschreibung": "Kann es sein, dass du durch die Basis geteilt hast? Der Logarithmus ist die Hochzahl: Basis hoch wie viel ergibt die Zahl?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 76,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "125",
+   "beschreibung": "Kann es sein, dass du durch die Basis geteilt hast? Der Logarithmus ist die Hochzahl: Basis hoch wie viel ergibt die Zahl?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 76,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "25",
+   "beschreibung": "Kann es sein, dass du die Wurzel gezogen hast? Gesucht ist die Hochzahl: Basis hoch wie viel ergibt die Zahl?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 77,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "128",
+   "beschreibung": "Kann es sein, dass du durch die Basis geteilt hast? Der Logarithmus ist die Hochzahl: Basis hoch wie viel ergibt die Zahl?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 77,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "16",
+   "beschreibung": "Kann es sein, dass du die Wurzel gezogen hast? Gesucht ist die Hochzahl: Basis hoch wie viel ergibt die Zahl?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 78,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du an 3 hoch 0 gedacht hast? Prüfe: 3 hoch 0 ist 1, nicht 3."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 78,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du die Zahl selbst angegeben hast? Gesucht ist die Hochzahl."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 80,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du Basis und Hochzahl vertauscht hast? Prüfe mit einem Wertepaar von f, etwa (2 | 9)."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 80,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe mit einem Wertepaar: f(2) = 9. Liefert deine Funktion aus 9 wieder 2?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 80,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du durch die Basis geteilt hast? Prüfe mit f(2) = 9: Die Umkehrung muss aus 9 wieder 2 machen."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 79,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "32",
+   "beschreibung": "Kann es sein, dass du durch die Basis geteilt hast? Der Logarithmus ist die Hochzahl: Basis hoch wie viel ergibt die Zahl?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 79,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "64",
+   "beschreibung": "Kann es sein, dass du den Wert der Potenz angegeben hast? Gesucht ist die Hochzahl x."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 81,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "25",
+   "beschreibung": "Kann es sein, dass du durch die Basis geteilt hast? Der Logarithmus ist die Hochzahl: Basis hoch wie viel ergibt die Zahl?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 81,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "125",
+   "beschreibung": "Kann es sein, dass du den Wert der Potenz angegeben hast? Gesucht ist die Hochzahl x."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 82,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "64",
+   "beschreibung": "Kann es sein, dass du durch die Basis geteilt hast? Der Logarithmus ist die Hochzahl: Basis hoch wie viel ergibt die Zahl?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 82,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "128",
+   "beschreibung": "Kann es sein, dass du den Wert der Potenz angegeben hast? Gesucht ist die Hochzahl x."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 83,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "64",
+   "beschreibung": "Kann es sein, dass du durch die Basis geteilt hast? Der Logarithmus ist die Hochzahl: Basis hoch wie viel ergibt die Zahl?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 83,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "128",
+   "beschreibung": "Kann es sein, dass du den Wert der Potenz angegeben hast? Gesucht ist die Hochzahl x."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 87,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du die Koordinaten nicht getauscht hast? Bei der Umkehrfunktion tauschen x und y die Plätze."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 90,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du die Koordinaten nicht getauscht hast? Bei der Umkehrfunktion tauschen x und y die Plätze."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 354,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "4",
+   "beschreibung": "Kann es sein, dass du nur die Hochzahl von 16 bestimmt hast? Die Hochzahl ist x − 1, nicht x."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 354,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du 1 abgezogen statt addiert hast? Prüfe, wie du x − 1 nach x auflöst."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 354,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "8",
+   "beschreibung": "Kann es sein, dass du durch die Basis geteilt hast? Der Logarithmus ist die Hochzahl: Basis hoch wie viel ergibt die Zahl?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 355,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "8",
+   "beschreibung": "Kann es sein, dass du den Wert der Potenz angegeben hast? Gesucht ist die Hochzahl x."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 355,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "4",
+   "beschreibung": "Kann es sein, dass du 3 · 2 zuerst gerechnet hast? Die Hochzahl gehört nur zur 2."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 389,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "32",
+   "beschreibung": "Kann es sein, dass du 64 durch 2 geteilt hast? Gesucht ist, wie oft verdoppelt wird, bis 64 erreicht ist."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 389,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "8",
+   "beschreibung": "Kann es sein, dass du die Wurzel gezogen hast? Gesucht ist die Hochzahl: Basis hoch wie viel ergibt die Zahl?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 85,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe mit der Probe: 5 hoch 5 müsste 25 ergeben."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 85,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du 25 − 5 gerechnet hast? Der Logarithmus ist eine Hochzahl."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 85,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du 25 · 5 gerechnet hast? Der Logarithmus ist eine Hochzahl."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 86,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du das Rechenzeichen nicht umgekehrt hast? Beim Zurückrechnen wird aus plus minus und aus minus plus."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 86,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe die Reihenfolge: Was f zuletzt tut, wird beim Zurückrechnen zuerst rückgängig gemacht, dann erst der Logarithmus."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 86,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe mit einem Wertepaar: f(1) = 3. Liefert deine Funktion aus 3 wieder 1?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 88,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du das Rechenzeichen nicht umgekehrt hast? Beim Zurückrechnen wird aus plus minus und aus minus plus."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 88,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe die Reihenfolge: Was f zuletzt tut, wird beim Zurückrechnen zuerst rückgängig gemacht, dann erst der Logarithmus."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 88,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe mit einem Wertepaar: f(1) = 8. Liefert deine Funktion aus 8 wieder 1?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 89,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du das Rechenzeichen nicht umgekehrt hast? Beim Zurückrechnen wird aus plus minus und aus minus plus."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 89,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe die Reihenfolge: Was f zuletzt tut, wird beim Zurückrechnen zuerst rückgängig gemacht, dann erst der Logarithmus."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 89,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe mit einem Wertepaar: f(1) = 13. Liefert deine Funktion aus 13 wieder 1?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 356,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe mit der Probe: 2 hoch −2 ist ein Viertel, nicht −4."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 356,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe: Auch für andere negative Zahlen gibt es keinen Wert. Woran liegt das?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 356,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe: Kommt in 2ˣ eine Division durch 0 vor?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 390,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "24.5",
+   "beschreibung": "Kann es sein, dass du 49 durch 2 geteilt hast? Gesucht ist die Basis b mit b hoch 2 gleich 49."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 390,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "2401",
+   "beschreibung": "Kann es sein, dass du 49 quadriert hast? Gesucht ist die Basis b mit b hoch 2 gleich 49."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 391,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "20",
+   "beschreibung": "Kann es sein, dass du 2 · 10 gerechnet hast? Gesucht ist die Zahl, deren Logarithmus zur Basis 2 gleich 10 ist."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 391,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "100",
+   "beschreibung": "Kann es sein, dass du Basis und Hochzahl vertauscht hast? Die Basis ist 2."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 391,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "5",
+   "beschreibung": "Kann es sein, dass du 10 durch 2 geteilt hast? Gesucht ist die Zahl, deren Logarithmus zur Basis 2 gleich 10 ist."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 392,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "5",
+   "beschreibung": "Kann es sein, dass du 3 · 2 statt 3 hoch 2 gerechnet hast?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 392,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "9",
+   "beschreibung": "Kann es sein, dass du die 1 nicht abgezogen hast? Prüfe die ganze Funktionsgleichung."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 392,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "9",
+   "beschreibung": "Kann es sein, dass du durch die Basis geteilt hast? Der Logarithmus ist die Hochzahl: Basis hoch wie viel ergibt die Zahl?"
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 392,
+   "nr": 4,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "27",
+   "beschreibung": "Kann es sein, dass du den Wert der Potenz angegeben hast? Gesucht ist die Hochzahl x."
+  },
+  {
+   "etappe": "exp_log",
+   "platz": 392,
+   "nr": 5,
+   "art": "luecke",
+   "luecke": 3,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du die Koordinaten nicht getauscht hast? Bei der Umkehrfunktion tauschen x und y die Plätze."
+  }
+ ],
+ "85": [
+  {
+   "etappe": "explizit",
+   "platz": 1,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "14",
+   "beschreibung": "Kann es sein, dass du n = 1 eingesetzt hast? Die kleine Zahl am a ist die Platznummer; sie ersetzt n."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 1,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "110",
+   "beschreibung": "Kann es sein, dass du zuerst die Strichrechnung gemacht hast? Punkt vor Strich: erst mal, dann plus oder minus."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 2,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-6",
+   "beschreibung": "Kann es sein, dass du n = 1 eingesetzt hast? Die kleine Zahl am a ist die Platznummer; sie ersetzt n."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 2,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-33",
+   "beschreibung": "Kann es sein, dass ein Vorzeichen oder Rechenzeichen verloren ging? Prüfe jedes Minus in der Formel."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 2,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "39",
+   "beschreibung": "Kann es sein, dass ein Vorzeichen oder Rechenzeichen verloren ging? Prüfe jedes Minus in der Formel."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 3,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "16",
+   "beschreibung": "Kann es sein, dass du n = 1 eingesetzt hast? Die kleine Zahl am a ist die Platznummer; sie ersetzt n."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 3,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "72",
+   "beschreibung": "Kann es sein, dass du zuerst die Strichrechnung gemacht hast? Punkt vor Strich: erst mal, dann plus oder minus."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 4,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-1",
+   "beschreibung": "Kann es sein, dass du n = 1 eingesetzt hast? Die kleine Zahl am a ist die Platznummer; sie ersetzt n."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 4,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "23",
+   "beschreibung": "Kann es sein, dass ein Vorzeichen oder Rechenzeichen verloren ging? Prüfe jedes Minus in der Formel."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 4,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-23",
+   "beschreibung": "Kann es sein, dass ein Vorzeichen oder Rechenzeichen verloren ging? Prüfe jedes Minus in der Formel."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 5,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "8",
+   "beschreibung": "Kann es sein, dass du n = 1 eingesetzt hast? Die kleine Zahl am a ist die Platznummer; sie ersetzt n."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 5,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "24",
+   "beschreibung": "Kann es sein, dass du zuerst die Strichrechnung gemacht hast? Punkt vor Strich: erst mal, dann plus oder minus."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 6,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du n = 1 eingesetzt hast? Die kleine Zahl am a ist die Platznummer; sie ersetzt n."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 6,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "36",
+   "beschreibung": "Kann es sein, dass du zuerst die Strichrechnung gemacht hast? Punkt vor Strich: erst mal, dann plus oder minus."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 6,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "78",
+   "beschreibung": "Kann es sein, dass ein Vorzeichen oder Rechenzeichen verloren ging? Prüfe jedes Minus in der Formel."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 464,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du n und aₙ verwechselt hast? Prüfe: Was setzt man ein, und was kommt heraus?"
+  },
+  {
+   "etappe": "explizit",
+   "platz": 464,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe mit a₁ und a₂: Der Abstand ist die Zahl vor n, nicht n selbst."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 464,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe: Eine Folge hat beliebig viele Glieder. Was zählt n dann?"
+  },
+  {
+   "etappe": "explizit",
+   "platz": 8,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "20",
+   "beschreibung": "Kann es sein, dass du das Minus mitquadriert hast? −n² heißt: erst quadrieren, dann das Minus."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 8,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-4",
+   "beschreibung": "Kann es sein, dass du 4 · 2 statt 4² gerechnet hast? Hoch 2 heißt 4 · 4."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 332,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "443",
+   "beschreibung": "Kann es sein, dass du 3 · 7 quadriert hast? Nur n wird quadriert, dann mal 3."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 332,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "44",
+   "beschreibung": "Kann es sein, dass du 7 · 2 statt 7² gerechnet hast? Hoch 2 heißt 7 · 7."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 331,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "10",
+   "beschreibung": "Kann es sein, dass du mit n = 0 begonnen hast? Das erste Glied hat die Platznummer 1."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 331,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "32",
+   "beschreibung": "Kann es sein, dass du das erste Glied verdoppelt hast? Setze n = 2 in die Formel ein."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 333,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-6",
+   "beschreibung": "Kann es sein, dass du mit n = 0 begonnen hast? Das erste Glied hat die Platznummer 1."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 333,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-4",
+   "beschreibung": "Kann es sein, dass ein Vorzeichen oder Rechenzeichen verloren ging? Prüfe jedes Minus in der Formel."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 333,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "-16",
+   "beschreibung": "Kann es sein, dass du das erste Glied verdoppelt hast? Setze n = 2 in die Formel ein."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 334,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-3",
+   "beschreibung": "Kann es sein, dass du mit n = 0 begonnen hast? Das erste Glied hat die Platznummer 1."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 334,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "6",
+   "beschreibung": "Kann es sein, dass ein Vorzeichen oder Rechenzeichen verloren ging? Prüfe jedes Minus in der Formel."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 336,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "130",
+   "beschreibung": "Kann es sein, dass du den Wert für n eingesetzt hast? Er ist der Wert des Glieds; gesucht ist die Platznummer."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 336,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "32",
+   "beschreibung": "Kann es sein, dass du die Zahl ohne n auf die falsche Art weggebracht hast? Prüfe die Gegenrechnung."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 336,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "68",
+   "beschreibung": "Kann es sein, dass du nicht durch die Zahl vor n geteilt hast? Erst dann steht n allein."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 339,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "91",
+   "beschreibung": "Kann es sein, dass du den Wert für n eingesetzt hast? Er ist der Wert des Glieds; gesucht ist die Platznummer."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 339,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "25",
+   "beschreibung": "Kann es sein, dass du die Zahl ohne n auf die falsche Art weggebracht hast? Prüfe die Gegenrechnung."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 339,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "32",
+   "beschreibung": "Kann es sein, dass du nicht durch die Zahl vor n geteilt hast? Erst dann steht n allein."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 343,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "143",
+   "beschreibung": "Kann es sein, dass du den Wert für n eingesetzt hast? Er ist der Wert des Glieds; gesucht ist die Platznummer."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 343,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "38",
+   "beschreibung": "Kann es sein, dass du die Zahl ohne n auf die falsche Art weggebracht hast? Prüfe die Gegenrechnung."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 343,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "58",
+   "beschreibung": "Kann es sein, dass du nicht durch die Zahl vor n geteilt hast? Erst dann steht n allein."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 465,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "6",
+   "beschreibung": "Kann es sein, dass du n = 1 eingesetzt hast? Der Turm hat 12 Stockwerke."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 465,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "65",
+   "beschreibung": "Kann es sein, dass du zuerst die Strichrechnung gemacht hast? Punkt vor Strich: erst mal, dann plus oder minus."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 465,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "60",
+   "beschreibung": "Kann es sein, dass du die 1 am Ende vergessen hast? Prüfe die ganze Formel."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 337,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "7",
+   "beschreibung": "Kann es sein, dass du das letzte Glied genannt hast, das noch nicht größer ist? Prüfe durch Einsetzen."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 337,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "52",
+   "beschreibung": "Kann es sein, dass du die Wurzel nicht gezogen hast? Prüfe dein Ergebnis durch Einsetzen."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 341,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "14",
+   "beschreibung": "Kann es sein, dass du das letzte Glied genannt hast, das noch nicht größer ist? Prüfe durch Einsetzen."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 341,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "202",
+   "beschreibung": "Kann es sein, dass du die Wurzel nicht gezogen hast? Prüfe dein Ergebnis durch Einsetzen."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 338,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe: Löse 6n + 7 = 109 nach n auf. Ist n eine natürliche Zahl?"
+  },
+  {
+   "etappe": "explizit",
+   "platz": 338,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe: Löse 6n + 7 = 109 nach n auf. Daran lässt es sich entscheiden."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 342,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe durch Einsetzen: Was ergibt 4 · 24 − 4?"
+  },
+  {
+   "etappe": "explizit",
+   "platz": 342,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe: Löse 4n − 4 = 91 nach n auf. Daran lässt es sich entscheiden."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 340,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du nur die Platznummern abgezogen hast? Gefragt ist der Unterschied der Glieder."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 340,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "12",
+   "beschreibung": "Kann es sein, dass du die Zahlen der Formel addiert hast? Berechne beide Glieder und zieh sie voneinander ab."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 340,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "7",
+   "beschreibung": "Kann es sein, dass du die Zahl ohne n angegeben hast? Berechne beide Glieder und zieh sie voneinander ab."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 466,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe die Reihenfolge: Was wird zuerst gerechnet, hoch oder mal?"
+  },
+  {
+   "etappe": "explizit",
+   "platz": 466,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du 3 · 2 statt 3² gerechnet hast? Hoch 2 heißt 3 · 3."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 466,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du die 2 statt n quadriert hast? In 2n² gehört die Hochzahl zu n."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 467,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "7",
+   "beschreibung": "Kann es sein, dass du 40 − 33 gerechnet hast? Prüfe: 40 + b soll 33 ergeben."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 467,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "73",
+   "beschreibung": "Kann es sein, dass du 40 addiert hast? Prüfe die Gegenrechnung: 40 + b = 33."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 467,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "29",
+   "beschreibung": "Kann es sein, dass du n = 1 eingesetzt hast? Für das 10. Glied wird n durch 10 ersetzt."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 468,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "4",
+   "beschreibung": "Kann es sein, dass du das erste Glied vor n geschrieben hast? Vor n steht der Zuwachs von Bild zu Bild."
+  },
+  {
+   "etappe": "explizit",
+   "platz": 468,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "4",
+   "beschreibung": "Kann es sein, dass du das erste Glied als zweite Zahl genommen hast? Prüfe deine Formel mit n = 1."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 79,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-48",
+   "beschreibung": "Kann es sein, dass du das Vorzeichen nicht gewechselt hast? Prüfe, wie die Vorzeichen abwechseln."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 79,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-36",
+   "beschreibung": "Kann es sein, dass du die letzte Differenz noch einmal benutzt hast? Prüfe, ob die Differenzen wirklich gleich sind."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 437,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du das letzte Glied halbiert hast? Prüfe die Differenzen aller Nachbarn."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 437,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "8",
+   "beschreibung": "Kann es sein, dass du 4 addiert statt abgezogen hast? Die Folge fällt."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 438,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe die Quotienten: Ist 16 : 19 gleich 13 : 16?"
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 438,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe die Differenzen der Nachbarn: 16 − 19, 13 − 16, 10 − 13."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 439,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe die Differenzen der Nachbarn: Sind 2 − (−1), 7 − 2 und 14 − 7 gleich?"
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 439,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe die Quotienten der Nachbarn: Sind 2 : (−1), 7 : 2 und 14 : 7 gleich?"
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 488,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "90",
+   "beschreibung": "Kann es sein, dass du die letzte Differenz noch einmal benutzt hast? Prüfe, ob die Differenzen wirklich gleich sind."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 488,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "108",
+   "beschreibung": "Kann es sein, dass du verdoppelt hast? Prüfe Differenz und Quotient zweier Nachbarn."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 488,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du den Faktor q angegeben hast? Gefragt ist das nächste Glied."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 489,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "180",
+   "beschreibung": "Kann es sein, dass du addiert hast? Es steigen mehr aus als ein, die Zahl sinkt."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 489,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "105",
+   "beschreibung": "Kann es sein, dass du nur eine Haltestelle gerechnet hast? Gefragt ist nach der 4. Haltestelle."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 489,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "75",
+   "beschreibung": "Kann es sein, dass du nur 3 Schritte gerechnet hast? Nach der 4. Haltestelle sind es 4 Schritte."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 490,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "64.8",
+   "beschreibung": "Kann es sein, dass du die letzte Differenz noch einmal abgezogen hast? Prüfe die Quotienten der Nachbarn."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 490,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "62.9",
+   "beschreibung": "Kann es sein, dass du 10 abgezogen hast? Prüfe, ob die Differenzen gleich sind."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 491,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "8",
+   "beschreibung": "Kann es sein, dass du nur zweimal halbiert hast? Die 3. Kopie ist die Kopie der Kopie der Kopie."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 491,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "16",
+   "beschreibung": "Kann es sein, dass du nur einmal halbiert hast? Die 3. Kopie ist die Kopie der Kopie der Kopie."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 491,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du viermal halbiert hast? Zähle: Original, dann 1., 2. und 3. Kopie."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 492,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "1.5",
+   "beschreibung": "Kann es sein, dass du fünfmal durch 2 geteilt hast? Vom 1. bis zum 5. Glied sind es nur 4 Schritte."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 492,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "4.8",
+   "beschreibung": "Kann es sein, dass du durch 5 · 2 geteilt hast? Es wird mehrmals mit q malgenommen, also mehrmals geteilt."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 492,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "40",
+   "beschreibung": "Kann es sein, dass du wie bei einer arithmetischen Folge abgezogen hast? Geometrisch heißt: rückwärts durch q teilen."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 493,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe mit n = 2: Ergibt deine Formel 10?"
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 493,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe mit n = 2: Ergibt deine Formel 10?"
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 493,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe mit n = 2: Ergibt deine Formel 10?"
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 444,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe die Formel aₙ = a₁ · q hoch (n − 1): Was wird potenziert?"
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 444,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du die Formel der arithmetischen Folge benutzt hast? Geometrisch heißt: immer mal q."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 444,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe mit a₁: Deine Formel muss für n = 1 den Wert 4 liefern."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 453,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe die Formel aₙ = a₁ · q hoch (n − 1): Was wird potenziert?"
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 453,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du die Formel der arithmetischen Folge benutzt hast? Geometrisch heißt: immer mal q."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 453,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe mit a₁: Deine Formel muss für n = 1 den Wert 5 liefern."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 448,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe mit n = 1: Ergibt deine Formel das erste Glied 5?"
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 448,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du a₁ und q vertauscht hast? Prüfe mit n = 2."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 448,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe mit n = 3: Ergibt deine Formel 20?"
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 451,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe mit n = 1: Ergibt deine Formel das erste Glied 3?"
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 451,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du a₁ und q vertauscht hast? Prüfe mit n = 2."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 451,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe mit n = 3: Ergibt deine Formel 48?"
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 449,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "52",
+   "beschreibung": "Kann es sein, dass du die letzte Differenz noch einmal addiert hast? Prüfe, wie sich die Differenzen ändern."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 449,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "74",
+   "beschreibung": "Kann es sein, dass du verdoppelt hast? Prüfe Differenz und Quotient zweier Nachbarn."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 452,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "66",
+   "beschreibung": "Kann es sein, dass du die letzte Differenz noch einmal addiert hast? Prüfe, wie sich die Differenzen ändern."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 452,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "96",
+   "beschreibung": "Kann es sein, dass du verdoppelt hast? Prüfe Differenz und Quotient zweier Nachbarn."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 450,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe eine Folge, die sich gar nicht ändert, etwa 5; 5; 5: Welche Differenz und welchen Quotienten hat sie?"
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 450,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe die Quotienten von 2; 4; 6; 8: Sind 4 : 2 und 6 : 4 gleich?"
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 450,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe die Differenzen von 1; 2; 4; 8: Sind sie gleich?"
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 454,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "17",
+   "beschreibung": "Kann es sein, dass du die Mitte genommen hast? Zwischen dem ersten und dem vierten Glied liegen 3 gleiche Schritte."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 454,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "14",
+   "beschreibung": "Kann es sein, dass du durch 4 geteilt hast? Zwischen vier Gliedern liegen 3 Schritte."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 455,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "7",
+   "beschreibung": "Kann es sein, dass du die Mitte genommen hast? Zwischen dem ersten und dem vierten Glied liegen 3 gleiche Schritte."
+  },
+  {
+   "etappe": "erkennen",
+   "platz": 455,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "6",
+   "beschreibung": "Kann es sein, dass du den Abstand d eingetragen hast? Gesucht ist das Glied: −2 plus d."
+  }
  ]
 }

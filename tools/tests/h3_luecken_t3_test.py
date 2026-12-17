@@ -222,7 +222,7 @@ def ordnungen(keys):
         for k in perm:
             for p in ('u', 's'):
                 rc, t = lauf(db, k, p, 'einspielen'); gut &= ok(rc, t)
-        f = {k: v for k, v in fp(db).items() if k not in ('aufgabe', 'aufgabe_regel', 'aufgabe_fehlbild', 'aufgabe_nicht_schwer', 'reise_stadt')}   # diese Tabellen tragen laufende IDs
+        f = {k: v for k, v in fp(db).items() if k not in ('aufgabe', 'aufgabe_regel', 'aufgabe_fehlbild', 'aufgabe_nicht_schwer', 'reise_stadt', 'etappe_text')}   # diese Tabellen tragen laufende IDs oder den Zeitpunkt des Einspielens
         if end is None: end = f
         gut &= f == end
         for k in (perm if n % 2 else perm[::-1]):

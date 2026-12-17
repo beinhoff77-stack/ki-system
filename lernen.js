@@ -5043,7 +5043,11 @@ async function viewLernEinheit(arg) {
   const rest = String(arg).split('-').slice(3);
   const n = Number(teil);
   if (n && etappen[n - 1]) { lernThemaSeite(ctx, etappen, 'ueben', n); return; }
-  lernThemaSeite(ctx, etappen, ['ueben', 'fehler'].includes(teil) ? teil : 'erklaeren', Number(rest[0]) || 0, { einsteigen: rest[1] === 'start' });
+  // Rückverweis aus dem Regel-Universum (…-erklaeren-<nr>-lz.<lernziel>): es gilt das Lernziel, nicht die Nummer (sie kann aus einer älteren Karte stammen).
+  // Steht das Lernziel jetzt an anderer Stelle, öffnet sich diese Etappe; gibt es das Lernziel in der Einheit nicht, die Übersicht – nie eine andere Etappe.
+  const lzSoll = (rest.find((x) => x.startsWith('lz.')) || '').slice(3);
+  const nrZiel = lzSoll ? etappen.findIndex((e) => e.lernziel === lzSoll) + 1 : Number(rest[0]) || 0;
+  lernThemaSeite(ctx, etappen, ['ueben', 'fehler'].includes(teil) ? teil : 'erklaeren', nrZiel, { einsteigen: rest[1] === 'start' });
 }
 
 // ---------- Thema: Erklären | Üben | Typische Fehler (Aufbau wie das Mathe-Lernblatt) ----------

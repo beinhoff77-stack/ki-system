@@ -963,7 +963,7 @@ function ruZeigen(h) {
 //   Etappen ohne Regel (auch „keine Regel“ der Redaktion) bekommen keinen Link.
 // Schritt 2: auf dem Blatt einer Rechenregel oder Idee (Kinderansicht) „Kommt bei dir vor in“: Etappen mit dieser Hauptregel in der Klasse des Kindes ± 1,
 //   Stand aus der schon geladenen Reisekarte (staedte[].stand) – ist sie in dieser Sitzung nicht geladen, steht die Liste ohne Stand da. Antippen
-//   öffnet die Erklärung der Etappe, wenn der Flug zu den Flügen des Kindes gehört (sonst ohne Link). Bis 6 Einträge, der Rest aufklappbar.
+//   öffnet die Erklärung der Etappe, wenn der Flug zu den Flügen des Kindes gehört und die Etappe in der geladenen Karte steht (sonst ohne Link). Bis 6 Einträge, der Rest aufklappbar.
 let ruBezug = null, ruBezugP = null;
 const ruBezugUrl = () => (typeof LERN_SEITE !== 'undefined' && LERN_SEITE ? '../' : '') + 'daten/regelbezug.json?v=' + APP_VERSION;
 function ruBezugHolen() {
@@ -1028,13 +1028,17 @@ function ruVorkommen(B, kennung, d) {
     const th = B.themen[t] || {}; const kl = Number(th.kl?.[sa]) || null;
     const fs = fluege.filter((f) => Number(f.thema_id) === t || Number(f.teil_stamm) === t);
     const hit = fs.map((f) => ({ f, c: (f.staedte || []).find((c) => c.lernziel === lz) })).find((x) => x.c) || null;
-    const themaE = hit ? Number(hit.f.thema_id) : t; const nrE = hit ? Number(hit.c.nr) : (fs.length > 1 ? null : nr);
+    // Rückverweise: Nummer nur aus der Etappenliste der geladenen Reisekarte (Lernziel → aktuelle Nummer), nie aus der festen Nummer der Datei. Ist die Karte
+    // nicht geladen, gibt es keinen Link; steht der Flug auf der Karte, das Lernziel aber nicht in seiner Etappenliste (Etappe noch nicht oder nicht mehr da),
+    // entfällt die Zeile ganz (kein Titel vorab). Der Link trägt das Lernziel („-lz.<lernziel>“); die Etappenseite löst es gegen die aktuelle Liste auf.
+    if (fs.length && !hit) return null;
+    const themaE = hit ? Number(hit.f.thema_id) : t; const nrE = hit ? Number(hit.c.nr) || null : null;
     const e = (d.mit || []).find((x) => Number(x.thema_id) === themaE) || null;
     let stand = null;
     if (karte && hit) stand = ['gelandet', 'sicher'].includes(hit.c.stand) ? 'sitzt' : ['begonnen', 'wieder_offen'].includes(hit.c.stand) ? 'offen'
       : e && (e.gruppe === 'jetzt' || e.fertig > 0 || e.laeuft) ? 'offen' : 'noch nicht dran';
-    return { t, lz, titel, kl, ort: hit?.c?.name || th.ort || '', flug: th.titel || '', stand, href: e && nrE ? `#/lerneinheit/${kind.id}-${e.id}-erklaeren-${nrE}` : null };
-  }).filter((z) => !kl0 || (z.kl && Math.abs(z.kl - kl0) <= 1))
+    return { t, lz, titel, kl, ort: hit?.c?.name || th.ort || '', flug: th.titel || '', stand, href: e && nrE ? `#/lerneinheit/${kind.id}-${e.id}-erklaeren-${nrE}-lz.${lz}` : null };
+  }).filter((z) => z && (!kl0 || (z.kl && Math.abs(z.kl - kl0) <= 1)))
     .sort((a, b) => Math.abs(a.kl - kl0) - Math.abs(b.kl - kl0) || a.kl - b.kl);
   if (!zeilen.length) return null;
   const KLASSE = (k) => (sa === 'ib_myp' ? 'MYP-Jahr ' + k : 'Klasse ' + k);

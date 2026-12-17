@@ -81,8 +81,29 @@ CFG = {
        ST('Sumgait', 40.58972, 49.66861, 584923, 'Sumgayit'), 'id.funktionen.wachstum', [], 'Wie die übrigen Folgen-Karten des Themas: Die Formel aₙ = d · n + c beschreibt gleichen Zuwachs je Platz.'),
     ET('erkennen', 'erkennen', 'funktionen.folgen', 84, 'geometrisch', [KUER], 'an Differenzen und Quotienten erkennen, ob eine Folge arithmetisch oder geometrisch ist, und sie fortsetzen',
        ST('Göyçay', 40.65055, 47.74219, 586427, 'Göyçay'), 'id.funktionen.wachstum', [], 'Gleiche Differenz gegen gleichen Quotienten ist wörtlich die Regel „plus gleich viel oder mal gleich viel“.')]),
+
+ '307': dict(land=55, etappen=[
+    ET('verschiebung_eigenschaften', 'eigenschaften', 'abbildungen.vektoren', 69, 'mittelpunkt', [SA('rs_I'), SA('rs_II_III'), SA('myp_extended'), SA('myp_standard'), KUER],
+       'begründen, dass beim Verschieben Längen, Winkel und Flächen gleich bleiben und jede Strecke parallel zu ihrer Bildstrecke ist',
+       ST('Tébessa', 35.40417, 8.12417, 2477461, 'Tébessa', ['gym_by']), 'id.geometrie.deckungsgleich', [],
+       'Die Verschiebung ist eine Deckungsabbildung: Bild und Original sind deckungsgleich, nur die Lage ändert sich (wie die übrigen Verschiebungs-Karten des Themas).',
+       ns=[(364, 'Die gegebene Länge wird übernommen (alle Punkte wandern gleich weit); ein Schritt.'), (402, 'Eine Einsicht ohne Rechnung (Längen bleiben gleich); ein Schritt.')])]),
+ '17': dict(land=42, etappen=[
+    ET('parallelenschar', 'parallelenschar', 'funktionen.scharen', 71, 'einsetzen', [PF], 'bei einer Schar paralleler Geraden y = m · x + t das t für die Gerade durch einen Punkt berechnen',
+       ST('Aksaray', 38.37255, 34.02537, 324496, 'Aksaray'), 'id.funktionen.gleichung_form', [],
+       'In y = m · x + t legt der Parameter t die Lage fest, die Steigung bleibt gleich: Die Gleichung verrät die Form (wie einsetzen, wirkung, bueschel).',
+       ns=[(347, 'Den y-Achsenabschnitt um 3 verkleinern genügt; ein Schritt.'), (369, 'Eine Einsicht ohne Rechnung (gleiche Steigung heißt parallel); ein Schritt.')]),
+    ET('sachaufgabe', 'sachaufgabe', 'funktionen.scharen', 71, 'bueschel', [PF], 'bei Tarifen mit Grundgebühr aus einer Angabe den Preis pro Einheit oder die Grundgebühr berechnen und zwei Tarife vergleichen',
+       ST('Çankırı', 40.59995, 33.6153, 749748, 'Çankırı'), 'id.funktionen.wachstum', ['id.algebra.gleichung_loesen'],
+       'Ein Tarif mit Grundgebühr wächst je Einheit um gleich viel (wie deuten); der fehlende Parameter wird aus einer Bedingung durch Lösen einer Gleichung bestimmt.',
+       ns=[(393, 'Eine Einsicht mit einer Rechnung (Grundgebühr nur einmal); ein Schritt.')])]),
+ '33': dict(land=85, etappen=[
+    ET('bedingung_lesen', 'verstehen', 'stochastik.bedingt', 82, 'bedingt', [KUER], 'an einer Aussage wie „70 % der Hundebesitzer gehen spazieren“ erkennen, welche Gruppe die Bedingung ist, und P(A | B) nicht mit P(B | A) verwechseln',
+       ST('Mount Isa', -20.72523, 139.49727, 2065594, 'Mount Isa'), 'id.daten.anteil', [],
+       'Eine bedingte Wahrscheinlichkeit ist ein Anteil innerhalb einer Gruppe; entscheidend ist, durch welche Gruppe geteilt wird (wie bedingt).',
+       ns=[(485, 'Die passende Division auswählen; ein Schritt wie in Stufe 2.'), (488, 'Die passende Division auswählen; ein Schritt wie in Stufe 2.')])]),
 }
-FERTIG = ['25', '60', '85']
+FERTIG = ['25', '60', '85', '307', '17', '33']
 P = {}   # aktive Einheit (von use() gesetzt)
 
 

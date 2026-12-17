@@ -254,6 +254,222 @@ SPEC['85'] = {
     454: [L(1, 17, '34 / 2', '(n[0] + n[1]) / 2', MITTE), L(1, 14, '11 + 3', 'n[0] + (n[1] - n[0]) / 4', 'Kann es sein, dass du durch 4 geteilt hast? Zwischen vier Gliedern liegen 3 Schritte.')],
     455: [L(1, 7, '14 / 2', '(-n[0] + n[1]) / 2', MITTE), L(1, 6, '18 / 3', '(n[1] + n[0]) / 3', 'Kann es sein, dass du den Abstand d eingetragen hast? Gesucht ist das Glied: −2 plus d.')]}}
 
+VADD = 'Kann es sein, dass du eine Zahl des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?'
+FALSCH = ' Gesucht ist die FALSCHE Aussage.'
+SPIEG = 'Kann es sein, dass du an eine Spiegelung gedacht hast? Prüfe am Bild die Drehrichtung von A, B, C.'
+WEIT = 'Prüfe: Jeder Punkt wandert um denselben Vektor, egal wo er liegt.'
+BILDP = "Kann es sein, dass du einen Bildpunkt statt des Vektors angegeben hast? Der Vektor ist Spitze minus Fuß."
+VTAU = "Kann es sein, dass du Fuß minus Spitze gerechnet hast? Der Vektor zeigt von A' nach B': Spitze minus Fuß."
+VMIN = 'Kann es sein, dass ein Minuszeichen verloren ging? Rechne die Koordinaten einzeln und mit Vorzeichen.'
+SPEC['307'] = {'verschiebung_eigenschaften': {
+    91: [Z(13.5, '8.5 + 5', 'n[2] + n[0]', VADD), Z(10.5, '8.5 + 2', 'n[2] + n[1]', VADD)],
+    92: [Z(47, '52 - 5', 'n[0] - n[1]', VADD), Z(53, '52 + 1', 'n[0] + n[2]', VADD)],
+    93: [Z(1, '6 - 5', 'n[2] - n[0]', VADD), Z(4, '6 - 2', 'n[2] - n[1]', VADD)],
+    94: [Z(15, '11 + 4', 'n[2] + n[0]', VADD), Z(16, '11 + 5', 'n[2] + n[1]', VADD)],
+    95: [Z(53, '51 + 2', 'n[2] + n[0]', VADD), Z(54, '51 + 3', 'n[2] + n[1]', VADD)],
+    97: [I(0, 'Der Umlaufsinn bleibt gleich.', 'Prüfe am Bild: Laufen A, B, C nach dem Verschieben noch in derselben Drehrichtung?' + FALSCH),
+         I(1, 'Jede Strecke ist parallel zu ihrer Bildstrecke.', 'Prüfe am Bild: Sind Strecke und Bildstrecke parallel?' + FALSCH),
+         I(3, 'Längen und Winkel bleiben erhalten.', 'Prüfe: Verschieben ändert nur die Lage.' + FALSCH)],
+    98: [I(1, 'Der Umlaufsinn bleibt gleich.', 'Prüfe am Bild: Laufen A, B, C nach dem Verschieben noch in derselben Drehrichtung?' + FALSCH),
+         I(2, 'Bild und Urbild sind deckungsgleich.', 'Prüfe: Verschieben ändert Form und Größe nicht.' + FALSCH),
+         I(3, 'Die Verbindungsstrecken von Punkt und Bildpunkt sind alle gleich lang und parallel.', 'Prüfe: Jeder Punkt wandert um denselben Vektor.' + FALSCH)],
+    99: [I(1, 'Punkte, die weiter weg vom Ursprung liegen, werden weiter verschoben.', WEIT), I(2, 'Der Umlaufsinn kehrt sich um.', SPIEG),
+         I(3, 'Die Fläche wird größer, wenn v nach oben zeigt.', 'Prüfe: Verschieben ändert nur die Lage, nie die Größe.')],
+    100: [I(0, 'Der Umlaufsinn kehrt sich um.', SPIEG), I(1, 'Punkte, die weiter weg vom Ursprung liegen, werden weiter verschoben.', WEIT),
+          I(3, 'Winkel ändern sich, Längen bleiben gleich.', 'Prüfe: Verschieben ändert nur die Lage. Was heißt das für die Winkel?')],
+    103: [L(1, -1, '2 - 3', 'n[0] - n[4]', BILDP), L(1, 1, '4 - 3', 'n[2] - n[4]', BILDP), L(1, -2, '2 - 4', 'n[0] - n[2]', VTAU), L(2, 5, '5', 'n[3] - n[1]', VMIN), L(2, -10, '-5 - 5', '-n[3] - n[5]', BILDP)],
+    104: [L(1, -2, '3 - 5', 'n[0] - n[4]', BILDP), L(1, 4, '3 + 1', 'n[0] + n[2]', VTAU), L(1, 2, '3 - 1', 'n[0] - n[2]', VMIN), L(2, -1, '2 - 3', 'n[1] - n[3]', VTAU), L(2, -2, '3 - 5', 'n[3] - n[5]', BILDP)],
+    108: [Z(0, '34 - 34', 'n[0] - n[0]', 'Kann es sein, dass du an den Weg gedacht hast, der sich aufhebt? Gefragt ist der Umfang des Dreiecks.'),
+          Z(68, '34 * 2', 'n[0] * 2', 'Kann es sein, dass du den Umfang verdoppelt hast? Prüfe: Ändert eine Verschiebung die Seitenlängen?'),
+          Z(42, '34 + 6 + 2', 'n[0] + n[1] + n[2]', VADD)],
+    362: [Z(12, '4 * 3', 'n[2] * n[5]', 'Kann es sein, dass du die Hälfte vergessen hast? Die Fläche eines Dreiecks ist ein halb mal Grundseite mal Höhe.'),
+          Z(13, '6 + 2 + 5', 'n[2] * n[5] / 2 + n[6] + n[7]', VADD)],
+    366: [L(1, 3, '3', 'n[2]', 'Kann es sein, dass du den Vektor selbst eingetragen hast? Addiere den Vektor zu den Koordinaten von C.'),
+          L(1, 1, '1', 'n[4]', 'Kann es sein, dass du C nicht verschoben hast? Jeder Punkt wandert um denselben Vektor wie A.'),
+          L(1, -2, '1 - 3', 'n[4] - n[2]', 'Kann es sein, dass du den Vektor abgezogen hast? A wandert zu B, also wird der Vektor addiert.'),
+          L(2, 3, '4 - 1', 'n[5] - n[3]', 'Kann es sein, dass du den Vektor abgezogen hast? A wandert zu B, also wird der Vektor addiert.')],
+    401: [Z(4, '4', 'n[1]', 'Kann es sein, dass du die Verschiebung angegeben hast? Die Lücke ist der Rest neben dem 3 cm breiten Abdruck.'),
+          Z(7, '3 + 4', 'n[0] + n[1]', 'Kann es sein, dass du addiert hast? Die Lücke ist Verschiebung minus Breite.')],
+    105: [I(3, 'Ja, jeder Punkt kann beliebig verschoben werden.', "Prüfe: Bei einer Verschiebung wandern alle Punkte um denselben Vektor. Berechne ihn aus P und P'."),
+          I(2, 'Ja, weil Y genauso weit vom Ursprung entfernt ist.', "Prüfe: Es zählt nicht der Abstand zum Ursprung, sondern der Vektor von P nach P'."),
+          I(0, 'Nein, X bleibt bei einer Verschiebung liegen.', 'Prüfe: Bei einer Verschiebung wandert jeder Punkt, wenn der Vektor nicht (0 | 0) ist.')],
+    363: [I(2, 'Das ist bei einer Verschiebung unmöglich.', 'Prüfe den Vektor (0 | 0): Auch das ist eine Verschiebung.'),
+          I(0, 'Nur P bleibt liegen, die anderen Punkte rutschen.', 'Prüfe: Alle Punkte wandern um denselben Vektor wie P. Welcher Vektor ist das?'),
+          I(1, 'Alle Punkte auf einer Geraden durch P bleiben liegen.', 'Prüfe: Nicht nur die Punkte einer Geraden, alle Punkte wandern um denselben Vektor wie P.')],
+    364: [Z(9, '5 + 4', 'n[2] + n[0]', VADD), Z(7, '4 + 3', 'n[0] + n[1]', 'Kann es sein, dass du die Zahlen des Vektors addiert hast? Alle Punkte wandern gleich weit, also so weit wie A.')],
+    365: [L(1, 2, '1 + 1', 'n[0] + n[4]', "Kann es sein, dass du den Bildpunkt A′ eingetragen hast? Gefragt ist der Vektor von A nach A′."),
+          L(1, 3, '4 - 1', 'n[2] - n[0]', 'Kann es sein, dass du den Vektor AB berechnet hast? Gefragt ist der Vektor von A nach A′.'),
+          L(3, 5, '4 + 1', 'n[2] + n[4]', "Kann es sein, dass du den Bildpunkt B′ eingetragen hast? Gefragt ist der Vektor von B nach B′.")],
+    402: [I(2, 'Richtig.', 'Prüfe an einem Beispiel: Verschiebe eine Strecke und miss sie vorher und nachher.'),
+          I(0, 'Falsch: Sie wird um 4 länger.', 'Kann es sein, dass du eine Zahl des Vektors zur Länge gerechnet hast? Prüfe: Ändert Verschieben die Länge einer Strecke?'),
+          I(3, 'Falsch: Sie wird um 7 länger.', 'Kann es sein, dass du eine Zahl des Vektors zur Länge gerechnet hast? Prüfe: Ändert Verschieben die Länge einer Strecke?')],
+    403: [Z(30, '5 * 6', '5 * n[0]', 'Kann es sein, dass du das Original nicht mitgezählt hast? Zähle: das Original und fünf Bilder.'),
+          Z(24, '6 * 4', 'n[0] * n[1]', 'Kann es sein, dass du mit der 4 aus dem Vektor gerechnet hast? Der Vektor ändert die Fläche nicht; zähle die Dreiecke.'),
+          Z(6, '6', 'n[0]', 'Kann es sein, dass du nur ein Dreieck gerechnet hast? Gefragt ist die Fläche aller Dreiecke zusammen.')],
+    404: [Z(1, '1', 'n[4]', 'Kann es sein, dass du das Vorzeichen vergessen hast? Prüfe: 1 + k soll 0 ergeben.'),
+          Z(-3, '-3', '-n[5]', 'Kann es sein, dass du die y-Koordinate von C benutzt hast? Auf der y-Achse ist die x-Koordinate 0.'),
+          Z(-4, '-4', '-n[2]', 'Kann es sein, dass du mit B statt mit C gerechnet hast? Gefragt ist der Bildpunkt von C.')],
+    405: [L(1, 5, '4 + 1', 'n[4] + n[8]', 'Kann es sein, dass du 1 addiert statt abgezogen hast? Der Vektor hat die x-Koordinate −1.'),
+          L(1, 4, '4', 'n[4]', 'Kann es sein, dass du C nicht verschoben hast? Addiere den Vektor zu den Koordinaten von C.'),
+          L(3, 12, '2 * (4 + 2)', '2 * (n[4] + n[5])', 'Kann es sein, dass du den Umfang berechnet hast? Gefragt ist der Flächeninhalt: Länge mal Breite.'),
+          L(3, 6, '4 + 2', 'n[4] + n[5]', 'Kann es sein, dass du Länge und Breite addiert hast? Der Flächeninhalt ist Länge mal Breite.'),
+          L(4, 3, '4 - 1', 'n[2] - n[8]', 'Kann es sein, dass du den Vektor zur Länge gerechnet hast? Verschieben ändert keine Länge.')]}}
+
+TADD = 'Kann es sein, dass du m · x addiert statt abgezogen hast? Löse die eingesetzte Gleichung Schritt für Schritt nach t auf.'
+TY = 'Kann es sein, dass du die y-Koordinate von P als t genommen hast? t ist der y-Wert an der Stelle x = 0.'
+TVZ = 'Kann es sein, dass ein Minuszeichen verloren ging? Setze die Koordinaten von P genau ein.'
+TGVZ = 'Kann es sein, dass du das Vorzeichen übersehen hast? Prüfe, ob die Gerade die y-Achse über oder unter 0 schneidet.'
+TGM = 'Kann es sein, dass du die Steigung angegeben hast? t liest du an der y-Achse ab.'
+PVZ = 'Kann es sein, dass du das Minus der Steigung vergessen hast? Parallel heißt genau dieselbe Steigung.'
+TALT = 'Kann es sein, dass du den y-Achsenabschnitt der alten Geraden übernommen hast? Setze P ein und berechne t neu.'
+GMAL = 'Kann es sein, dass du die Grundgebühr mit malgenommen hast? Sie fällt nur einmal an.'
+GOHNE = 'Kann es sein, dass du die Grundgebühr vergessen hast? Sie kommt einmal dazu.'
+GTAU = 'Kann es sein, dass du Grundgebühr und Preis pro Einheit vertauscht hast? Malgenommen wird der Preis pro Einheit.'
+GNAB = 'Kann es sein, dass du die Grundgebühr nicht abgezogen hast? Sie steckt im Preis und muss zuerst weg.'
+GADD = 'Kann es sein, dass du die Grundgebühr addiert statt abgezogen hast? Sie steckt im Preis und muss zuerst weg.'
+GNT = 'Kann es sein, dass du nicht durch die Menge geteilt hast? Gesucht ist der Preis für eine Einheit.'
+ANST = 'Kann es sein, dass du den Anstieg für mehrere Einheiten angegeben hast? Gefragt ist der Preis für eine Einheit.'
+DIFFP = 'Kann es sein, dass du nur den Preisunterschied angegeben hast? Er gehört zu den zusätzlichen Einheiten.'
+EINE = 'Kann es sein, dass du nur eine Einheit abgezogen hast? Im Preis stecken mehrere Einheiten.'
+PE = 'Kann es sein, dass du den Preis pro Einheit angegeben hast? Gefragt ist der feste Betrag.'
+
+
+def schar(m, a, b):   # y = m · x + t durch P(a | b): Fehlhandlungen als feste Rechnung
+    return f'{b} + {m} * {a}'.replace('+ -', '- ')
+
+
+def tarif1(g, m, x): return [Z(round((g + m) * x, 2), f'({g} + {m}) * {x}', '(n[0] + n[1]) * n[2]', GMAL), Z(round(m * x, 2), f'{m} * {x}', 'n[1] * n[2]', GOHNE), Z(round(g * x + m, 2), f'{g} * {x} + {m}', 'n[0] * n[2] + n[1]', GTAU)]
+
+
+SPEC['17'] = {
+ 'parallelenschar': {
+    19: [Z(4, '-1 + 5', '-n[2] + n[0] * n[1]', TADD), Z(-1, '-1', '-n[2]', TY)],
+    20: [Z(1, '-3 + 4', '-n[1] + n[0]', TADD), Z(-3, '-3', '-n[1]', TY), Z(7, '3 + 4', 'n[1] + n[0]', TVZ)],
+    21: [Z(5, '-4 + 9', '-n[2] + n[0] * n[1]', TADD), Z(-4, '-4', '-n[2]', TY), Z(13, '4 + 9', 'n[2] + n[0] * n[1]', TVZ)],
+    22: [Z(1, '-5 + 6', '-n[1] + n[0]', TADD), Z(-5, '-5', '-n[1]', TY), Z(11, '5 + 6', 'n[1] + n[0]', TVZ)],
+    23: [Z(-8, '-6 - 2', '-n[1] - n[0]', TADD), Z(-6, '-6', '-n[1]', TY), Z(4, '6 - 2', 'n[1] - n[0]', TVZ)],
+    367: [I(2, 'den y-Achsenabschnitt 2', 'Kann es sein, dass du m und t verwechselt hast? In y = 2x + t steht die 2 vor dem x.'),
+          I(0, 'den Punkt (0 | 2)', 'Prüfe mit x = 0: Dann ist y = t, und t ist bei jeder Geraden der Schar anders.'),
+          I(3, 'nichts', 'Prüfe: Welche Zahl in y = 2x + t ist bei allen Geraden gleich?')],
+    25: [Z(4, '4', '-gt', TGVZ), Z(1.5, '1.5', 'n[0]', TGM)],
+    27: [Z(3, '3', '-gt', TGVZ), Z(-1.5, '-1.5', 'gm', TGM), Z(-2, '-3 / 1.5', '-gt / gm', 'Kann es sein, dass du den Schnitt mit der x-Achse abgelesen hast? t liest du an der y-Achse ab.')],
+    26: [Z(-5.25, '-4 - 1.25', '-n[2] - n[0] * n[1]', TADD), Z(-4, '-4', '-n[2]', TY), Z(2.75, '4 - 1.25', 'n[2] - n[0] * n[1]', TVZ)],
+    28: [Z(-15, '-6 - 9', '-n[2] - n[0] * n[1]', TADD), Z(-6, '-6', '-n[2]', TY), Z(-3, '6 - 9', 'n[2] - n[0] * n[1]', TVZ)],
+    31: [L(1, 3, '3', 'n[0]', PVZ), L(2, 1, '1', 'n[1]', TALT), L(2, -3, '6 - 9', 'n[3] - n[0] * n[2]', TADD), L(2, 6, '6', 'n[3]', TY)],
+    33: [L(1, 1, '1', 'n[0]', PVZ), L(2, 1, '1', 'n[0]', TALT), L(2, 5, '2 + 3', 'n[2] + n[1]', TADD), L(2, 2, '2', 'n[2]', TY)],
+    346: [Z(3, '0.5 * 6', 'n[0] * n[1]', 'Kann es sein, dass du das Vorzeichen vergessen hast? Aus 0 = 3 + t folgt, dass t negativ ist.'),
+          Z(6, '6', 'n[1]', 'Kann es sein, dass du x = 6 als t genommen hast? t ist der Schnitt mit der y-Achse, gegeben ist der mit der x-Achse.'),
+          Z(-12, '-6 / 0.5', '-n[1] / n[0]', 'Kann es sein, dass du durch 0,5 geteilt hast? Setze x = 6 und y = 0 in die Gleichung ein.')],
+    32: [I(1, 'Richtig.', 'Prüfe durch Einsetzen von P: Ergibt −2,5 · (−5) + 5,5 wirklich −7?'),
+         I(2, 'Falsch, richtig ist t = −7.', 'Kann es sein, dass du die y-Koordinate von P als t genommen hast? Prüfe durch Einsetzen von P.'),
+         I(3, 'Falsch, richtig ist t = −5,5.', 'Prüfe durch Einsetzen von P: Ergibt −2,5 · (−5) − 5,5 wirklich −7?')],
+    34: [I(1, 'Richtig.', 'Prüfe durch Einsetzen von P: Ergibt −1,5 · (−5) + 3,5 wirklich −4?'),
+         I(0, 'Falsch, richtig ist t = −4.', 'Kann es sein, dass du die y-Koordinate von P als t genommen hast? Prüfe durch Einsetzen von P.'),
+         I(2, 'Falsch, richtig ist t = −3,5.', 'Prüfe durch Einsetzen von P: Ergibt −1,5 · (−5) − 3,5 wirklich −4?')],
+    345: [Z(3, '4 - 1', 'n[1] - n[3]', 'Kann es sein, dass du nur die y-Koordinaten verglichen hast? Berechne für jede Gerade t und vergleiche dann.'),
+          Z(5, '3 + 2', '(n[1] - n[0]) - (n[3] - n[2])', TADD),
+          Z(9, '5 + 4', '(n[1] + n[0]) + (n[3] + n[2])', 'Kann es sein, dass du die beiden t addiert hast? Gefragt ist der Unterschied.')],
+    347: [L(1, -1, '2 - 3', 'n[0] - n[1]', 'Kann es sein, dass du die Steigung verändert hast? In der Schar bleibt die Steigung gleich.'),
+          L(2, 4, '1 + 3', 'n[3] + n[1]', 'Kann es sein, dass du 3 addiert hast? Unterhalb heißt: Der y-Achsenabschnitt wird kleiner.'),
+          L(2, -3, '-3', '-n[1]', 'Kann es sein, dass du −3 als y-Achsenabschnitt genommen hast? Die Gerade liegt 3 unter der anderen, die bei 1 schneidet.')],
+    368: [I(0, 'für t > 0', 'Prüfe mit t = 2: Wo schneidet y = 2x + 2 die x-Achse?'), I(1, 'für t > 2', 'Prüfe mit t = 4: Wo schneidet y = 2x + 4 die x-Achse?'),
+          I(2, 'für jedes t', 'Prüfe mit t = 0 und t = 2: Wo liegen die Schnittpunkte mit der x-Achse?')],
+    369: [I(1, 'Nein, sie schneiden sich bei x = 3.', 'Kann es sein, dass du die Steigung 3 für eine Schnittstelle hältst? Prüfe: Setze zwei Geraden der Schar gleich.'),
+          I(2, 'Nein, sie schneiden sich im Ursprung.', 'Prüfe mit x = 0: Dann ist y = t, und t ist bei jeder Geraden anders.'),
+          I(3, 'Nur wenn t positiv ist.', 'Prüfe mit zwei Beispielen, etwa t = −1 und t = −2: Schneiden sie sich?')],
+    370: [Z(21.6, '9 / 5 * 12', 'n[2] / n[1] * n[3]', 'Kann es sein, dass du proportional gerechnet hast? Der Grundpreis ist fest und wächst nicht mit.'),
+          Z(9.6, '0.8 * 12', 'n[0] * n[3]', 'Kann es sein, dass du den Grundpreis vergessen hast? Berechne ihn zuerst aus dem 5-kg-Paket.'),
+          Z(18.6, '0.8 * 12 + 9', 'n[0] * n[3] + n[2]', 'Kann es sein, dass du 9 € als Grundpreis genommen hast? In den 9 € steckt schon der Preis für 5 kg.')],
+    371: [L(1, -1, '1 - 2', 'n[2] - n[0] * n[1]', TADD), L(1, 1, '1', 'n[2]', TY),
+          L(2, -6, '-3 / 0.5', '-(n[2] + n[0] * n[1]) / n[0]', 'Kann es sein, dass du das Vorzeichen verloren hast? Prüfe durch Einsetzen, ob y = 0 herauskommt.'),
+          L(2, 3, '1 + 2', 'n[2] + n[0] * n[1]', 'Kann es sein, dass du t noch einmal eingetragen hast? Gesucht ist die Stelle x, an der y = 0 ist.')]},
+ 'sachaufgabe': {
+    91: tarif1(3, 2.1, 12), 92: tarif1(5, 2.1, 4), 93: tarif1(8, 0.25, 100), 94: tarif1(5, 3, 2), 95: tarif1(30, 55, 3), 96: tarif1(45, 45, 2)[:2],
+    391: [I(3, '(m + 2) · x', 'Kann es sein, dass du die Gebühr mit malgenommen hast? Sie fällt nur einmal an, nicht je Ticket.'),
+          I(0, '2 · x + m', GTAU), I(1, 'm + 2 + x', 'Prüfe mit einem Beispiel: 3 Tickets zu je 8 €. Wird der Ticketpreis mit der Anzahl malgenommen?')],
+    97: [Z(0.43, '64.5 / 150', 'n[2] / n[1]', GNAB), Z(0.51, '76.5 / 150', '(n[2] + n[0]) / n[1]', GADD), Z(52.5, '64.5 - 12', 'n[2] - n[0]', GNT)],
+    98: [Z(0.44, '88 / 200', 'n[2] / n[1]', GNAB), Z(0.48, '96 / 200', '(n[2] + n[0]) / n[1]', GADD), Z(80, '88 - 8', 'n[2] - n[0]', GNT)],
+    100: [Z(7, '35 / 5', 'n[2] / n[1]', GNAB), Z(8, '40 / 5', '(n[2] + n[0]) / n[1]', GADD), Z(30, '35 - 5', 'n[2] - n[0]', GNT)],
+    101: [Z(36, '41 - 5', 'n[2] - n[0]', GNT), Z(7.2, '36 / 5', '(n[2] - n[0]) / n[0]', 'Kann es sein, dass du durch die Grundgebühr geteilt hast? Geteilt wird durch die Zahl der Stunden.')],
+    102: [Z(3, '15 / 5', 'n[2] / n[1]', GNAB), Z(3.6, '18 / 5', '(n[2] + n[0]) / n[1]', GADD), Z(12, '15 - 3', 'n[2] - n[0]', GNT)],
+    103: [I(0, '72,50 €', GNAB), I(1, '85 €', GADD), I(2, '240 €', GNT)],
+    108: [I(0, '3,50 €', GNAB), I(3, '4 €', GADD), I(2, '12 €', GNT)],
+    357: [Z(298, '74.5 / 0.25', 'n[2] / n[1]', GNAB), Z(346, '86.5 / 0.25', '(n[2] + n[0]) / n[1]', GADD),
+          Z(62.5, '74.5 - 12', 'n[2] - n[0]', 'Kann es sein, dass du nicht durch den Preis pro kWh geteilt hast? Das Zwischenergebnis ist ein Geldbetrag, gesucht sind kWh.')],
+    358: [Z(15, '45 - 30', 'n[2] * n[3] - n[1] * n[3]', 'Kann es sein, dass du bei A die Grundgebühr vergessen hast? Sie gehört zu den Kosten von A.'),
+          Z(35, '5 + 30', 'n[0] + n[1] * n[3]', 'Kann es sein, dass du nur die Kosten von A angegeben hast? Gefragt ist die Ersparnis gegenüber B.'),
+          Z(45, '0.15 * 300', 'n[2] * n[3]', 'Kann es sein, dass du nur die Kosten von B angegeben hast? Gefragt ist die Ersparnis mit A.')],
+    392: [Z(8, '19 - 11', 'n[3] - n[1]', ANST), Z(5.5, '11 / 2', 'n[1] / n[0]', 'Kann es sein, dass du 11 € durch 2 Stunden geteilt hast? Darin steckt ein fester Betrag; vergleiche zwei Zeilen.'),
+          Z(3, '11 - 8', 'n[1] - (n[3] - n[1])', 'Kann es sein, dass du den festen Betrag angegeben hast? Gefragt ist der Preis für jede weitere Stunde.')],
+    104: [Z(10, '(7 + 3) / 1', '(n[2] + n[0]) / (n[1] - n[3])', 'Kann es sein, dass du die Grundgebühren addiert hast? Entscheidend ist ihr Unterschied.'),
+          Z(1, '2.1 - 1.1', 'n[1] - n[3]', 'Kann es sein, dass du nur den Unterschied der Kilometerpreise angegeben hast? Teile den Unterschied der Grundgebühren durch ihn.'),
+          Z(1.25, '4 / 3.2', '(n[2] - n[0]) / (n[1] + n[3])', 'Kann es sein, dass du die Kilometerpreise addiert hast? Entscheidend ist ihr Unterschied.')],
+    105: [Z(16, '(5 + 3) / 0.5', '(n[2] + n[0]) / (n[1] - n[3])', 'Kann es sein, dass du die Grundgebühren addiert hast? Entscheidend ist ihr Unterschied.'),
+          Z(0.5, '4 - 3.5', 'n[1] - n[3]', 'Kann es sein, dass du nur den Unterschied der Stundenpreise angegeben hast? Teile den Unterschied der Grundgebühren durch ihn.'),
+          Z(2, '5 - 3', 'n[2] - n[0]', 'Kann es sein, dass du nur den Unterschied der Grundgebühren angegeben hast? Teile ihn durch den Unterschied der Stundenpreise.')],
+    356: [Z(60, '120 / 2', '(n[3] - n[1]) / (n[2] - n[0])', 'Kann es sein, dass du den Stundenlohn angegeben hast? Gefragt ist die Anfahrt: Preis minus Lohn für die Stunden.'),
+          Z(120, '410 - 290', 'n[3] - n[1]', DIFFP), Z(230, '290 - 60', 'n[1] - (n[3] - n[1]) / (n[2] - n[0])', EINE)],
+    359: [Z(2, '8 / 4', '(n[3] - n[1]) / (n[2] - n[0])', PE), Z(8, '30 - 22', 'n[3] - n[1]', DIFFP), Z(20, '22 - 2', 'n[1] - (n[3] - n[1]) / (n[2] - n[0])', EINE)],
+    360: [L(1, 8, '25 - 17', 'n[3] - n[1]', ANST), L(2, 17, '17', 'n[1]', 'Kann es sein, dass du den Preis für 3 Stunden als t genommen hast? t ist der Preis für 0 Stunden.'), L(2, 13, '17 - 4', 'n[1] - (n[3] - n[1]) / (n[2] - n[0])', EINE)],
+    361: [Z(1.5, '0.5 * 3', 'n[0] * n[1]', 'Kann es sein, dass du malgenommen hast? Gesucht ist x mit 0,5 · x = 3.'),
+          Z(3.5, '0.5 + 3', 'n[0] + n[1]', 'Kann es sein, dass du die beiden Zahlen addiert hast? Gesucht ist x mit 0,5 · x = 3.'),
+          Z(2.5, '3 - 0.5', 'n[1] - n[0]', 'Kann es sein, dass du die beiden Zahlen abgezogen hast? Gesucht ist x mit 0,5 · x = 3.')],
+    393: [I(2, 'Richtig.', 'Prüfe: Wie oft zahlt man die Grundgebühr bei einer Ausleihe von 4 Stunden?'), I(1, 'Falsch: 5 · 4 + 3 = 23 €.', GTAU),
+          I(3, 'Falsch: 5 + 3 + 4 = 12 €.', 'Prüfe: 3 € kostet jede Stunde. Was kosten 4 Stunden zusammen?')],
+    394: [I(0, 't ≤ 12', 'Kann es sein, dass du nur 4 · 3 gerechnet hast? Das sind die Stundenkosten; für t bleibt der Rest bis 20 €.'),
+          I(1, 't ≤ 20', 'Prüfe: Zu t kommen noch 3 Stunden zu je 4 € dazu.'), I(2, 't ≥ 8', 'Prüfe mit t = 10: Bleibt die Fahrt dann bei höchstens 20 €?')],
+    395: [L(1, 12, '0.2 * 60', 'n[1] * n[4]', GOHNE), L(1, 612, '10.2 * 60', '(n[0] + n[1]) * n[4]', GMAL),
+          L(2, 40, '6 / 0.15', '(n[0] - n[2]) / (n[3] - n[1])', 'Kann es sein, dass du die Stelle genannt hast, an der beide gleich teuer sind? Günstiger ist A erst danach.')]}}
+
+BSTRICH = 'Kann es sein, dass du die Bedingung vertauscht hast? Die Gruppe, von der die Prozentangabe spricht, steht hinter dem Strich.'
+BUND = 'Kann es sein, dass du „und“ gelesen hast? Die Prozentangabe gilt nur innerhalb einer Gruppe, nicht für alle.'
+BOHNE = 'Kann es sein, dass du die Gruppe weggelassen hast? Die Prozentangabe gilt nur für eine bestimmte Gruppe.'
+BSELB = 'Prüfe: Von welcher Gruppe spricht der erste Satz, von welcher die Folgerung?'
+BZAHL = 'Prüfe: Die Zahl der Befragten ändert nicht, von welcher Gruppe die Prozentangabe spricht.'
+B100 = 'Prüfe: Über die andere Gruppe sagt der Satz gar nichts, auch nicht 100 %.'
+BNENN = 'Kann es sein, dass du die Nenner vertauscht hast? Geteilt wird durch die Gruppe hinter dem Strich.'
+BZAEH = 'Prüfe: Der Zähler ist gleich. Durch welche Gruppe wird jeweils geteilt?'
+BALLE = 'Kann es sein, dass du durch alle Personen geteilt hast? Geteilt wird durch die Gruppe hinter dem Strich.'
+BFUSS = 'Kann es sein, dass du durch die Fußballkinder geteilt hast? Die Gruppe in der Frage sind die Mädchen.'
+BZM = 'Prüfe den Zähler: Gezählt werden nur die Mädchen, die Fußball spielen.'
+BKEHR = 'Kann es sein, dass du Zähler und Nenner vertauscht hast? Geteilt wird der Teil durch die ganze Gruppe.'
+BKUERZ = 'Kann es sein, dass du nicht gekürzt hast? Zähler und Nenner haben einen gemeinsamen Teiler.'
+BORCH = 'Kann es sein, dass du nur die Orchesterkinder als Gruppe genommen hast? Die Bedingung sind alle Kinder der Schule.'
+BANT = 'Kann es sein, dass du den Anteil der Orchesterkinder berechnet hast? Gefragt sind die Geigenspieler.'
+SPEC['33'] = {'bedingung_lesen': {
+    474: [I(2, 'P(Hundebesitzer | geht täglich spazieren) = 0,9', BSTRICH), I(0, 'P(geht täglich spazieren ∩ Hundebesitzer) = 0,9', BUND), I(3, 'P(geht täglich spazieren) = 0,9', BOHNE)],
+    475: [I(1, 'P(Radfahrer | Helm) = 0,6', BSTRICH), I(2, 'P(Helm ∩ Radfahrer) = 0,6', BUND), I(0, 'P(Helm) = 0,6', BOHNE)],
+    476: [I(3, 'P(verspätet | Schnee) = 0,7', BSTRICH), I(0, 'P(Schnee ∩ verspätet) = 0,7', BUND), I(1, 'P(Schnee) = 0,7', BOHNE)],
+    477: [I(3, 'P(Kundenkarte | zahlt mit dem Handy) = 0,4', BSTRICH), I(2, 'P(zahlt mit dem Handy ∩ Kundenkarte) = 0,4', BUND), I(0, 'P(zahlt mit dem Handy) = 0,4', BOHNE)],
+    478: [I(2, 'P(fährt Zug | kommt zu spät) = 0,3', BSTRICH), I(1, 'P(kommt zu spät ∩ fährt Zug) = 0,3', BUND), I(0, 'P(kommt zu spät) = 0,3', BOHNE)],
+    479: [I(1, 'P(Note 1 | liest regelmäßig) = 0,75', BSTRICH), I(0, 'P(liest regelmäßig ∩ Note 1) = 0,75', BUND), I(2, 'P(liest regelmäßig) = 0,75', BOHNE)],
+    531: [Z(140, '140', 'n[1]', 'Kann es sein, dass du die Anzahl angegeben hast? Gesucht ist der Anteil: Anzahl geteilt durch die Größe der Gruppe.'),
+          Z(70, '140 / 200 * 100', 'n[1] / n[0] * 100', 'Kann es sein, dass du Prozent angegeben hast? Als Wahrscheinlichkeit schreibt man den Anteil als Dezimalzahl.'),
+          Z(0.3, '60 / 200', '(n[0] - n[1]) / n[0]', 'Kann es sein, dass du die gezählt hast, die nicht spazieren gehen? Gefragt ist der Anteil der Spaziergänger.')],
+    107: [I(2, 'Ja, das ist dieselbe Aussage.', BSELB), I(0, 'Ja, wenn mehr als 70 Personen befragt wurden.', BZAHL), I(1, 'Nein, es müssten dann 100 % sein.', B100)],
+    481: [I(2, 'Ja, das ist dieselbe Aussage.', BSELB), I(1, 'Ja, wenn mehr als 40 Personen befragt wurden.', BZAHL), I(0, 'Nein, es müssten dann 100 % sein.', B100)],
+    483: [I(1, 'Ja, das ist dieselbe Aussage.', BSELB), I(2, 'Ja, wenn mehr als 80 Personen befragt wurden.', BZAHL), I(3, 'Nein, es müssten dann 100 % sein.', B100)],
+    480: [I(3, 'Nein: P(A | B) = 6/46, P(B | A) = 6/39.', BNENN), I(0, 'Ja, es geht beide Male um dieselben 6 Personen.', BZAEH), I(1, 'Ja, beide sind 6/85.', BALLE)],
+    482: [I(0, 'Nein: P(A | B) = 27/58, P(B | A) = 27/70.', BNENN), I(2, 'Ja, es geht beide Male um dieselben 27 Personen.', BZAEH), I(3, 'Ja, beide sind 27/128.', BALLE)],
+    532: [L(1, 10, '10', 'n[2]', BKUERZ), L(1, 1, '10 / 10', 'n[2] / n[2]', 'Kann es sein, dass du durch alle Kinder geteilt hast? Die Bedingung sind die Mädchen.'),
+          L(1, 5, '25 / 5', 'n[1] / 5', 'Kann es sein, dass du den Anteil der Mädchen berechnet hast? Gefragt ist der Anteil der Tischtennis-Mädchen unter den Mädchen.')],
+    485: [I(2, '19 : 28', BFUSS), I(1, '28 : 58', BZM), I(3, '58 : 19', BKEHR)],
+    488: [I(1, '19 : 46', BFUSS), I(3, '46 : 83', BZM), I(2, '83 : 19', BKEHR)],
+    486: [L(1, 21, '42 / 2', 'n[2] / 2', BORCH), L(1, 42, '42', 'n[2]', BKUERZ), L(1, 22, '44 / 2', 'n[1] / 2', BANT)],
+    489: [L(1, 26, '26', 'n[2]', BKUERZ), L(1, 28, '56 / 2', 'n[1] / 2', BANT), L(2, 28, '56 / 2', 'n[1] / 2', BORCH)],
+    487: [I(1, 'Wenn A und B unabhängig sind.', 'Prüfe an der Formel: Der Zähler ist beide Male gleich. Was muss dann für die Nenner gelten?'),
+          I(2, 'Immer, es geht ja um dieselben Personen.', 'Prüfe mit einem Beispiel: 6 von 39 und 6 von 46 sind verschiedene Anteile.'),
+          I(3, 'Nie.', 'Prüfe den Fall, dass beide Gruppen gleich groß sind.')],
+    490: [I(2, 'P(A | B)', 'Prüfe: Wer A hat, hat sicher auch B. Wie groß ist dann der Anteil der B unter den A?'),
+          I(1, 'Beide sind gleich groß.', 'Prüfe: Unter den B gibt es Personen ohne A. Kann der Anteil der A unter den B dann 1 sein?'),
+          I(0, 'Das lässt sich nicht sagen.', 'Prüfe: „Alle A haben B“ legt eine der beiden Wahrscheinlichkeiten genau fest.')],
+    533: [I(0, 'Kein Fehler, die Folgerung stimmt.', 'Prüfe: Von welcher Gruppe spricht die Zahl 80 %? Und über welche Gruppe urteilt die Folgerung?'),
+          I(1, 'Der Anteil müsste in Prozentpunkten angegeben sein.', 'Prüfe: Es geht nicht um die Schreibweise der Zahl, sondern darum, von welcher Gruppe sie spricht.'),
+          I(2, 'Es müssten 100 % sein.', B100)],
+    534: [Z(60, '30 / 0.5', 'n[2] / n[0]', 'Kann es sein, dass du die Zahl für B berechnet hast? Für A brauchst du die Wahrscheinlichkeit mit A hinter dem Strich.'),
+          Z(6, '30 * 0.2', 'n[2] * n[1]', 'Kann es sein, dass du malgenommen hast? 30 Personen sind 20 % der gesuchten Gruppe.'),
+          Z(15, '30 * 0.5', 'n[2] * n[0]', 'Kann es sein, dass du mit 0,5 malgenommen hast? 30 Personen sind 20 % der gesuchten Gruppe.')]}}
+
 
 def wert(a):
     if isinstance(a, int): return str(a)

@@ -2488,5 +2488,2450 @@
    "wert": "6",
    "beschreibung": "Kann es sein, dass du den Abstand d eingetragen hast? Gesucht ist das Glied: −2 plus d."
   }
+ ],
+ "307": [
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 91,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "13.5",
+   "beschreibung": "Kann es sein, dass du eine Zahl des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 91,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "10.5",
+   "beschreibung": "Kann es sein, dass du eine Zahl des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 92,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "47",
+   "beschreibung": "Kann es sein, dass du eine Zahl des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 92,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "53",
+   "beschreibung": "Kann es sein, dass du eine Zahl des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 93,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du eine Zahl des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 93,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "4",
+   "beschreibung": "Kann es sein, dass du eine Zahl des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 94,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "15",
+   "beschreibung": "Kann es sein, dass du eine Zahl des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 94,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "16",
+   "beschreibung": "Kann es sein, dass du eine Zahl des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 95,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "53",
+   "beschreibung": "Kann es sein, dass du eine Zahl des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 95,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "54",
+   "beschreibung": "Kann es sein, dass du eine Zahl des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 97,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe am Bild: Laufen A, B, C nach dem Verschieben noch in derselben Drehrichtung? Gesucht ist die FALSCHE Aussage."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 97,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe am Bild: Sind Strecke und Bildstrecke parallel? Gesucht ist die FALSCHE Aussage."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 97,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe: Verschieben ändert nur die Lage. Gesucht ist die FALSCHE Aussage."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 98,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe am Bild: Laufen A, B, C nach dem Verschieben noch in derselben Drehrichtung? Gesucht ist die FALSCHE Aussage."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 98,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe: Verschieben ändert Form und Größe nicht. Gesucht ist die FALSCHE Aussage."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 98,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe: Jeder Punkt wandert um denselben Vektor. Gesucht ist die FALSCHE Aussage."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 99,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe: Jeder Punkt wandert um denselben Vektor, egal wo er liegt."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 99,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du an eine Spiegelung gedacht hast? Prüfe am Bild die Drehrichtung von A, B, C."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 99,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe: Verschieben ändert nur die Lage, nie die Größe."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 100,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du an eine Spiegelung gedacht hast? Prüfe am Bild die Drehrichtung von A, B, C."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 100,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe: Jeder Punkt wandert um denselben Vektor, egal wo er liegt."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 100,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe: Verschieben ändert nur die Lage. Was heißt das für die Winkel?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 103,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-1",
+   "beschreibung": "Kann es sein, dass du einen Bildpunkt statt des Vektors angegeben hast? Der Vektor ist Spitze minus Fuß."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 103,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du einen Bildpunkt statt des Vektors angegeben hast? Der Vektor ist Spitze minus Fuß."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 103,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-2",
+   "beschreibung": "Kann es sein, dass du Fuß minus Spitze gerechnet hast? Der Vektor zeigt von A' nach B': Spitze minus Fuß."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 103,
+   "nr": 4,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "5",
+   "beschreibung": "Kann es sein, dass ein Minuszeichen verloren ging? Rechne die Koordinaten einzeln und mit Vorzeichen."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 103,
+   "nr": 5,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "-10",
+   "beschreibung": "Kann es sein, dass du einen Bildpunkt statt des Vektors angegeben hast? Der Vektor ist Spitze minus Fuß."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 104,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-2",
+   "beschreibung": "Kann es sein, dass du einen Bildpunkt statt des Vektors angegeben hast? Der Vektor ist Spitze minus Fuß."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 104,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "4",
+   "beschreibung": "Kann es sein, dass du Fuß minus Spitze gerechnet hast? Der Vektor zeigt von A' nach B': Spitze minus Fuß."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 104,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass ein Minuszeichen verloren ging? Rechne die Koordinaten einzeln und mit Vorzeichen."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 104,
+   "nr": 4,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "-1",
+   "beschreibung": "Kann es sein, dass du Fuß minus Spitze gerechnet hast? Der Vektor zeigt von A' nach B': Spitze minus Fuß."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 104,
+   "nr": 5,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "-2",
+   "beschreibung": "Kann es sein, dass du einen Bildpunkt statt des Vektors angegeben hast? Der Vektor ist Spitze minus Fuß."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 108,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du an den Weg gedacht hast, der sich aufhebt? Gefragt ist der Umfang des Dreiecks."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 108,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "68",
+   "beschreibung": "Kann es sein, dass du den Umfang verdoppelt hast? Prüfe: Ändert eine Verschiebung die Seitenlängen?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 108,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "42",
+   "beschreibung": "Kann es sein, dass du eine Zahl des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 362,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "12",
+   "beschreibung": "Kann es sein, dass du die Hälfte vergessen hast? Die Fläche eines Dreiecks ist ein halb mal Grundseite mal Höhe."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 362,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "13",
+   "beschreibung": "Kann es sein, dass du eine Zahl des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 366,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du den Vektor selbst eingetragen hast? Addiere den Vektor zu den Koordinaten von C."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 366,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du C nicht verschoben hast? Jeder Punkt wandert um denselben Vektor wie A."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 366,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-2",
+   "beschreibung": "Kann es sein, dass du den Vektor abgezogen hast? A wandert zu B, also wird der Vektor addiert."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 366,
+   "nr": 4,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du den Vektor abgezogen hast? A wandert zu B, also wird der Vektor addiert."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 401,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "4",
+   "beschreibung": "Kann es sein, dass du die Verschiebung angegeben hast? Die Lücke ist der Rest neben dem 3 cm breiten Abdruck."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 401,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "7",
+   "beschreibung": "Kann es sein, dass du addiert hast? Die Lücke ist Verschiebung minus Breite."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 105,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe: Bei einer Verschiebung wandern alle Punkte um denselben Vektor. Berechne ihn aus P und P'."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 105,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe: Es zählt nicht der Abstand zum Ursprung, sondern der Vektor von P nach P'."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 105,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe: Bei einer Verschiebung wandert jeder Punkt, wenn der Vektor nicht (0 | 0) ist."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 363,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe den Vektor (0 | 0): Auch das ist eine Verschiebung."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 363,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe: Alle Punkte wandern um denselben Vektor wie P. Welcher Vektor ist das?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 363,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe: Nicht nur die Punkte einer Geraden, alle Punkte wandern um denselben Vektor wie P."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 364,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "9",
+   "beschreibung": "Kann es sein, dass du eine Zahl des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 364,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "7",
+   "beschreibung": "Kann es sein, dass du die Zahlen des Vektors addiert hast? Alle Punkte wandern gleich weit, also so weit wie A."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 365,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du den Bildpunkt A′ eingetragen hast? Gefragt ist der Vektor von A nach A′."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 365,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du den Vektor AB berechnet hast? Gefragt ist der Vektor von A nach A′."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 365,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 3,
+   "wert": "5",
+   "beschreibung": "Kann es sein, dass du den Bildpunkt B′ eingetragen hast? Gefragt ist der Vektor von B nach B′."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 402,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe an einem Beispiel: Verschiebe eine Strecke und miss sie vorher und nachher."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 402,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du eine Zahl des Vektors zur Länge gerechnet hast? Prüfe: Ändert Verschieben die Länge einer Strecke?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 402,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du eine Zahl des Vektors zur Länge gerechnet hast? Prüfe: Ändert Verschieben die Länge einer Strecke?"
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 403,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "30",
+   "beschreibung": "Kann es sein, dass du das Original nicht mitgezählt hast? Zähle: das Original und fünf Bilder."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 403,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "24",
+   "beschreibung": "Kann es sein, dass du mit der 4 aus dem Vektor gerechnet hast? Der Vektor ändert die Fläche nicht; zähle die Dreiecke."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 403,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "6",
+   "beschreibung": "Kann es sein, dass du nur ein Dreieck gerechnet hast? Gefragt ist die Fläche aller Dreiecke zusammen."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 404,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du das Vorzeichen vergessen hast? Prüfe: 1 + k soll 0 ergeben."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 404,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-3",
+   "beschreibung": "Kann es sein, dass du die y-Koordinate von C benutzt hast? Auf der y-Achse ist die x-Koordinate 0."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 404,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-4",
+   "beschreibung": "Kann es sein, dass du mit B statt mit C gerechnet hast? Gefragt ist der Bildpunkt von C."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 405,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "5",
+   "beschreibung": "Kann es sein, dass du 1 addiert statt abgezogen hast? Der Vektor hat die x-Koordinate −1."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 405,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "4",
+   "beschreibung": "Kann es sein, dass du C nicht verschoben hast? Addiere den Vektor zu den Koordinaten von C."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 405,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 3,
+   "wert": "12",
+   "beschreibung": "Kann es sein, dass du den Umfang berechnet hast? Gefragt ist der Flächeninhalt: Länge mal Breite."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 405,
+   "nr": 4,
+   "art": "luecke",
+   "luecke": 3,
+   "wert": "6",
+   "beschreibung": "Kann es sein, dass du Länge und Breite addiert hast? Der Flächeninhalt ist Länge mal Breite."
+  },
+  {
+   "etappe": "verschiebung_eigenschaften",
+   "platz": 405,
+   "nr": 5,
+   "art": "luecke",
+   "luecke": 4,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du den Vektor zur Länge gerechnet hast? Verschieben ändert keine Länge."
+  }
+ ],
+ "17": [
+  {
+   "etappe": "parallelenschar",
+   "platz": 19,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "4",
+   "beschreibung": "Kann es sein, dass du m · x addiert statt abgezogen hast? Löse die eingesetzte Gleichung Schritt für Schritt nach t auf."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 19,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-1",
+   "beschreibung": "Kann es sein, dass du die y-Koordinate von P als t genommen hast? t ist der y-Wert an der Stelle x = 0."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 20,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du m · x addiert statt abgezogen hast? Löse die eingesetzte Gleichung Schritt für Schritt nach t auf."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 20,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-3",
+   "beschreibung": "Kann es sein, dass du die y-Koordinate von P als t genommen hast? t ist der y-Wert an der Stelle x = 0."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 20,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "7",
+   "beschreibung": "Kann es sein, dass ein Minuszeichen verloren ging? Setze die Koordinaten von P genau ein."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 21,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "5",
+   "beschreibung": "Kann es sein, dass du m · x addiert statt abgezogen hast? Löse die eingesetzte Gleichung Schritt für Schritt nach t auf."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 21,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-4",
+   "beschreibung": "Kann es sein, dass du die y-Koordinate von P als t genommen hast? t ist der y-Wert an der Stelle x = 0."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 21,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "13",
+   "beschreibung": "Kann es sein, dass ein Minuszeichen verloren ging? Setze die Koordinaten von P genau ein."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 22,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du m · x addiert statt abgezogen hast? Löse die eingesetzte Gleichung Schritt für Schritt nach t auf."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 22,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-5",
+   "beschreibung": "Kann es sein, dass du die y-Koordinate von P als t genommen hast? t ist der y-Wert an der Stelle x = 0."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 22,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "11",
+   "beschreibung": "Kann es sein, dass ein Minuszeichen verloren ging? Setze die Koordinaten von P genau ein."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 23,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-8",
+   "beschreibung": "Kann es sein, dass du m · x addiert statt abgezogen hast? Löse die eingesetzte Gleichung Schritt für Schritt nach t auf."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 23,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-6",
+   "beschreibung": "Kann es sein, dass du die y-Koordinate von P als t genommen hast? t ist der y-Wert an der Stelle x = 0."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 23,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "4",
+   "beschreibung": "Kann es sein, dass ein Minuszeichen verloren ging? Setze die Koordinaten von P genau ein."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 367,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du m und t verwechselt hast? In y = 2x + t steht die 2 vor dem x."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 367,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe mit x = 0: Dann ist y = t, und t ist bei jeder Geraden der Schar anders."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 367,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe: Welche Zahl in y = 2x + t ist bei allen Geraden gleich?"
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 25,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "4",
+   "beschreibung": "Kann es sein, dass du das Vorzeichen übersehen hast? Prüfe, ob die Gerade die y-Achse über oder unter 0 schneidet."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 25,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "1.5",
+   "beschreibung": "Kann es sein, dass du die Steigung angegeben hast? t liest du an der y-Achse ab."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 27,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du das Vorzeichen übersehen hast? Prüfe, ob die Gerade die y-Achse über oder unter 0 schneidet."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 27,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-1.5",
+   "beschreibung": "Kann es sein, dass du die Steigung angegeben hast? t liest du an der y-Achse ab."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 27,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-2",
+   "beschreibung": "Kann es sein, dass du den Schnitt mit der x-Achse abgelesen hast? t liest du an der y-Achse ab."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 26,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-5.25",
+   "beschreibung": "Kann es sein, dass du m · x addiert statt abgezogen hast? Löse die eingesetzte Gleichung Schritt für Schritt nach t auf."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 26,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-4",
+   "beschreibung": "Kann es sein, dass du die y-Koordinate von P als t genommen hast? t ist der y-Wert an der Stelle x = 0."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 26,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "2.75",
+   "beschreibung": "Kann es sein, dass ein Minuszeichen verloren ging? Setze die Koordinaten von P genau ein."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 28,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-15",
+   "beschreibung": "Kann es sein, dass du m · x addiert statt abgezogen hast? Löse die eingesetzte Gleichung Schritt für Schritt nach t auf."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 28,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-6",
+   "beschreibung": "Kann es sein, dass du die y-Koordinate von P als t genommen hast? t ist der y-Wert an der Stelle x = 0."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 28,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-3",
+   "beschreibung": "Kann es sein, dass ein Minuszeichen verloren ging? Setze die Koordinaten von P genau ein."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 31,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du das Minus der Steigung vergessen hast? Parallel heißt genau dieselbe Steigung."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 31,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du den y-Achsenabschnitt der alten Geraden übernommen hast? Setze P ein und berechne t neu."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 31,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "-3",
+   "beschreibung": "Kann es sein, dass du m · x addiert statt abgezogen hast? Löse die eingesetzte Gleichung Schritt für Schritt nach t auf."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 31,
+   "nr": 4,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "6",
+   "beschreibung": "Kann es sein, dass du die y-Koordinate von P als t genommen hast? t ist der y-Wert an der Stelle x = 0."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 33,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du das Minus der Steigung vergessen hast? Parallel heißt genau dieselbe Steigung."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 33,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du den y-Achsenabschnitt der alten Geraden übernommen hast? Setze P ein und berechne t neu."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 33,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "5",
+   "beschreibung": "Kann es sein, dass du m · x addiert statt abgezogen hast? Löse die eingesetzte Gleichung Schritt für Schritt nach t auf."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 33,
+   "nr": 4,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du die y-Koordinate von P als t genommen hast? t ist der y-Wert an der Stelle x = 0."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 346,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du das Vorzeichen vergessen hast? Aus 0 = 3 + t folgt, dass t negativ ist."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 346,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "6",
+   "beschreibung": "Kann es sein, dass du x = 6 als t genommen hast? t ist der Schnitt mit der y-Achse, gegeben ist der mit der x-Achse."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 346,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "-12",
+   "beschreibung": "Kann es sein, dass du durch 0,5 geteilt hast? Setze x = 6 und y = 0 in die Gleichung ein."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 32,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe durch Einsetzen von P: Ergibt −2,5 · (−5) + 5,5 wirklich −7?"
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 32,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du die y-Koordinate von P als t genommen hast? Prüfe durch Einsetzen von P."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 32,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe durch Einsetzen von P: Ergibt −2,5 · (−5) − 5,5 wirklich −7?"
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 34,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe durch Einsetzen von P: Ergibt −1,5 · (−5) + 3,5 wirklich −4?"
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 34,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du die y-Koordinate von P als t genommen hast? Prüfe durch Einsetzen von P."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 34,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe durch Einsetzen von P: Ergibt −1,5 · (−5) − 3,5 wirklich −4?"
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 345,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du nur die y-Koordinaten verglichen hast? Berechne für jede Gerade t und vergleiche dann."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 345,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "5",
+   "beschreibung": "Kann es sein, dass du m · x addiert statt abgezogen hast? Löse die eingesetzte Gleichung Schritt für Schritt nach t auf."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 345,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "9",
+   "beschreibung": "Kann es sein, dass du die beiden t addiert hast? Gefragt ist der Unterschied."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 347,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-1",
+   "beschreibung": "Kann es sein, dass du die Steigung verändert hast? In der Schar bleibt die Steigung gleich."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 347,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "4",
+   "beschreibung": "Kann es sein, dass du 3 addiert hast? Unterhalb heißt: Der y-Achsenabschnitt wird kleiner."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 347,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "-3",
+   "beschreibung": "Kann es sein, dass du −3 als y-Achsenabschnitt genommen hast? Die Gerade liegt 3 unter der anderen, die bei 1 schneidet."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 368,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe mit t = 2: Wo schneidet y = 2x + 2 die x-Achse?"
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 368,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe mit t = 4: Wo schneidet y = 2x + 4 die x-Achse?"
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 368,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe mit t = 0 und t = 2: Wo liegen die Schnittpunkte mit der x-Achse?"
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 369,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du die Steigung 3 für eine Schnittstelle hältst? Prüfe: Setze zwei Geraden der Schar gleich."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 369,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe mit x = 0: Dann ist y = t, und t ist bei jeder Geraden anders."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 369,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe mit zwei Beispielen, etwa t = −1 und t = −2: Schneiden sie sich?"
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 370,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "21.6",
+   "beschreibung": "Kann es sein, dass du proportional gerechnet hast? Der Grundpreis ist fest und wächst nicht mit."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 370,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "9.6",
+   "beschreibung": "Kann es sein, dass du den Grundpreis vergessen hast? Berechne ihn zuerst aus dem 5-kg-Paket."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 370,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "18.6",
+   "beschreibung": "Kann es sein, dass du 9 € als Grundpreis genommen hast? In den 9 € steckt schon der Preis für 5 kg."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 371,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "-1",
+   "beschreibung": "Kann es sein, dass du m · x addiert statt abgezogen hast? Löse die eingesetzte Gleichung Schritt für Schritt nach t auf."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 371,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du die y-Koordinate von P als t genommen hast? t ist der y-Wert an der Stelle x = 0."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 371,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "-6",
+   "beschreibung": "Kann es sein, dass du das Vorzeichen verloren hast? Prüfe durch Einsetzen, ob y = 0 herauskommt."
+  },
+  {
+   "etappe": "parallelenschar",
+   "platz": 371,
+   "nr": 4,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du t noch einmal eingetragen hast? Gesucht ist die Stelle x, an der y = 0 ist."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 91,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "61.2",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr mit malgenommen hast? Sie fällt nur einmal an."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 91,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "25.2",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr vergessen hast? Sie kommt einmal dazu."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 91,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "38.1",
+   "beschreibung": "Kann es sein, dass du Grundgebühr und Preis pro Einheit vertauscht hast? Malgenommen wird der Preis pro Einheit."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 92,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "28.4",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr mit malgenommen hast? Sie fällt nur einmal an."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 92,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "8.4",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr vergessen hast? Sie kommt einmal dazu."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 92,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "22.1",
+   "beschreibung": "Kann es sein, dass du Grundgebühr und Preis pro Einheit vertauscht hast? Malgenommen wird der Preis pro Einheit."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 93,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "825",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr mit malgenommen hast? Sie fällt nur einmal an."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 93,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "25",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr vergessen hast? Sie kommt einmal dazu."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 93,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "800.25",
+   "beschreibung": "Kann es sein, dass du Grundgebühr und Preis pro Einheit vertauscht hast? Malgenommen wird der Preis pro Einheit."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 94,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "16",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr mit malgenommen hast? Sie fällt nur einmal an."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 94,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "6",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr vergessen hast? Sie kommt einmal dazu."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 94,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "13",
+   "beschreibung": "Kann es sein, dass du Grundgebühr und Preis pro Einheit vertauscht hast? Malgenommen wird der Preis pro Einheit."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 95,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "255",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr mit malgenommen hast? Sie fällt nur einmal an."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 95,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "165",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr vergessen hast? Sie kommt einmal dazu."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 95,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "145",
+   "beschreibung": "Kann es sein, dass du Grundgebühr und Preis pro Einheit vertauscht hast? Malgenommen wird der Preis pro Einheit."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 96,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "180",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr mit malgenommen hast? Sie fällt nur einmal an."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 96,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "90",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr vergessen hast? Sie kommt einmal dazu."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 391,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du die Gebühr mit malgenommen hast? Sie fällt nur einmal an, nicht je Ticket."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 391,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du Grundgebühr und Preis pro Einheit vertauscht hast? Malgenommen wird der Preis pro Einheit."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 391,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe mit einem Beispiel: 3 Tickets zu je 8 €. Wird der Ticketpreis mit der Anzahl malgenommen?"
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 97,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "0.43",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr nicht abgezogen hast? Sie steckt im Preis und muss zuerst weg."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 97,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "0.51",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr addiert statt abgezogen hast? Sie steckt im Preis und muss zuerst weg."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 97,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "52.5",
+   "beschreibung": "Kann es sein, dass du nicht durch die Menge geteilt hast? Gesucht ist der Preis für eine Einheit."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 98,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "0.44",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr nicht abgezogen hast? Sie steckt im Preis und muss zuerst weg."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 98,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "0.48",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr addiert statt abgezogen hast? Sie steckt im Preis und muss zuerst weg."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 98,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "80",
+   "beschreibung": "Kann es sein, dass du nicht durch die Menge geteilt hast? Gesucht ist der Preis für eine Einheit."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 100,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "7",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr nicht abgezogen hast? Sie steckt im Preis und muss zuerst weg."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 100,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "8",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr addiert statt abgezogen hast? Sie steckt im Preis und muss zuerst weg."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 100,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "30",
+   "beschreibung": "Kann es sein, dass du nicht durch die Menge geteilt hast? Gesucht ist der Preis für eine Einheit."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 101,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "36",
+   "beschreibung": "Kann es sein, dass du nicht durch die Menge geteilt hast? Gesucht ist der Preis für eine Einheit."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 101,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "7.2",
+   "beschreibung": "Kann es sein, dass du durch die Grundgebühr geteilt hast? Geteilt wird durch die Zahl der Stunden."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 102,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr nicht abgezogen hast? Sie steckt im Preis und muss zuerst weg."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 102,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "3.6",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr addiert statt abgezogen hast? Sie steckt im Preis und muss zuerst weg."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 102,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "12",
+   "beschreibung": "Kann es sein, dass du nicht durch die Menge geteilt hast? Gesucht ist der Preis für eine Einheit."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 103,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr nicht abgezogen hast? Sie steckt im Preis und muss zuerst weg."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 103,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr addiert statt abgezogen hast? Sie steckt im Preis und muss zuerst weg."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 103,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du nicht durch die Menge geteilt hast? Gesucht ist der Preis für eine Einheit."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 108,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr nicht abgezogen hast? Sie steckt im Preis und muss zuerst weg."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 108,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr addiert statt abgezogen hast? Sie steckt im Preis und muss zuerst weg."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 108,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du nicht durch die Menge geteilt hast? Gesucht ist der Preis für eine Einheit."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 357,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "298",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr nicht abgezogen hast? Sie steckt im Preis und muss zuerst weg."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 357,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "346",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr addiert statt abgezogen hast? Sie steckt im Preis und muss zuerst weg."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 357,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "62.5",
+   "beschreibung": "Kann es sein, dass du nicht durch den Preis pro kWh geteilt hast? Das Zwischenergebnis ist ein Geldbetrag, gesucht sind kWh."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 358,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "15",
+   "beschreibung": "Kann es sein, dass du bei A die Grundgebühr vergessen hast? Sie gehört zu den Kosten von A."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 358,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "35",
+   "beschreibung": "Kann es sein, dass du nur die Kosten von A angegeben hast? Gefragt ist die Ersparnis gegenüber B."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 358,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "45",
+   "beschreibung": "Kann es sein, dass du nur die Kosten von B angegeben hast? Gefragt ist die Ersparnis mit A."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 392,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "8",
+   "beschreibung": "Kann es sein, dass du den Anstieg für mehrere Einheiten angegeben hast? Gefragt ist der Preis für eine Einheit."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 392,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "5.5",
+   "beschreibung": "Kann es sein, dass du 11 € durch 2 Stunden geteilt hast? Darin steckt ein fester Betrag; vergleiche zwei Zeilen."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 392,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du den festen Betrag angegeben hast? Gefragt ist der Preis für jede weitere Stunde."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 104,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "10",
+   "beschreibung": "Kann es sein, dass du die Grundgebühren addiert hast? Entscheidend ist ihr Unterschied."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 104,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du nur den Unterschied der Kilometerpreise angegeben hast? Teile den Unterschied der Grundgebühren durch ihn."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 104,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "1.25",
+   "beschreibung": "Kann es sein, dass du die Kilometerpreise addiert hast? Entscheidend ist ihr Unterschied."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 105,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "16",
+   "beschreibung": "Kann es sein, dass du die Grundgebühren addiert hast? Entscheidend ist ihr Unterschied."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 105,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "0.5",
+   "beschreibung": "Kann es sein, dass du nur den Unterschied der Stundenpreise angegeben hast? Teile den Unterschied der Grundgebühren durch ihn."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 105,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du nur den Unterschied der Grundgebühren angegeben hast? Teile ihn durch den Unterschied der Stundenpreise."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 356,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "60",
+   "beschreibung": "Kann es sein, dass du den Stundenlohn angegeben hast? Gefragt ist die Anfahrt: Preis minus Lohn für die Stunden."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 356,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "120",
+   "beschreibung": "Kann es sein, dass du nur den Preisunterschied angegeben hast? Er gehört zu den zusätzlichen Einheiten."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 356,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "230",
+   "beschreibung": "Kann es sein, dass du nur eine Einheit abgezogen hast? Im Preis stecken mehrere Einheiten."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 359,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du den Preis pro Einheit angegeben hast? Gefragt ist der feste Betrag."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 359,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "8",
+   "beschreibung": "Kann es sein, dass du nur den Preisunterschied angegeben hast? Er gehört zu den zusätzlichen Einheiten."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 359,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "20",
+   "beschreibung": "Kann es sein, dass du nur eine Einheit abgezogen hast? Im Preis stecken mehrere Einheiten."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 360,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "8",
+   "beschreibung": "Kann es sein, dass du den Anstieg für mehrere Einheiten angegeben hast? Gefragt ist der Preis für eine Einheit."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 360,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "17",
+   "beschreibung": "Kann es sein, dass du den Preis für 3 Stunden als t genommen hast? t ist der Preis für 0 Stunden."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 360,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "13",
+   "beschreibung": "Kann es sein, dass du nur eine Einheit abgezogen hast? Im Preis stecken mehrere Einheiten."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 361,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "1.5",
+   "beschreibung": "Kann es sein, dass du malgenommen hast? Gesucht ist x mit 0,5 · x = 3."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 361,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "3.5",
+   "beschreibung": "Kann es sein, dass du die beiden Zahlen addiert hast? Gesucht ist x mit 0,5 · x = 3."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 361,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "2.5",
+   "beschreibung": "Kann es sein, dass du die beiden Zahlen abgezogen hast? Gesucht ist x mit 0,5 · x = 3."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 393,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe: Wie oft zahlt man die Grundgebühr bei einer Ausleihe von 4 Stunden?"
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 393,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du Grundgebühr und Preis pro Einheit vertauscht hast? Malgenommen wird der Preis pro Einheit."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 393,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe: 3 € kostet jede Stunde. Was kosten 4 Stunden zusammen?"
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 394,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du nur 4 · 3 gerechnet hast? Das sind die Stundenkosten; für t bleibt der Rest bis 20 €."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 394,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe: Zu t kommen noch 3 Stunden zu je 4 € dazu."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 394,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe mit t = 10: Bleibt die Fahrt dann bei höchstens 20 €?"
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 395,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "12",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr vergessen hast? Sie kommt einmal dazu."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 395,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "612",
+   "beschreibung": "Kann es sein, dass du die Grundgebühr mit malgenommen hast? Sie fällt nur einmal an."
+  },
+  {
+   "etappe": "sachaufgabe",
+   "platz": 395,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "40",
+   "beschreibung": "Kann es sein, dass du die Stelle genannt hast, an der beide gleich teuer sind? Günstiger ist A erst danach."
+  }
+ ],
+ "33": [
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 474,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du die Bedingung vertauscht hast? Die Gruppe, von der die Prozentangabe spricht, steht hinter dem Strich."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 474,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du „und“ gelesen hast? Die Prozentangabe gilt nur innerhalb einer Gruppe, nicht für alle."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 474,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du die Gruppe weggelassen hast? Die Prozentangabe gilt nur für eine bestimmte Gruppe."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 475,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du die Bedingung vertauscht hast? Die Gruppe, von der die Prozentangabe spricht, steht hinter dem Strich."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 475,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du „und“ gelesen hast? Die Prozentangabe gilt nur innerhalb einer Gruppe, nicht für alle."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 475,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du die Gruppe weggelassen hast? Die Prozentangabe gilt nur für eine bestimmte Gruppe."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 476,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du die Bedingung vertauscht hast? Die Gruppe, von der die Prozentangabe spricht, steht hinter dem Strich."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 476,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du „und“ gelesen hast? Die Prozentangabe gilt nur innerhalb einer Gruppe, nicht für alle."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 476,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du die Gruppe weggelassen hast? Die Prozentangabe gilt nur für eine bestimmte Gruppe."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 477,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du die Bedingung vertauscht hast? Die Gruppe, von der die Prozentangabe spricht, steht hinter dem Strich."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 477,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du „und“ gelesen hast? Die Prozentangabe gilt nur innerhalb einer Gruppe, nicht für alle."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 477,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du die Gruppe weggelassen hast? Die Prozentangabe gilt nur für eine bestimmte Gruppe."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 478,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du die Bedingung vertauscht hast? Die Gruppe, von der die Prozentangabe spricht, steht hinter dem Strich."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 478,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du „und“ gelesen hast? Die Prozentangabe gilt nur innerhalb einer Gruppe, nicht für alle."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 478,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du die Gruppe weggelassen hast? Die Prozentangabe gilt nur für eine bestimmte Gruppe."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 479,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du die Bedingung vertauscht hast? Die Gruppe, von der die Prozentangabe spricht, steht hinter dem Strich."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 479,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du „und“ gelesen hast? Die Prozentangabe gilt nur innerhalb einer Gruppe, nicht für alle."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 479,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du die Gruppe weggelassen hast? Die Prozentangabe gilt nur für eine bestimmte Gruppe."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 531,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "140",
+   "beschreibung": "Kann es sein, dass du die Anzahl angegeben hast? Gesucht ist der Anteil: Anzahl geteilt durch die Größe der Gruppe."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 531,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "70",
+   "beschreibung": "Kann es sein, dass du Prozent angegeben hast? Als Wahrscheinlichkeit schreibt man den Anteil als Dezimalzahl."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 531,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "0.3",
+   "beschreibung": "Kann es sein, dass du die gezählt hast, die nicht spazieren gehen? Gefragt ist der Anteil der Spaziergänger."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 107,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe: Von welcher Gruppe spricht der erste Satz, von welcher die Folgerung?"
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 107,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe: Die Zahl der Befragten ändert nicht, von welcher Gruppe die Prozentangabe spricht."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 107,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe: Über die andere Gruppe sagt der Satz gar nichts, auch nicht 100 %."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 481,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe: Von welcher Gruppe spricht der erste Satz, von welcher die Folgerung?"
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 481,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe: Die Zahl der Befragten ändert nicht, von welcher Gruppe die Prozentangabe spricht."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 481,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe: Über die andere Gruppe sagt der Satz gar nichts, auch nicht 100 %."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 483,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe: Von welcher Gruppe spricht der erste Satz, von welcher die Folgerung?"
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 483,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe: Die Zahl der Befragten ändert nicht, von welcher Gruppe die Prozentangabe spricht."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 483,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe: Über die andere Gruppe sagt der Satz gar nichts, auch nicht 100 %."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 480,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du die Nenner vertauscht hast? Geteilt wird durch die Gruppe hinter dem Strich."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 480,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe: Der Zähler ist gleich. Durch welche Gruppe wird jeweils geteilt?"
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 480,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du durch alle Personen geteilt hast? Geteilt wird durch die Gruppe hinter dem Strich."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 482,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Kann es sein, dass du die Nenner vertauscht hast? Geteilt wird durch die Gruppe hinter dem Strich."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 482,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe: Der Zähler ist gleich. Durch welche Gruppe wird jeweils geteilt?"
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 482,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du durch alle Personen geteilt hast? Geteilt wird durch die Gruppe hinter dem Strich."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 532,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "10",
+   "beschreibung": "Kann es sein, dass du nicht gekürzt hast? Zähler und Nenner haben einen gemeinsamen Teiler."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 532,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du durch alle Kinder geteilt hast? Die Bedingung sind die Mädchen."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 532,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "5",
+   "beschreibung": "Kann es sein, dass du den Anteil der Mädchen berechnet hast? Gefragt ist der Anteil der Tischtennis-Mädchen unter den Mädchen."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 485,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du durch die Fußballkinder geteilt hast? Die Gruppe in der Frage sind die Mädchen."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 485,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe den Zähler: Gezählt werden nur die Mädchen, die Fußball spielen."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 485,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Kann es sein, dass du Zähler und Nenner vertauscht hast? Geteilt wird der Teil durch die ganze Gruppe."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 488,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Kann es sein, dass du durch die Fußballkinder geteilt hast? Die Gruppe in der Frage sind die Mädchen."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 488,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe den Zähler: Gezählt werden nur die Mädchen, die Fußball spielen."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 488,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Kann es sein, dass du Zähler und Nenner vertauscht hast? Geteilt wird der Teil durch die ganze Gruppe."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 486,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "21",
+   "beschreibung": "Kann es sein, dass du nur die Orchesterkinder als Gruppe genommen hast? Die Bedingung sind alle Kinder der Schule."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 486,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "42",
+   "beschreibung": "Kann es sein, dass du nicht gekürzt hast? Zähler und Nenner haben einen gemeinsamen Teiler."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 486,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "22",
+   "beschreibung": "Kann es sein, dass du den Anteil der Orchesterkinder berechnet hast? Gefragt sind die Geigenspieler."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 489,
+   "nr": 1,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "26",
+   "beschreibung": "Kann es sein, dass du nicht gekürzt hast? Zähler und Nenner haben einen gemeinsamen Teiler."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 489,
+   "nr": 2,
+   "art": "luecke",
+   "luecke": 1,
+   "wert": "28",
+   "beschreibung": "Kann es sein, dass du den Anteil der Orchesterkinder berechnet hast? Gefragt sind die Geigenspieler."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 489,
+   "nr": 3,
+   "art": "luecke",
+   "luecke": 2,
+   "wert": "28",
+   "beschreibung": "Kann es sein, dass du nur die Orchesterkinder als Gruppe genommen hast? Die Bedingung sind alle Kinder der Schule."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 487,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe an der Formel: Der Zähler ist beide Male gleich. Was muss dann für die Nenner gelten?"
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 487,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe mit einem Beispiel: 6 von 39 und 6 von 46 sind verschiedene Anteile."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 487,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "3",
+   "beschreibung": "Prüfe den Fall, dass beide Gruppen gleich groß sind."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 490,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe: Wer A hat, hat sicher auch B. Wie groß ist dann der Anteil der B unter den A?"
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 490,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe: Unter den B gibt es Personen ohne A. Kann der Anteil der A unter den B dann 1 sein?"
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 490,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe: „Alle A haben B“ legt eine der beiden Wahrscheinlichkeiten genau fest."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 533,
+   "nr": 1,
+   "art": "index",
+   "luecke": null,
+   "wert": "0",
+   "beschreibung": "Prüfe: Von welcher Gruppe spricht die Zahl 80 %? Und über welche Gruppe urteilt die Folgerung?"
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 533,
+   "nr": 2,
+   "art": "index",
+   "luecke": null,
+   "wert": "1",
+   "beschreibung": "Prüfe: Es geht nicht um die Schreibweise der Zahl, sondern darum, von welcher Gruppe sie spricht."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 533,
+   "nr": 3,
+   "art": "index",
+   "luecke": null,
+   "wert": "2",
+   "beschreibung": "Prüfe: Über die andere Gruppe sagt der Satz gar nichts, auch nicht 100 %."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 534,
+   "nr": 1,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "60",
+   "beschreibung": "Kann es sein, dass du die Zahl für B berechnet hast? Für A brauchst du die Wahrscheinlichkeit mit A hinter dem Strich."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 534,
+   "nr": 2,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "6",
+   "beschreibung": "Kann es sein, dass du malgenommen hast? 30 Personen sind 20 % der gesuchten Gruppe."
+  },
+  {
+   "etappe": "bedingung_lesen",
+   "platz": 534,
+   "nr": 3,
+   "art": "zahl",
+   "luecke": null,
+   "wert": "15",
+   "beschreibung": "Kann es sein, dass du mit 0,5 malgenommen hast? 30 Personen sind 20 % der gesuchten Gruppe."
+  }
  ]
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """H3-Lücken Tranche 3/4: Nachweis der Fehlbilder. Zwei unabhängige Rechner, beide müssen die gespeicherte Antwort ergeben:
-  Rechner A: liest die Zahlen n[0], n[1], … (und tiefgestellte Platznummern u[0], …) aus dem AUFGABENTEXT und rechnet die Fehlhandlung h (Formel) mit Decimal (50 Stellen) nach.
+  Rechner A: liest die Zahlen n[0], n[1], … (und tiefgestellte Platznummern u[0], …) aus dem AUFGABENTEXT, bei Grafik-Aufgaben Steigung gm und Achsenabschnitt gt aus der GRAFIK, und rechnet die Fehlhandlung h (Formel) mit Decimal (50 Stellen) nach.
   Rechner B: wertet die von Hand hingeschriebene Rechnung c (nur feste Zahlen) mit Brüchen (fractions; Wurzel über Decimal) aus.
 Auswahl-Aufgaben: der gespeicherte Wortlaut muss die Option mit dem Index sein, und der Index ist nicht die Lösung.
 Außerdem je Fehlbild: Antwort <> richtige Lösung (außerhalb der Toleranz), Antwort einmalig je Aufgabe und Lücke (auch im Rahmen der Toleranz), bei Lücken eine ganze Zahl,
@@ -40,7 +40,7 @@ def auswerten(c, zahl, namen):
         if isinstance(k, ast.BinOp) and type(k.op) in (ast.Add, ast.Sub, ast.Mult, ast.Div): return {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}[type(k.op)](ev(k.left), ev(k.right))
         if isinstance(k, ast.BinOp) and isinstance(k.op, ast.Pow): return ev(k.left) ** int(ev(k.right))
         if isinstance(k, ast.Subscript) and isinstance(k.value, ast.Name) and k.value.id in ('n', 'u') and k.value.id in namen: return namen[k.value.id][k.slice.value]
-        if isinstance(k, ast.Name) and k.id == 'pi' and 'pi' in namen: return namen['pi']
+        if isinstance(k, ast.Name) and k.id in ('pi', 'gm', 'gt') and k.id in namen: return namen[k.id]
         if isinstance(k, ast.Call) and isinstance(k.func, ast.Name) and k.func.id == 'log':   # ganzzahliger Logarithmus: log(b, v) = k mit b hoch k = v
             b, v = ev(k.args[0]), ev(k.args[1]); e = [i for i in range(0, 64) if b ** i == v]
             if len(e) != 1: raise ValueError('kein ganzzahliger Logarithmus')
@@ -66,7 +66,8 @@ def pruefe(key):
     for lz, d in S.SPEC[key].items():
         for platz, fl in d.items():
             row = rows[(lz, platz)]; assert row['p'] == 'uebung'
-            nt = zahlen(row['f']['text']); ut = tief(row['f']['text']); gesehen = []; tol = max(D('1e-9'), D(str(row['o'].get('toleranz', 0))))
+            nt = zahlen(row['f']['text']); ut = tief(row['f']['text']); g0 = (row['f'].get('grafik') or {}).get('graphen') or [{}]
+            gr = {'gm': D(str(g0[0]['m'])), 'gt': D(str(g0[0]['t']))} if 'm' in g0[0] else {}; gesehen = []; tol = max(D('1e-9'), D(str(row['o'].get('toleranz', 0))))
             for f in fl:
                 n += 1; err = []
                 t = f['t']
@@ -80,7 +81,7 @@ def pruefe(key):
                     if k in gesehen: err.append('doppelt')
                     gesehen.append(k)
                 else:
-                    try: A = auswerten(f['h'], D, {'n': nt, 'u': ut, 'pi': PI}); B = auswerten(f['c'], F_, {})
+                    try: A = auswerten(f['h'], D, dict({'n': nt, 'u': ut, 'pi': PI}, **gr)); B = auswerten(f['c'], F_, {})
                     except Exception as ex: err.append('Rechner: %r' % ex); A = B = None
                     if A is not None and not gleich(A, f['a']): err.append('Rechner A: %s' % A)
                     if B is not None and not gleich(B, f['a']): err.append('Rechner B: %s' % B)

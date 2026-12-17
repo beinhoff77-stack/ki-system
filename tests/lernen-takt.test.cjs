@@ -37,8 +37,8 @@ function lernWaehleAlt(warte, e, letzte, gesehenTyp = new Set()) {
       if (vor(warte.findIndex((x) => (x.stufe || 2) === st && ok(x)))) return;
 }
 `;
-const L = new Function(code + '\n' + ALT + '\nreturn { lernWaehleBordkarte, lernWaehleAlt, lernFormPlatz, lernAnwendenFehlt, lernIstAnwenden, LERN_TYP };')();
-const { lernWaehleBordkarte: waehle, lernWaehleAlt, lernFormPlatz, lernAnwendenFehlt } = L;
+const L = new Function(code + '\n' + ALT + '\nreturn { lernWaehleBordkarte, lernWaehleAlt, lernFormPlatz, lernAnwendenFehlt, lernAnwendenDran, lernIstAnwenden, LERN_TYP };')();
+const { lernWaehleBordkarte: waehle, lernWaehleAlt, lernFormPlatz, lernAnwendenFehlt, lernAnwendenDran } = L;
 
 const k = (id, stufe = 1, typ = null, mehr = {}) => ({ id, stufe, typ, frage: { text: `Aufgabe ${id}: rechne ${id} + 3 und dann noch etwas Nummer ${'x'.repeat(id % 7)}.` }, ...mehr });
 // Ablauf wie in der App: Auswahl → warte[0] wird bearbeitet (richtig: gelöst, hinten an) → nächster Platz
@@ -222,4 +222,111 @@ test('Invarianten über 20000 Zufallslagen mit form: kein Lückenweg nach Lücke
     if (grund === 'schwer') assert.ok(x.zaehlt !== 'nein' && !gesperrt(x), `Fall ${fall}: schwer ${x.id}`);
   }
   assert.ok(notfall > 0 && sperrFaelle > 0, `Notfälle ${notfall}, gesperrte Wahl ${sperrFaelle}: beide Zweige kommen vor`);
+});
+
+// ---------- Sachaufgabe früh (17.12.2026): die Sachaufgabe kommt, sobald höchstens 2 eigene Lösungen fehlen – nur wenn der Server „nötig, nicht erfüllt“ meldet ----------
+test('Sachaufgabe früh – Regel aus (anwenden_noetig = false) oder Felder fehlen: Auswahl unverändert – 6000 Zufallsfälle ohne form gegen die Auswahl von 0.93.8, 6000 mit form gegen „ohne Felder“', () => {
+  let s = 4711; const zuf = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+  const wahl = (l) => l[Math.floor(zuf() * l.length)];
+  let sachVorn = 0, frueh = 0;
+  for (let fall = 0; fall < 12000; fall++) {
+    const mitForm = fall >= 6000; const n = 1 + Math.floor(zuf() * 8);
+    const w = Array.from({ length: n }, (_, i) => ({ id: i + 1, stufe: wahl([1, 2, 3, undefined]), typ: zuf() < 0.15 ? null : wahl([...TYPEN, 'einkleidung', 'transfer', 'pruefung']),
+      ...(mitForm && zuf() < 0.4 ? { form: wahl(['lueckenweg', 'fehler_detektiv', 'bruecke', 'zwei_wege', 'umkehren', 'anwenden']) } : {}), ...(mitForm && zuf() < 0.15 ? { zaehlt: 'nein' } : {}), // zaehlt gibt es erst seit dem Form-Takt (0.94.0)
+      geloest: zuf() < 0.35, falschHeute: zuf() < 0.2, frage: { text: wahl(['Rechne 3 + 4.', 'Rechne 5 + 9.', `Text ${i}`]) } }));
+    const ziel = wahl([2, 4, 6]);
+    const e = { ziel, neueRegel: true, eigene: Math.floor(zuf() * (ziel + 1)), stufeSenkung: wahl([0, 0, 1]), schwerNoetig: zuf() < 0.5, schwerOk: zuf() < 0.3,
+      gezaehlt: zuf() < 0.5 ? new Set(w.filter(() => zuf() < 0.4).map((x) => x.id)) : undefined, typenNoetig: wahl([0, 1, 2]), typenAnzahl: wahl([0, 1, 2]), folge: wahl([0, 1, 2, 3]), folgeZiel: 3 };
+    const aus = { ...e, anwendenNoetig: false, anwendenOk: wahl([false, true]) };
+    const li = zuf() < 0.15 ? -1 : Math.floor(zuf() * n);
+    const takt = { formJede: wahl([0, 3, 3, 2]), platz: 1 + Math.floor(zuf() * 9), nachFehler: zuf() < 0.3, letzteFalsch: zuf() < 0.5 };
+    const gesehen = TYPEN.filter(() => zuf() < 0.2);
+    const lauf = (f, stand) => { const k2 = w.map((x) => ({ ...x })); const g = f(k2, stand, li < 0 ? null : k2[li], new Set(gesehen), takt); return [g, k2.map((x) => x.id).join(',')]; };
+    const [gAus, rAus] = lauf(waehle, aus); const [gOhne, rOhne] = lauf(waehle, e);
+    assert.equal(lernAnwendenDran(aus), false);
+    assert.deepEqual([gAus, rAus], [gOhne, rOhne], `Fall ${fall}: Regel aus wählt anders als ohne die Felder`);
+    if (!mitForm) { assert.equal(gAus, 'normal'); assert.equal(rAus, lauf((a, b, c, d) => lernWaehleAlt(a, b, c, d), aus)[1], `Fall ${fall}: Regel aus wählt anders als 0.93.8`); }
+    // Gegenprobe: dieselbe Lage mit „nötig, nicht erfüllt“ – die Probe hat Biss (es gibt Lagen, in denen die Regel die Wahl ändert)
+    const an = { ...e, anwendenNoetig: true, anwendenOk: false };
+    if (lernAnwendenDran(an)) { frueh++; if (lauf(waehle, an)[0] === 'anwenden') sachVorn++; }
+  }
+  assert.ok(frueh > 1000 && sachVorn > 300, `Gegenprobe: ${frueh} Lagen mit fälliger Sachaufgabe, ${sachVorn}-mal gezogen`);
+});
+
+test('Sachaufgabe früh – Regel an: ab „noch 2 eigene Lösungen fehlen“ kommt eine noch nicht gezählte Sachaufgabe; vorher, nach Erfüllung und nach der Landung nicht', () => {
+  const basis = { ziel: 6, neueRegel: true, folge: 0, folgeZiel: 3, typenAnzahl: 1, typenNoetig: 2, schwerNoetig: true, schwerOk: false, anwendenNoetig: true, anwendenOk: false };
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map((eigene) => lernAnwendenDran({ ...basis, eigene })), [false, false, false, false, true, true, true, true]);
+  assert.deepEqual([2, 3, 4].map((eigene) => lernAnwendenDran({ ...basis, ziel: 4, eigene })), [true, true, true]);
+  assert.equal(lernAnwendenDran({ ...basis, ziel: 2, eigene: 0 }), true, 'kleines Ziel (2): von Anfang an');
+  const e4 = { ...basis, eigene: 4 };
+  assert.deepEqual([lernAnwendenDran({ ...e4, anwendenOk: true }), lernAnwendenDran({ ...e4, anwendenNoetig: false }), lernAnwendenDran({ ...e4, anwendenNoetig: undefined }),
+    lernAnwendenDran({ ...e4, sitzt: true }), lernAnwendenDran({ ...e4, neueRegel: false })], [false, false, false, false, false]);
+  assert.equal(lernAnwendenFehlt(e4), false, 'der alte Zeitpunkt („nur sie fehlt noch“) wäre hier noch nicht erreicht');
+  const w = () => [k(1, 3, 'begruenden'), k(2, 2, 'mehrschritt'), k(3, 1, 'direkt'), k(61, 2, 'einkleidung', { zaehlt: 'nein' }), k(62, 2, 'einkleidung', { geloest: true }), k(63, 2, 'transfer')];
+  // eigene 3: noch 3 fehlen → normale Auswahl (Stufe 2 dran: die erste ungelöste der Stufe 2)
+  const w0 = w(); assert.equal(waehle(w0, { ...basis, eigene: 3, gezaehlt: new Set([62]) }, null, new Set(), {}), 'normal'); assert.equal(w0[0].id, 2);
+  // eigene 4: noch 2 fehlen → die ungelöste, zählende Sachaufgabe (nicht die mit zaehlt = nein, nicht die schon gezählte)
+  const w1 = w(); assert.equal(waehle(w1, { ...e4, gezaehlt: new Set([62]) }, null, new Set(), {}), 'anwenden'); assert.equal(w1[0].id, 63);
+  // erfüllt → wieder normal
+  const w2 = w(); assert.equal(waehle(w2, { ...e4, anwendenOk: true, gezaehlt: new Set([62]) }, null, new Set(), {}), 'normal'); assert.notEqual(w2[0].id, 63);
+  // gelöst, aber nicht gezählt (z. B. mit Tipp): sie kommt als „noch nicht gezählte“ wieder
+  const w3 = [k(1, 3, 'begruenden'), k(62, 2, 'einkleidung', { geloest: true })]; assert.equal(waehle(w3, { ...e4, gezaehlt: new Set([1]) }, null, new Set(), {}), 'anwenden'); assert.equal(w3[0].id, 62);
+  // alle Sachaufgaben schon gezählt (kann bei „nicht erfüllt“ nicht vorkommen) oder keine da: normale Auswahl, kein Hänger
+  const w4 = [k(1, 3, 'begruenden'), k(2, 2, 'mehrschritt')]; assert.equal(waehle(w4, e4, null, new Set(), {}), 'normal');
+  // Vorrang bleibt: schwere Bordkarte (erst bei vollem Ziel) vor der Sachaufgabe; Lückenweg nach zwei Fehlern vor der Sachaufgabe
+  const w5 = w(); assert.equal(waehle(w5, { ...basis, eigene: 6 }, null, new Set(), {}), 'schwer'); assert.equal(w5[0].id, 1);
+  const w6 = [...w(), k(41, 2, 'mehrschritt', { form: 'lueckenweg', zaehlt: 'nein' })]; assert.equal(waehle(w6, e4, null, new Set(), { nachFehler: true, letzteFalsch: true }), 'lueckenweg');
+  // Vorrang vor dem Form-Platz
+  const w7 = [...w(), k(21, 3, 'parameter', { form: 'zwei_wege' })]; assert.equal(waehle(w7, e4, null, new Set(), { formJede: 3, platz: 3 }), 'anwenden'); assert.equal(w7[0].id, 63);
+});
+
+test('Sachaufgabe früh – Stufe: zuerst die Soll-Stufe des Kindes, sonst die nächstliegende; nie dieselbe zweimal direkt hintereinander', () => {
+  const basis = { ziel: 6, neueRegel: true, folge: 0, folgeZiel: 3, typenAnzahl: 1, typenNoetig: 1, anwendenNoetig: true, anwendenOk: false };
+  const sach = (...stufen) => [k(1, 1, 'direkt'), k(2, 2, 'mehrschritt'), k(3, 3, 'begruenden'), ...stufen.map((st) => k(60 + st, st, 'einkleidung'))];
+  const zieh = (e, w, letzte = null) => { const g = waehle(w, e, letzte, new Set(), {}); return [g, w[0].id]; };
+  // eigene 4 von 6 → Soll-Stufe 3; mit Senkung 1 → 2; mit Senkung 2 → 1
+  assert.deepEqual(zieh({ ...basis, eigene: 4 }, sach(1, 2, 3)), ['anwenden', 63]);
+  assert.deepEqual(zieh({ ...basis, eigene: 4, stufeSenkung: 1 }, sach(1, 2, 3)), ['anwenden', 62]);
+  assert.deepEqual(zieh({ ...basis, eigene: 4, stufeSenkung: 2 }, sach(1, 2, 3)), ['anwenden', 61]);
+  // Soll-Stufe fehlt → nächstliegende: Soll 3 → 2 vor 1; Soll 2 → 3 vor 1; Soll 1 → 2 vor 3
+  assert.deepEqual(zieh({ ...basis, eigene: 4 }, sach(1, 2)), ['anwenden', 62]);
+  assert.deepEqual(zieh({ ...basis, eigene: 4, stufeSenkung: 1 }, sach(1, 3)), ['anwenden', 63]);
+  assert.deepEqual(zieh({ ...basis, eigene: 4, stufeSenkung: 2 }, sach(2, 3)), ['anwenden', 62]);
+  // nicht dieselbe zweimal hintereinander: nach einem Fehler in der einzigen Sachaufgabe kommt erst eine andere Bordkarte, dann wieder die Sachaufgabe
+  const w = sach(2); const s62 = w.find((x) => x.id === 62); s62.falschHeute = true;
+  const [g1, id1] = zieh({ ...basis, eigene: 4 }, w, s62); assert.equal(g1, 'normal'); assert.notEqual(id1, 62);
+  const andere = w[0]; andere.geloest = true;
+  assert.deepEqual(zieh({ ...basis, eigene: 5 }, w, andere), ['anwenden', 62]);
+  // zwei Sachaufgaben: nach dem Fehler in der einen kommt gleich die andere
+  const w2 = sach(2, 3); const s63 = w2.find((x) => x.id === 63); s63.falschHeute = true;
+  assert.deepEqual(zieh({ ...basis, eigene: 4 }, w2, s63), ['anwenden', 62]);
+});
+
+test('Sachaufgabe früh – Ablauf mit nachgebautem Zählen: Fehler in der Sachaufgabe → sie kommt wieder; die Etappe landet nach der eigenen richtigen Lösung, früher als beim alten Zeitpunkt', () => {
+  // Nachbau der Landeregel: eigene Lösung = richtig und noch nicht gezählt; Fehler setzt „in Folge“ auf 0; Landung: Ziel, Folge und (wenn nötig) eine gezählte Sachaufgabe
+  const lauf = (regelAn, falsch, frueh = true) => {
+    const warte = [k(1, 1, 'direkt'), k(2, 1, 'erkennen'), k(3, 1, 'direkt'), k(4, 2, 'mehrschritt'), k(5, 2, 'umkehr'), k(6, 3, 'begruenden'), k(7, 3, 'parameter'), k(8, 1, 'erkennen'), k(9, 2, 'mehrschritt'), k(60, 2, 'einkleidung')];
+    const e = { ziel: 6, neueRegel: true, eigene: 0, folge: 0, folgeZiel: 3, typenAnzahl: 2, typenNoetig: 2, gezaehlt: new Set(), anwendenNoetig: regelAn, anwendenOk: false };
+    const gesehen = new Set(); let letzte = null; const folge = [];
+    for (let i = 1; i <= 30 && !e.sitzt; i++) {
+      if (frueh) waehle(warte, e, letzte, gesehen, {});
+      else waehle(warte, { ...e, anwendenNoetig: lernAnwendenFehlt(e) }, letzte, gesehen, {}); // Bezug: Sachaufgabe erst, wenn sonst alles beisammen ist (wie bis 0.99.26)
+      const a = warte.shift(); folge.push(a.id); letzte = a; if (a.typ) gesehen.add(a.typ);
+      const richtig = !falsch.includes(i);
+      if (richtig) { a.geloest = true; if (!e.gezaehlt.has(a.id)) { e.gezaehlt.add(a.id); e.eigene++; } e.folge++; if (a.typ === 'einkleidung') e.anwendenOk = true; } else { a.falschHeute = true; e.folge = 0; }
+      warte.push(a);
+      e.sitzt = e.eigene >= e.ziel && e.folge >= e.folgeZiel && (!e.anwendenNoetig || e.anwendenOk);
+    }
+    return { folge, sitzt: !!e.sitzt };
+  };
+  // ohne Fehler: die Sachaufgabe ist die 5. Bordkarte (nach 4 eigenen Lösungen), Landung nach 6 Bordkarten
+  const glatt = lauf(true, []); assert.equal(glatt.sitzt, true); assert.equal(glatt.folge.indexOf(60), 4, String(glatt.folge)); assert.equal(glatt.folge.length, 6);
+  // Fehler in der Sachaufgabe: danach eine andere, dann wieder die Sachaufgabe; Landung nach 8 Bordkarten – so viele braucht „3 in Folge“ nach einem Fehler ohnehin
+  const fehler = lauf(true, [5]); assert.equal(fehler.sitzt, true);
+  assert.deepEqual([fehler.folge[4], fehler.folge[5] !== 60, fehler.folge[6]], [60, true, 60], String(fehler.folge)); assert.equal(fehler.folge.length, 8, String(fehler.folge));
+  // Bezug „erst ganz am Ende“ (wie bis 0.99.26): die Sachaufgabe ist dort die 7. Bordkarte; derselbe Fehler kostet die Fehlbearbeitung und 3 weitere Bordkarten (11 statt 7), früh nur 2 (8 statt 6)
+  const spaetGlatt = lauf(true, [], false), spaet = lauf(true, [spaetGlatt.folge.indexOf(60) + 1], false);
+  assert.deepEqual([spaetGlatt.folge.length, spaetGlatt.folge.indexOf(60), spaet.sitzt, spaet.folge.length], [7, 6, true, 11], `spät: ${spaetGlatt.folge} → ${spaet.folge}`);
+  // Regel aus: Landung nach 6 Bordkarten, die Sachaufgabe wird nicht gezielt gezogen
+  const aus = lauf(false, []); assert.equal(aus.sitzt, true); assert.equal(aus.folge.length, 6);
 });

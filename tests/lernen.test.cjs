@@ -6532,6 +6532,105 @@ test('Form-Takt: nur noch die Sachaufgabe fehlt – Hinweis in der Checkliste, n
   assert.doesNotMatch(await p2.locator('.lr-checkliste').innerText(), /Sachaufgabe/);
 });
 
+// ---------- Sachaufgabe früh (17.12.2026): Die Sachaufgabe kommt, sobald höchstens 2 eigene Lösungen fehlen – nur wenn der Server „nötig, nicht erfüllt“ meldet ----------
+for (const [id, typ, stufe] of [[707, 'mehrschritt', 2], [708, 'umkehr', 2], [709, 'mehrschritt', 2], [710, 'umkehr', 2], [763, 'einkleidung', 1]])
+  AUFG[id] = FT[id] = { id, lernziel: 'stellenwert', stufe, typ, antworttyp: 'zahl', frage: { text: `Bordkarte ${id}: Wie viel ist ${id} − ${id - 7}?` }, loesung: { wert: 7 } };
+// Nachgebauter Server mit Landeregel: eigene Lösung = im ersten Anlauf ohne Tipp richtig und noch nicht gezählt; Fehler setzt „in Folge“ auf 0;
+// gelandet = Ziel + Folge + (Regel an und Etappe hat eine zählende Sachaufgabe: eine gezählte Sachaufgabe). regel: 'an' | 'aus' (anwenden_noetig = false) | 'alt' (Felder fehlen)
+const sfServer = ({ regel = 'an', ids, ziel = 4, folgeZiel = 2 } = {}) => {
+  const st = { eigene: 0, folge: 0, gez: new Set(), n: 0, sitzt: false };
+  const sach = (id) => ['einkleidung', 'transfer', 'pruefung'].includes(FT[id].typ) && FT[id].zaehlt !== 'nein';
+  const pflicht = regel === 'an' && ids.some(sach);
+  const felder = () => ({ ziel, serie: st.eigene, sitzt: st.sitzt, fertig: st.sitzt, eigene_loesungen: st.eigene, folge: st.folge, folge_ziel: folgeZiel, typen_anzahl: 1, typen_noetig: 1, gezaehlt: [...st.gez], bearbeitungen: st.n,
+    ...(regel === 'alt' ? {} : { anwenden_noetig: pflicht && !st.sitzt, anwenden_ok: [...st.gez].some(sach) }) });
+  return (aktion, e, d = {}) => {
+    if (aktion === 'schule_uebung_pruefen' && e?.karte) { // endgültige Antwort (nicht „nochmal“)
+      const a = FT[d.aufgabe_id]; st.n++;
+      if (e.richtig && !d.hilfe && d.anlauf !== 2) { if (!st.gez.has(a.id) && a.zaehlt !== 'nein') { st.gez.add(a.id); st.eigene++; } st.folge++; } else if (!e.richtig) st.folge = 0;
+      const war = st.sitzt; st.sitzt = st.eigene >= ziel && st.folge >= folgeZiel && (!pflicht || [...st.gez].some(sach));
+      const { landung: _l, ...rest } = e; const neu = st.sitzt && !war;
+      return { ...rest, karte: { ...felder(), neu_sitzt: neu }, ...(neu ? { landung: { landung_art: 'sauber', bordkarten: st.n, ziel, fehler_endgueltig: 0, mit_tipp: 0, zweite_versuche: 0, stufe_gesenkt: 0, lerntage: 1, wieder_gelandet: false, eigene_loesungen: ziel, folge_ziel: folgeZiel } } : {}) }; }
+    if (aktion !== 'schule_einheit_lesen') return null;
+    const x = neueRegel({ stellenwert: felder() })(aktion, e);
+    x.uebungen = [...x.uebungen.filter((u) => u.lernziel !== 'stellenwert'), ...ids.map((id) => zeig(AUFG[id]))]; return x; };
+};
+const sfHinweis = async (page) => /Eine Sachaufgabe fehlt noch/.test(await page.locator('.lr-checkliste').innerText());
+// n Bordkarten nacheinander richtig lösen; vor jeder Antwort festhalten, ob der Hinweis in der Checkliste steht
+// letzte Bordkarte vor der Landung: richtig lösen, dann steht der Abschluss der Etappe da (keine „Neue Bordkarte“)
+async function sfLande(page, nr) { await page.getByText(new RegExp(`BORDKARTE ${nr} · ROM`)).waitFor(); await tippe(page, ['7']); await page.locator('.lr-abschluss-etappe').waitFor(); }
+async function sfLauf(page, n, ab = 1) { const hinweis = []; for (let i = ab; i < ab + n; i++) { await page.getByText(new RegExp(`BORDKARTE ${i} · ROM`)).waitFor(); hinweis.push(await sfHinweis(page)); await ftBeantworte(page, i, true); } return hinweis; }
+
+test('Sachaufgabe früh: Regel am Server aus (anwenden_noetig = false) – Auswahl und Checkliste genau wie ohne die Felder, kein Hinweis', async (t) => {
+  const ids = [701, 702, 763, 707, 708, 709, 710]; const folgen = {};
+  for (const regel of ['aus', 'alt']) {
+    const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: sfServer({ regel, ids, ziel: 6, folgeZiel: 3 }) });
+    await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+    assert.deepEqual(await sfLauf(page, 5), [false, false, false, false, false], `Regel ${regel}: nie ein Hinweis`);
+    await page.getByText(/BORDKARTE 6 · ROM/).waitFor();
+    assert.deepEqual((await page.locator('.lr-checkliste li').allInnerTexts()).map((x) => x.trim()), ['○ Eigene Lösungen 5/6', '✓ 3 in Folge'], `Regel ${regel}`);
+    await sfLande(page, 6); // 6 eigene Lösungen, 3 in Folge: gelandet – ohne Sachaufgabe
+    folgen[regel] = ftGezeigt(calls);
+  }
+  assert.deepEqual(folgen.aus, folgen.alt, 'Regel aus wählt dieselben Bordkarten in derselben Reihenfolge wie ein Server ohne die Felder');
+  assert.deepEqual(folgen.aus, [701, 702, 707, 708, 709, 710], 'festgehaltene Reihenfolge der bisherigen Auswahl (Stufe steigt mit den eigenen Lösungen); die Sachaufgabe 763 wird nicht gezogen');
+});
+
+test('Sachaufgabe früh: Regel an – Hinweis und Sachaufgabe kommen, sobald noch 2 eigene Lösungen fehlen (nicht erst am Ende); danach normal weiter bis zur Landung', async (t) => {
+  const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: sfServer({ regel: 'an', ids: [701, 702, 763, 707, 708, 709, 710], ziel: 6, folgeZiel: 3 }) }); // dieselben Bordkarten wie im Test „Regel aus“
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+  assert.deepEqual(await sfLauf(page, 4), [false, false, false, false], 'solange mehr als 2 eigene Lösungen fehlen: kein Hinweis');
+  await page.getByText(/BORDKARTE 5 · ROM/).waitFor();
+  assert.deepEqual((await page.locator('.lr-checkliste li').allInnerTexts()).map((x) => x.trim()), ['○ Eigene Lösungen 4/6', '○ Eine Sachaufgabe fehlt noch', '✓ 3 in Folge']);
+  assert.deepEqual(await sfLauf(page, 1, 5), [true]);
+  assert.deepEqual(ftGezeigt(calls), [701, 702, 707, 708, 763], 'die 5. Bordkarte ist die Sachaufgabe (Stufe 1 – die nächstliegende, die es gibt); bei „Regel aus“ wäre es 709');
+  await page.getByText(/BORDKARTE 6 · ROM/).waitFor();
+  assert.equal(await sfHinweis(page), false, 'Sachaufgabe gezählt: Hinweis weg');
+  await sfLande(page, 6); // 6 eigene Lösungen, 3 in Folge, Sachaufgabe dabei: gelandet – ohne Zusatzaufgabe am Ende
+  assert.deepEqual(ftGezeigt(calls), [701, 702, 707, 708, 763, 709]);
+});
+
+test('Sachaufgabe früh: Fehler in der Sachaufgabe – erst eine andere Bordkarte, dann kommt sie wieder; nach der eigenen richtigen Lösung landet die Etappe', async (t) => {
+  const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: sfServer({ regel: 'an', ids: [701, 702, 703, 704, 761], ziel: 4, folgeZiel: 2 }) });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+  assert.deepEqual(await sfLauf(page, 2), [false, false]);
+  await page.getByText(/BORDKARTE 3 · ROM/).waitFor(); assert.equal(await sfHinweis(page), true, 'noch 2 fehlen: Hinweis');
+  await ftBeantworte(page, 3, false); // Sachaufgabe in beiden Anläufen falsch
+  await page.getByText(/BORDKARTE 4 · ROM/).waitFor(); assert.equal(await sfHinweis(page), true, 'Hinweis bleibt');
+  await ftBeantworte(page, 4, true);
+  await page.getByText(/BORDKARTE 5 · ROM/).waitFor(); assert.equal(await sfHinweis(page), true);
+  await sfLande(page, 5); // 4 eigene Lösungen, 2 in Folge, Sachaufgabe selbst gelöst
+  const ids = ftGezeigt(calls).filter((x, i, l) => l[i - 1] !== x); // zwei Anläufe derselben Bordkarte = eine
+  assert.deepEqual([ids[2], ids[3] !== 761, ids[4]], [761, true, 761], String(ids));
+  assert.equal(ids.length, 5, 'keine weiteren Zusatzaufgaben nach der Sachaufgabe');
+});
+
+test('Sachaufgabe früh: Etappe ohne zählende Sachaufgabe – kein Hinweis, die Etappe landet ohne sie (Regel an)', async (t) => {
+  const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: sfServer({ regel: 'an', ids: [701, 702, 703, 704], ziel: 4, folgeZiel: 2 }) });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+  assert.deepEqual(await sfLauf(page, 3), [false, false, false]);
+  await page.getByText(/BORDKARTE 4 · ROM/).waitFor();
+  assert.doesNotMatch(await page.locator('.lr-checkliste').innerText(), /Sachaufgabe/);
+  await sfLande(page, 4);
+  assert.deepEqual(ftGezeigt(calls), [701, 702, 703, 704]);
+  // nur eine Sachaufgabe, die nicht zählt (zaehlt = nein): ebenfalls kein Hinweis, sie wird nicht gezielt gezogen
+  const s2 = await setup(t, { gestaltung: 'nacht', anpassen: sfServer({ regel: 'an', ids: [701, 702, 703, 704, 762], ziel: 4, folgeZiel: 2 }) });
+  await s2.page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+  assert.deepEqual(await sfLauf(s2.page, 2), [false, false]);
+  await s2.page.getByText(/BORDKARTE 3 · ROM/).waitFor();
+  assert.doesNotMatch(await s2.page.locator('.lr-checkliste').innerText(), /Sachaufgabe/);
+});
+
+test('Sachaufgabe früh: Info-Seite „Wie dein Kind lernt“ nennt die Sachaufgabe nur als Folge der Einstellung „Sachaufgabe zum Landen verlangen“', async (t) => {
+  const { page } = await setup(t, { lernSeite: true, rolle: 'lehrer' });
+  await page.addInitScript(() => localStorage.setItem('lern_token', 't'.repeat(64)));
+  await page.goto(origin + '/lernen/#/info'); await page.getByRole('heading', { name: 'Erste Schritte' }).waitFor();
+  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+  const text = (await page.locator('#main').innerText()).replace(/\s+/g, ' ');
+  const satz = 'Ist in den Einstellungen „Sachaufgabe zum Landen verlangen“ eingeschaltet, gehört bei einer neuen Etappe auch eine selbst gelöste Sachaufgabe dazu, falls es eine gibt. Sie kommt, sobald höchstens 2 eigene Lösungen fehlen; nach einem Fehler kommt sie wieder.';
+  assert.ok(text.includes('die letzten 3 Bordkarten in Folge richtig. ' + satz + ' Es gibt keine Minuspunkte.'), 'Satz steht im Abschnitt Landung zwischen Liste und „keine Minuspunkte“');
+  assert.equal(text.split('Sachaufgabe zum Landen verlangen').length, 2, 'genau einmal');
+});
+
 test('Form-Takt: Bordkarte mit zaehlt = nein zeigt im Kopf „Zum Aufwärmen – zählt nicht für die Landung“ (auch im alten Design)', async (t) => {
   const { page } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [762] }) });
   await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/BORDKARTE 1 · ROM/).waitFor();

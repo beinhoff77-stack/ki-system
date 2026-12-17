@@ -170,6 +170,8 @@ Das Kind sieht das Datum auf seiner Karte und unter „Mein Weg“.
 - darunter mindestens 2 verschiedene Arten von Bordkarten und eine schwere, falls es eine gibt,
 - die letzten 3 Bordkarten in Folge richtig.
 
+Ist in den Einstellungen „Sachaufgabe zum Landen verlangen“ eingeschaltet, gehört bei einer neuen Etappe auch eine selbst gelöste Sachaufgabe dazu, falls es eine gibt. Sie kommt, sobald höchstens 2 eigene Lösungen fehlen; nach einem Fehler kommt sie wieder.
+
 Es gibt keine Minuspunkte. Ein Fehler setzt nur „in Folge“ auf null.
 
 Zum Abschluss zeigt die App eine von drei Landungen: **Direktflug** (alles im ersten Versuch richtig), **Saubere Landung** (höchstens 2 endgültige Fehler) oder **Sturmflug gemeistert** (alles darüber).

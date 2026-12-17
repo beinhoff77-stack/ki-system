@@ -9,7 +9,7 @@ Bindungswerte aus reinen SELECT-Abfragen am 17.12.2026: `tools/h3_nachweis/t3_st
 |---|---|---|---|---|---|---|---|---|
 | 25 gleichungen.quadratisch | gerundet (gleichungen.reinquadratisch/gerundet, Einheit 74) | 2 von 10 | Pflicht | 31 (4/7/8) | 57 | id.algebra.gleichung_loesen | Bucheon (1838716, 37.49889 / 126.78306) | 349, 394 |
 | 25 gleichungen.quadratisch | klammer (gleichungen.reinquadratisch/klammer, Einheit 74) | 3 von 10 | Pflicht | 32 (6/6/8) | 57 | id.algebra.gleichung_loesen | Goyang (1842485, 37.65639 / 126.835) | – |
-| 60 funktionen.exponential_log | exp_log (funktionen.umkehr/exp_log, Einheit 77) | 8 von 8 | Pflicht | 36 (7/9/8) | 54 | id.zahlen.hoch_zurueck | Al-Ain (292913, 24.19167 / 55.76056) | 85, 356 |
+| 60 funktionen.exponential_log | exp_log (funktionen.umkehr/exp_log, Einheit 77) | 8 von 8 | Pflicht | 35 (7/8/8; Platz 90 nicht übernommen, 18.12.) | 53 | id.zahlen.hoch_zurueck | Al-Ain (292913, 24.19167 / 55.76056) | 85, 356 |
 | 85 funktionen.reihen | explizit (funktionen.folgen/explizit, Einheit 84) | 1 von 10 | Kür (lernziele_vertiefung) | 36 (7/9/8) | 60 | id.funktionen.wachstum | Sumgait (584923, 40.58972 / 49.66861) | – |
 | 85 funktionen.reihen | erkennen (funktionen.folgen/erkennen, Einheit 84) | 5 von 10 | Kür (lernziele_vertiefung) | 31 (4/6/9) | 48 | id.funktionen.wachstum | Göyçay (586427, 40.65055 / 47.74219) | – |
 | 307 abbildungen.kongruenz | verschiebung_eigenschaften (abbildungen.vektoren/eigenschaften, Einheit 69) | 6 von 6 | Pflicht für rs_I, rs_II_III, myp_extended, myp_standard; Kür für gym_by (wie die Nachbar-Etappen) | 35 (9/6/8) | 68 | id.geometrie.deckungsgleich | Tébessa (2477461, 35.40417 / 8.12417) | 364, 402 |
@@ -17,7 +17,7 @@ Bindungswerte aus reinen SELECT-Abfragen am 17.12.2026: `tools/h3_nachweis/t3_st
 | 17 funktionen.linear | sachaufgabe (funktionen.scharen/sachaufgabe, Einheit 71) | 12 von 13 | Pflicht | 38 (7/10/9) | 76 | id.funktionen.wachstum | Çankırı (749748, 40.59995 / 33.6153) | 393 |
 | 33 stochastik.verknuepft | bedingung_lesen (stochastik.bedingt/verstehen, Einheit 82) | 10 von 12 | Kür (lernziele_vertiefung) | 33 (7/6/8) | 63 | id.daten.anteil | Mount Isa (2065594, -20.72523 / 139.49727) | 485, 488 |
 
-Summe: 305 Aufgaben, 305 Regelzeilen, 547 Fehlbilder. Jede Übung hat mindestens ein Fehlbild.
+Summe: 304 Aufgaben, 304 Regelzeilen, 546 Fehlbilder (bis 17.12.: 305/305/547). Jede Übung hat mindestens ein Fehlbild.
 
 Kann-Sätze:
 - 25/gerundet: eine Gleichung wie x² = 7 lösen, wenn die Wurzel nicht aufgeht, und beide Lösungen gerundet angeben
@@ -97,3 +97,8 @@ Die sechs Themen-Dateien sind nachgezogen (`--themen`, Stand NACH dem Einspielen
 
 ## Nachweise vom 17.12. abends (Gesamtmanifest)
 Siehe `h3-luecken-t3-manifest.md`: Nachrechnen 305 von 305 zweifach (`h3-luecken-t3-nachrechnen.json`), Unsichtbar-Nachweis und Wirkung von Paket S mit den echten Funktionstexten, Abruf-Weg für alle 36 Dateien, Soll-/Ist-Abgleich je Schritt, Bewertung der Überschneidungen. Die Paketdateien sind unverändert.
+
+## Stand 18.12.2026 (Auflagen 2243 der Gegenprüfung, Durchsicht 132f6ef6)
+Alle 36 Pakete neu erzeugt (md5 oben). Inhalt: exp_log Platz 90 nicht übernommen; Wortlaut 307/403, 17/104–105, 33/500–502 (+107/481/483) und die Funde der Durchsicht im Erzeuger (`weg=`, `wort=`, `alle=`, Karten-Funktionen) bzw. in `tools/h3_nachweis/fb_t3.py`.
+Neu in Paket U und S (Probe, Einspielen): Funktionsbindung über 103 Funktionen (`tools/h3_nachweis/t3_funktionen.json`). Neu: vollständige Rohdaten-Sicherung (`h3_luecken_t3_sicherung_roh_abfrage.sql`, `…_roh_pruefen.sql`, Rücklese-Skript `tools/h3_nachweis/sicherung_roh_vergleich.py`).
+Einzelheiten, Testzahlen und Stand je Auflage/Fund: `h3-luecken-t3-manifest.md` (Abschnitte 11, 13, 14); Unsichtbar-Belege außerhalb des Nachbaus: `h3-luecken-t3-unsichtbar-wege.md`.

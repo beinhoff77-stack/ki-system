@@ -141,6 +141,8 @@ def bauen():
     w('8. **Expeditionen:** Keine der 37 Expeditionen nennt eine der neun neuen Etappen (SELECT 17.12.; in den sechs Themen nennen 7 Expeditionen nur verschiebung, zwei_punkte, aufstellen, graph_ablesen, schnittpunkte). '
       'Im Nachbau mit genau diesen Voraussetzungen: Angebote, Zustände, Staffel und Katalog vor und nach Paket S gleich.')
     w('9. **Route/Reisekarte:** neue Stadt je Etappe am vorgesehenen Platz; der Ort eines Kindes mit bestandenem Flugtest wird bei neuer Pflicht-Etappe wieder „nicht abgeschlossen“ (Punkt 3).')
+    w('10. **Zusatzflug (neu gemessen 18.12.):** Ein schon „geschaffter“ Zusatzflug bleibt nach Paket S geschafft (zusatz_geschafft bleibt, Sterne nicht zurück), zeigt aber die neuen Etappen als nicht gelandet (z. B. 85: 8 von 10) und zusatz_gelandet = false. '
+      'Ein Zusatzflug, der noch nicht geschafft ist, braucht nach Paket S auch die neuen Etappen. Beide echten Kinder haben in 85/307 heute keine Landung (SELECT 17.12.).')
     w('')
     w('### Die drei Konten in der echten Datenbank (SELECT 17.12.2026, nur Anzahlen)')
     w('| Konto | Einheit im Plan (Route-Zeile des Ortes) | Zielstände / Karten / Tests / Versuche in den sechs Einheiten |')

@@ -1,9 +1,19 @@
 {
- "_hinweis": "Zahlen-Zeile (ZAHLEN) des Laufs von tools/tests/h3_luecken_t3_wege_test.py am 17.12.2026 (233 OK, 0 Fehler); Nachbau mit echten Funktionstexten, erfundene Kinder. Wird vom Manifest-Erzeuger gelesen.",
+ "_hinweis": "Zahlen-Zeile (ZAHLEN) des Laufs von tools/tests/h3_luecken_t3_wege_test.py am 18.12.2026 (275 OK, 0 Fehler); Nachbau mit 230 echten Funktionstexten, erfundene Kinder. Wird vom Manifest-Erzeuger gelesen.",
  "zahlen": {
   "25": {
    "flugtest_fragen_vorher": 8,
    "flugtest_vorher_alles_richtig_einheit_abgeschlossen[gym_by]": true,
+   "zusatzflug_nach_S": {
+    "zusatz_gelandet": false,
+    "plan": [
+     {
+      "etappen": 10,
+      "gelandet": 8,
+      "geschafft": true
+     }
+    ]
+   },
    "testkonto_antwort_unsichtbar": "gewertet (Paket S bricht dann ab)",
    "etappen": "8 -> 10",
    "test_aufgaben_frei": "10",
@@ -33,6 +43,16 @@
   "60": {
    "flugtest_fragen_vorher": 7,
    "flugtest_vorher_alles_richtig_einheit_abgeschlossen[gym_by]": true,
+   "zusatzflug_nach_S": {
+    "zusatz_gelandet": false,
+    "plan": [
+     {
+      "etappen": 8,
+      "gelandet": 7,
+      "geschafft": true
+     }
+    ]
+   },
    "testkonto_antwort_unsichtbar": "gewertet (Paket S bricht dann ab)",
    "etappen": "7 -> 8",
    "test_aufgaben_frei": "8",
@@ -60,6 +80,16 @@
   "85": {
    "flugtest_fragen_vorher": 8,
    "flugtest_vorher_alles_richtig_einheit_abgeschlossen[gym_by]": true,
+   "zusatzflug_nach_S": {
+    "zusatz_gelandet": false,
+    "plan": [
+     {
+      "etappen": 10,
+      "gelandet": 8,
+      "geschafft": true
+     }
+    ]
+   },
    "testkonto_antwort_unsichtbar": "gewertet (Paket S bricht dann ab)",
    "etappen": "8 -> 10",
    "test_aufgaben_frei": "10",
@@ -96,6 +126,16 @@
    "flugtest_fragen_vorher": 5,
    "flugtest_vorher_alles_richtig_einheit_abgeschlossen[gym_by]": false,
    "flugtest_vorher_alles_richtig_einheit_abgeschlossen[rs_I]": true,
+   "zusatzflug_nach_S": {
+    "zusatz_gelandet": false,
+    "plan": [
+     {
+      "etappen": 6,
+      "gelandet": 5,
+      "geschafft": true
+     }
+    ]
+   },
    "testkonto_antwort_unsichtbar": "gewertet (Paket S bricht dann ab)",
    "etappen": "5 -> 6",
    "test_aufgaben_frei": "6",
@@ -149,6 +189,16 @@
   "17": {
    "flugtest_fragen_vorher": 11,
    "flugtest_vorher_alles_richtig_einheit_abgeschlossen[gym_by]": true,
+   "zusatzflug_nach_S": {
+    "zusatz_gelandet": false,
+    "plan": [
+     {
+      "etappen": 13,
+      "gelandet": 11,
+      "geschafft": true
+     }
+    ]
+   },
    "testkonto_antwort_unsichtbar": "gewertet (Paket S bricht dann ab)",
    "etappen": "11 -> 13",
    "test_aufgaben_frei": "13",
@@ -178,6 +228,16 @@
   "33": {
    "flugtest_fragen_vorher": 11,
    "flugtest_vorher_alles_richtig_einheit_abgeschlossen[gym_by]": true,
+   "zusatzflug_nach_S": {
+    "zusatz_gelandet": false,
+    "plan": [
+     {
+      "etappen": 12,
+      "gelandet": 11,
+      "geschafft": true
+     }
+    ]
+   },
    "testkonto_antwort_unsichtbar": "gewertet (Paket S bricht dann ab)",
    "etappen": "11 -> 12",
    "test_aufgaben_frei": "12",

@@ -1,0 +1,1250 @@
+{
+ "_hinweis": "Per SELECT aus der echten Datenbank gelesen am 17.12.2026 (nur Inhalts- und Katalogtabellen, keine Kinder-/Lerndaten). Grundlage der Bindung und des Nachbaus der Pakete Tranche 3/4. Namen in Freigabe-Feldern bewusst allgemein gehalten (öffentliches Repo). Thema, Block und Reise-Land sind auf die Spalten des Nachbaus gekürzt.",
+ "gemeinsam": {
+  "trg_md5": "1f900da7cccc361d207f1dce89c849a0",
+  "schalter_stufe3_nicht_schwer_an": 1,
+  "tabellen_schule": 78,
+  "funktionen_md5_def": {
+   "antwort_bewerten": [
+    "e667fed66762a0070241776014fcf2d1",
+    4927
+   ],
+   "fehlbild_finden": [
+    "97b30ffc44debb3f2a50c739ce2c7a94",
+    3007
+   ],
+   "fehlbild_probeantwort": [
+    "1a9832166bedd39ae429d4a957303129",
+    697
+   ],
+   "aufgabe_schwer_zaehlt": [
+    "a04495623c25a2a33be7fc83ab39b450",
+    1216
+   ],
+   "aufgabe_zaehlt": [
+    "fbd4cf0ee2ffd7eb93ab0102d6d11eb6",
+    200
+   ],
+   "wd_regel": [
+    "71627b1e5eacd0e94d27a1f5b91046df",
+    456
+   ],
+   "karte_ziel": [
+    "6edf5a241bdc67496f3e6336ba1e28ce",
+    362
+   ],
+   "karte_typen_noetig": [
+    "45f0ae3d399c9b177be3ca6c2f67908b",
+    392
+   ],
+   "karte_schwer_noetig": [
+    "2e05ce6ff17661097959fd9bfd279232",
+    368
+   ],
+   "pflicht_lernziele": [
+    "af63cc4b044336823f66ef3902f100eb",
+    991
+   ],
+   "lernziele_anlegen": [
+    "cb62768c875edddad4ca50be8176f0ac",
+    1420
+   ],
+   "aufgabe_schutz": [
+    "e4f97b9d3c2904127ac5031c23ef7ba0",
+    510
+   ],
+   "einheit_schutz": [
+    "181bc885756138db38e8c3ed8d9b9d35",
+    375
+   ],
+   "regelbezug_schutz": [
+    "a8afe7b183d5e0619a429757e05eacb3",
+    538
+   ],
+   "lernziel_rueckfall": [
+    "4d6868407dd3dfc586b638d65d213593",
+    694
+   ],
+   "aufgabe_bedingung_schutz": [
+    "57a42645b3f10ab56314c5652716cd24",
+    669
+   ]
+  }
+ },
+ "25": {
+  "eid": 25,
+  "th": 8,
+  "schl": "gleichungen.quadratisch",
+  "md5_inhalt": "d8678d8dee436d4c0bbc968d090ee1bf",
+  "einheit": {
+   "id": 25,
+   "block_id": 58,
+   "thema_id": 8,
+   "version": 1,
+   "status": "freigegeben",
+   "schema_version": 1,
+   "erstellt_von": "Claude (Paket Klasse 9)",
+   "geprueft_von": "Prüfer-Chats Erklärungen/Aufgaben, eingearbeitet",
+   "geprueft_am": "2026-11-14T13:57:18.692469+00",
+   "freigegeben_von": "Projektleiter (über Claude, 14.11.)",
+   "freigegeben_am": "2026-11-14T13:57:18.692469+00",
+   "angelegt_am": "2026-11-14T12:25:21.524796+00"
+  },
+  "quellen": {
+   "aufgaben": "Programmgesteuert erzeugt, Lösungen berechnet und nachgerechnet (Claude (Paket Klasse 9)). Keine Schulbuchaufgaben.",
+   "begriffe": "Fachbegriffe nach LehrplanPLUS Bayern.",
+   "erklaerungen": "Eigene Fassung (Claude), Aufgaben vom Generator erzeugt und berechnet."
+  },
+  "thema": {
+   "id": 8,
+   "fach": "Mathematik",
+   "schluessel": "gleichungen.quadratisch",
+   "unterthema": "Quadratische Gleichungen (allgemein)",
+   "kurz": "Du lernst, Gleichungen mit x² zu lösen und vorher zu sehen, wie viele Lösungen es gibt.",
+   "klasse_fest": {
+    "rs_by": 9,
+    "ib_myp": 4
+   },
+   "pruefstatus": "ungeprueft",
+   "reihenfolge": 8
+  },
+  "block": {
+   "id": 58,
+   "fach": "Mathematik",
+   "schluessel": "a7",
+   "titel": "Quadratische Gleichungen",
+   "ziel_klasse": 9
+  },
+  "land": {
+   "id": 34,
+   "art": "flug",
+   "iso": "KR",
+   "name": "Südkorea",
+   "kontinent_id": 3,
+   "thema_id": 8,
+   "flug_schluessel": "8",
+   "reihenfolge": 34
+  },
+  "bewertung": {
+   "lernziele_pflicht": [
+    "reinquadratisch",
+    "ausklammern",
+    "faktorisieren",
+    "ergaenzung",
+    "loesungsformel",
+    "bruchgleichung",
+    "diskriminante",
+    "sachaufgabe"
+   ],
+   "lernziele_vertiefung": [],
+   "testaufgaben_je_lernziel": 1
+  },
+  "staedte": [
+   [
+    237,
+    "Incheon",
+    37.45646,
+    126.70515,
+    "reinquadratisch",
+    1843564,
+    "Incheon",
+    null
+   ],
+   [
+    238,
+    "Seoul",
+    37.566,
+    126.9784,
+    "ausklammern",
+    1835848,
+    "Seoul",
+    null
+   ],
+   [
+    239,
+    "Suwon",
+    37.29111,
+    127.00889,
+    "faktorisieren",
+    1835553,
+    "Suwon",
+    null
+   ],
+   [
+    240,
+    "Daejeon",
+    36.34913,
+    127.38493,
+    "ergaenzung",
+    1835235,
+    "Daejeon",
+    null
+   ],
+   [
+    241,
+    "Jeonju",
+    35.82194,
+    127.14889,
+    "loesungsformel",
+    1845457,
+    "Jeonju",
+    null
+   ],
+   [
+    242,
+    "Gwangju",
+    35.15472,
+    126.91556,
+    "bruchgleichung",
+    1841811,
+    "Gwangju",
+    null
+   ],
+   [
+    243,
+    "Busan",
+    35.10168,
+    129.03004,
+    "diskriminante",
+    1838524,
+    "Busan",
+    null
+   ],
+   [
+    244,
+    "Gyeongju",
+    35.84278,
+    129.21167,
+    "sachaufgabe",
+    1841603,
+    "Gyeongju",
+    null
+   ]
+  ],
+  "kann": {
+   "ergaenzung": "quadratische Gleichungen mit der quadratischen Ergänzung lösen",
+   "ausklammern": "eine Gleichung wie 3x² + 12x = 0 durch Ausklammern lösen, ohne x = 0 zu verlieren",
+   "sachaufgabe": "zu Sachaufgaben eine quadratische Gleichung aufstellen und passend antworten",
+   "diskriminante": "mit der Diskriminante sagen, ob es zwei, eine oder keine Lösung gibt",
+   "faktorisieren": "eine Gleichung wie (x + 2)(x − 8) = 0 lösen, auch nach dem Faktorisieren",
+   "bruchgleichung": "eine Bruchgleichung lösen, die auf x² führt, und Scheinlösungen aussortieren",
+   "loesungsformel": "quadratische Gleichungen mit der Lösungsformel lösen",
+   "reinquadratisch": "eine Gleichung wie 3x² = 75 lösen und beide Lösungen angeben"
+  }
+ },
+ "60": {
+  "eid": 60,
+  "th": 37,
+  "schl": "funktionen.exponential_log",
+  "md5_inhalt": "ae5c24d653d924acb093afa742c2466c",
+  "einheit": {
+   "id": 60,
+   "block_id": 68,
+   "thema_id": 37,
+   "version": 1,
+   "status": "freigegeben",
+   "schema_version": 1,
+   "erstellt_von": "Claude (Paket Klasse 10)",
+   "geprueft_von": "Prüfer-Chats Erklärungen/Aufgaben, eingearbeitet",
+   "geprueft_am": "2026-11-14T13:57:18.692469+00",
+   "freigegeben_von": "Projektleiter (über Claude, 14.11.)",
+   "freigegeben_am": "2026-11-14T13:57:18.692469+00",
+   "angelegt_am": "2026-11-14T12:56:00.379273+00"
+  },
+  "quellen": {
+   "aufgaben": "Programmgesteuert erzeugt, Lösungen berechnet und nachgerechnet (Claude (Paket Klasse 10)). Keine Schulbuchaufgaben.",
+   "begriffe": "Fachbegriffe nach LehrplanPLUS Bayern.",
+   "erklaerungen": "Eigene Fassung (Claude), Aufgaben vom Generator erzeugt und berechnet."
+  },
+  "thema": {
+   "id": 37,
+   "fach": "Mathematik",
+   "schluessel": "funktionen.exponential_log",
+   "unterthema": "Exponential- und Logarithmusfunktionen",
+   "kurz": "Du lernst, Wachstum und Abnahme mit gleichem Faktor zu beschreiben und rückwärts zu rechnen.",
+   "klasse_fest": {
+    "rs_by": 10,
+    "ib_myp": 5
+   },
+   "pruefstatus": "ungeprueft",
+   "reihenfolge": 6
+  },
+  "block": {
+   "id": 68,
+   "fach": "Mathematik",
+   "schluessel": "f6",
+   "titel": "Exponentialfunktion, Logarithmus und Umkehrfunktion",
+   "ziel_klasse": 10
+  },
+  "land": {
+   "id": 46,
+   "art": "flug",
+   "iso": "AE",
+   "name": "Vereinigte Arabische Emirate",
+   "kontinent_id": 4,
+   "thema_id": 37,
+   "flug_schluessel": "37",
+   "reihenfolge": 46
+  },
+  "bewertung": {
+   "lernziele_pflicht": [
+    "werte",
+    "faktor",
+    "linear_oder_exponentiell",
+    "modell",
+    "graph",
+    "logfunktion"
+   ],
+   "lernziele_vertiefung": [
+    "punkte"
+   ],
+   "testaufgaben_je_lernziel": 1
+  },
+  "staedte": [
+   [
+    323,
+    "Abu Dhabi",
+    24.45118,
+    54.39696,
+    "werte",
+    292968,
+    "Abu Dhabi",
+    null
+   ],
+   [
+    324,
+    "Dubai",
+    25.07725,
+    55.30927,
+    "faktor",
+    292223,
+    "Dubai",
+    null
+   ],
+   [
+    325,
+    "Schardscha",
+    25.3342,
+    55.41221,
+    "linear_oder_exponentiell",
+    292672,
+    "Sharjah",
+    null
+   ],
+   [
+    326,
+    "Adschman",
+    25.40177,
+    55.47878,
+    "modell",
+    292932,
+    "Ajman",
+    null
+   ],
+   [
+    327,
+    "Umm al-Qaiwain",
+    25.56473,
+    55.55517,
+    "graph",
+    290594,
+    "Umm Al Quwain City",
+    null
+   ],
+   [
+    328,
+    "Ras al-Chaima",
+    25.78953,
+    55.9432,
+    "punkte",
+    291074,
+    "Ras Al Khaimah",
+    null
+   ],
+   [
+    329,
+    "Fudschaira",
+    25.11641,
+    56.34141,
+    "logfunktion",
+    292878,
+    "Fujairah",
+    null
+   ]
+  ],
+  "kann": {
+   "graph": "beim Graphen von a · bˣ Schnitt mit der y-Achse, Steigen oder Fallen und Asymptote angeben",
+   "werte": "für a · bˣ Funktionswerte berechnen, auch für negative x",
+   "faktor": "eine Zu- oder Abnahme in Prozent in einen Wachstumsfaktor umrechnen und zurück",
+   "modell": "aus Anfangswert und Verdopplungszeit oder zwei Punkten f(x) = a · bˣ aufstellen",
+   "punkte": "berechnen, wohin ein Punkt beim Verschieben und Strecken eines Graphen wandert",
+   "logfunktion": "für log_b(x) Werte berechnen und Punkte des Graphen über bˣ finden",
+   "linear_oder_exponentiell": "an einer Tabelle erkennen, ob gleiches Plus oder gleicher Faktor vorliegt"
+  }
+ },
+ "85": {
+  "eid": 85,
+  "th": 76,
+  "schl": "funktionen.reihen",
+  "md5_inhalt": "bf463299bf0e080d7ed6f916e18bc07b",
+  "einheit": {
+   "id": 85,
+   "block_id": 65,
+   "thema_id": 76,
+   "version": 1,
+   "status": "freigegeben",
+   "schema_version": 1,
+   "erstellt_von": "Claude (Paket IB)",
+   "geprueft_von": "Unabhängige Prüfung Fünfundzwanzigste Runde (Chats pruefung-neu-1/2, 20.11.)",
+   "geprueft_am": "2026-11-20T02:57:03.644064+00",
+   "freigegeben_von": "Projektleiter (über Claude, 18.11.)",
+   "freigegeben_am": "2026-11-18T09:45:53.132373+00",
+   "angelegt_am": "2026-11-14T22:56:12.702147+00"
+  },
+  "quellen": {
+   "aufgaben": "Programmgesteuert erzeugt, Lösungen berechnet und nachgerechnet (Claude (Paket IB)). Keine Schulbuchaufgaben.",
+   "begriffe": "Fachbegriffe deutsch (LehrplanPLUS Bayern), IB-Begriffe beim ersten Auftreten englisch in Klammern.",
+   "erklaerungen": "Eigene Fassung (Claude), Aufgaben vom Generator erzeugt und berechnet."
+  },
+  "thema": {
+   "id": 76,
+   "fach": "Mathematik",
+   "schluessel": "funktionen.reihen",
+   "unterthema": "Reihen",
+   "kurz": "Du lernst, Zahlenfolgen fortzusetzen und viele ihrer Glieder schnell zusammenzuzählen.",
+   "klasse_fest": {
+    "rs_by": null,
+    "ib_myp": 5
+   },
+   "pruefstatus": "ungeprueft",
+   "reihenfolge": 12
+  },
+  "block": {
+   "id": 65,
+   "fach": "Mathematik",
+   "schluessel": "f9",
+   "titel": "Folgen, Reihen und Betrag",
+   "ziel_klasse": null
+  },
+  "land": {
+   "id": 49,
+   "art": "flug",
+   "iso": "AZ",
+   "name": "Aserbaidschan",
+   "kontinent_id": 4,
+   "thema_id": 76,
+   "flug_schluessel": "76",
+   "reihenfolge": 49
+  },
+  "bewertung": {
+   "lernziele_pflicht": [
+    "summenzeichen",
+    "arith",
+    "geom",
+    "sach",
+    "verstehen",
+    "rekursiv",
+    "arithmetisch",
+    "geometrisch"
+   ],
+   "lernziele_vertiefung": [],
+   "testaufgaben_je_lernziel": 1
+  },
+  "staedte": [
+   [
+    345,
+    "Baku",
+    40.37767,
+    49.89201,
+    "rekursiv",
+    587084,
+    "Baku",
+    null
+   ],
+   [
+    346,
+    "Quba",
+    41.36108,
+    48.51341,
+    "arithmetisch",
+    585221,
+    "Quba",
+    null
+   ],
+   [
+    347,
+    "Schamachy",
+    40.63141,
+    48.64137,
+    "geometrisch",
+    585156,
+    "Shamakhi",
+    null
+   ],
+   [
+    348,
+    "Gabala",
+    40.98139,
+    47.84583,
+    "summenzeichen",
+    585231,
+    "Qabala",
+    null
+   ],
+   [
+    349,
+    "Scheki",
+    41.19194,
+    47.17056,
+    "arith",
+    585170,
+    "Sheki",
+    null
+   ],
+   [
+    350,
+    "Gandscha",
+    40.68157,
+    46.36134,
+    "geom",
+    586523,
+    "Ganja",
+    null
+   ],
+   [
+    351,
+    "Mingətschevir",
+    40.76422,
+    47.06227,
+    "sach",
+    585514,
+    "Mingachevir",
+    null
+   ],
+   [
+    352,
+    "Lənkəran",
+    38.75428,
+    48.85062,
+    "verstehen",
+    147622,
+    "Lankaran",
+    null
+   ]
+  ],
+  "kann": {
+   "geom": "die Summe von Gliedern mit gleichem Faktor mit der Summenformel berechnen",
+   "sach": "bei Laufplänen, Stapeln oder Reiskörnern die passende Summenformel nutzen",
+   "arith": "die Summe vieler Glieder mit gleichem Abstand schnell berechnen, etwa 1 + … + 30",
+   "rekursiv": "aus einem Startwert und einer Regel die nächsten Glieder einer Folge berechnen",
+   "verstehen": "die Anzahl der Glieder richtig zählen und Fehler in Summenformeln finden",
+   "geometrisch": "bei Folgen mit gleichem Faktor jedes Glied mit aₙ = a₁ · qⁿ⁻¹ berechnen",
+   "arithmetisch": "bei Folgen mit gleichem Abstand jedes Glied mit aₙ = a₁ + (n − 1) · d berechnen",
+   "summenzeichen": "eine Summe mit ∑ ausschreiben und berechnen"
+  }
+ },
+ "307": {
+  "eid": 307,
+  "th": 279,
+  "schl": "abbildungen.kongruenz",
+  "md5_inhalt": "d7a0de6a8d8f6a375395d4da0c837b77",
+  "einheit": {
+   "id": 307,
+   "block_id": 234,
+   "thema_id": 279,
+   "version": 1,
+   "status": "freigegeben",
+   "schema_version": 1,
+   "erstellt_von": "TL-S (aus Einheit 54)",
+   "geprueft_von": "Prüfer-Chats Erklärungen/Aufgaben, eingearbeitet",
+   "geprueft_am": "2026-11-14T13:57:18.692469+00",
+   "freigegeben_von": "TL-S",
+   "freigegeben_am": "2026-11-22T23:23:50.125228+00",
+   "angelegt_am": "2026-11-22T23:23:50.125228+00"
+  },
+  "quellen": {
+   "aufgaben": "Programmgesteuert erzeugt, Lösungen berechnet und nachgerechnet (Claude (Paket Klasse 7)). Keine Schulbuchaufgaben.",
+   "begriffe": "Fachbegriffe nach LehrplanPLUS Bayern (Gymnasium).",
+   "erklaerungen": "Eigene Fassung (Claude)."
+  },
+  "thema": {
+   "id": 279,
+   "fach": "Mathematik",
+   "schluessel": "abbildungen.kongruenz_teil2",
+   "unterthema": "Kongruenzabbildungen – Teil 2 von 3",
+   "kurz": "Du lernst, wie man Figuren spiegelt, verschiebt und dreht und dabei Koordinaten berechnet.",
+   "klasse_fest": {
+    "rs_by": 7,
+    "gym_by": 7,
+    "ib_myp": 3
+   },
+   "pruefstatus": "ungeprueft",
+   "reihenfolge": 1
+  },
+  "block": {
+   "id": 234,
+   "fach": "Mathematik",
+   "schluessel": "ge2-teil2",
+   "titel": "Spiegeln und Symmetrie · Teil 2",
+   "ziel_klasse": 7
+  },
+  "land": {
+   "id": 55,
+   "art": "flug",
+   "iso": "DZ",
+   "name": "Algerien",
+   "kontinent_id": 5,
+   "thema_id": 279,
+   "flug_schluessel": "46-2",
+   "reihenfolge": 55
+  },
+  "bewertung": {
+   "lernziele_pflicht": [],
+   "pflicht_je_schulart": {
+    "rs_I": [
+     "verschiebung",
+     "gegenvektor",
+     "vektor_koordinaten",
+     "verketten",
+     "mittelpunkt"
+    ],
+    "gym_by": [],
+    "rs_II_III": [
+     "verschiebung",
+     "gegenvektor",
+     "vektor_koordinaten",
+     "verketten",
+     "mittelpunkt"
+    ],
+    "myp_extended": [
+     "verschiebung",
+     "gegenvektor",
+     "vektor_koordinaten",
+     "verketten",
+     "mittelpunkt"
+    ],
+    "myp_standard": [
+     "verschiebung",
+     "gegenvektor",
+     "vektor_koordinaten",
+     "verketten",
+     "mittelpunkt"
+    ]
+   },
+   "lernziele_vertiefung": [
+    "verschiebung",
+    "gegenvektor",
+    "vektor_koordinaten",
+    "verketten",
+    "mittelpunkt"
+   ],
+   "testaufgaben_je_lernziel": 1
+  },
+  "kopf": {
+   "abschnitte": [
+    {
+     "titel": "Spiegeln",
+     "lernziele": [
+      "achsenspiegelung",
+      "punktspiegelung",
+      "mittelsenkrechte",
+      "winkelhalbierende"
+     ]
+    },
+    {
+     "titel": "Verschieben und Drehen",
+     "lernziele": [
+      "verschiebung",
+      "gegenvektor",
+      "drehung"
+     ]
+    },
+    {
+     "titel": "Symmetrie und Eigenschaften",
+     "lernziele": [
+      "symmetrie",
+      "vierecke_ordnen",
+      "eigenschaften"
+     ]
+    }
+   ],
+   "teilfaehigkeiten": [
+    {
+     "k": "achsenspiegelung",
+     "text": "An einer Achse spiegeln",
+     "lernziele": [
+      "achsenspiegelung"
+     ]
+    },
+    {
+     "k": "punktspiegelung",
+     "text": "An einem Punkt spiegeln",
+     "lernziele": [
+      "punktspiegelung"
+     ]
+    },
+    {
+     "k": "mittelsenkrechte",
+     "text": "Mittelsenkrechte und Lot",
+     "lernziele": [
+      "mittelsenkrechte"
+     ]
+    },
+    {
+     "k": "winkelhalbierende",
+     "text": "Winkelhalbierende",
+     "lernziele": [
+      "winkelhalbierende"
+     ]
+    },
+    {
+     "k": "verschiebung",
+     "text": "Figuren verschieben",
+     "lernziele": [
+      "verschiebung"
+     ]
+    },
+    {
+     "k": "drehung",
+     "text": "Um einen Punkt drehen",
+     "lernziele": [
+      "drehung"
+     ]
+    },
+    {
+     "k": "symmetrie",
+     "text": "Symmetrische Figuren",
+     "lernziele": [
+      "symmetrie"
+     ]
+    },
+    {
+     "k": "vierecke_ordnen",
+     "text": "Symmetrische Vierecke ordnen",
+     "lernziele": [
+      "vierecke_ordnen"
+     ]
+    },
+    {
+     "k": "eigenschaften",
+     "text": "Was bleibt bei Abbildungen gleich?",
+     "lernziele": [
+      "eigenschaften"
+     ]
+    },
+    {
+     "k": "gegenvektor",
+     "text": "Gegenvektor und Rückweg",
+     "lernziele": [
+      "gegenvektor"
+     ]
+    },
+    {
+     "k": "vektor_koordinaten",
+     "text": "Vektoren in Koordinaten",
+     "lernziele": [
+      "vektor_koordinaten"
+     ]
+    },
+    {
+     "k": "verketten",
+     "text": "Verschiebungen hintereinander",
+     "lernziele": [
+      "verketten"
+     ]
+    },
+    {
+     "k": "mittelpunkt",
+     "text": "Mittelpunkt einer Strecke",
+     "lernziele": [
+      "mittelpunkt"
+     ]
+    },
+    {
+     "k": "vektor_drehen",
+     "text": "Vektoren um 90° und 180° drehen",
+     "lernziele": [
+      "vektor_drehen"
+     ]
+    }
+   ]
+  },
+  "staedte": [
+   [
+    384,
+    "Tlemcen",
+    34.87833,
+    -1.315,
+    "verschiebung",
+    2475687,
+    "Tlemcen",
+    [
+     "gym_by"
+    ]
+   ],
+   [
+    385,
+    "Oran",
+    35.69906,
+    -0.63588,
+    "gegenvektor",
+    2485926,
+    "Oran",
+    [
+     "gym_by"
+    ]
+   ],
+   [
+    386,
+    "Algier",
+    36.73225,
+    3.08746,
+    "vektor_koordinaten",
+    2507480,
+    "Algiers",
+    [
+     "gym_by"
+    ]
+   ],
+   [
+    12429,
+    "Constantine",
+    36.365,
+    6.615,
+    "verketten",
+    2501152,
+    "Constantine",
+    [
+     "gym_by"
+    ]
+   ],
+   [
+    12430,
+    "Annaba",
+    36.9,
+    7.767,
+    "mittelpunkt",
+    2506999,
+    "Annaba",
+    [
+     "gym_by"
+    ]
+   ]
+  ],
+  "kann": {
+   "verketten": "zwei oder mehr Verschiebungen zu einer einzigen zusammenfassen und den fehlenden Vektor einer Pfeilkette berechnen",
+   "gegenvektor": "den Gegenvektor angeben und damit vom Bildpunkt zum Urpunkt zurückrechnen",
+   "mittelpunkt": "den Mittelpunkt einer Strecke aus den Koordinaten der Endpunkte berechnen und aus Mittelpunkt und einem Endpunkt den anderen Endpunkt finden",
+   "verschiebung": "einen Punkt mit einem Pfeil wie (1 | −4) verschieben und den Pfeil selbst bestimmen",
+   "vektor_koordinaten": "aus zwei Punkten den Vektor berechnen, Punkte verschieben und die vierte Ecke eines Parallelogramms bestimmen"
+  }
+ },
+ "17": {
+  "eid": 17,
+  "th": 33,
+  "schl": "funktionen.linear",
+  "md5_inhalt": "077014b1aaaf41bd138fb4764e69dbda",
+  "einheit": {
+   "id": 17,
+   "block_id": 72,
+   "thema_id": 33,
+   "version": 1,
+   "status": "freigegeben",
+   "schema_version": 1,
+   "erstellt_von": "Claude (Paket Klasse 8)",
+   "geprueft_von": "Prüfer-Chats Erklärungen/Aufgaben, eingearbeitet",
+   "geprueft_am": "2026-11-14T13:57:18.692469+00",
+   "freigegeben_von": "Projektleiter (über Claude, 14.11.)",
+   "freigegeben_am": "2026-11-14T13:57:18.692469+00",
+   "angelegt_am": "2026-11-14T12:25:21.524796+00"
+  },
+  "quellen": {
+   "aufgaben": "Programmgesteuert erzeugt, Lösungen berechnet und nachgerechnet (Claude (Paket Klasse 8)). Keine Schulbuchaufgaben.",
+   "begriffe": "Fachbegriffe nach LehrplanPLUS Bayern (Gymnasium).",
+   "erklaerungen": "Eigene Fassung (Claude)."
+  },
+  "thema": {
+   "id": 33,
+   "fach": "Mathematik",
+   "schluessel": "funktionen.linear",
+   "unterthema": "Lineare Funktionen",
+   "kurz": "Du lernst, wie man Geraden mit einer Gleichung beschreibt, zeichnet und Schnittpunkte berechnet.",
+   "klasse_fest": {
+    "rs_by": 8,
+    "ib_myp": 3
+   },
+   "pruefstatus": "ungeprueft",
+   "reihenfolge": 2
+  },
+  "block": {
+   "id": 72,
+   "fach": "Mathematik",
+   "schluessel": "f2",
+   "titel": "Lineare Funktionen",
+   "ziel_klasse": 8
+  },
+  "land": {
+   "id": 42,
+   "art": "flug",
+   "iso": "TR",
+   "name": "Türkei",
+   "kontinent_id": 4,
+   "thema_id": 33,
+   "flug_schluessel": "33",
+   "reihenfolge": 42
+  },
+  "bewertung": {
+   "lernziele_pflicht": [
+    "ablesen",
+    "graph_ablesen",
+    "zwei_punkte",
+    "proportional",
+    "aufstellen",
+    "schnittpunkte",
+    "lage",
+    "deuten"
+   ],
+   "lernziele_vertiefung": [
+    "einsetzen",
+    "wirkung",
+    "bueschel"
+   ],
+   "testaufgaben_je_lernziel": 1
+  },
+  "staedte": [
+   [
+    288,
+    "Istanbul",
+    41.01384,
+    28.94966,
+    "ablesen",
+    745044,
+    "Istanbul",
+    null
+   ],
+   [
+    289,
+    "Bursa",
+    40.19559,
+    29.06013,
+    "graph_ablesen",
+    750269,
+    "Bursa",
+    null
+   ],
+   [
+    290,
+    "Çanakkale",
+    40.15552,
+    26.41271,
+    "zwei_punkte",
+    749780,
+    "Çanakkale",
+    null
+   ],
+   [
+    291,
+    "Izmir",
+    38.41273,
+    27.13838,
+    "proportional",
+    311046,
+    "İzmir",
+    null
+   ],
+   [
+    292,
+    "Selçuk",
+    37.95137,
+    27.36849,
+    "aufstellen",
+    301256,
+    "Selçuk",
+    null
+   ],
+   [
+    293,
+    "Bodrum",
+    37.03833,
+    27.42917,
+    "schnittpunkte",
+    320995,
+    "Bodrum",
+    null
+   ],
+   [
+    294,
+    "Antalya",
+    36.90812,
+    30.69556,
+    "lage",
+    323777,
+    "Antalya",
+    null
+   ],
+   [
+    295,
+    "Konya",
+    37.87135,
+    32.48464,
+    "einsetzen",
+    306571,
+    "Konya",
+    null
+   ],
+   [
+    296,
+    "Göreme",
+    38.64284,
+    34.82885,
+    "wirkung",
+    313947,
+    "Göreme",
+    null
+   ],
+   [
+    297,
+    "Ankara",
+    39.91987,
+    32.85427,
+    "bueschel",
+    323786,
+    "Ankara",
+    null
+   ],
+   [
+    298,
+    "Safranbolu",
+    41.25083,
+    32.69417,
+    "deuten",
+    740430,
+    "Safranbolu",
+    null
+   ]
+  ],
+  "kann": {
+   "lage": "an den Steigungen erkennen, ob zwei Geraden parallel oder senkrecht sind",
+   "deuten": "im Sachzusammenhang erklären, was m und t bedeuten, und damit Werte berechnen",
+   "ablesen": "aus einer Geradengleichung die Steigung m und den y-Achsenabschnitt t ablesen",
+   "wirkung": "erklären, ob ein Parameter die Gerade dreht oder verschiebt, und passende k finden",
+   "bueschel": "den gemeinsamen Punkt aller Geraden einer Schar finden und nutzen",
+   "einsetzen": "für k eine Zahl einsetzen und die passende Gerade einer Schar angeben",
+   "aufstellen": "die Gleichung einer Geraden aus Steigung und Punkt oder aus zwei Punkten aufstellen",
+   "zwei_punkte": "m aus zwei Punkten berechnen und prüfen, ob drei Punkte auf einer Geraden liegen",
+   "proportional": "bei y = k · x den Faktor k bestimmen und damit fehlende Werte berechnen",
+   "graph_ablesen": "eine Gerade mit Achsenabschnitt und Steigungsdreieck zeichnen und am Bild ablesen",
+   "schnittpunkte": "den Schnittpunkt zweier Geraden und die Schnittpunkte mit den Achsen berechnen"
+  }
+ },
+ "33": {
+  "eid": 33,
+  "th": 63,
+  "schl": "stochastik.verknuepft",
+  "md5_inhalt": "db10dadce65464bce4fd15e0b0597f72",
+  "einheit": {
+   "id": 33,
+   "block_id": 91,
+   "thema_id": 63,
+   "version": 1,
+   "status": "freigegeben",
+   "schema_version": 1,
+   "erstellt_von": "Claude (Paket Klasse 9)",
+   "geprueft_von": "Prüfer-Chats Erklärungen/Aufgaben, eingearbeitet",
+   "geprueft_am": "2026-11-14T13:57:18.692469+00",
+   "freigegeben_von": "Projektleiter (über Claude, 14.11.)",
+   "freigegeben_am": "2026-11-14T13:57:18.692469+00",
+   "angelegt_am": "2026-11-14T12:25:21.524796+00"
+  },
+  "quellen": {
+   "aufgaben": "Programmgesteuert erzeugt, Lösungen berechnet und nachgerechnet (Claude (Paket Klasse 9)). Keine Schulbuchaufgaben.",
+   "begriffe": "Fachbegriffe nach LehrplanPLUS Bayern.",
+   "erklaerungen": "Eigene Fassung (Claude), Aufgaben vom Generator erzeugt und berechnet."
+  },
+  "thema": {
+   "id": 63,
+   "fach": "Mathematik",
+   "schluessel": "stochastik.verknuepft",
+   "unterthema": "Verknüpfte Ereignisse",
+   "kurz": "Du lernst, Wahrscheinlichkeiten für „A und B“ oder „A oder B“ zu berechnen.",
+   "klasse_fest": {
+    "rs_by": 9,
+    "ib_myp": 4
+   },
+   "pruefstatus": "ungeprueft",
+   "reihenfolge": 4
+  },
+  "block": {
+   "id": 91,
+   "fach": "Mathematik",
+   "schluessel": "d6",
+   "titel": "Verknüpfte Ereignisse",
+   "ziel_klasse": 9
+  },
+  "land": {
+   "id": 85,
+   "art": "flug",
+   "iso": "AU",
+   "name": "Queensland",
+   "kontinent_id": 7,
+   "thema_id": 63,
+   "flug_schluessel": "63",
+   "reihenfolge": 85
+  },
+  "bewertung": {
+   "lernziele_pflicht": [
+    "verknuepfen",
+    "additionssatz",
+    "vierfeld",
+    "tafel_wkeit",
+    "verstehen"
+   ],
+   "lernziele_vertiefung": [
+    "bedingt",
+    "elemente",
+    "schnitt",
+    "venn",
+    "mengen_verstehen",
+    "rueckschluss"
+   ],
+   "testaufgaben_je_lernziel": 1
+  },
+  "staedte": [
+   [
+    553,
+    "Gold Coast",
+    -28.00029,
+    153.43088,
+    "elemente",
+    2165087,
+    "Gold Coast",
+    null
+   ],
+   [
+    554,
+    "Brisbane",
+    -27.46794,
+    153.02809,
+    "schnitt",
+    2174003,
+    "Brisbane",
+    null
+   ],
+   [
+    555,
+    "Noosa Heads",
+    -26.39433,
+    153.0901,
+    "verknuepfen",
+    2155135,
+    "Noosa Heads",
+    null
+   ],
+   [
+    556,
+    "Hervey Bay",
+    -25.28762,
+    152.76936,
+    "additionssatz",
+    6354957,
+    "Hervey Bay",
+    null
+   ],
+   [
+    557,
+    "Bundaberg",
+    -24.86621,
+    152.3479,
+    "venn",
+    2173323,
+    "Bundaberg",
+    null
+   ],
+   [
+    558,
+    "Rockhampton",
+    -23.38032,
+    150.50595,
+    "mengen_verstehen",
+    2151437,
+    "Rockhampton",
+    null
+   ],
+   [
+    559,
+    "Mackay",
+    -21.15345,
+    149.16554,
+    "vierfeld",
+    2159220,
+    "Mackay",
+    null
+   ],
+   [
+    560,
+    "Airlie Beach",
+    -20.26751,
+    148.71471,
+    "tafel_wkeit",
+    6354936,
+    "Airlie Beach",
+    null
+   ],
+   [
+    561,
+    "Townsville",
+    -19.26639,
+    146.80569,
+    "bedingt",
+    2146142,
+    "Townsville",
+    null
+   ],
+   [
+    562,
+    "Cairns",
+    -16.92366,
+    145.76613,
+    "rueckschluss",
+    2172797,
+    "Cairns",
+    null
+   ],
+   [
+    563,
+    "Port Douglas",
+    -16.48383,
+    145.46725,
+    "verstehen",
+    2152681,
+    "Port Douglas",
+    null
+   ]
+  ],
+  "kann": {
+   "venn": "in ein Venn-Diagramm Anzahlen eintragen und fehlende Anzahlen ablesen",
+   "bedingt": "aus Tafel oder Baum ausrechnen, wie wahrscheinlich A ist, wenn B gilt",
+   "schnitt": "die Schnittmenge zweier Mengen bestimmen und ihre Elemente zählen",
+   "elemente": "eine Menge in geschweiften Klammern aufschreiben und mit ∈ sagen, was dazugehört",
+   "vierfeld": "in einer Vierfeldertafel fehlende Anzahlen über die Summen ergänzen",
+   "verstehen": "das Gegenereignis angeben und falsche Aussagen über Wahrscheinlichkeiten erkennen",
+   "tafel_wkeit": "aus einer Vierfeldertafel Wahrscheinlichkeiten ablesen und berechnen",
+   "verknuepfen": "mit „und“, „oder“ und „nicht“ Ereignisse verknüpfen und P berechnen",
+   "rueckschluss": "mit 1 000 gedachten Fällen ausrechnen, wie verlässlich ein Testergebnis ist",
+   "additionssatz": "die Wahrscheinlichkeit für „A oder B“ berechnen, ohne doppelt zu zählen",
+   "mengen_verstehen": "mit Beispielen prüfen, ob Aussagen über Schnitt- und Vereinigungsmengen stimmen"
+  }
+ },
+ "entwurf_frei": {
+  "_hinweis": "je Entwurfs-Einheit:Etappe die FREIGEGEBENEN Aufgaben: md5(frage|antworten|loesung|pool|stufe|typ|tipp|loesungsweg|antworttyp|art)[:8]:Platz (jsonb-Textform, concat_ws mit |); gesperrte fehlen",
+  "69:eigenschaften": "a991a09b:91 ce47a620:92 941b0521:93 2e53a0ed:94 352d3d4b:95 49de054b:97 650f1df9:98 59dd7773:99 972fc6f4:100 e87d1cc1:103 5a0aea7d:104 7ba45782:105 5f96a319:106 5d6330a1:108 db741032:216 7a67b6cc:217 b9a4654f:218 7d9a539e:331 92895e35:332 3d7659d3:333 b23c781f:334 a5523d84:335 b6af2003:336 3953698c:362 42d5e73b:363 6c9b923e:364 86ed9d19:365 7bbbd1de:366 09717279:401 ec3cc169:402 915a1b00:403 ccbe0724:404 d080472a:405 2b8fdcb5:406 7fc35a83:407",
+  "71:parallelenschar": "ef0419e2:19 8f56ee0d:20 4f644d79:21 7adc3d9f:22 14cfe0c3:23 81dcc481:25 0286b8a7:26 fb56e5fc:27 c7ed1d2a:28 9282953d:31 12c4827b:32 d60e399c:33 35ae2b98:34 c47d34d1:102 fc348af5:204 a77f92ba:205 178db718:206 b53fb2c1:307 4c4bf713:308 30e59729:309 9bd3feff:310 49a3519a:311 8a3bdc3c:312 0cf75e76:345 e3236a61:346 1b3701dc:347 926b04a0:367 9ec04dc7:368 5648813e:369 d61df897:370 879b019d:371 d56ea3f0:372 7041cd91:373",
+  "71:sachaufgabe": "0b12cfc3:91 1ac9d927:92 7f4767ea:93 38fdee6a:94 2c055a2b:95 9c88a7da:96 1d612778:97 8cfa5b29:98 290cf553:100 a8d32e67:101 8d6d043d:102 2f8f8937:103 1c33ab46:104 36b11911:105 20e68240:106 84025f2b:108 fe14ba3d:216 f229018d:217 06bd2c40:218 06bdc7fa:331 f1d277c6:332 f6fd59bd:333 282ab6f2:334 808572fa:335 040e9a65:336 4a259dfb:356 fe23f921:357 c68fa90d:358 dd6944f4:359 ee271e68:360 c2fce8eb:361 879b2056:391 f65cf102:392 44186e74:393 5f770f5e:394 66a0926c:395 8e4d7677:396 2a6f0264:397",
+  "74:gerundet": "6b172d09:55 13f5683e:56 e0781ec6:61 638cb8b4:62 4aac1889:63 3ae0c042:64 064f10e3:67 95dcfc4d:68 fc4167ba:69 90bdf082:71 8a48e909:104 d4d321b5:210 d31019ca:211 5652fbad:212 3a04dd1f:319 469d2821:320 3f8648bc:321 063c4bc9:322 2b563d62:323 5ac47337:324 6b39c626:347 fe8cc116:348 46d1aec6:349 810edcc3:350 013b2f62:391 8a6b3042:392 75353d49:393 b13d76b4:394 70e52538:395 7fc36134:396 1da3c518:397",
+  "74:klammer": "4ecc255a:73 68ac41f4:74 9abd64d2:81 2a4a9abe:82 4d4cfae2:85 433120e0:86 e5ef3e57:87 4bb67492:88 0e9fcb53:89 1d280610:90 962a2c9d:105 86160e11:213 e11d4c87:214 49356239:215 b2719622:325 4efc6590:326 708e5521:327 18bcd657:328 dcb6f99b:329 66a3d876:330 1068b2fb:351 a1f780ba:352 bf81ae1d:398 5ca701a7:399 334593cb:400 701e127a:401 3f9eede8:402 b70efe34:403 bd35a0e3:404 a1fe32ee:405 553f73c8:406 2b29789e:407",
+  "77:exp_log": "2d540033:73 dfc29d7e:74 1cab3608:75 52e43922:76 550e5a86:77 fcaa80d3:78 eaa6cc81:79 d9f2bdfb:80 bc208df5:81 1326a821:82 4bea2faf:83 d2dbda65:85 dc17d3f8:86 fb2de33c:87 8794a864:88 65e9be7c:89 a10e91f9:90 513337b6:105 88c5eb0f:213 44e0829c:214 03ca3eb5:215 2e0ecc11:325 3745776c:326 03d032d8:327 f4911520:328 b315c059:329 d548f7df:330 96b5f57c:354 9de592f7:355 b23d7621:356 eac8a930:389 0dc75a4a:390 9d4fe81b:391 4e0ca3cc:392 14272d48:393 a8add0d7:394",
+  "82:verstehen": "3242cf17:107 f64a2545:474 fdc9ffb9:475 7d5edc2a:476 6f1bc113:477 780e0815:478 862774ac:479 3eefa792:480 b9bfa1f5:481 498e150f:482 9405fbfa:483 709e46f9:485 4e76d667:486 0b837cf0:487 aadbf59a:488 c28c0a11:489 10fe456e:490 7fe8d44d:493 946fc9bd:494 32f90bcf:495 97ea43a1:496 b0b84d6a:497 a71e3a63:498 20ca4f9c:499 7e24bfcb:500 7b4af79c:501 2acccdad:502 995b2092:531 da6b7d6c:532 bbd83e2b:533 9ff570df:534 2912b592:535 b00e8733:536",
+  "84:erkennen": "4d2718c4:78 fda31c6e:79 82f76880:80 9e3238e0:437 74d38b79:438 fb8d3301:439 20cf9483:444 99c37a2f:448 827fdb26:449 97a397c2:450 21d728a5:451 c04a70cd:452 4c6cfca1:453 e3996306:454 e4c8e6f8:455 01e7082f:456 109021d5:457 f98828a9:458 833ecd91:459 d517b94b:460 75c03d7a:461 234d676e:462 f8c5058a:463 33e5a435:488 de58cf96:489 117c23de:490 80f6d873:491 029b5e7f:492 8f1c6468:493 c901491a:494 97678149:495",
+  "84:explizit": "4afd792b:1 e26153d0:2 1f80f2ad:3 376f8aa8:4 b80e2bed:5 7e976d1c:6 15eb446f:8 2cda8d0b:13 1e64f1fc:331 6354c5a9:332 6168f3f5:333 c6c83935:334 392217c0:336 0ffdfa8e:337 b5fcc5d1:338 c50f5c32:339 20517e70:340 6c08af09:341 6bc38276:342 6a4c9fce:343 1e8f20b5:344 d5f41b8f:345 bd333050:346 1b29df3e:347 e6499e8c:348 7ebf2b5d:349 554dfa9c:350 be26fe1b:351 8ef6079d:352 9a52d3e2:464 2e67c3e4:465 57adc033:466 c47e7dcc:467 19d0c40c:468 de39e40a:469 4740df0a:470"
+ }
+}

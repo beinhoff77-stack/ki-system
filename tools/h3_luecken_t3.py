@@ -9,7 +9,7 @@ Härtung wie Tranche 2: v_probe-Schalter (Probe = Einspielen bis auf diese Zeile
 Fingerabdrücke von 34 Tabellen vorher/nachher, Schreibprüfung per xmin, kein begin/exception-Block, lauffähig ohne Superuser-Rechte.
 NEU: Paket S bricht ab, wenn es auf den neuen Aufgaben schon einen Versuch, eine Sitzung oder einen Stand gibt; jede Rücknahme bricht bei Versuchen/Ständen ab.
 Erzeugt tools/tests/aus/h3_luecken_t3_e<Einheit>_{u,s}_{probe,einspielen,ruecknahme}.sql.
-Aufruf: python3 -I tools/h3_luecken_t3.py [--pruefen] [Einheit ...]     Themen-Dateien nachziehen: python3 -I tools/h3_luecken_t3.py --themen [--pruefen] [Einheit ...]
+Aufruf: python3 -I tools/h3_luecken_t3.py [--pruefen] [Einheit ...]     Themen-Dateien nachziehen: python3 -I tools/h3_luecken_t3.py --themen [--pruefen] [Einheit ...]     Sicherungs-Abfragen: … --sicherung [--pruefen]
 """
 import copy, hashlib, json, sys
 from pathlib import Path
@@ -613,7 +613,46 @@ def _gibt(ink, pf):
     except KeyError: return False
 
 
+def sicherung(keys):
+    """Sicherungs-Abfragen (nur SELECT): je Einheit EIN JSON mit dem Stand aller Zeilen, die Paket U und Paket S ändern oder neu anlegen. Vor Paket U und noch einmal vor Paket S ausführen."""
+    cfg = []
+    for k in keys:
+        use(k); cfg.append(f"({P['eid']}::bigint, {P['th']}::bigint, {P['land']}::bigint, array[{', '.join(lit(x) for x in P['lz'])}]::text[])")
+    return """-- H3-T3/4: Sicherung (Vorzustand ALLER Zeilen, die die Pakete U und S je Einheit ändern oder neu anlegen) - reine SELECT-Abfrage, nichts wird geschrieben.
+-- Erzeugt von tools/h3_luecken_t3.py --sicherung. Ergebnis: je Einheit eine Zeile mit EINEM JSON (Spalte sicherung) und dessen md5. Zweimal ausführen: vor Paket U und vor Paket S.
+-- Paket U legt neu an: schule.aufgabe (unsichtbar), schule.aufgabe_regel, schule.aufgabe_fehlbild (nur zu den neuen Aufgaben).
+-- Paket S ändert: schule.einheit (inhalt; Status kurz geprueft), schule.aufgabe (freigegeben der neuen Aufgaben), schule.reise_stadt (Reihenfolge der Etappen-Städte des Landes);
+--   legt neu an: schule.etappe_text, schule.reise_stadt (neue Städte), schule.aufgabe_nicht_schwer. Nebenwirkung, nicht rücknehmbar: die Zähler der IDs (aufgabe, reise_stadt) laufen weiter.
+-- Nach dem Sichtbarschalten entstehen durch Lesen Zeilen in schule.lernziel_stand (je Kind und neuer Etappe); hier steht nur ihre ANZAHL, keine Kinderdaten.
+-- Die Sicherung enthält Aufgaben- und Einheitsinhalt: privat ablegen, NICHT ins öffentliche Repository. Zeilen nicht umformatieren (md5 gilt für den jsonb-Text).
+with cfg(einheit_id, thema_id, land_id, lz) as (values """ + ',\n  '.join(cfg) + """),
+s as (select c.einheit_id, jsonb_build_object(
+    'zeit', now(), 'einheit_id', c.einheit_id, 'etappen_neu', to_jsonb(c.lz),
+    'einheit', (select to_jsonb(x) from schule.einheit x where x.id = c.einheit_id),
+    'einheit_inhalt_md5', (select md5(x.inhalt::text) from schule.einheit x where x.id = c.einheit_id),
+    'aufgaben_neu', (select coalesce(jsonb_agg(to_jsonb(a) order by a.id), '[]') from schule.aufgabe a where a.einheit_id = c.einheit_id and (a.variante_gruppe = any(c.lz) or a.teilfaehigkeit = any(c.lz))),
+    'aufgabe_regel_neu', (select coalesce(jsonb_agg(to_jsonb(r) order by r.aufgabe_id), '[]') from schule.aufgabe_regel r join schule.aufgabe a on a.id = r.aufgabe_id where a.einheit_id = c.einheit_id and (a.variante_gruppe = any(c.lz) or a.teilfaehigkeit = any(c.lz))),
+    'aufgabe_fehlbild_neu', (select coalesce(jsonb_agg(to_jsonb(f) order by f.aufgabe_id, f.nr), '[]') from schule.aufgabe_fehlbild f join schule.aufgabe a on a.id = f.aufgabe_id where a.einheit_id = c.einheit_id and (a.variante_gruppe = any(c.lz) or a.teilfaehigkeit = any(c.lz))),
+    'aufgabe_nicht_schwer_neu', (select coalesce(jsonb_agg(to_jsonb(n) order by n.aufgabe_id), '[]') from schule.aufgabe_nicht_schwer n join schule.aufgabe a on a.id = n.aufgabe_id where a.einheit_id = c.einheit_id and (a.variante_gruppe = any(c.lz) or a.teilfaehigkeit = any(c.lz))),
+    'etappe_text_thema', (select coalesce(jsonb_agg(to_jsonb(t) order by t.lernziel), '[]') from schule.etappe_text t where t.thema_id = c.thema_id),
+    'reise_stadt_land', (select coalesce(jsonb_agg(to_jsonb(r) order by r.art, r.reihenfolge, r.id), '[]') from schule.reise_stadt r where r.land_id = c.land_id),
+    'aufgaben_der_einheit', (select count(*) from schule.aufgabe a where a.einheit_id = c.einheit_id),
+    'zaehler', jsonb_build_object(
+      'versuche_auf_neuen_aufgaben', (select count(*) from schule.versuch v join schule.aufgabe a on a.id = v.aufgabe_id where a.einheit_id = c.einheit_id and (a.variante_gruppe = any(c.lz) or a.teilfaehigkeit = any(c.lz))),
+      'karte_stand_neue_etappen', (select count(*) from schule.karte_stand k where k.einheit_id = c.einheit_id and k.lernziel = any(c.lz)),
+      'lernziel_stand_neue_etappen', (select count(*) from schule.lernziel_stand l where l.einheit_id = c.einheit_id and l.lernziel = any(c.lz)),
+      'lernziel_stand_einheit', (select count(*) from schule.lernziel_stand l where l.einheit_id = c.einheit_id),
+      'laufende_testsitzungen_einheit', (select count(*) from schule.testsitzung t where t.einheit_id = c.einheit_id and t.status = 'laeuft'))) sicherung
+  from cfg c)
+select s.einheit_id, md5(s.sicherung::text) md5_sicherung, s.sicherung from s order by s.einheit_id;
+"""
+
+
 if __name__ == '__main__':
+    if '--sicherung' in sys.argv:
+        t = sicherung([a for a in sys.argv[1:] if a in CFG] or list(FERTIG)); q = AUS / 'h3_luecken_t3_sicherung_abfragen.sql'
+        if '--pruefen' in sys.argv: print(q.name, 'OK' if q.exists() and q.read_text(encoding='utf-8') == t else 'ABWEICHUNG'); sys.exit(0 if q.exists() and q.read_text(encoding='utf-8') == t else 1)
+        q.write_text(t, encoding='utf-8'); print(q.name, len(t.encode()), md5(t)); sys.exit(0)
     teile = [a for a in sys.argv[1:] if a in CFG] or list(FERTIG)
     if '--themen' in sys.argv:
         sys.exit(max(themen(k, '--pruefen' in sys.argv) for k in teile))

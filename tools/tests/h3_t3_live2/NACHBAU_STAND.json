@@ -1,0 +1,1510 @@
+{
+"_hinweis": "Alle Funktionen des Wege-Nachbaus (h3_luecken_t3_wege_nachbau.py) mit md5 und Zeichenzahl von pg_get_functiondef. Am 17.12.2026 per SELECT gegen die echte Datenbank verglichen (Name + md5): 212 von 215 gleich; NICHT gleich (echt = false): aufgabe_bedingung_schutz, bed_gueltig (nur Antworttyp bedingung, kommt in den neuen Aufgaben nicht vor), flug_abschluss (Anzeige-Zusatz nach dem Testabschluss, Ersatz ohne Wirkung). Die echte Datenbank hat 338 Funktionen im Schema; die uebrigen 123 sind nicht nachgebaut.",
+"funktionen": [
+{
+"name": "antwort_bewerten",
+"args": "p_aufgabe schule.aufgabe, p_antwort jsonb",
+"md5": "e667fed66762a0070241776014fcf2d1",
+"zeichen": 4927,
+"echt": true
+},
+{
+"name": "aufgabe_anwenden",
+"args": "a schule.aufgabe",
+"md5": "6fb82e2ea6ddba1b6b8c9725c1106342",
+"zeichen": 235,
+"echt": true
+},
+{
+"name": "aufgabe_anzeige",
+"args": "a schule.aufgabe, p_mit_tipp boolean",
+"md5": "5e7ebe56323406ffd847c391cae55edd",
+"zeichen": 546,
+"echt": true
+},
+{
+"name": "aufgabe_bedingung_schutz",
+"args": "",
+"md5": "ff71b0fe7815eb01de494b15e5b825de",
+"zeichen": 646,
+"echt": false
+},
+{
+"name": "aufgabe_schutz",
+"args": "",
+"md5": "e4f97b9d3c2904127ac5031c23ef7ba0",
+"zeichen": 510,
+"echt": true
+},
+{
+"name": "aufgabe_schwer_zaehlt",
+"args": "a schule.aufgabe",
+"md5": "a04495623c25a2a33be7fc83ab39b450",
+"zeichen": 1216,
+"echt": true
+},
+{
+"name": "aufgabe_verstehen",
+"args": "a schule.aufgabe",
+"md5": "a5fcd184dca665a9ce898257f107d2a3",
+"zeichen": 846,
+"echt": true
+},
+{
+"name": "aufgabe_zaehlt",
+"args": "a schule.aufgabe",
+"md5": "fbd4cf0ee2ffd7eb93ab0102d6d11eb6",
+"zeichen": 200,
+"echt": true
+},
+{
+"name": "bed_gueltig",
+"args": "p_frage jsonb, p_loesung jsonb",
+"md5": "e21aaef7d6122db7357beefee80f993c",
+"zeichen": 149,
+"echt": false
+},
+{
+"name": "cockpit_bearbeitungen",
+"args": "p_l bigint, p_von date",
+"md5": "95ec3862ceb0a051fd1e0789ee3be872",
+"zeichen": 3932,
+"echt": true
+},
+{
+"name": "cockpit_beobachten_setzen",
+"args": "p_l bigint, p_e bigint, p_lz text, p_zurueck boolean, p_von text, p_anfrage text, p_beob_id bigint",
+"md5": "d43287d6201f8bb7430bdf807b1dfeff",
+"zeichen": 3689,
+"echt": true
+},
+{
+"name": "cockpit_besprechung_ablegen",
+"args": "p_b bigint",
+"md5": "5fda11dcd4418aa8eae9db74b4fced54",
+"zeichen": 690,
+"echt": true
+},
+{
+"name": "cockpit_besprechung_aufruf",
+"args": "p_l bigint, p_daten jsonb, p_von text",
+"md5": "97f5096330e0f09da9bb6b7e304e3fda",
+"zeichen": 3165,
+"echt": true
+},
+{
+"name": "cockpit_besprechung_etappe_setzen",
+"args": "p_l bigint, p_e bigint, p_lz text, p_entfernen boolean, p_von text",
+"md5": "bdb75e3bdb8a2322f8c7e46ff0e34f43",
+"zeichen": 4819,
+"echt": true
+},
+{
+"name": "cockpit_besprechung_lesen",
+"args": "p_l bigint, p_b bigint",
+"md5": "938cfdbec7fe2aa6f6e29a1e96796450",
+"zeichen": 5114,
+"echt": true
+},
+{
+"name": "cockpit_besprochen_setzen",
+"args": "p_l bigint, p_b bigint, p_e bigint, p_lz text, p_zurueck boolean, p_von text",
+"md5": "1bff1207442f33708a4e535a57de1676",
+"zeichen": 3862,
+"echt": true
+},
+{
+"name": "cockpit_besprochen_stand",
+"args": "p_l bigint",
+"md5": "32f9e3f054407cc784df0662b7d730a0",
+"zeichen": 1709,
+"echt": true
+},
+{
+"name": "cockpit_fehler_aufgaben",
+"args": "p_l bigint, p_e bigint, p_lz text, p_nach timestamp with time zone, p_bis timestamp with time zone",
+"md5": "8cd8845f3bd1dee622481a8000033c06",
+"zeichen": 975,
+"echt": true
+},
+{
+"name": "cockpit_fenster",
+"args": "p_l bigint",
+"md5": "7481906e95b63d574c8abececfb7e5d1",
+"zeichen": 613,
+"echt": true
+},
+{
+"name": "cockpit_lesen",
+"args": "p_l bigint",
+"md5": "40675eef19982ae0d0612dfaeba92729",
+"zeichen": 13064,
+"echt": true
+},
+{
+"name": "cockpit_nachpruefung",
+"args": "p_l bigint, p_e bigint, p_lz text, p_seit timestamp with time zone, p_stufe smallint, p_ohne bigint[]",
+"md5": "e3e10c72b9a589e4f37a3433b1279b77",
+"zeichen": 5753,
+"echt": true
+},
+{
+"name": "cockpit_nachpruefung_np0",
+"args": "p_l bigint, p_e bigint, p_lz text, p_seit timestamp with time zone, p_stufe smallint, p_ohne bigint[]",
+"md5": "ef9def64a4f739d3167fc11e5062ec3e",
+"zeichen": 5013,
+"echt": true
+},
+{
+"name": "cockpit_neue_aufgabe",
+"args": "p_l bigint, p_e bigint, p_lz text, p_stufe smallint, p_ohne bigint[]",
+"md5": "ee97de60033663adb260526a3abfb86c",
+"zeichen": 1058,
+"echt": true
+},
+{
+"name": "cockpit_np_aufgabe",
+"args": "a schule.aufgabe, p_ohne bigint[]",
+"md5": "bbdd58d9a55c17b53869fc798b1c6592",
+"zeichen": 685,
+"echt": true
+},
+{
+"name": "cockpit_np_karten",
+"args": "p_l bigint, p_einheit bigint",
+"md5": "8712105d566d29c657a880fa42f97771",
+"zeichen": 319,
+"echt": true
+},
+{
+"name": "cockpit_np_karten_np0",
+"args": "p_l bigint, p_einheit bigint",
+"md5": "3e1d097e57a651cf0004f4fbe8622c75",
+"zeichen": 4190,
+"echt": true
+},
+{
+"name": "cockpit_np_seither",
+"args": "p_l bigint, p_e bigint, p_lz text, p_seit timestamp with time zone",
+"md5": "d217aa41745fa2bf090c2226ad5e57b4",
+"zeichen": 875,
+"echt": true
+},
+{
+"name": "cockpit_s3_etappe",
+"args": "p_l bigint, p_e bigint, p_lz text",
+"md5": "9fc33451c8d11ab097cdda948ada28db",
+"zeichen": 3259,
+"echt": true
+},
+{
+"name": "cockpit_s3_flug",
+"args": "p_l bigint, p_e bigint, p_thema bigint",
+"md5": "a790db90c734c549d5e14d05c6445de4",
+"zeichen": 1997,
+"echt": true
+},
+{
+"name": "cockpit_ueblich",
+"args": "p_l bigint, p_e bigint, p_lz text, p_stufe smallint",
+"md5": "d4c23fb6c788f99eccc71715e855517f",
+"zeichen": 1397,
+"echt": true
+},
+{
+"name": "cockpit_versuch_erstwert",
+"args": "",
+"md5": "d002c51fe24ecac35e29101f7a456d4c",
+"zeichen": 1501,
+"echt": true
+},
+{
+"name": "cockpit_zahlendreher",
+"args": "p_antwort jsonb, p_loesung jsonb",
+"md5": "08bd804ae747ceeeee8f5b4e09375b92",
+"zeichen": 852,
+"echt": true
+},
+{
+"name": "einheit_lesen_intern",
+"args": "p_lernender bigint, p_einheit bigint",
+"md5": "0b6da52eddfd37702e33d114ecb67623",
+"zeichen": 4537,
+"echt": true
+},
+{
+"name": "einheit_pruefen_sichtbar",
+"args": "p_schluessel text, p_lernender bigint, p_einheit bigint",
+"md5": "9a2ebd61a2be300630eb785fa51ea0e4",
+"zeichen": 756,
+"echt": true
+},
+{
+"name": "einheit_schutz",
+"args": "",
+"md5": "181bc885756138db38e8c3ed8d9b9d35",
+"zeichen": 375,
+"echt": true
+},
+{
+"name": "einheit_von_aufgabe",
+"args": "p_aufgabe bigint",
+"md5": "04144ee8e07e58dd63d1b1f58846e440",
+"zeichen": 217,
+"echt": true
+},
+{
+"name": "eintrag_lernbereich",
+"args": "p_eintrag bigint",
+"md5": "c11b745371fd0c06008c990467a0d5f6",
+"zeichen": 519,
+"echt": true
+},
+{
+"name": "etappe_fertig",
+"args": "k schule.karte_stand, p_status text",
+"md5": "90320fb91eed7417470c83545e3e48a8",
+"zeichen": 308,
+"echt": true
+},
+{
+"name": "etappe_heute_beantwortet",
+"args": "p_l bigint, p_e bigint, p_lz text",
+"md5": "2f7b6ede8b91c4f3dcd9ab75e7b268b7",
+"zeichen": 430,
+"echt": true
+},
+{
+"name": "etappe_jetzt",
+"args": "p_l bigint, p_e bigint",
+"md5": "3c078ee480f87e43e442eee870ea25dc",
+"zeichen": 473,
+"echt": true
+},
+{
+"name": "etappen_alle",
+"args": "p_e bigint",
+"md5": "de86e924f30fce384832348fc14ec230",
+"zeichen": 288,
+"echt": true
+},
+{
+"name": "etappen_stand",
+"args": "p_lernender bigint, p_einheit bigint",
+"md5": "98657ea3adc1bb2aad2bacf8f9ad43bd",
+"zeichen": 3445,
+"echt": true
+},
+{
+"name": "etappen_wenig_frisch",
+"args": "p_grenze integer",
+"md5": "9e7f71e66f8b926f450a7b95eeb09065",
+"zeichen": 1154,
+"echt": true
+},
+{
+"name": "expedition_angebot_ausloesen",
+"args": "",
+"md5": "ef175bcba2cd2386b8c822cdc0357b8a",
+"zeichen": 415,
+"echt": true
+},
+{
+"name": "expedition_angebot_json",
+"args": "p_l bigint, p_x bigint",
+"md5": "93041e19dc0ec4fe5d752ef1455f6bb1",
+"zeichen": 498,
+"echt": true
+},
+{
+"name": "expedition_angebot_pruefen",
+"args": "p_l bigint, p_thema bigint",
+"md5": "0b91b004fe60804aa7b1b275945bd305",
+"zeichen": 325,
+"echt": true
+},
+{
+"name": "expedition_buchen",
+"args": "p_l bigint, p_aufgabe bigint, p_richtig boolean, p_hilfe smallint, p_anlauf smallint, p_zeit timestamp with time zone",
+"md5": "6390cfdf02ae4c9b5dd2af7840c00733",
+"zeichen": 1524,
+"echt": true
+},
+{
+"name": "expedition_etappe",
+"args": "p_l bigint, a schule.aufgabe",
+"md5": "deb5a146911d7f5ada4ca04b45b0da82",
+"zeichen": 601,
+"echt": true
+},
+{
+"name": "expedition_fehlerfrei",
+"args": "p_l bigint, p_x bigint",
+"md5": "8adc4b2e710131abee1881a947c29ad3",
+"zeichen": 527,
+"echt": true
+},
+{
+"name": "expedition_importieren",
+"args": "p jsonb, p_status text",
+"md5": "b0f7bee5497d43a77b6755a2ba2f5a78",
+"zeichen": 7837,
+"echt": true
+},
+{
+"name": "expedition_lerntag_ausloesen",
+"args": "",
+"md5": "20a1d973281af05e0fd023b21d33e537",
+"zeichen": 361,
+"echt": true
+},
+{
+"name": "expedition_sichtbar",
+"args": "p_lernender bigint, x schule.expedition",
+"md5": "0b18870ac9f50d3fe2e512c5c2ed02db",
+"zeichen": 342,
+"echt": true
+},
+{
+"name": "expedition_spaeter",
+"args": "p_l bigint, p_x bigint",
+"md5": "6252e52630efff207f1659ceab3de701",
+"zeichen": 530,
+"echt": true
+},
+{
+"name": "expedition_staffel",
+"args": "p_l bigint",
+"md5": "457eff696c237031c92fa672451c966c",
+"zeichen": 896,
+"echt": true
+},
+{
+"name": "expedition_staffel_nachziehen",
+"args": "p_l bigint",
+"md5": "ad6d3a8bc21ae346ef6b5cd13ad02032",
+"zeichen": 2075,
+"echt": true
+},
+{
+"name": "expedition_stand",
+"args": "p_l bigint",
+"md5": "a25b8e93234d77fea5675e7d4bbb61a5",
+"zeichen": 1352,
+"echt": true
+},
+{
+"name": "expedition_teil_erledigt",
+"args": "p_lernender bigint, p_aufgabe bigint",
+"md5": "9d57f698a749c3e0a76ee83ffd408cdb",
+"zeichen": 391,
+"echt": true
+},
+{
+"name": "expedition_voraussetzungen_ok",
+"args": "p_lernender bigint, x schule.expedition",
+"md5": "fa925b82cd798e1121d98bde982a39a4",
+"zeichen": 711,
+"echt": true
+},
+{
+"name": "expedition_wartend",
+"args": "p_l bigint",
+"md5": "99fba2b9273df9264f917ccf75621392",
+"zeichen": 1104,
+"echt": true
+},
+{
+"name": "expedition_zustand",
+"args": "p_lernender bigint, x schule.expedition",
+"md5": "896b52f1480397fb59a60eded66f6b43",
+"zeichen": 931,
+"echt": true
+},
+{
+"name": "expeditionen_alle",
+"args": "",
+"md5": "1f17bdabb59b887498605322497c4a16",
+"zeichen": 928,
+"echt": true
+},
+{
+"name": "expeditionen_kind",
+"args": "p_lernender bigint",
+"md5": "312e2565e41fb0c4e62075f00fe5b05c",
+"zeichen": 2789,
+"echt": true
+},
+{
+"name": "fehlbild_finden",
+"args": "a schule.aufgabe, p_antwort jsonb",
+"md5": "97b30ffc44debb3f2a50c739ce2c7a94",
+"zeichen": 3007,
+"echt": true
+},
+{
+"name": "fehlbild_probeantwort",
+"args": "a schule.aufgabe, p_art text, p_luecke integer, p_wert text",
+"md5": "1a9832166bedd39ae429d4a957303129",
+"zeichen": 697,
+"echt": true
+},
+{
+"name": "fehler_endgueltig_am",
+"args": "v schule.versuch",
+"md5": "a69e35e38ac967a0b1afaa379efea00e",
+"zeichen": 966,
+"echt": true
+},
+{
+"name": "fehlerkarte_ab",
+"args": "p_l bigint",
+"md5": "f6296bf58bdd7969dffb3c406af877bc",
+"zeichen": 491,
+"echt": true
+},
+{
+"name": "fehlerkarte_an",
+"args": "p_l bigint",
+"md5": "8dbba9756b2419599ee4078130466ff1",
+"zeichen": 365,
+"echt": true
+},
+{
+"name": "fehlerkarte_faellig",
+"args": "p_l bigint, p_a bigint, p_zuletzt timestamp with time zone",
+"md5": "f8a654451c4381265eac0de559d8dfab",
+"zeichen": 757,
+"echt": true
+},
+{
+"name": "fehlerkarte_regel",
+"args": "p text, p_std integer",
+"md5": "49f598492caa3657721d67b5148ffb55",
+"zeichen": 392,
+"echt": true
+},
+{
+"name": "fehlerkarte_serie",
+"args": "p_l bigint, p_a bigint",
+"md5": "eceaf01e378ecf4264dbabcafdc2d7ba",
+"zeichen": 623,
+"echt": true
+},
+{
+"name": "flug_abschluss",
+"args": "p_l bigint, p_sitzung bigint",
+"md5": "2a495ace8ca7a77c727a7f3c09c62d2e",
+"zeichen": 183,
+"echt": false
+},
+{
+"name": "flug_im_ort",
+"args": "p_l bigint, p_block bigint, p_thema bigint",
+"md5": "945e1648ace62a75a4f58d3e7fccec07",
+"zeichen": 736,
+"echt": true
+},
+{
+"name": "flug_karte",
+"args": "p_l bigint, p_block bigint, p_thema bigint",
+"md5": "68cfd771eea5255ac9443c6707e8446b",
+"zeichen": 871,
+"echt": true
+},
+{
+"name": "flug_nachtest",
+"args": "p_lernender bigint, p_einheit bigint",
+"md5": "be8693e45c06a7db53138f0b2b3ca4ad",
+"zeichen": 440,
+"echt": true
+},
+{
+"name": "flug_ohne_test",
+"args": "p_l bigint, p_einheit bigint",
+"md5": "83b3983190930c3a9e1535193b32c97b",
+"zeichen": 418,
+"echt": true
+},
+{
+"name": "heute_bis",
+"args": "p_l bigint",
+"md5": "167515621be1bffe3f7106dfa5ab3a77",
+"zeichen": 312,
+"echt": true
+},
+{
+"name": "heute_selbst",
+"args": "p_l bigint",
+"md5": "1ad85dc67903886e5503c9be4c1eca43",
+"zeichen": 526,
+"echt": true
+},
+{
+"name": "heute_tag",
+"args": "p_l bigint",
+"md5": "142bee4f9f5dd1c758a183e0c1e66ef4",
+"zeichen": 265,
+"echt": true
+},
+{
+"name": "ist_leiter",
+"args": "p_schluessel text",
+"md5": "56236b35e9112e1214eb59996ba3d392",
+"zeichen": 468,
+"echt": true
+},
+{
+"name": "ist_lern",
+"args": "p_schluessel text",
+"md5": "f18ade47cfa871ba3aea9b70e919fbcd",
+"zeichen": 185,
+"echt": true
+},
+{
+"name": "ist_plan",
+"args": "r schule.route",
+"md5": "687d276882f88d15a076f90d0bb4a31a",
+"zeichen": 239,
+"echt": true
+},
+{
+"name": "karte_anwenden_noetig",
+"args": "p_einheit bigint, p_lz text",
+"md5": "a0b387b54d28329456dcecccfc4069eb",
+"zeichen": 385,
+"echt": true
+},
+{
+"name": "karte_anwenden_ok",
+"args": "k schule.karte_stand",
+"md5": "04dd1319bd64178b4124e3b7f1d9c269",
+"zeichen": 371,
+"echt": true
+},
+{
+"name": "karte_anwenden_pflicht",
+"args": "k schule.karte_stand, p_einheit bigint, p_lz text",
+"md5": "2a17166f24d894721b5339dc0118ccd5",
+"zeichen": 359,
+"echt": true
+},
+{
+"name": "karte_bearbeitungen",
+"args": "p_l bigint, p_e bigint, p_lz text",
+"md5": "f1662f323e4ca7ce33da8c87bd05cf55",
+"zeichen": 469,
+"echt": true
+},
+{
+"name": "karte_buchen",
+"args": "p_l bigint, p_aufgabe bigint, p_richtig boolean, p_hilfe smallint, p_zeit timestamp with time zone",
+"md5": "15e43cda7934d1616e9f74f3744e37a5",
+"zeichen": 5025,
+"echt": true
+},
+{
+"name": "karte_faellig",
+"args": "k schule.karte_stand",
+"md5": "47b61dd27b7311b5f50eb1fcf4d6436b",
+"zeichen": 807,
+"echt": true
+},
+{
+"name": "karte_faellig_machen",
+"args": "p_l bigint, p_einheit bigint, p_lz text, p_zeit timestamp with time zone",
+"md5": "e9e2157f7cd922d49c1f00fb716ece36",
+"zeichen": 731,
+"echt": true
+},
+{
+"name": "karte_landet",
+"args": "k schule.karte_stand",
+"md5": "012846b2110d7bae103742b7db73cb4e",
+"zeichen": 838,
+"echt": true
+},
+{
+"name": "karte_np_takt",
+"args": "",
+"md5": "b165b9651d20a03a44beae8a3bc877d3",
+"zeichen": 1184,
+"echt": true
+},
+{
+"name": "karte_schwer_noetig",
+"args": "p_einheit bigint, p_lz text",
+"md5": "2e05ce6ff17661097959fd9bfd279232",
+"zeichen": 368,
+"echt": true
+},
+{
+"name": "karte_sicher",
+"args": "k schule.karte_stand",
+"md5": "3b1571ceecb94b6a82ff5bb152256abc",
+"zeichen": 1698,
+"echt": true
+},
+{
+"name": "karte_typen_noetig",
+"args": "p_einheit bigint, p_lz text",
+"md5": "45f0ae3d399c9b177be3ca6c2f67908b",
+"zeichen": 392,
+"echt": true
+},
+{
+"name": "karte_verstehen_noetig",
+"args": "p_einheit bigint, p_lz text",
+"md5": "af219d0e66f8ec6da5710b5078a33d0f",
+"zeichen": 387,
+"echt": true
+},
+{
+"name": "karte_verstehen_ok",
+"args": "k schule.karte_stand",
+"md5": "bad361dd1c09c78da92f28c3fbb6a6dd",
+"zeichen": 373,
+"echt": true
+},
+{
+"name": "karte_verstehen_pflicht",
+"args": "k schule.karte_stand, p_l bigint, p_einheit bigint, p_lz text",
+"md5": "c370908c9818fb0578cc0ce23e16410f",
+"zeichen": 443,
+"echt": true
+},
+{
+"name": "karte_wdh_ereignis",
+"args": "",
+"md5": "fe23b069aa7ae233f21d2db7e59a12b6",
+"zeichen": 7664,
+"echt": true
+},
+{
+"name": "karte_wdh_in",
+"args": "k schule.karte_stand",
+"md5": "1aa3bd2dbc1262ca963cd0ffdfdaa331",
+"zeichen": 843,
+"echt": true
+},
+{
+"name": "karte_wdh_zaehler",
+"args": "",
+"md5": "fd1a063e889eabacf054951607470f93",
+"zeichen": 1517,
+"echt": true
+},
+{
+"name": "karte_ziel",
+"args": "p_einheit bigint, p_lz text",
+"md5": "6edf5a241bdc67496f3e6336ba1e28ce",
+"zeichen": 362,
+"echt": true
+},
+{
+"name": "kind_gruppe",
+"args": "p_l bigint",
+"md5": "4662d6ffae5dc1f7a8d77731d2d839ff",
+"zeichen": 309,
+"echt": true
+},
+{
+"name": "kind_heute",
+"args": "p_l bigint",
+"md5": "734381c3f2394f5c30be357b86eb9e01",
+"zeichen": 253,
+"echt": true
+},
+{
+"name": "kind_s1_flug_gesetzt",
+"args": "p_l bigint, p_e bigint",
+"md5": "dc6e571472fd8b7c538e33e5237597c6",
+"zeichen": 672,
+"echt": true
+},
+{
+"name": "kind_zweig",
+"args": "p_schulart text, p_zweig text",
+"md5": "b5cea0cfe0b5469d69f9b7fb35b20698",
+"zeichen": 339,
+"echt": true
+},
+{
+"name": "landung_bonus",
+"args": "p_l bigint, p_e bigint, p_lz text, p_landung jsonb",
+"md5": "e0303795965ef906b77443c7a3e4cf87",
+"zeichen": 1358,
+"echt": true
+},
+{
+"name": "landung_speichern",
+"args": "p_l bigint, p_e bigint, p_lz text",
+"md5": "bc237648cbb6041df8ed01219aa5935c",
+"zeichen": 557,
+"echt": true
+},
+{
+"name": "landung_zaehlen",
+"args": "p_l bigint, p_e bigint, p_lz text",
+"md5": "ebd396ed3131e83e2aca0ddbfa11f115",
+"zeichen": 3916,
+"echt": true
+},
+{
+"name": "lehrplan_matrix",
+"args": "p_kinder bigint[], p_kindsicht boolean",
+"md5": "2b1673ca5b17bf4294305a5e4efa0d81",
+"zeichen": 5007,
+"echt": true
+},
+{
+"name": "lehrplan_matrix_lk",
+"args": "p_r jsonb, p_kind bigint",
+"md5": "de2621f1bdf8cb4cf12ef3d78df20bf3",
+"zeichen": 2546,
+"echt": true
+},
+{
+"name": "lehrplan_rolle_setzen",
+"args": "p_daten jsonb",
+"md5": "1047723d74b33491ee783bddb2ba6efd",
+"zeichen": 3154,
+"echt": true
+},
+{
+"name": "lehrplan_sicht",
+"args": "p_schluessel text, p_daten jsonb",
+"md5": "b36348f796dece765413323a2e497813",
+"zeichen": 623,
+"echt": true
+},
+{
+"name": "lehrplan_thema",
+"args": "p_thema bigint, p_kindsicht boolean",
+"md5": "021406d2bdbd8f2944ac4fc8e201a88a",
+"zeichen": 3109,
+"echt": true
+},
+{
+"name": "lehrplan_thema_lk",
+"args": "p_r jsonb, p_thema bigint, p_kind bigint, p_kindsicht boolean",
+"md5": "9b88975b1032c60ed7b0481e7aaee94c",
+"zeichen": 3160,
+"echt": true
+},
+{
+"name": "lehrplan_zuordnung_json",
+"args": "",
+"md5": "94773e49cfe80838e75070ce3784bc99",
+"zeichen": 914,
+"echt": true
+},
+{
+"name": "lern_datum",
+"args": "p_l bigint, p_zeit timestamp with time zone",
+"md5": "7e9f72e5a7936c64f087957654affb5a",
+"zeichen": 300,
+"echt": true
+},
+{
+"name": "lern_ich",
+"args": "p_schluessel text",
+"md5": "213f56d346e5c15a17ebae668c8efadc",
+"zeichen": 632,
+"echt": true
+},
+{
+"name": "lerntag_aus_versuch",
+"args": "",
+"md5": "cb9c23ae8732caa8d5ec943c25e425be",
+"zeichen": 704,
+"echt": true
+},
+{
+"name": "lerntage_seit",
+"args": "p_lernender bigint, p_seit timestamp with time zone",
+"md5": "e1a43fd30e6ebc58a8fa0f4d7878f7e1",
+"zeichen": 359,
+"echt": true
+},
+{
+"name": "lernziel_rueckfall",
+"args": "",
+"md5": "4d6868407dd3dfc586b638d65d213593",
+"zeichen": 694,
+"echt": true
+},
+{
+"name": "lernziele_anlegen",
+"args": "p_lernender bigint, p_einheit bigint",
+"md5": "cb62768c875edddad4ca50be8176f0ac",
+"zeichen": 1420,
+"echt": true
+},
+{
+"name": "loesung_sicht",
+"args": "a schule.aufgabe",
+"md5": "28bf119fd5d521f2ea8c8f593b280894",
+"zeichen": 471,
+"echt": true
+},
+{
+"name": "misch_buchen",
+"args": "p_l bigint, p_aufgabe bigint, p_richtig boolean, p_hilfe smallint, p_zeit timestamp with time zone",
+"md5": "38d25e63ce6a2b89b9d727dbdaa7bb7e",
+"zeichen": 3538,
+"echt": true
+},
+{
+"name": "misch_gueltig",
+"args": "p_lernender bigint, a schule.aufgabe, p jsonb",
+"md5": "fafe601dbd5308b447dd740aaa5fab1e",
+"zeichen": 1910,
+"echt": true
+},
+{
+"name": "misch_takt",
+"args": "p_l bigint",
+"md5": "d2b4bb3bc3af55b1063e30408b1d0c77",
+"zeichen": 1527,
+"echt": true
+},
+{
+"name": "mischkarten",
+"args": "p_lernender bigint, p_einheit bigint, p_anzahl integer",
+"md5": "3611498d3abfbd51fdff56df37893aed",
+"zeichen": 9148,
+"echt": true
+},
+{
+"name": "mischkarten_waehlen",
+"args": "p_lernender bigint, p_einheit bigint, p_anzahl integer",
+"md5": "f27fa87da9965e026dea9086ff862ca8",
+"zeichen": 2423,
+"echt": true
+},
+{
+"name": "nachbessern",
+"args": "p_l bigint",
+"md5": "5ce2eca0abb2dce680798b79bb53d966",
+"zeichen": 1888,
+"echt": true
+},
+{
+"name": "nachbessern_folge_noetig",
+"args": "p_einheit bigint, p_lz text",
+"md5": "332f57a1f0945b178dfe5690728a4161",
+"zeichen": 230,
+"echt": true
+},
+{
+"name": "nachbessern_start",
+"args": "p_kont jsonb, p_nb jsonb",
+"md5": "007c6ffa9d1ee52dc07187ae65defe1f",
+"zeichen": 1235,
+"echt": true
+},
+{
+"name": "nachtest_auswahl",
+"args": "p_l bigint, p_e bigint, p_lz text, p_anzahl integer",
+"md5": "22434dbe99338015d5e110165a31000d",
+"zeichen": 1463,
+"echt": true
+},
+{
+"name": "nachtest_einstufung",
+"args": "p_richtig integer, p_gesamt integer",
+"md5": "95b0aa36264ca707710f111c9c043601",
+"zeichen": 577,
+"echt": true
+},
+{
+"name": "nachtest_je_etappe",
+"args": "p_pflicht integer",
+"md5": "e78452584da8b4eeb1534defd49ca325",
+"zeichen": 326,
+"echt": true
+},
+{
+"name": "nachtest_stand",
+"args": "p_lernender bigint, p_einheit bigint",
+"md5": "6ce769412363276dc394d04ab25cce3c",
+"zeichen": 4124,
+"echt": true
+},
+{
+"name": "np_runde_ab",
+"args": "",
+"md5": "12f6c62b9e745dfe5f02a15418491a9c",
+"zeichen": 235,
+"echt": true
+},
+{
+"name": "np_runde_ergaenzen",
+"args": "p_l bigint, p_tag date",
+"md5": "96c3801be7faca44ea2ac15a03db8302",
+"zeichen": 2835,
+"echt": true
+},
+{
+"name": "offene_entscheiden",
+"args": "p_l bigint, p_ausser bigint",
+"md5": "ef70bfe9aed19ae6437f63911702d58c",
+"zeichen": 961,
+"echt": true
+},
+{
+"name": "ort_stand",
+"args": "p_lernender bigint, p_block bigint",
+"md5": "7c10aba09629315e645bc782d6fd26fd",
+"zeichen": 2871,
+"echt": true
+},
+{
+"name": "pflicht_lernziele",
+"args": "p_l bigint, p_e bigint",
+"md5": "af63cc4b044336823f66ef3902f100eb",
+"zeichen": 991,
+"echt": true
+},
+{
+"name": "pflicht_schluessel",
+"args": "p_l bigint",
+"md5": "6da7f5f0cee36df81b30784ab1b5a9eb",
+"zeichen": 384,
+"echt": true
+},
+{
+"name": "regelbezug_antwort",
+"args": "a schule.aufgabe, p_antwort jsonb, p_richtig boolean, p_endgueltig boolean",
+"md5": "8f7d77570dee2e605565f4b59469f9f2",
+"zeichen": 726,
+"echt": true
+},
+{
+"name": "regelbezug_schutz",
+"args": "",
+"md5": "a8afe7b183d5e0619a429757e05eacb3",
+"zeichen": 538,
+"echt": true
+},
+{
+"name": "reise_etappe_stand",
+"args": "k schule.karte_stand",
+"md5": "549cc3a68f59f2a7ad9cf6cc3cb96942",
+"zeichen": 493,
+"echt": true
+},
+{
+"name": "reise_karte",
+"args": "p_l bigint",
+"md5": "eb7a1063a13a9eece37d67e16bedaa70",
+"zeichen": 8617,
+"echt": true
+},
+{
+"name": "reiseoptionen",
+"args": "p_lernender bigint",
+"md5": "76905a7e818777e5126a35af826c8ab6",
+"zeichen": 2414,
+"echt": true
+},
+{
+"name": "rk_d_basis",
+"args": "p_l bigint",
+"md5": "bb04b376ed8e9d1c6045cba47171800f",
+"zeichen": 2594,
+"echt": true
+},
+{
+"name": "sieht",
+"args": "p_schluessel text, p_lernender bigint",
+"md5": "52c9bfc12089300a1d0497219c4c6dcd",
+"zeichen": 610,
+"echt": true
+},
+{
+"name": "sterne_aufruf_zaehlen",
+"args": "",
+"md5": "53255598f996435ab6932463685f5346",
+"zeichen": 351,
+"echt": true
+},
+{
+"name": "sterne_aus_versuch",
+"args": "",
+"md5": "d27cff0a448bbb37acfcc204e84b06dc",
+"zeichen": 1787,
+"echt": true
+},
+{
+"name": "sterne_regel",
+"args": "p text",
+"md5": "b557bc980f872e4b8438ef90b35d7f1e",
+"zeichen": 426,
+"echt": true
+},
+{
+"name": "stufe3_uebungen_markieren",
+"args": "p_uebungen jsonb",
+"md5": "bab26eba834f73492bf0142d157352db",
+"zeichen": 1157,
+"echt": true
+},
+{
+"name": "stufe_etappen",
+"args": "p_l bigint, p_e bigint",
+"md5": "6b17b7d5e777c623dbd72580cd8cec8d",
+"zeichen": 664,
+"echt": true
+},
+{
+"name": "test_abschliessen_intern",
+"args": "p_lernender bigint, p_daten jsonb",
+"md5": "9eceffa5171517148bd373a3755e0919",
+"zeichen": 8148,
+"echt": true
+},
+{
+"name": "test_antwort_intern",
+"args": "p_lernender bigint, p_daten jsonb",
+"md5": "95a68f1b43d65a16ac1ae67b120c57b0",
+"zeichen": 1756,
+"echt": true
+},
+{
+"name": "test_bereit",
+"args": "p_l bigint, p_e bigint",
+"md5": "70d15ceea0b61ee7a4d2ef3476ff6698",
+"zeichen": 5739,
+"echt": true
+},
+{
+"name": "test_starten_intern",
+"args": "p_lernender bigint, p_daten jsonb",
+"md5": "61b22bb14e01ae6a076cf78e54ef4db1",
+"zeichen": 12239,
+"echt": true
+},
+{
+"name": "thema_einheit",
+"args": "p_thema bigint",
+"md5": "fee2e76f5266fbf9b79ae2ca5726068b",
+"zeichen": 290,
+"echt": true
+},
+{
+"name": "thema_familie",
+"args": "p_thema bigint",
+"md5": "36c9b01d8df72761a8b5f422ed11b409",
+"zeichen": 255,
+"echt": true
+},
+{
+"name": "thema_jahrgang",
+"args": "p_thema bigint",
+"md5": "8ef7efbf725b37f50a03b7090a1d7eab",
+"zeichen": 711,
+"echt": true
+},
+{
+"name": "thema_kann_schon",
+"args": "p_l bigint, p_thema bigint",
+"md5": "1e3d30e2cc2a0846637e16e6824503af",
+"zeichen": 504,
+"echt": true
+},
+{
+"name": "thema_kann_wdh",
+"args": "p_l bigint, p_thema bigint",
+"md5": "63ed5f84175b3d596a40df2dca119cd4",
+"zeichen": 482,
+"echt": true
+},
+{
+"name": "thema_klasse_fuer",
+"args": "p_jahrgang jsonb, p_sa text",
+"md5": "f1252ac6bccb7e7ee317cd8b053bfd60",
+"zeichen": 912,
+"echt": true
+},
+{
+"name": "thema_klassen",
+"args": "p_thema bigint, p_schulart text, p_zweig text, p_kurz boolean",
+"md5": "547b61b72836ae430ca7c5fa4b885fb9",
+"zeichen": 1413,
+"echt": true
+},
+{
+"name": "thema_klassen_alle",
+"args": "p_schulart text, p_zweig text, p_kurz boolean",
+"md5": "ac827649398434f690f3924a5d7a5e88",
+"zeichen": 1456,
+"echt": true
+},
+{
+"name": "thema_klassen_kind",
+"args": "p_thema bigint, p_kind bigint",
+"md5": "62683b03c1510250c874231084c0b282",
+"zeichen": 1600,
+"echt": true
+},
+{
+"name": "thema_stand",
+"args": "p_l bigint, p_thema bigint",
+"md5": "5e998a1a2a4f9fcc96d38e305e2bd712",
+"zeichen": 1486,
+"echt": true
+},
+{
+"name": "thema_stufe",
+"args": "p_l bigint, p_thema bigint",
+"md5": "8383884033dd220f94c79f7493fd839d",
+"zeichen": 4134,
+"echt": true
+},
+{
+"name": "thema_teil_json",
+"args": "p_thema bigint",
+"md5": "abe58421bb6734808e3fd73697a1b192",
+"zeichen": 479,
+"echt": true
+},
+{
+"name": "tl_kind_stand",
+"args": "p_einheiten bigint[], p_bloecke_neu bigint[], p_themen bigint[]",
+"md5": "1277ca052635b395b195ec2c895bfaf0",
+"zeichen": 3263,
+"echt": true
+},
+{
+"name": "tl_ort_stamm",
+"args": "p_block bigint",
+"md5": "37edd111f3789d7bf438d20731e77082",
+"zeichen": 583,
+"echt": true
+},
+{
+"name": "tl_reise_abgebildet",
+"args": "p jsonb",
+"md5": "bb43b5d21f9d5fbfb50994f61e24fc1c",
+"zeichen": 961,
+"echt": true
+},
+{
+"name": "ueb_ganz",
+"args": "p text",
+"md5": "1d412c886e30ada1343fcd44aacc1d27",
+"zeichen": 346,
+"echt": true
+},
+{
+"name": "ueb_s1_etappen",
+"args": "p_l bigint",
+"md5": "7956df825b21894451742ae638620249",
+"zeichen": 8505,
+"echt": true
+},
+{
+"name": "ueb_s1_r3",
+"args": "p_l bigint",
+"md5": "88c9065754b0c20b47ef1ccf8c53319b",
+"zeichen": 1008,
+"echt": true
+},
+{
+"name": "ueb_s1_wdh_tage",
+"args": "p_l bigint",
+"md5": "10b94136107c7f1a25fc4250d297e366",
+"zeichen": 9664,
+"echt": true
+},
+{
+"name": "ueb_s2_etappen",
+"args": "p_l bigint",
+"md5": "9c74e4fd8bec61c919df8ea10bd7dac7",
+"zeichen": 16261,
+"echt": true
+},
+{
+"name": "ueb_s2_karte",
+"args": "p_leiter boolean, p_l bigint",
+"md5": "c45f6cd5a34d174305d8efc1b3ea8f02",
+"zeichen": 1799,
+"echt": true
+},
+{
+"name": "ueb_s2_schleifen",
+"args": "p_l bigint",
+"md5": "4522f6bca8a65dbf61b98c15c1ca1a20",
+"zeichen": 2066,
+"echt": true
+},
+{
+"name": "ueb_s2_spruenge",
+"args": "p_l bigint",
+"md5": "c732793de7b1ccc4f7e5200f3071ea0a",
+"zeichen": 2189,
+"echt": true
+},
+{
+"name": "ueb_s2_wdh_tage",
+"args": "p_l bigint",
+"md5": "deac74c5796cf3587374237b5684db4f",
+"zeichen": 494,
+"echt": true
+},
+{
+"name": "ueb_s3_arten",
+"args": "p_l bigint",
+"md5": "715df168906c3c701ea6031f02ad75c4",
+"zeichen": 506,
+"echt": true
+},
+{
+"name": "ueb_s3_pruefung",
+"args": "p_l bigint",
+"md5": "1dc4e670279305fb9cb50822e341a547",
+"zeichen": 7573,
+"echt": true
+},
+{
+"name": "ueb_zaehler_zahl",
+"args": "j jsonb",
+"md5": "d6585db37ca1c6dda8c397fff3da213c",
+"zeichen": 858,
+"echt": true
+},
+{
+"name": "ueb_zeit",
+"args": "p text",
+"md5": "4fd9088fbdf817e3cec160f1118e2a83",
+"zeichen": 464,
+"echt": true
+},
+{
+"name": "uebung_pruefen_intern",
+"args": "p_lernender bigint, p_daten jsonb",
+"md5": "2ae0d814a2afc3cb700610bc55b11745",
+"zeichen": 11266,
+"echt": true
+},
+{
+"name": "uebung_pruefen_wd",
+"args": "p_l bigint, p_daten jsonb",
+"md5": "33a4d4c59a3ba72ab77c3df4d18f67f5",
+"zeichen": 4041,
+"echt": true
+},
+{
+"name": "verstehen_an",
+"args": "p_l bigint, p_schalter text",
+"md5": "37dc4d99df3503a614db4f9a939631bf",
+"zeichen": 371,
+"echt": true
+},
+{
+"name": "verstehen_korrektur_art",
+"args": "p_l bigint, p_e bigint, p_lz text",
+"md5": "a3744264994b066632fb193aed1ce08d",
+"zeichen": 843,
+"echt": true
+},
+{
+"name": "verstehen_regel",
+"args": "p text, p_std integer",
+"md5": "9ebdef63a3b8bc0aa9bc5e63310b5313",
+"zeichen": 390,
+"echt": true
+},
+{
+"name": "versuch_buchen",
+"args": "v schule.versuch",
+"md5": "5ad77df9d76c2662de6465c0860ed565",
+"zeichen": 983,
+"echt": true
+},
+{
+"name": "versuch_buchen_np0",
+"args": "v schule.versuch",
+"md5": "260513b3571419864c178c8090f0411a",
+"zeichen": 838,
+"echt": true
+},
+{
+"name": "versuch_dauer_merken",
+"args": "",
+"md5": "9df829cc44e33a6cae9473f017d0a7dd",
+"zeichen": 2344,
+"echt": true
+},
+{
+"name": "versuch_fehlbild",
+"args": "",
+"md5": "92ac8937a16da50581bedf2639fefab2",
+"zeichen": 674,
+"echt": true
+},
+{
+"name": "versuch_hilfe_merken",
+"args": "",
+"md5": "1b105ea06ba78164d07cf50d20346b29",
+"zeichen": 246,
+"echt": true
+},
+{
+"name": "versuch_karte",
+"args": "",
+"md5": "eb86506061295e76aeb1d9641d65a96d",
+"zeichen": 652,
+"echt": true
+},
+{
+"name": "versuch_misch_verfall",
+"args": "",
+"md5": "13f4a5a0e3d18285c3ad2dee832b5eca",
+"zeichen": 898,
+"echt": true
+},
+{
+"name": "versuch_test_wdh",
+"args": "",
+"md5": "45aa8d1f41a4991a7f935593be3c264b",
+"zeichen": 4441,
+"echt": true
+},
+{
+"name": "versuch_wertung",
+"args": "v schule.versuch",
+"md5": "c2f4a635b0885b114333d3a4cd6b35e5",
+"zeichen": 1738,
+"echt": true
+},
+{
+"name": "wd_regel",
+"args": "p text, p_std integer",
+"md5": "71627b1e5eacd0e94d27a1f5b91046df",
+"zeichen": 456,
+"echt": true
+},
+{
+"name": "wdh_ablegen",
+"args": "p_l bigint, p_e bigint, p_lz text",
+"md5": "5d5df80a733aa9dca9cc0c976f89b085",
+"zeichen": 3036,
+"echt": true
+},
+{
+"name": "wdh_aufgabe_da",
+"args": "p_l bigint, p_e bigint, p_lz text",
+"md5": "b4d043f1a10a4f668c9cb1e4cbbada71",
+"zeichen": 691,
+"echt": true
+},
+{
+"name": "wdh_aufgabe_da",
+"args": "p_e bigint, p_lz text",
+"md5": "7c9d9ddd38bbffbb9341f57e1bd31a23",
+"zeichen": 439,
+"echt": true
+},
+{
+"name": "wdh_aufgabe_waehlen",
+"args": "p_l bigint, p_e bigint, p_lz text, p_misch boolean",
+"md5": "2c3d5198dfbd724c06d0349a22a01689",
+"zeichen": 933,
+"echt": true
+},
+{
+"name": "wdh_aufgabe_waehlen_np0",
+"args": "p_l bigint, p_e bigint, p_lz text, p_misch boolean",
+"md5": "153d9c67908371adb6dc545072023285",
+"zeichen": 779,
+"echt": true
+},
+{
+"name": "wdh_fehler",
+"args": "k schule.karte_stand",
+"md5": "35fcd4670be0c02414ac46a20e5b4ea4",
+"zeichen": 663,
+"echt": true
+},
+{
+"name": "wdh_runde_groesse",
+"args": "p_l bigint, p_faellig integer",
+"md5": "818f1d3cc21d45bb2ae96f2ac81a298b",
+"zeichen": 625,
+"echt": true
+},
+{
+"name": "wdh_runde_holen",
+"args": "p_l bigint, p_tag date",
+"md5": "c95e14d2c5aa8b73c14cb50762bfd1d8",
+"zeichen": 510,
+"echt": true
+},
+{
+"name": "wdh_runde_holen_np0",
+"args": "p_l bigint, p_tag date",
+"md5": "51ae7db22f27758bf798ca7932399391",
+"zeichen": 2259,
+"echt": true
+},
+{
+"name": "wdh_runde_pruefen",
+"args": "p_l bigint, p_tag date",
+"md5": "fa61bc0b41f19bf8a16a5c257af10a3d",
+"zeichen": 789,
+"echt": true
+},
+{
+"name": "wdh_runde_sperre",
+"args": "p_l bigint",
+"md5": "fb05167acb951a0c2f4aec516fe8f93f",
+"zeichen": 209,
+"echt": true
+},
+{
+"name": "wdh_sperre_ab",
+"args": "p_l bigint",
+"md5": "cf56ab0c22c1aeae2dfe4900ef3b86e9",
+"zeichen": 477,
+"echt": true
+},
+{
+"name": "wer_tn",
+"args": "p_schluessel text",
+"md5": "8f2b4b2d35d00183b01d1be5ac230673",
+"zeichen": 370,
+"echt": true
+},
+{
+"name": "wiederholung_intern",
+"args": "p_l bigint, p_daten jsonb, p_leiter boolean, p_tag date",
+"md5": "fc85894951a5ab5a2b0352f8793c56f1",
+"zeichen": 2823,
+"echt": true
+},
+{
+"name": "zugriff",
+"args": "p_schluessel text, p_lernender bigint",
+"md5": "76f3948ad367d6ba20f9604a8ce6d23b",
+"zeichen": 401,
+"echt": true
+},
+{
+"name": "zusatz_eingeplant",
+"args": "p_l bigint, p_thema bigint",
+"md5": "68e00b5e0aa157113e937a0f35d199d3",
+"zeichen": 648,
+"echt": true
+},
+{
+"name": "zusatz_ort",
+"args": "p_l bigint, p_block bigint",
+"md5": "6fcce0db986a8ffca6af1a420d708240",
+"zeichen": 830,
+"echt": true
+}
+]
+}

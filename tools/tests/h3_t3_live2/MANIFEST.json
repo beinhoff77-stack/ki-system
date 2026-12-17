@@ -1,0 +1,154 @@
+[
+{
+"datei": "einheit_pruefen_sichtbar.sql",
+"name": "einheit_pruefen_sichtbar",
+"args": "p_schluessel text, p_lernender bigint, p_einheit bigint",
+"md5": "9a2ebd61a2be300630eb785fa51ea0e4",
+"zeichen": 756,
+"herkunft": "Zweig helfer-luecke-wertung (Fixtures/Pakete) bzw. FT-A-Paket; md5 = Datenbank 17.12.2026"
+},
+{
+"datei": "einheit_von_aufgabe.sql",
+"name": "einheit_von_aufgabe",
+"args": "p_aufgabe bigint",
+"md5": "04144ee8e07e58dd63d1b1f58846e440",
+"zeichen": 217,
+"herkunft": "Zweig helfer-luecke-wertung (Fixtures/Pakete) bzw. FT-A-Paket; md5 = Datenbank 17.12.2026"
+},
+{
+"datei": "karte_np_takt.sql",
+"name": "karte_np_takt",
+"args": "",
+"md5": "b165b9651d20a03a44beae8a3bc877d3",
+"zeichen": 1184,
+"herkunft": "Zweig helfer-luecke-wertung (Fixtures/Pakete) bzw. FT-A-Paket; md5 = Datenbank 17.12.2026"
+},
+{
+"datei": "lernziel_rueckfall.sql",
+"name": "lernziel_rueckfall",
+"args": "",
+"md5": "4d6868407dd3dfc586b638d65d213593",
+"zeichen": 694,
+"herkunft": "Zweig helfer-luecke-wertung (Fixtures/Pakete) bzw. FT-A-Paket; md5 = Datenbank 17.12.2026"
+},
+{
+"datei": "np_runde_ergaenzen.sql",
+"name": "np_runde_ergaenzen",
+"args": "p_l bigint, p_tag date",
+"md5": "96c3801be7faca44ea2ac15a03db8302",
+"zeichen": 2835,
+"herkunft": "Zweig helfer-luecke-wertung (Fixtures/Pakete) bzw. FT-A-Paket; md5 = Datenbank 17.12.2026"
+},
+{
+"datei": "test_bereit.sql",
+"name": "test_bereit",
+"args": "p_l bigint, p_e bigint",
+"md5": "70d15ceea0b61ee7a4d2ef3476ff6698",
+"zeichen": 5739,
+"herkunft": "Zweig helfer-luecke-wertung (Fixtures/Pakete) bzw. FT-A-Paket; md5 = Datenbank 17.12.2026"
+},
+{
+"datei": "test_starten_intern.sql",
+"name": "test_starten_intern",
+"args": "p_lernender bigint, p_daten jsonb",
+"md5": "61b22bb14e01ae6a076cf78e54ef4db1",
+"zeichen": 12239,
+"herkunft": "Zweig helfer-luecke-wertung (Fixtures/Pakete) bzw. FT-A-Paket; md5 = Datenbank 17.12.2026"
+},
+{
+"datei": "uebung_pruefen_intern.sql",
+"name": "uebung_pruefen_intern",
+"args": "p_lernender bigint, p_daten jsonb",
+"md5": "2ae0d814a2afc3cb700610bc55b11745",
+"zeichen": 11266,
+"herkunft": "Zweig helfer-luecke-wertung (Fixtures/Pakete) bzw. FT-A-Paket; md5 = Datenbank 17.12.2026"
+},
+{
+"datei": "versuch_buchen.sql",
+"name": "versuch_buchen",
+"args": "v schule.versuch",
+"md5": "5ad77df9d76c2662de6465c0860ed565",
+"zeichen": 983,
+"herkunft": "Zweig helfer-luecke-wertung (Fixtures/Pakete) bzw. FT-A-Paket; md5 = Datenbank 17.12.2026"
+},
+{
+"datei": "versuch_buchen_np0.sql",
+"name": "versuch_buchen_np0",
+"args": "v schule.versuch",
+"md5": "260513b3571419864c178c8090f0411a",
+"zeichen": 838,
+"herkunft": "Zweig helfer-luecke-wertung (Fixtures/Pakete) bzw. FT-A-Paket; md5 = Datenbank 17.12.2026"
+},
+{
+"datei": "versuch_dauer_merken.sql",
+"name": "versuch_dauer_merken",
+"args": "",
+"md5": "9df829cc44e33a6cae9473f017d0a7dd",
+"zeichen": 2344,
+"herkunft": "Zweig helfer-luecke-wertung (Fixtures/Pakete) bzw. FT-A-Paket; md5 = Datenbank 17.12.2026"
+},
+{
+"datei": "versuch_fehlbild.sql",
+"name": "versuch_fehlbild",
+"args": "",
+"md5": "92ac8937a16da50581bedf2639fefab2",
+"zeichen": 674,
+"herkunft": "Zweig helfer-luecke-wertung (Fixtures/Pakete) bzw. FT-A-Paket; md5 = Datenbank 17.12.2026"
+},
+{
+"datei": "wdh_aufgabe_da.sql",
+"name": "wdh_aufgabe_da",
+"args": "p_e bigint, p_lz text",
+"md5": "7c9d9ddd38bbffbb9341f57e1bd31a23",
+"zeichen": 439,
+"herkunft": "Zweig helfer-luecke-wertung (Fixtures/Pakete) bzw. FT-A-Paket; md5 = Datenbank 17.12.2026"
+},
+{
+"datei": "wdh_aufgabe_waehlen.sql",
+"name": "wdh_aufgabe_waehlen",
+"args": "p_l bigint, p_e bigint, p_lz text, p_misch boolean",
+"md5": "2c3d5198dfbd724c06d0349a22a01689",
+"zeichen": 933,
+"herkunft": "Zweig helfer-luecke-wertung (Fixtures/Pakete) bzw. FT-A-Paket; md5 = Datenbank 17.12.2026"
+},
+{
+"datei": "wdh_runde_holen.sql",
+"name": "wdh_runde_holen",
+"args": "p_l bigint, p_tag date",
+"md5": "c95e14d2c5aa8b73c14cb50762bfd1d8",
+"zeichen": 510,
+"herkunft": "Zweig helfer-luecke-wertung (Fixtures/Pakete) bzw. FT-A-Paket; md5 = Datenbank 17.12.2026"
+},
+{
+"datei": "wdh_runde_holen_np0.sql",
+"name": "wdh_runde_holen_np0",
+"args": "p_l bigint, p_tag date",
+"md5": "51ae7db22f27758bf798ca7932399391",
+"zeichen": 2259,
+"herkunft": "Zweig helfer-luecke-wertung (Fixtures/Pakete) bzw. FT-A-Paket; md5 = Datenbank 17.12.2026"
+},
+{
+"datei": "nachtest_einstufung.sql",
+"name": "nachtest_einstufung",
+"args": "p_richtig integer, p_gesamt integer",
+"md5": "95b0aa36264ca707710f111c9c043601",
+"zeichen": 577,
+"herkunft": "pg_get_functiondef der Datenbank, SELECT 17.12.2026"
+},
+{
+"datei": "ort_stand.sql",
+"name": "ort_stand",
+"args": "p_lernender bigint, p_block bigint",
+"md5": "7c10aba09629315e645bc782d6fd26fd",
+"zeichen": 2871,
+"herkunft": "pg_get_functiondef der Datenbank, SELECT 17.12.2026"
+},
+{
+"datei": "thema_stand.sql",
+"name": "thema_stand",
+"args": "p_l bigint, p_thema bigint",
+"md5": "5e998a1a2a4f9fcc96d38e305e2bd712",
+"zeichen": 1486,
+"herkunft": "pg_get_functiondef der Datenbank, SELECT 17.12.2026"
+}
+]

@@ -18,9 +18,11 @@
    {
     "titel": "Folgen und Schreibweise",
     "lernziele": [
+     "explizit",
      "rekursiv",
      "arithmetisch",
      "geometrisch",
+     "erkennen",
      "summenzeichen"
     ]
    },
@@ -40,6 +42,80 @@
    }
   ],
   "etappen": [
+   {
+    "lernziel": "explizit",
+    "titel": "Folgenglieder berechnen",
+    "regel": "Explizite Formel: für n die ⟦Platznummer⟧ einsetzen. Das Ergebnis ist das Glied aₙ.",
+    "schritte": [
+     {
+      "text": "Die Formel für die Anzahl lautet aₙ = 3n − 2."
+     },
+     {
+      "text": "Für a₅ setzt du die Platznummer n = 5 ein."
+     },
+     {
+      "text": "3 · 5 − 2 = ⟦13⟧. Bild 5 hat 13 Plättchen.",
+      "bild": {
+       "typ": "saeulen",
+       "einheit": "Plättchen",
+       "werte": [
+        {
+         "name": "a₁",
+         "wert": 1
+        },
+        {
+         "name": "a₂",
+         "wert": 4
+        },
+        {
+         "name": "a₃",
+         "wert": 7
+        },
+        {
+         "name": "a₄",
+         "wert": 10
+        },
+        {
+         "name": "a₅",
+         "wert": 13
+        }
+       ],
+       "zahlen": true
+      }
+     }
+    ],
+    "bild": {
+     "typ": "saeulen",
+     "einheit": "Plättchen",
+     "werte": [
+      {
+       "name": "a₁",
+       "wert": 1
+      },
+      {
+       "name": "a₂",
+       "wert": 4
+      },
+      {
+       "name": "a₃",
+       "wert": 7
+      }
+     ],
+     "zahlen": true
+    },
+    "fehler": "n ist die ⟦Platznummer⟧, aₙ der Wert. a₅ heißt Platz 5, nicht Wert 5.",
+    "einstieg": "Ein Muster aus Plättchen wächst. Bild 1 hat 1 Plättchen, Bild 2 hat 4, Bild 3 hat 7. Die Anzahlen bilden eine ⟦Folge⟧.",
+    "woerter": [
+     [
+      "Folge",
+      "eine geordnete Liste von Zahlen a₁, a₂, a₃, …"
+     ],
+     [
+      "aₙ",
+      "das Glied an Platz n; n ist die Platznummer"
+     ]
+    ]
+   },
    {
     "lernziel": "rekursiv",
     "titel": "Rekursiv weiterrechnen",
@@ -309,6 +385,90 @@
       }
      ],
      "zahlen": true
+    }
+   },
+   {
+    "lernziel": "erkennen",
+    "titel": "Folgen erkennen und prüfen",
+    "regel": "Differenzen gleich: arithmetisch. ⟦Quotienten gleich⟧: geometrisch. Sonst weder noch.",
+    "schritte": [
+     {
+      "text": "Die Differenzen sind 4; 12; 36. Nicht gleich, also nicht arithmetisch.",
+      "bild": {
+       "typ": "tabelle",
+       "kopf": [
+        "Glied",
+        "2",
+        "6",
+        "18",
+        "54"
+       ],
+       "zeilen": [
+        [
+         "Differenz",
+         "",
+         "4",
+         "12",
+         "36"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Die Quotienten sind 3; 3; 3. Gleich!",
+      "bild": {
+       "typ": "tabelle",
+       "kopf": [
+        "Glied",
+        "2",
+        "6",
+        "18",
+        "54"
+       ],
+       "zeilen": [
+        [
+         "Differenz",
+         "",
+         "4",
+         "12",
+         "36"
+        ],
+        [
+         "Quotient",
+         "",
+         "3",
+         "3",
+         "3"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "⟦Geometrisch mit q = 3⟧, das nächste Glied ist 162."
+     }
+    ],
+    "fehler": "Aus zwei Gliedern kann man nichts schließen. Bei 1; 4 passt d = 3 oder q = 4. Man braucht ⟦mindestens drei Glieder⟧.",
+    "einstieg": "Ein Detektiv bekommt die Zahlen 2; 6; 18; 54. Wie geht es weiter? Er prüft zwei Spuren: gleicher Abstand oder gleicher Faktor? So ⟦erkennt⟧ er die Folge.",
+    "woerter": [
+     [
+      "Differenz",
+      "Ergebnis von „Nachbar minus Glied“"
+     ],
+     [
+      "Quotient",
+      "Ergebnis von „Nachbar geteilt durch Glied“"
+     ]
+    ],
+    "bild": {
+     "typ": "tabelle",
+     "kopf": [
+      "Glied",
+      "2",
+      "6",
+      "18",
+      "54"
+     ],
+     "zeilen": []
     }
    },
    {
@@ -760,6 +920,20 @@
     "lernziele": [
      "geometrisch"
     ]
+   },
+   {
+    "k": "explizit",
+    "text": "Folgenglieder berechnen",
+    "lernziele": [
+     "explizit"
+    ]
+   },
+   {
+    "k": "erkennen",
+    "text": "Folgen erkennen und prüfen",
+    "lernziele": [
+     "erkennen"
+    ]
    }
   ],
   "bewertung": {
@@ -773,7 +947,10 @@
     "arithmetisch",
     "geometrisch"
    ],
-   "lernziele_vertiefung": [],
+   "lernziele_vertiefung": [
+    "explizit",
+    "erkennen"
+   ],
    "testaufgaben_je_lernziel": 1
   },
   "quellen": {
@@ -5838,6 +6015,1298 @@
    },
    "c": "3 * (2.0) ** (8 - 1)",
    "w": "q = 2. a₈ = 3 · 2⁷ = 384."
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = 5n + 9. Berechne a₁₃."
+   },
+   "o": {
+    "wert": 74
+   },
+   "c": "5 * 13 + (9)",
+   "w": "n = 13 einsetzen: 5 · 13 + 9 = 74.",
+   "h": "Setze die Platznummer für n ein.",
+   "g": "direkt"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = −3n − 3. Berechne a₁₂."
+   },
+   "o": {
+    "wert": -39
+   },
+   "c": "-3 * 12 + (-3)",
+   "w": "n = 12 einsetzen: (−3) · 12 − 3 = −39.",
+   "h": "Setze die Platznummer für n ein.",
+   "g": "direkt"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = 6n + 10. Berechne a₂."
+   },
+   "o": {
+    "wert": 22
+   },
+   "c": "6 * 2 + (10)",
+   "w": "n = 2 einsetzen: 6 · 2 + 10 = 22.",
+   "h": "Setze die Platznummer für n ein.",
+   "g": "direkt"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = −2n + 1. Berechne a₁₁."
+   },
+   "o": {
+    "wert": -21
+   },
+   "c": "-2 * 11 + (1)",
+   "w": "n = 11 einsetzen: (−2) · 11 + 1 = −21.",
+   "h": "Setze die Platznummer für n ein.",
+   "g": "direkt"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = 6n + 2. Berechne a₂."
+   },
+   "o": {
+    "wert": 14
+   },
+   "c": "6 * 2 + (2)",
+   "w": "n = 2 einsetzen: 6 · 2 + 2 = 14.",
+   "h": "Setze die Platznummer für n ein.",
+   "g": "direkt"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = 6n − 6. Berechne a₁₂."
+   },
+   "o": {
+    "wert": 66
+   },
+   "c": "6 * 12 + (-6)",
+   "w": "n = 12 einsetzen: 6 · 12 − 6 = 66.",
+   "h": "Setze die Platznummer für n ein.",
+   "g": "direkt"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = −n² + 4. Berechne a₄."
+   },
+   "o": {
+    "wert": -12
+   },
+   "c": "-1 * 4 ** 2 + (4)",
+   "w": "a₄ = −4² + 4 = −12.",
+   "h": "Erst n quadrieren, dann den Rest.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = 2n². Berechne a₈."
+   },
+   "o": {
+    "wert": 128
+   },
+   "c": "2 * 8 ** 2 + (0)",
+   "w": "a₈ = 2 · 8² = 128."
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Gib die ersten drei Glieder von aₙ = 6n + 10 an.",
+    "schablone": "a₁ = □; a₂ = □; a₃ = □",
+    "hinweis": "drei ganze Zahlen"
+   },
+   "o": {
+    "werte": [
+     16,
+     22,
+     28
+    ]
+   },
+   "w": "n = 1, 2, 3 einsetzen: 16; 22; 28.",
+   "h": "Setze nacheinander n = 1, n = 2, n = 3 ein.",
+   "c": [
+    "6 * 1 + (10)",
+    "6 * 2 + (10)",
+    "6 * 3 + (10)"
+   ],
+   "g": "mehrschritt"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = 3n² + 2. Berechne a₇."
+   },
+   "o": {
+    "wert": 149
+   },
+   "c": "3 * 7 ** 2 + (2)",
+   "w": "a₇ = 3 · 7² + 2 = 149.",
+   "h": "Erst n quadrieren, dann den Rest.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Gib die ersten drei Glieder von aₙ = −2n − 6 an.",
+    "schablone": "a₁ = □; a₂ = □; a₃ = □",
+    "hinweis": "drei ganze Zahlen"
+   },
+   "o": {
+    "werte": [
+     -8,
+     -10,
+     -12
+    ]
+   },
+   "w": "n = 1, 2, 3 einsetzen: −8; −10; −12.",
+   "h": "Setze nacheinander n = 1, n = 2, n = 3 ein.",
+   "c": [
+    "-2 * 1 + (-6)",
+    "-2 * 2 + (-6)",
+    "-2 * 3 + (-6)"
+   ],
+   "g": "mehrschritt"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Gib die ersten drei Glieder von aₙ = 3n − 3 an.",
+    "schablone": "a₁ = □; a₂ = □; a₃ = □",
+    "hinweis": "drei ganze Zahlen"
+   },
+   "o": {
+    "werte": [
+     0,
+     3,
+     6
+    ]
+   },
+   "w": "n = 1, 2, 3 einsetzen: 0; 3; 6.",
+   "h": "Setze nacheinander n = 1, n = 2, n = 3 ein.",
+   "c": [
+    "3 * 1 + (-3)",
+    "3 * 2 + (-3)",
+    "3 * 3 + (-3)"
+   ],
+   "g": "mehrschritt"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = 2n − 2. Das wievielte Glied hat den Wert 66?"
+   },
+   "o": {
+    "wert": 34
+   },
+   "c": "(66 - (-2)) / 2",
+   "w": "2n − 2 = 66 ⇒ 2n = 68 ⇒ n = 34.",
+   "h": "Setze aₙ gleich dem Wert und löse nach n auf.",
+   "g": "umkehr"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = 2n² − 4. Ab welchem Platz n ist das Glied größer als 100?"
+   },
+   "o": {
+    "wert": 8
+   },
+   "c": "8",
+   "w": "a₇ = 94 ≤ 100, aber a₈ = 124 > 100. Also ab n = 8.",
+   "h": "Probiere Platznummern aus, bis das Glied die Grenze überschreitet.",
+   "g": "verknuepfen"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Ist 109 ein Glied der Folge aₙ = 6n + 7?"
+   },
+   "a": [
+    "Nein.",
+    "Ja, es ist a₁₇.",
+    "Das kann man nicht entscheiden."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "6n + 7 = 109 ⇒ 6n = 102 ⇒ n = 17. n ist eine natürliche Zahl: 109 = a₁₇.",
+   "h": "Setze die Formel gleich der Zahl. Ist n eine natürliche Zahl?",
+   "g": "begruenden"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = 2n + 9. Das wievielte Glied hat den Wert 41?"
+   },
+   "o": {
+    "wert": 16
+   },
+   "c": "(41 - (9)) / 2",
+   "w": "2n + 9 = 41 ⇒ 2n = 32 ⇒ n = 16.",
+   "h": "Setze aₙ gleich dem Wert und löse nach n auf.",
+   "g": "umkehr"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = 5n + 7. Um wie viel unterscheiden sich a₂₁ und a₂₀ (a₂₁ − a₂₀)?"
+   },
+   "o": {
+    "wert": 5
+   },
+   "c": "5 * 21 + (7) - (5 * 20 + (7))",
+   "w": "a₂₁ = 112, a₂₀ = 107. Differenz: 5 – so groß wie der Faktor vor n.",
+   "h": "Rechne beide Glieder aus oder überlege, was sich ändert, wenn n um 1 wächst.",
+   "g": "begruenden"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = n² − 2. Ab welchem Platz n ist das Glied größer als 200?"
+   },
+   "o": {
+    "wert": 15
+   },
+   "c": "15",
+   "w": "a₁₄ = 194 ≤ 200, aber a₁₅ = 223 > 200. Also ab n = 15.",
+   "h": "Probiere Platznummern aus, bis das Glied die Grenze überschreitet.",
+   "g": "verknuepfen"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Ist 91 ein Glied der Folge aₙ = 4n − 4?"
+   },
+   "a": [
+    "Das kann man nicht entscheiden.",
+    "Ja, es ist a₂₄.",
+    "Nein."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "4n − 4 = 91 ⇒ 4n = 95 ⇒ n = 23,75. n ist keine natürliche Zahl, also kommt die Zahl nicht vor.",
+   "h": "Setze die Formel gleich der Zahl. Ist n eine natürliche Zahl?",
+   "g": "begruenden"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = 2n + 9. Das wievielte Glied hat den Wert 67?"
+   },
+   "o": {
+    "wert": 29
+   },
+   "c": "(67 - (9)) / 2",
+   "w": "2n + 9 = 67 ⇒ 2n = 58 ⇒ n = 29.",
+   "h": "Setze aₙ gleich dem Wert und löse nach n auf.",
+   "g": "umkehr"
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "test",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Gib die ersten drei Glieder von aₙ = −3n + 10 an.",
+    "schablone": "a₁ = □; a₂ = □; a₃ = □",
+    "hinweis": "drei ganze Zahlen"
+   },
+   "o": {
+    "werte": [
+     7,
+     4,
+     1
+    ]
+   },
+   "w": "n = 1, 2, 3 einsetzen: 7; 4; 1.",
+   "c": [
+    "-3 * 1 + (10)",
+    "-3 * 2 + (10)",
+    "-3 * 3 + (10)"
+   ]
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = −n² + 2. Berechne a₆."
+   },
+   "o": {
+    "wert": -34
+   },
+   "c": "-1 * 6 ** 2 + (2)",
+   "w": "a₆ = −6² + 2 = −34."
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "korrektur",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Gib die ersten drei Glieder von aₙ = 4n + 2 an.",
+    "schablone": "a₁ = □; a₂ = □; a₃ = □",
+    "hinweis": "drei ganze Zahlen"
+   },
+   "o": {
+    "werte": [
+     6,
+     10,
+     14
+    ]
+   },
+   "w": "n = 1, 2, 3 einsetzen: 6; 10; 14.",
+   "c": [
+    "4 * 1 + (2)",
+    "4 * 2 + (2)",
+    "4 * 3 + (2)"
+   ]
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = n² − 3. Berechne a₁₀."
+   },
+   "o": {
+    "wert": 97
+   },
+   "c": "1 * 10 ** 2 + (-3)",
+   "w": "a₁₀ = 10² − 3 = 97."
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = n² − 5. Berechne a₉."
+   },
+   "o": {
+    "wert": 76
+   },
+   "c": "1 * 9 ** 2 + (-5)",
+   "w": "a₉ = 9² − 5 = 76."
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Gib die ersten drei Glieder von aₙ = 4n + 7 an.",
+    "schablone": "a₁ = □; a₂ = □; a₃ = □",
+    "hinweis": "drei ganze Zahlen"
+   },
+   "o": {
+    "werte": [
+     11,
+     15,
+     19
+    ]
+   },
+   "w": "n = 1, 2, 3 einsetzen: 11; 15; 19.",
+   "c": [
+    "4 * 1 + (7)",
+    "4 * 2 + (7)",
+    "4 * 3 + (7)"
+   ]
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Gib die ersten drei Glieder von aₙ = 2n + 3 an.",
+    "schablone": "a₁ = □; a₂ = □; a₃ = □",
+    "hinweis": "drei ganze Zahlen"
+   },
+   "o": {
+    "werte": [
+     5,
+     7,
+     9
+    ]
+   },
+   "w": "n = 1, 2, 3 einsetzen: 5; 7; 9.",
+   "c": [
+    "2 * 1 + (3)",
+    "2 * 2 + (3)",
+    "2 * 3 + (3)"
+   ]
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = n² − 4. Berechne a₁₂."
+   },
+   "o": {
+    "wert": 140
+   },
+   "c": "1 * 12 ** 2 + (-4)",
+   "w": "a₁₂ = 12² − 4 = 140."
+  },
+  {
+   "l": "explizit",
+   "t": "explizit",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Gib die ersten drei Glieder von aₙ = 2n − 1 an.",
+    "schablone": "a₁ = □; a₂ = □; a₃ = □",
+    "hinweis": "drei ganze Zahlen"
+   },
+   "o": {
+    "werte": [
+     1,
+     3,
+     5
+    ]
+   },
+   "w": "n = 1, 2, 3 einsetzen: 1; 3; 5.",
+   "c": [
+    "2 * 1 + (-1)",
+    "2 * 2 + (-1)",
+    "2 * 3 + (-1)"
+   ]
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "In der Formel aₙ = 4n + 1: Wofür steht n?"
+   },
+   "a": [
+    "für den Abstand zweier Glieder",
+    "für den Wert des Glieds",
+    "für die Anzahl aller Glieder",
+    "für die Platznummer des Glieds"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "n zählt die Plätze: 1, 2, 3, … aₙ ist der Wert auf Platz n.",
+   "h": "Was setzt man für a₅ ein?",
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 1,
+   "g": "erkennen"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Für einen Turm aus Streichhölzern mit n Stockwerken braucht man aₙ = 5n + 1 Hölzer. Wie viele Hölzer braucht ein Turm mit 12 Stockwerken?"
+   },
+   "o": {
+    "wert": 61
+   },
+   "c": "5*12 + 1",
+   "w": "n = 12 einsetzen: 5 · 12 + 1 = 61.",
+   "h": "Welche Platznummer ist hier gemeint?",
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Jemand berechnet für aₙ = 2n² das Glied a₃ = (2 · 3)² = 36. Was stimmt?"
+   },
+   "a": [
+    "Falsch: 2 · 3 · 2 = 12.",
+    "Falsch: 2² · 3 = 12.",
+    "Falsch: Nur n wird quadriert: 2 · 3² = 18.",
+    "Richtig."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Potenz vor Punkt: Erst 3² = 9, dann mal 2: 18.",
+   "h": "Was wird bei 2n² quadriert?",
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 3,
+   "g": "fehler"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Für welches b ist bei aₙ = 4n + b das 10. Glied gleich 33?"
+   },
+   "o": {
+    "wert": -7
+   },
+   "c": "33 - 40",
+   "w": "a₁₀ = 40 + b = 33 ⇒ b = −7.",
+   "h": "Setze n = 10 ein.",
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 3,
+   "g": "parameter"
+  },
+  {
+   "y": "luecken",
+   "f": {
+    "text": "Ein Plättchenmuster: Bild 1 hat 4, Bild 2 hat 7, Bild 3 hat 10 Plättchen. Gib eine Formel für Bild n an.",
+    "schablone": "aₙ = □n + □",
+    "hinweis": "Je Lücke eine ganze Zahl."
+   },
+   "o": {
+    "werte": [
+     3,
+     1
+    ]
+   },
+   "c": [
+    "7 - 4",
+    "4 - 3"
+   ],
+   "w": "Pro Bild kommen 3 dazu: 3n. Für n = 1 soll 4 herauskommen: 3 + 1. Also aₙ = 3n + 1.",
+   "h": "Um wie viel wächst das Muster pro Bild?",
+   "l": "explizit",
+   "t": "explizit",
+   "p": "uebung",
+   "s": 3,
+   "g": "transfer"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = n² − 10n + 30. Auf welchem Platz steht das kleinste Glied der Folge?"
+   },
+   "o": {
+    "wert": 5
+   },
+   "c": "10/2",
+   "w": "n² − 10n + 30 = (n − 5)² + 5. Der Wert ist am kleinsten, wenn (n − 5)² = 0 ist, also bei n = 5 (a₅ = 5).",
+   "h": "Quadratische Ergänzung.",
+   "l": "explizit",
+   "t": "explizit",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "aₙ = (−1)ⁿ · n. Berechne a₁ + a₂ + a₃ + … + a₁₀₀."
+   },
+   "o": {
+    "wert": 50
+   },
+   "c": "50*1",
+   "w": "Die Glieder sind −1, 2, −3, 4, … Je zwei aufeinanderfolgende ergeben +1: (−1 + 2) + (−3 + 4) + … Das sind 50 Paare, also 50.",
+   "h": "Fasse immer zwei Glieder zusammen.",
+   "l": "explizit",
+   "t": "explizit",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Setze die Folge fort: 5; −10; 20; −40; … Wie heißt das nächste Glied?"
+   },
+   "o": {
+    "wert": 80
+   },
+   "c": "80",
+   "w": "Die Folge ist geometrisch (q = −2). Nächstes Glied: 80."
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Setze die Folge fort: 3; −6; 12; −24; … Wie heißt das nächste Glied?"
+   },
+   "o": {
+    "wert": 48
+   },
+   "c": "48",
+   "w": "Die Folge ist geometrisch (q = −2). Nächstes Glied: 48.",
+   "h": "Finde zuerst die Regel (plus d, mal q oder ein anderes Muster).",
+   "g": "direkt"
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "korrektur",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Art von Folge ist 2; 6; 18; 54; …?"
+   },
+   "a": [
+    "geometrisch",
+    "arithmetisch",
+    "weder noch"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Differenzen: 4; 12; 36. Quotienten: 3; 3; 3. Die Folge ist geometrisch (q = 3)."
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Setze die Folge fort: 16; 12; 8; 4; … Wie heißt das nächste Glied?"
+   },
+   "o": {
+    "wert": 0
+   },
+   "c": "0",
+   "w": "Die Folge ist arithmetisch (d = −4). Nächstes Glied: 0.",
+   "h": "Finde zuerst die Regel (plus d, mal q oder ein anderes Muster).",
+   "g": "direkt"
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Art von Folge ist 19; 16; 13; 10; …?"
+   },
+   "a": [
+    "weder noch",
+    "arithmetisch",
+    "geometrisch"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Differenzen: −3; −3; −3. Quotienten: 16/19; 0,8125; 10/13. Die Folge ist arithmetisch (d = −3).",
+   "h": "Prüfe die Differenzen und die Quotienten aufeinanderfolgender Glieder.",
+   "g": "erkennen"
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Art von Folge ist −1; 2; 7; 14; …?"
+   },
+   "a": [
+    "geometrisch",
+    "weder noch",
+    "arithmetisch"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Differenzen: 3; 5; 7. Quotienten: −2; 3,5; 2. Die Folge ist weder arithmetisch noch geometrisch.",
+   "h": "Prüfe die Differenzen und die Quotienten aufeinanderfolgender Glieder.",
+   "g": "erkennen"
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Geometrische Folge mit a₁ = 4, q = 3. Lars rechnet a₈ = (4 · 3)⁷ = 35 831 808. Stimmt das?"
+   },
+   "a": [
+    "Falsch: richtig ist a₈ = 3⁸ = 6 561.",
+    "Richtig.",
+    "Falsch: richtig ist a₈ = 4 · 3⁷ = 8 748.",
+    "Falsch: richtig ist a₈ = 4 + (8 − 1) · 3 = 25."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Nur q wird potenziert, und zwar mit n − 1 = 7: 4 · 2 187 = 8 748.",
+   "h": "Welche Zahl wird potenziert – und mit welchem Exponenten?",
+   "g": "fehler"
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Formel gehört zur Folge 5; 10; 20; …"
+   },
+   "a": [
+    "aₙ = 5 + 5(n − 1)",
+    "aₙ = 2 · 5^(n − 1)",
+    "aₙ = 5 · 2^(n − 1)",
+    "aₙ = 5 · 2^n"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Jedes Glied ist das 2-Fache des vorigen: geometrisch mit a₁ = 5, q = 2. Probe: n = 1 gibt 5 · 2⁰ = 5.",
+   "h": "Bestimme die Art der Folge und setze n = 1 in jede Formel ein.",
+   "g": "rueckwaerts"
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Setze die Folge fort: 4; 11; 22; 37; … Wie heißt das nächste Glied?"
+   },
+   "o": {
+    "wert": 56
+   },
+   "c": "56",
+   "w": "Differenzen: 7; 11; 15 – sie wachsen jedes Mal um 4. Nächste Differenz: 19. Nächstes Glied: 37 + 19 = 56.",
+   "h": "Weder arithmetisch noch geometrisch? Schau dir die Differenzen der Differenzen an.",
+   "g": "transfer"
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Gibt es eine Folge, die zugleich arithmetisch und geometrisch ist?"
+   },
+   "a": [
+    "Ja, zum Beispiel 2; 4; 6; 8; …",
+    "Ja, zum Beispiel 1; 2; 4; 8; …",
+    "Ja, jede konstante Folge wie 5; 5; 5; … (d = 0, q = 1).",
+    "Nein, das schließt sich aus."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Bei 5; 5; 5; … ist jede Differenz 0 (arithmetisch) und jeder Quotient 1 (geometrisch). 1; 2; 4; 8 ist nur geometrisch, 2; 4; 6; 8 nur arithmetisch.",
+   "h": "Welche Differenz und welcher Quotient sind möglich, wenn alle Glieder gleich sind?",
+   "g": "begruenden"
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Formel gehört zur Folge 3; 12; 48; …"
+   },
+   "a": [
+    "aₙ = 4 · 3^(n − 1)",
+    "aₙ = 3 + 9(n − 1)",
+    "aₙ = 3 · 4^(n − 1)",
+    "aₙ = 3 · 4^n"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Jedes Glied ist das 4-Fache des vorigen: geometrisch mit a₁ = 3, q = 4. Probe: n = 1 gibt 3 · 4⁰ = 3.",
+   "h": "Bestimme die Art der Folge und setze n = 1 in jede Formel ein.",
+   "g": "rueckwaerts"
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Setze die Folge fort: 6; 16; 30; 48; … Wie heißt das nächste Glied?"
+   },
+   "o": {
+    "wert": 70
+   },
+   "c": "70",
+   "w": "Differenzen: 10; 14; 18 – sie wachsen jedes Mal um 4. Nächste Differenz: 22. Nächstes Glied: 48 + 22 = 70.",
+   "h": "Weder arithmetisch noch geometrisch? Schau dir die Differenzen der Differenzen an.",
+   "g": "transfer"
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Geometrische Folge mit a₁ = 5, q = 2. Lars rechnet a₅ = (5 · 2)⁴ = 10 000. Stimmt das?"
+   },
+   "a": [
+    "Falsch: richtig ist a₅ = 2⁵ = 32.",
+    "Falsch: richtig ist a₅ = 5 + (5 − 1) · 2 = 13.",
+    "Falsch: richtig ist a₅ = 5 · 2⁴ = 80.",
+    "Richtig."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Nur q wird potenziert, und zwar mit n − 1 = 4: 5 · 16 = 80.",
+   "h": "Welche Zahl wird potenziert – und mit welchem Exponenten?",
+   "g": "fehler"
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 3,
+   "y": "luecken",
+   "f": {
+    "text": "Die Folge 11; □; □; 23; … ist arithmetisch. Welche Zahlen gehören in die Lücken?",
+    "schablone": "□ und □",
+    "hinweis": "zwei ganze Zahlen"
+   },
+   "o": {
+    "werte": [
+     15,
+     19
+    ]
+   },
+   "w": "Von 11 bis 23 sind es 3 Schritte: d = (23 − 11) : 3 = 4. Lücken: 15 und 19.",
+   "h": "Zwischen dem ersten und dem vierten Glied liegen drei gleich große Schritte.",
+   "c": [
+    "15",
+    "19"
+   ],
+   "g": "verknuepfen"
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 3,
+   "y": "luecken",
+   "f": {
+    "text": "Die Folge −2; □; □; 16; … ist arithmetisch. Welche Zahlen gehören in die Lücken?",
+    "schablone": "□ und □",
+    "hinweis": "zwei ganze Zahlen"
+   },
+   "o": {
+    "werte": [
+     4,
+     10
+    ]
+   },
+   "w": "Von −2 bis 16 sind es 3 Schritte: d = (16 − (−2)) : 3 = 6. Lücken: 4 und 10.",
+   "h": "Zwischen dem ersten und dem vierten Glied liegen drei gleich große Schritte.",
+   "c": [
+    "4",
+    "10"
+   ],
+   "g": "verknuepfen"
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "test",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Arithmetische Folge mit a₁ = 14, d = 2. Nina rechnet a₂₃ = 14 + 23 · 2 = 60. Stimmt das?"
+   },
+   "a": [
+    "Falsch: richtig ist a₂₃ = 14 · 2²².",
+    "Falsch: richtig ist a₂₃ = 23 · 2 = 46.",
+    "Falsch: richtig ist a₂₃ = 14 + 22 · 2 = 58.",
+    "Richtig."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Von a₁ bis a₂₃ sind es nur 22 Schritte. Nina hat einmal zu viel addiert."
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "korrektur",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Art von Folge ist 5; 6; 8; 11; …?"
+   },
+   "a": [
+    "arithmetisch",
+    "weder noch",
+    "geometrisch"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Differenzen: 1; 2; 3. Quotienten: 1,2; 4/3; 1,375. Die Folge ist weder arithmetisch noch geometrisch."
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Arithmetische Folge mit a₁ = 14, d = 6. Nina rechnet a₁₅ = 14 + 15 · 6 = 104. Stimmt das?"
+   },
+   "a": [
+    "Falsch: richtig ist a₁₅ = 14 + 14 · 6 = 98.",
+    "Richtig.",
+    "Falsch: richtig ist a₁₅ = 15 · 6 = 90.",
+    "Falsch: richtig ist a₁₅ = 14 · 6¹⁴."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Von a₁ bis a₁₅ sind es nur 14 Schritte. Nina hat einmal zu viel addiert."
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Art von Folge ist 5; 10; 20; 40; …?"
+   },
+   "a": [
+    "arithmetisch",
+    "geometrisch",
+    "weder noch"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Differenzen: 5; 10; 20. Quotienten: 2; 2; 2. Die Folge ist geometrisch (q = 2)."
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Arithmetische Folge mit a₁ = 10, d = 5. Nina rechnet a₁₂ = 10 + 12 · 5 = 70. Stimmt das?"
+   },
+   "a": [
+    "Richtig.",
+    "Falsch: richtig ist a₁₂ = 10 · 5¹¹.",
+    "Falsch: richtig ist a₁₂ = 12 · 5 = 60.",
+    "Falsch: richtig ist a₁₂ = 10 + 11 · 5 = 65."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Von a₁ bis a₁₂ sind es nur 11 Schritte. Nina hat einmal zu viel addiert."
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Arithmetische Folge mit a₁ = 6, d = 8. Nina rechnet a₁₈ = 6 + 18 · 8 = 150. Stimmt das?"
+   },
+   "a": [
+    "Richtig.",
+    "Falsch: richtig ist a₁₈ = 6 · 8¹⁷.",
+    "Falsch: richtig ist a₁₈ = 18 · 8 = 144.",
+    "Falsch: richtig ist a₁₈ = 6 + 17 · 8 = 142."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Von a₁ bis a₁₈ sind es nur 17 Schritte. Nina hat einmal zu viel addiert."
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Setze die Folge fort: 9; 13; 17; 21; … Wie heißt das nächste Glied?"
+   },
+   "o": {
+    "wert": 25
+   },
+   "c": "25",
+   "w": "Die Folge ist arithmetisch (d = 4). Nächstes Glied: 25."
+  },
+  {
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Setze die Folge fort: −4; 0; 4; 8; … Wie heißt das nächste Glied?"
+   },
+   "o": {
+    "wert": 12
+   },
+   "c": "12",
+   "w": "Die Folge ist arithmetisch (d = 4). Nächstes Glied: 12."
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Ist 2; 6; 18; 54 arithmetisch oder geometrisch? Berechne das nächste Glied."
+   },
+   "o": {
+    "wert": 162
+   },
+   "c": "54*3",
+   "w": "Quotienten 6 : 2 = 18 : 6 = 54 : 18 = 3: geometrisch mit q = 3. Nächstes Glied 54 · 3 = 162.",
+   "h": "Prüfe Differenzen und Quotienten.",
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 2,
+   "g": "mehrschritt"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Ein Bus fährt mit 120 Fahrgästen los. An jeder Haltestelle steigen 15 Fahrgäste mehr aus als ein. Wie viele sitzen nach der 4. Haltestelle im Bus?"
+   },
+   "o": {
+    "wert": 60
+   },
+   "c": "120 - 4*15",
+   "w": "Pro Haltestelle −15: arithmetisch. 120 − 4 · 15 = 60.",
+   "h": "Welche Art von Folge entsteht?",
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Setze die Folge 100; 90; 81; 72,9; … fort. Wie heißt das nächste Glied?"
+   },
+   "o": {
+    "wert": 65.61
+   },
+   "c": "72.9*0.9",
+   "w": "Differenzen 10; 9; 8,1 – nicht gleich. Quotienten 0,9; 0,9; 0,9: geometrisch. 72,9 · 0,9 = 65,61.",
+   "h": "Sind die Differenzen gleich?",
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 2,
+   "g": "mehrschritt"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Ein Kopierer verkleinert jede Kopie auf 50 % der Vorlage. Das Original ist 32 cm breit. Wie breit ist die 3. Kopie (Kopie der Kopie der Kopie)?"
+   },
+   "o": {
+    "wert": 4,
+    "einheit": "cm"
+   },
+   "c": "32*0.5**3",
+   "w": "Jede Kopie halbiert: 16, 8, 4 cm. Geometrisch mit q = 0,5.",
+   "h": "Wie oft wird halbiert?",
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Eine geometrische Folge hat das 5. Glied 48 und den Faktor q = 2. Wie heißt das 1. Glied?"
+   },
+   "o": {
+    "wert": 3
+   },
+   "c": "48/2**4",
+   "w": "Von a₁ zu a₅ wird viermal mit 2 multipliziert: a₁ · 16 = 48 ⇒ a₁ = 3.",
+   "h": "Wie oft wird von a₁ bis a₅ multipliziert?",
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 2,
+   "g": "umkehr"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Eine Tabelle zeigt n = 1, 2, 3, 4 und aₙ = 7, 10, 13, 16. Welche Formel passt?"
+   },
+   "a": [
+    "aₙ = n + 6",
+    "aₙ = 7n",
+    "aₙ = 4n + 3",
+    "aₙ = 3n + 4"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "d = 3, also 3n. Für n = 1: 3 + 4 = 7. Probe n = 4: 12 + 4 = 16.",
+   "h": "Um wie viel wächst aₙ pro Schritt?",
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "uebung",
+   "s": 2,
+   "g": "darstellung"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Die Folge 1; 1; 2; 3; 5; 8; … entsteht, indem man die beiden vorigen Glieder addiert. Wie viele der ersten 30 Glieder sind gerade?"
+   },
+   "o": {
+    "wert": 10
+   },
+   "c": "30/3",
+   "w": "Gerade/ungerade wiederholt sich: u, u, g, u, u, g, … (u + u = g, u + g = u, g + u = u). Jedes dritte Glied ist gerade: 30 : 3 = 10.",
+   "h": "Schreibe nur „gerade“ oder „ungerade“ auf.",
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Bei den Quadratzahlen 1; 4; 9; 16; … bilden die Differenzen eine eigene Folge. Wie groß ist der Unterschied zwischen dem 51. und dem 50. Glied der Quadratzahlen?"
+   },
+   "o": {
+    "wert": 101
+   },
+   "c": "51**2 - 50**2",
+   "w": "Differenzen 3; 5; 7; … – die ungeraden Zahlen. Allgemein (n + 1)² − n² = 2n + 1, für n = 50: 101.",
+   "h": "Schau dir die Differenzen der ersten Quadratzahlen an.",
+   "l": "erkennen",
+   "t": "erkennen",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
   }
  ],
  "offen": [

@@ -49,6 +49,7 @@
      "vektor_koordinaten",
      "verketten",
      "mittelpunkt",
+     "verschiebung_eigenschaften",
      "vektor_drehen"
     ]
    }
@@ -2629,6 +2630,183 @@
     "regel": "Mittelpunkt: von x-Werten und y-Werten je die ⟦Mitte⟧ nehmen. M = ((xA + xB) : 2 | (yA + yB) : 2)."
    },
    {
+    "lernziel": "verschiebung_eigenschaften",
+    "titel": "Was bleibt bei der Verschiebung?",
+    "regel": "Verschieben ändert nur die Lage. Längen, Winkel und Flächen bleiben, Strecken bleiben ⟦parallel⟧ zu ihrem Bild.",
+    "schritte": [
+     {
+      "text": "Das Dreieck ABC wird mit v = (3 | 2) verschoben.",
+      "bild": {
+       "pfeile": [
+        [
+         0,
+         0,
+         3,
+         2,
+         "v"
+        ],
+        [
+         4,
+         0,
+         7,
+         2
+        ],
+        [
+         1,
+         3,
+         4,
+         5
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Das Bild A′B′C′ liegt woanders, sieht aber gleich aus.",
+      "bild": {
+       "pfeile": null,
+       "punkte": [
+        {
+         "x": 0,
+         "y": 0,
+         "name": "A"
+        },
+        {
+         "x": 4,
+         "y": 0,
+         "name": "B"
+        },
+        {
+         "x": 1,
+         "y": 3,
+         "name": "C"
+        },
+        {
+         "x": 3,
+         "y": 2,
+         "name": "A′"
+        },
+        {
+         "x": 7,
+         "y": 2,
+         "name": "B′"
+        },
+        {
+         "x": 4,
+         "y": 5,
+         "name": "C′"
+        }
+       ],
+       "strecken": [
+        [
+         0,
+         0,
+         4,
+         0
+        ],
+        [
+         4,
+         0,
+         1,
+         3
+        ],
+        [
+         1,
+         3,
+         0,
+         0
+        ],
+        [
+         3,
+         2,
+         7,
+         2
+        ],
+        [
+         7,
+         2,
+         4,
+         5
+        ],
+        [
+         4,
+         5,
+         3,
+         2
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Längentreu: A′B′ ist wie AB ⟦4 lang⟧ und parallel dazu."
+     },
+     {
+      "text": "Auch Winkel und Fläche bleiben: beide Dreiecke sind ⟦6 Kästchen⟧ groß."
+     }
+    ],
+    "fehler": "„Nach oben geschoben heißt größer“ ist falsch. Eine Verschiebung ändert nur die ⟦Lage⟧, nie Größe oder Form.",
+    "einstieg": "Schiebst du ein Puzzleteil über den Tisch, bleibt es dasselbe Teil. Nur sein Platz ändert sich. Abbildungen, bei denen Form und Größe bleiben, heißen ⟦Kongruenzabbildungen⟧.",
+    "woerter": [
+     [
+      "Kongruenzabbildung",
+      "Bild und Original sind deckungsgleich: gleiche Form, gleiche Größe"
+     ],
+     [
+      "längentreu",
+      "jede Strecke ist im Bild genauso lang wie vorher"
+     ]
+    ],
+    "bild": {
+     "typ": "koordinaten",
+     "x": [
+      -1,
+      8
+     ],
+     "y": [
+      -1,
+      6
+     ],
+     "schritt_x": 1,
+     "schritt_y": 1,
+     "punkte": [
+      {
+       "x": 0,
+       "y": 0,
+       "name": "A"
+      },
+      {
+       "x": 4,
+       "y": 0,
+       "name": "B"
+      },
+      {
+       "x": 1,
+       "y": 3,
+       "name": "C"
+      }
+     ],
+     "strecken": [
+      [
+       0,
+       0,
+       4,
+       0
+      ],
+      [
+       4,
+       0,
+       1,
+       3
+      ],
+      [
+       1,
+       3,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   {
     "lernziel": "vektor_drehen",
     "titel": "Vektoren um 90° und 180° drehen",
     "einstieg": "Ein Kran schwenkt seinen Ausleger um eine Vierteldrehung. Die Spitze bewegt sich auf einem Kreis. Mit den Koordinaten des Auslegers kann man ihre neue Lage genau ausrechnen.",
@@ -2753,6 +2931,13 @@
     "lernziele": [
      "vektor_drehen"
     ]
+   },
+   {
+    "k": "verschiebung_eigenschaften",
+    "text": "Was bleibt bei der Verschiebung?",
+    "lernziele": [
+     "verschiebung_eigenschaften"
+    ]
    }
   ],
   "bewertung": {
@@ -2772,7 +2957,8 @@
     "vektor_koordinaten",
     "vektor_drehen",
     "verketten",
-    "mittelpunkt"
+    "mittelpunkt",
+    "verschiebung_eigenschaften"
    ],
    "testaufgaben_je_lernziel": 1
   },
@@ -18490,6 +18676,725 @@
    },
    "c": "((-5) + 9) / 2",
    "w": "y-Wert: (−5 + 9) : 2 = 4 : 2 = 2. (Der x-Wert wäre (3 + 13) : 2 = 8.)"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Dreieck ABC wird mit v = (5 | 2) verschoben. Die Seite [AC] ist 8,5 mm lang. Wie lang ist A'C'?"
+   },
+   "o": {
+    "wert": 8.5,
+    "einheit": "mm"
+   },
+   "c": "(17/2)",
+   "w": "Die Verschiebung ist längentreu: A'C' = 8,5 mm.",
+   "h": "Ändert eine Verschiebung Längen?",
+   "g": "direkt"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Viereck mit 52 cm² Fläche wird mit v = (−5 | 1) verschoben. Wie groß ist die Fläche des Bildvierecks?"
+   },
+   "o": {
+    "wert": 52,
+    "einheit": "cm²"
+   },
+   "c": "52",
+   "w": "Die Verschiebung ist flächentreu: 52 cm².",
+   "h": "Bild und Urbild sind deckungsgleich.",
+   "g": "direkt"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Dreieck ABC wird mit v = (−5 | −2) verschoben. Die Seite [AC] ist 6 mm lang. Wie lang ist A'C'?"
+   },
+   "o": {
+    "wert": 6,
+    "einheit": "mm"
+   },
+   "c": "6",
+   "w": "Die Verschiebung ist längentreu: A'C' = 6 mm.",
+   "h": "Ändert eine Verschiebung Längen?",
+   "g": "direkt"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Dreieck ABC wird mit v = (4 | 5) verschoben. Die Seite [BC] ist 11 cm lang. Wie lang ist B'C'?"
+   },
+   "o": {
+    "wert": 11,
+    "einheit": "cm"
+   },
+   "c": "11",
+   "w": "Die Verschiebung ist längentreu: B'C' = 11 cm.",
+   "h": "Ändert eine Verschiebung Längen?",
+   "g": "direkt"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Dreieck wird mit v = (2 | 3) verschoben. Der Winkel α misst 51°. Wie groß ist α'?"
+   },
+   "o": {
+    "wert": 51,
+    "einheit": "°"
+   },
+   "c": "51",
+   "w": "Die Verschiebung ist winkeltreu: α' = 51°.",
+   "h": "Ändert eine Verschiebung Winkel?",
+   "g": "direkt"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Aussage über die Parallelverschiebung ist FALSCH?"
+   },
+   "a": [
+    "Der Umlaufsinn bleibt gleich.",
+    "Jede Strecke ist parallel zu ihrer Bildstrecke.",
+    "Winkel ändern sich, Längen bleiben gleich.",
+    "Längen und Winkel bleiben erhalten."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "„Winkel ändern sich, Längen bleiben gleich.“ ist falsch. Eine Verschiebung ändert nur die Lage – sie ist eine Kongruenzabbildung.",
+   "h": "Was ändert sich bei einer Verschiebung überhaupt?",
+   "g": "erkennen"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Aussage über die Parallelverschiebung ist FALSCH?"
+   },
+   "a": [
+    "Punkte, die weiter weg vom Ursprung liegen, werden weiter verschoben.",
+    "Der Umlaufsinn bleibt gleich.",
+    "Bild und Urbild sind deckungsgleich.",
+    "Die Verbindungsstrecken von Punkt und Bildpunkt sind alle gleich lang und parallel."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "„Punkte, die weiter weg vom Ursprung liegen, werden weiter verschoben.“ ist falsch. Eine Verschiebung ändert nur die Lage – sie ist eine Kongruenzabbildung.",
+   "h": "Was ändert sich bei einer Verschiebung überhaupt?",
+   "g": "erkennen"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Aussage über die Parallelverschiebung ist richtig?"
+   },
+   "a": [
+    "Jede Strecke ist parallel zu ihrer Bildstrecke.",
+    "Punkte, die weiter weg vom Ursprung liegen, werden weiter verschoben.",
+    "Der Umlaufsinn kehrt sich um.",
+    "Die Fläche wird größer, wenn v nach oben zeigt."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "„Jede Strecke ist parallel zu ihrer Bildstrecke.“ stimmt: Die Verschiebung ist längen-, winkel- und flächentreu und parallelentreu.",
+   "h": "Stell dir ein Schiebepuzzle vor: Was passiert mit einem Teil?",
+   "g": "erkennen"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Aussage über die Parallelverschiebung ist richtig?"
+   },
+   "a": [
+    "Der Umlaufsinn kehrt sich um.",
+    "Punkte, die weiter weg vom Ursprung liegen, werden weiter verschoben.",
+    "Alle Punkte werden gleich weit verschoben.",
+    "Winkel ändern sich, Längen bleiben gleich."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "„Alle Punkte werden gleich weit verschoben.“ stimmt: Die Verschiebung ist längen-, winkel- und flächentreu und parallelentreu.",
+   "h": "Stell dir ein Schiebepuzzle vor: Was passiert mit einem Teil?",
+   "g": "erkennen"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Zeige mit Vektoren, dass A'B' parallel und gleich lang wie AB ist: A(2 | 0), B(4 | −5), v = (−3 | −5). Berechne Vektor A'B'.",
+    "schablone": "Vektor A'B' = (□ | □)",
+    "hinweis": "x-Koordinate, y-Koordinate"
+   },
+   "o": {
+    "werte": [
+     2,
+     -5
+    ]
+   },
+   "w": "A'(−1 | −5), B'(1 | −10). Vektor A'B' = (2 | −5) = Vektor AB. Gleicher Vektor heißt: parallel und gleich lang.",
+   "h": "Berechne erst A' und B', dann den Vektor zwischen ihnen.",
+   "c": [
+    "(1) - (-1)",
+    "(-10) - (-5)"
+   ],
+   "g": "mehrschritt"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Zeige mit Vektoren, dass A'B' parallel und gleich lang wie AB ist: A(3 | 2), B(−1 | 3), v = (−5 | −5). Berechne Vektor A'B'.",
+    "schablone": "Vektor A'B' = (□ | □)",
+    "hinweis": "x-Koordinate, y-Koordinate"
+   },
+   "o": {
+    "werte": [
+     -4,
+     1
+    ]
+   },
+   "w": "A'(−2 | −3), B'(−6 | −2). Vektor A'B' = (−4 | 1) = Vektor AB. Gleicher Vektor heißt: parallel und gleich lang.",
+   "h": "Berechne erst A' und B', dann den Vektor zwischen ihnen.",
+   "c": [
+    "(-6) - (-2)",
+    "(-2) - (-3)"
+   ],
+   "g": "mehrschritt"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Bei einer Verschiebung wird P(5 | −4) auf P'(2 | 1) abgebildet. Kann X(−5 | −2) dabei auf Y(−8 | 0) abgebildet werden?"
+   },
+   "a": [
+    "Nein, X bleibt bei einer Verschiebung liegen.",
+    "Nein, X wird auf X'(−8 | 3) abgebildet.",
+    "Ja, weil Y genauso weit vom Ursprung entfernt ist.",
+    "Ja, jeder Punkt kann beliebig verschoben werden."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Alle Punkte werden mit demselben Vektor v = (−3 | 5) verschoben, also X' = (−8 | 3) ≠ Y.",
+   "h": "Bei einer Verschiebung bekommen alle Punkte denselben Vektor.",
+   "g": "begruenden"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "test",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Aussage über die Parallelverschiebung ist richtig?"
+   },
+   "a": [
+    "Punkte, die weiter weg vom Ursprung liegen, werden weiter verschoben.",
+    "Der Umlaufsinn kehrt sich um.",
+    "Der Umlaufsinn bleibt gleich.",
+    "Winkel ändern sich, Längen bleiben gleich."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "„Der Umlaufsinn bleibt gleich.“ stimmt: Die Verschiebung ist längen-, winkel- und flächentreu und parallelentreu."
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Dreieck mit dem Umfang 34 cm wird zuerst mit v = (6 | 2) und danach mit dem Gegenvektor verschoben. Welchen Umfang hat das Ergebnis?"
+   },
+   "o": {
+    "wert": 34,
+    "einheit": "cm"
+   },
+   "c": "34",
+   "w": "Beide Verschiebungen sind längentreu; außerdem landet das Dreieck wieder am Ausgangsort. Umfang 34 cm.",
+   "h": "Was bewirkt der Gegenvektor? Ändert sich irgendeine Länge?",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "korrektur",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Aussage über die Parallelverschiebung ist richtig?"
+   },
+   "a": [
+    "Winkel ändern sich, Längen bleiben gleich.",
+    "Bildstrecken stehen senkrecht auf den Urstrecken.",
+    "Die Figur wird dabei gedreht.",
+    "Der Umlaufsinn bleibt gleich."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "„Der Umlaufsinn bleibt gleich.“ stimmt: Die Verschiebung ist längen-, winkel- und flächentreu und parallelentreu."
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "korrektur",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Aussage über die Parallelverschiebung ist FALSCH?"
+   },
+   "a": [
+    "Längen und Winkel bleiben erhalten.",
+    "Die Verbindungsstrecken von Punkt und Bildpunkt sind alle gleich lang und parallel.",
+    "Alle Punkte werden gleich weit verschoben.",
+    "Die Fläche wird größer, wenn v nach oben zeigt."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "„Die Fläche wird größer, wenn v nach oben zeigt.“ ist falsch. Eine Verschiebung ändert nur die Lage – sie ist eine Kongruenzabbildung."
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "korrektur",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Aussage über die Parallelverschiebung ist FALSCH?"
+   },
+   "a": [
+    "Die Figur wird dabei gedreht.",
+    "Bild und Urbild sind deckungsgleich.",
+    "Jede Strecke ist parallel zu ihrer Bildstrecke.",
+    "Längen und Winkel bleiben erhalten."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "„Die Figur wird dabei gedreht.“ ist falsch. Eine Verschiebung ändert nur die Lage – sie ist eine Kongruenzabbildung."
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Aussage über die Parallelverschiebung ist FALSCH?"
+   },
+   "a": [
+    "Bild und Urbild sind deckungsgleich.",
+    "Der Umlaufsinn kehrt sich um.",
+    "Längen und Winkel bleiben erhalten.",
+    "Der Umlaufsinn bleibt gleich."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "„Der Umlaufsinn kehrt sich um.“ ist falsch. Eine Verschiebung ändert nur die Lage – sie ist eine Kongruenzabbildung."
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Aussage über die Parallelverschiebung ist FALSCH?"
+   },
+   "a": [
+    "Der Umlaufsinn bleibt gleich.",
+    "Jede Strecke ist parallel zu ihrer Bildstrecke.",
+    "Winkel ändern sich, Längen bleiben gleich.",
+    "Die Verbindungsstrecken von Punkt und Bildpunkt sind alle gleich lang und parallel."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "„Winkel ändern sich, Längen bleiben gleich.“ ist falsch. Eine Verschiebung ändert nur die Lage – sie ist eine Kongruenzabbildung."
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Aussage über die Parallelverschiebung ist richtig?"
+   },
+   "a": [
+    "Bildstrecken stehen senkrecht auf den Urstrecken.",
+    "Bild und Urbild sind deckungsgleich.",
+    "Punkte, die weiter weg vom Ursprung liegen, werden weiter verschoben.",
+    "Die Figur wird dabei gedreht."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "„Bild und Urbild sind deckungsgleich.“ stimmt: Die Verschiebung ist längen-, winkel- und flächentreu und parallelentreu."
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Aussage über die Parallelverschiebung ist FALSCH?"
+   },
+   "a": [
+    "Die Fläche wird größer, wenn v nach oben zeigt.",
+    "Die Verbindungsstrecken von Punkt und Bildpunkt sind alle gleich lang und parallel.",
+    "Jede Strecke ist parallel zu ihrer Bildstrecke.",
+    "Der Umlaufsinn bleibt gleich."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "„Die Fläche wird größer, wenn v nach oben zeigt.“ ist falsch. Eine Verschiebung ändert nur die Lage – sie ist eine Kongruenzabbildung."
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Aussage über die Parallelverschiebung ist richtig?"
+   },
+   "a": [
+    "Punkte, die weiter weg vom Ursprung liegen, werden weiter verschoben.",
+    "Die Fläche wird größer, wenn v nach oben zeigt.",
+    "Bild und Urbild sind deckungsgleich.",
+    "Winkel ändern sich, Längen bleiben gleich."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "„Bild und Urbild sind deckungsgleich.“ stimmt: Die Verschiebung ist längen-, winkel- und flächentreu und parallelentreu."
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Aussage über die Parallelverschiebung ist richtig?"
+   },
+   "a": [
+    "Punkte, die weiter weg vom Ursprung liegen, werden weiter verschoben.",
+    "Der Umlaufsinn kehrt sich um.",
+    "Bildstrecken stehen senkrecht auf den Urstrecken.",
+    "Jede Strecke ist parallel zu ihrer Bildstrecke."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "„Jede Strecke ist parallel zu ihrer Bildstrecke.“ stimmt: Die Verschiebung ist längen-, winkel- und flächentreu und parallelentreu."
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Das Dreieck ABC mit A(0 | 0), B(4 | 0) und C(0 | 3) wird mit v = (2 | 5) verschoben. Wie groß ist die Fläche des Bilddreiecks A'B'C' in FE?"
+   },
+   "o": {
+    "wert": 6,
+    "einheit": "FE"
+   },
+   "c": "4*3/2",
+   "w": "Die Verschiebung ändert die Fläche nicht. ABC ist rechtwinklig mit den Katheten 4 und 3: Fläche 1/2 · 4 · 3 = 6 FE.",
+   "h": "Brauchst du dafür das Bilddreieck überhaupt?",
+   "g": "darstellung"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Bei einer Verschiebung bleibt der Punkt P(2 | 5) an seinem Platz. Was folgt daraus?"
+   },
+   "a": [
+    "Nur P bleibt liegen, die anderen Punkte rutschen.",
+    "Alle Punkte auf einer Geraden durch P bleiben liegen.",
+    "Das ist bei einer Verschiebung unmöglich.",
+    "Der Vektor ist (0 | 0): Alle Punkte bleiben liegen."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Bleibt P liegen, ist v = P′ − P = (0 | 0). Alle Punkte werden mit demselben Vektor verschoben, also bleibt jeder Punkt liegen.",
+   "h": "Welcher Vektor bringt P auf sich selbst?",
+   "g": "begruenden"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Dreieck ABC wird mit v = (4 | −3) verschoben. Die Strecke [AA′] ist 5 cm lang. Wie lang ist die Strecke [BB′]?"
+   },
+   "o": {
+    "wert": 5,
+    "einheit": "cm"
+   },
+   "c": "5",
+   "w": "Alle Punkte werden mit demselben Vektor verschoben. Darum sind alle Verbindungsstrecken [AA′], [BB′], [CC′] gleich lang: 5 cm.",
+   "h": "Wie weit rutscht jeder Punkt?",
+   "g": "begruenden"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 3,
+   "y": "luecken",
+   "f": {
+    "text": "Zeige, dass AA′B′B ein Parallelogramm ist: A(1 | 1), B(4 | 2), v = (1 | 3). Berechne die Vektoren AA′ und BB′.",
+    "schablone": "AA′ = (□ | □) und BB′ = (□ | □)",
+    "hinweis": "Trage die Zahlen ein."
+   },
+   "o": {
+    "werte": [
+     1,
+     3,
+     1,
+     3
+    ]
+   },
+   "c": [
+    "1",
+    "3",
+    "1",
+    "3"
+   ],
+   "w": "A′(2 | 4), B′(5 | 5). AA′ = (1 | 3) und BB′ = (1 | 3) sind gleich: gegenüberliegende Seiten parallel und gleich lang – ein Parallelogramm.",
+   "h": "Berechne erst A′ und B′, dann die Vektoren.",
+   "g": "verknuepfen"
+  },
+  {
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Das Dreieck ABC mit A(0 | 0), B(3 | 1) und C(1 | 4) wird so verschoben, dass A auf B fällt. Wo landet C?",
+    "schablone": "C′(□ | □)",
+    "hinweis": "Trage die Zahlen ein."
+   },
+   "o": {
+    "werte": [
+     4,
+     5
+    ]
+   },
+   "c": [
+    "1 + 3",
+    "4 + 1"
+   ],
+   "w": "A soll auf B: v = B − A = (3 | 1). C′ = (1 + 3 | 4 + 1) = (4 | 5).",
+   "h": "Welcher Vektor bringt A nach B?",
+   "g": "umkehr"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Ein quadratischer Stempel mit 3 cm Seitenlänge wird mehrmals nebeneinander gedruckt, jedes Mal um (4 | 0) cm verschoben. Wie breit ist die Lücke zwischen zwei Abdrücken?"
+   },
+   "o": {
+    "wert": 1,
+    "einheit": "cm"
+   },
+   "c": "4 - 3",
+   "w": "Der Abdruck ist 3 cm breit und wird um 4 cm nach rechts verschoben. Lücke: 4 − 3 = 1 cm.",
+   "h": "Wie weit wird verschoben, wie breit ist ein Abdruck?",
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Jemand sagt: „Bei der Verschiebung mit v = (3 | 4) wird jede Strecke um 3 länger.“ Was stimmt?"
+   },
+   "a": [
+    "Falsch: Sie wird um 4 länger.",
+    "Falsch: Bei einer Verschiebung bleiben alle Längen gleich.",
+    "Richtig.",
+    "Falsch: Sie wird um 7 länger."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Eine Verschiebung bewegt die Figur nur. Jede Bildstrecke ist genauso lang wie die Originalstrecke und parallel zu ihr.",
+   "h": "Was ändert eine Verschiebung an der Figur?",
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 3,
+   "g": "fehler"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Ein Fries entsteht, indem ein Dreieck mit 6 cm² Fläche fünfmal hintereinander um (4 | 0) cm verschoben wird. Die Dreiecke überlappen nicht. Welche Fläche bedecken alle Dreiecke zusammen?"
+   },
+   "o": {
+    "wert": 36,
+    "einheit": "cm²"
+   },
+   "c": "6 * 6",
+   "w": "Das Original und fünf Bilder sind 6 Dreiecke, jedes mit 6 cm². 6 · 6 = 36 cm².",
+   "h": "Zähle das Original mit.",
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 3,
+   "g": "transfer"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Das Dreieck A(0 | 0), B(4 | 0), C(1 | 3) wird mit v = (k | 2) verschoben. Für welches k liegt C′ auf der y-Achse?"
+   },
+   "o": {
+    "wert": -1
+   },
+   "c": "0 - 1",
+   "w": "C′ = (1 + k | 5). Auf der y-Achse ist die x-Koordinate 0: 1 + k = 0 ⇒ k = −1.",
+   "h": "Was gilt für Punkte auf der y-Achse?",
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 3,
+   "g": "parameter"
+  },
+  {
+   "y": "luecken",
+   "f": {
+    "text": "Das Rechteck A(0 | 0), B(4 | 0), C(4 | 2), D(0 | 2) wird mit v = (−1 | 3) verschoben. a) Berechne C′. b) Wie groß ist A′B′C′D′ in FE? c) Wie lang ist A′B′?",
+    "schablone": "C′(□ | □); A = □ FE; A′B′ = □",
+    "hinweis": "Je Lücke eine ganze Zahl."
+   },
+   "o": {
+    "werte": [
+     3,
+     5,
+     8,
+     4
+    ]
+   },
+   "c": [
+    "4 - 1",
+    "2 + 3",
+    "4 * 2",
+    "4"
+   ],
+   "w": "a) C′ = (3 | 5). b) Die Fläche bleibt: 4 · 2 = 8 FE. c) Die Länge bleibt: A′B′ = 4.",
+   "h": "Was ändert sich bei einer Verschiebung, was nicht?",
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "uebung",
+   "s": 3,
+   "g": "pruefung"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Ein Rechteck mit A(0 | 0), B(4 | 0), C(4 | 2), D(0 | 2) wird mit v = (2 | 1) verschoben. Wie groß ist die Fläche, die das Rechteck und sein Bild gemeinsam bedecken (Überlappung)?"
+   },
+   "o": {
+    "wert": 2,
+    "einheit": "FE"
+   },
+   "c": "(4 - 2) * (2 - 1)",
+   "w": "Das Bild reicht von x = 2 bis 6 und von y = 1 bis 3. Gemeinsam: x von 2 bis 4 (Breite 2), y von 1 bis 2 (Höhe 1). Überlappung 2 · 1 = 2 FE.",
+   "h": "Zeichne beide Rechtecke.",
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Ein Quadrat mit Seitenlänge 3 wird mit v = (a | 0) verschoben, 0 < a < 3. Quadrat und Bild bedecken zusammen 15 FE. Wie groß ist a?"
+   },
+   "o": {
+    "wert": 2
+   },
+   "c": "3 - 3 // 3",
+   "w": "Zusammen bedecken sie 9 + 9 − Überlappung. Die Überlappung ist ein Rechteck 3 · (3 − a). 18 − 3 · (3 − a) = 15 ⇒ 3 − a = 1 ⇒ a = 2.",
+   "h": "Was wird doppelt gezählt?",
+   "l": "verschiebung_eigenschaften",
+   "t": "verschiebung_eigenschaften",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
   }
  ],
  "offen": [

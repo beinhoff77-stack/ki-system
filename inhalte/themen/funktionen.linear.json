@@ -33,8 +33,10 @@
      "schnittpunkte",
      "lage",
      "einsetzen",
+     "parallelenschar",
      "wirkung",
-     "bueschel"
+     "bueschel",
+     "sachaufgabe"
     ]
    },
    {
@@ -933,6 +935,105 @@
     }
    },
    {
+    "lernziel": "parallelenschar",
+    "titel": "Parallele Geraden: y = m · x + t",
+    "regel": "Parameter t: Alle Geraden sind ⟦parallel⟧. Für die Gerade durch P setzt du P ein und löst nach t auf.",
+    "bild": {
+     "typ": "koordinaten",
+     "x": [
+      0,
+      5
+     ],
+     "y": [
+      0,
+      18
+     ],
+     "name_x": "km",
+     "name_y": "€",
+     "graphen": [
+      {
+       "art": "linear",
+       "m": 2,
+       "t": 1,
+       "name": "t = 1"
+      },
+      {
+       "art": "linear",
+       "m": 2,
+       "t": 4,
+       "name": "t = 4"
+      },
+      {
+       "art": "linear",
+       "m": 2,
+       "t": 7,
+       "name": "t = 7"
+      }
+     ]
+    },
+    "schritte": [
+     {
+      "text": "In y = 2x + t ist der y-Achsenabschnitt t der Parameter."
+     },
+     {
+      "text": "Welche Gerade geht durch P(3 | 10)? Einsetzen: 10 = 2 · 3 + t.",
+      "bild": {
+       "punkte": [
+        {
+         "x": 3,
+         "y": 10,
+         "name": "P"
+        }
+       ]
+      }
+     },
+     {
+      "text": "10 = 6 + t, also ⟦t = 4⟧.",
+      "bild": {
+       "graphen": [
+        {
+         "art": "linear",
+         "m": 2,
+         "t": 4,
+         "name": "t = 4"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Die Gerade ist y = 2x + 4: 4 € Grundgebühr."
+     }
+    ],
+    "fehler": "Aus 10 = 6 + t folgt nicht t = 16. Du musst 6 ⟦abziehen⟧: t = 10 − 6 = 4.",
+    "einstieg": "Drei Taxis kosten alle 2 € pro Kilometer, aber verschiedene Grundgebühren. Ihre Preis-Geraden steigen gleich steil, nur höher oder tiefer. Sie sind ⟦parallel⟧.",
+    "woerter": [
+     [
+      "y-Achsenabschnitt t",
+      "wo die Gerade die y-Achse trifft; hier die Grundgebühr"
+     ],
+     [
+      "parallel",
+      "gleich steil; die Geraden treffen sich nie"
+     ]
+    ],
+    "fehler_bild": {
+     "graphen": [
+      {
+       "art": "linear",
+       "m": 2,
+       "t": 4,
+       "name": "t = 4"
+      },
+      {
+       "art": "linear",
+       "m": 2,
+       "t": 16,
+       "name": "t = 16"
+      }
+     ]
+    }
+   },
+   {
     "lernziel": "wirkung",
     "titel": "Was bewirkt der Parameter?",
     "regel": "Schau, wo der Parameter steht. Vor dem x ⟦dreht⟧ er die Gerade, als Zahlglied verschiebt er sie.",
@@ -1167,6 +1268,99 @@
     }
    },
    {
+    "lernziel": "sachaufgabe",
+    "titel": "Parameter in Sachaufgaben",
+    "regel": "Bedingung in den Tarif einsetzen und nach dem Parameter auflösen. Die ⟦Grundgebühr⟧ zuerst abziehen.",
+    "schritte": [
+     {
+      "text": "Der Tarif ist y = m · x + 4, gesucht ist m."
+     },
+     {
+      "text": "Bedingung einsetzen: 24 = m · 10 + 4.",
+      "bild": {
+       "punkte": [
+        {
+         "x": 0,
+         "y": 4,
+         "name": "Start"
+        },
+        {
+         "x": 10,
+         "y": 24,
+         "name": "P"
+        }
+       ]
+      }
+     },
+     {
+      "text": "4 abziehen: 20 = 10m, also ⟦m = 2⟧.",
+      "bild": {
+       "graphen": [
+        {
+         "art": "linear",
+         "m": 2,
+         "t": 4,
+         "name": "m = 2"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Kontrolle: 2 · 10 + 4 = 24. Es stimmt."
+     }
+    ],
+    "fehler": "24 : 10 = 2,40 € pro km ist falsch. Die ⟦Grundgebühr⟧ von 4 € steckt im Preis und muss zuerst weg.",
+    "einstieg": "Ein Taxi kostet 4 € Grundgebühr und einen unbekannten Preis pro Kilometer. Für 10 km hast du 24 € bezahlt. Diese Angabe ist eine ⟦Bedingung⟧: Mit ihr berechnest du den Kilometerpreis.",
+    "woerter": [
+     [
+      "Grundgebühr",
+      "Betrag, den man immer zahlt, auch für 0 km"
+     ],
+     [
+      "Bedingung",
+      "eine bekannte Angabe, mit der man den Parameter ausrechnet"
+     ]
+    ],
+    "bild": {
+     "typ": "koordinaten",
+     "x": [
+      0,
+      12
+     ],
+     "y": [
+      0,
+      30
+     ],
+     "punkte": [
+      {
+       "x": 0,
+       "y": 4,
+       "name": "Start"
+      }
+     ],
+     "schritt_x": 2,
+     "schritt_y": 5,
+     "name_x": "km",
+     "name_y": "€"
+    },
+    "fehler_bild": {
+     "graphen": [
+      {
+       "art": "linear",
+       "m": 2,
+       "t": 4,
+       "name": "richtig"
+      },
+      {
+       "art": "linear",
+       "m": 2.4,
+       "t": 0,
+       "name": "falsch"
+      }
+     ]
+    }
+   },
+   {
     "lernziel": "deuten",
     "titel": "Lineare Funktionen im Sachzusammenhang",
     "regel": "⟦t ist der Start, m die Änderung⟧ pro Einheit. Ein negatives m heißt: Die Größe nimmt ab.",
@@ -1347,6 +1541,20 @@
     "lernziele": [
      "bueschel"
     ]
+   },
+   {
+    "k": "parallelenschar",
+    "text": "Parallele Geraden: y = m · x + t",
+    "lernziele": [
+     "parallelenschar"
+    ]
+   },
+   {
+    "k": "sachaufgabe",
+    "text": "Parameter in Sachaufgaben",
+    "lernziele": [
+     "sachaufgabe"
+    ]
    }
   ],
   "bewertung": {
@@ -1358,6 +1566,8 @@
     "aufstellen",
     "schnittpunkte",
     "lage",
+    "parallelenschar",
+    "sachaufgabe",
     "deuten"
    ],
    "lernziele_vertiefung": [
@@ -11141,6 +11351,1466 @@
     "0",
     "3"
    ]
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Welche Gerade der Schar y = −5x + t geht durch P(−1 | −1)? Berechne t."
+   },
+   "o": {
+    "wert": -6
+   },
+   "c": "-1 - -5 * (-1)",
+   "w": "−1 = −5 · (−1) + t ⇔ −1 = 5 + t ⇔ t = −6.",
+   "h": "Setze die Koordinaten von P ein und löse nach t auf.",
+   "g": "direkt"
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Welche Gerade der Schar y = x + t geht durch P(4 | −3)? Berechne t."
+   },
+   "o": {
+    "wert": -7
+   },
+   "c": "-3 - 1 * (4)",
+   "w": "−3 = 1 · 4 + t ⇔ −3 = 4 + t ⇔ t = −7.",
+   "h": "Setze die Koordinaten von P ein und löse nach t auf.",
+   "g": "direkt"
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Welche Gerade der Schar y = 3x + t geht durch P(3 | −4)? Berechne t."
+   },
+   "o": {
+    "wert": -13
+   },
+   "c": "-4 - 3 * (3)",
+   "w": "−4 = 3 · 3 + t ⇔ −4 = 9 + t ⇔ t = −13.",
+   "h": "Setze die Koordinaten von P ein und löse nach t auf.",
+   "g": "direkt"
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Welche Gerade der Schar y = −x + t geht durch P(−6 | −5)? Berechne t."
+   },
+   "o": {
+    "wert": -11
+   },
+   "c": "-5 - -1 * (-6)",
+   "w": "−5 = −1 · (−6) + t ⇔ −5 = 6 + t ⇔ t = −11.",
+   "h": "Setze die Koordinaten von P ein und löse nach t auf.",
+   "g": "direkt"
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Welche Gerade der Schar y = x + t geht durch P(−2 | −6)? Berechne t."
+   },
+   "o": {
+    "wert": -4
+   },
+   "c": "-6 - 1 * (-2)",
+   "w": "−6 = 1 · (−2) + t ⇔ −6 = −2 + t ⇔ t = −4.",
+   "h": "Setze die Koordinaten von P ein und löse nach t auf.",
+   "g": "direkt"
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die gezeichnete Gerade gehört zur Schar y = 1,5x + t. Lies t ab.",
+    "grafik": {
+     "typ": "koordinaten",
+     "x": [
+      -5,
+      5
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "graphen": [
+      {
+       "art": "linear",
+       "m": 1.5,
+       "t": -4.0,
+       "name": ""
+      }
+     ]
+    }
+   },
+   "o": {
+    "wert": -4
+   },
+   "c": "-4",
+   "w": "Alle Geraden der Schar haben die Steigung 1,5; t ist der y-Achsenabschnitt. Die Gerade schneidet die y-Achse bei −4, also t = −4.",
+   "h": "Wo schneidet die Gerade die y-Achse?",
+   "g": "darstellung"
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Schar lautet y = −0,25x + t. Bestimme t so, dass die Gerade durch P(5 | −4) verläuft."
+   },
+   "o": {
+    "wert": -2.75
+   },
+   "c": "-4 - (-1/4) * (5)",
+   "w": "−4 = −0,25 · 5 + t ⇔ −4 = −1,25 + t ⇔ t = −2,75.",
+   "h": "P einsetzen, nach t auflösen.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die gezeichnete Gerade gehört zur Schar y = −1,5x + t. Lies t ab.",
+    "grafik": {
+     "typ": "koordinaten",
+     "x": [
+      -5,
+      5
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "graphen": [
+      {
+       "art": "linear",
+       "m": -1.5,
+       "t": -3.0,
+       "name": ""
+      }
+     ]
+    }
+   },
+   "o": {
+    "wert": -3
+   },
+   "c": "-3",
+   "w": "Alle Geraden der Schar haben die Steigung −1,5; t ist der y-Achsenabschnitt. Die Gerade schneidet die y-Achse bei −3, also t = −3.",
+   "h": "Wo schneidet die Gerade die y-Achse?",
+   "g": "darstellung"
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Schar lautet y = −1,5x + t. Bestimme t so, dass die Gerade durch P(6 | −6) verläuft."
+   },
+   "o": {
+    "wert": 3
+   },
+   "c": "-6 - (-3/2) * (6)",
+   "w": "−6 = −1,5 · 6 + t ⇔ −6 = −9 + t ⇔ t = 3.",
+   "h": "P einsetzen, nach t auflösen.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Gib die Gleichung der Geraden an, die parallel zu y = −3x + 1 ist und durch P(3 | 6) geht. y = ?",
+    "schablone": "□x + □",
+    "hinweis": "Tippe den Term ein, z. B. 3x − 2."
+   },
+   "o": {
+    "werte": [
+     -3,
+     15
+    ]
+   },
+   "w": "Parallel heißt gleiche Steigung −3. 6 = −3 · 3 + t ⇒ t = 15. Also y = −3x + 15.",
+   "h": "Parallel = gleiche Steigung. Dann t mit P bestimmen.",
+   "c": [
+    "-3",
+    "15"
+   ],
+   "g": "mehrschritt"
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Jemand rechnet für die Schar y = −2,5x + t und P(−5 | −7): t = 5,5. Was stimmt?"
+   },
+   "a": [
+    "Falsch, richtig ist t = −19,5.",
+    "Richtig.",
+    "Falsch, richtig ist t = −7.",
+    "Falsch, richtig ist t = −5,5."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "−7 = −2,5 · (−5) + t ⇔ −7 = 12,5 + t ⇔ t = −19,5. Der Fehler: 12,5 wurde addiert statt abgezogen.",
+   "h": "Setze ein und prüfe: Ergibt sich die y-Koordinate von P?",
+   "g": "fehler"
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Gib die Gleichung der Geraden an, die parallel zu y = −x + 1 ist und durch P(−3 | 2) geht. y = ?",
+    "schablone": "□x + □",
+    "hinweis": "Tippe den Term ein, z. B. 3x − 2."
+   },
+   "o": {
+    "werte": [
+     -1,
+     -1
+    ]
+   },
+   "w": "Parallel heißt gleiche Steigung −1. 2 = −1 · (−3) + t ⇒ t = −1. Also y = −x − 1.",
+   "h": "Parallel = gleiche Steigung. Dann t mit P bestimmen.",
+   "c": [
+    "-1",
+    "-1"
+   ],
+   "g": "mehrschritt"
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Jemand rechnet für die Schar y = −1,5x + t und P(−5 | −4): t = 3,5. Was stimmt?"
+   },
+   "a": [
+    "Falsch, richtig ist t = −4.",
+    "Richtig.",
+    "Falsch, richtig ist t = −3,5.",
+    "Falsch, richtig ist t = −11,5."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "−4 = −1,5 · (−5) + t ⇔ −4 = 7,5 + t ⇔ t = −11,5. Der Fehler: 7,5 wurde addiert statt abgezogen.",
+   "h": "Setze ein und prüfe: Ergibt sich die y-Koordinate von P?",
+   "g": "fehler"
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "test",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die gezeichnete Gerade gehört zur Schar y = 2,5x + t. Lies t ab.",
+    "grafik": {
+     "typ": "koordinaten",
+     "x": [
+      -5,
+      5
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "graphen": [
+      {
+       "art": "linear",
+       "m": 2.5,
+       "t": 1.0,
+       "name": ""
+      }
+     ]
+    }
+   },
+   "o": {
+    "wert": 1
+   },
+   "c": "1",
+   "w": "Alle Geraden der Schar haben die Steigung 2,5; t ist der y-Achsenabschnitt. Die Gerade schneidet die y-Achse bei 1, also t = 1."
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die gezeichnete Gerade gehört zur Schar y = −x + t. Lies t ab.",
+    "grafik": {
+     "typ": "koordinaten",
+     "x": [
+      -5,
+      5
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "graphen": [
+      {
+       "art": "linear",
+       "m": -1.0,
+       "t": 3.0,
+       "name": ""
+      }
+     ]
+    }
+   },
+   "o": {
+    "wert": 3
+   },
+   "c": "3",
+   "w": "Alle Geraden der Schar haben die Steigung −1; t ist der y-Achsenabschnitt. Die Gerade schneidet die y-Achse bei 3, also t = 3."
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die gezeichnete Gerade gehört zur Schar y = −0,75x + t. Lies t ab.",
+    "grafik": {
+     "typ": "koordinaten",
+     "x": [
+      -5,
+      5
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "graphen": [
+      {
+       "art": "linear",
+       "m": -0.75,
+       "t": 3.0,
+       "name": ""
+      }
+     ]
+    }
+   },
+   "o": {
+    "wert": 3
+   },
+   "c": "3",
+   "w": "Alle Geraden der Schar haben die Steigung −0,75; t ist der y-Achsenabschnitt. Die Gerade schneidet die y-Achse bei 3, also t = 3."
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Schar lautet y = −1,5x + t. Bestimme t so, dass die Gerade durch P(−2 | −1) verläuft."
+   },
+   "o": {
+    "wert": -4
+   },
+   "c": "-1 - (-3/2) * (-2)",
+   "w": "−1 = −1,5 · (−2) + t ⇔ −1 = 3 + t ⇔ t = −4."
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Schar lautet y = −2,5x + t. Bestimme t so, dass die Gerade durch P(3 | −3) verläuft."
+   },
+   "o": {
+    "wert": 4.5
+   },
+   "c": "-3 - (-5/2) * (3)",
+   "w": "−3 = −2,5 · 3 + t ⇔ −3 = −7,5 + t ⇔ t = 4,5."
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die gezeichnete Gerade gehört zur Schar y = −2x + t. Lies t ab.",
+    "grafik": {
+     "typ": "koordinaten",
+     "x": [
+      -5,
+      5
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "graphen": [
+      {
+       "art": "linear",
+       "m": -2.0,
+       "t": -3.0,
+       "name": ""
+      }
+     ]
+    }
+   },
+   "o": {
+    "wert": -3
+   },
+   "c": "-3",
+   "w": "Alle Geraden der Schar haben die Steigung −2; t ist der y-Achsenabschnitt. Die Gerade schneidet die y-Achse bei −3, also t = −3."
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Schar lautet y = −1,5x + t. Bestimme t so, dass die Gerade durch P(6 | 6) verläuft."
+   },
+   "o": {
+    "wert": 15
+   },
+   "c": "6 - (-3/2) * (6)",
+   "w": "6 = −1,5 · 6 + t ⇔ 6 = −9 + t ⇔ t = 15."
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Schar lautet y = 2x + t. Bestimme t so, dass die Gerade durch P(−5 | −3) verläuft."
+   },
+   "o": {
+    "wert": 7
+   },
+   "c": "-3 - 2 * (-5)",
+   "w": "−3 = 2 · (−5) + t ⇔ −3 = −10 + t ⇔ t = 7."
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die gezeichnete Gerade gehört zur Schar y = −3x + t. Lies t ab.",
+    "grafik": {
+     "typ": "koordinaten",
+     "x": [
+      -5,
+      5
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "graphen": [
+      {
+       "art": "linear",
+       "m": -3.0,
+       "t": 1.0,
+       "name": ""
+      }
+     ]
+    }
+   },
+   "o": {
+    "wert": 1
+   },
+   "c": "1",
+   "w": "Alle Geraden der Schar haben die Steigung −3; t ist der y-Achsenabschnitt. Die Gerade schneidet die y-Achse bei 1, also t = 1."
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die gezeichnete Gerade gehört zur Schar y = −3x + t. Lies t ab.",
+    "grafik": {
+     "typ": "koordinaten",
+     "x": [
+      -5,
+      5
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "graphen": [
+      {
+       "art": "linear",
+       "m": -3.0,
+       "t": -4.0,
+       "name": ""
+      }
+     ]
+    }
+   },
+   "o": {
+    "wert": -4
+   },
+   "c": "-4",
+   "w": "Alle Geraden der Schar haben die Steigung −3; t ist der y-Achsenabschnitt. Die Gerade schneidet die y-Achse bei −4, also t = −4."
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Zwei Geraden der Schar y = −x + t gehen durch P(1 | 4) bzw. Q(3 | 1). Um wie viel unterscheiden sich ihre y-Achsenabschnitte?"
+   },
+   "o": {
+    "wert": 1
+   },
+   "c": "(4 + 1) - (1 + 3)",
+   "w": "Durch P: 4 = −1 + t, t = 5. Durch Q: 1 = −3 + t, t = 4. Unterschied 5 − 4 = 1.",
+   "h": "Bestimme t für jeden Punkt einzeln.",
+   "g": "verknuepfen"
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Für welches t schneidet die Gerade der Schar y = 0,5x + t die x-Achse bei x = 6?"
+   },
+   "o": {
+    "wert": -3
+   },
+   "c": "0 - 0.5*6",
+   "w": "Schnitt mit der x-Achse heißt y = 0: 0 = 0,5 · 6 + t ⇒ t = −3.",
+   "h": "Welchen y-Wert hat ein Punkt auf der x-Achse?",
+   "g": "umkehr"
+  },
+  {
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 3,
+   "y": "luecken",
+   "f": {
+    "text": "Eine Gerade der Schar y = 2x + t liegt 3 Einheiten unterhalb der Geraden y = 2x + 1. Gib ihre Gleichung an.",
+    "schablone": "□x + □",
+    "hinweis": "Tippe den Term ein, z. B. 3x − 2."
+   },
+   "o": {
+    "werte": [
+     2,
+     -2
+    ]
+   },
+   "c": [
+    "2",
+    "1 - 3"
+   ],
+   "w": "Gleiche Steigung 2, y-Achsenabschnitt 1 − 3 = −2: y = 2x − 2.",
+   "h": "Parallele Geraden unterscheiden sich nur im y-Achsenabschnitt.",
+   "g": "verknuepfen"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Was haben alle Geraden der Schar y = 2x + t gemeinsam?"
+   },
+   "a": [
+    "den Punkt (0 | 2)",
+    "die Steigung 2 – sie sind parallel",
+    "den y-Achsenabschnitt 2",
+    "nichts"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "In y = 2x + t ändert sich nur t. Die Steigung ist immer 2, alle Geraden sind parallel.",
+   "h": "Was ändert sich, was bleibt gleich?",
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 1,
+   "g": "erkennen"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Für welche t schneidet die Gerade der Schar y = 2x + t die x-Achse rechts vom Ursprung (x > 0)?"
+   },
+   "a": [
+    "für t > 0",
+    "für t > 2",
+    "für jedes t",
+    "für t < 0"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Nullstelle: 2x + t = 0 ⇒ x = −t : 2. Positiv ist das genau für t < 0.",
+   "h": "Berechne die Nullstelle in Abhängigkeit von t.",
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 3,
+   "g": "parameter"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Stimmt: Zwei verschiedene Geraden der Schar y = 3x + t schneiden sich nie?"
+   },
+   "a": [
+    "Ja: gleiche Steigung, verschiedene Achsenabschnitte – sie sind parallel.",
+    "Nein, sie schneiden sich bei x = 3.",
+    "Nein, sie schneiden sich im Ursprung.",
+    "Nur wenn t positiv ist."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "3x + t₁ = 3x + t₂ würde t₁ = t₂ verlangen. Bei verschiedenen t gibt es keine Lösung, also keinen Schnittpunkt.",
+   "h": "Setze zwei Geraden der Schar gleich.",
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 3,
+   "g": "begruenden"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Ein Paketdienst verlangt 0,80 € pro kg plus einen festen Grundpreis. Ein 5-kg-Paket kostet 9 €. Wie viel kostet ein 12-kg-Paket?"
+   },
+   "o": {
+    "wert": 14.6,
+    "einheit": "€"
+   },
+   "c": "0.8 * 12 + (9 - 0.8 * 5)",
+   "w": "Modell y = 0,8x + t. Aus 9 = 0,8 · 5 + t folgt t = 5. Für 12 kg: 0,8 · 12 + 5 = 14,60 €.",
+   "h": "Stelle die Geradengleichung mit unbekanntem Grundpreis auf.",
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 3,
+   "g": "transfer"
+  },
+  {
+   "y": "luecken",
+   "f": {
+    "text": "Gegeben ist die Schar y = −0,5x + t. a) Bestimme t für die Gerade durch P(4 | 1). b) Wo schneidet diese Gerade die x-Achse?",
+    "schablone": "a) t = □; b) x = □",
+    "hinweis": "Je Lücke eine ganze Zahl."
+   },
+   "o": {
+    "werte": [
+     3,
+     6
+    ]
+   },
+   "c": [
+    "1 + 0.5 * 4",
+    "3 / 0.5"
+   ],
+   "w": "a) 1 = −0,5 · 4 + t ⇒ t = 3. b) −0,5x + 3 = 0 ⇒ x = 6.",
+   "h": "Erst t, dann die Nullstelle.",
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "uebung",
+   "s": 3,
+   "g": "pruefung"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Wie viele Geraden der Schar y = x + t mit ganzzahligem t gehen durch mindestens einen Gitterpunkt (a | b) mit 1 ≤ a ≤ 4 und 1 ≤ b ≤ 4?"
+   },
+   "o": {
+    "wert": 7
+   },
+   "c": "3 - (-3) + 1",
+   "w": "Durch (a | b) geht die Gerade mit t = b − a. b − a kann −3, −2, …, 3 sein, das sind 7 Werte – die 7 Diagonalen des 4 × 4-Gitters.",
+   "h": "Welcher t-Wert gehört zum Punkt (a | b)?",
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Welche Gerade der Schar y = −2x + t (t > 0) schließt mit den beiden Achsen ein Dreieck mit 9 FE ein? Gib t an."
+   },
+   "o": {
+    "wert": 6
+   },
+   "c": "6",
+   "w": "Achsenschnittpunkte: (0 | t) und (t/2 | 0). Fläche = ½ · t · t/2 = t²/4 = 9 ⇒ t² = 36 ⇒ t = 6.",
+   "h": "Bestimme beide Achsenschnittpunkte mit t.",
+   "l": "parallelenschar",
+   "t": "parallelenschar",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Taxi kostet 3 € Grundgebühr plus m € pro Kilometer. Der Kilometerpreis beträgt m = 2,10 €. Wie viel kostet es für 12 km?"
+   },
+   "o": {
+    "wert": 28.2,
+    "einheit": "€"
+   },
+   "c": "(21/10) * 12 + 3",
+   "w": "y = 2,10 · 12 + 3 = 28,20 €.",
+   "h": "Preis pro Einheit mal Menge, dann Grundgebühr dazu.",
+   "g": "direkt"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Taxi kostet 5 € Grundgebühr plus m € pro Kilometer. Der Kilometerpreis beträgt m = 2,10 €. Wie viel kostet es für 4 km?"
+   },
+   "o": {
+    "wert": 13.4,
+    "einheit": "€"
+   },
+   "c": "(21/10) * 4 + 5",
+   "w": "y = 2,10 · 4 + 5 = 13,40 €.",
+   "h": "Preis pro Einheit mal Menge, dann Grundgebühr dazu.",
+   "g": "direkt"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Stromtarif kostet 8 € Grundgebühr im Monat plus m € pro kWh. Der Preis pro kWh beträgt m = 0,25 €. Wie viel kostet es für 100 kWh?"
+   },
+   "o": {
+    "wert": 33,
+    "einheit": "€"
+   },
+   "c": "(1/4) * 100 + 8",
+   "w": "y = 0,25 · 100 + 8 = 33 €.",
+   "h": "Preis pro Einheit mal Menge, dann Grundgebühr dazu.",
+   "g": "direkt"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Fahrradverleih nimmt 5 € Grundgebühr plus m € pro Stunde. Der Stundenpreis beträgt m = 3 €. Wie viel kostet es für 2 Stunden?"
+   },
+   "o": {
+    "wert": 11,
+    "einheit": "€"
+   },
+   "c": "3 * 2 + 5",
+   "w": "y = 3 · 2 + 5 = 11 €.",
+   "h": "Preis pro Einheit mal Menge, dann Grundgebühr dazu.",
+   "g": "direkt"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Handwerker berechnet 30 € Anfahrt plus m € pro Stunde. Der Stundenlohn beträgt m = 55 €. Wie viel kostet es für 3 Stunden?"
+   },
+   "o": {
+    "wert": 195,
+    "einheit": "€"
+   },
+   "c": "55 * 3 + 30",
+   "w": "y = 55 · 3 + 30 = 195 €.",
+   "h": "Preis pro Einheit mal Menge, dann Grundgebühr dazu.",
+   "g": "direkt"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Handwerker berechnet 45 € Anfahrt plus m € pro Stunde. Der Stundenlohn beträgt m = 45 €. Wie viel kostet es für 2 Stunden?"
+   },
+   "o": {
+    "wert": 135,
+    "einheit": "€"
+   },
+   "c": "45 * 2 + 45",
+   "w": "y = 45 · 2 + 45 = 135 €.",
+   "h": "Preis pro Einheit mal Menge, dann Grundgebühr dazu.",
+   "g": "direkt"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Stromtarif kostet 12 € Grundgebühr im Monat plus m € pro kWh. Für 150 kWh bezahlt man 64,50 €. Berechne m."
+   },
+   "o": {
+    "wert": 0.35,
+    "einheit": "€"
+   },
+   "c": "((129/2) - 12) / 150",
+   "w": "64,50 = m · 150 + 12 ⇔ m · 150 = 52,50 ⇔ m = 0,35 €.",
+   "h": "Grundgebühr abziehen, dann durch die Menge teilen.",
+   "g": "umkehr"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Stromtarif kostet 8 € Grundgebühr im Monat plus m € pro kWh. Für 200 kWh bezahlt man 88 €. Berechne m."
+   },
+   "o": {
+    "wert": 0.4,
+    "einheit": "€"
+   },
+   "c": "(88 - 8) / 200",
+   "w": "88 = m · 200 + 8 ⇔ m · 200 = 80 ⇔ m = 0,40 €.",
+   "h": "Grundgebühr abziehen, dann durch die Menge teilen.",
+   "g": "umkehr"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Fahrradverleih nimmt 5 € Grundgebühr plus m € pro Stunde. Für 5 Stunden bezahlt man 35 €. Berechne m."
+   },
+   "o": {
+    "wert": 6,
+    "einheit": "€"
+   },
+   "c": "(35 - 5) / 5",
+   "w": "35 = m · 5 + 5 ⇔ m · 5 = 30 ⇔ m = 6 €.",
+   "h": "Grundgebühr abziehen, dann durch die Menge teilen.",
+   "g": "umkehr"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Fahrradverleih nimmt 5 € Grundgebühr plus m € pro Stunde. Für 6 Stunden bezahlt man 41 €. Berechne m."
+   },
+   "o": {
+    "wert": 6,
+    "einheit": "€"
+   },
+   "c": "(41 - 5) / 6",
+   "w": "41 = m · 6 + 5 ⇔ m · 6 = 36 ⇔ m = 6 €.",
+   "h": "Grundgebühr abziehen, dann durch die Menge teilen.",
+   "g": "umkehr"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Taxi kostet 3 € Grundgebühr plus m € pro Kilometer. Für 5 km bezahlt man 15 €. Berechne m."
+   },
+   "o": {
+    "wert": 2.4,
+    "einheit": "€"
+   },
+   "c": "(15 - 3) / 5",
+   "w": "15 = m · 5 + 3 ⇔ m · 5 = 12 ⇔ m = 2,40 €.",
+   "h": "Grundgebühr abziehen, dann durch die Menge teilen.",
+   "g": "umkehr"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Ein Handwerker berechnet 50 € Anfahrt plus m € pro Stunde. Für 4 Stunden bezahlt man 290 €. Wie hoch ist m?"
+   },
+   "a": [
+    "72,50 €",
+    "85 €",
+    "240 €",
+    "60 €"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "290 = m · 4 + 50 ⇔ m · 4 = 240 ⇔ m = 60 €.",
+   "h": "Vergiss die Grundgebühr nicht.",
+   "g": "umkehr"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Taxi kostet 3 € Grundgebühr plus m € pro Kilometer. Bei Tarif A ist m = 2,10 €. Tarif B kostet 7 € Grundgebühr und nur 1,10 € pro Kilometer. Bei welcher Menge kosten beide gleich viel?"
+   },
+   "o": {
+    "wert": 4,
+    "einheit": "km"
+   },
+   "c": "(7 - 3) / ((21/10) - (11/10))",
+   "w": "2,10 · x + 3 = 1,10 · x + 7 ⇔ x = 4.",
+   "h": "Beide Kostenterme gleichsetzen und nach x auflösen.",
+   "g": "verknuepfen"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Fahrradverleih nimmt 3 € Grundgebühr plus m € pro Stunde. Bei Tarif A ist m = 4 €. Tarif B kostet 5 € Grundgebühr und nur 3,50 € pro Stunde. Bei welcher Menge kosten beide gleich viel?"
+   },
+   "o": {
+    "wert": 4,
+    "einheit": "Stunden"
+   },
+   "c": "(5 - 3) / (4 - (7/2))",
+   "w": "4 · x + 3 = 3,50 · x + 5 ⇔ 0,50 · x = 2 ⇔ x = 4.",
+   "h": "Beide Kostenterme gleichsetzen und nach x auflösen.",
+   "g": "verknuepfen"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "test",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Handwerker berechnet 45 € Anfahrt plus m € pro Stunde. Für 6 Stunden bezahlt man 405 €. Berechne m."
+   },
+   "o": {
+    "wert": 60,
+    "einheit": "€"
+   },
+   "c": "(405 - 45) / 6",
+   "w": "405 = m · 6 + 45 ⇔ m · 6 = 360 ⇔ m = 60 €."
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Ein Fahrradverleih nimmt 2 € Grundgebühr plus m € pro Stunde. Für 4 Stunden bezahlt man 14 €. Wie hoch ist m?"
+   },
+   "a": [
+    "3,50 €",
+    "3 €",
+    "12 €",
+    "4 €"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "14 = m · 4 + 2 ⇔ m · 4 = 12 ⇔ m = 3 €.",
+   "h": "Vergiss die Grundgebühr nicht.",
+   "g": "umkehr"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Fahrradverleih nimmt 2 € Grundgebühr plus m € pro Stunde. Für 4 Stunden bezahlt man 14 €. Berechne m."
+   },
+   "o": {
+    "wert": 3,
+    "einheit": "€"
+   },
+   "c": "(14 - 2) / 4",
+   "w": "14 = m · 4 + 2 ⇔ m · 4 = 12 ⇔ m = 3 €."
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Stromtarif kostet 15 € Grundgebühr im Monat plus m € pro kWh. Für 150 kWh bezahlt man 67,50 €. Berechne m."
+   },
+   "o": {
+    "wert": 0.35,
+    "einheit": "€"
+   },
+   "c": "((135/2) - 15) / 150",
+   "w": "67,50 = m · 150 + 15 ⇔ m · 150 = 52,50 ⇔ m = 0,35 €."
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Taxi kostet 3 € Grundgebühr plus m € pro Kilometer. Für 10 km bezahlt man 23 €. Berechne m."
+   },
+   "o": {
+    "wert": 2,
+    "einheit": "€"
+   },
+   "c": "(23 - 3) / 10",
+   "w": "23 = m · 10 + 3 ⇔ m · 10 = 20 ⇔ m = 2 €."
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Taxi kostet 3 € Grundgebühr plus m € pro Kilometer. Für 15 km bezahlt man 48 €. Berechne m."
+   },
+   "o": {
+    "wert": 3,
+    "einheit": "€"
+   },
+   "c": "(48 - 3) / 15",
+   "w": "48 = m · 15 + 3 ⇔ m · 15 = 45 ⇔ m = 3 €."
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Taxi kostet 4 € Grundgebühr plus m € pro Kilometer. Für 5 km bezahlt man 19 €. Berechne m."
+   },
+   "o": {
+    "wert": 3,
+    "einheit": "€"
+   },
+   "c": "(19 - 4) / 5",
+   "w": "19 = m · 5 + 4 ⇔ m · 5 = 15 ⇔ m = 3 €."
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Stromtarif kostet 12 € Grundgebühr im Monat plus m € pro kWh. Für 250 kWh bezahlt man 74,50 €. Berechne m."
+   },
+   "o": {
+    "wert": 0.25,
+    "einheit": "€"
+   },
+   "c": "((149/2) - 12) / 250",
+   "w": "74,50 = m · 250 + 12 ⇔ m · 250 = 62,50 ⇔ m = 0,25 €."
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Fahrradverleih nimmt 5 € Grundgebühr plus m € pro Stunde. Für 3 Stunden bezahlt man 23 €. Berechne m."
+   },
+   "o": {
+    "wert": 6,
+    "einheit": "€"
+   },
+   "c": "(23 - 5) / 3",
+   "w": "23 = m · 3 + 5 ⇔ m · 3 = 18 ⇔ m = 6 €."
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Stromtarif kostet 10 € Grundgebühr im Monat plus m € pro kWh. Für 100 kWh bezahlt man 40 €. Berechne m."
+   },
+   "o": {
+    "wert": 0.3,
+    "einheit": "€"
+   },
+   "c": "(40 - 10) / 100",
+   "w": "40 = m · 100 + 10 ⇔ m · 100 = 30 ⇔ m = 0,30 €."
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Stromtarif kostet 10 € Grundgebühr im Monat plus m € pro kWh. Für 150 kWh bezahlt man 58 €. Berechne m."
+   },
+   "o": {
+    "wert": 0.32,
+    "einheit": "€"
+   },
+   "c": "(58 - 10) / 150",
+   "w": "58 = m · 150 + 10 ⇔ m · 150 = 48 ⇔ m = 0,32 €."
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Handwerker berechnet eine feste Anfahrt plus einen Stundenlohn. 4 Stunden kosten 290 €, 6 Stunden kosten 410 €. Wie hoch ist die Anfahrt?"
+   },
+   "o": {
+    "wert": 50,
+    "einheit": "€"
+   },
+   "c": "290 - 4*(410 - 290)/2",
+   "w": "2 Stunden mehr kosten 120 € mehr: Stundenlohn 60 €. Anfahrt: 290 − 4 · 60 = 50 €.",
+   "h": "Was kosten die 2 zusätzlichen Stunden?",
+   "g": "rueckwaerts"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Stromtarif kostet 12 € Grundgebühr im Monat plus 0,25 € pro kWh. Eine Familie zahlt 74,50 €. Wie viele kWh hat sie verbraucht?"
+   },
+   "o": {
+    "wert": 250,
+    "einheit": "kWh"
+   },
+   "c": "(74.5 - 12)/0.25",
+   "w": "Ohne Grundgebühr: 74,50 − 12 = 62,50 €. 62,50 : 0,25 = 250 kWh.",
+   "h": "Zieh zuerst die Grundgebühr ab.",
+   "g": "umkehr"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Handytarif A: 5 € im Monat plus 0,10 € pro Minute. Tarif B: keine Grundgebühr, 0,15 € pro Minute. Wie viel spart man mit A bei 300 Minuten?"
+   },
+   "o": {
+    "wert": 10,
+    "einheit": "€"
+   },
+   "c": "0.15*300 - (5 + 0.1*300)",
+   "w": "A: 5 + 0,10 · 300 = 35 €. B: 0,15 · 300 = 45 €. Ersparnis 10 €.",
+   "h": "Rechne beide Tarife für 300 Minuten aus.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Taxi hat eine Grundgebühr und einen festen Kilometerpreis. 8 km kosten 22 €, 12 km kosten 30 €. Wie hoch ist die Grundgebühr?"
+   },
+   "o": {
+    "wert": 6,
+    "einheit": "€"
+   },
+   "c": "22 - 8*(30 - 22)/4",
+   "w": "4 km mehr kosten 8 € mehr: 2 € pro km. Grundgebühr: 22 − 8 · 2 = 6 €.",
+   "h": "Was kosten die 4 zusätzlichen Kilometer?",
+   "g": "rueckwaerts"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 3,
+   "y": "luecken",
+   "f": {
+    "text": "Ein Fahrradverleih hat einen festen Tarif: Für 3 Stunden zahlt man 17 €, für 5 Stunden 25 €. Gib den Tarif als y = m · x + t an (x in Stunden, y in €).",
+    "schablone": "□x + □",
+    "hinweis": "Tippe den Term ein, z. B. 3x − 2."
+   },
+   "o": {
+    "werte": [
+     4,
+     5
+    ]
+   },
+   "c": [
+    "(25 - 17)/2",
+    "17 - 3*4"
+   ],
+   "w": "2 Stunden mehr kosten 8 € mehr: m = 4. t = 17 − 3 · 4 = 5. y = 4x + 5.",
+   "h": "Bestimme m aus dem Unterschied, dann t.",
+   "g": "transfer"
+  },
+  {
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Taxiunternehmen erhöht den Kilometerpreis um 0,50 € und senkt die Grundgebühr um 3 €. Bei wie vielen Kilometern kostet eine Fahrt genauso viel wie vorher?"
+   },
+   "o": {
+    "wert": 6,
+    "einheit": "km"
+   },
+   "c": "3/0.5",
+   "w": "Pro Kilometer kommen 0,50 € dazu, insgesamt fallen 3 € weg. Gleich viel: 0,5 · x = 3 ⇒ x = 6 km. Ab mehr als 6 km wird es teurer.",
+   "h": "Wie viele Kilometer braucht es, bis die 3 € wieder „aufgefressen“ sind?",
+   "g": "transfer"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Ein Kino verlangt 2 € Buchungsgebühr plus m € pro Ticket. Welcher Term beschreibt die Kosten für x Tickets?"
+   },
+   "a": [
+    "2 · x + m",
+    "m + 2 + x",
+    "m · x + 2",
+    "(m + 2) · x"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Der Preis je Ticket wird mit der Anzahl multipliziert, die Gebühr kommt einmal dazu: m · x + 2.",
+   "h": "Was fällt einmal an, was pro Ticket?",
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 1,
+   "g": "erkennen"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Ein Tarif steht in einer Tabelle: 2 h kosten 11 €, 4 h kosten 19 €, 6 h kosten 27 €. Wie viel kostet jede weitere Stunde (m)?"
+   },
+   "o": {
+    "wert": 4,
+    "einheit": "€"
+   },
+   "c": "(19 - 11) / (4 - 2)",
+   "w": "Von 2 h auf 4 h steigen die Kosten um 8 €, also 4 € pro Stunde. Probe: von 4 h auf 6 h ebenfalls + 8 €.",
+   "h": "Wie stark steigen die Kosten von Spalte zu Spalte?",
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 2,
+   "g": "darstellung"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Bei 5 € Grundgebühr und 3 € pro Stunde rechnet jemand für 4 Stunden: (5 + 3) · 4 = 32 €. Was stimmt?"
+   },
+   "a": [
+    "Falsch: Die Grundgebühr zahlt man nur einmal: 5 + 3 · 4 = 17 €.",
+    "Falsch: 5 · 4 + 3 = 23 €.",
+    "Richtig.",
+    "Falsch: 5 + 3 + 4 = 12 €."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Nur der Stundenpreis wird mit 4 multipliziert. Die Grundgebühr fällt einmal an.",
+   "h": "Wie oft zahlt man die Grundgebühr?",
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 3,
+   "g": "fehler"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Ein Verleih kostet t € Grundgebühr plus 4 € pro Stunde. Für welche t ist eine 3-Stunden-Fahrt höchstens 20 € teuer?"
+   },
+   "a": [
+    "t ≤ 12",
+    "t ≤ 20",
+    "t ≥ 8",
+    "t ≤ 8"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "t + 4 · 3 ≤ 20 ⇒ t ≤ 8.",
+   "h": "Stelle eine Ungleichung auf.",
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 3,
+   "g": "parameter"
+  },
+  {
+   "y": "luecken",
+   "f": {
+    "text": "Tarif A: 10 € Grundgebühr und 0,20 € pro km. Tarif B: 4 € Grundgebühr und 0,35 € pro km. a) Was kostet Tarif A für 60 km? b) Ab wie vielen ganzen Kilometern ist A günstiger als B?",
+    "schablone": "a) □ €; b) ab □ km",
+    "hinweis": "Je Lücke eine ganze Zahl."
+   },
+   "o": {
+    "werte": [
+     22,
+     41
+    ]
+   },
+   "c": [
+    "10 + 0.2 * 60",
+    "40 + 1"
+   ],
+   "w": "a) 10 + 0,20 · 60 = 22 €. b) Gleich teuer: 10 + 0,2x = 4 + 0,35x ⇒ 6 = 0,15x ⇒ x = 40. Darüber ist A günstiger, also ab 41 km.",
+   "h": "Bestimme zuerst, wann beide gleich viel kosten.",
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "uebung",
+   "s": 3,
+   "g": "pruefung"
+  },
+  {
+   "y": "luecken",
+   "f": {
+    "text": "Tarif A: 0 € Grundgebühr, 0,15 € pro Minute. Tarif B: 5 € Grundgebühr, 0,10 € pro Minute. Tarif C: 15 € Grundgebühr, 0,05 € pro Minute. Bei wie vielen Minuten sind A und C gleich teuer – und was kostet dann B?",
+    "schablone": "□ Minuten; B kostet □ €",
+    "hinweis": "Je Lücke eine ganze Zahl."
+   },
+   "o": {
+    "werte": [
+     150,
+     20
+    ]
+   },
+   "c": [
+    "15 / 0.1",
+    "5 + 0.1 * 150"
+   ],
+   "w": "A = C: 0,15x = 15 + 0,05x ⇒ 0,10x = 15 ⇒ x = 150. Dann kosten A und C je 22,50 €, B aber nur 5 + 15 = 20 €. Genau dort ist B günstiger als beide.",
+   "h": "Setze erst A und C gleich.",
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Ein Taxi hat Grundgebühr t und Kilometerpreis m. Fahrten über 4 km und 10 km kosten zusammen 34 €. Eine Fahrt über 7 km kostet 17 €. Kann man m und t bestimmen?"
+   },
+   "a": [
+    "Ja: m = 1 €, t = 10 €.",
+    "Nein: Beide Angaben sagen dasselbe aus (7m + t = 17).",
+    "Ja: m = 2 €, t = 3 €.",
+    "Nein: Die Angaben widersprechen sich."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "4m + t + 10m + t = 34 ⇒ 14m + 2t = 34 ⇒ 7m + t = 17. Das ist genau die zweite Angabe. Es gibt viele Lösungen, z. B. m = 2, t = 3 oder m = 1, t = 10.",
+   "h": "Vereinfache die erste Angabe.",
+   "l": "sachaufgabe",
+   "t": "sachaufgabe",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
   }
  ],
  "offen": [

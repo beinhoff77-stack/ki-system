@@ -31,7 +31,8 @@
     "lernziele": [
      "graph",
      "punkte",
-     "logfunktion"
+     "logfunktion",
+     "exp_log"
     ]
    }
   ],
@@ -902,6 +903,81 @@
       "macht die Zuordnung rückwärts: x und y werden vertauscht"
      ]
     ]
+   },
+   {
+    "lernziel": "exp_log",
+    "titel": "Umkehrfunktion von bˣ: der Logarithmus",
+    "regel": "Der ⟦Logarithmus⟧ ist die Umkehrung von bˣ. log_b x fragt: b hoch wie viel ergibt x?",
+    "schritte": [
+     {
+      "text": "f(x) = 2ˣ: Nach 5 Stunden sind es 2⁵ = 32.",
+      "bild": {
+       "punkte": [
+        {
+         "x": 5,
+         "y": 32,
+         "name": "(5|32)"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Rückwärts: log₂ 32 = ⟦5⟧, denn 2⁵ = 32.",
+      "bild": {
+       "strecken": [
+        [
+         0,
+         32,
+         5,
+         32,
+         "gestrichelt"
+        ],
+        [
+         5,
+         32,
+         5,
+         0,
+         "gestrichelt"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Für die Basis 10 schreibt man lg: lg 100 = 2."
+     }
+    ],
+    "fehler": "log₂ 32 = 16 ist falsch. Der Logarithmus ist ⟦nicht 32 : 2⟧, sondern die Hochzahl: 2 hoch 5 ist 32.",
+    "einstieg": "Ein Gerücht verdoppelt sich jede Stunde: Nach 5 Stunden kennen es 2⁵ = 32 Leute. Rückwärts fragt man: Nach wie vielen Stunden sind es 32? Das sagt der ⟦Logarithmus⟧.",
+    "woerter": [
+     [
+      "Logarithmus",
+      "log₂ 32 ist die Hochzahl, mit der man 2 potenzieren muss, um 32 zu erhalten"
+     ],
+     [
+      "lg",
+      "Logarithmus zur Basis 10"
+     ]
+    ],
+    "bild": {
+     "typ": "koordinaten",
+     "x": [
+      -1,
+      6
+     ],
+     "y": [
+      -1,
+      35
+     ],
+     "schritt_y": 5,
+     "graphen": [
+      {
+       "art": "exp",
+       "a": 1,
+       "b": 2,
+       "name": "y = 2ˣ"
+      }
+     ]
+    }
    }
   ],
   "teilfaehigkeiten": [
@@ -953,6 +1029,13 @@
     "lernziele": [
      "punkte"
     ]
+   },
+   {
+    "k": "exp_log",
+    "text": "Umkehrfunktion von bˣ: der Logarithmus",
+    "lernziele": [
+     "exp_log"
+    ]
    }
   ],
   "bewertung": {
@@ -962,7 +1045,8 @@
     "linear_oder_exponentiell",
     "modell",
     "graph",
-    "logfunktion"
+    "logfunktion",
+    "exp_log"
    ],
    "lernziele_vertiefung": [
     "punkte"
@@ -7116,6 +7200,667 @@
     "(5) + (-3)",
     "-1 * (4) + (5)"
    ]
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 10ˣ. Berechne f⁻¹(100) = lg 100."
+   },
+   "o": {
+    "wert": 2
+   },
+   "c": "2",
+   "w": "10 hoch wie viel ergibt 100? 10² = 100, also lg 100 = 2.",
+   "h": "Gesucht ist der Exponent.",
+   "g": "direkt"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 5ˣ. Berechne f⁻¹(125) = log₅ 125."
+   },
+   "o": {
+    "wert": 3
+   },
+   "c": "3",
+   "w": "5 hoch wie viel ergibt 125? 5³ = 125, also log₅ 125 = 3.",
+   "h": "Gesucht ist der Exponent.",
+   "g": "direkt"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 3ˣ. Berechne f⁻¹(27) = log₃ 27."
+   },
+   "o": {
+    "wert": 3
+   },
+   "c": "3",
+   "w": "3 hoch wie viel ergibt 27? 3³ = 27, also log₃ 27 = 3.",
+   "h": "Gesucht ist der Exponent.",
+   "g": "direkt"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 5ˣ. Berechne f⁻¹(625) = log₅ 625."
+   },
+   "o": {
+    "wert": 4
+   },
+   "c": "4",
+   "w": "5 hoch wie viel ergibt 625? 5⁴ = 625, also log₅ 625 = 4.",
+   "h": "Gesucht ist der Exponent.",
+   "g": "direkt"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 2ˣ. Berechne f⁻¹(256) = log₂ 256."
+   },
+   "o": {
+    "wert": 8
+   },
+   "c": "8",
+   "w": "2 hoch wie viel ergibt 256? 2⁸ = 256, also log₂ 256 = 8.",
+   "h": "Gesucht ist der Exponent.",
+   "g": "direkt"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 3ˣ. Berechne f⁻¹(3) = log₃ 3."
+   },
+   "o": {
+    "wert": 1
+   },
+   "c": "1",
+   "w": "3 hoch wie viel ergibt 3? 3¹ = 3, also log₃ 3 = 1.",
+   "h": "Gesucht ist der Exponent.",
+   "g": "direkt"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 2ˣ + 4. Berechne f⁻¹(68)."
+   },
+   "o": {
+    "wert": 6
+   },
+   "c": "6",
+   "w": "2ˣ + 4 = 68 ⇒ 2ˣ = 64 ⇒ x = log₂ 64 = 6.",
+   "h": "Erst die Zahl wegbringen, dann den Exponenten bestimmen.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Funktion ist die Umkehrfunktion von f(x) = 3ˣ?"
+   },
+   "a": [
+    "f⁻¹(x) = x³",
+    "f⁻¹(x) = (1/3)ˣ",
+    "f⁻¹(x) = log₃ x",
+    "f⁻¹(x) = x : 3"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Die Umkehrung des Potenzierens mit Basis 3 ist der Logarithmus zur Basis 3.",
+   "h": "Was liefert den Exponenten?",
+   "g": "erkennen"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 5ˣ − 2. Berechne f⁻¹(123)."
+   },
+   "o": {
+    "wert": 3
+   },
+   "c": "3",
+   "w": "5ˣ − 2 = 123 ⇒ 5ˣ = 125 ⇒ x = log₅ 125 = 3.",
+   "h": "Erst die Zahl wegbringen, dann den Exponenten bestimmen.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 2ˣ + 3. Berechne f⁻¹(131)."
+   },
+   "o": {
+    "wert": 7
+   },
+   "c": "7",
+   "w": "2ˣ + 3 = 131 ⇒ 2ˣ = 128 ⇒ x = log₂ 128 = 7.",
+   "h": "Erst die Zahl wegbringen, dann den Exponenten bestimmen.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 2ˣ − 3. Berechne f⁻¹(125)."
+   },
+   "o": {
+    "wert": 7
+   },
+   "c": "7",
+   "w": "2ˣ − 3 = 125 ⇒ 2ˣ = 128 ⇒ x = log₂ 128 = 7.",
+   "h": "Erst die Zahl wegbringen, dann den Exponenten bestimmen.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Jemand rechnet log₅ 25 = 5. Was stimmt?"
+   },
+   "a": [
+    "Falsch: log₅ 25 = 20.",
+    "Falsch: log₅ 25 = 2, denn 5 hoch 2 ergibt 25.",
+    "Falsch: log₅ 25 = 125.",
+    "Richtig."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Der Logarithmus ist der Exponent: 5 hoch 2 = 25. Teilen durch 5 ist falsch.",
+   "h": "Ist der Logarithmus ein Quotient oder ein Exponent?",
+   "g": "fehler"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Funktion ist die Umkehrfunktion von f(x) = 5ˣ − 2?"
+   },
+   "a": [
+    "f⁻¹(x) = log₅ x − 2",
+    "f⁻¹(x) = log₅ (x − 2)",
+    "f⁻¹(x) = log₅ (x + 2)",
+    "f⁻¹(x) = log₅ x + 2"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Tauschen: x = 5ʸ − 2 ⇒ 5ʸ = x + 2 ⇒ y = log₅ (x + 2).",
+   "h": "x und y tauschen, dann den Exponenten freistellen.",
+   "g": "verknuepfen"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "P(2 | 100) liegt auf dem Graphen von y = 10ˣ. Welcher Punkt liegt auf dem Graphen von y = lg x?",
+    "schablone": "P'(□ | □)",
+    "hinweis": "x-Koordinate, y-Koordinate"
+   },
+   "o": {
+    "werte": [
+     100,
+     2
+    ]
+   },
+   "w": "x und y tauschen: P'(100 | 2). Probe: lg 100 = 2 ✓.",
+   "h": "Umkehrfunktion: Koordinaten tauschen.",
+   "c": [
+    "100",
+    "2"
+   ],
+   "g": "darstellung"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Funktion ist die Umkehrfunktion von f(x) = 5ˣ + 3?"
+   },
+   "a": [
+    "f⁻¹(x) = log₅ x + 3",
+    "f⁻¹(x) = log₅ (x + 3)",
+    "f⁻¹(x) = log₅ x − 3",
+    "f⁻¹(x) = log₅ (x − 3)"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Tauschen: x = 5ʸ + 3 ⇒ 5ʸ = x − 3 ⇒ y = log₅ (x − 3).",
+   "h": "x und y tauschen, dann den Exponenten freistellen.",
+   "g": "verknuepfen"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Funktion ist die Umkehrfunktion von f(x) = 10ˣ + 3?"
+   },
+   "a": [
+    "f⁻¹(x) = lg x − 3",
+    "f⁻¹(x) = lg (x − 3)",
+    "f⁻¹(x) = lg (x + 3)",
+    "f⁻¹(x) = lg x + 3"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Tauschen: x = 10ʸ + 3 ⇒ 10ʸ = x − 3 ⇒ y = lg (x − 3).",
+   "h": "x und y tauschen, dann den Exponenten freistellen.",
+   "g": "verknuepfen"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "P(2 | 9) liegt auf dem Graphen von y = 3ˣ. Welcher Punkt liegt auf dem Graphen von y = log₃ x?",
+    "schablone": "P'(□ | □)",
+    "hinweis": "x-Koordinate, y-Koordinate"
+   },
+   "o": {
+    "werte": [
+     9,
+     2
+    ]
+   },
+   "w": "x und y tauschen: P'(9 | 2). Probe: log₃ 9 = 2 ✓.",
+   "h": "Umkehrfunktion: Koordinaten tauschen.",
+   "c": [
+    "9",
+    "2"
+   ],
+   "g": "darstellung"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "test",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Funktion ist die Umkehrfunktion von f(x) = 2ˣ?"
+   },
+   "a": [
+    "f⁻¹(x) = x : 2",
+    "f⁻¹(x) = x²",
+    "f⁻¹(x) = log₂ x",
+    "f⁻¹(x) = (1/2)ˣ"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Die Umkehrung des Potenzierens mit Basis 2 ist der Logarithmus zur Basis 2."
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 2ˣ − 1. Berechne f⁻¹(127)."
+   },
+   "o": {
+    "wert": 7
+   },
+   "c": "7",
+   "w": "2ˣ − 1 = 127 ⇒ 2ˣ = 128 ⇒ x = log₂ 128 = 7."
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "korrektur",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Funktion ist die Umkehrfunktion von f(x) = 10ˣ?"
+   },
+   "a": [
+    "f⁻¹(x) = x : 10",
+    "f⁻¹(x) = lg x",
+    "f⁻¹(x) = (1/10)ˣ",
+    "f⁻¹(x) = x¹⁰"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Die Umkehrung des Potenzierens mit Basis 10 ist der Logarithmus zur Basis 10."
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 5ˣ + 3. Berechne f⁻¹(8)."
+   },
+   "o": {
+    "wert": 1
+   },
+   "c": "1",
+   "w": "5ˣ + 3 = 8 ⇒ 5ˣ = 5 ⇒ x = log₅ 5 = 1."
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 10ˣ − 2. Berechne f⁻¹(98)."
+   },
+   "o": {
+    "wert": 2
+   },
+   "c": "2",
+   "w": "10ˣ − 2 = 98 ⇒ 10ˣ = 100 ⇒ x = lg 100 = 2."
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 10ˣ − 1. Berechne f⁻¹(99 999)."
+   },
+   "o": {
+    "wert": 5
+   },
+   "c": "5",
+   "w": "10ˣ − 1 = 99 999 ⇒ 10ˣ = 100 000 ⇒ x = lg 100 000 = 5."
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 3ˣ − 1. Berechne f⁻¹(242)."
+   },
+   "o": {
+    "wert": 5
+   },
+   "c": "5",
+   "w": "3ˣ − 1 = 242 ⇒ 3ˣ = 243 ⇒ x = log₃ 243 = 5."
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 3ˣ − 2. Berechne f⁻¹(79)."
+   },
+   "o": {
+    "wert": 4
+   },
+   "c": "4",
+   "w": "3ˣ − 2 = 79 ⇒ 3ˣ = 81 ⇒ x = log₃ 81 = 4."
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 2ˣ − 1. Berechne f⁻¹(15)."
+   },
+   "o": {
+    "wert": 4
+   },
+   "c": "4",
+   "w": "2ˣ − 1 = 15 ⇒ 2ˣ = 16 ⇒ x = log₂ 16 = 4."
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 10ˣ + 3. Berechne f⁻¹(13)."
+   },
+   "o": {
+    "wert": 1
+   },
+   "c": "1",
+   "w": "10ˣ + 3 = 13 ⇒ 10ˣ = 10 ⇒ x = lg 10 = 1."
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 2ˣ⁻¹. Berechne f⁻¹(16)."
+   },
+   "o": {
+    "wert": 5
+   },
+   "c": "4 + 1",
+   "w": "2ˣ⁻¹ = 16 = 2⁴ ⇒ x − 1 = 4 ⇒ x = 5.",
+   "h": "Schreibe 16 als Zweierpotenz.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 3 · 2ˣ. Berechne f⁻¹(24)."
+   },
+   "o": {
+    "wert": 3
+   },
+   "c": "3",
+   "w": "3 · 2ˣ = 24 ⇒ 2ˣ = 8 ⇒ x = 3.",
+   "h": "Teile zuerst durch 3.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "f(x) = 2ˣ. Warum hat f⁻¹(−4) keinen Wert?"
+   },
+   "a": [
+    "Weil man durch 0 teilen müsste.",
+    "Weil −4 keine Zweierpotenz ist, aber 4 schon.",
+    "Doch: f⁻¹(−4) = −2.",
+    "Weil 2ˣ nie negativ wird."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "2ˣ ist für jedes x positiv. Es gibt kein x mit 2ˣ = −4. Die Definitionsmenge von log₂ sind nur positive Zahlen.",
+   "h": "Welche Werte kann 2ˣ annehmen?",
+   "g": "begruenden"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Eine Bakterienkultur verdoppelt sich jede Stunde: N(t) = 2ᵗ Tausend. Nach wie vielen Stunden sind es 64 Tausend?"
+   },
+   "o": {
+    "wert": 6,
+    "einheit": "h"
+   },
+   "c": "6",
+   "w": "t = log₂ 64 = 6, denn 2⁶ = 64.",
+   "h": "Welche Zweierpotenz ist 64?",
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Für welche Basis b geht der Graph von y = log_b x durch den Punkt (49 | 2)?"
+   },
+   "o": {
+    "wert": 7
+   },
+   "c": "7",
+   "w": "log_b 49 = 2 heißt b² = 49, also b = 7 (Basis positiv).",
+   "h": "Übersetze den Logarithmus in eine Potenz.",
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 3,
+   "g": "parameter"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "f(x) = 2ˣ. Für welches x gilt f⁻¹(x) = 10?"
+   },
+   "o": {
+    "wert": 1024
+   },
+   "c": "2 ** 10",
+   "w": "f⁻¹(x) = log₂ x = 10 ⇒ x = 2¹⁰ = 1 024.",
+   "h": "Was bedeutet log₂ x = 10?",
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 3,
+   "g": "rueckwaerts"
+  },
+  {
+   "y": "luecken",
+   "f": {
+    "text": "f(x) = 3ˣ − 1. a) Berechne f(2). b) Berechne f⁻¹(26). c) Welcher Punkt liegt auf dem Graphen von f⁻¹, wenn (2 | f(2)) auf f liegt?",
+    "schablone": "a) □; b) □; c) (□ | □)",
+    "hinweis": "Je Lücke eine ganze Zahl."
+   },
+   "o": {
+    "werte": [
+     8,
+     3,
+     8,
+     2
+    ]
+   },
+   "c": [
+    "9 - 1",
+    "3",
+    "8",
+    "2"
+   ],
+   "w": "a) 9 − 1 = 8. b) 3ˣ − 1 = 26 ⇒ 3ˣ = 27 ⇒ x = 3. c) Koordinaten tauschen: (8 | 2).",
+   "h": "Bei b) erst +1, dann Logarithmus.",
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "uebung",
+   "s": 3,
+   "g": "pruefung"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "log₂ 8 + log₂ 4 = log₂ z. Wie groß ist z?"
+   },
+   "o": {
+    "wert": 32
+   },
+   "c": "8 * 4",
+   "w": "log₂ 8 = 3 und log₂ 4 = 2, zusammen 5 = log₂ 32. Allgemein: Logarithmen addieren heißt die Zahlen multiplizieren: 8 · 4 = 32.",
+   "h": "Berechne beide Logarithmen.",
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Für welches x gilt 2ˣ = 4ˣ⁻¹?"
+   },
+   "o": {
+    "wert": 2
+   },
+   "c": "2",
+   "w": "4 = 2², also 4ˣ⁻¹ = 2²ˣ⁻². Gleiche Basis: x = 2x − 2 ⇒ x = 2. Probe: 2² = 4 = 4¹.",
+   "h": "Schreibe 4 als Zweierpotenz.",
+   "l": "exp_log",
+   "t": "exp_log",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
   }
  ],
  "offen": [

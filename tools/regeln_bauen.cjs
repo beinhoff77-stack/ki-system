@@ -144,7 +144,8 @@ function bauen() {
 // Ergebnis daten/regelbezug.json: regeln {kennung: {name, h}} (h = Adresse im Universum ohne Präfix: r<n> | idee-<gebiet>-<n>),
 // karten {thema_id: {lernziel: kennung}}, etappen {kennung: [[thema_id, nr, lernziel, titel], …]}, themen {thema_id: {titel, ort, kl}}.
 // Geteilte Themen (<thema>_teilN) stehen unter dem Grundthema; die App schlägt über teil_stamm nach.
-const ZIEL_BEZUG = path.join(repo, 'daten', 'regelbezug.json');
+// REGELBEZUG_ZIEL (optional, Pfad ab Repo-Wurzel): vorbereitete Datei statt daten/regelbezug.json bauen/prüfen (Inhalte, die noch nicht eingespielt sind; die ausgelieferte Datei bleibt unberührt)
+const ZIEL_BEZUG = process.env.REGELBEZUG_ZIEL ? path.resolve(repo, process.env.REGELBEZUG_ZIEL) : path.join(repo, 'daten', 'regelbezug.json');
 function bauenBezug(D = JSON.parse(bauen().text)) {
   const lk = json('inhalte', 'plan', 'regelbezug-lernkarten.json');
   const ken = json('inhalte', 'mathe-profi', 'regeln-uebersicht', 'kennungen.json').kennungen;
@@ -179,8 +180,8 @@ if (require.main === module) {
     const da = fs.existsSync(ZIEL) ? fs.readFileSync(ZIEL, 'utf8') : '';
     if (da !== text) { console.error('daten/regeln-universum.json passt nicht zum Bau – bitte node tools/regeln_bauen.cjs ausführen'); process.exit(1); }
     const db = fs.existsSync(ZIEL_BEZUG) ? fs.readFileSync(ZIEL_BEZUG, 'utf8') : '';
-    if (db !== bezug.text) { console.error('daten/regelbezug.json passt nicht zum Bau – bitte node tools/regeln_bauen.cjs ausführen'); process.exit(1); }
-  } else { fs.writeFileSync(ZIEL, text); fs.writeFileSync(ZIEL_BEZUG, bezug.text); }
+    if (db !== bezug.text) { console.error(path.relative(repo, ZIEL_BEZUG) + ' passt nicht zum Bau – bitte node tools/regeln_bauen.cjs ausführen'); process.exit(1); }
+  } else { if (!process.env.REGELBEZUG_ZIEL) fs.writeFileSync(ZIEL, text); fs.writeFileSync(ZIEL_BEZUG, bezug.text); }
   console.log(JSON.stringify(zahlen), Math.round(text.length / 1024) + ' kB');
   console.log('Regelbezug:', JSON.stringify(bezug.zahlen), Math.round(bezug.text.length / 1024) + ' kB');
   console.log('OK');

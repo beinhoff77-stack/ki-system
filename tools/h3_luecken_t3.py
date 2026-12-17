@@ -583,7 +583,7 @@ def bauen(key):
 
 
 def themen(key, pruefen):
-    """Themen-Datei nachziehen (Stand NACH dem Einspielen): Karten, Abschnitt, Teilfähigkeit, Pflicht/Kür, Aufgaben hinter der letzten Aufgabe der Etappe davor (Platz 1: vorn). quellen bleibt unberührt."""
+    """Themen-Datei nachziehen (Stand NACH dem Einspielen): Karten, Abschnitt, Teilfähigkeit, Pflicht/Kür, neue Aufgaben am Ende der Aufgabenliste (vorhandene Stellen bleiben gleich). quellen bleibt unberührt."""
     use(key)
     p = W / f"inhalte/themen/{P['schl']}.json"
     d = json.loads(p.read_text(encoding='utf-8')); ink = d['inhalt']; neu_lz = P['lz']
@@ -601,8 +601,7 @@ def themen(key, pruefen):
         einfuegen(ink, ee, copy.deepcopy(P['karten'][e['lz']]))
         roh, _ = lade_entwurf(e)
         neu_a = [{**a, 'l': e['lz'], 't': e['lz']} for _, a in roh]
-        i = 0 if e['nach'] is None else max(k for k, a in enumerate(d['aufgaben']) if a['l'] == e['nach']) + 1
-        d['aufgaben'][i:i] = neu_a
+        d['aufgaben'].extend(neu_a)   # ans Ende: Stellen-Verweise auf vorhandene Aufgaben (Lehrer-Blatt des Regel-Universums, „Stelle n“) bleiben gültig
     s = json.dumps(d, ensure_ascii=False, indent=1) + '\n'
     if pruefen:
         print(p.name, 'OK' if p.read_text(encoding='utf-8') == s else 'ABWEICHUNG'); return 0 if p.read_text(encoding='utf-8') == s else 1

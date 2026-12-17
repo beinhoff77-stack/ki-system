@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests der H3-Lücken-Pakete Tranche 3/4 (je Einheit 6 Dateien: Paket U und Paket S, je Probe/Einspielen/Rücknahme) am lokalen PostgreSQL-16-Nachbau (h3_luecken_t3_nachbau.py).
 Voraussetzung: laufender Server (PGHOST/PGPORT/PGUSER). Die Vorlage-Datenbank h3_tpl3 baut der Test selbst. Keine echte Datenbank, keine Lerndaten.
-Aufruf: python3 -I tools/tests/h3_luecken_t3_test.py [Einheit ...] [--ohne-ordnungen]
+Aufruf: python3 -I tools/tests/h3_luecken_t3_test.py [Einheit ...] [--ohne-ordnungen | --nur-ordnungen] [--teil=i/n]   (H3_SUF=<Kürzel> gibt jedem Lauf eigene Datenbanknamen; --teil verteilt die Reihenfolgen auf n Läufe)
 Jeder Fall läuft in einer frischen Kopie (createdb -T h3_tpl3). Fingerabdruck = md5 je Tabelle über alle Zeilen. Abbruch-Tests verlangen Rückgabewert != 0 und die Kennung ABBRUCH."""
 import hashlib, itertools, json, os, re, subprocess, sys, time
 from pathlib import Path
@@ -14,7 +14,8 @@ import h3_luecken_t3 as G  # noqa: E402
 import h3_luecken_t3_nachbau as NB  # noqa: E402
 N = {'ok': 0, 'bad': 0}; ZEIT = {}
 KEYS = [a for a in sys.argv[1:] if a in G.CFG] or list(G.FERTIG)
-TPL = 'h3_tpl3'
+SUF = os.environ.get('H3_SUF', '')   # eigener Namensraum je Lauf (mehrere Läufe nebeneinander)
+TPL = 'h3_tpl3' + SUF
 
 
 class Werkzeugfehler(Exception):
@@ -38,6 +39,7 @@ def psql_ok(db, sql=None, f=None):
 
 
 def neu(db):
+    db = db + SUF if not db.endswith(SUF) or not SUF else db
     sh(['dropdb'] + PG + SU + ['--if-exists', db]); r = sh(['createdb'] + PG + SU + ['-T', TPL, db])
     if r.returncode != 0: raise Werkzeugfehler(r.stderr)
     return db
@@ -72,7 +74,7 @@ TRGQ = """select md5(string_agg(c.relname || '.' || t.tgname || '.' || t.tgenabl
 
 
 def vorlage():
-    sql = Path('/tmp/h3_t3_nachbau.sql'); sys.argv = [sys.argv[0]] + KEYS
+    sql = Path('/tmp/h3_t3_nachbau' + SUF + '.sql'); sys.argv = [sys.argv[0]] + KEYS
     import io, contextlib
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
@@ -173,7 +175,7 @@ def abbrueche(key):
     # nach S: Rücknahme-Sperren
     db0 = neu('h3t3_b' + key); lauf(db0, key, 'u', 'einspielen'); f1 = fp(db0); lauf(db0, key, 's', 'einspielen')
     global TPL
-    alt_tpl = TPL; TPL = 'h3t3_b' + key
+    alt_tpl = TPL; TPL = db0
     try:
         for name, sql, wort in (('Versuch', f"insert into schule.versuch (lernender_id, aufgabe_id, richtig, am) values (3, {ida}, true, now())", 'versuch'),
                                 ('Karten-Stand', f"insert into schule.karte_stand values (3, {e}, '{lz0}', 1, 1, 0, false)", 'karte_stand'),
@@ -196,7 +198,7 @@ def waechter(key):
     G.use(key)
     for p, m in itertools.product(('u', 's'), ('probe', 'einspielen', 'ruecknahme')):
         db = neu('h3t3_w' + key); f = fp(db)
-        s = Z(key, p, m).read_text(encoding='utf-8'); q = Path('/tmp/h3t3_w.sql'); q.write_text('begin;\ncreate temp table h3_x (a int);\ninsert into h3_x values (1);\n' + s + '\ncommit;\n', encoding='utf-8')
+        s = Z(key, p, m).read_text(encoding='utf-8'); q = Path('/tmp/h3t3_w' + SUF + '.sql'); q.write_text('begin;\ncreate temp table h3_x (a int);\ninsert into h3_x values (1);\n' + s + '\ncommit;\n', encoding='utf-8')
         rc, t = psql_rc(db, f=q); check(f'{key} {p}_{m}: Abbruch, wenn die Transaktion schon eine ID hat', abbruch(rc, t, 'Transaktions-ID') and fp(db) == f, t)
     # dokumentierter Aufruf: Text aus einer Tabelle lesen (wie nach net.http_get), md5 prüfen, per execute ausführen
     db = neu('h3t3_w' + key); psql_ok(db, 'create schema h3_post; create table h3_post.antwort (name text primary key, content text)')
@@ -214,15 +216,25 @@ def waechter(key):
     rc, t = psql_rc(db, ruf('u_ruecknahme')); check(f'{key} Aufruf über execute: U Rücknahme, Ausgangszustand md5-gleich', ok(rc, t) and fp(db) == f0, t)
 
 
+ENDQ = """select md5(concat_ws('#', (select string_agg(md5(e::text), ',' order by e.id) from schule.einheit e),
+  (select string_agg(md5((to_jsonb(a) - 'id')::text || coalesce((select r.regel from schule.aufgabe_regel r where r.aufgabe_id = a.id), '') || coalesce((select string_agg((to_jsonb(f) - 'aufgabe_id' - 'am')::text, ';' order by f.nr) from schule.aufgabe_fehlbild f where f.aufgabe_id = a.id), '')
+     || coalesce((select n.schluessel || n.grund || n.quelle from schule.aufgabe_nicht_schwer n where n.aufgabe_id = a.id), '')), ',' order by a.einheit_id, a.variante_gruppe, a.reihenfolge, a.pool, md5(a.frage::text)) from schule.aufgabe a),
+  (select string_agg(md5((to_jsonb(s) - 'id')::text), ',' order by s.land_id, s.art, s.reihenfolge) from schule.reise_stadt s), (select string_agg(t.thema_id || t.lernziel || t.kann, ',' order by t.thema_id, t.lernziel) from schule.etappe_text t)))"""
+TEIL = (0, 1)
+for _a in sys.argv[1:]:
+    if _a.startswith('--teil='): TEIL = tuple(int(x) for x in _a[7:].split('/'))
+
+
 def ordnungen(keys):
     """alle Reihenfolgen der Einheiten (je Einheit U dann S), danach alle Rücknahmen in umgekehrter und in gleicher Reihenfolge; Endzustände gleich"""
     end = None; n = 0
-    for perm in itertools.permutations(keys):
+    for nr, perm in enumerate(itertools.permutations(keys)):
+        if nr % TEIL[1] != TEIL[0]: continue
         db = neu('h3t3_o'); f0 = fp(db); gut = True
         for k in perm:
             for p in ('u', 's'):
                 rc, t = lauf(db, k, p, 'einspielen'); gut &= ok(rc, t)
-        f = {k: v for k, v in fp(db).items() if k not in ('aufgabe', 'aufgabe_regel', 'aufgabe_fehlbild', 'aufgabe_nicht_schwer', 'reise_stadt', 'etappe_text')}   # diese Tabellen tragen laufende IDs oder den Zeitpunkt des Einspielens
+        f = psql_ok(db, ENDQ)   # Endzustand ohne laufende IDs und Zeitstempel: Inhalte der Einheiten, Aufgaben, Regeln, Fehlbilder, Städte, Kann-Sätze, Kennzeichnungen
         if end is None: end = f
         gut &= f == end
         for k in (perm if n % 2 else perm[::-1]):
@@ -230,6 +242,7 @@ def ordnungen(keys):
                 rc, t = lauf(db, k, p, 'ruecknahme'); gut &= ok(rc, t)
         gut &= fp(db) == f0; n += 1
         check(f'Reihenfolge {perm}: alles eingespielt, gleicher Endzustand, Rücknahme bis zum Ausgangszustand', gut)
+    if TEIL[0] != 0: return n
     # verschränkt: erst alle U, dann alle S
     db = neu('h3t3_o'); f0 = fp(db); gut = True
     for p in ('u', 's'):
@@ -242,10 +255,11 @@ def ordnungen(keys):
 
 if __name__ == '__main__':
     vorlage()
-    for k in KEYS:
-        dateien(k); kette(k); kette(k, user='h3_app'); abbrueche(k); waechter(k)
-    if '--ohne-ordnungen' not in sys.argv and len(KEYS) > 1: ordnungen(KEYS)
-    for d in sh(['psql'] + PG + SU + ['-d', 'postgres', '-At', '-c', "select datname from pg_database where datname like 'h3t3_%'"]).stdout.split(): sh(['dropdb'] + PG + SU + [d])
+    if '--nur-ordnungen' not in sys.argv:
+        for k in KEYS:
+            dateien(k); kette(k); kette(k, user='h3_app'); abbrueche(k); waechter(k)
+    if '--ohne-ordnungen' not in sys.argv and len(KEYS) > 1: print('Reihenfolgen geprüft:', ordnungen(KEYS), 'Teil', TEIL)
+    for d in sh(['psql'] + PG + SU + ['-d', 'postgres', '-At', '-c', "select datname from pg_database where datname like 'h3t3_%" + SUF + "'"]).stdout.split(): sh(['dropdb'] + PG + SU + [d])
     print('Laufzeit je Paket (längster Lauf, Sekunden):', {k: round(v, 2) for k, v in sorted(ZEIT.items()) if k.startswith('h3_luecken_t3')})
     print(f"ERGEBNIS: {N['ok']} OK, {N['bad']} Fehler (Einheiten {KEYS})")
     sys.exit(1 if N['bad'] else 0)

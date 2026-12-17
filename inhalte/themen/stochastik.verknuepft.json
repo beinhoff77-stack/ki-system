@@ -39,6 +39,7 @@
     "titel": "Bedingte Wahrscheinlichkeit und Verstehen",
     "lernziele": [
      "bedingt",
+     "bedingung_lesen",
      "rueckschluss",
      "verstehen"
     ]
@@ -1553,6 +1554,98 @@
     ]
    },
    {
+    "lernziel": "bedingung_lesen",
+    "titel": "Bedingungen richtig lesen",
+    "regel": "Erst die ⟦Gruppe⟧ finden, sie steht hinter dem Strich. P(A | B) und P(B | A) sind meist verschieden.",
+    "schritte": [
+     {
+      "text": "Die Gruppe sind die Hundebesitzer. Sie stehen hinter dem Strich."
+     },
+     {
+      "text": "Also ⟦P(spazieren | Hund) = 0,7⟧: 70 von 100.",
+      "bild": {
+       "typ": "tabelle",
+       "kopf": [
+        "",
+        "Hund"
+       ],
+       "zeilen": [
+        [
+         "spazieren",
+         "70"
+        ],
+        [
+         "nicht",
+         "30"
+        ],
+        [
+         "Summe",
+         "100"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Umgekehrt: Von 400 Spaziergängern haben nur 70 einen Hund.",
+      "bild": {
+       "typ": "tabelle",
+       "kopf": [
+        "",
+        "Hund",
+        "Summe"
+       ],
+       "zeilen": [
+        [
+         "spazieren",
+         "70",
+         "400"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "P(Hund | spazieren) = 70 : 400 ≈ 0,18. Ganz anders!"
+     }
+    ],
+    "fehler": "„70 % der Spaziergänger haben einen Hund“ ist falsch. Das vertauscht die ⟦Bedingung⟧: Es sind nur 70 von 400.",
+    "einstieg": "Eine Umfrage sagt: 70 % der Hundebesitzer gehen täglich spazieren. Haben dann 70 % der Spaziergänger einen Hund? Nein! Entscheidend ist, ⟦wer die Gruppe⟧ ist.",
+    "woerter": [
+     [
+      "hinter dem Strich",
+      "dort steht in P(A | B) die Bedingung, also die Gruppe"
+     ]
+    ],
+    "bild": {
+     "typ": "tabelle",
+     "kopf": [
+      "",
+      "Hund",
+      "kein Hund",
+      "Summe"
+     ],
+     "zeilen": [
+      [
+       "spazieren",
+       "70",
+       "330",
+       "400"
+      ],
+      [
+       "nicht",
+       "30",
+       "570",
+       "600"
+      ],
+      [
+       "Summe",
+       "100",
+       "900",
+       "1 000"
+      ]
+     ]
+    }
+   },
+   {
     "lernziel": "rueckschluss",
     "titel": "Rückschlüsse mit 1000 Fällen",
     "regel": "Mit 1 000 Fällen rechnen. Dann ⟦nur die Fälle mit der Bedingung⟧ zählen und den Anteil bilden.",
@@ -1794,6 +1887,13 @@
     "lernziele": [
      "rueckschluss"
     ]
+   },
+   {
+    "k": "bedingung_lesen",
+    "text": "Bedingungen richtig lesen",
+    "lernziele": [
+     "bedingung_lesen"
+    ]
    }
   ],
   "bewertung": {
@@ -1810,7 +1910,8 @@
     "schnitt",
     "venn",
     "mengen_verstehen",
-    "rueckschluss"
+    "rueckschluss",
+    "bedingung_lesen"
    ],
    "testaufgaben_je_lernziel": 1
   },
@@ -15114,6 +15215,714 @@
    },
    "c": "380 + 120",
    "w": "Richtig als befallen erkannt: 380; irrtümlich als befallen erkannt: 120. Zusammen 500."
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "„Von den verspäteten Flügen fanden 70 % bei Schnee statt.“ Jemand folgert: „Also gehören 70 % aller mit „Schnee“ zur Gruppe „verspätet“.“ Stimmt das?"
+   },
+   "a": [
+    "Ja, wenn mehr als 70 Personen befragt wurden.",
+    "Nein, es müssten dann 100 % sein.",
+    "Ja, das ist dieselbe Aussage.",
+    "Nein, gegeben ist P(Schnee | verspätet), gefragt wäre P(verspätet | Schnee)."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Die Bedingung wurde vertauscht. Ohne die Größe beider Gruppen kann man P(verspätet | Schnee) nicht angeben.",
+   "h": "Welche Gruppe ist die Bedingung – vorher und nachher?",
+   "g": "umkehr"
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "„90 % der Hundebesitzer gehen täglich spazieren.“ Wie schreibt man das als Wahrscheinlichkeit?"
+   },
+   "a": [
+    "P(geht täglich spazieren ∩ Hundebesitzer) = 0,9",
+    "P(geht täglich spazieren | Hundebesitzer) = 0,9",
+    "P(Hundebesitzer | geht täglich spazieren) = 0,9",
+    "P(geht täglich spazieren) = 0,9"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Die Gruppe, auf die sich die Prozentangabe bezieht („Hundebesitzer“), ist die Bedingung und steht hinter dem Strich.",
+   "h": "Auf welche Gruppe bezieht sich die Prozentzahl? Diese steht hinter dem Strich.",
+   "g": "erkennen"
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "„60 % der Radfahrer tragen einen Helm.“ Wie schreibt man das als Wahrscheinlichkeit?"
+   },
+   "a": [
+    "P(Helm) = 0,6",
+    "P(Radfahrer | Helm) = 0,6",
+    "P(Helm ∩ Radfahrer) = 0,6",
+    "P(Helm | Radfahrer) = 0,6"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Die Gruppe, auf die sich die Prozentangabe bezieht („Radfahrer“), ist die Bedingung und steht hinter dem Strich.",
+   "h": "Auf welche Gruppe bezieht sich die Prozentzahl? Diese steht hinter dem Strich.",
+   "g": "erkennen"
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "„Von den verspäteten Flügen fanden 70 % bei Schnee statt.“ Wie schreibt man das als Wahrscheinlichkeit?"
+   },
+   "a": [
+    "P(Schnee ∩ verspätet) = 0,7",
+    "P(Schnee) = 0,7",
+    "P(Schnee | verspätet) = 0,7",
+    "P(verspätet | Schnee) = 0,7"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Die Gruppe, auf die sich die Prozentangabe bezieht („verspätet“), ist die Bedingung und steht hinter dem Strich.",
+   "h": "Auf welche Gruppe bezieht sich die Prozentzahl? Diese steht hinter dem Strich.",
+   "g": "erkennen"
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "„Unter den Kunden mit Kundenkarte zahlen 40 % mit dem Handy.“ Wie schreibt man das als Wahrscheinlichkeit?"
+   },
+   "a": [
+    "P(zahlt mit dem Handy) = 0,4",
+    "P(zahlt mit dem Handy | Kundenkarte) = 0,4",
+    "P(zahlt mit dem Handy ∩ Kundenkarte) = 0,4",
+    "P(Kundenkarte | zahlt mit dem Handy) = 0,4"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Die Gruppe, auf die sich die Prozentangabe bezieht („Kundenkarte“), ist die Bedingung und steht hinter dem Strich.",
+   "h": "Auf welche Gruppe bezieht sich die Prozentzahl? Diese steht hinter dem Strich.",
+   "g": "erkennen"
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "„30 % der Pendler, die mit dem Zug fahren, kommen zu spät.“ Wie schreibt man das als Wahrscheinlichkeit?"
+   },
+   "a": [
+    "P(kommt zu spät) = 0,3",
+    "P(kommt zu spät ∩ fährt Zug) = 0,3",
+    "P(fährt Zug | kommt zu spät) = 0,3",
+    "P(kommt zu spät | fährt Zug) = 0,3"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Die Gruppe, auf die sich die Prozentangabe bezieht („fährt Zug“), ist die Bedingung und steht hinter dem Strich.",
+   "h": "Auf welche Gruppe bezieht sich die Prozentzahl? Diese steht hinter dem Strich.",
+   "g": "erkennen"
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "„Von den Schülern mit Note 1 lesen 75 % regelmäßig.“ Wie schreibt man das als Wahrscheinlichkeit?"
+   },
+   "a": [
+    "P(liest regelmäßig ∩ Note 1) = 0,75",
+    "P(Note 1 | liest regelmäßig) = 0,75",
+    "P(liest regelmäßig) = 0,75",
+    "P(liest regelmäßig | Note 1) = 0,75"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Die Gruppe, auf die sich die Prozentangabe bezieht („Note 1“), ist die Bedingung und steht hinter dem Strich.",
+   "h": "Auf welche Gruppe bezieht sich die Prozentzahl? Diese steht hinter dem Strich.",
+   "g": "erkennen"
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "In einer Gruppe haben 46 Personen Merkmal A, 39 Merkmal B und 6 beide. Ist P(A | B) = P(B | A)?"
+   },
+   "a": [
+    "Ja, es geht beide Male um dieselben 6 Personen.",
+    "Ja, beide sind 6/85.",
+    "Nein: P(A | B) = 6/39, P(B | A) = 6/46.",
+    "Nein: P(A | B) = 6/46, P(B | A) = 6/39."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Der Zähler 6 ist gleich, aber geteilt wird durch die Bedingung: bei P(A | B) durch 39, bei P(B | A) durch 46.",
+   "h": "Gleicher Zähler – durch welche Gruppe wird jeweils geteilt?",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "„Unter den Kunden mit Kundenkarte zahlen 40 % mit dem Handy.“ Jemand folgert: „Also gehören 40 % aller mit „zahlt mit dem Handy“ zur Gruppe „Kundenkarte“.“ Stimmt das?"
+   },
+   "a": [
+    "Nein, es müssten dann 100 % sein.",
+    "Ja, wenn mehr als 40 Personen befragt wurden.",
+    "Ja, das ist dieselbe Aussage.",
+    "Nein, gegeben ist P(zahlt mit dem Handy | Kundenkarte), gefragt wäre P(Kundenkarte | zahlt mit dem Handy)."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Die Bedingung wurde vertauscht. Ohne die Größe beider Gruppen kann man P(Kundenkarte | zahlt mit dem Handy) nicht angeben.",
+   "h": "Welche Gruppe ist die Bedingung – vorher und nachher?",
+   "g": "umkehr"
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "In einer Gruppe haben 58 Personen Merkmal A, 70 Merkmal B und 27 beide. Ist P(A | B) = P(B | A)?"
+   },
+   "a": [
+    "Nein: P(A | B) = 27/58, P(B | A) = 27/70.",
+    "Nein: P(A | B) = 27/70, P(B | A) = 27/58.",
+    "Ja, es geht beide Male um dieselben 27 Personen.",
+    "Ja, beide sind 27/128."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Der Zähler 27 ist gleich, aber geteilt wird durch die Bedingung: bei P(A | B) durch 70, bei P(B | A) durch 58.",
+   "h": "Gleicher Zähler – durch welche Gruppe wird jeweils geteilt?",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "„Von den Gewinnern des Turniers haben 80 % täglich trainiert.“ Jemand folgert: „Also gehören 80 % aller mit „täglich trainiert“ zur Gruppe „Gewinner“.“ Stimmt das?"
+   },
+   "a": [
+    "Nein, gegeben ist P(täglich trainiert | Gewinner), gefragt wäre P(Gewinner | täglich trainiert).",
+    "Ja, das ist dieselbe Aussage.",
+    "Ja, wenn mehr als 80 Personen befragt wurden.",
+    "Nein, es müssten dann 100 % sein."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Die Bedingung wurde vertauscht. Ohne die Größe beider Gruppen kann man P(Gewinner | täglich trainiert) nicht angeben.",
+   "h": "Welche Gruppe ist die Bedingung – vorher und nachher?",
+   "g": "umkehr"
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "An einer Schule sind 58 Mädchen, 28 Kinder spielen Fußball, 19 Mädchen spielen Fußball. Gefragt: „Wie viel Prozent der Mädchen spielen Fußball?“ Welche Rechnung passt?"
+   },
+   "a": [
+    "19 : 58",
+    "28 : 58",
+    "19 : 28",
+    "58 : 19"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "„der Mädchen“ ist die Gruppe (Bedingung): P(Fußball | Mädchen) = 19 : 58 ≈ 32,8 %.",
+   "h": "Auf welche Gruppe bezieht sich „Prozent der …“? Durch deren Anzahl wird geteilt.",
+   "g": "begruenden"
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 3,
+   "y": "luecken",
+   "f": {
+    "text": "Von 258 Kindern einer Schule spielen 44 im Schulorchester. 42 der Orchesterkinder spielen Geige, außerhalb des Orchesters niemand. Wie groß ist P(Geige | Kind dieser Schule), also der Anteil der Geigenspieler an allen Kindern?",
+    "schablone": "□/□",
+    "hinweis": "Zähler und Nenner (gekürzt)"
+   },
+   "o": {
+    "werte": [
+     7,
+     43
+    ]
+   },
+   "w": "Gesucht ist der Anteil unter allen 258 Kindern: 42/258 = 7/43. (P(Geige | Orchester) wäre 42/44.)",
+   "h": "Durch welche Gruppe wird geteilt?",
+   "c": [
+    "7",
+    "43"
+   ],
+   "g": "transfer"
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Wann gilt P(A | B) = P(B | A) (mit P(A ∩ B) > 0)?"
+   },
+   "a": [
+    "Wenn A und B gleich viele Personen umfassen.",
+    "Wenn A und B unabhängig sind.",
+    "Immer, es geht ja um dieselben Personen.",
+    "Nie."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "P(A | B) = Anzahl(A und B) : Anzahl(B), P(B | A) = Anzahl(A und B) : Anzahl(A). Der Zähler ist gleich, also müssen die Nenner gleich sein: Anzahl(A) = Anzahl(B).",
+   "h": "Schreibe beide Brüche mit Anzahlen auf. Was ist gleich, was verschieden?",
+   "g": "begruenden"
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "An einer Schule sind 83 Mädchen, 46 Kinder spielen Fußball, 19 Mädchen spielen Fußball. Gefragt: „Wie viel Prozent der Mädchen spielen Fußball?“ Welche Rechnung passt?"
+   },
+   "a": [
+    "19 : 83",
+    "19 : 46",
+    "83 : 19",
+    "46 : 83"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "„der Mädchen“ ist die Gruppe (Bedingung): P(Fußball | Mädchen) = 19 : 83 ≈ 22,9 %.",
+   "h": "Auf welche Gruppe bezieht sich „Prozent der …“? Durch deren Anzahl wird geteilt.",
+   "g": "begruenden"
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 3,
+   "y": "luecken",
+   "f": {
+    "text": "Von 142 Kindern einer Schule spielen 56 im Schulorchester. 26 der Orchesterkinder spielen Geige, außerhalb des Orchesters niemand. Wie groß ist P(Geige | Kind dieser Schule), also der Anteil der Geigenspieler an allen Kindern?",
+    "schablone": "□/□",
+    "hinweis": "Zähler und Nenner (gekürzt)"
+   },
+   "o": {
+    "werte": [
+     13,
+     71
+    ]
+   },
+   "w": "Gesucht ist der Anteil unter allen 142 Kindern: 26/142 = 13/71. (P(Geige | Orchester) wäre 26/56.)",
+   "h": "Durch welche Gruppe wird geteilt?",
+   "c": [
+    "13",
+    "71"
+   ],
+   "g": "transfer"
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Alle Personen mit Merkmal A haben auch Merkmal B, aber nicht umgekehrt. Welche Wahrscheinlichkeit ist größer?"
+   },
+   "a": [
+    "Das lässt sich nicht sagen.",
+    "Beide sind gleich groß.",
+    "P(A | B)",
+    "P(B | A) – sie ist sogar 1."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Wer A hat, hat sicher B: P(B | A) = 1. Unter den B gibt es aber auch Personen ohne A, also P(A | B) < 1.",
+   "h": "Was weißt du sicher über jemanden mit Merkmal A?",
+   "g": "verknuepfen"
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "test",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "In einer Gruppe haben 36 Personen Merkmal A, 26 Merkmal B und 11 beide. Ist P(A | B) = P(B | A)?"
+   },
+   "a": [
+    "Nein: P(A | B) = 11/26, P(B | A) = 11/36.",
+    "Nein: P(A | B) = 11/36, P(B | A) = 11/26.",
+    "Ja, es geht beide Male um dieselben 11 Personen.",
+    "Ja, beide sind 11/62."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Der Zähler 11 ist gleich, aber geteilt wird durch die Bedingung: bei P(A | B) durch 26, bei P(B | A) durch 36."
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "korrektur",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "In einer Gruppe haben 76 Personen Merkmal A, 31 Merkmal B und 28 beide. Ist P(A | B) = P(B | A)?"
+   },
+   "a": [
+    "Nein: P(A | B) = 28/31, P(B | A) = 28/76.",
+    "Ja, es geht beide Male um dieselben 28 Personen.",
+    "Nein: P(A | B) = 28/76, P(B | A) = 28/31.",
+    "Ja, beide sind 28/107."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Der Zähler 28 ist gleich, aber geteilt wird durch die Bedingung: bei P(A | B) durch 31, bei P(B | A) durch 76."
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "korrektur",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "In einer Gruppe haben 76 Personen Merkmal A, 77 Merkmal B und 47 beide. Ist P(A | B) = P(B | A)?"
+   },
+   "a": [
+    "Nein: P(A | B) = 47/76, P(B | A) = 47/77.",
+    "Ja, beide sind 47/153.",
+    "Nein: P(A | B) = 47/77, P(B | A) = 47/76.",
+    "Ja, es geht beide Male um dieselben 47 Personen."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Der Zähler 47 ist gleich, aber geteilt wird durch die Bedingung: bei P(A | B) durch 77, bei P(B | A) durch 76."
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "korrektur",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "In einer Gruppe haben 50 Personen Merkmal A, 58 Merkmal B und 40 beide. Ist P(A | B) = P(B | A)?"
+   },
+   "a": [
+    "Ja, es geht beide Male um dieselben 40 Personen.",
+    "Ja, beide sind 40/108.",
+    "Nein: P(A | B) = 40/50, P(B | A) = 40/58.",
+    "Nein: P(A | B) = 40/58, P(B | A) = 40/50."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Der Zähler 40 ist gleich, aber geteilt wird durch die Bedingung: bei P(A | B) durch 58, bei P(B | A) durch 50."
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "In einer Gruppe haben 27 Personen Merkmal A, 46 Merkmal B und 19 beide. Ist P(A | B) = P(B | A)?"
+   },
+   "a": [
+    "Ja, beide sind 19/73.",
+    "Nein: P(A | B) = 19/27, P(B | A) = 19/46.",
+    "Ja, es geht beide Male um dieselben 19 Personen.",
+    "Nein: P(A | B) = 19/46, P(B | A) = 19/27."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Der Zähler 19 ist gleich, aber geteilt wird durch die Bedingung: bei P(A | B) durch 46, bei P(B | A) durch 27."
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "In einer Gruppe haben 38 Personen Merkmal A, 53 Merkmal B und 20 beide. Ist P(A | B) = P(B | A)?"
+   },
+   "a": [
+    "Ja, es geht beide Male um dieselben 20 Personen.",
+    "Ja, beide sind 20/91.",
+    "Nein: P(A | B) = 20/38, P(B | A) = 20/53.",
+    "Nein: P(A | B) = 20/53, P(B | A) = 20/38."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Der Zähler 20 ist gleich, aber geteilt wird durch die Bedingung: bei P(A | B) durch 53, bei P(B | A) durch 38."
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "In einer Gruppe haben 25 Personen Merkmal A, 43 Merkmal B und 9 beide. Ist P(A | B) = P(B | A)?"
+   },
+   "a": [
+    "Ja, es geht beide Male um dieselben 9 Personen.",
+    "Nein: P(A | B) = 9/25, P(B | A) = 9/43.",
+    "Ja, beide sind 9/68.",
+    "Nein: P(A | B) = 9/43, P(B | A) = 9/25."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Der Zähler 9 ist gleich, aber geteilt wird durch die Bedingung: bei P(A | B) durch 43, bei P(B | A) durch 25."
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "„60 % der Radfahrer tragen einen Helm.“ Jemand folgert: „Also gehören 60 % aller mit „Helm“ zur Gruppe „Radfahrer“.“ Stimmt das?"
+   },
+   "a": [
+    "Ja, wenn mehr als 60 Personen befragt wurden.",
+    "Nein, gegeben ist P(Helm | Radfahrer), gefragt wäre P(Radfahrer | Helm).",
+    "Ja, das ist dieselbe Aussage.",
+    "Nein, es müssten dann 100 % sein."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Die Bedingung wurde vertauscht. Ohne die Größe beider Gruppen kann man P(Radfahrer | Helm) nicht angeben."
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "„90 % der Hundebesitzer gehen täglich spazieren.“ Jemand folgert: „Also gehören 90 % aller mit „geht täglich spazieren“ zur Gruppe „Hundebesitzer“.“ Stimmt das?"
+   },
+   "a": [
+    "Nein, gegeben ist P(geht täglich spazieren | Hundebesitzer), gefragt wäre P(Hundebesitzer | geht täglich spazieren).",
+    "Ja, wenn mehr als 90 Personen befragt wurden.",
+    "Ja, das ist dieselbe Aussage.",
+    "Nein, es müssten dann 100 % sein."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Die Bedingung wurde vertauscht. Ohne die Größe beider Gruppen kann man P(Hundebesitzer | geht täglich spazieren) nicht angeben."
+  },
+  {
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "„30 % der Pendler, die mit dem Zug fahren, kommen zu spät.“ Jemand folgert: „Also gehören 30 % aller mit „kommt zu spät“ zur Gruppe „fährt Zug“.“ Stimmt das?"
+   },
+   "a": [
+    "Nein, es müssten dann 100 % sein.",
+    "Ja, wenn mehr als 30 Personen befragt wurden.",
+    "Nein, gegeben ist P(kommt zu spät | fährt Zug), gefragt wäre P(fährt Zug | kommt zu spät).",
+    "Ja, das ist dieselbe Aussage."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Die Bedingung wurde vertauscht. Ohne die Größe beider Gruppen kann man P(fährt Zug | kommt zu spät) nicht angeben."
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Von 200 Hundebesitzern gehen 140 täglich spazieren. Wie groß ist P(spazieren | Hund)?"
+   },
+   "o": {
+    "wert": 0.7
+   },
+   "c": "140/200",
+   "w": "Bedingung: Hundebesitzer (200). Davon 140: 140 : 200 = 0,7.",
+   "h": "Wer steht hinter dem Strich?",
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 1,
+   "g": "direkt"
+  },
+  {
+   "y": "luecken",
+   "f": {
+    "text": "In einem Verein sind 40 Kinder, 25 davon Mädchen; 10 der Mädchen spielen Tischtennis. Wie groß ist P(Tischtennis | Mädchen)?",
+    "schablone": "□/□",
+    "hinweis": "Zähler und Nenner eintragen (gekürzt)."
+   },
+   "o": {
+    "werte": [
+     2,
+     5
+    ]
+   },
+   "c": [
+    "2",
+    "5"
+   ],
+   "w": "Bedingung Mädchen: 25. Davon 10: 10/25 = 2/5.",
+   "h": "Durch welche Zahl teilst du?",
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Eine Zeitung schreibt: „80 % der Unfallfahrer waren nüchtern. Nüchtern fahren ist also gefährlich.“ Was ist der Denkfehler?"
+   },
+   "a": [
+    "Kein Fehler, die Folgerung stimmt.",
+    "Der Anteil müsste in Prozentpunkten angegeben sein.",
+    "Es müssten 100 % sein.",
+    "Sie verwechselt P(nüchtern | Unfall) mit P(Unfall | nüchtern) – fast alle Fahrer sind nüchtern."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Weil die meisten Menschen nüchtern fahren, sind auch die meisten Unfallfahrer nüchtern. Gefährlich wäre es nur, wenn P(Unfall | nüchtern) größer wäre als P(Unfall | betrunken) – und das ist es nicht.",
+   "h": "Welche Bedingung steckt in der Zahl, welche in der Folgerung?",
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 3,
+   "g": "fehler"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "In einer Gruppe gilt P(A | B) = 0,5 und P(B | A) = 0,2. 30 Personen haben A und B. Wie viele Personen haben A?"
+   },
+   "o": {
+    "wert": 150
+   },
+   "c": "30/0.2",
+   "w": "P(B | A) = 0,2 heißt: 30 sind 20 % der A-Personen. A hat 30 : 0,2 = 150 Personen. (B hat 60.)",
+   "h": "Welche Bedingung gehört zu A?",
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "uebung",
+   "s": 3,
+   "g": "rueckwaerts"
+  },
+  {
+   "y": "luecken",
+   "f": {
+    "text": "In einer Schule tragen 30 % der Kinder eine Brille. Von den Brillenträgern spielen 50 % Schach, von den übrigen 20 %. Wie groß ist P(Brille | Schach)?",
+    "schablone": "□/□",
+    "hinweis": "Zähler und Nenner eintragen (gekürzt)."
+   },
+   "o": {
+    "werte": [
+     15,
+     29
+    ]
+   },
+   "c": [
+    "15",
+    "29"
+   ],
+   "w": "Von 100 Kindern: 30 mit Brille, davon 15 Schach. 70 ohne, davon 14 Schach. Schachspieler: 29, davon 15 mit Brille: 15/29.",
+   "h": "Stelle dir 100 Kinder vor.",
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Kann es zwei Ereignisse geben mit P(A | B) = 1 und gleichzeitig P(B | A) = 0,1?"
+   },
+   "a": [
+    "Ja, wenn B in A liegt und nur ein Zehntel von A ausmacht.",
+    "Nein, dann müsste auch P(B | A) = 1 sein.",
+    "Nein, bedingte Wahrscheinlichkeiten sind immer gleich.",
+    "Ja, aber nur, wenn A und B unabhängig sind."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Beispiel: A = alle Kinder einer Schule, B = die Kinder der Klasse 5a (ein Zehntel). Jedes 5a-Kind ist Kind der Schule: P(A | B) = 1. Aber nur ein Zehntel der Kinder ist in der 5a: P(B | A) = 0,1.",
+   "h": "Denk an eine kleine Gruppe innerhalb einer großen.",
+   "l": "bedingung_lesen",
+   "t": "bedingung_lesen",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
   }
  ],
  "offen": [

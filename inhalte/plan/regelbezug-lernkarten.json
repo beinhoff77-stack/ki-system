@@ -226,6 +226,12 @@
      "quelle": "redaktion",
      "begruendung": "Der Mittelpunkt ist der Punkt der Strecke, der von beiden Endpunkten gleich weit entfernt ist; die Idee „Gleicher Abstand“ nennt dazu das Fehlbild „halbe Länge statt Mitte“. Berechnet wird mit Vektoren der Verschiebung."
     },
+    "verschiebung_eigenschaften": {
+     "regel": "id.geometrie.deckungsgleich",
+     "weitere": [],
+     "quelle": "redaktion",
+     "begruendung": "Die Verschiebung ist eine Deckungsabbildung: Bild und Original sind deckungsgleich, nur die Lage ändert sich (wie die übrigen Verschiebungs-Karten des Themas)."
+    },
     "vektor_drehen": {
      "regel": "id.geometrie.deckungsgleich",
      "weitere": [],
@@ -1141,6 +1147,14 @@
      ],
      "quelle": "redaktion",
      "begruendung": "Die Logarithmusfunktion ist die Umkehrung von b^x: „Hoch rechnet hin, … zurück“."
+    },
+    "exp_log": {
+     "regel": "id.zahlen.hoch_zurueck",
+     "weitere": [
+      "id.funktionen.zuordnung"
+     ],
+     "quelle": "redaktion",
+     "begruendung": "Der Logarithmus ist die Umkehrung von bˣ und fragt „b hoch wie viel?“; die Umkehrfunktion liest die Zuordnung rückwärts (wie logfunktion)."
     }
    }
   },
@@ -1395,6 +1409,12 @@
      "aufgaben": 4,
      "anteil": "4/4"
     },
+    "parallelenschar": {
+     "regel": "id.funktionen.gleichung_form",
+     "weitere": [],
+     "quelle": "redaktion",
+     "begruendung": "In y = m · x + t legt der Parameter t die Lage fest, die Steigung bleibt gleich: Die Gleichung verrät die Form (wie einsetzen, wirkung, bueschel)."
+    },
     "wirkung": {
      "regel": "id.funktionen.gleichung_form",
      "weitere": [],
@@ -1408,6 +1428,14 @@
      "quelle": "aufgaben",
      "aufgaben": 6,
      "anteil": "6/6"
+    },
+    "sachaufgabe": {
+     "regel": "id.funktionen.wachstum",
+     "weitere": [
+      "id.algebra.gleichung_loesen"
+     ],
+     "quelle": "redaktion",
+     "begruendung": "Ein Tarif mit Grundgebühr wächst je Einheit um gleich viel (wie deuten); der fehlende Parameter wird aus einer Bedingung durch Lösen einer Gleichung bestimmt."
     },
     "deuten": {
      "regel": "id.funktionen.wachstum",
@@ -1575,6 +1603,11 @@
    "thema_id": 76,
    "klasse_gym_by": null,
    "lernkarten": {
+    "explizit": {
+     "regel": "id.funktionen.wachstum",
+     "weitere": [],
+     "quelle": "thema"
+    },
     "rekursiv": {
      "regel": "id.funktionen.wachstum",
      "weitere": [],
@@ -1586,6 +1619,11 @@
      "quelle": "thema"
     },
     "geometrisch": {
+     "regel": "id.funktionen.wachstum",
+     "weitere": [],
+     "quelle": "thema"
+    },
+    "erkennen": {
      "regel": "id.funktionen.wachstum",
      "weitere": [],
      "quelle": "thema"
@@ -2558,6 +2596,22 @@
      "quelle": "aufgaben",
      "aufgaben": 3,
      "anteil": "3/3"
+    },
+    "gerundet": {
+     "regel": "id.algebra.gleichung_loesen",
+     "weitere": [
+      "id.zahlen.hoch_zurueck"
+     ],
+     "quelle": "redaktion",
+     "begruendung": "Wie reinquadratisch: x² allein stellen und die Wurzel ziehen (Gegenrechnung zum Quadrieren); neu ist nur, dass die Wurzel gerundet angegeben wird."
+    },
+    "klammer": {
+     "regel": "id.algebra.gleichung_loesen",
+     "weitere": [
+      "id.zahlen.hoch_zurueck"
+     ],
+     "quelle": "redaktion",
+     "begruendung": "Die Klammer wird wie eine Unbekannte behandelt: Wurzel ziehen (Gegenrechnung zum Quadrieren), dann nach x auflösen."
     },
     "ausklammern": {
      "regel": "id.algebra.hoeherer_grad",
@@ -4018,6 +4072,12 @@
      "quelle": "aufgaben",
      "aufgaben": 3,
      "anteil": "2/3"
+    },
+    "bedingung_lesen": {
+     "regel": "id.daten.anteil",
+     "weitere": [],
+     "quelle": "redaktion",
+     "begruendung": "Eine bedingte Wahrscheinlichkeit ist ein Anteil innerhalb einer Gruppe; entscheidend ist, durch welche Gruppe geteilt wird (wie bedingt)."
     },
     "rueckschluss": {
      "regel": "id.daten.stufen",

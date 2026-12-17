@@ -21,6 +21,8 @@
     "titel": "Sonderfälle",
     "lernziele": [
      "reinquadratisch",
+     "gerundet",
+     "klammer",
      "ausklammern",
      "faktorisieren"
     ]
@@ -247,6 +249,150 @@
        "_b3",
        ""
       ]
+     ]
+    }
+   },
+   {
+    "lernziel": "gerundet",
+    "titel": "Lösungen runden",
+    "regel": "Ist a keine Quadratzahl, gibt es nur gerundete Werte. Exakt schreibst du ⟦±√a⟧.",
+    "schritte": [
+     {
+      "text": "x² = 30, also x = ±√30, eine irrationale Zahl."
+     },
+     {
+      "text": "Taschenrechner: √30 = 5,4772…",
+      "bild": {
+       "punkte": [
+        {
+         "wert": 5.4772,
+         "name": "√30"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Zwei Dezimalen: Die dritte ist 7, also aufrunden auf 5,48."
+     },
+     {
+      "text": "Lösungen: ⟦x₁ ≈ −5,48; x₂ ≈ 5,48⟧."
+     }
+    ],
+    "fehler": "√30 ≈ 5,47 ist falsch gerundet. Die dritte Dezimale ist 7, also wird ⟦aufgerundet⟧: 5,48.",
+    "einstieg": "Ein quadratisches Beet soll 30 m² groß werden. 30 ist keine Quadratzahl, √30 hat unendlich viele Nachkommastellen. Für den Zollstock reicht ein ⟦gerundeter⟧ Wert.",
+    "woerter": [
+     [
+      "irrationale Zahl",
+      "eine Zahl mit unendlich vielen Nachkommastellen ohne Muster, z. B. √30"
+     ],
+     [
+      "±",
+      "plus oder minus: ±√30 steht für −√30 und √30"
+     ]
+    ],
+    "bild": {
+     "typ": "zahlenstrahl",
+     "start": 5,
+     "ende": 6,
+     "abschnitte": 10,
+     "beschriftet": "anfang_ende"
+    },
+    "fehler_bild": {
+     "start": 5.4,
+     "ende": 5.5,
+     "abschnitte": 10,
+     "punkte": [
+      {
+       "wert": 5.4772,
+       "name": "√30"
+      }
+     ]
+    }
+   },
+   {
+    "lernziel": "klammer",
+    "titel": "Quadrat einer Klammer: (x − p)² = q",
+    "regel": "Bei (x − p)² = q direkt die Wurzel ziehen. Dann ist ⟦x = p − √q oder x = p + √q⟧.",
+    "schritte": [
+     {
+      "text": "Gegeben: (x − 3)² = 16. Das Quadrat der Klammer ist 16, also ist die Klammer 4 oder −4."
+     },
+     {
+      "text": "Wurzel ziehen: x − 3 = −4 oder x − 3 = 4."
+     },
+     {
+      "text": "Erste Lösung: x₁ = 3 − 4 = ⟦−1⟧.",
+      "bild": {
+       "punkte": [
+        {
+         "wert": 3,
+         "name": "Start"
+        },
+        {
+         "wert": -1,
+         "name": "x₁"
+        }
+       ],
+       "boegen": [
+        {
+         "von": 3,
+         "bis": -1,
+         "name": "4"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Zweite Lösung: x₂ = 3 + 4 = ⟦7⟧.",
+      "bild": {
+       "punkte": [
+        {
+         "wert": 3,
+         "name": "Start"
+        },
+        {
+         "wert": -1,
+         "name": "x₁"
+        },
+        {
+         "wert": 7,
+         "name": "x₂"
+        }
+       ],
+       "boegen": [
+        {
+         "von": 3,
+         "bis": -1,
+         "name": "4"
+        },
+        {
+         "von": 3,
+         "bis": 7,
+         "name": "4"
+        }
+       ]
+      }
+     }
+    ],
+    "fehler": "(x − 3)² ist nicht x² − 9. Ohne binomische Formel lieber direkt die ⟦Wurzel ziehen⟧.",
+    "einstieg": "Eine Spielfigur steht auf Feld 3. Sie zieht so weit, dass das Quadrat der Strecke 16 ist. Die Strecke ist also 4, nach links oder rechts. Das beschreibt ⟦(x − 3)² = 16⟧.",
+    "woerter": [
+     [
+      "x − 3",
+      "wie weit x von Feld 3 entfernt ist (mit Richtung)"
+     ]
+    ],
+    "bild": {
+     "typ": "zahlenstrahl",
+     "start": -2,
+     "ende": 8,
+     "abschnitte": 10,
+     "beschriftet": "alle",
+     "punkte": [
+      {
+       "wert": 3,
+       "name": "Start"
+      }
      ]
     }
    },
@@ -1112,11 +1258,27 @@
     "lernziele": [
      "sachaufgabe"
     ]
+   },
+   {
+    "k": "gerundet",
+    "text": "Lösungen runden",
+    "lernziele": [
+     "gerundet"
+    ]
+   },
+   {
+    "k": "klammer",
+    "text": "Quadrat einer Klammer: (x − p)² = q",
+    "lernziele": [
+     "klammer"
+    ]
    }
   ],
   "bewertung": {
    "lernziele_pflicht": [
     "reinquadratisch",
+    "gerundet",
+    "klammer",
     "ausklammern",
     "faktorisieren",
     "ergaenzung",
@@ -8091,6 +8253,1306 @@
    "h": "Mache alle Nenner gleichnamig.",
    "l": "bruchgleichung",
    "t": "bruchgleichung",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Löse x² = 94. Gib die positive Lösung auf eine Dezimale gerundet an."
+   },
+   "o": {
+    "wert": 9.7,
+    "toleranz": 0.1
+   },
+   "c": "round(9.695359714833, 1)",
+   "w": "x = ±√94; √94 = 9,6954… ≈ 9,7.",
+   "h": "Taschenrechner: Wurzeltaste. Dann runden.",
+   "g": "direkt"
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Löse x² = 34. Gib die positive Lösung auf eine Dezimale gerundet an."
+   },
+   "o": {
+    "wert": 5.8,
+    "toleranz": 0.1
+   },
+   "c": "round(5.830951894845, 1)",
+   "w": "x = ±√34; √34 = 5,831… ≈ 5,8.",
+   "h": "Taschenrechner: Wurzeltaste. Dann runden.",
+   "g": "direkt"
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Löse x² = 129. Gib die negative Lösung auf zwei Dezimalen gerundet an."
+   },
+   "o": {
+    "wert": -11.36,
+    "toleranz": 0.01
+   },
+   "c": "-round(11.357816691601, 2)",
+   "w": "x = ±√129 ≈ ±11,36. Negative Lösung: −11,36.",
+   "h": "Die negative Lösung ist die Gegenzahl der positiven.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Löse x² = 233. Gib die negative Lösung auf zwei Dezimalen gerundet an."
+   },
+   "o": {
+    "wert": -15.26,
+    "toleranz": 0.01
+   },
+   "c": "-round(15.264337522474, 2)",
+   "w": "x = ±√233 ≈ ±15,26. Negative Lösung: −15,26.",
+   "h": "Die negative Lösung ist die Gegenzahl der positiven.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Löse 4x² − 15 = 1 097. Gib die positive Lösung auf zwei Dezimalen gerundet an."
+   },
+   "o": {
+    "wert": 16.67,
+    "toleranz": 0.01
+   },
+   "c": "round(16.673332000533, 2)",
+   "w": "4x² = 1 112 ⇔ x² = 278 ⇔ x = ±√278 ≈ ±16,67.",
+   "h": "Erst nach x² auflösen, dann Wurzel ziehen und runden.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Löse 5x² + 10 = 1 325. Gib die positive Lösung auf zwei Dezimalen gerundet an."
+   },
+   "o": {
+    "wert": 16.22,
+    "toleranz": 0.01
+   },
+   "c": "round(16.217274740227, 2)",
+   "w": "5x² = 1 315 ⇔ x² = 263 ⇔ x = ±√263 ≈ ±16,22.",
+   "h": "Erst nach x² auflösen, dann Wurzel ziehen und runden.",
+   "g": "mehrschritt"
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Löse (x + 1)² = 102. Gib die größere Lösung auf zwei Dezimalen gerundet an."
+   },
+   "o": {
+    "wert": 9.1,
+    "toleranz": 0.01
+   },
+   "c": "round(-1 + 10.099504938362, 2)",
+   "w": "x + 1 = ±√102 ⇒ x = −1 ± √102. Größere Lösung: −1 + 10,0995… ≈ 9,1.",
+   "h": "Wurzel ziehen, dann die Zahl aus der Klammer auf die andere Seite bringen.",
+   "g": "verknuepfen"
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Löse (x + 4)² = 328. Gib die größere Lösung auf zwei Dezimalen gerundet an."
+   },
+   "o": {
+    "wert": 14.11,
+    "toleranz": 0.01
+   },
+   "c": "round(-4 + 18.110770276275, 2)",
+   "w": "x + 4 = ±√328 ⇒ x = −4 ± √328. Größere Lösung: −4 + 18,1108… ≈ 14,11.",
+   "h": "Wurzel ziehen, dann die Zahl aus der Klammer auf die andere Seite bringen.",
+   "g": "verknuepfen"
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "Wie lautet die exakte positive Lösung von x² = 236?"
+   },
+   "a": [
+    "236²",
+    "√236",
+    "118",
+    "15,36"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Exakt ist nur √236; 15,36 ist ein gerundeter Wert, denn √236 ist eine irrationale Zahl.",
+   "h": "Exakt heißt: ohne zu runden.",
+   "g": "erkennen"
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "Wie lautet die exakte positive Lösung von x² = 172?"
+   },
+   "a": [
+    "√172",
+    "13,11",
+    "86",
+    "172²"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Exakt ist nur √172; 13,11 ist ein gerundeter Wert, denn √172 ist eine irrationale Zahl.",
+   "h": "Exakt heißt: ohne zu runden.",
+   "g": "erkennen"
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "test",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Löse x² = 207. Gib die negative Lösung auf zwei Dezimalen gerundet an."
+   },
+   "o": {
+    "wert": -14.39,
+    "toleranz": 0.01
+   },
+   "c": "-round(14.387494569938, 2)",
+   "w": "x = ±√207 ≈ ±14,39. Negative Lösung: −14,39."
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Löse 6x² − 8 = 730. Gib die positive Lösung auf zwei Dezimalen gerundet an."
+   },
+   "o": {
+    "wert": 11.09,
+    "toleranz": 0.01
+   },
+   "c": "round(11.090536506409, 2)",
+   "w": "6x² = 738 ⇔ x² = 123 ⇔ x = ±√123 ≈ ±11,09."
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Löse 4x² − 19 = 957. Gib die positive Lösung auf zwei Dezimalen gerundet an."
+   },
+   "o": {
+    "wert": 15.62,
+    "toleranz": 0.01
+   },
+   "c": "round(15.620499351813, 2)",
+   "w": "4x² = 976 ⇔ x² = 244 ⇔ x = ±√244 ≈ ±15,62."
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Löse 4x² + 3 = 1 575. Gib die positive Lösung auf zwei Dezimalen gerundet an."
+   },
+   "o": {
+    "wert": 19.82,
+    "toleranz": 0.01
+   },
+   "c": "round(19.824227601599, 2)",
+   "w": "4x² = 1 572 ⇔ x² = 393 ⇔ x = ±√393 ≈ ±19,82."
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Löse 2x² − 24 = 546. Gib die positive Lösung auf zwei Dezimalen gerundet an."
+   },
+   "o": {
+    "wert": 16.88,
+    "toleranz": 0.01
+   },
+   "c": "round(16.881943016134, 2)",
+   "w": "2x² = 570 ⇔ x² = 285 ⇔ x = ±√285 ≈ ±16,88."
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Löse 6x² − 28 = 914. Gib die positive Lösung auf zwei Dezimalen gerundet an."
+   },
+   "o": {
+    "wert": 12.53,
+    "toleranz": 0.01
+   },
+   "c": "round(12.529964086142, 2)",
+   "w": "6x² = 942 ⇔ x² = 157 ⇔ x = ±√157 ≈ ±12,53."
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Löse x² = 28. Gib die negative Lösung auf zwei Dezimalen gerundet an."
+   },
+   "o": {
+    "wert": -5.29,
+    "toleranz": 0.01
+   },
+   "c": "-round(5.291502622129, 2)",
+   "w": "x = ±√28 ≈ ±5,29. Negative Lösung: −5,29."
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Löse x² = 399. Gib die negative Lösung auf zwei Dezimalen gerundet an."
+   },
+   "o": {
+    "wert": -19.97,
+    "toleranz": 0.01
+   },
+   "c": "-round(19.974984355438, 2)",
+   "w": "x = ±√399 ≈ ±19,97. Negative Lösung: −19,97."
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Löse 5x² − 9 = 101. Gib die positive Lösung auf zwei Dezimalen gerundet an."
+   },
+   "o": {
+    "wert": 4.69,
+    "toleranz": 0.01
+   },
+   "c": "round(4.690415759823, 2)",
+   "w": "5x² = 110 ⇔ x² = 22 ⇔ x = ±√22 ≈ ±4,69."
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Löse 6x² + 26 = 1 064. Gib die positive Lösung auf zwei Dezimalen gerundet an."
+   },
+   "o": {
+    "wert": 13.15,
+    "toleranz": 0.01
+   },
+   "c": "round(13.152946437966, 2)",
+   "w": "6x² = 1 038 ⇔ x² = 173 ⇔ x = ±√173 ≈ ±13,15."
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Rechteck ist 6 cm breit und 15 cm lang. Ein Quadrat soll denselben Flächeninhalt haben. Wie lang ist seine Seite? Runde auf zwei Dezimalen."
+   },
+   "o": {
+    "wert": 9.49,
+    "einheit": "cm",
+    "toleranz": 0.01
+   },
+   "c": "round(9.486832980505, 2)",
+   "w": "Fläche 6 · 15 = 90 cm². a² = 90 ⇒ a = √90 ≈ 9,49 cm.",
+   "h": "Berechne zuerst die Fläche.",
+   "g": "einkleidung"
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 3,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Kreis soll denselben Flächeninhalt haben wie ein Quadrat mit 10 cm Seitenlänge. Berechne den Radius auf zwei Dezimalen."
+   },
+   "o": {
+    "wert": 5.64,
+    "einheit": "cm",
+    "toleranz": 0.01
+   },
+   "c": "round(5.641895835478, 2)",
+   "w": "π · r² = 100 ⇒ r² = 100 : π ≈ 31,83 ⇒ r ≈ 5,64 cm.",
+   "h": "Setze die Kreisfläche gleich 100 cm².",
+   "g": "verknuepfen"
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Jemand löst x² = 50 mit x ≈ 7,07 und macht die Probe: 7,07² = 49,9849. Warum kommt nicht genau 50 heraus?"
+   },
+   "a": [
+    "Weil 7,07 ein gerundeter Wert ist.",
+    "Weil er sich verrechnet hat.",
+    "Weil x² = 50 keine Lösung hat.",
+    "Weil die richtige Lösung 25 ist."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "√50 = 7,0710… hat unendlich viele Nachkommastellen. Jede gerundete Zahl gibt im Quadrat nur ungefähr 50.",
+   "h": "Wie viele Nachkommastellen hat √50?",
+   "g": "begruenden"
+  },
+  {
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Zwischen welchen zwei Zahlen mit einer Dezimale liegt √30?"
+   },
+   "a": [
+    "zwischen 5,0 und 5,1",
+    "zwischen 5,5 und 5,6",
+    "zwischen 15,0 und 15,1",
+    "zwischen 5,4 und 5,5"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "5,4² = 29,16 < 30 und 5,5² = 30,25 > 30.",
+   "h": "Quadriere die Kandidaten.",
+   "g": "mehrschritt"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Die positive Lösung von x² = c ist auf zwei Dezimalen gerundet 3,16. c ist eine ganze Zahl. Wie groß ist c?"
+   },
+   "o": {
+    "wert": 10
+   },
+   "c": "10",
+   "w": "3,155² ≈ 9,95 und 3,165² ≈ 10,02. Die einzige ganze Zahl dazwischen ist 10 (√10 ≈ 3,162).",
+   "h": "Quadriere 3,16 und überlege, welche ganze Zahl in Frage kommt.",
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 2,
+   "g": "umkehr"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Jemand rundet √19 ≈ 4,358 auf eine Dezimale zu 4,3. Was stimmt?"
+   },
+   "a": [
+    "Falsch: Die zweite Dezimale ist 5, also aufrunden: 4,4.",
+    "Falsch: 4,0.",
+    "Richtig.",
+    "Falsch: 4,35."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Bei 4,358 entscheidet die zweite Dezimale 5: aufrunden auf 4,4.",
+   "h": "Welche Ziffer entscheidet beim Runden?",
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 3,
+   "g": "fehler"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Für welche ganzen Zahlen c ergibt die positive Lösung von x² = c auf eine Dezimale gerundet 7,1?"
+   },
+   "a": [
+    "nur c = 50",
+    "nur c = 51",
+    "c = 49 bis c = 51",
+    "c = 50 und c = 51"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Die Lösung muss zwischen 7,05 und 7,15 liegen: 7,05² ≈ 49,70 und 7,15² ≈ 51,12. Ganze Zahlen dazwischen: 50 und 51.",
+   "h": "Welche Zahlen werden auf 7,1 gerundet? Quadriere die Grenzen.",
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 3,
+   "g": "parameter"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Stimmt: √2 · √2 ergibt genau 2, aber 1,41 · 1,41 nicht?"
+   },
+   "a": [
+    "Ja: 1,41 ist gerundet, 1,41² = 1,9881.",
+    "Nein, 1,41 · 1,41 = 2,01.",
+    "Nein, beides ist genau 2.",
+    "Nein, √2 · √2 = 4."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "√2 ist eine unendliche Dezimalzahl. Mit der gerundeten 1,41 wird das Quadrat etwas zu klein.",
+   "h": "Rechne 1,41 · 1,41 aus.",
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 3,
+   "g": "begruenden"
+  },
+  {
+   "y": "luecken",
+   "f": {
+    "text": "Löse 3x² − 5 = 100. a) Gib x² an. b) Gib die positive Lösung auf zwei Dezimalen gerundet in Hundertsteln an (5,92 als 592).",
+    "schablone": "a) x² = □; b) □",
+    "hinweis": "Je Lücke eine ganze Zahl."
+   },
+   "o": {
+    "werte": [
+     35,
+     592
+    ]
+   },
+   "c": [
+    "105 // 3",
+    "592"
+   ],
+   "w": "a) 3x² = 105 ⇒ x² = 35. b) √35 ≈ 5,916 ≈ 5,92.",
+   "h": "Erst x² allein, dann der Taschenrechner.",
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "uebung",
+   "s": 3,
+   "g": "pruefung"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Für wie viele ganze Zahlen c ergibt die positive Lösung von x² = c auf eine Dezimale gerundet genau 10,0?"
+   },
+   "o": {
+    "wert": 2
+   },
+   "c": "2",
+   "w": "Die Lösung muss zwischen 9,95 und 10,05 liegen: 9,95² ≈ 99,0 und 10,05² ≈ 101,0. Ganze Zahlen: 100 und 101 (99 liegt mit 9,9499 knapp darunter). Also 2.",
+   "h": "Quadriere die Rundungsgrenzen.",
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Die positive Lösung von x² = 2 liegt zwischen 1,41 und 1,42. Zwischen welchen Zahlen liegt die positive Lösung von x² = 200?"
+   },
+   "a": [
+    "zwischen 14,1 und 14,2",
+    "zwischen 1,41 und 1,42",
+    "zwischen 28,2 und 28,4",
+    "zwischen 141 und 142"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "200 = 2 · 100, also √200 = √2 · 10. Die Grenzen werden mit 10 multipliziert.",
+   "h": "Schreibe 200 als 2 mal eine Quadratzahl.",
+   "l": "gerundet",
+   "t": "gerundet",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 1,
+   "y": "luecken",
+   "f": {
+    "text": "Löse (x − 9)² = 64.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     1,
+     17
+    ]
+   },
+   "w": "x − 9 = ±8: x₁ = 9 − 8 = 1, x₂ = 9 + 8 = 17.",
+   "h": "Ziehe zuerst die Wurzel: Die Klammer ist ± die Wurzel.",
+   "c": [
+    "9 - 8",
+    "9 + 8"
+   ],
+   "g": "direkt"
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 1,
+   "y": "luecken",
+   "f": {
+    "text": "Löse (x − 6)² = 49.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     -1,
+     13
+    ]
+   },
+   "w": "x − 6 = ±7: x₁ = 6 − 7 = −1, x₂ = 6 + 7 = 13.",
+   "h": "Ziehe zuerst die Wurzel: Die Klammer ist ± die Wurzel.",
+   "c": [
+    "6 - 7",
+    "6 + 7"
+   ],
+   "g": "direkt"
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 1,
+   "y": "luecken",
+   "f": {
+    "text": "Löse (x + 6)² = 4.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     -8,
+     -4
+    ]
+   },
+   "w": "x + 6 = ±2: x₁ = −6 − 2 = −8, x₂ = −6 + 2 = −4.",
+   "h": "Achte auf das Vorzeichen in der Klammer.",
+   "c": [
+    "(-6) - 2",
+    "(-6) + 2"
+   ],
+   "g": "direkt"
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 1,
+   "y": "luecken",
+   "f": {
+    "text": "Löse (x + 8)² = 25.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     -13,
+     -3
+    ]
+   },
+   "w": "x + 8 = ±5: x₁ = −8 − 5 = −13, x₂ = −8 + 5 = −3.",
+   "h": "Achte auf das Vorzeichen in der Klammer.",
+   "c": [
+    "(-8) - 5",
+    "(-8) + 5"
+   ],
+   "g": "direkt"
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Jemand löst (x − 6)² = 4 so: x − 6 = 2, also x = 8. Was stimmt?"
+   },
+   "a": [
+    "Falsch: x = −4.",
+    "Falsch: Richtig ist nur x = 4.",
+    "Unvollständig: Auch x − 6 = −2, also x = 4.",
+    "Richtig, das ist die einzige Lösung."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Die Klammer kann 2 oder −2 sein: x = 8 oder x = 4.",
+   "h": "Welche Zahlen ergeben quadriert 4?",
+   "g": "fehler"
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Löse 4(x − 7)² − 17 = 19.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     4,
+     10
+    ]
+   },
+   "w": "4(x − 7)² = 36 ⇔ (x − 7)² = 9 ⇔ x = 7 ± 3: x₁ = 4, x₂ = 10.",
+   "h": "Erst die Klammer² allein stellen.",
+   "c": [
+    "(7) - 3",
+    "(7) + 3"
+   ],
+   "g": "mehrschritt"
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Löse 3(x + 2)² − 10 = 17.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     -5,
+     1
+    ]
+   },
+   "w": "3(x + 2)² = 27 ⇔ (x + 2)² = 9 ⇔ x = −2 ± 3: x₁ = −5, x₂ = 1.",
+   "h": "Erst die Klammer² allein stellen.",
+   "c": [
+    "(-2) - 3",
+    "(-2) + 3"
+   ],
+   "g": "mehrschritt"
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Löse 2(x − 2)² + 5 = 167.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     -7,
+     11
+    ]
+   },
+   "w": "2(x − 2)² = 162 ⇔ (x − 2)² = 81 ⇔ x = 2 ± 9: x₁ = −7, x₂ = 11.",
+   "h": "Erst die Klammer² allein stellen.",
+   "c": [
+    "(2) - 9",
+    "(2) + 9"
+   ],
+   "g": "mehrschritt"
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Lösungsmenge hat (x + 1)² = −25?"
+   },
+   "a": [
+    "L = {−1}",
+    "L = {−5; 5}",
+    "L = {−6; 4}",
+    "L = { }"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Ein Quadrat kann nicht −25 ergeben. Keine Lösung.",
+   "h": "Kann ein Quadrat negativ sein?",
+   "g": "erkennen"
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Löse 2(x + 3)² − 2 = 0.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     -4,
+     -2
+    ]
+   },
+   "w": "2(x + 3)² = 2 ⇔ (x + 3)² = 1 ⇔ x = −3 ± 1: x₁ = −4, x₂ = −2.",
+   "h": "Erst die Klammer² allein stellen.",
+   "c": [
+    "(-3) - 1",
+    "(-3) + 1"
+   ],
+   "g": "mehrschritt"
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "test",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Löse (x − 9)² = 4.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     7,
+     11
+    ]
+   },
+   "w": "x − 9 = ±2: x₁ = 9 − 2 = 7, x₂ = 9 + 2 = 11.",
+   "c": [
+    "(9) - 2",
+    "(9) + 2"
+   ]
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "korrektur",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Löse (x − 2)² = 9.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     -1,
+     5
+    ]
+   },
+   "w": "x − 2 = ±3: x₁ = 2 − 3 = −1, x₂ = 2 + 3 = 5.",
+   "c": [
+    "(2) - 3",
+    "(2) + 3"
+   ]
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "korrektur",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Löse (x − 2)² = 36.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     -4,
+     8
+    ]
+   },
+   "w": "x − 2 = ±6: x₁ = 2 − 6 = −4, x₂ = 2 + 6 = 8.",
+   "c": [
+    "(2) - 6",
+    "(2) + 6"
+   ]
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "korrektur",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Löse (x + 4)² = 36.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     -10,
+     2
+    ]
+   },
+   "w": "x + 4 = ±6: x₁ = −4 − 6 = −10, x₂ = −4 + 6 = 2.",
+   "c": [
+    "(-4) - 6",
+    "(-4) + 6"
+   ]
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Löse (x − 5)² = 16.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     1,
+     9
+    ]
+   },
+   "w": "x − 5 = ±4: x₁ = 5 − 4 = 1, x₂ = 5 + 4 = 9.",
+   "c": [
+    "(5) - 4",
+    "(5) + 4"
+   ]
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Löse (x + 1)² = 16.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     -5,
+     3
+    ]
+   },
+   "w": "x + 1 = ±4: x₁ = −1 − 4 = −5, x₂ = −1 + 4 = 3.",
+   "c": [
+    "(-1) - 4",
+    "(-1) + 4"
+   ]
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Löse (x − 1)² = 36.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     -5,
+     7
+    ]
+   },
+   "w": "x − 1 = ±6: x₁ = 1 − 6 = −5, x₂ = 1 + 6 = 7.",
+   "c": [
+    "(1) - 6",
+    "(1) + 6"
+   ]
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Löse (x − 6)² = 36.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     0,
+     12
+    ]
+   },
+   "w": "x − 6 = ±6: x₁ = 6 − 6 = 0, x₂ = 6 + 6 = 12.",
+   "c": [
+    "(6) - 6",
+    "(6) + 6"
+   ]
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Löse (x + 4)² = 1.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     -5,
+     -3
+    ]
+   },
+   "w": "x + 4 = ±1: x₁ = −4 − 1 = −5, x₂ = −4 + 1 = −3.",
+   "c": [
+    "(-4) - 1",
+    "(-4) + 1"
+   ]
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Löse (x − 7)² = 16.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "kleinere Lösung zuerst"
+   },
+   "o": {
+    "werte": [
+     3,
+     11
+    ]
+   },
+   "w": "x − 7 = ±4: x₁ = 7 − 4 = 3, x₂ = 7 + 4 = 11.",
+   "c": [
+    "(7) - 4",
+    "(7) + 4"
+   ]
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Löse x² − 6x + 9 = 25.",
+    "schablone": "x₁ = □; x₂ = □",
+    "hinweis": "Trage die Zahlen ein."
+   },
+   "o": {
+    "werte": [
+     -2,
+     8
+    ]
+   },
+   "c": [
+    "3 - 5",
+    "3 + 5"
+   ],
+   "w": "Links steht (x − 3)². (x − 3)² = 25 ⇒ x − 3 = ±5 ⇒ x = −2 oder x = 8.",
+   "h": "Erkennst du links eine binomische Formel?",
+   "g": "darstellung"
+  },
+  {
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 3,
+   "y": "luecken",
+   "f": {
+    "text": "Für welchen Wert q hat (x − 4)² = q genau eine Lösung? Gib q und die Lösung an.",
+    "schablone": "q = □; x = □",
+    "hinweis": "Trage die Zahlen ein."
+   },
+   "o": {
+    "werte": [
+     0,
+     4
+    ]
+   },
+   "c": [
+    "0",
+    "4"
+   ],
+   "w": "Nur (x − 4)² = 0 hat genau eine Lösung: x − 4 = 0 ⇒ x = 4.",
+   "h": "Wann gibt es bei „Quadrat = Zahl“ nur eine Lösung?",
+   "g": "parameter"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Welche zwei Gleichungen entstehen beim Wurzelziehen aus (x − 2)² = 9?"
+   },
+   "a": [
+    "x − 2 = 9 oder x − 2 = −9",
+    "x − 2 = 3 oder x − 2 = −3",
+    "x = 3 oder x = −3",
+    "x − 2 = 3 oder x + 2 = 3"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Wurzel aus 9 ist 3 oder −3: x − 2 = ±3, also x = 5 oder x = −1.",
+   "h": "Welche Zahlen ergeben quadriert 9?",
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 1,
+   "g": "erkennen"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Ein quadratischer Teppich wird an jeder Seite um 1 m breiter gemacht (die Seitenlänge wächst also um 2 m) und ist dann 25 m² groß. Wie lang war eine Seite vorher?"
+   },
+   "o": {
+    "wert": 3,
+    "einheit": "m"
+   },
+   "c": "5 - 2",
+   "w": "(x + 2)² = 25 ⇒ x + 2 = 5 (Länge positiv) ⇒ x = 3 m.",
+   "h": "Stelle die Gleichung mit der neuen Seitenlänge auf.",
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Stimmt: (x − 3)² = 16 und x − 3 = 4 haben dieselben Lösungen?"
+   },
+   "a": [
+    "Nein, die zweite hat keine Lösung.",
+    "Ja, beide haben x = 7.",
+    "Ja, beide haben x = 7 und x = −1.",
+    "Nein: Die erste hat zwei Lösungen (7 und −1), die zweite nur x = 7."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Aus (x − 3)² = 16 folgt x − 3 = 4 oder x − 3 = −4. Wer nur die positive Wurzel nimmt, verliert x = −1.",
+   "h": "Prüfe x = −1 in beiden Gleichungen.",
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 3,
+   "g": "begruenden"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Ein Ball wird geworfen, seine Höhe ist h = 20 − 5(t − 1)² (h in m, t in s). Nach wie vielen Sekunden landet er (h = 0)?"
+   },
+   "o": {
+    "wert": 3,
+    "einheit": "s"
+   },
+   "c": "1 + 2",
+   "w": "20 − 5(t − 1)² = 0 ⇒ (t − 1)² = 4 ⇒ t − 1 = 2 (die Zeit nach dem Wurf) ⇒ t = 3 s. Die Lösung t = −1 passt nicht.",
+   "h": "Setze h = 0.",
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 3,
+   "g": "transfer"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Die Parabel y = (x − 3)² − 16 schneidet die x-Achse zweimal. Wie weit liegen die Schnittpunkte auseinander?"
+   },
+   "o": {
+    "wert": 8
+   },
+   "c": "7 - (-1)",
+   "w": "(x − 3)² = 16 ⇒ x = 7 oder x = −1. Abstand 7 − (−1) = 8.",
+   "h": "Löse (x − 3)² − 16 = 0.",
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 3,
+   "g": "verknuepfen"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Die Gleichung (x − d)² = 9 hat die Lösungen 1 und 7. Wie groß ist d?"
+   },
+   "o": {
+    "wert": 4
+   },
+   "c": "(1 + 7) // 2",
+   "w": "Die Lösungen liegen symmetrisch um d: d − 3 = 1 und d + 3 = 7 ⇒ d = 4.",
+   "h": "Die Lösungen liegen gleich weit links und rechts von d.",
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 3,
+   "g": "rueckwaerts"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Für welche Zahlen q hat (x + 2)² = q keine Lösung?"
+   },
+   "a": [
+    "für q < 0",
+    "für q > 0",
+    "für q = 0",
+    "für q < −2"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Ein Quadrat ist nie negativ. Für q < 0 gibt es keine Lösung, für q = 0 genau eine (x = −2), für q > 0 zwei.",
+   "h": "Kann ein Quadrat negativ sein?",
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 3,
+   "g": "parameter"
+  },
+  {
+   "y": "luecken",
+   "f": {
+    "text": "Löse a) (x + 4)² = 49; b) 2(x − 1)² = 50.",
+    "schablone": "a) x₁ = □; x₂ = □; b) x₁ = □; x₂ = □",
+    "hinweis": "Je Lücke eine ganze Zahl."
+   },
+   "o": {
+    "werte": [
+     -11,
+     3,
+     -4,
+     6
+    ]
+   },
+   "c": [
+    "-4 - 7",
+    "-4 + 7",
+    "1 - 5",
+    "1 + 5"
+   ],
+   "w": "a) x + 4 = ±7 ⇒ x = −11 oder 3. b) (x − 1)² = 25 ⇒ x − 1 = ±5 ⇒ x = −4 oder 6.",
+   "h": "Bei b) zuerst durch 2 teilen.",
+   "l": "klammer",
+   "t": "klammer",
+   "p": "uebung",
+   "s": 3,
+   "g": "pruefung"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Löse (x − 5)² = (x − 1)²."
+   },
+   "o": {
+    "wert": 3
+   },
+   "c": "3",
+   "w": "Zwei Quadrate sind gleich, wenn die Zahlen gleich oder Gegenzahlen sind. x − 5 = x − 1 ist unmöglich. x − 5 = −(x − 1) ⇒ 2x = 6 ⇒ x = 3. Das ist die Mitte zwischen 1 und 5.",
+   "h": "Gleiche Quadrate – welche Möglichkeiten gibt es?",
+   "l": "klammer",
+   "t": "klammer",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Für wie viele ganze Zahlen x gilt (x − 3)² < 10?"
+   },
+   "o": {
+    "wert": 7
+   },
+   "c": "7",
+   "w": "(x − 3)² < 10 heißt: x − 3 liegt zwischen −√10 und √10 ≈ ±3,16. Ganze Werte für x − 3: −3 bis 3, also x = 0, 1, …, 6: sieben Zahlen.",
+   "h": "Welche ganzen Zahlen haben ein Quadrat unter 10?",
+   "l": "klammer",
+   "t": "klammer",
    "p": "bonus",
    "s": 3,
    "g": "knobel"

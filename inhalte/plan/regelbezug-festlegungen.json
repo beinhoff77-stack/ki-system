@@ -24,6 +24,11 @@
     "id.geometrie.deckungsgleich"
    ],
    "begruendung": "Der Mittelpunkt ist der Punkt der Strecke, der von beiden Endpunkten gleich weit entfernt ist; die Idee „Gleicher Abstand“ nennt dazu das Fehlbild „halbe Länge statt Mitte“. Berechnet wird mit Vektoren der Verschiebung."
+  },
+  "verschiebung_eigenschaften": {
+   "regel": "id.geometrie.deckungsgleich",
+   "weitere": [],
+   "begruendung": "Die Verschiebung ist eine Deckungsabbildung: Bild und Original sind deckungsgleich, nur die Lage ändert sich (wie die übrigen Verschiebungs-Karten des Themas)."
   }
  },
  "bruch.brueche": {
@@ -223,6 +228,13 @@
     "id.funktionen.zuordnung"
    ],
    "begruendung": "Die Logarithmusfunktion ist die Umkehrung von b^x: „Hoch rechnet hin, … zurück“."
+  },
+  "exp_log": {
+   "regel": "id.zahlen.hoch_zurueck",
+   "weitere": [
+    "id.funktionen.zuordnung"
+   ],
+   "begruendung": "Der Logarithmus ist die Umkehrung von bˣ und fragt „b hoch wie viel?“; die Umkehrfunktion liest die Zuordnung rückwärts (wie logfunktion)."
   }
  },
  "funktionen.gebrochen": {
@@ -296,6 +308,18 @@
     "id.funktionen.zuordnung"
    ],
    "begruendung": "Schnittpunkt = die x suchen, für die beide Terme gleich sind, also eine Gleichung lösen; das Umformen dabei ist die Waage."
+  },
+  "parallelenschar": {
+   "regel": "id.funktionen.gleichung_form",
+   "weitere": [],
+   "begruendung": "In y = m · x + t legt der Parameter t die Lage fest, die Steigung bleibt gleich: Die Gleichung verrät die Form (wie einsetzen, wirkung, bueschel)."
+  },
+  "sachaufgabe": {
+   "regel": "id.funktionen.wachstum",
+   "weitere": [
+    "id.algebra.gleichung_loesen"
+   ],
+   "begruendung": "Ein Tarif mit Grundgebühr wächst je Einheit um gleich viel (wie deuten); der fehlende Parameter wird aus einer Bedingung durch Lösen einer Gleichung bestimmt."
   }
  },
  "funktionen.potenz": {
@@ -795,6 +819,11 @@
    "regel": "id.daten.anteil",
    "weitere": [],
    "begruendung": "Wahrscheinlichkeiten liegen zwischen 0 und 1, Gegenereignis und Unvereinbarkeit; Verweis V-18."
+  },
+  "bedingung_lesen": {
+   "regel": "id.daten.anteil",
+   "weitere": [],
+   "begruendung": "Eine bedingte Wahrscheinlichkeit ist ein Anteil innerhalb einer Gruppe; entscheidend ist, durch welche Gruppe geteilt wird (wie bedingt)."
   }
  },
  "terme.bruchterme": {
@@ -902,6 +931,22 @@
    "regel": null,
    "weitere": [],
    "begruendung": "Entscheiden mit dem ungünstigsten Fall ist eine Arbeitsweise (Abschätzen), keine Regel; die Schranken-Lücke betrifft das ganze Thema."
+  }
+ },
+ "gleichungen.quadratisch": {
+  "gerundet": {
+   "regel": "id.algebra.gleichung_loesen",
+   "weitere": [
+    "id.zahlen.hoch_zurueck"
+   ],
+   "begruendung": "Wie reinquadratisch: x² allein stellen und die Wurzel ziehen (Gegenrechnung zum Quadrieren); neu ist nur, dass die Wurzel gerundet angegeben wird."
+  },
+  "klammer": {
+   "regel": "id.algebra.gleichung_loesen",
+   "weitere": [
+    "id.zahlen.hoch_zurueck"
+   ],
+   "begruendung": "Die Klammer wird wie eine Unbekannte behandelt: Wurzel ziehen (Gegenrechnung zum Quadrieren), dann nach x auflösen."
   }
  }
 }

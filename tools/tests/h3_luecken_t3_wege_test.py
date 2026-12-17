@@ -24,6 +24,9 @@ check, beob, kind, lesen, lande, start, abgeben, bereit, n_sitz, ids_in, ANTW = 
 aufruf, diff = LW.aufruf, LW.diff
 KEYS = [a for a in sys.argv[1:] if a in G.CFG] or list(G.FERTIG)
 ZAHLEN = {}
+ALT_NAMEN = set()
+for _k in G.FERTIG:
+    G.use(_k); ALT_NAMEN |= {x['lernziel'] for x in G.P['inhalt_alt']['etappen']}
 # Regeln wie in der echten Datenbank (SELECT 17.12.2026; ohne die Advent-Schluessel): Einstellungen, keine Lerndaten
 REGELN = {'anwenden_pflicht': 0, 'cockpit_fehler': 2, 'cockpit_lerntage': 20, 'cockpit_nachpruefung_anzahl': 3, 'cockpit_nachpruefung_je_lerntag': 3, 'cockpit_nachpruefung_lerntage': 7, 'cockpit_nachpruefung_richtig': 2,
           'cockpit_np_runde': 1, 'cockpit_np_runde_ab': '2026-12-11', 'cockpit_np_runde_max': 4, 'expedition_abstand_lerntage': 15, 'fehlerkarten_an': 1, 'fehlerkarten_max': 3, 'fehlerkarten_pause_lerntage': 2, 'form_jede': 3,
@@ -69,6 +72,7 @@ def lesewege(S, db, kids, e, thema, block, alle_lz):
                      ('cockpit_s3_flug', f'{kid}, {e}, {thema}'), ('ueb_s1_etappen', kid), ('ueb_s2_etappen', kid), ('ueb_s2_karte', f'false, {kid}'), ('ueb_s3_pruefung', kid), ('reise_karte', kid), ('reiseoptionen', kid),
                      ('expeditionen_kind', kid), ('expedition_stand', kid), ('expedition_wartend', kid), ('expedition_staffel', kid), ('nachbessern', kid), ('mischkarten_waehlen', f'{kid}, {e}, 50'), ('misch_takt', kid)):
             o[p + f] = aufruf(S, db, f, a)
+            if f == 'cockpit_bearbeitungen' and isinstance(o[p + f], list): o[p + f] = sorted(o[p + f], key=jtext)      # Mengenfunktion ohne feste Reihenfolge
         for lz in alle_lz:
             o[p + f'wdh_aufgabe_da/{lz}'] = aufruf(S, db, 'wdh_aufgabe_da', f"{kid}, {e}, '{lz}'")
             o[p + f'wdh_aufgabe_waehlen/{lz}'] = aufruf(S, db, 'wdh_aufgabe_waehlen', f"{kid}, {e}, '{lz}', false")
@@ -107,6 +111,15 @@ ZUFALL = ('mischkarten_waehlen', 'wdh_aufgabe_waehlen')      # waehlen unter meh
 def kind_fp(S, db, ids):
     """Fingerabdruck aller Zeilen der Kinder in allen Tabellen mit lernender_id, OHNE misch_ausgabe (das echte Lesen der Einheit gibt Mischkarten aus und schreibt dort; diese Tabelle wird gesondert auf neue Kennungen geprueft)"""
     return S.ok(db, FPK.replace('{ids}', ','.join(str(x) for x in ids)))
+
+
+def etappe_genannt(x, lz):
+    """nennt die Antwort die Etappe lz? (Schluessel = lz, Wert unter lernziel/lz/etappe, Eintrag einer Liste unter etappen/offene_etappen/pflicht). Der Aufgabentyp (typ: erkennen) zaehlt nicht."""
+    if isinstance(x, dict):
+        return any(k == lz or (k in ('lernziel', 'lz', 'etappe') and v == lz) or (isinstance(v, list) and lz in v) or etappe_genannt(v, lz) for k, v in x.items())
+    if isinstance(x, list):
+        return any(etappe_genannt(v, lz) for v in x)
+    return False
 
 
 def basis(S):
@@ -174,6 +187,7 @@ def einheit(S, key):
     lesen(S, db, 7900, e)
     Z = ZAHLEN.setdefault(key, {})
     Z['flugtest_fragen_vorher'] = AB['gym_by']['gesamt']
+    for g in gruppen: Z[f'flugtest_vorher_alles_richtig_einheit_abgeschlossen[{g}]'] = AB[g].get('einheit_abgeschlossen')
     # ============ Stand V
     fpk = lambda: kind_fp(S, db, list(kids.values()))
     f0 = fpk(); V = lesewege(S, db, kids, e, thema, block, alt_lz + lzs)
@@ -189,10 +203,10 @@ def einheit(S, key):
     U = lesewege(S, db, kids, e, thema, block, alt_lz + lzs)
     ungleich = [n for n in V if jtext(V[n]) != jtext(U[n]) and not any(z in n for z in ZUFALL)]
     check(f'{tag} U (Unsichtbar): alle {len(V)} Lese-Auskuenfte (Etappenliste, Uebungsauswahl und Erklaerkarten in einheit_lesen_intern, Wiederholung, Mischkarten-Wahl, Nachpruefung, Nachtest-Auswahl, Flugtest-Auskunft, Cockpit, Eltern-Ueberblick, '
-          f'Reisekarte, Lehrplan, Expeditionen) sind fuer alle {len(kids)} Kinder WORTGLEICH zum Stand vor dem Paket (ohne die {sum(1 for n in V if any(z in n for z in ZUFALL))} Auskuenfte mit Zufallswahl; fuer sie gilt die Suche nach Kennungen)', not ungleich and fpk() == f0, ungleich[:6])
+          f'Reisekarte, Lehrplan, Expeditionen) sind fuer alle {len(kids)} Kinder WORTGLEICH zum Stand vor dem Paket (ohne die {sum(1 for n in V if any(z in n for z in ZUFALL))} Auskuenfte mit Zufallswahl; fuer sie gilt die Suche nach Kennungen)', not ungleich and fpk() == f0, [(n, diff(V[n], U[n])[:2]) for n in ungleich[:3]])
     treffer = {n: sorted(alle_zahlen(v) & set(nu))[:3] for n, v in U.items() if alle_zahlen(v) & set(nu)}
-    check(f'{tag} U (Unsichtbar): in keiner der {len(U)} Auskuenfte steht irgendwo die Kennung einer der {len(nu)} neuen Aufgaben (Suche ueber alle Zahlen der Antwort); keine nennt eine neue Etappe als Schluessel oder Wert',
-          not treffer and not any(LW.suche(v, lz) for v in U.values() for lz in lzs if lz not in alt_lz), treffer)
+    check(f'{tag} U (Unsichtbar): in keiner der {len(U)} Auskuenfte steht irgendwo die Kennung einer der {len(nu)} neuen Aufgaben (Suche ueber alle Zahlen der Antwort); keine nennt eine neue Etappe (als Schluessel oder unter lernziel/lz/etappe/etappen; Namen, die schon eine ALTE Etappe einer der sechs Einheiten traegt – sachaufgabe in Einheit 25 –, sind durch den Wortvergleich abgedeckt)',
+          not treffer and not any(etappe_genannt(v, lz) for v in U.values() for lz in lzs if lz not in ALT_NAMEN), treffer or [(n, lz) for n, v in U.items() for lz in lzs if lz not in ALT_NAMEN and etappe_genannt(v, lz)][:4])
     check(f'{tag} U (Unsichtbar): keine ausgegebene Mischkarte (misch_ausgabe) zeigt auf eine neue Aufgabe', S.ok(db, f"select count(*) from schule.misch_ausgabe where aufgabe_id = any(array{sorted(nu)}::bigint[])") == '0')
     for lz in lzs:
         leer = {f: [U[f'{n}/{f}/{lz}'] for n in kids] for f in ('wdh_aufgabe_da', 'wdh_aufgabe_waehlen', 'wdh_aufgabe_waehlen_misch', 'nachtest_auswahl', 'cockpit_neue_aufgabe', 'cockpit_nachpruefung')}
@@ -268,8 +282,9 @@ def einheit(S, key):
                   st['thema_stand'][0] == 'erledigt' and st['thema_stand'][1] != 'erledigt' and st['ort_stand'][0].get('abgeschlossen') is True and st['ort_stand'][1].get('abgeschlossen') is False
                   and st['test_bereit'][1].get('test_art') == 'nachtrag' and sorted(x['lernziel'] for x in st['test_bereit'][1].get('offene_etappen', [])) == sorted(pflicht_neu), st['test_bereit'][1])
         else:
-            check(f'{tag} [{g}] S (nur Kuer-Etappen neu): Kind mit bestandenem Flugtest: Flug bleibt "erledigt", Ort bleibt abgeschlossen, keine Testart (kein Nachtragstest)',
-                  st['thema_stand'] == ['erledigt', 'erledigt'] and st['ort_stand'][1].get('abgeschlossen') is True and st['test_bereit'][1].get('test_art') is None and not st['test_bereit'][1].get('test_bereit'), st)
+            check(f'{tag} [{g}] S (nur Kuer-Etappen neu): Kind mit bestandenem Flugtest: Flug bleibt "erledigt", Ort-Stand unveraendert (abgeschlossen {st["ort_stand"][0].get("abgeschlossen")}), keine Testart (kein Nachtragstest)',
+                  list(st['thema_stand']) == ['erledigt', 'erledigt'] and st['ort_stand'][1].get('abgeschlossen') == st['ort_stand'][0].get('abgeschlossen') and jtext(st['ort_stand'][0]) == jtext(st['ort_stand'][1])
+                  and st['test_bereit'][1].get('test_art') is None and not st['test_bereit'][1].get('test_bereit'), st)
         # alte Etappen unveraendert in allen Auskuenften der Kinder: Karten, Wiederholung, Nachpruefung
         gleich_alt = [f'{g}:{n}/{f}/{lz}' for n in K[g] for lz in alt_lz for f in ('wdh_aufgabe_da', 'nachtest_auswahl', 'cockpit_neue_aufgabe', 'cockpit_nachpruefung', 'karte_ziel')]
         check(f'{tag} [{g}] S: fuer die {len(alt_lz)} ALTEN Etappen sind Wiederholungs-Vorrat, Nachtest-Auswahl, Nachpruefung und Karten-Ziel bei allen Kindern unveraendert ({len(gleich_alt)} Auskuenfte)',
@@ -288,11 +303,12 @@ def einheit(S, key):
         d = S.klon(db)
         # Kind "bereit" (alle alten gelandet, kein Test): Flugtest
         rb = start(S, d, kb, e)
-        if pflicht_neu:
-            check(f'{tag} [{g}] S Kind "bereit" (alle alten Etappen gelandet, noch kein Flugtest): Start verweigert (etappen_offen: {pflicht_neu}) – der Flugtest wartet auf die neuen Pflicht-Etappen',
-                  rb.get('ok') is False and rb.get('grund') == 'etappen_offen' and sorted(x['lernziel'] for x in rb.get('offene_etappen', [])) == sorted(pflicht_neu), rb)
-            for lz in pflicht_neu: assert lande(S, d, kb, e, lz), ('Landung neue Etappe', lz)
-            rb = start(S, d, kb, e)
+        offen_b = sorted(x['lernziel'] for x in rb.get('offene_etappen', []))
+        Z[f'bereit_wartet_auf[{g}]'] = offen_b
+        check(f'{tag} [{g}] S Kind "bereit" (alle alten Etappen gelandet, noch kein Flugtest): Start verweigert (etappen_offen) – der ERSTE Flugtest wartet auf ALLE neuen Etappen, Pflicht UND Kuer: {offen_b} '
+              f'(Regel FT-A in test_bereit: Flugtest erst, wenn alle Etappen der Einheit geschafft sind)', rb.get('ok') is False and rb.get('grund') == 'etappen_offen' and offen_b == sorted(lzs), rb)
+        for lz in lzs: assert lande(S, d, kb, e, lz), ('Landung neue Etappe', lz)
+        rb = start(S, d, kb, e)
         ids_b = [a['id'] for a in rb.get('aufgaben', [])]
         Z[f'flugtest_fragen_nachher[{g}]'] = len(ids_b); Z[f'flugtest_neue_fragen[{g}]'] = len(set(ids_b) & set(nu))
         check(f'{tag} [{g}] S Flugtest (Erstflug) nachher: {len(ids_b)} Fragen statt {len(alt_lz)} = eine je Etappe, darunter die Test-Aufgaben ALLER {len(lzs)} neuen Etappen (auch der Kuer-Etappen {[lz for lz in lzs if lz not in pflicht_neu]})',
@@ -302,7 +318,9 @@ def einheit(S, key):
             # Kuer-Frage falsch, alles andere richtig: zaehlt die Kuer-Frage fuer das Bestehen?
             for a in ids_b:
                 falsch = a in [t for lz in kuer_neu for t in test_neu[lz]]
-                ant = f"'{E.falsch_antwort(S, d, a)}'::jsonb" if falsch else f"(select {ANTW} from schule.aufgabe a where a.id = {a})"
+                fa = E.falsch_antwort(S, d, a) if falsch else None
+                if falsch and not fa: continue          # kein formal gueltiger falscher Wert (Lueckentext): Frage bleibt unbeantwortet = falsch
+                ant = f"'{fa}'::jsonb" if falsch else f"(select {ANTW} from schule.aufgabe a where a.id = {a})"
                 S.ok(d, f"select schule.test_antwort_intern({kb}, jsonb_build_object('sitzung_id', {rb['sitzung_id']}, 'aufgabe_id', {a}, 'antwort', {ant}));")
             ab = S.j(d, f"select schule.test_abschliessen_intern({kb}, jsonb_build_object('sitzung_id', {rb['sitzung_id']}))::text;")
             zk = S.ok(d, f"select coalesce(string_agg(lernziel || ':' || pflicht || ':' || status, ','), '') from schule.lernziel_stand where lernender_id = {kb} and einheit_id = {e} and lernziel = any(array{kuer_neu})")

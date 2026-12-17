@@ -10246,6 +10246,77 @@ test('App-20 Schritt 2 (Rückverweise 8): Beispiel des Prüfers – 1-19-erklaer
   await sek.locator('a.ru-vk-ziel[href$="-lz.spiegeln"]').click(); await rvOffen(page, c, 'spiegeln', neu, alt, 'hinterlegte alte Antwort, Datenbank neu');
 });
 
+// Rückverweise 9 (Befund des Prüfers zu 0.99.25): frischMs ist keine Garantie für eine neue Lesung – eine LAUFENDE Vorab-Anfrage wird geteilt, eine in
+// derselben Millisekunde fertige gilt nicht als alt. Der Rückverweis liest deshalb mit neuLesen. Der Netzabruf der Einheit wird hier in der Seite
+// gezählt und (für die „alte“ Vorab-Anfrage) angehalten: die Antwort wird sofort vom Server geholt (alter Stand), aber erst auf Zuruf ausgeliefert.
+async function rvNetzZaehler(page) {
+  await page.evaluate(() => { const echt = lernCallNetz; window.__rvNetz = 0; window.__rvHalt = null; window.__rvGeholt = 0;
+    window.lernCallNetz = (a, d) => { if (a !== 'schule_einheit_lesen' || Number(d?.einheit_id) !== 19) return echt(a, d); window.__rvNetz++;
+      const halt = window.__rvHalt; if (!halt) return echt(a, d); window.__rvHalt = null;
+      return echt(a, d).then((w) => { window.__rvGeholt++; return new Promise((ok) => { halt.los = () => ok(w); }); }); }; });
+}
+const rvNetz = (page) => page.evaluate(() => window.__rvNetz);
+// Vorab-Anfrage starten wie lernVorladen, Antwort (Stand von JETZT) geholt, aber noch nicht ausgeliefert; liefert nichts – freigeben mit rvHaltLos
+async function rvVorabHalten(page) {
+  await page.evaluate(() => { window.__rvTor = {}; window.__rvHalt = window.__rvTor; const g0 = window.__rvGeholt;
+    window.__rvVorab = lernCall('schule_einheit_lesen', { lernender_id: 1, einheit_id: 19 }, { vorab: true }).then((w) => w.inhalt.etappen.length, () => 'fehler'); window.__rvG0 = g0; });
+  await page.waitForFunction(() => window.__rvGeholt > window.__rvG0 && typeof window.__rvTor.los === 'function');
+}
+const rvHaltLos = (page) => page.evaluate(async () => { window.__rvTor.los(); const n = await window.__rvVorab; await new Promise((ok) => setTimeout(ok, 30)); return n; });
+const rvSpeicherStand = (page) => page.evaluate(() => { const e = lernSpeicher.get(lernSpeicherSchl('schule_einheit_lesen', { lernender_id: 1, einheit_id: 19 })); return e ? (e.wert ? e.wert.inhalt.etappen.length : 'läuft') : null; });
+const rvNormalLesen = (page) => page.evaluate(() => lernCall('schule_einheit_lesen', { lernender_id: 1, einheit_id: 19 }).then((w) => w.inhalt.etappen.length));
+test('App-20 Schritt 2 (Rückverweise 9): Rückverweis liest die Etappenliste wirklich neu – (1) laufende alte Vorab-Anfrage wird nicht geteilt, (2) in derselben Millisekunde fertige Vorab-Antwort gilt nicht, (3) zurückgenommene neue Etappe → Übersicht, (4) spät eintreffende alte Antwort überschreibt den neuen Stand nicht, (5) Aufruf ohne Lernziel nutzt den Vorab-Speicher wie bisher', async (t) => {
+  const c = RV[19]; const { page, db } = await rvSetup(t, { klasse: 9 }); const alt = rvListe(c, false), neu = rvListe(c, true);
+  await page.goto(origin + '/#/regeln/1-universum'); await page.locator('.ru-universum').waitFor(); await rvNetzZaehler(page);
+  const zumBlatt = async () => { const sek = await rvBlatt(page, c, [rvFlug(c, alt)]); return sek; };
+  // (1) alte Vorab-Anfrage läuft noch (Antwort mit ALTER Liste geholt, nicht ausgeliefert), Datenbank inzwischen NEU → Rückverweis holt selbst neu
+  let sek = await zumBlatt(); let n0 = await rvNetz(page);
+  await rvVorabHalten(page); assert.equal(await rvNetz(page), n0 + 1, 'Vorab-Anfrage ist ein Netzabruf'); assert.equal(await rvSpeicherStand(page), 'läuft');
+  db[19] = true;
+  await sek.locator('a.ru-vk-ziel[href$="-lz.spiegeln"]').click();
+  await page.waitForFunction((n) => window.__rvNetz === n, n0 + 2, { timeout: 4000 }).catch(() => {});
+  assert.equal(await rvNetz(page), n0 + 2, '(1) der Rückverweis löst einen NEUEN Netzabruf aus (hängt sich nicht an die laufende Vorab-Anfrage)');
+  await rvOffen(page, c, 'spiegeln', neu, alt, '(1) laufende alte Vorab-Anfrage, Datenbank neu'); // „spiegeln“ auf Platz 4, nicht „strecken“ und nicht Platz 3
+  assert.equal(await page.evaluate(() => location.hash), '#/lerneinheit/1-19-erklaeren-4-lz.spiegeln');
+  // (4) die alte Vorab-Antwort trifft erst JETZT ein: Seite und Speicher behalten den neuen Stand; ein normaler Abruf danach bekommt die neue Liste
+  assert.equal(await rvHaltLos(page), alt.length, 'die Vorab-Anfrage selbst bekam ihre (alte) Antwort');
+  assert.notEqual(await rvSpeicherStand(page), alt.length, '(4) die späte alte Antwort steht nicht im Speicher');
+  assert.equal(await rvNormalLesen(page), neu.length, '(4) normaler Abruf nach der späten alten Antwort: neuer Stand');
+  await rvOffen(page, c, 'spiegeln', neu, alt, '(4) Seite unverändert');
+  // (2) Vorab-Antwort (alte Liste) in DERSELBEN Millisekunde fertig wie der Rückverweis-Aufruf (Uhr angehalten) → trotzdem neuer Abruf, neuer Stand
+  db[19] = false; sek = await zumBlatt();
+  assert.equal(await page.evaluate(() => { window.__rvAltWert = lernCall('schule_einheit_lesen', { lernender_id: 1, einheit_id: 19 }); return window.__rvAltWert.then((w) => w.inhalt.etappen.length); }), alt.length);
+  db[19] = true; n0 = await rvNetz(page);
+  await page.evaluate(async () => { const daten = { lernender_id: 1, einheit_id: 19 }; const w = await window.__rvAltWert;
+    const jetzt = Date.now(); window.__rvUhr = Date.now; Date.now = () => jetzt; // angehaltene Uhr: Hinterlegen, Fertigwerden und Aufruf im selben Augenblick
+    lernVorabSetzen('schule_einheit_lesen', daten, Promise.resolve(w), { stand: lernStand, token: lernSpeicherToken }); await Promise.resolve(); await Promise.resolve();
+  });
+  assert.equal(await rvSpeicherStand(page), alt.length, 'hinterlegte Vorab-Antwort trägt die alte Liste');
+  assert.equal(await page.evaluate(() => { const e = lernSpeicher.get(lernSpeicherSchl('schule_einheit_lesen', { lernender_id: 1, einheit_id: 19 })); return Date.now() - e.fertig; }), 0, 'Alter der Vorab-Antwort: 0 ms');
+  await page.evaluate(() => { location.hash = '#/lerneinheit/1-19-erklaeren-3-lz.spiegeln'; });
+  await page.waitForFunction((n) => window.__rvNetz === n, n0 + 1, { timeout: 4000 }).catch(() => {});
+  const n2 = await rvNetz(page); await page.evaluate(() => { Date.now = window.__rvUhr; });
+  assert.equal(n2, n0 + 1, '(2) auch bei Alter 0 ms ein NEUER Netzabruf');
+  await rvOffen(page, c, 'spiegeln', neu, alt, '(2) Vorab-Antwort in derselben Millisekunde fertig, Datenbank neu');
+  // (3) zurückgenommene neue Etappe: laufende Vorab-Anfrage kennt „strecken“ noch, Datenbank nicht mehr → Übersicht, keine entfernte Karte
+  sek = await zumBlatt(); n0 = await rvNetz(page); await rvVorabHalten(page); db[19] = false;
+  await page.evaluate(() => { location.hash = '#/lerneinheit/1-19-erklaeren-3-lz.strecken'; });
+  await page.waitForFunction((n) => window.__rvNetz === n, n0 + 2, { timeout: 4000 }).catch(() => {});
+  assert.equal(await rvNetz(page), n0 + 2, '(3) neuer Netzabruf');
+  await rvOffen(page, c, 'strecken', alt, alt, '(3) neue Etappe zurückgenommen → Übersicht');
+  assert.equal(await rvHaltLos(page), neu.length); assert.notEqual(await rvSpeicherStand(page), neu.length, '(3)/(4) späte überholte Antwort steht nicht im Speicher');
+  assert.equal(await rvNormalLesen(page), alt.length); assert.equal(await page.locator('.lr-lernkarte').count(), 0, '(3) weiter die Übersicht');
+  // (5) Aufruf OHNE Lernziel: die hinterlegte Vorab-Antwort wird wie bisher verwendet – kein zusätzlicher Netzabruf (sichtbar: alte Liste trotz neuer Datenbank)
+  sek = await zumBlatt();
+  await page.evaluate(async () => { const daten = { lernender_id: 1, einheit_id: 19 }; const p = lernCall('schule_einheit_lesen', daten); await p;
+    lernVorabSetzen('schule_einheit_lesen', daten, p, { stand: lernStand, token: lernSpeicherToken }); });
+  db[19] = true; n0 = await rvNetz(page);
+  await page.evaluate(() => { location.hash = '#/lerneinheit/1-19-erklaeren-3'; });
+  await page.locator('.lr-lernkarte h3', { hasText: rvTitel(c, 'spiegeln') }).waitFor(); // Platz 3 der ALTEN Liste = Vorab-Antwort
+  assert.equal(await rvNetz(page), n0, '(5) ohne Lernziel kein zusätzlicher Netzabruf – Vorab-Speicher wie bisher');
+  assert.equal(await page.evaluate(() => location.hash), '#/lerneinheit/1-19-erklaeren-3');
+});
+
 // ---------- Gegenprüfung 1308 ----------
 // P1: erste Antwort ohne sitzt → Konto neu geladen (neue Liste, neue Objekte), nächste Antwort sitzt = true → der Weiter-Knopf zeigt die NÄCHSTE offene Etappe
 const p1Lauf = async (t, nb) => {

@@ -143,7 +143,11 @@ async function lernLetzterVersuch(aktion, daten, tok0, bis) {
   if (lernGen(kind) !== g0 || lernSpeicherToken !== tok0) throw lernVeraltet();
   return lernKopie(w);
 }
-async function lernCall(aktion, daten = {}, { vorab = false, nochmal = 0, frischMs = null, tok0, bis } = {}) {
+// neuLesen (0.99.25, Rückverweis mit Lernziel): garantiert neue Lesung einer Lese-Aktion (nicht LERN_MERKEN) – weder eine laufende noch eine gerade
+// fertige Antwort aus dem Speicher wird übernommen. Der neue Abruf ERSETZT den Speicher-Eintrag: weitere Aufrufer teilen ab jetzt die neue Antwort; eine
+// noch laufende ältere Anfrage gehört nicht mehr zum Speicher und schreibt bei ihrer späten Ankunft nichts hinein (lernMerkeAuf prüft den Eintrag).
+// Alles Übrige bleibt der normale Leseweg: Sitzung/Zugang (tok0), Schreibgeneration (ueberholt), Wiederholungen, Gesamtfrist (bis), Netzfrist, Fehler.
+async function lernCall(aktion, daten = {}, { vorab = false, nochmal = 0, frischMs = null, neuLesen = false, tok0, bis } = {}) {
   lernSitzungPruefen(); if (bis === undefined) bis = Date.now() + LERN_WARTE_MS; // App-12: Gesamtfrist ab dem ersten Versuch
   // Urteil 1283/3: Die Sitzung des ursprünglichen Aufrufers gilt über alle Wiederholungen – wechselt sie, endet der Aufruf (nie eine Antwort der neuen Sitzung)
   if (tok0 === undefined) tok0 = lernSpeicherToken; else if (tok0 !== lernSpeicherToken) throw lernZugangWeg();
@@ -164,7 +168,7 @@ async function lernCall(aktion, daten = {}, { vorab = false, nochmal = 0, frisch
   const schreibt = !LERN_NUR_LESEN.test(aktion);
   if (!schreibt) {
     lernKindWechsel(daten);
-    let e = lernSpeicher.get(s);
+    let e = neuLesen ? null : lernSpeicher.get(s); // neuLesen: vorhandenen Eintrag (laufend oder fertig) nicht ansehen – unten entsteht ein neuer Abruf
     const kurz = LERN_KURZ.has(aktion);
     if (e && e.fertig && (ueberholt(e) || alt(e) || Date.now() - e.fertig > LERN_KURZ_MS)) { lernSpeicher.delete(s); e = null; } // abgelaufen
     if (e && e.art === 'vorab' && !vorab) { if (e.fertig) lernSpeicher.delete(s); else e.art = 'lauf'; } // Vorab: einmal abholen; läuft sie noch, teilen sich weitere Aufrufer die Antwort
@@ -172,7 +176,7 @@ async function lernCall(aktion, daten = {}, { vorab = false, nochmal = 0, frisch
     else if (vorab && e.art === 'lauf') e.art = 'vorab'; // läuft schon: Antwort für den nächsten Abruf liegen lassen
     const w = await e.p;
     if (ueberholt(e)) { if (lernSpeicher.get(s) === e) lernSpeicher.delete(s);
-      if (nochmal + 1 < LERN_VERSUCHE) return lernCall(aktion, daten, { vorab, nochmal: nochmal + 1, frischMs, tok0, bis }); return lernLetzterVersuch(aktion, daten, tok0, bis); }
+      if (nochmal + 1 < LERN_VERSUCHE) return lernCall(aktion, daten, { vorab, nochmal: nochmal + 1, frischMs, neuLesen, tok0, bis }); return lernLetzterVersuch(aktion, daten, tok0, bis); }
     return lernKopie(w);
   }
   const sz = `${lernSpeicherToken ?? ''}#${s}`; // Urteil 1220 B3: an den Zugang gebunden – ein anderer Zugang teilt nie die laufende Schreib-Antwort
@@ -5019,9 +5023,10 @@ async function viewLernEinheit(arg) {
   if (!k || !eId) { route('lernen'); return; }
   lernJwLaden();
   loading();
-  // Rückverweis mit Lernziel (…-lz.<lernziel>): die Etappenliste frisch lesen – keine vorab hinterlegte Antwort (lernVorabSetzen) als aktueller Stand
+  // Rückverweis mit Lernziel (…-lz.<lernziel>): die Etappenliste NEU lesen (neuLesen) – weder eine vorab hinterlegte noch eine gerade laufende oder eben
+  // fertige Antwort gilt als aktueller Stand (frischMs reicht dafür nicht: laufende Antworten werden geteilt, fertige gelten erst nach mehr als frischMs als alt)
   const mitLz = String(arg || '').split('-').slice(3).some((x) => x.startsWith('lz.'));
-  const [daten, konto, uebers, , testBereit] = await Promise.all([lernCall('schule_einheit_lesen', { lernender_id: k, einheit_id: eId }, mitLz ? { frischMs: 1 } : {}),
+  const [daten, konto, uebers, , testBereit] = await Promise.all([lernCall('schule_einheit_lesen', { lernender_id: k, einheit_id: eId }, mitLz ? { neuLesen: true } : {}),
     lernCall('schule_konto', { lernender_id: k }).catch(() => null), lernCall('schule_uebersicht').catch(() => null),
     lernReiseKarteAlt.has(k) ? null : lernReiseKarte(k).catch(() => null), lernTestBereitHolen(k, eId)]); // WK F3: Namen der Reisekarte (je Sitzung einmal)
   if (!live()) return;

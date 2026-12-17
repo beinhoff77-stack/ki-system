@@ -1,0 +1,484 @@
+{
+ "_hinweis": "Per SELECT aus der echten Datenbank gelesen am 14.12.2026 (nur Inhalts- und Katalogtabellen, keine Kinder-/Lerndaten). Grundlage der Bindung und des Nachbaus der Tranche-2-Pakete. Namen in Freigabe-Feldern bewusst allgemein gehalten (öffentliches Repo).",
+ "er": {
+  "eid": 67,
+  "th": 26,
+  "land": {
+   "id": 15,
+   "art": "flug",
+   "iso": "CU",
+   "name": "Kuba",
+   "kontinent_id": 2,
+   "thema_id": 26,
+   "flug_schluessel": "26-1",
+   "reihenfolge": 15
+  },
+  "md5_inhalt": "2c4df8c502fed9c7f710300f47cb6a91",
+  "thema": {
+   "id": 26,
+   "fach": "Mathematik",
+   "schluessel": "groessen.proportional",
+   "unterthema": "Direkte Proportionalität und Dreisatz – Teil 1 von 2",
+   "kurz": "Du lernst: Wenn 2 Hefte 4 € kosten, rechnest du Schritt für Schritt aus, was 7 Hefte kosten.",
+   "klasse_fest": {
+    "rs_by": 5,
+    "ib_myp": 2
+   },
+   "pruefstatus": "ungeprueft",
+   "reihenfolge": 2
+  },
+  "block": {
+   "id": 54,
+   "fach": "Mathematik",
+   "schluessel": "g2",
+   "titel": "Dreisatz und direkte Proportionalität",
+   "ziel_klasse": 5
+  },
+  "einheit": {
+   "id": 67,
+   "block_id": 54,
+   "thema_id": 26,
+   "version": 1,
+   "status": "freigegeben",
+   "schema_version": 1,
+   "erstellt_von": "Claude (Generator groessen_proportional.py)",
+   "geprueft_von": "Prüfer-Chats Erklärungen/Aufgaben, eingearbeitet",
+   "geprueft_am": "2026-11-14T13:57:18.692469+00",
+   "freigegeben_von": "Projektleiter (über Claude, 14.11.)",
+   "freigegeben_am": "2026-11-14T13:57:18.692469+00",
+   "angelegt_am": "2026-11-14T12:56:00.379273+00"
+  },
+  "staedte": [
+   [
+    125,
+    "Viñales",
+    22.61892,
+    -83.70694,
+    "einheit",
+    3534094,
+    "Viñales",
+    null
+   ],
+   [
+    126,
+    "Havanna",
+    23.13302,
+    -82.38304,
+    "dreisatz",
+    3553478,
+    "Havana",
+    null
+   ],
+   [
+    127,
+    "Varadero",
+    23.15678,
+    -81.24441,
+    "geschickt",
+    3534632,
+    "Varadero",
+    null
+   ],
+   [
+    12469,
+    "Holguín",
+    20.887,
+    -76.263,
+    "verhaeltnis",
+    3556969,
+    "Holguín",
+    [
+     "gym_by",
+     "myp_extended",
+     "myp_standard"
+    ]
+   ],
+   [
+    128,
+    "Santa Clara",
+    22.40711,
+    -79.96581,
+    "sach",
+    3537906,
+    "Santa Clara",
+    null
+   ],
+   [
+    129,
+    "Cienfuegos",
+    22.14681,
+    -80.4481,
+    "aenderung",
+    3564124,
+    "Cienfuegos",
+    [
+     "gym_by",
+     "rs_I",
+     "rs_II_III"
+    ]
+   ]
+  ],
+  "reserve": [
+   [
+    802,
+    "Trinidad",
+    21.79956,
+    -79.98349,
+    3534915,
+    "Trinidad",
+    101
+   ],
+   [
+    803,
+    "Camagüey",
+    21.38083,
+    -77.91694,
+    3566067,
+    "Camagüey",
+    102
+   ],
+   [
+    804,
+    "Santiago de Cuba",
+    20.02287,
+    -75.82171,
+    3536729,
+    "Santiago de Cuba",
+    103
+   ]
+  ],
+  "kann": {
+   "einheit": "den Preis oder Wert für 1 Stück ausrechnen",
+   "dreisatz": "mit dem Dreisatz über 1 Stück auf die gesuchte Menge schließen",
+   "geschickt": "beim Dreisatz eine geschickte Zwischenmenge statt der 1 wählen",
+   "sach": "Rezepte, Preise und Wege mit dem Dreisatz berechnen und Angebote vergleichen",
+   "aenderung": "ausrechnen, um wie viel eine Größe pro Minute oder Stunde zu- oder abnimmt",
+   "verhaeltnis": "Verhältnisgleichungen der Form a : b = c : x und a : b = x : d (auch mit vertauschten Seiten) aufstellen und lösen und damit Aufgaben mit proportionalen Größen rechnen"
+  },
+  "db": {
+   "ziel": "Proportionale Zuordnungen erkennen und mit dem Dreisatz in Sachaufgaben rechnen.",
+   "merke": [
+    "Proportional: doppelte Menge → doppelter Wert.",
+    "Auf beiden Seiten dasselbe: mal oder geteilt, nie plus oder minus.",
+    "Dreisatz: wissen → auf 1 schließen → auf das Gesuchte schließen.",
+    "Erst prüfen, ob es überhaupt proportional ist."
+   ],
+   "quellen": {
+    "aufgaben": "Programmgesteuert erzeugt, Lösungen berechnet und nachgerechnet (Claude (Generator groessen_proportional.py)). Keine Schulbuchaufgaben.",
+    "begriffe": "Fachbegriffe nach LehrplanPLUS Bayern, Gymnasium Mathematik 5.",
+    "erklaerungen": "Eigene Fassung (Claude)."
+   },
+   "abschnitte": [
+    {
+     "titel": "Proportional – was ist das?",
+     "lernziele": [
+      "erkennen",
+      "vervielfachen",
+      "pruefen"
+     ]
+    },
+    {
+     "titel": "Der Dreisatz",
+     "lernziele": [
+      "einheit",
+      "dreisatz",
+      "geschickt",
+      "verhaeltnis"
+     ]
+    },
+    {
+     "titel": "Anwenden",
+     "lernziele": [
+      "sach",
+      "aenderung"
+     ]
+    }
+   ],
+   "teilfaehigkeiten": [
+    {
+     "k": "begriff",
+     "text": "Proportionale Zuordnungen erkennen",
+     "lernziele": [
+      "erkennen",
+      "pruefen"
+     ]
+    },
+    {
+     "k": "tabelle",
+     "text": "Werte durch Vervielfachen und Teilen bestimmen",
+     "lernziele": [
+      "vervielfachen"
+     ]
+    },
+    {
+     "k": "dreisatz",
+     "text": "Schlussrechnung und Dreisatz",
+     "lernziele": [
+      "einheit",
+      "dreisatz",
+      "geschickt"
+     ]
+    },
+    {
+     "k": "anwenden",
+     "text": "Sachaufgaben",
+     "lernziele": [
+      "sach"
+     ]
+    },
+    {
+     "k": "aenderung",
+     "text": "Änderungsraten berechnen",
+     "lernziele": [
+      "aenderung"
+     ]
+    },
+    {
+     "k": "verhaeltnis",
+     "text": "Verhältnisgleichungen aufstellen und lösen",
+     "lernziele": [
+      "verhaeltnis"
+     ]
+    }
+   ],
+   "bewertung": {
+    "hilfen_im_test": false,
+    "lernziele_pflicht": [
+     "einheit",
+     "dreisatz",
+     "geschickt",
+     "sach"
+    ],
+    "pflicht_je_schulart": {
+     "rs_I": [
+      "einheit",
+      "dreisatz",
+      "geschickt",
+      "verhaeltnis",
+      "sach"
+     ],
+     "gym_by": [
+      "einheit",
+      "dreisatz",
+      "geschickt",
+      "sach"
+     ],
+     "rs_II_III": [
+      "einheit",
+      "dreisatz",
+      "geschickt",
+      "verhaeltnis",
+      "sach"
+     ],
+     "myp_extended": [
+      "einheit",
+      "dreisatz",
+      "geschickt",
+      "sach",
+      "aenderung"
+     ],
+     "myp_standard": [
+      "einheit",
+      "dreisatz",
+      "geschickt",
+      "sach",
+      "aenderung"
+     ]
+    },
+    "lernziele_vertiefung": [
+     "aenderung",
+     "verhaeltnis"
+    ],
+    "testaufgaben_je_lernziel": 1
+   }
+  },
+  "etappen_alt": [
+   "einheit",
+   "dreisatz",
+   "geschickt",
+   "verhaeltnis",
+   "sach",
+   "aenderung"
+  ]
+ },
+ "st": {
+  "eid": 19,
+  "th": 35,
+  "land": {
+   "id": 44,
+   "art": "flug",
+   "iso": "IQ",
+   "name": "Irak",
+   "kontinent_id": 4,
+   "thema_id": 35,
+   "flug_schluessel": "35",
+   "reihenfolge": 44
+  },
+  "md5_inhalt": "0416ac223e73a143c8b0c0a1c077a5f8",
+  "thema": {
+   "id": 35,
+   "fach": "Mathematik",
+   "schluessel": "funktionen.quadratisch",
+   "unterthema": "Quadratische Funktionen",
+   "kurz": "Du lernst, Parabeln zu lesen, zu verschieben und ihren höchsten oder tiefsten Punkt zu finden.",
+   "klasse_fest": {
+    "rs_by": 9,
+    "ib_myp": 4
+   },
+   "pruefstatus": "ungeprueft",
+   "reihenfolge": 4
+  },
+  "block": {
+   "id": 70,
+   "fach": "Mathematik",
+   "schluessel": "f4",
+   "titel": "Parabeln",
+   "ziel_klasse": 9
+  },
+  "einheit": {
+   "id": 19,
+   "block_id": 70,
+   "thema_id": 35,
+   "version": 1,
+   "status": "freigegeben",
+   "schema_version": 1,
+   "erstellt_von": "Claude (Paket Klasse 9)",
+   "geprueft_von": "Prüfer-Chats Erklärungen/Aufgaben, eingearbeitet",
+   "geprueft_am": "2026-11-14T13:57:18.692469+00",
+   "freigegeben_von": "Projektleiter (über Claude, 14.11.)",
+   "freigegeben_am": "2026-11-14T13:57:18.692469+00",
+   "angelegt_am": "2026-11-14T12:25:21.524796+00"
+  },
+  "staedte": [
+   [
+    304,
+    "Bagdad",
+    33.34058,
+    44.40088,
+    "scheitel",
+    98182,
+    "Baghdad",
+    null
+   ],
+   [
+    305,
+    "Samarra",
+    34.1959,
+    43.88568,
+    "parameter",
+    91597,
+    "Sāmarrā’",
+    null
+   ],
+   [
+    306,
+    "Mossul",
+    36.335,
+    43.11889,
+    "spiegeln",
+    99072,
+    "Mosul",
+    null
+   ],
+   [
+    307,
+    "Erbil",
+    36.19117,
+    44.00943,
+    "umformen",
+    95446,
+    "Erbil",
+    null
+   ],
+   [
+    308,
+    "Sulaimaniyya",
+    35.56496,
+    45.4329,
+    "nullstellen",
+    98463,
+    "Sulaymaniyah",
+    null
+   ],
+   [
+    309,
+    "Basra",
+    30.50852,
+    47.7804,
+    "punkte",
+    99532,
+    "Basrah",
+    null
+   ],
+   [
+    310,
+    "Nadschaf",
+    32.02594,
+    44.34625,
+    "bestimmen",
+    98860,
+    "Najaf",
+    null
+   ],
+   [
+    311,
+    "Kerbela",
+    32.61603,
+    44.02488,
+    "schnittpunkte",
+    94824,
+    "Karbala",
+    null
+   ],
+   [
+    312,
+    "Hilla (Babylon)",
+    32.46367,
+    44.41963,
+    "extremwert",
+    99347,
+    "Al Hillah",
+    null
+   ]
+  ],
+  "reserve": [],
+  "kann": {
+   "scheitel": "den Scheitel an der Scheitelform ablesen, auch bei (x + 3)²",
+   "parameter": "sagen, wie a, d und e eine Parabel öffnen, strecken und verschieben",
+   "spiegeln": "eine Parabel an der x-Achse oder y-Achse spiegeln und ihren Scheitel angeben",
+   "umformen": "eine Parabelgleichung in die Scheitelform bringen und den Scheitel angeben",
+   "nullstellen": "die Nullstellen einer Parabel berechnen und ihre Anzahl begründen",
+   "punkte": "einen Funktionswert berechnen und prüfen, ob ein Punkt auf der Parabel liegt",
+   "bestimmen": "aus Scheitel, Nullstellen oder Punkten die Gleichung einer Parabel aufstellen",
+   "schnittpunkte": "durch Gleichsetzen berechnen, wo sich eine Parabel und eine Gerade schneiden",
+   "extremwert": "größte oder kleinste Werte, etwa die größte Fläche, mit dem Scheitel finden"
+  },
+  "db": {
+   "quellen": {
+    "aufgaben": "Programmgesteuert erzeugt, Lösungen berechnet und nachgerechnet (Claude (Paket Klasse 9)). Keine Schulbuchaufgaben.",
+    "begriffe": "Fachbegriffe nach LehrplanPLUS Bayern.",
+    "erklaerungen": "Eigene Fassung (Claude), Aufgaben vom Generator erzeugt und berechnet."
+   }
+  }
+ },
+ "gemeinsam": {
+  "trg_md5": "1f900da7cccc361d207f1dce89c849a0",
+  "funktionen_md5": {
+   "wd_regel": "b2e045da0269f7c06d0c89e96fea1dcf",
+   "karte_ziel": "da6b7941e80d6cc0e176ae606de3b61a",
+   "aufgabe_schutz": "ed45bb417bb2324bad2a370a7f19a43f",
+   "aufgabe_zaehlt": "d0acd1fcd29eb0ce9e66ed7a7764b3fe",
+   "einheit_schutz": "ece2a6f3b3ba004feba1c9d176cccf08",
+   "fehlbild_finden": "a5be7c9578724d7954e3889f05cdbf31",
+   "antwort_bewerten": "dd64032d50109ec50e1c341efdefb623",
+   "regelbezug_schutz": "ead96d40711ee501ae46fabd74e2e8b7",
+   "karte_typen_noetig": "02a609ff13642bb30d673e6c4f63002b",
+   "lernziel_rueckfall": "04da7e532202c3817cea0016f75d7e39",
+   "karte_schwer_noetig": "5140d7b5deae9dcc80390a521a325e9d",
+   "aufgabe_schwer_zaehlt": "c8c707366e80947727af5009f51aea27",
+   "fehlbild_probeantwort": "3897a765f1257d57fcf4b6a05336f5d3",
+   "aufgabe_bedingung_schutz": "2c10879d4841f4b27a8190f97aa2d77e"
+  },
+  "schalter_stufe3_nicht_schwer_an": 1
+ }
+}

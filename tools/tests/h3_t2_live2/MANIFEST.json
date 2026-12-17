@@ -1,0 +1,1059 @@
+[
+{
+"datei": "aufgabe_anwenden.sql",
+"name": "aufgabe_anwenden",
+"args": "a schule.aufgabe",
+"md5": "6fb82e2ea6ddba1b6b8c9725c1106342",
+"zeichen": 235
+},
+{
+"datei": "aufgabe_anzeige.sql",
+"name": "aufgabe_anzeige",
+"args": "a schule.aufgabe, p_mit_tipp boolean",
+"md5": "5e7ebe56323406ffd847c391cae55edd",
+"zeichen": 546
+},
+{
+"datei": "aufgabe_verstehen.sql",
+"name": "aufgabe_verstehen",
+"args": "a schule.aufgabe",
+"md5": "a5fcd184dca665a9ce898257f107d2a3",
+"zeichen": 846
+},
+{
+"datei": "aufgabe_zaehlt.sql",
+"name": "aufgabe_zaehlt",
+"args": "a schule.aufgabe",
+"md5": "fbd4cf0ee2ffd7eb93ab0102d6d11eb6",
+"zeichen": 200
+},
+{
+"datei": "cockpit_bearbeitungen.sql",
+"name": "cockpit_bearbeitungen",
+"args": "p_l bigint, p_von date",
+"md5": "95ec3862ceb0a051fd1e0789ee3be872",
+"zeichen": 3932
+},
+{
+"datei": "cockpit_beobachten_setzen.sql",
+"name": "cockpit_beobachten_setzen",
+"args": "p_l bigint, p_e bigint, p_lz text, p_zurueck boolean, p_von text, p_anfrage text, p_beob_id bigint",
+"md5": "d43287d6201f8bb7430bdf807b1dfeff",
+"zeichen": 3689
+},
+{
+"datei": "cockpit_besprechung_ablegen.sql",
+"name": "cockpit_besprechung_ablegen",
+"args": "p_b bigint",
+"md5": "5fda11dcd4418aa8eae9db74b4fced54",
+"zeichen": 690
+},
+{
+"datei": "cockpit_besprechung_aufruf.sql",
+"name": "cockpit_besprechung_aufruf",
+"args": "p_l bigint, p_daten jsonb, p_von text",
+"md5": "97f5096330e0f09da9bb6b7e304e3fda",
+"zeichen": 3165
+},
+{
+"datei": "cockpit_besprechung_etappe_setzen.sql",
+"name": "cockpit_besprechung_etappe_setzen",
+"args": "p_l bigint, p_e bigint, p_lz text, p_entfernen boolean, p_von text",
+"md5": "bdb75e3bdb8a2322f8c7e46ff0e34f43",
+"zeichen": 4819
+},
+{
+"datei": "cockpit_besprechung_lesen.sql",
+"name": "cockpit_besprechung_lesen",
+"args": "p_l bigint, p_b bigint",
+"md5": "938cfdbec7fe2aa6f6e29a1e96796450",
+"zeichen": 5114
+},
+{
+"datei": "cockpit_besprochen_setzen.sql",
+"name": "cockpit_besprochen_setzen",
+"args": "p_l bigint, p_b bigint, p_e bigint, p_lz text, p_zurueck boolean, p_von text",
+"md5": "1bff1207442f33708a4e535a57de1676",
+"zeichen": 3862
+},
+{
+"datei": "cockpit_besprochen_stand.sql",
+"name": "cockpit_besprochen_stand",
+"args": "p_l bigint",
+"md5": "32f9e3f054407cc784df0662b7d730a0",
+"zeichen": 1709
+},
+{
+"datei": "cockpit_fehler_aufgaben.sql",
+"name": "cockpit_fehler_aufgaben",
+"args": "p_l bigint, p_e bigint, p_lz text, p_nach timestamp with time zone, p_bis timestamp with time zone",
+"md5": "8cd8845f3bd1dee622481a8000033c06",
+"zeichen": 975
+},
+{
+"datei": "cockpit_fenster.sql",
+"name": "cockpit_fenster",
+"args": "p_l bigint",
+"md5": "7481906e95b63d574c8abececfb7e5d1",
+"zeichen": 613
+},
+{
+"datei": "cockpit_lesen.sql",
+"name": "cockpit_lesen",
+"args": "p_l bigint",
+"md5": "40675eef19982ae0d0612dfaeba92729",
+"zeichen": 13064
+},
+{
+"datei": "cockpit_nachpruefung.sql",
+"name": "cockpit_nachpruefung",
+"args": "p_l bigint, p_e bigint, p_lz text, p_seit timestamp with time zone, p_stufe smallint, p_ohne bigint[]",
+"md5": "e3e10c72b9a589e4f37a3433b1279b77",
+"zeichen": 5753
+},
+{
+"datei": "cockpit_nachpruefung_np0.sql",
+"name": "cockpit_nachpruefung_np0",
+"args": "p_l bigint, p_e bigint, p_lz text, p_seit timestamp with time zone, p_stufe smallint, p_ohne bigint[]",
+"md5": "ef9def64a4f739d3167fc11e5062ec3e",
+"zeichen": 5013
+},
+{
+"datei": "cockpit_neue_aufgabe.sql",
+"name": "cockpit_neue_aufgabe",
+"args": "p_l bigint, p_e bigint, p_lz text, p_stufe smallint, p_ohne bigint[]",
+"md5": "ee97de60033663adb260526a3abfb86c",
+"zeichen": 1058
+},
+{
+"datei": "cockpit_np_aufgabe.sql",
+"name": "cockpit_np_aufgabe",
+"args": "a schule.aufgabe, p_ohne bigint[]",
+"md5": "bbdd58d9a55c17b53869fc798b1c6592",
+"zeichen": 685
+},
+{
+"datei": "cockpit_np_karten.sql",
+"name": "cockpit_np_karten",
+"args": "p_l bigint, p_einheit bigint",
+"md5": "8712105d566d29c657a880fa42f97771",
+"zeichen": 319
+},
+{
+"datei": "cockpit_np_karten_np0.sql",
+"name": "cockpit_np_karten_np0",
+"args": "p_l bigint, p_einheit bigint",
+"md5": "3e1d097e57a651cf0004f4fbe8622c75",
+"zeichen": 4190
+},
+{
+"datei": "cockpit_np_seither.sql",
+"name": "cockpit_np_seither",
+"args": "p_l bigint, p_e bigint, p_lz text, p_seit timestamp with time zone",
+"md5": "d217aa41745fa2bf090c2226ad5e57b4",
+"zeichen": 875
+},
+{
+"datei": "cockpit_s3_etappe.sql",
+"name": "cockpit_s3_etappe",
+"args": "p_l bigint, p_e bigint, p_lz text",
+"md5": "9fc33451c8d11ab097cdda948ada28db",
+"zeichen": 3259
+},
+{
+"datei": "cockpit_s3_flug.sql",
+"name": "cockpit_s3_flug",
+"args": "p_l bigint, p_e bigint, p_thema bigint",
+"md5": "a790db90c734c549d5e14d05c6445de4",
+"zeichen": 1997
+},
+{
+"datei": "cockpit_ueblich.sql",
+"name": "cockpit_ueblich",
+"args": "p_l bigint, p_e bigint, p_lz text, p_stufe smallint",
+"md5": "d4c23fb6c788f99eccc71715e855517f",
+"zeichen": 1397
+},
+{
+"datei": "cockpit_versuch_erstwert.sql",
+"name": "cockpit_versuch_erstwert",
+"args": "",
+"md5": "d002c51fe24ecac35e29101f7a456d4c",
+"zeichen": 1501
+},
+{
+"datei": "cockpit_zahlendreher.sql",
+"name": "cockpit_zahlendreher",
+"args": "p_antwort jsonb, p_loesung jsonb",
+"md5": "08bd804ae747ceeeee8f5b4e09375b92",
+"zeichen": 852
+},
+{
+"datei": "etappe_fertig.sql",
+"name": "etappe_fertig",
+"args": "k schule.karte_stand, p_status text",
+"md5": "90320fb91eed7417470c83545e3e48a8",
+"zeichen": 308
+},
+{
+"datei": "etappe_heute_beantwortet.sql",
+"name": "etappe_heute_beantwortet",
+"args": "p_l bigint, p_e bigint, p_lz text",
+"md5": "2f7b6ede8b91c4f3dcd9ab75e7b268b7",
+"zeichen": 430
+},
+{
+"datei": "etappe_jetzt.sql",
+"name": "etappe_jetzt",
+"args": "p_l bigint, p_e bigint",
+"md5": "3c078ee480f87e43e442eee870ea25dc",
+"zeichen": 473
+},
+{
+"datei": "etappen_alle.sql",
+"name": "etappen_alle",
+"args": "p_e bigint",
+"md5": "de86e924f30fce384832348fc14ec230",
+"zeichen": 288
+},
+{
+"datei": "etappen_stand.sql",
+"name": "etappen_stand",
+"args": "p_lernender bigint, p_einheit bigint",
+"md5": "98657ea3adc1bb2aad2bacf8f9ad43bd",
+"zeichen": 3445
+},
+{
+"datei": "etappen_wenig_frisch.sql",
+"name": "etappen_wenig_frisch",
+"args": "p_grenze integer",
+"md5": "9e7f71e66f8b926f450a7b95eeb09065",
+"zeichen": 1154
+},
+{
+"datei": "expedition_angebot_ausloesen.sql",
+"name": "expedition_angebot_ausloesen",
+"args": "",
+"md5": "ef175bcba2cd2386b8c822cdc0357b8a",
+"zeichen": 415
+},
+{
+"datei": "expedition_angebot_json.sql",
+"name": "expedition_angebot_json",
+"args": "p_l bigint, p_x bigint",
+"md5": "93041e19dc0ec4fe5d752ef1455f6bb1",
+"zeichen": 498
+},
+{
+"datei": "expedition_angebot_pruefen.sql",
+"name": "expedition_angebot_pruefen",
+"args": "p_l bigint, p_thema bigint",
+"md5": "0b91b004fe60804aa7b1b275945bd305",
+"zeichen": 325
+},
+{
+"datei": "expedition_buchen.sql",
+"name": "expedition_buchen",
+"args": "p_l bigint, p_aufgabe bigint, p_richtig boolean, p_hilfe smallint, p_anlauf smallint, p_zeit timestamp with time zone",
+"md5": "6390cfdf02ae4c9b5dd2af7840c00733",
+"zeichen": 1524
+},
+{
+"datei": "expedition_etappe.sql",
+"name": "expedition_etappe",
+"args": "p_l bigint, a schule.aufgabe",
+"md5": "deb5a146911d7f5ada4ca04b45b0da82",
+"zeichen": 601
+},
+{
+"datei": "expedition_fehlerfrei.sql",
+"name": "expedition_fehlerfrei",
+"args": "p_l bigint, p_x bigint",
+"md5": "8adc4b2e710131abee1881a947c29ad3",
+"zeichen": 527
+},
+{
+"datei": "expedition_importieren.sql",
+"name": "expedition_importieren",
+"args": "p jsonb, p_status text",
+"md5": "b0f7bee5497d43a77b6755a2ba2f5a78",
+"zeichen": 7837
+},
+{
+"datei": "expedition_lerntag_ausloesen.sql",
+"name": "expedition_lerntag_ausloesen",
+"args": "",
+"md5": "20a1d973281af05e0fd023b21d33e537",
+"zeichen": 361
+},
+{
+"datei": "expedition_sichtbar.sql",
+"name": "expedition_sichtbar",
+"args": "p_lernender bigint, x schule.expedition",
+"md5": "0b18870ac9f50d3fe2e512c5c2ed02db",
+"zeichen": 342
+},
+{
+"datei": "expedition_spaeter.sql",
+"name": "expedition_spaeter",
+"args": "p_l bigint, p_x bigint",
+"md5": "6252e52630efff207f1659ceab3de701",
+"zeichen": 530
+},
+{
+"datei": "expedition_staffel.sql",
+"name": "expedition_staffel",
+"args": "p_l bigint",
+"md5": "457eff696c237031c92fa672451c966c",
+"zeichen": 896
+},
+{
+"datei": "expedition_staffel_nachziehen.sql",
+"name": "expedition_staffel_nachziehen",
+"args": "p_l bigint",
+"md5": "ad6d3a8bc21ae346ef6b5cd13ad02032",
+"zeichen": 2075
+},
+{
+"datei": "expedition_stand.sql",
+"name": "expedition_stand",
+"args": "p_l bigint",
+"md5": "a25b8e93234d77fea5675e7d4bbb61a5",
+"zeichen": 1352
+},
+{
+"datei": "expedition_teil_erledigt.sql",
+"name": "expedition_teil_erledigt",
+"args": "p_lernender bigint, p_aufgabe bigint",
+"md5": "9d57f698a749c3e0a76ee83ffd408cdb",
+"zeichen": 391
+},
+{
+"datei": "expedition_voraussetzungen_ok.sql",
+"name": "expedition_voraussetzungen_ok",
+"args": "p_lernender bigint, x schule.expedition",
+"md5": "fa925b82cd798e1121d98bde982a39a4",
+"zeichen": 711
+},
+{
+"datei": "expedition_wartend.sql",
+"name": "expedition_wartend",
+"args": "p_l bigint",
+"md5": "99fba2b9273df9264f917ccf75621392",
+"zeichen": 1104
+},
+{
+"datei": "expedition_zustand.sql",
+"name": "expedition_zustand",
+"args": "p_lernender bigint, x schule.expedition",
+"md5": "896b52f1480397fb59a60eded66f6b43",
+"zeichen": 931
+},
+{
+"datei": "expeditionen_alle.sql",
+"name": "expeditionen_alle",
+"args": "",
+"md5": "1f17bdabb59b887498605322497c4a16",
+"zeichen": 928
+},
+{
+"datei": "expeditionen_kind.sql",
+"name": "expeditionen_kind",
+"args": "p_lernender bigint",
+"md5": "312e2565e41fb0c4e62075f00fe5b05c",
+"zeichen": 2789
+},
+{
+"datei": "fehler_endgueltig_am.sql",
+"name": "fehler_endgueltig_am",
+"args": "v schule.versuch",
+"md5": "a69e35e38ac967a0b1afaa379efea00e",
+"zeichen": 966
+},
+{
+"datei": "fehlerkarte_ab.sql",
+"name": "fehlerkarte_ab",
+"args": "p_l bigint",
+"md5": "f6296bf58bdd7969dffb3c406af877bc",
+"zeichen": 491
+},
+{
+"datei": "fehlerkarte_an.sql",
+"name": "fehlerkarte_an",
+"args": "p_l bigint",
+"md5": "8dbba9756b2419599ee4078130466ff1",
+"zeichen": 365
+},
+{
+"datei": "fehlerkarte_faellig.sql",
+"name": "fehlerkarte_faellig",
+"args": "p_l bigint, p_a bigint, p_zuletzt timestamp with time zone",
+"md5": "f8a654451c4381265eac0de559d8dfab",
+"zeichen": 757
+},
+{
+"datei": "fehlerkarte_regel.sql",
+"name": "fehlerkarte_regel",
+"args": "p text, p_std integer",
+"md5": "49f598492caa3657721d67b5148ffb55",
+"zeichen": 392
+},
+{
+"datei": "fehlerkarte_serie.sql",
+"name": "fehlerkarte_serie",
+"args": "p_l bigint, p_a bigint",
+"md5": "eceaf01e378ecf4264dbabcafdc2d7ba",
+"zeichen": 623
+},
+{
+"datei": "flug_im_ort.sql",
+"name": "flug_im_ort",
+"args": "p_l bigint, p_block bigint, p_thema bigint",
+"md5": "945e1648ace62a75a4f58d3e7fccec07",
+"zeichen": 736
+},
+{
+"datei": "flug_karte.sql",
+"name": "flug_karte",
+"args": "p_l bigint, p_block bigint, p_thema bigint",
+"md5": "68cfd771eea5255ac9443c6707e8446b",
+"zeichen": 871
+},
+{
+"datei": "flug_nachtest.sql",
+"name": "flug_nachtest",
+"args": "p_lernender bigint, p_einheit bigint",
+"md5": "be8693e45c06a7db53138f0b2b3ca4ad",
+"zeichen": 440
+},
+{
+"datei": "flug_ohne_test.sql",
+"name": "flug_ohne_test",
+"args": "p_l bigint, p_einheit bigint",
+"md5": "83b3983190930c3a9e1535193b32c97b",
+"zeichen": 418
+},
+{
+"datei": "heute_tag.sql",
+"name": "heute_tag",
+"args": "p_l bigint",
+"md5": "142bee4f9f5dd1c758a183e0c1e66ef4",
+"zeichen": 265
+},
+{
+"datei": "ist_leiter.sql",
+"name": "ist_leiter",
+"args": "p_schluessel text",
+"md5": "56236b35e9112e1214eb59996ba3d392",
+"zeichen": 468
+},
+{
+"datei": "ist_lern.sql",
+"name": "ist_lern",
+"args": "p_schluessel text",
+"md5": "f18ade47cfa871ba3aea9b70e919fbcd",
+"zeichen": 185
+},
+{
+"datei": "ist_plan.sql",
+"name": "ist_plan",
+"args": "r schule.route",
+"md5": "687d276882f88d15a076f90d0bb4a31a",
+"zeichen": 239
+},
+{
+"datei": "karte_anwenden_noetig.sql",
+"name": "karte_anwenden_noetig",
+"args": "p_einheit bigint, p_lz text",
+"md5": "a0b387b54d28329456dcecccfc4069eb",
+"zeichen": 385
+},
+{
+"datei": "karte_anwenden_ok.sql",
+"name": "karte_anwenden_ok",
+"args": "k schule.karte_stand",
+"md5": "04dd1319bd64178b4124e3b7f1d9c269",
+"zeichen": 371
+},
+{
+"datei": "karte_anwenden_pflicht.sql",
+"name": "karte_anwenden_pflicht",
+"args": "k schule.karte_stand, p_einheit bigint, p_lz text",
+"md5": "2a17166f24d894721b5339dc0118ccd5",
+"zeichen": 359
+},
+{
+"datei": "karte_bearbeitungen.sql",
+"name": "karte_bearbeitungen",
+"args": "p_l bigint, p_e bigint, p_lz text",
+"md5": "f1662f323e4ca7ce33da8c87bd05cf55",
+"zeichen": 469
+},
+{
+"datei": "karte_faellig.sql",
+"name": "karte_faellig",
+"args": "k schule.karte_stand",
+"md5": "47b61dd27b7311b5f50eb1fcf4d6436b",
+"zeichen": 807
+},
+{
+"datei": "karte_faellig_machen.sql",
+"name": "karte_faellig_machen",
+"args": "p_l bigint, p_einheit bigint, p_lz text, p_zeit timestamp with time zone",
+"md5": "e9e2157f7cd922d49c1f00fb716ece36",
+"zeichen": 731
+},
+{
+"datei": "karte_schwer_noetig.sql",
+"name": "karte_schwer_noetig",
+"args": "p_einheit bigint, p_lz text",
+"md5": "2e05ce6ff17661097959fd9bfd279232",
+"zeichen": 368
+},
+{
+"datei": "karte_sicher.sql",
+"name": "karte_sicher",
+"args": "k schule.karte_stand",
+"md5": "3b1571ceecb94b6a82ff5bb152256abc",
+"zeichen": 1698
+},
+{
+"datei": "karte_typen_noetig.sql",
+"name": "karte_typen_noetig",
+"args": "p_einheit bigint, p_lz text",
+"md5": "45f0ae3d399c9b177be3ca6c2f67908b",
+"zeichen": 392
+},
+{
+"datei": "karte_verstehen_noetig.sql",
+"name": "karte_verstehen_noetig",
+"args": "p_einheit bigint, p_lz text",
+"md5": "af219d0e66f8ec6da5710b5078a33d0f",
+"zeichen": 387
+},
+{
+"datei": "karte_verstehen_ok.sql",
+"name": "karte_verstehen_ok",
+"args": "k schule.karte_stand",
+"md5": "bad361dd1c09c78da92f28c3fbb6a6dd",
+"zeichen": 373
+},
+{
+"datei": "karte_verstehen_pflicht.sql",
+"name": "karte_verstehen_pflicht",
+"args": "k schule.karte_stand, p_l bigint, p_einheit bigint, p_lz text",
+"md5": "c370908c9818fb0578cc0ce23e16410f",
+"zeichen": 443
+},
+{
+"datei": "karte_wdh_in.sql",
+"name": "karte_wdh_in",
+"args": "k schule.karte_stand",
+"md5": "1aa3bd2dbc1262ca963cd0ffdfdaa331",
+"zeichen": 843
+},
+{
+"datei": "karte_ziel.sql",
+"name": "karte_ziel",
+"args": "p_einheit bigint, p_lz text",
+"md5": "6edf5a241bdc67496f3e6336ba1e28ce",
+"zeichen": 362
+},
+{
+"datei": "kind_gruppe.sql",
+"name": "kind_gruppe",
+"args": "p_l bigint",
+"md5": "4662d6ffae5dc1f7a8d77731d2d839ff",
+"zeichen": 309
+},
+{
+"datei": "kind_heute.sql",
+"name": "kind_heute",
+"args": "p_l bigint",
+"md5": "734381c3f2394f5c30be357b86eb9e01",
+"zeichen": 253
+},
+{
+"datei": "kind_s1_flug_gesetzt.sql",
+"name": "kind_s1_flug_gesetzt",
+"args": "p_l bigint, p_e bigint",
+"md5": "dc6e571472fd8b7c538e33e5237597c6",
+"zeichen": 672
+},
+{
+"datei": "kind_zweig.sql",
+"name": "kind_zweig",
+"args": "p_schulart text, p_zweig text",
+"md5": "b5cea0cfe0b5469d69f9b7fb35b20698",
+"zeichen": 339
+},
+{
+"datei": "landung_zaehlen.sql",
+"name": "landung_zaehlen",
+"args": "p_l bigint, p_e bigint, p_lz text",
+"md5": "ebd396ed3131e83e2aca0ddbfa11f115",
+"zeichen": 3916
+},
+{
+"datei": "lehrplan_matrix.sql",
+"name": "lehrplan_matrix",
+"args": "p_kinder bigint[], p_kindsicht boolean",
+"md5": "2b1673ca5b17bf4294305a5e4efa0d81",
+"zeichen": 5007
+},
+{
+"datei": "lehrplan_matrix_lk.sql",
+"name": "lehrplan_matrix_lk",
+"args": "p_r jsonb, p_kind bigint",
+"md5": "de2621f1bdf8cb4cf12ef3d78df20bf3",
+"zeichen": 2546
+},
+{
+"datei": "lehrplan_rolle_setzen.sql",
+"name": "lehrplan_rolle_setzen",
+"args": "p_daten jsonb",
+"md5": "1047723d74b33491ee783bddb2ba6efd",
+"zeichen": 3154
+},
+{
+"datei": "lehrplan_sicht.sql",
+"name": "lehrplan_sicht",
+"args": "p_schluessel text, p_daten jsonb",
+"md5": "b36348f796dece765413323a2e497813",
+"zeichen": 623
+},
+{
+"datei": "lehrplan_thema.sql",
+"name": "lehrplan_thema",
+"args": "p_thema bigint, p_kindsicht boolean",
+"md5": "021406d2bdbd8f2944ac4fc8e201a88a",
+"zeichen": 3109
+},
+{
+"datei": "lehrplan_thema_lk.sql",
+"name": "lehrplan_thema_lk",
+"args": "p_r jsonb, p_thema bigint, p_kind bigint, p_kindsicht boolean",
+"md5": "9b88975b1032c60ed7b0481e7aaee94c",
+"zeichen": 3160
+},
+{
+"datei": "lehrplan_zuordnung_json.sql",
+"name": "lehrplan_zuordnung_json",
+"args": "",
+"md5": "94773e49cfe80838e75070ce3784bc99",
+"zeichen": 914
+},
+{
+"datei": "lern_datum.sql",
+"name": "lern_datum",
+"args": "p_l bigint, p_zeit timestamp with time zone",
+"md5": "7e9f72e5a7936c64f087957654affb5a",
+"zeichen": 300
+},
+{
+"datei": "lern_ich.sql",
+"name": "lern_ich",
+"args": "p_schluessel text",
+"md5": "213f56d346e5c15a17ebae668c8efadc",
+"zeichen": 632
+},
+{
+"datei": "lerntage_seit.sql",
+"name": "lerntage_seit",
+"args": "p_lernender bigint, p_seit timestamp with time zone",
+"md5": "e1a43fd30e6ebc58a8fa0f4d7878f7e1",
+"zeichen": 359
+},
+{
+"datei": "loesung_sicht.sql",
+"name": "loesung_sicht",
+"args": "a schule.aufgabe",
+"md5": "28bf119fd5d521f2ea8c8f593b280894",
+"zeichen": 471
+},
+{
+"datei": "misch_takt.sql",
+"name": "misch_takt",
+"args": "p_l bigint",
+"md5": "d2b4bb3bc3af55b1063e30408b1d0c77",
+"zeichen": 1527
+},
+{
+"datei": "mischkarten.sql",
+"name": "mischkarten",
+"args": "p_lernender bigint, p_einheit bigint, p_anzahl integer",
+"md5": "3611498d3abfbd51fdff56df37893aed",
+"zeichen": 9148
+},
+{
+"datei": "mischkarten_waehlen.sql",
+"name": "mischkarten_waehlen",
+"args": "p_lernender bigint, p_einheit bigint, p_anzahl integer",
+"md5": "f27fa87da9965e026dea9086ff862ca8",
+"zeichen": 2423
+},
+{
+"datei": "nachbessern.sql",
+"name": "nachbessern",
+"args": "p_l bigint",
+"md5": "5ce2eca0abb2dce680798b79bb53d966",
+"zeichen": 1888
+},
+{
+"datei": "nachbessern_folge_noetig.sql",
+"name": "nachbessern_folge_noetig",
+"args": "p_einheit bigint, p_lz text",
+"md5": "332f57a1f0945b178dfe5690728a4161",
+"zeichen": 230
+},
+{
+"datei": "nachbessern_start.sql",
+"name": "nachbessern_start",
+"args": "p_kont jsonb, p_nb jsonb",
+"md5": "007c6ffa9d1ee52dc07187ae65defe1f",
+"zeichen": 1235
+},
+{
+"datei": "np_runde_ab.sql",
+"name": "np_runde_ab",
+"args": "",
+"md5": "12f6c62b9e745dfe5f02a15418491a9c",
+"zeichen": 235
+},
+{
+"datei": "pflicht_lernziele.sql",
+"name": "pflicht_lernziele",
+"args": "p_l bigint, p_e bigint",
+"md5": "af63cc4b044336823f66ef3902f100eb",
+"zeichen": 991
+},
+{
+"datei": "pflicht_schluessel.sql",
+"name": "pflicht_schluessel",
+"args": "p_l bigint",
+"md5": "6da7f5f0cee36df81b30784ab1b5a9eb",
+"zeichen": 384
+},
+{
+"datei": "reise_etappe_stand.sql",
+"name": "reise_etappe_stand",
+"args": "k schule.karte_stand",
+"md5": "549cc3a68f59f2a7ad9cf6cc3cb96942",
+"zeichen": 493
+},
+{
+"datei": "reise_karte.sql",
+"name": "reise_karte",
+"args": "p_l bigint",
+"md5": "eb7a1063a13a9eece37d67e16bedaa70",
+"zeichen": 8617
+},
+{
+"datei": "reiseoptionen.sql",
+"name": "reiseoptionen",
+"args": "p_lernender bigint",
+"md5": "76905a7e818777e5126a35af826c8ab6",
+"zeichen": 2414
+},
+{
+"datei": "rk_d_basis.sql",
+"name": "rk_d_basis",
+"args": "p_l bigint",
+"md5": "bb04b376ed8e9d1c6045cba47171800f",
+"zeichen": 2594
+},
+{
+"datei": "sieht.sql",
+"name": "sieht",
+"args": "p_schluessel text, p_lernender bigint",
+"md5": "52c9bfc12089300a1d0497219c4c6dcd",
+"zeichen": 610
+},
+{
+"datei": "stufe_etappen.sql",
+"name": "stufe_etappen",
+"args": "p_l bigint, p_e bigint",
+"md5": "6b17b7d5e777c623dbd72580cd8cec8d",
+"zeichen": 664
+},
+{
+"datei": "thema_einheit.sql",
+"name": "thema_einheit",
+"args": "p_thema bigint",
+"md5": "fee2e76f5266fbf9b79ae2ca5726068b",
+"zeichen": 290
+},
+{
+"datei": "thema_familie.sql",
+"name": "thema_familie",
+"args": "p_thema bigint",
+"md5": "36c9b01d8df72761a8b5f422ed11b409",
+"zeichen": 255
+},
+{
+"datei": "thema_jahrgang.sql",
+"name": "thema_jahrgang",
+"args": "p_thema bigint",
+"md5": "8ef7efbf725b37f50a03b7090a1d7eab",
+"zeichen": 711
+},
+{
+"datei": "thema_kann_schon.sql",
+"name": "thema_kann_schon",
+"args": "p_l bigint, p_thema bigint",
+"md5": "1e3d30e2cc2a0846637e16e6824503af",
+"zeichen": 504
+},
+{
+"datei": "thema_kann_wdh.sql",
+"name": "thema_kann_wdh",
+"args": "p_l bigint, p_thema bigint",
+"md5": "63ed5f84175b3d596a40df2dca119cd4",
+"zeichen": 482
+},
+{
+"datei": "thema_klasse_fuer.sql",
+"name": "thema_klasse_fuer",
+"args": "p_jahrgang jsonb, p_sa text",
+"md5": "f1252ac6bccb7e7ee317cd8b053bfd60",
+"zeichen": 912
+},
+{
+"datei": "thema_klassen.sql",
+"name": "thema_klassen",
+"args": "p_thema bigint, p_schulart text, p_zweig text, p_kurz boolean",
+"md5": "547b61b72836ae430ca7c5fa4b885fb9",
+"zeichen": 1413
+},
+{
+"datei": "thema_klassen_alle.sql",
+"name": "thema_klassen_alle",
+"args": "p_schulart text, p_zweig text, p_kurz boolean",
+"md5": "ac827649398434f690f3924a5d7a5e88",
+"zeichen": 1456
+},
+{
+"datei": "thema_klassen_kind.sql",
+"name": "thema_klassen_kind",
+"args": "p_thema bigint, p_kind bigint",
+"md5": "62683b03c1510250c874231084c0b282",
+"zeichen": 1600
+},
+{
+"datei": "thema_stufe.sql",
+"name": "thema_stufe",
+"args": "p_l bigint, p_thema bigint",
+"md5": "8383884033dd220f94c79f7493fd839d",
+"zeichen": 4134
+},
+{
+"datei": "thema_teil_json.sql",
+"name": "thema_teil_json",
+"args": "p_thema bigint",
+"md5": "abe58421bb6734808e3fd73697a1b192",
+"zeichen": 479
+},
+{
+"datei": "tl_kind_stand.sql",
+"name": "tl_kind_stand",
+"args": "p_einheiten bigint[], p_bloecke_neu bigint[], p_themen bigint[]",
+"md5": "1277ca052635b395b195ec2c895bfaf0",
+"zeichen": 3263
+},
+{
+"datei": "tl_ort_stamm.sql",
+"name": "tl_ort_stamm",
+"args": "p_block bigint",
+"md5": "37edd111f3789d7bf438d20731e77082",
+"zeichen": 583
+},
+{
+"datei": "tl_reise_abgebildet.sql",
+"name": "tl_reise_abgebildet",
+"args": "p jsonb",
+"md5": "bb43b5d21f9d5fbfb50994f61e24fc1c",
+"zeichen": 961
+},
+{
+"datei": "ueb_ganz.sql",
+"name": "ueb_ganz",
+"args": "p text",
+"md5": "1d412c886e30ada1343fcd44aacc1d27",
+"zeichen": 346
+},
+{
+"datei": "ueb_s1_etappen.sql",
+"name": "ueb_s1_etappen",
+"args": "p_l bigint",
+"md5": "7956df825b21894451742ae638620249",
+"zeichen": 8505
+},
+{
+"datei": "ueb_s1_r3.sql",
+"name": "ueb_s1_r3",
+"args": "p_l bigint",
+"md5": "88c9065754b0c20b47ef1ccf8c53319b",
+"zeichen": 1008
+},
+{
+"datei": "ueb_s1_wdh_tage.sql",
+"name": "ueb_s1_wdh_tage",
+"args": "p_l bigint",
+"md5": "10b94136107c7f1a25fc4250d297e366",
+"zeichen": 9664
+},
+{
+"datei": "ueb_s2_etappen.sql",
+"name": "ueb_s2_etappen",
+"args": "p_l bigint",
+"md5": "9c74e4fd8bec61c919df8ea10bd7dac7",
+"zeichen": 16261
+},
+{
+"datei": "ueb_s2_karte.sql",
+"name": "ueb_s2_karte",
+"args": "p_leiter boolean, p_l bigint",
+"md5": "c45f6cd5a34d174305d8efc1b3ea8f02",
+"zeichen": 1799
+},
+{
+"datei": "ueb_s2_schleifen.sql",
+"name": "ueb_s2_schleifen",
+"args": "p_l bigint",
+"md5": "4522f6bca8a65dbf61b98c15c1ca1a20",
+"zeichen": 2066
+},
+{
+"datei": "ueb_s2_spruenge.sql",
+"name": "ueb_s2_spruenge",
+"args": "p_l bigint",
+"md5": "c732793de7b1ccc4f7e5200f3071ea0a",
+"zeichen": 2189
+},
+{
+"datei": "ueb_s2_wdh_tage.sql",
+"name": "ueb_s2_wdh_tage",
+"args": "p_l bigint",
+"md5": "deac74c5796cf3587374237b5684db4f",
+"zeichen": 494
+},
+{
+"datei": "ueb_s3_arten.sql",
+"name": "ueb_s3_arten",
+"args": "p_l bigint",
+"md5": "715df168906c3c701ea6031f02ad75c4",
+"zeichen": 506
+},
+{
+"datei": "ueb_s3_pruefung.sql",
+"name": "ueb_s3_pruefung",
+"args": "p_l bigint",
+"md5": "1dc4e670279305fb9cb50822e341a547",
+"zeichen": 7573
+},
+{
+"datei": "ueb_zaehler_zahl.sql",
+"name": "ueb_zaehler_zahl",
+"args": "j jsonb",
+"md5": "d6585db37ca1c6dda8c397fff3da213c",
+"zeichen": 858
+},
+{
+"datei": "ueb_zeit.sql",
+"name": "ueb_zeit",
+"args": "p text",
+"md5": "4fd9088fbdf817e3cec160f1118e2a83",
+"zeichen": 464
+},
+{
+"datei": "verstehen_an.sql",
+"name": "verstehen_an",
+"args": "p_l bigint, p_schalter text",
+"md5": "37dc4d99df3503a614db4f9a939631bf",
+"zeichen": 371
+},
+{
+"datei": "verstehen_regel.sql",
+"name": "verstehen_regel",
+"args": "p text, p_std integer",
+"md5": "9ebdef63a3b8bc0aa9bc5e63310b5313",
+"zeichen": 390
+},
+{
+"datei": "versuch_wertung.sql",
+"name": "versuch_wertung",
+"args": "v schule.versuch",
+"md5": "c2f4a635b0885b114333d3a4cd6b35e5",
+"zeichen": 1738
+},
+{
+"datei": "wd_regel.sql",
+"name": "wd_regel",
+"args": "p text, p_std integer",
+"md5": "71627b1e5eacd0e94d27a1f5b91046df",
+"zeichen": 456
+},
+{
+"datei": "wdh_aufgabe_waehlen.sql",
+"name": "wdh_aufgabe_waehlen",
+"args": "p_l bigint, p_e bigint, p_lz text, p_misch boolean",
+"md5": "6f05ce96588bc75d510da94275a4df8b",
+"zeichen": 546
+},
+{
+"datei": "wdh_aufgabe_waehlen_np0.sql",
+"name": "wdh_aufgabe_waehlen_np0",
+"args": "p_l bigint, p_e bigint, p_lz text, p_misch boolean",
+"md5": "153d9c67908371adb6dc545072023285",
+"zeichen": 779
+},
+{
+"datei": "wdh_runde_groesse.sql",
+"name": "wdh_runde_groesse",
+"args": "p_l bigint, p_faellig integer",
+"md5": "818f1d3cc21d45bb2ae96f2ac81a298b",
+"zeichen": 625
+},
+{
+"datei": "wdh_sperre_ab.sql",
+"name": "wdh_sperre_ab",
+"args": "p_l bigint",
+"md5": "cf56ab0c22c1aeae2dfe4900ef3b86e9",
+"zeichen": 477
+},
+{
+"datei": "wer_tn.sql",
+"name": "wer_tn",
+"args": "p_schluessel text",
+"md5": "8f2b4b2d35d00183b01d1be5ac230673",
+"zeichen": 370
+},
+{
+"datei": "zugriff.sql",
+"name": "zugriff",
+"args": "p_schluessel text, p_lernender bigint",
+"md5": "76f3948ad367d6ba20f9604a8ce6d23b",
+"zeichen": 401
+},
+{
+"datei": "zusatz_eingeplant.sql",
+"name": "zusatz_eingeplant",
+"args": "p_l bigint, p_thema bigint",
+"md5": "68e00b5e0aa157113e937a0f35d199d3",
+"zeichen": 648
+},
+{
+"datei": "zusatz_ort.sql",
+"name": "zusatz_ort",
+"args": "p_l bigint, p_block bigint",
+"md5": "6fcce0db986a8ffca6af1a420d708240",
+"zeichen": 830
+},
+{
+"datei": "eintrag_lernbereich.sql",
+"name": "eintrag_lernbereich",
+"args": "p_eintrag bigint",
+"md5": "c11b745371fd0c06008c990467a0d5f6",
+"zeichen": 519
+}
+]

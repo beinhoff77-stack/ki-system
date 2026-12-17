@@ -1,0 +1,5465 @@
+{
+"_hinweis": "Nachrechnen der 305 Aufgaben der Tranche 3/4 (erzeugt von tools/h3_nachweis/nw2_t3.py --schreiben). nachweise: C = Rechnung der Entwurfs-Datei mit eigenem Auswerter, T = Zahlen aus dem Aufgabentext, A / A-alle = Auswahl-Übung über die Fehlbilder (Lösung nicht unter den begründet-falschen Optionen / alle anderen Optionen einzeln begründet), Z = Gegenprobe durch Einsetzen, Durchzählen oder Nachstellen, Z-Lösung / Z-alle-anderen = Auswahl: gespeicherte Lösung rechnerisch bestätigt / jede andere Option rechnerisch widerlegt. text_md5 = erste 12 Stellen von md5 des Aufgabentexts.",
+"summe": {
+"n": 305,
+"zwei": 305,
+"eins": 0,
+"ohne": 0,
+"z_genutzt": 113
+},
+"aufgaben": [
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 55,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "8fa28ea9a832",
+"loesung": {
+"wert": 9.7,
+"toleranz": 0.1
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 56,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "8cd2dbf8397d",
+"loesung": {
+"wert": 5.8,
+"toleranz": 0.1
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 61,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "9b7af778d74f",
+"loesung": {
+"wert": -11.36,
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 62,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "d4c9fed481e6",
+"loesung": {
+"wert": -15.26,
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 63,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "0b12aee00047",
+"loesung": {
+"wert": 16.67,
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 64,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "cafb929139de",
+"loesung": {
+"wert": 16.22,
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 67,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "bcc6607d6388",
+"loesung": {
+"wert": 9.1,
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 68,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "16ab8be9dd8c",
+"loesung": {
+"wert": 14.11,
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 69,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "ff58fac72de5",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 71,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "448b68e99bd6",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 104,
+"pool": "test",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "2095ce2c4e24",
+"loesung": {
+"wert": -14.39,
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 210,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "502e11df6317",
+"loesung": {
+"wert": 11.09,
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 211,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "7296f6c51a81",
+"loesung": {
+"wert": 15.62,
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 212,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "88fcffbd23d7",
+"loesung": {
+"wert": 19.82,
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 319,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "81f16ff8fffe",
+"loesung": {
+"wert": 16.88,
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 320,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "50fa12f8a969",
+"loesung": {
+"wert": 12.53,
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 321,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "7f9a6ebda901",
+"loesung": {
+"wert": -5.29,
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 322,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "1b2a731a1b3e",
+"loesung": {
+"wert": -19.97,
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 323,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "c55547d9f018",
+"loesung": {
+"wert": 4.69,
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 324,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "017f5addbd9c",
+"loesung": {
+"wert": 13.15,
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 347,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "1679a69e9c69",
+"loesung": {
+"wert": 9.49,
+"einheit": "cm",
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Gegenprobe ohne Wurzel: (L − 0,005)² ≤ 90 < (L + 0,005)²"
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 348,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "089e68ebdd68",
+"loesung": {
+"wert": 5.64,
+"einheit": "cm",
+"toleranz": 0.01
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Gegenprobe: π · (L ∓ 0,005)² schließt 100 ein (π zwischen 3,14159265 und 3,14159266)"
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 349,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "54f0a9a3812c",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 350,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "42bf387ade39",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 391,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "87791d3b0f22",
+"loesung": {
+"wert": 10
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Durchzählen aller ganzen c von 1 bis 199: nur eines rundet auf 3,16"
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 392,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "bf3002b74a6c",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 393,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "8dd58375089a",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 394,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "0d32232fcce7",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 395,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "luecken",
+"text_md5": "ebae3d771617",
+"loesung": {
+"werte": [
+35,
+592
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen in 3x² − 5 = 100 und Rundungsprobe ohne Wurzel"
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 396,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "7dee6ef6215e",
+"loesung": {
+"wert": 2
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Durchzählen aller ganzen c von 1 bis 399"
+},
+{
+"einheit": 25,
+"etappe": "gerundet",
+"platz": 397,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "4162ebb1d4ba",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "je Option: untere Grenze² < 200 < obere Grenze²",
+"optionen_wahr": [
+true,
+false,
+false,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 73,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "luecken",
+"text_md5": "42f661f7498c",
+"loesung": {
+"werte": [
+1,
+17
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 74,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "luecken",
+"text_md5": "61735e85a519",
+"loesung": {
+"werte": [
+-1,
+13
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 81,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "luecken",
+"text_md5": "5f71aa047855",
+"loesung": {
+"werte": [
+-8,
+-4
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 82,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "luecken",
+"text_md5": "d67a0fe7ad88",
+"loesung": {
+"werte": [
+-13,
+-3
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 85,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "430d5a8398f5",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 86,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "3e750268f7f6",
+"loesung": {
+"werte": [
+4,
+10
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 87,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "63032c72559a",
+"loesung": {
+"werte": [
+-5,
+1
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 88,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "3bd27d1f788c",
+"loesung": {
+"werte": [
+-7,
+11
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 89,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "deba41a51b9a",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 90,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "e15811e62731",
+"loesung": {
+"werte": [
+-4,
+-2
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 105,
+"pool": "test",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "a5c5b1cfe855",
+"loesung": {
+"werte": [
+7,
+11
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 213,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "73f5693a83d2",
+"loesung": {
+"werte": [
+-1,
+5
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 214,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "9f048c3e9465",
+"loesung": {
+"werte": [
+-4,
+8
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 215,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "94af89f515b3",
+"loesung": {
+"werte": [
+-10,
+2
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 325,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "31c59528c2d6",
+"loesung": {
+"werte": [
+1,
+9
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 326,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "4e1ada1e1f54",
+"loesung": {
+"werte": [
+-5,
+3
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 327,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "3f32d61d55d4",
+"loesung": {
+"werte": [
+-5,
+7
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 328,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "ffcead1478c1",
+"loesung": {
+"werte": [
+0,
+12
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 329,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "1ad507349ac2",
+"loesung": {
+"werte": [
+-5,
+-3
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 330,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "48f0a561242b",
+"loesung": {
+"werte": [
+3,
+11
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 351,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "f40a894d2339",
+"loesung": {
+"werte": [
+-2,
+8
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen aller ganzen x von −100 bis 100 (eine quadratische Gleichung hat höchstens zwei Lösungen)"
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 352,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "luecken",
+"text_md5": "541c9e3cd4c7",
+"loesung": {
+"werte": [
+0,
+4
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Durchzählen: unter den Quadratzahlen q hat nur q = 0 genau eine Lösung; Einsetzen von x"
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 398,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "0ee8090775e6",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 399,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "30f2c0ecabdb",
+"loesung": {
+"wert": 3,
+"einheit": "m"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen: (L + 2)² = 25, L positiv"
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 400,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "b1dc7549dbc6",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 401,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "9f006482f4e4",
+"loesung": {
+"wert": 3,
+"einheit": "s"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen aller ganzen t ≥ 0"
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 402,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "6abe77b7e914",
+"loesung": {
+"wert": 8
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Nullstellen durch Einsetzen aller ganzen x gesucht, Abstand gebildet"
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 403,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "33bc2f29fa7c",
+"loesung": {
+"wert": 4
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen beider Lösungen"
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 404,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "cca448870ce8",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 405,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "luecken",
+"text_md5": "129addcbd06b",
+"loesung": {
+"werte": [
+-11,
+3,
+-4,
+6
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 406,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "2d908123fc93",
+"loesung": {
+"wert": 3
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen aller Viertel-Werte von −100 bis 100: genau eine Lösung"
+},
+{
+"einheit": 25,
+"etappe": "klammer",
+"platz": 407,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "85844d97f0ad",
+"loesung": {
+"wert": 7
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Durchzählen aller ganzen x von −1000 bis 1000"
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 73,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "d087c631f7dd",
+"loesung": {
+"wert": 2
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 74,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "f98ff6621e4c",
+"loesung": {
+"wert": 3
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 75,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "91d57969c370",
+"loesung": {
+"wert": 3
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 76,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "0896b005e6c8",
+"loesung": {
+"wert": 4
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 77,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "2ac5e89a331c",
+"loesung": {
+"wert": 8
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 78,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "c397eee596eb",
+"loesung": {
+"wert": 1
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 79,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "7b9b9ecdc651",
+"loesung": {
+"wert": 6
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 80,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "79d7caadcd7e",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 81,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "a4f21dd6ef35",
+"loesung": {
+"wert": 3
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 82,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "19d4bbf87488",
+"loesung": {
+"wert": 7
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 83,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "e7ff2ae0e207",
+"loesung": {
+"wert": 7
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 85,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "bf14fd21f890",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 86,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "f01995b9ce0a",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 87,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "a8b3f8e67722",
+"loesung": {
+"werte": [
+100,
+2
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 88,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "a1fb8298765b",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 89,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "20d5780de5da",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 90,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "e7318ac7e65a",
+"loesung": {
+"werte": [
+9,
+2
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 105,
+"pool": "test",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "29e3afe26576",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "je Option: g(f(x)) = x für x = 1 … 5 nachgerechnet",
+"optionen_wahr": [
+false,
+false,
+true,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 213,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "b51f1931a7fe",
+"loesung": {
+"wert": 7
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 214,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "b5e44cf40b3c",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "je Option: g(f(x)) = x für x = 1 … 5 nachgerechnet",
+"optionen_wahr": [
+false,
+true,
+false,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 215,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "b2e614a03a2b",
+"loesung": {
+"wert": 1
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 325,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "12e14d9b64d3",
+"loesung": {
+"wert": 2
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 326,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "4be0717e684b",
+"loesung": {
+"wert": 5
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen: f(L) = 99 999"
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 327,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "4bb06c6ea89f",
+"loesung": {
+"wert": 5
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 328,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "a69d7eb7ee50",
+"loesung": {
+"wert": 4
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 329,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "a52897ea2440",
+"loesung": {
+"wert": 4
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 330,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "3946b12dc432",
+"loesung": {
+"wert": 1
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 354,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "6f5c2be4ec9d",
+"loesung": {
+"wert": 5
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen: f(L) = 16"
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 355,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "fe8e5386dd07",
+"loesung": {
+"wert": 3
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen: f(L) = 24"
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 356,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "c25ece1e65c3",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 389,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "9b6e06da44e3",
+"loesung": {
+"wert": 6,
+"einheit": "h"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Stunde für Stunde verdoppelt bis 64"
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 390,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "0e301101a430",
+"loesung": {
+"wert": 7
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen aller Basen 2 … 99: b² = 49"
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 391,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "61d0cd875b41",
+"loesung": {
+"wert": 1024
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Gegenprobe: log₂ L durch wiederholtes Verdoppeln = 10"
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 392,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "luecken",
+"text_md5": "8d228a59636b",
+"loesung": {
+"werte": [
+8,
+3,
+8,
+2
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen: f(2), f(L₂) = 26, Koordinaten getauscht"
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 393,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "8c3f46e1e870",
+"loesung": {
+"wert": 32
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "beide Seiten als Hochzahlen: 3 + 2 = log₂ L"
+},
+{
+"einheit": 60,
+"etappe": "exp_log",
+"platz": 394,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "5ca076132527",
+"loesung": {
+"wert": 2
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen aller ganzen x von −20 bis 20"
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 1,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "4c766e3ce004",
+"loesung": {
+"wert": 74
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 2,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "a9370d9ed56b",
+"loesung": {
+"wert": -39
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 3,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "48064192e8b2",
+"loesung": {
+"wert": 22
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 4,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "4843a1de5e67",
+"loesung": {
+"wert": -21
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 5,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "c25e69402e49",
+"loesung": {
+"wert": 14
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 6,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "5bd8e6f0b25e",
+"loesung": {
+"wert": 66
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 8,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "bc1b6d645b72",
+"loesung": {
+"wert": -12
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 13,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "97013e529c6a",
+"loesung": {
+"wert": 128
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Glied für Glied über die Zuwächse 6, 10, 14, … bis zum 8. Glied"
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 331,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "77528bb11b41",
+"loesung": {
+"werte": [
+16,
+22,
+28
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 332,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "5a7f55bcd082",
+"loesung": {
+"wert": 149
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 333,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "57198419cdce",
+"loesung": {
+"werte": [
+-8,
+-10,
+-12
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 334,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "3ae97faed686",
+"loesung": {
+"werte": [
+0,
+3,
+6
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 336,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "07cb5948e77a",
+"loesung": {
+"wert": 34
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 337,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "0bc87071c434",
+"loesung": {
+"wert": 8
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Durchzählen ab n = 1"
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 338,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "c422f6d2c394",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 339,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "ed3af2c66570",
+"loesung": {
+"wert": 16
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 340,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "cd45ec276065",
+"loesung": {
+"wert": 5
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Folge Glied für Glied aufgebaut (a₁ = 12, je + 5)"
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 341,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "802d44f4bba1",
+"loesung": {
+"wert": 15
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Durchzählen ab n = 1"
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 342,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "0d32161e2f2e",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 343,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "1c14a429b236",
+"loesung": {
+"wert": 29
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 344,
+"pool": "test",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "6c98f7f53033",
+"loesung": {
+"werte": [
+7,
+4,
+1
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 345,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "dd816a528d06",
+"loesung": {
+"wert": -34
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 346,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "7147730d7b21",
+"loesung": {
+"werte": [
+6,
+10,
+14
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 347,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "bea00dabbc4e",
+"loesung": {
+"wert": 97
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 348,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "755ca87f0bb6",
+"loesung": {
+"wert": 76
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 349,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "73283989f804",
+"loesung": {
+"werte": [
+11,
+15,
+19
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 350,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "11c371451de7",
+"loesung": {
+"werte": [
+5,
+7,
+9
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 351,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "d2067f59de09",
+"loesung": {
+"wert": 140
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 352,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "0c8246241c69",
+"loesung": {
+"werte": [
+1,
+3,
+5
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 464,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "359382cc6700",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 465,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "4044a8f71443",
+"loesung": {
+"wert": 61
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Stockwerk für Stockwerk: 6 Hölzer, dann je + 5"
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 466,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "15000a21d6f4",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 467,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "2ccd608155fd",
+"loesung": {
+"wert": -7
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen"
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 468,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "luecken",
+"text_md5": "b2f626ca4ceb",
+"loesung": {
+"werte": [
+3,
+1
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen von n = 1, 2, 3 in die Formel"
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 469,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "8869b9ac4743",
+"loesung": {
+"wert": 5
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Durchzählen der ersten 2000 Glieder"
+},
+{
+"einheit": 85,
+"etappe": "explizit",
+"platz": 470,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "b521a3d76177",
+"loesung": {
+"wert": 50
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "alle 100 Glieder einzeln addiert"
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 78,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "060587bf3b0e",
+"loesung": {
+"wert": 80
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 79,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "43e14b940f35",
+"loesung": {
+"wert": 48
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 80,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "a90a6e1c8378",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "Differenzen und Quotienten aus dem Text gebildet, jede Option geprüft",
+"optionen_wahr": [
+true,
+false,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 437,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "1cdbfbdf6d93",
+"loesung": {
+"wert": 0
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 438,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "464911d3fb7f",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 439,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "9429570cb437",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 444,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "168df9bd2b14",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 448,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "d6c89037ab4a",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 449,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "1af5641c111f",
+"loesung": {
+"wert": 56
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 450,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "194e17df3331",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 451,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "1c3ff957d829",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 452,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "b745ed3c91a3",
+"loesung": {
+"wert": 70
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 453,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "7d80a4d02c91",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 454,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "luecken",
+"text_md5": "eddc6ddd2cde",
+"loesung": {
+"werte": [
+15,
+19
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen: alle drei Differenzen gleich"
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 455,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "luecken",
+"text_md5": "f4a81041c1ea",
+"loesung": {
+"werte": [
+4,
+10
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen: alle drei Differenzen gleich"
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 456,
+"pool": "test",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "85fa0c4419aa",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "Folge Schritt für Schritt aufgebaut; jede Option (Term und Wert) dagegen geprüft",
+"optionen_wahr": [
+false,
+false,
+true,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 457,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "38b75e3d0abf",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "Differenzen und Quotienten aus dem Text gebildet, jede Option geprüft",
+"optionen_wahr": [
+false,
+true,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 458,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "5fc888ab93d3",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "Folge Schritt für Schritt aufgebaut; jede Option (Term und Wert) dagegen geprüft",
+"optionen_wahr": [
+true,
+false,
+false,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 459,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "0758788761c3",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "Differenzen und Quotienten aus dem Text gebildet, jede Option geprüft",
+"optionen_wahr": [
+false,
+true,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 460,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "bdad637aa2f9",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "Folge Schritt für Schritt aufgebaut; jede Option (Term und Wert) dagegen geprüft",
+"optionen_wahr": [
+false,
+false,
+false,
+true
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 461,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "b0b24a563492",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "Folge Schritt für Schritt aufgebaut; jede Option (Term und Wert) dagegen geprüft",
+"optionen_wahr": [
+false,
+false,
+false,
+true
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 462,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "3dc7dce80749",
+"loesung": {
+"wert": 25
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 463,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "26da4c5c8fe4",
+"loesung": {
+"wert": 12
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 488,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "1bbfddb20bfb",
+"loesung": {
+"wert": 162
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen: Quotient zum neuen Glied gleich den drei Quotienten davor; Differenzen ungleich"
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 489,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "e25a5c5b9b12",
+"loesung": {
+"wert": 60
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Haltestelle für Haltestelle abgezogen"
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 490,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "a50d9d0739a0",
+"loesung": {
+"wert": 65.61
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 491,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "7a9e5bad58f4",
+"loesung": {
+"wert": 4,
+"einheit": "cm"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "dreimal nacheinander halbiert"
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 492,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "a62f543f239c",
+"loesung": {
+"wert": 3
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "vorwärts gerechnet: L viermal verdoppelt ergibt 48"
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 493,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "2304a0e370f0",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 494,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "8eef7a5be9a1",
+"loesung": {
+"wert": 10
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "30 Glieder erzeugt und die geraden gezählt"
+},
+{
+"einheit": 85,
+"etappe": "erkennen",
+"platz": 495,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "5c91514ad804",
+"loesung": {
+"wert": 101
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Liste der Quadratzahlen gebildet, zwei Glieder abgezogen"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 91,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "f117095f796f",
+"loesung": {
+"wert": 8.5,
+"einheit": "mm"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 92,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "d3b3cc159760",
+"loesung": {
+"wert": 52,
+"einheit": "cm²"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 93,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "e52d8bf9cbec",
+"loesung": {
+"wert": 6,
+"einheit": "mm"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 94,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "6c1d00622e2c",
+"loesung": {
+"wert": 11,
+"einheit": "cm"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 95,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "81bf19246e48",
+"loesung": {
+"wert": 51,
+"einheit": "°"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 97,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "79aadf3ff89a",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 98,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "79aadf3ff89a",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 99,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "77258ed58b12",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 100,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "77258ed58b12",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 103,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "90e9beb598d1",
+"loesung": {
+"werte": [
+2,
+-5
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 104,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "c7509ca61852",
+"loesung": {
+"werte": [
+-4,
+1
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 105,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "5f1ce021186c",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 106,
+"pool": "test",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "77258ed58b12",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "jede Aussage an zwei Dreiecken und drei Vektoren nachgerechnet",
+"optionen_wahr": [
+false,
+false,
+true,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 108,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "f5f3f84aaa29",
+"loesung": {
+"wert": 34,
+"einheit": "cm"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Dreieck mit Umfang 34 mit v und −v verschoben, Seiten neu gemessen"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 216,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "77258ed58b12",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "jede Aussage an zwei Dreiecken und drei Vektoren nachgerechnet",
+"optionen_wahr": [
+false,
+false,
+false,
+true
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 217,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "79aadf3ff89a",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "jede Aussage an zwei Dreiecken und drei Vektoren nachgerechnet",
+"optionen_wahr": [
+true,
+true,
+true,
+false
+],
+"gefragt": "falsche Aussage"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 218,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "79aadf3ff89a",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "jede Aussage an zwei Dreiecken und drei Vektoren nachgerechnet",
+"optionen_wahr": [
+false,
+true,
+true,
+true
+],
+"gefragt": "falsche Aussage"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 331,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "79aadf3ff89a",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "jede Aussage an zwei Dreiecken und drei Vektoren nachgerechnet",
+"optionen_wahr": [
+true,
+false,
+true,
+true
+],
+"gefragt": "falsche Aussage"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 332,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "79aadf3ff89a",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "jede Aussage an zwei Dreiecken und drei Vektoren nachgerechnet",
+"optionen_wahr": [
+true,
+true,
+false,
+true
+],
+"gefragt": "falsche Aussage"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 333,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "77258ed58b12",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "jede Aussage an zwei Dreiecken und drei Vektoren nachgerechnet",
+"optionen_wahr": [
+false,
+true,
+false,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 334,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "79aadf3ff89a",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "jede Aussage an zwei Dreiecken und drei Vektoren nachgerechnet",
+"optionen_wahr": [
+false,
+true,
+true,
+true
+],
+"gefragt": "falsche Aussage"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 335,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "77258ed58b12",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "jede Aussage an zwei Dreiecken und drei Vektoren nachgerechnet",
+"optionen_wahr": [
+false,
+false,
+true,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 336,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "77258ed58b12",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "jede Aussage an zwei Dreiecken und drei Vektoren nachgerechnet",
+"optionen_wahr": [
+false,
+false,
+false,
+true
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 362,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "adb638319494",
+"loesung": {
+"wert": 6,
+"einheit": "FE"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Bildpunkte berechnet, Fläche des BILDES mit der Koordinatenformel"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 363,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "716ff92390b0",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 364,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "8b1ab756eb93",
+"loesung": {
+"wert": 5,
+"einheit": "cm"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Länge von v ist 5; Beispielpunkt B verschoben, Abstand zum Bild gemessen"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 365,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "luecken",
+"text_md5": "6bc9e5ef6c2c",
+"loesung": {
+"werte": [
+1,
+3,
+1,
+3
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Bildpunkte berechnet, Verbindungsvektoren gebildet"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 366,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "8a9c3f180f6d",
+"loesung": {
+"werte": [
+4,
+5
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Gegenprobe: der Vektor von C nach C′ bringt A genau auf B"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 401,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "c57ef09036ad",
+"loesung": {
+"wert": 1,
+"einheit": "cm"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "rechte Kante des ersten Abdrucks (x = 3) gegen linke Kante des zweiten (x = 4)"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 402,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "77e09b23ecc0",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 403,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "b62724481037",
+"loesung": {
+"wert": 36,
+"einheit": "cm²"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Original und fünf Bilder (Dreieck mit 6 cm²) einzeln gemessen und addiert"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 404,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "074c442a837f",
+"loesung": {
+"wert": -1
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen: x-Koordinate von C′ ist 0"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 405,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "luecken",
+"text_md5": "62cef69691c7",
+"loesung": {
+"werte": [
+3,
+5,
+8,
+4
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Bildrechteck berechnet; Fläche und Seitenlänge am BILD gemessen"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 406,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "a0d7dda0540e",
+"loesung": {
+"wert": 2,
+"einheit": "FE"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "gemeinsame Einheitsquadrate von Rechteck und Bild gezählt"
+},
+{
+"einheit": 307,
+"etappe": "verschiebung_eigenschaften",
+"platz": 407,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "7872ce31b0d5",
+"loesung": {
+"wert": 2
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Vereinigung ist ein Rechteck 3 · (3 + a); alle a im Hundertstel-Raster eingesetzt"
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 19,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "72c52836dc35",
+"loesung": {
+"wert": -6
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 20,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "7373c4bbc90d",
+"loesung": {
+"wert": -7
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 21,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "e245ba42c46a",
+"loesung": {
+"wert": -13
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 22,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "27cf8750f91d",
+"loesung": {
+"wert": -11
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 23,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "c8b8ce5e2e0a",
+"loesung": {
+"wert": -4
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 25,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "7a6204b3fcc2",
+"loesung": {
+"wert": -4
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "aus der Zeichnungs-Angabe: Steigung = Steigung der Schar im Text; t als Mitte von y(−1) und y(1), ganzzahlig, im Bildausschnitt"
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 26,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "1a30ba14b690",
+"loesung": {
+"wert": -2.75
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 27,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "b80c2d93c77a",
+"loesung": {
+"wert": -3
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "aus der Zeichnungs-Angabe: Steigung = Steigung der Schar im Text; t als Mitte von y(−1) und y(1), ganzzahlig, im Bildausschnitt"
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 28,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "879b8b36d55e",
+"loesung": {
+"wert": 3
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 31,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "f06ce3a495a5",
+"loesung": {
+"werte": [
+-3,
+15
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 32,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "cff915fd8933",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 33,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "8313995a6387",
+"loesung": {
+"werte": [
+-1,
+-1
+]
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 34,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "c5d4fa5efe10",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 102,
+"pool": "test",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "86865c74cc7d",
+"loesung": {
+"wert": 1
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "aus der Zeichnungs-Angabe: Steigung = Steigung der Schar im Text; t als Mitte von y(−1) und y(1), ganzzahlig, im Bildausschnitt"
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 204,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "48050bddaf12",
+"loesung": {
+"wert": 3
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "aus der Zeichnungs-Angabe: Steigung = Steigung der Schar im Text; t als Mitte von y(−1) und y(1), ganzzahlig, im Bildausschnitt"
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 205,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "af18861a2f27",
+"loesung": {
+"wert": 3
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "aus der Zeichnungs-Angabe: Steigung = Steigung der Schar im Text; t als Mitte von y(−1) und y(1), ganzzahlig, im Bildausschnitt"
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 206,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "26d89935c8e3",
+"loesung": {
+"wert": -4
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 307,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "ce315c4755d1",
+"loesung": {
+"wert": 4.5
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 308,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "5fac71f451ec",
+"loesung": {
+"wert": -3
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "aus der Zeichnungs-Angabe: Steigung = Steigung der Schar im Text; t als Mitte von y(−1) und y(1), ganzzahlig, im Bildausschnitt"
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 309,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "4b324f5925db",
+"loesung": {
+"wert": 15
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 310,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "b7a60e515992",
+"loesung": {
+"wert": 7
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 311,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "ec9aaafb3dc5",
+"loesung": {
+"wert": 1
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "aus der Zeichnungs-Angabe: Steigung = Steigung der Schar im Text; t als Mitte von y(−1) und y(1), ganzzahlig, im Bildausschnitt"
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 312,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "ec9aaafb3dc5",
+"loesung": {
+"wert": -4
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "aus der Zeichnungs-Angabe: Steigung = Steigung der Schar im Text; t als Mitte von y(−1) und y(1), ganzzahlig, im Bildausschnitt"
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 345,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "1686aa77a113",
+"loesung": {
+"wert": 1
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen von P und Q in die beiden Geraden (t = 5 und t = 4)"
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 346,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "94cf628003aa",
+"loesung": {
+"wert": -3
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen von (6 | 0)"
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 347,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "luecken",
+"text_md5": "13d958ae40f9",
+"loesung": {
+"werte": [
+2,
+-2
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Abstand in y-Richtung an elf Stellen nachgerechnet"
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 367,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "3f9e327f3106",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 368,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "c956319cc4b2",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 369,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "eefee17dfee9",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 370,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "19e73574329d",
+"loesung": {
+"wert": 14.6,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Unterschied der Preise = 0,80 € mal Unterschied der Kilogramm"
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 371,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "luecken",
+"text_md5": "83d1fa57a3e7",
+"loesung": {
+"werte": [
+3,
+6
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen von P und der Nullstelle"
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 372,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "f2844d6c1dd9",
+"loesung": {
+"wert": 7
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "alle 16 Gitterpunkte durchgegangen, verschiedene t gezählt"
+},
+{
+"einheit": 17,
+"etappe": "parallelenschar",
+"platz": 373,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "9e2ecd799210",
+"loesung": {
+"wert": 6
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Dreieck aus den Achsenschnittpunkten für alle t im Zehntel-Raster gemessen"
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 91,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "d28239a754fc",
+"loesung": {
+"wert": 28.2,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 92,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "71ee704af403",
+"loesung": {
+"wert": 13.4,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 93,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "1b5d81d94e98",
+"loesung": {
+"wert": 33,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 94,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "be361f6d982b",
+"loesung": {
+"wert": 11,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 95,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "2628a8dfa879",
+"loesung": {
+"wert": 195,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 96,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "2d08a40e701a",
+"loesung": {
+"wert": 135,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 97,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "b34a4176f2a4",
+"loesung": {
+"wert": 0.35,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 98,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "f5310a70a363",
+"loesung": {
+"wert": 0.4,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 100,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "fd1f6b9c1ae0",
+"loesung": {
+"wert": 6,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 101,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "6d28825c37d4",
+"loesung": {
+"wert": 6,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 102,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "87bd5247e65b",
+"loesung": {
+"wert": 2.4,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 103,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "e9f8c69d8a5c",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 104,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "4b78fd7727e7",
+"loesung": {
+"wert": 4,
+"einheit": "km"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen in beide Tarife"
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 105,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "ece1dc43e55a",
+"loesung": {
+"wert": 4,
+"einheit": "Stunden"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen in beide Tarife"
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 106,
+"pool": "test",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "de11dddc9e4c",
+"loesung": {
+"wert": 60,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 108,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "58cb7516b749",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 216,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "151bdc020501",
+"loesung": {
+"wert": 3,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 217,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "d0a3cf9e59cb",
+"loesung": {
+"wert": 0.35,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 218,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "dea5744661a7",
+"loesung": {
+"wert": 2,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 331,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "1448ea845ff9",
+"loesung": {
+"wert": 3,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 332,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "55c3cc3116dc",
+"loesung": {
+"wert": 3,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 333,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "675e3fa07a6c",
+"loesung": {
+"wert": 0.25,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 334,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "574128eda7c4",
+"loesung": {
+"wert": 6,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 335,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "da6b547d1e21",
+"loesung": {
+"wert": 0.3,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 336,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "a68214685acc",
+"loesung": {
+"wert": 0.32,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 356,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "971783fcc99d",
+"loesung": {
+"wert": 50,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Stundenlohn aus der ersten Angabe mit L, Probe an der zweiten Angabe"
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 357,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "0860b00fab26",
+"loesung": {
+"wert": 250,
+"einheit": "kWh"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen in den Tarif"
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 358,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "a1a87651e222",
+"loesung": {
+"wert": 10,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "anderer Weg: 5 Cent je Minute gespart, minus Grundgebühr"
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 359,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "7dbfab842e89",
+"loesung": {
+"wert": 6,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Kilometerpreis aus der ersten Angabe mit L, Probe an der zweiten Angabe"
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 360,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "luecken",
+"text_md5": "9843db896851",
+"loesung": {
+"werte": [
+4,
+5
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen beider Angaben"
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 361,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "0c2a0d81bccf",
+"loesung": {
+"wert": 6,
+"einheit": "km"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Probe an zwei frei gewählten alten Tarifen"
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 391,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "6cfa1496a464",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 392,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "zahl",
+"text_md5": "da851f739f05",
+"loesung": {
+"wert": 4,
+"einheit": "€"
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen in beide Tabellenschritte"
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 393,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "bdd214104298",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 394,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "d12b482b1a5c",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 395,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "luecken",
+"text_md5": "0ad1120369df",
+"loesung": {
+"werte": [
+22,
+41
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "a) Kilometer für Kilometer addiert; b) Durchzählen ab 0 km"
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 396,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "luecken",
+"text_md5": "b4d72dc5a58d",
+"loesung": {
+"werte": [
+150,
+20
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen in A, C und B"
+},
+{
+"einheit": 17,
+"etappe": "sachaufgabe",
+"platz": 397,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "a5039d6a02b9",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "alle Lösungen im Zehntel-Raster gesucht; jede Option dagegen geprüft",
+"optionen_wahr": [
+false,
+true,
+false,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 107,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "4b8dba2116cb",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 474,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "c6d0a7195c0e",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 475,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "b65aac6a239d",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 476,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "80eb0f3d09a8",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 477,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "280b71cb1e5c",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 478,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "7a4506a3bbbd",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 479,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "auswahl",
+"text_md5": "5b7e8a50d8bd",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 480,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "3b21925bc14b",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 481,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "3855600b7f1d",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 482,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "1cbb73097117",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 483,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "d7321a188462",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 485,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "1b2d0123678f",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 486,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "luecken",
+"text_md5": "301b09619384",
+"loesung": {
+"werte": [
+7,
+43
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Anteil an allen Kindern als Bruch, Kürzung geprüft"
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 487,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "13b4e171c136",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 488,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "078806ba9645",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 489,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "luecken",
+"text_md5": "29c24d63e27f",
+"loesung": {
+"werte": [
+13,
+71
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Anteil an allen Kindern als Bruch, Kürzung geprüft"
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 490,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "167a943e3143",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 493,
+"pool": "test",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "39d6c3e63731",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "Gruppe Person für Person aufgestellt und ausgezählt; jede Option (Brüche) dagegen geprüft",
+"optionen_wahr": [
+true,
+false,
+false,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 494,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "f7c812f016ae",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "Gruppe Person für Person aufgestellt und ausgezählt; jede Option (Brüche) dagegen geprüft",
+"optionen_wahr": [
+true,
+false,
+false,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 495,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "f399e360f9f1",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "Gruppe Person für Person aufgestellt und ausgezählt; jede Option (Brüche) dagegen geprüft",
+"optionen_wahr": [
+false,
+false,
+true,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 496,
+"pool": "korrektur",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "8d5107c7faea",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "Gruppe Person für Person aufgestellt und ausgezählt; jede Option (Brüche) dagegen geprüft",
+"optionen_wahr": [
+false,
+false,
+false,
+true
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 497,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "c66077e37058",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "Gruppe Person für Person aufgestellt und ausgezählt; jede Option (Brüche) dagegen geprüft",
+"optionen_wahr": [
+false,
+false,
+false,
+true
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 498,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "5b709271c17e",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "Gruppe Person für Person aufgestellt und ausgezählt; jede Option (Brüche) dagegen geprüft",
+"optionen_wahr": [
+false,
+false,
+false,
+true
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 499,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "cddd4f575856",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "Gruppe Person für Person aufgestellt und ausgezählt; jede Option (Brüche) dagegen geprüft",
+"optionen_wahr": [
+false,
+false,
+false,
+true
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 500,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "13086debee2a",
+"loesung": {
+"index": 1
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "zwei Zahlenbeispiele mit gleichem P(X | G), aber verschiedenem P(G | X); jede Option daran geprüft",
+"optionen_wahr": [
+false,
+true,
+false,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 501,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "31d06f0fdafc",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "zwei Zahlenbeispiele mit gleichem P(X | G), aber verschiedenem P(G | X); jede Option daran geprüft",
+"optionen_wahr": [
+true,
+false,
+false,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 502,
+"pool": "sicherung",
+"stufe": 2,
+"antworttyp": "auswahl",
+"text_md5": "89b12dfb5d1a",
+"loesung": {
+"index": 2
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "zwei Zahlenbeispiele mit gleichem P(X | G), aber verschiedenem P(G | X); jede Option daran geprüft",
+"optionen_wahr": [
+false,
+false,
+true,
+false
+],
+"gefragt": "richtige Aussage"
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 531,
+"pool": "uebung",
+"stufe": 1,
+"antworttyp": "zahl",
+"text_md5": "abab5b117ef5",
+"loesung": {
+"wert": 0.7
+},
+"nachweise": [
+"C",
+"T"
+]
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 532,
+"pool": "uebung",
+"stufe": 2,
+"antworttyp": "luecken",
+"text_md5": "8afc4d29deca",
+"loesung": {
+"werte": [
+2,
+5
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Anteil unter den Mädchen als Bruch, Kürzung geprüft"
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 533,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "d427bcf5f774",
+"loesung": {
+"index": 3
+},
+"nachweise": [
+"A",
+"A-alle"
+]
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 534,
+"pool": "uebung",
+"stufe": 3,
+"antworttyp": "zahl",
+"text_md5": "d32a1dc226ed",
+"loesung": {
+"wert": 150
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "Einsetzen: 30 von L sind 20 %; dazu passt B = 60"
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 535,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "luecken",
+"text_md5": "a90bc22747ad",
+"loesung": {
+"werte": [
+15,
+29
+]
+},
+"nachweise": [
+"C",
+"Z"
+],
+"gegenprobe": "mit 1000 Kindern ausgezählt (150 und 140 Schachspieler)"
+},
+{
+"einheit": 33,
+"etappe": "bedingung_lesen",
+"platz": 536,
+"pool": "bonus",
+"stufe": 3,
+"antworttyp": "auswahl",
+"text_md5": "f0f579fc8871",
+"loesung": {
+"index": 0
+},
+"nachweise": [
+"Z-Lösung",
+"Z-alle-anderen"
+],
+"gegenprobe": "Zahlenbeispiel mit 20 Personen; jede Option daran geprüft",
+"optionen_wahr": [
+true,
+false,
+false,
+false
+],
+"gefragt": "richtige Aussage"
+}
+]
+}

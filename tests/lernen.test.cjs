@@ -6158,6 +6158,7 @@ function wk93Server({ faellig = true, faelligLz = 'strahl' } = {}) {
     return e; } });
   const it = srv.daten.kontinente.flatMap((k) => k.fluege).find((f) => f.thema_id === 15);
   for (const c of it.staedte) c.stand = c.nr <= 2 ? 'gelandet' : 'offen'; // Karte passend zum Merkheft (WK 2: der Hauptknopf folgt den Ständen der Karte)
+  for (const c of it.staedte) if (ETAPPEN[c.nr - 1]) c.lernziel = ETAPPEN[c.nr - 1].lernziel; // Städte wie beim Server über das Lernziel der Etappe (die Etappenseite sucht die Stadt über das Lernziel)
   return { ...srv, stadt: (nr) => it.staedte.find((c) => c.nr === nr).name, land: it.land };
 }
 
@@ -9944,9 +9945,9 @@ test('1303/N5: Nachbessern bei Folge 1 ohne karte.sitzt – erst Stand neu laden
 // Test-Regelbezug (statt der echten Datei, deren Themennummern die Testdaten nicht kennen): Einheit 1 = Thema 1, „stellenwert“ → Rechenregel 1, „strahl“ ohne Regel
 const APP20_BEZUG = { regeln: { 'rr.stellenwert': { name: 'Stellenwert', h: 'r1' } }, karten: { 1: { stellenwert: 'rr.stellenwert', binomisch: 'rr.stellenwert' } },
   etappen: { 'rr.stellenwert': [[1, 1, 'stellenwert', 'Welchen Wert hat eine Ziffer?'], [1, 3, 'binomisch', 'Binomische Formeln'], [5, 2, 'komma', 'Komma verschieben'], [6, 1, 'gross', 'Große Zahlen'],
-    [7, 1, 'a', 'Etappe A'], [7, 2, 'b', 'Etappe B'], [7, 3, 'c', 'Etappe C'], [7, 4, 'd', 'Etappe D'], [9, 1, 'weit', 'Weit weg (Klasse 9)']] },
+    [7, 1, 'a', 'Etappe A'], [7, 2, 'b', 'Etappe B'], [7, 3, 'c', 'Etappe C'], [7, 4, 'd', 'Etappe D'], [8, 1, 'x', 'Etappe X'], [8, 2, 'y', 'Etappe Y'], [9, 1, 'weit', 'Weit weg (Klasse 9)']] },
   themen: { 1: { titel: 'Natürliche Zahlen', ort: 'Rom', kl: { gym_by: 5 } }, 5: { titel: 'Dezimalzahlen', ort: 'Paris', kl: { gym_by: 6 } }, 6: { titel: 'Große Zahlen', ort: 'Wien', kl: { gym_by: 4 } },
-    7: { titel: 'Sammelflug', ort: 'Bern', kl: { gym_by: 5 } }, 9: { titel: 'Später', ort: 'Oslo', kl: { gym_by: 9 } } } };
+    7: { titel: 'Sammelflug', ort: 'Bern', kl: { gym_by: 5 } }, 8: { titel: 'Zweiter Sammelflug', ort: 'Linz', kl: { gym_by: 5 } }, 9: { titel: 'Später', ort: 'Oslo', kl: { gym_by: 9 } } } };
 const app20Setup = async (t, opt = {}) => {
   const anpassen = (a, e) => { if (a === 'schule_uebersicht' && e?.einheiten) return { ...e, einheiten: e.einheiten.map((x) => (x.id === 1 ? { ...x, thema_id: 1 } : x)) }; return e; };
   const r = await setup(t, { gestaltung: 'tag', anpassen, ...opt });
@@ -9980,40 +9981,43 @@ test('App-20 Schritt 1: Erklärung mit Link „Dazu im Regel-Universum: Stellenw
   await l2.click(); await blatt.waitFor(); await blatt.getByRole('button', { name: '‹ Zurück zur Aufgabe' }).click(); await blatt.waitFor({ state: 'detached' });
   assert.equal(await feld.inputValue(), '2 000', 'Aufgabenzustand bleibt'); assert.equal(await page.locator('.lr-nochmal').isVisible(), true);
 });
-test('App-20 Schritt 2: Regelblatt „Kommt bei dir vor in“ – Etappen der Klasse ± 1 mit Stand aus der geladenen Reisekarte, antippbar zur Erklärung; ohne Karte ohne Stand; bis 6, Rest aufklappbar', async (t) => {
-  const { page } = await app20Setup(t, { rolle: 'kind' });
-  await page.goto(origin + '/#/regeln/1-r1'); const sek = page.locator('.ru-vorkommen'); await sek.waitFor();
-  const titel = await sek.locator('.ru-vk-titel').allInnerTexts();
-  assert.ok(!titel.includes('Weit weg (Klasse 9)'), 'nur Klasse ± 1'); assert.equal(titel.length, 8);
-  assert.equal(await sek.locator(':scope > .ru-vk-liste > li').count(), 6); assert.equal(await sek.locator('details.ru-vk-mehr summary').innerText(), 'Noch 2 Etappen');
-  assert.equal(await sek.locator('.ru-vk-stand').count(), 0, 'Reisekarte nicht geladen → ohne Stand');
-  // Reisekarte in dieser Sitzung geladen (hier gesetzt wie von schule_reise_karte): Stand je Etappe
-  await page.evaluate(() => { lernReiseKarteAlt.set(1, { kontinente: [{ fluege: [{ thema_id: 1, land: 'Italien', staedte: [{ nr: 1, lernziel: 'stellenwert', name: 'Rom', stand: 'gelandet' }, { nr: 3, lernziel: 'binomisch', name: 'Mailand', stand: 'begonnen' }] },
-    { thema_id: 5, staedte: [{ nr: 2, lernziel: 'komma', name: 'Paris', stand: 'offen' }] }] }] }); location.hash = '#/regeln/1-universum'; });
+test('App-20 Schritt 2: Regelblatt „Kommt bei dir vor in“ – nur Etappen der geladenen Reisekarte (Klasse ± 1) mit Stand, antippbar zur Erklärung; ohne Karte kein Abschnitt; Flug oder Etappe nicht auf der Karte: keine Zeile; bis 6, Rest aufklappbar', async (t) => {
+  const { page, calls } = await app20Setup(t, { rolle: 'kind' });
+  await page.goto(origin + '/#/regeln/1-r1'); const sek = page.locator('.ru-vorkommen'); await page.locator('.ru-seite h1').first().waitFor(); await page.waitForTimeout(300);
+  assert.equal(await sek.count(), 0, 'Reisekarte nicht geladen → kein Abschnitt');
+  assert.equal(calls.filter((c) => c.aktion === 'schule_reise_karte').length, 0, 'keine zusätzliche Serverabfrage');
+  // Reisekarte in dieser Sitzung geladen (hier gesetzt wie von schule_reise_karte): Stand je Etappe. Thema 6 steht nicht auf der Karte, Etappe „d“ von Thema 7 nicht in der Liste, Thema 9 ist Klasse 9
+  await page.evaluate(() => { const st = (nr, lernziel, name, stand) => ({ nr, lernziel, name, stand });
+    lernReiseKarteAlt.set(1, { kontinente: [{ fluege: [{ thema_id: 1, land: 'Italien', staedte: [st(1, 'stellenwert', 'Rom', 'gelandet'), st(3, 'binomisch', 'Mailand', 'begonnen')] },
+      { thema_id: 5, staedte: [st(2, 'komma', 'Paris', 'offen')] }, { thema_id: 7, staedte: [st(1, 'a', 'Bern', 'offen'), st(2, 'b', 'Basel', 'offen'), st(3, 'c', 'Genf', 'offen'), st(4, 'e', 'Chur', 'offen')] },
+      { thema_id: 8, staedte: [st(1, 'x', 'Linz', 'offen'), st(2, 'y', 'Wels', 'offen')] }, { thema_id: 9, staedte: [st(1, 'weit', 'Oslo', 'offen')] }] }] }); location.hash = '#/regeln/1-universum'; });
   await page.locator('.ru-universum').waitFor(); await page.evaluate(() => { location.hash = '#/regeln/1-r1'; }); await sek.waitFor();
+  const titel = await sek.locator('.ru-vk-titel').allTextContents();
+  assert.deepEqual([...titel].sort(), ['Binomische Formeln', 'Etappe A', 'Etappe B', 'Etappe C', 'Etappe X', 'Etappe Y', 'Komma verschieben', 'Welchen Wert hat eine Ziffer?'].sort(),
+    'nur Etappen der Karte: ohne „Große Zahlen“ (Flug nicht auf der Karte), „Etappe D“ (nicht in der Liste des Flugs), „Weit weg“ (Klasse 9)');
+  assert.equal(await sek.locator(':scope > .ru-vk-liste > li').count(), 6); assert.equal(await sek.locator('details.ru-vk-mehr summary').innerText(), 'Noch 2 Etappen');
   const zeilen = await sek.locator(':scope > .ru-vk-liste > li').allInnerTexts();
   assert.match(zeilen[0], /Welchen Wert hat eine Ziffer\?[\s\S]*Rom · Natürliche Zahlen · Klasse 5[\s\S]*sitzt/); assert.match(zeilen[1], /Binomische Formeln[\s\S]*Mailand[\s\S]*offen/);
   assert.match((await sek.locator('li').allTextContents()).find((z) => z.includes('Komma')), /Paris · Dezimalzahlen · Klasse 6noch nicht dran/);
-  assert.doesNotMatch(zeilen[2], /sitzt|offen|noch nicht dran/, 'Flug nicht auf der Karte des Kindes: ohne Stand');
   await page.screenshot({ path: path.join(root, 'test-results/app20-vorkommen-390.png'), fullPage: true });
   assert.equal(await sek.locator('a.ru-vk-ziel').count(), 2, 'nur Flüge des Kindes (Einheit 1) antippbar');
-  await sek.locator('a.ru-vk-ziel', { hasText: 'Binomische Formeln' }).click(); await page.waitForURL(/#\/lerneinheit\/1-1-erklaeren-3$/);
+  await sek.locator('a.ru-vk-ziel', { hasText: 'Binomische Formeln' }).click(); await page.waitForURL(/#\/lerneinheit\/1-1-erklaeren-3-lz\.binomisch$/);
   await page.locator('.lr-lernkarte h3', { hasText: 'Binomische Formeln' }).waitFor();
   await page.goBack(); await sek.waitFor(); // zurück zum Regelblatt
 });
 
-// Rückverweise der Regelkarten (Auflage des Prüfers): Nummer nur aus der Etappenliste der geladenen Reisekarte, nie aus der festen Nummer der Datei;
-// der Link trägt das Lernziel, die Etappenseite löst es gegen die aktuelle Etappenliste der Einheit auf.
+// Rückverweise der Regelkarten (Auflagen des Prüfers): Zeile und Nummer nur aus der Etappenliste der geladenen Reisekarte, nie aus der festen Nummer der Datei;
+// der Link trägt das Lernziel, die Etappenseite löst es gegen die aktuelle Etappenliste der Einheit auf und behält es in der Adresse der Erklärung.
 const app20Karte = (page, staedte) => page.evaluate((st) => { lernReiseKarteAlt.set(1, { kontinente: [{ fluege: [{ thema_id: 1, land: 'Italien', staedte: st }] }] }); location.hash = '#/regeln/1-universum'; }, staedte)
   .then(() => page.locator('.ru-universum').waitFor()).then(() => page.evaluate(() => { location.hash = '#/regeln/1-r1'; })).then(() => page.locator('.ru-vorkommen').waitFor());
-test('App-20 Schritt 2 (Rückverweise 1): Link nur mit der aktuellen Nummer aus der geladenen Etappenliste – Datei mit anderer Nummer zählt nicht; Karte nicht geladen → kein Link; Lernziel nicht in der Liste → keine Zeile; gleiche Nummer wie bisher', async (t) => {
+test('App-20 Schritt 2 (Rückverweise 1): Link nur mit der aktuellen Nummer aus der geladenen Etappenliste – Datei mit anderer Nummer zählt nicht; Karte nicht geladen → kein Abschnitt; Lernziel nicht in der Liste → keine Zeile; gleiche Nummer wie bisher', async (t) => {
   const { page } = await app20Setup(t, { rolle: 'kind' });
   // Datei: „binomisch“ steht (veraltet) auf Platz 1, tatsächlich auf Platz 3; „weg“ gibt es in der Etappenliste des Kindes nicht
   const bezug = { ...APP20_BEZUG, etappen: { 'rr.stellenwert': [[1, 1, 'stellenwert', 'Welchen Wert hat eine Ziffer?'], [1, 1, 'binomisch', 'Binomische Formeln'], [1, 2, 'weg', 'Alte Etappe']] } };
   await page.route('**/daten/regelbezug.json*', (x) => x.fulfill({ contentType: 'application/json', body: JSON.stringify(bezug) }));
-  await page.goto(origin + '/#/regeln/1-r1'); const sek = page.locator('.ru-vorkommen'); await sek.waitFor();
-  assert.equal(await sek.locator('.ru-vk-titel').count(), 3);
-  assert.equal(await sek.locator('a.ru-vk-ziel').count(), 0, 'Reisekarte nicht geladen: kein Link aus der festen Nummer der Datei');
+  await page.goto(origin + '/#/regeln/1-r1'); const sek = page.locator('.ru-vorkommen'); await page.locator('.ru-seite h1').first().waitFor(); await page.waitForTimeout(300);
+  assert.equal(await page.locator('a.ru-vk-ziel').count(), 0, 'Reisekarte nicht geladen: kein Link aus der festen Nummer der Datei');
+  assert.equal(await sek.count(), 0, 'Reisekarte nicht geladen: kein Abschnitt');
   await app20Karte(page, [{ nr: 1, lernziel: 'stellenwert', name: 'Rom', stand: 'gelandet' }, { nr: 3, lernziel: 'binomisch', name: 'Mailand', stand: 'begonnen' }]);
   const ziel = (text) => sek.locator('li', { hasText: text }).locator('.ru-vk-ziel');
   assert.equal(await ziel('Welchen Wert').getAttribute('href'), '#/lerneinheit/1-1-erklaeren-1-lz.stellenwert', 'Nummer stimmt überein: Ziel wie bisher');
@@ -10021,36 +10025,37 @@ test('App-20 Schritt 2 (Rückverweise 1): Link nur mit der aktuellen Nummer aus 
   assert.equal(await sek.locator('a.ru-vk-ziel').count(), 2);
   assert.deepEqual(await sek.locator('.ru-vk-titel').allInnerTexts(), ['Welchen Wert hat eine Ziffer?', 'Binomische Formeln'], 'Lernziel nicht in der Etappenliste des Flugs: weder Link noch Titel');
   await ziel('Binomische Formeln').click(); await page.locator('.lr-lernkarte h3', { hasText: 'Binomische Formeln' }).waitFor();
-  await page.waitForURL(/#\/lerneinheit\/1-1-erklaeren-3$/);
+  await page.waitForURL(/#\/lerneinheit\/1-1-erklaeren-3-lz\.binomisch$/);
   await page.goBack(); await sek.waitFor();
-  await ziel('Welchen Wert').click(); await page.locator('.lr-lernkarte h3', { hasText: 'Welchen Wert hat eine Ziffer?' }).waitFor(); await page.waitForURL(/#\/lerneinheit\/1-1-erklaeren-1$/);
+  await ziel('Welchen Wert').click(); await page.locator('.lr-lernkarte h3', { hasText: 'Welchen Wert hat eine Ziffer?' }).waitFor(); await page.waitForURL(/#\/lerneinheit\/1-1-erklaeren-1-lz\.stellenwert$/);
 });
 test('App-20 Schritt 2 (Rückverweise 2): veraltete Reisekarte – der Link öffnet die Etappe des Lernziels, nicht die der alten Nummer; gibt es das Lernziel in der Einheit nicht mehr, die Übersicht', async (t) => {
   const { page } = await app20Setup(t, { rolle: 'kind' });
-  await page.goto(origin + '/#/regeln/1-r1'); const sek = page.locator('.ru-vorkommen'); await sek.waitFor();
+  await page.goto(origin + '/#/regeln/1-universum'); await page.locator('.ru-universum').waitFor(); const sek = page.locator('.ru-vorkommen');
   // Karte von früher: „binomisch“ auf Platz 2 – inzwischen steht dort „Zahlenstrahl“, „binomisch“ ist Etappe 3
   await app20Karte(page, [{ nr: 1, lernziel: 'stellenwert', name: 'Rom', stand: 'gelandet' }, { nr: 2, lernziel: 'binomisch', name: 'Mailand', stand: 'begonnen' }]);
   await sek.locator('a.ru-vk-ziel', { hasText: 'Binomische Formeln' }).click();
   await page.locator('.lr-lernkarte h3').waitFor();
-  assert.match(await page.locator('.lr-lernkarte h3').innerText(), /^3 · .*Binomische Formeln$/, 'Etappe des Lernziels, nicht Etappe 2 (Zahlenstrahl)');
-  await page.waitForURL(/#\/lerneinheit\/1-1-erklaeren-3$/);
+  assert.equal(await page.locator('.lr-lernkarte h3').innerText(), '3 · Mailand · Binomische Formeln', 'Etappe des Lernziels mit ihrer Stadt, nicht Etappe 2 (Zahlenstrahl)');
+  await page.waitForURL(/#\/lerneinheit\/1-1-erklaeren-3-lz\.binomisch$/);
   // Lernziel gibt es in der Einheit nicht (mehr): Übersicht der Etappen, keine Etappe geöffnet
   await page.goto(origin + '/#/lerneinheit/1-1-erklaeren-3-lz.entfernt'); await page.locator('.lr-kachel').first().waitFor();
   assert.equal(await page.locator('.lr-kachel').count(), 3); assert.equal(await page.locator('.lr-lernkarte').count(), 0, 'keine andere Etappe geöffnet');
   assert.equal(await page.evaluate(() => location.hash), '#/lerneinheit/1-1-erklaeren');
-  // Bestand: Adresse ohne Lernziel öffnet weiter die Etappe mit dieser Nummer
+  // Bestand: Adresse ohne Lernziel öffnet weiter die Etappe mit dieser Nummer und bleibt ohne Lernziel
   await page.goto(origin + '/#/lerneinheit/1-1-erklaeren-3'); await page.locator('.lr-lernkarte h3', { hasText: 'Binomische Formeln' }).waitFor();
+  assert.equal(await page.evaluate(() => location.hash), '#/lerneinheit/1-1-erklaeren-3');
 });
-
-// Rückverweise über alte und neue Stände von Datenbank und Datei. Nachgestellt: Einheit 67 (Thema 26, geteiltes Thema: Teil 1 = Einheit 66 mit eigenem
-// Flug, teil_stamm 26; neue Etappe „einheitsrate“ auf Platz 5) und Einheit 19 (Thema 35, neue Etappe „strecken“ auf Platz 3).
+// Rückverweise über alte und neue Stände von Datenbank und Datei. Nachgestellt nach den echten Feldern (Abfrage der Datenbank, nur lesend, 17.12.):
+// Thema 26 ist geteilt – Thema 26 = Teil 1 (teil_stamm 26, Einheit 67: einheit … aenderung), Thema 276 = Teil 2 (teil_stamm 26, Einheit 304: erkennen … faktor);
+// Thema 35 ist ungeteilt (Einheit 19). Geplant: Einheit 67 neue Etappe „einheitsrate“ auf Platz 5, Einheit 19 neue Etappe „strecken“ auf Platz 3.
 // „Datei alt“ ist die echte daten/regelbezug.json; „Datei neu“ entsteht nur hier im Test (neue Etappe eingetragen, Nummern dahinter verschoben).
 const RV_ECHT = JSON.parse(fs.readFileSync(path.join(root, 'daten/regelbezug.json'), 'utf8'));
 const RV = {
   67: { einheit: 67, thema: 26, klasse: 5, kennung: 'rr.verhaeltnis', alt: ['einheit', 'dreisatz', 'geschickt', 'verhaeltnis', 'sach', 'aenderung'], neuLz: 'einheitsrate', neuTitel: 'Probe-Etappe Einheitsrate', platz: 5,
-    erste: 'dreisatz', letzte: 'aenderung', teil1: { einheit: 66, thema: 126, liste: ['erkennen', 'vervielfachen', 'pruefen', 'graph', 'faktor'] } },
+    erste: 'dreisatz', letzte: 'aenderung', teil: { nr: 1, von: 2, stamm: 26 }, anderer: { einheit: 304, thema: 276, teil: { nr: 2, von: 2, stamm: 26 }, liste: ['erkennen', 'vervielfachen', 'pruefen', 'graph', 'faktor'] } },
   19: { einheit: 19, thema: 35, klasse: 9, kennung: 'id.funktionen.gleichung_form', alt: ['scheitel', 'parameter', 'spiegeln', 'umformen', 'nullstellen', 'punkte', 'bestimmen', 'schnittpunkte', 'extremwert'],
-    neuLz: 'strecken', neuTitel: 'Probe-Etappe Strecken', platz: 3, erste: 'scheitel', letzte: 'extremwert', teil1: null } };
+    neuLz: 'strecken', neuTitel: 'Probe-Etappe Strecken', platz: 3, erste: 'scheitel', letzte: 'extremwert', teil: null, anderer: null } };
 const rvListe = (c, neu) => (neu ? [...c.alt.slice(0, c.platz - 1), c.neuLz, ...c.alt.slice(c.platz - 1)] : c.alt);
 const rvTitel = (c, lz) => (lz === c.neuLz ? c.neuTitel : Object.values(RV_ECHT.etappen).flat().find((x) => x[0] === c.thema && x[2] === lz)?.[3] || lz);
 function rvDateiNeu(cs, kl = null) {
@@ -10067,10 +10072,10 @@ async function rvSetup(t, { klasse, datei = null }) {
   const etappe = (c, lz) => ({ lernziel: lz, titel: rvTitel(c, lz), regel: 'Regel zu ' + lz + '.', schritte: ['Ein Schritt.'] });
   const anpassen = (a, e, d) => {
     if (a === 'schule_uebersicht' && e?.einheiten) { const u = structuredClone(e);
-      u.einheiten = u.einheiten.flatMap((x) => (x.id === 1 ? [{ ...x, id: 67, thema_id: 26 }, { ...x, id: 66, thema_id: 126 }] : x.id === 2 ? [{ ...x, id: 19, thema_id: 35 }] : [x]));
+      u.einheiten = u.einheiten.flatMap((x) => (x.id === 1 ? [{ ...x, id: 67, thema_id: 26 }, { ...x, id: 304, thema_id: 276 }] : x.id === 2 ? [{ ...x, id: 19, thema_id: 35 }] : [x]));
       u.lernende[0] = { ...u.lernende[0], klasse, stand: [] }; return u; }
     if (a === 'schule_einheit_lesen') { if (db.kaputt) throw new Error('Etappenliste nicht ladbar');
-      const c = RV[d.einheit_id] || { ...RV[67], alt: RV[67].teil1.liste }; const liste = RV[d.einheit_id] ? rvListe(c, db[d.einheit_id]) : c.alt;
+      const c = RV[d.einheit_id] || { ...RV[67], alt: RV[67].anderer.liste }; const liste = RV[d.einheit_id] ? rvListe(c, db[d.einheit_id]) : c.alt;
       return { ok: true, einheit_id: d.einheit_id, status: 'geprueft', inhalt: { ziel: 'Probe', etappen: liste.map((lz) => etappe(c, lz)) }, uebungen: [],
         stand: liste.map((lz) => ({ lernziel: lz, pflicht: true, status: 'offen' })), etappen_stand: {}, laufender_test: null }; }
     return e;
@@ -10080,35 +10085,44 @@ async function rvSetup(t, { klasse, datei = null }) {
   if (datei) await r.page.route('**/daten/regelbezug.json*', (x) => x.fulfill({ contentType: 'application/json', body: JSON.stringify(datei) }));
   return { ...r, db };
 }
-const rvStaedte = (liste) => liste.map((lz, i) => ({ nr: i + 1, lernziel: lz, name: 'Stadt ' + (i + 1), stand: 'offen' }));
-// Karte der Sitzung setzen (null = keine) und das Regelblatt neu zeichnen
-async function rvBlatt(page, c, kartenListen) {
-  await page.evaluate(({ k, t1 }) => { if (!k) lernReiseKarteAlt.delete(1); else lernReiseKarteAlt.set(1, { kontinente: [{ fluege: [...k, ...(t1 ? [t1] : [])] }] }); location.hash = '#/regeln/1-universum'; },
-    { k: kartenListen && kartenListen.map(([thema, liste]) => ({ thema_id: thema, land: 'Land', staedte: rvStaedte(liste) })),
-      t1: kartenListen && c.teil1 ? { thema_id: c.teil1.thema, teil_stamm: c.thema, land: 'Land', staedte: rvStaedte(c.teil1.liste) } : null });
+// Städte wie vom Server: Nummer = Platz in der Etappenliste, Name hier nach dem Lernziel (so zeigt die Überschrift, zu welchem Lernziel die Stadt gehört)
+const rvOrt = (lz) => 'Ort ' + lz;
+const rvStaedte = (c, liste) => liste.map((lz, i) => ({ nr: i + 1, lernziel: lz, titel: rvTitel(c, lz), name: rvOrt(lz), stand: 'offen' }));
+const rvFlug = (c, liste) => ({ thema_id: c.thema, land: 'Land', ...(c.teil ? { teil: c.teil.nr, teil_von: c.teil.von, teil_stamm: c.teil.stamm } : {}), staedte: rvStaedte(c, liste) });
+// Karte der Sitzung setzen (null = keine) und das Regelblatt neu zeichnen; liefert den Abschnitt (ohne Karte: null, der Abschnitt fehlt)
+async function rvBlatt(page, c, fluege) {
+  const alle = fluege && [...fluege, ...(c.anderer ? [{ thema_id: c.anderer.thema, land: 'Land', teil: c.anderer.teil.nr, teil_von: c.anderer.teil.von, teil_stamm: c.anderer.teil.stamm, staedte: rvStaedte(c, c.anderer.liste) }] : [])];
+  await page.evaluate((k) => { if (!k) lernReiseKarteAlt.delete(1); else lernReiseKarteAlt.set(1, { kontinente: [{ fluege: k }] }); location.hash = '#/regeln/1-universum'; }, alle);
   await page.locator('.ru-universum').waitFor(); await page.evaluate((h) => { location.hash = '#/regeln/1-' + h; }, RV_ECHT.regeln[c.kennung].h);
-  const sek = page.locator('.ru-vorkommen'); await sek.waitFor(); await sek.locator('details').evaluateAll((ds) => ds.forEach((x) => { x.open = true; }));
+  const sek = page.locator('.ru-vorkommen');
+  if (!alle) { await page.locator('.ru-seite h1').first().waitFor(); await page.waitForTimeout(200); assert.equal(await sek.count(), 0, 'ohne Karte kein Abschnitt'); assert.equal(await page.locator('a.ru-vk-ziel').count(), 0); return null; }
+  await sek.waitFor(); await sek.locator('details').evaluateAll((ds) => ds.forEach((x) => { x.open = true; }));
   return sek;
 }
-const rvLinks = async (sek, c) => (await sek.locator('a.ru-vk-ziel').evaluateAll((as) => as.map((a) => a.getAttribute('href')))).filter((h) => h.startsWith(`#/lerneinheit/1-${c.einheit}-`) || (c.teil1 && h.startsWith(`#/lerneinheit/1-${c.teil1.einheit}-`))).sort();
-// Erwartete Links: je Zeile der Datei (Regel und Thema) genau dann, wenn das Lernziel in der Etappenliste der Karte steht – mit deren Nummer
+const rvLinks = async (sek) => (await sek.locator('.ru-vk-ziel').evaluateAll((as) => as.map((a) => a.getAttribute('href')))).sort();
+// Erwartete Zeilen des Abschnitts (alle mit Link): je Zeile der Datei (Regel und Thema) genau dann, wenn das Lernziel in der Etappenliste eines Flugs der Karte steht – mit deren Nummer
 const rvSoll = (B, c, karte) => B.etappen[c.kennung].filter((x) => x[0] === c.thema).flatMap(([, , lz]) => {
   const i = karte.indexOf(lz); if (i >= 0) return [`#/lerneinheit/1-${c.einheit}-erklaeren-${i + 1}-lz.${lz}`];
-  const j = c.teil1 ? c.teil1.liste.indexOf(lz) : -1; return j >= 0 ? [`#/lerneinheit/1-${c.teil1.einheit}-erklaeren-${j + 1}-lz.${lz}`] : []; }).sort();
-// Klick auf den Link eines Lernziels: öffnet genau diese Etappe der aktuellen Liste – oder die Übersicht, wenn es das Lernziel dort nicht gibt
-async function rvKlick(page, sek, c, lz, dbListe, wo) {
-  await sek.locator(`a.ru-vk-ziel[href$="-lz.${lz}"][href^="#/lerneinheit/1-${c.einheit}-"]`).click();
-  const i = dbListe.indexOf(lz);
-  if (i >= 0) { const h3 = page.locator('.lr-lernkarte h3'); await h3.waitFor();
-    assert.ok((await h3.innerText()).startsWith(`${i + 1} · `) && (await h3.innerText()).endsWith(rvTitel(c, lz)), `${wo}: Etappe „${lz}“ – ${await h3.innerText()}`);
-    await page.waitForURL(new RegExp(`#/lerneinheit/1-${c.einheit}-erklaeren-${i + 1}$`));
+  const j = c.anderer ? c.anderer.liste.indexOf(lz) : -1; return j >= 0 ? [`#/lerneinheit/1-${c.anderer.einheit}-erklaeren-${j + 1}-lz.${lz}`] : []; }).sort();
+// Erwartete Überschrift der Etappe: Nummer der aktuellen Liste · Stadt des Lernziels laut Karte (fehlt es dort: keine Stadt) · Titel
+const rvKopf = (c, lz, dbListe, kListe) => `${dbListe.indexOf(lz) + 1} · ${kListe && kListe.includes(lz) ? rvOrt(lz) + ' · ' : ''}${rvTitel(c, lz)}`;
+const rvErkl = (c, lz, dbListe) => (dbListe.includes(lz) ? `#/lerneinheit/1-${c.einheit}-erklaeren-${dbListe.indexOf(lz) + 1}-lz.${lz}` : `#/lerneinheit/1-${c.einheit}-erklaeren`);
+// Etappenseite prüfen: genau die Etappe des Lernziels (Überschrift, Adresse mit Lernziel) – oder die Übersicht, wenn es das Lernziel in der Liste nicht gibt
+async function rvOffen(page, c, lz, dbListe, kListe, wo) {
+  if (dbListe.includes(lz)) { const h3 = page.locator('.lr-lernkarte h3'); await h3.filter({ hasText: rvTitel(c, lz) }).waitFor();
+    assert.equal(await h3.innerText(), rvKopf(c, lz, dbListe, kListe), `${wo}: Überschrift (Nummer, Stadt, Titel) von „${lz}“`);
   } else { await page.locator('.lr-kachel').first().waitFor();
-    assert.equal(await page.locator('.lr-kachel').count(), dbListe.length, wo); assert.equal(await page.locator('.lr-lernkarte').count(), 0, `${wo}: keine andere Etappe geöffnet`);
-    assert.equal(await page.evaluate(() => location.hash), `#/lerneinheit/1-${c.einheit}-erklaeren`, wo); }
+    assert.equal(await page.locator('.lr-kachel').count(), dbListe.length, wo); assert.equal(await page.locator('.lr-lernkarte').count(), 0, `${wo}: keine andere Etappe geöffnet`); }
+  await page.waitForFunction((h) => location.hash === h, rvErkl(c, lz, dbListe));
+}
+// Klick auf den Link eines Lernziels im Abschnitt, prüfen, zurück zum Regelblatt
+async function rvKlick(page, sek, c, lz, dbListe, kListe, wo) {
+  await sek.locator(`a.ru-vk-ziel[href$="-lz.${lz}"][href^="#/lerneinheit/1-${c.einheit}-"]`).click();
+  await rvOffen(page, c, lz, dbListe, kListe, wo);
   await page.goBack(); await sek.waitFor(); await sek.locator('details').evaluateAll((ds) => ds.forEach((x) => { x.open = true; }));
 }
 for (const c of [RV[67], RV[19]]) for (const dateiNeu of [false, true]) {
-  test(`App-20 Schritt 2 (Rückverweise 3): Einheit ${c.einheit} (Thema ${c.thema}) mit Datei ${dateiNeu ? 'neu' : 'alt'} – Datenbank alt/neu × ohne Karte/alte Karte/aktuelle Karte/Karte nach Rücknahme: Links nur mit der Nummer der Karte, kein Titel einer Etappe, die auf der Karte fehlt; Klick auf altes und neues Lernziel öffnet nie eine andere Etappe`, async (t) => {
+  test(`App-20 Schritt 2 (Rückverweise 3): Einheit ${c.einheit} (Thema ${c.thema}) mit Datei ${dateiNeu ? 'neu' : 'alt'} – Datenbank alt/neu × ohne Karte/alte Karte/aktuelle Karte/Karte nach Rücknahme: Zeilen und Links nur aus der Karte, kein Titel nur aus der Datei; Klick auf altes und neues Lernziel öffnet nie eine andere Etappe; Überschrift mit Nummer, Stadt, Titel`, async (t) => {
     const B = dateiNeu ? rvDateiNeu([c]) : RV_ECHT;
     const { page, db } = await rvSetup(t, { klasse: c.klasse, datei: dateiNeu ? B : null });
     await page.goto(origin + '/#/regeln/1-universum'); await page.locator('.ru-universum').waitFor();
@@ -10116,19 +10130,20 @@ for (const c of [RV[67], RV[19]]) for (const dateiNeu of [false, true]) {
       for (const karte of [null, false, true]) { // null = keine Karte, false = Karte ohne die neue Etappe, true = Karte mit ihr
         const wo = `Datei ${dateiNeu ? 'neu' : 'alt'}, Datenbank ${dbNeu ? 'neu' : 'alt'}, Karte ${karte === null ? 'keine' : karte ? 'neu' : 'alt'}`;
         const kListe = karte === null ? null : rvListe(c, karte);
-        const sek = await rvBlatt(page, c, kListe && [[c.thema, kListe]]);
-        if (!kListe) { assert.equal(await sek.locator('a.ru-vk-ziel').count(), 0, `${wo}: ohne Karte kein Link`); continue; }
-        assert.deepEqual(await rvLinks(sek, c), rvSoll(B, c, kListe), wo);
+        const sek = await rvBlatt(page, c, kListe && [rvFlug(c, kListe)]);
+        if (!sek) continue; // ohne Karte: kein Abschnitt (in rvBlatt geprüft)
+        // alle Zeilen des Abschnitts sind Etappen der Karte – die Regel hat in der Datei weitere Themen, deren Flüge nicht auf der Karte stehen: keine Zeile, kein Titel
+        assert.deepEqual(await rvLinks(sek), rvSoll(B, c, kListe), wo);
         const titel = await sek.locator('.ru-vk-titel').allInnerTexts();
         assert.equal(titel.includes(c.neuTitel), dateiNeu && karte, `${wo}: Titel der neuen Etappe nur, wenn sie auf der Karte steht`);
         assert.ok(titel.includes(rvTitel(c, c.letzte)), `${wo}: alte Etappe bleibt aufgeführt`);
-        await rvKlick(page, sek, c, c.letzte, dbListe, wo); // altes Lernziel hinter der Einfügestelle
-        await rvKlick(page, sek, c, c.erste, dbListe, wo); // altes Lernziel davor
-        if (dateiNeu && karte) await rvKlick(page, sek, c, c.neuLz, dbListe, wo); // neues Lernziel (Datenbank alt = Rücknahme → Übersicht)
+        await rvKlick(page, sek, c, c.letzte, dbListe, kListe, wo); // altes Lernziel hinter der Einfügestelle
+        await rvKlick(page, sek, c, c.erste, dbListe, kListe, wo); // altes Lernziel davor
+        if (dateiNeu && karte) await rvKlick(page, sek, c, c.neuLz, dbListe, kListe, wo); // neues Lernziel (Datenbank alt = Rücknahme → Übersicht)
       } }
-    if (c.teil1) { db[c.einheit] = true; const sek = await rvBlatt(page, c, [[c.thema, rvListe(c, true)]]); // geteiltes Thema: Etappe aus Teil 1 führt in die Einheit von Teil 1
-      await sek.locator('a.ru-vk-ziel[href="#/lerneinheit/1-66-erklaeren-2-lz.vervielfachen"]').click();
-      await page.locator('.lr-lernkarte h3', { hasText: rvTitel(c, 'vervielfachen') }).waitFor(); await page.waitForURL(/#\/lerneinheit\/1-66-erklaeren-2$/); }
+    if (c.anderer) { db[c.einheit] = true; const sek = await rvBlatt(page, c, [rvFlug(c, rvListe(c, true))]); // geteiltes Thema: Etappe des anderen Teils führt in dessen Einheit
+      await sek.locator(`a.ru-vk-ziel[href="#/lerneinheit/1-${c.anderer.einheit}-erklaeren-2-lz.vervielfachen"]`).click();
+      await page.locator('.lr-lernkarte h3', { hasText: rvTitel(c, 'vervielfachen') }).waitFor(); await page.waitForURL(new RegExp(`#/lerneinheit/1-${c.anderer.einheit}-erklaeren-2-lz\\.vervielfachen$`)); }
   });
 }
 test('App-20 Schritt 2 (Rückverweise 4): nur eine der beiden neuen Etappen sichtbar oder beide (Einheit 67 „einheitsrate“, Einheit 19 „strecken“) – Link und Titel je Einheit nur für die sichtbare', async (t) => {
@@ -10136,30 +10151,32 @@ test('App-20 Schritt 2 (Rückverweise 4): nur eine der beiden neuen Etappen sich
   const { page, db } = await rvSetup(t, { klasse: 5, datei: B });
   await page.goto(origin + '/#/regeln/1-universum'); await page.locator('.ru-universum').waitFor();
   for (const [n67, n19] of [[true, false], [false, true], [true, true]]) { db[67] = n67; db[19] = n19;
-    const karte = [[26, rvListe(RV[67], n67)], [35, rvListe(RV[19], n19)]];
+    const karte = [rvFlug(RV[67], rvListe(RV[67], n67)), rvFlug(RV[19], rvListe(RV[19], n19))];
     for (const [c, sichtbar] of [[RV[67], n67], [RV[19], n19]]) { const wo = `67 ${n67 ? 'neu' : 'alt'}, 19 ${n19 ? 'neu' : 'alt'}, Blatt Einheit ${c.einheit}`;
-      const sek = await rvBlatt(page, c, karte);
-      assert.deepEqual(await rvLinks(sek, c), rvSoll(B, c, rvListe(c, sichtbar)), wo);
+      const sek = await rvBlatt(page, c, karte); const liste = rvListe(c, sichtbar);
+      assert.deepEqual(await rvLinks(sek), rvSoll(B, c, liste), wo);
       assert.equal((await sek.locator('.ru-vk-titel').allInnerTexts()).includes(c.neuTitel), sichtbar, `${wo}: Titel der neuen Etappe`);
-      await rvKlick(page, sek, c, c.letzte, rvListe(c, sichtbar), wo);
-      if (sichtbar) await rvKlick(page, sek, c, c.neuLz, rvListe(c, sichtbar), wo); } }
+      await rvKlick(page, sek, c, c.letzte, liste, liste, wo);
+      if (sichtbar) await rvKlick(page, sek, c, c.neuLz, liste, liste, wo); } }
 });
-test('App-20 Schritt 2 (Rückverweise 5): Fehlertoleranz – Etappenliste nicht ladbar oder Gerät offline → Fehlerseite, keine Etappe; Datei nicht ladbar → kein Abschnitt, kein Link; Adresse mit Lernziel ohne Nummer', async (t) => {
+test('App-20 Schritt 2 (Rückverweise 5): Fehlertoleranz – Etappenliste nicht ladbar oder Gerät offline → Fehlerseite, keine Etappe; Datei nicht ladbar → kein Abschnitt, kein Link; Adresse mit Lernziel und unsinniger Nummer', async (t) => {
   const c = RV[67]; const { page, db } = await rvSetup(t, { klasse: 5 }); db[67] = true;
   await page.goto(origin + '/#/regeln/1-universum'); await page.locator('.ru-universum').waitFor();
-  let sek = await rvBlatt(page, c, [[26, rvListe(c, false)]]); // alte Karte, Datenbank neu
+  let sek = await rvBlatt(page, c, [rvFlug(c, rvListe(c, false))]); // alte Karte, Datenbank neu
   db.kaputt = true; await sek.locator('a.ru-vk-ziel[href$="-lz.aenderung"]').click();
   await page.locator('.lern-fehlerseite').waitFor({ timeout: 30000 }); assert.equal(await page.locator('.lr-lernkarte').count(), 0, 'Etappenliste nicht ladbar: keine Etappe geöffnet');
   db.kaputt = false; await page.goBack(); sek = page.locator('.ru-vorkommen'); await sek.waitFor();
   db.offline = true; await sek.locator('a.ru-vk-ziel[href$="-lz.aenderung"]').click();
   await page.locator('.lern-fehlerseite').waitFor({ timeout: 30000 }); assert.equal(await page.locator('.lr-lernkarte').count(), 0, 'offline: keine Etappe geöffnet');
   db.offline = false;
-  // Adresse nur mit Lernziel (Nummer 0 oder unsinnig): es gilt das Lernziel
+  // Adresse mit Lernziel und unsinniger Nummer: es gilt das Lernziel
   await page.goto(origin + '/#/lerneinheit/1-67-erklaeren-99-lz.aenderung'); await page.locator('.lr-lernkarte h3', { hasText: rvTitel(c, 'aenderung') }).waitFor();
-  assert.match(await page.locator('.lr-lernkarte h3').innerText(), /^7 · /); await page.waitForURL(/#\/lerneinheit\/1-67-erklaeren-7$/);
-  // Datei nicht ladbar (neue Sitzung): Regelblatt ohne Abschnitt, Erklärung ohne Link
+  assert.match(await page.locator('.lr-lernkarte h3').innerText(), /^7 · /); await page.waitForURL(/#\/lerneinheit\/1-67-erklaeren-7-lz\.aenderung$/);
+  // Datei nicht ladbar (neue Sitzung, Karte gesetzt): Regelblatt ohne Abschnitt, Erklärung ohne Link
   const zwei = await rvSetup(t, { klasse: 5 }); await zwei.page.route('**/daten/regelbezug.json*', (x) => x.abort());
-  await zwei.page.goto(origin + '/#/regeln/1-r11'); await zwei.page.locator('.ru-seite h1').first().waitFor(); await zwei.page.waitForTimeout(300);
+  await zwei.page.goto(origin + '/#/regeln/1-universum'); await zwei.page.locator('.ru-universum').waitFor();
+  await zwei.page.evaluate((f) => { lernReiseKarteAlt.set(1, { kontinente: [{ fluege: [f] }] }); location.hash = '#/regeln/1-r11'; }, rvFlug(c, rvListe(c, false)));
+  await zwei.page.locator('.ru-seite h1').first().waitFor(); await zwei.page.waitForTimeout(300);
   assert.equal(await zwei.page.locator('.ru-vorkommen').count(), 0);
   await zwei.page.goto(origin + '/#/lerneinheit/1-67-erklaeren-2'); await zwei.page.locator('.lr-lernkarte h3').waitFor(); await zwei.page.waitForTimeout(300);
   assert.equal(await zwei.page.locator('.lr-ru-bezug-link').count(), 0);
@@ -10176,6 +10193,57 @@ test('App-20 Schritt 1 (Rückverweise 6): Vorwärts-Link Etappe → Regel bleibt
     assert.equal(await page.locator('.lr-lernkarte .lr-ru-bezug-link').count(), dateiNeu ? 1 : 0, `${wo}: neue Etappe`);
     await page.context().close();
   }
+});
+// Wiederaufruf: Die Adresse der Erklärung behält das Lernziel – Neuladen, Zurück und Vorwärts lösen es gegen die dann aktuelle Etappenliste auf
+for (const c of [RV[67], RV[19]]) {
+  test(`App-20 Schritt 2 (Rückverweise 7): Einheit ${c.einheit} – Rückverweis öffnen, Etappe wird eingefügt, dieselbe Adresse neu laden → dasselbe Lernziel an neuer Nummer; nach Rücknahme zurück an die alte; Zurück/Vorwärts; neue, wieder entfernte Etappe → Übersicht`, async (t) => {
+    const B = rvDateiNeu([c]); const { page, db } = await rvSetup(t, { klasse: c.klasse, datei: B });
+    const alt = rvListe(c, false), neu = rvListe(c, true); const lz = c.einheit === 19 ? 'spiegeln' : c.letzte; const p0 = alt.indexOf(lz) + 1; // Lernziel dieser Regel hinter der Einfügestelle (19: genau der Platz der neuen Etappe)
+    const platzLz = c.alt[c.platz - 1]; // das Lernziel, das bisher auf dem Platz der neuen Etappe steht
+    await page.goto(origin + '/#/regeln/1-universum'); await page.locator('.ru-universum').waitFor();
+    let sek = await rvBlatt(page, c, [rvFlug(c, alt)]);
+    await sek.locator(`a.ru-vk-ziel[href="#/lerneinheit/1-${c.einheit}-erklaeren-${p0}-lz.${lz}"]`).click(); await rvOffen(page, c, lz, alt, alt, 'vor dem Einschub');
+    const adresseAlt = await page.evaluate(() => location.hash); assert.equal(adresseAlt, `#/lerneinheit/1-${c.einheit}-erklaeren-${p0}-lz.${lz}`);
+    // Einschub: dieselbe Adresse neu laden (nach dem Neuladen ist keine Karte in der Sitzung → Überschrift ohne Stadt)
+    db[c.einheit] = true; await page.reload(); await rvOffen(page, c, lz, neu, null, 'Einschub, neu geladen');
+    assert.equal(await page.evaluate(() => location.hash), `#/lerneinheit/1-${c.einheit}-erklaeren-${p0 + 1}-lz.${lz}`, 'Adresse: neue Nummer, gleiches Lernziel');
+    // die alte Adresse von Hand (Lesezeichen von vor dem Einschub)
+    await page.goto(origin + '/' + adresseAlt); await rvOffen(page, c, lz, neu, null, 'Einschub, Lesezeichen von vorher');
+    // Rücknahme: neu laden → wieder die alte Nummer
+    db[c.einheit] = false; await page.reload(); await rvOffen(page, c, lz, alt, null, 'Rücknahme, neu geladen');
+    // Zurück zum Regelblatt und Vorwärts – dazwischen wieder Einschub
+    await page.goto(origin + '/#/regeln/1-universum'); await page.locator('.ru-universum').waitFor(); sek = await rvBlatt(page, c, [rvFlug(c, alt)]);
+    await sek.locator(`a.ru-vk-ziel[href$="-lz.${lz}"]`).click(); await rvOffen(page, c, lz, alt, alt, 'vor Zurück');
+    await page.goBack(); await sek.waitFor(); db[c.einheit] = true; await page.goForward(); await rvOffen(page, c, lz, neu, alt, 'Vorwärts nach Einschub');
+    // Wechsel in der Ansicht: „Nächste Etappe“, Übersicht, Kachel – die Adresse nennt das Lernziel der jeweils offenen Etappe; Übersicht ohne Etappe
+    const nach = neu[neu.indexOf(lz) + 1];
+    if (nach) { await page.locator('.lr-naechste-karte').click(); await rvOffen(page, c, nach, neu, alt, 'Nächste Etappe');
+      await page.goBack(); await rvOffen(page, c, lz, neu, alt, 'Zurück aus „Nächste Etappe“'); }
+    await page.locator('.lr-zur-uebersicht').click(); await page.locator('.lr-kachel').first().waitFor(); assert.equal(await page.evaluate(() => location.hash), `#/lerneinheit/1-${c.einheit}-erklaeren`);
+    await page.locator('.lr-kachel').nth(c.platz - 1).click(); await rvOffen(page, c, c.neuLz, neu, alt, 'Kachel der neuen Etappe (alte Karte: ohne Stadt)');
+    await page.reload(); await rvOffen(page, c, c.neuLz, neu, null, 'neue Etappe, neu geladen');
+    // neue Etappe wieder entfernt: dieselbe Adresse → Übersicht, keine andere Etappe
+    db[c.einheit] = false; await page.reload(); await rvOffen(page, c, c.neuLz, alt, null, 'neue Etappe entfernt, neu geladen');
+    // Direktaufruf ohne Lernziel wie Bestand: gilt die Nummer, die Adresse bleibt ohne Lernziel – auch nach einem Wechsel in der Ansicht
+    await page.goto(origin + `/#/lerneinheit/1-${c.einheit}-erklaeren-${c.platz}`); await page.locator('.lr-lernkarte h3', { hasText: rvTitel(c, platzLz) }).waitFor();
+    assert.equal(await page.evaluate(() => location.hash), `#/lerneinheit/1-${c.einheit}-erklaeren-${c.platz}`);
+    db[c.einheit] = true; await page.reload(); await page.locator('.lr-lernkarte h3', { hasText: c.neuTitel }).waitFor(); assert.equal(await page.evaluate(() => location.hash), `#/lerneinheit/1-${c.einheit}-erklaeren-${c.platz}`);
+    await page.locator('.lr-naechste-karte').click(); await page.locator('.lr-lernkarte h3', { hasText: rvTitel(c, platzLz) }).waitFor(); assert.equal(await page.evaluate(() => location.hash), `#/lerneinheit/1-${c.einheit}-erklaeren-${c.platz + 1}`);
+  });
+}
+test('App-20 Schritt 2 (Rückverweise 8): Beispiel des Prüfers – 1-19-erklaeren-3-lz.spiegeln mit alter Liste → „spiegeln“, Adresse behält das Lernziel; dieselbe Adresse mit neuer Liste → „spiegeln“ auf Platz 4, nicht „strecken“; eine vorab hinterlegte Einheitsantwort gilt beim Rückverweis nicht als aktueller Stand', async (t) => {
+  const c = RV[19]; const { page, db } = await rvSetup(t, { klasse: 9 }); const alt = rvListe(c, false), neu = rvListe(c, true);
+  await page.goto(origin + '/#/lerneinheit/1-19-erklaeren-3-lz.spiegeln'); await rvOffen(page, c, 'spiegeln', alt, null, 'alte Liste');
+  assert.equal(await page.evaluate(() => location.hash), '#/lerneinheit/1-19-erklaeren-3-lz.spiegeln');
+  db[19] = true; await page.reload(); await rvOffen(page, c, 'spiegeln', neu, null, 'neue Liste, gleiche Adresse');
+  assert.equal(await page.evaluate(() => location.hash), '#/lerneinheit/1-19-erklaeren-4-lz.spiegeln');
+  // Vorab-Speicher: eine Ansicht hat die Einheit mit der ALTEN Liste hinterlegt (lernVorabSetzen, wie die Reisekarte), dann kommt der Einschub
+  db[19] = false; await page.goto(origin + '/#/regeln/1-universum'); await page.locator('.ru-universum').waitFor();
+  const lesen = await page.evaluate(async () => { const daten = { lernender_id: 1, einheit_id: 19 }; const p = lernCall('schule_einheit_lesen', daten); const w = await p;
+    lernVorabSetzen('schule_einheit_lesen', daten, p, { stand: lernStand, token: lernSpeicherToken }); return w.inhalt.etappen.length; });
+  assert.equal(lesen, alt.length); db[19] = true;
+  const sek = await rvBlatt(page, c, [rvFlug(c, alt)]);
+  await sek.locator('a.ru-vk-ziel[href$="-lz.spiegeln"]').click(); await rvOffen(page, c, 'spiegeln', neu, alt, 'hinterlegte alte Antwort, Datenbank neu');
 });
 
 // ---------- Gegenprüfung 1308 ----------

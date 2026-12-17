@@ -7794,6 +7794,46 @@
    "p": "bonus",
    "s": 3,
    "g": "knobel"
+  },
+  {
+   "l": "umlaufsinn",
+   "t": "umlaufsinn",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "zahl",
+   "f": {
+    "text": "Ein Vermesser läuft die drei Grenzsteine eines Grundstücks in der Reihenfolge A(10 | 20), B(30 | 50), C(40 | 10) ab (Angaben in Metern). Berechne den Flächeninhalt des Grundstücks mit der Determinante aus AB und AC."
+   },
+   "o": {
+    "wert": 550,
+    "einheit": "m²"
+   },
+   "c": "abs((20) * (-10) - (30) * (30)) / 2",
+   "w": "Vektor AB = (20 | 30), Vektor AC = (30 | −10). Determinante: 20 · (−10) − 30 · 30 = −1 100. Negativ: A → B → C läuft im Uhrzeigersinn. Fläche = ½ · |−1 100| = 550 m².",
+   "h": "Die Determinante wird hier negativ. Was sagt das Vorzeichen, und was ist dann die Fläche?"
+  },
+  {
+   "l": "umlaufsinn",
+   "t": "umlaufsinn",
+   "p": "uebung",
+   "s": 3,
+   "g": "transfer",
+   "y": "auswahl",
+   "f": {
+    "text": "Ein Mähroboter soll den Rand einer dreieckigen Rasenfläche gegen den Uhrzeigersinn abfahren. Die Ecken sind P(1 | 1), Q(3 | 6) und R(7 | 2); er startet in P. In welcher Reihenfolge muss er fahren?"
+   },
+   "a": [
+    "P → Q → R → P",
+    "P → R → Q → P",
+    "Beide Reihenfolgen laufen gegen den Uhrzeigersinn.",
+    "Keine: P, Q und R liegen auf einer Geraden."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Vektor PQ = (2 | 5), Vektor PR = (6 | 1). Determinante: 2 · 1 − 5 · 6 = −28. Negativ: P → Q → R läuft im Uhrzeigersinn. Andersherum, also P → R → Q, läuft es gegen den Uhrzeigersinn (Determinante aus PR und PQ: 6 · 5 − 1 · 2 = 28).",
+   "h": "Berechne die Determinante aus PQ und PR. Was sagt ihr Vorzeichen über P → Q → R?"
   }
  ],
  "offen": [

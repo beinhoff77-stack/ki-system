@@ -13695,6 +13695,42 @@
     "text": "Stimmt die Aussage? „An einer Geradenkreuzung mit α = 44° ist der gegenüberliegende Winkel ebenfalls 44°.“"
    },
    "w": "Ja, denn beide ergänzen denselben Nachbarwinkel zu 180°."
+  },
+  {
+   "l": "uhr",
+   "t": "uhr",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "zahl",
+   "f": {
+    "text": "Die erste Schulstunde dauert 45 Minuten. Um wie viel Grad dreht sich der Minutenzeiger der Klassenuhr in dieser Zeit?"
+   },
+   "o": {
+    "wert": 270,
+    "einheit": "°"
+   },
+   "c": "45 * 6",
+   "w": "Der Minutenzeiger dreht sich um 6° pro Minute: 45 · 6° = 270°.",
+   "h": "Der Minutenzeiger schafft in 60 Minuten eine ganze Drehung."
+  },
+  {
+   "l": "uhr",
+   "t": "uhr",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "zahl",
+   "f": {
+    "text": "Ein Kuchen muss 50 Minuten im Ofen bleiben. Um wie viel Grad dreht sich der Stundenzeiger der Küchenuhr in dieser Zeit?"
+   },
+   "o": {
+    "wert": 25,
+    "einheit": "°"
+   },
+   "c": "50 / 60 * 30",
+   "w": "Der Stundenzeiger dreht sich in 60 Minuten um 30°, also um 1° in 2 Minuten: (50 : 2)° = 25°.",
+   "h": "Der Stundenzeiger braucht 60 Minuten für 30°."
   }
  ],
  "offen": [

@@ -10452,6 +10452,42 @@
     "text": "Stimmt die Aussage? „700 cm² = 7 dm²“"
    },
    "w": "Ja, 10 cm · 10 cm = 100 cm² = 1 dm²."
+  },
+  {
+   "l": "kommaschreibweise",
+   "t": "kommaschreibweise",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "zahl",
+   "f": {
+    "text": "Ein Teppich ist 8 m² 5 dm² groß. Auf dem Preisschild soll die Fläche in m² mit Komma stehen. Welche Zahl gehört auf das Schild?"
+   },
+   "o": {
+    "wert": 8.05,
+    "einheit": "m²"
+   },
+   "c": "8 + 5 / 100",
+   "w": "dm² bekommen zwei Stellen: Aus 5 wird 05. 8 m² 5 dm² = 8,05 m².",
+   "h": "Bei Flächen bekommt die kleinere Einheit zwei Stellen."
+  },
+  {
+   "l": "kommaschreibweise",
+   "t": "kommaschreibweise",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "zahl",
+   "f": {
+    "text": "Ein Schulgarten ist 6,4 a groß. Im Antrag für den neuen Zaun muss die Fläche in m² stehen. Wie viele m² sind das?"
+   },
+   "o": {
+    "wert": 640,
+    "einheit": "m²"
+   },
+   "c": "64 * 100 / 10",
+   "w": "1 a = 100 m². Mal 100: Komma zwei Stellen nach rechts. 6,4 a = 640 m².",
+   "h": "Mal 100 verschiebt das Komma um zwei Stellen."
   }
  ],
  "offen": [

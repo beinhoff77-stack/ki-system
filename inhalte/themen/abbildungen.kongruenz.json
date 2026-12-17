@@ -18490,6 +18490,42 @@
    },
    "c": "((-5) + 9) / 2",
    "w": "y-Wert: (−5 + 9) : 2 = 4 : 2 = 2. (Der x-Wert wäre (3 + 13) : 2 = 8.)"
+  },
+  {
+   "l": "winkelhalbierende",
+   "t": "winkelhalbierende",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "zahl",
+   "f": {
+    "text": "Zwei gerade Straßen treffen sich an einer Kreuzung unter einem Winkel von 64°. Ein Radweg beginnt an der Kreuzung und verläuft genau auf der Winkelhalbierenden. Wie groß ist der Winkel zwischen dem Radweg und jeder der beiden Straßen?"
+   },
+   "o": {
+    "wert": 32,
+    "einheit": "°"
+   },
+   "c": "64 / 2",
+   "w": "Die Winkelhalbierende halbiert den Winkel: 64° : 2 = 32°.",
+   "h": "Die Winkelhalbierende teilt den Winkel in zwei gleich große Teile."
+  },
+  {
+   "l": "winkelhalbierende",
+   "t": "winkelhalbierende",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "zahl",
+   "f": {
+    "text": "Zwei gerade Wege gehen von einem Tor aus. Ein Brunnen steht genau auf der Winkelhalbierenden zwischen den Wegen. Vom Brunnen zum linken Weg sind es auf dem kürzesten Weg 12 m. Ein Kind läuft vom Brunnen auf dem kürzesten Weg zum rechten Weg und wieder zurück. Wie viele Meter läuft es?"
+   },
+   "o": {
+    "wert": 24,
+    "einheit": "m"
+   },
+   "c": "2 * 12",
+   "w": "Jeder Punkt der Winkelhalbierenden ist von beiden Schenkeln gleich weit entfernt: Auch zum rechten Weg sind es 12 m. Hin und zurück: 2 · 12 m = 24 m.",
+   "h": "Was gilt für die Abstände eines Punktes auf der Winkelhalbierenden zu den beiden Schenkeln?"
   }
  ],
  "offen": [

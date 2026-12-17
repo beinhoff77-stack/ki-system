@@ -9034,6 +9034,93 @@
    },
    "w": "Der Umkreismittelpunkt ist von allen drei Ecken gleich weit entfernt. Läge er auf der Ecke A, wäre sein Abstand zu A null – dann müssten auch B und C den Abstand null haben, also auf A liegen. Das ist kein Dreieck. Im rechtwinkligen Dreieck liegt er auf der Mitte der längsten Seite, im stumpfwinkligen außerhalb.",
    "h": "Welchen Abstand hätte er dann zu dieser Ecke – und zu den anderen?"
+  },
+  {
+   "l": "beweis",
+   "t": "beweis",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "auswahl",
+   "f": {
+    "text": "Ein runder Platz hat den Mittelpunkt M. Am Rand stehen drei Laternen A, B und C; A und B stehen sich genau gegenüber. Tim misst bei C den Winkel zwischen den Richtungen zu A und zu B: 89°. Er sagt: „Dann gilt der Satz des Thales hier nicht.“ Was stimmt?"
+   },
+   "a": [
+    "Tim hat recht: Eine Messung von 89° widerlegt den Satz.",
+    "Der Satz gilt nur ungefähr: Alles von 89° bis 91° ist erlaubt.",
+    "Der Satz ist bewiesen: Der Winkel ist genau 90°, Tim misst ungenau.",
+    "Erst wenn man sehr oft 90° misst, ist der Satz bewiesen."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "A und B stehen sich gegenüber, also ist [AB] ein Durchmesser, und C liegt auf dem Kreis. Der Satz des Thales ist bewiesen (gleich lange Radien, gleichschenklige Dreiecke): Der Winkel bei C ist genau 90°. Messen ist nie ganz genau; 89° ist ein Messfehler, kein Gegenbeispiel.",
+   "h": "Was zählt mehr: eine einzelne Messung oder ein Beweis?"
+  },
+  {
+   "l": "beweis",
+   "t": "beweis",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "zahl",
+   "f": {
+    "text": "Am Rand eines kreisrunden Teichs mit Mittelpunkt M liegen drei Bojen A, B und C. A und B liegen sich genau gegenüber. Von C sind Seile zu A, zu B und zu M gespannt. Der Winkel ∠BAC ist 35° groß. Wie groß ist der Winkel ∠MCB zwischen den Seilen nach M und nach B?"
+   },
+   "o": {
+    "wert": 55,
+    "einheit": "°"
+   },
+   "c": "90 - 35",
+   "w": "MA = MC (Radien), also ist das Dreieck AMC gleichschenklig: ∠ACM = ∠BAC = 35°. Der ganze Winkel bei C ist nach dem Satz des Thales 90°. Also ∠MCB = 90° − 35° = 55°.",
+   "h": "MA und MC sind Radien. Was weißt du über das Dreieck AMC – und über den ganzen Winkel bei C?"
+  },
+  {
+   "l": "umkreis_inkreis",
+   "t": "umkreis_inkreis",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "auswahl",
+   "f": {
+    "text": "In ein dreieckiges Blumenbeet soll ein möglichst großes rundes Wasserbecken gebaut werden. Es soll alle drei Ränder des Beetes berühren. Wo liegt der Mittelpunkt des Beckens?"
+   },
+   "a": [
+    "im Schnittpunkt der Mittelsenkrechten",
+    "in der Mitte der längsten Seite",
+    "im Schnittpunkt der Winkelhalbierenden",
+    "in der Ecke mit dem größten Winkel"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Das Becken ist der Inkreis des Dreiecks. Sein Mittelpunkt ist von allen drei Seiten gleich weit entfernt: Er ist der Schnittpunkt der Winkelhalbierenden.",
+   "h": "Der Mittelpunkt muss von allen drei Seiten gleich weit entfernt sein."
+  },
+  {
+   "l": "umkreis_inkreis",
+   "t": "umkreis_inkreis",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "luecken",
+   "f": {
+    "text": "Drei Dörfer liegen auf einer Karte bei A(0 | 0), B(8 | 0) und C(0 | 6). Ein Funkmast soll von allen drei Dörfern gleich weit entfernt stehen. Bestimme seinen Standort M.",
+    "schablone": "M(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     4,
+     3
+    ]
+   },
+   "c": [
+    "8 / 2",
+    "6 / 2"
+   ],
+   "w": "Mittelsenkrechte von [AB]: alle Punkte mit x = 4. Mittelsenkrechte von [AC]: alle Punkte mit y = 3. Schnittpunkt: M(4 | 3). Probe: Von M sind es zu A, B und C jeweils 5 Längeneinheiten.",
+   "h": "Welche Punkte sind von A und B gleich weit entfernt? Welche von A und C?"
   }
  ],
  "offen": [

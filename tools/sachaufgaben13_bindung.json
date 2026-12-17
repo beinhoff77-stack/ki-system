@@ -1,0 +1,155 @@
+{
+ "7": {
+  "format": "sachaufgaben13_bindung_v1",
+  "aufgabe": {
+   "n": 346,
+   "md5": "f589a17c54b3a653a98f33564d57d0d5"
+  },
+  "einheit": {
+   "id": 7,
+   "md5": "64a29c8b5387b67ac587b5cafd5b8497",
+   "thema": "groessen.indirekt",
+   "status": "freigegeben",
+   "version": 1,
+   "thema_id": 93
+  },
+  "trigger": "1f900da7cccc361d207f1dce89c849a0",
+  "funktionen": "ceaaac0d2307f55db27eae43967b3a8e"
+ },
+ "22": {
+  "format": "sachaufgaben13_bindung_v1",
+  "aufgabe": {
+   "n": 498,
+   "md5": "a3b91c34aee3a99bf4538300f0fd2268"
+  },
+  "einheit": {
+   "id": 22,
+   "md5": "91ba201a1850cad810ccde7714f8f846",
+   "thema": "gleichungen.lgs2",
+   "status": "freigegeben",
+   "version": 1,
+   "thema_id": 6
+  },
+  "trigger": "1f900da7cccc361d207f1dce89c849a0",
+  "funktionen": "ceaaac0d2307f55db27eae43967b3a8e"
+ },
+ "30": {
+  "format": "sachaufgaben13_bindung_v1",
+  "aufgabe": {
+   "n": 179,
+   "md5": "6d8812370907f471b089a5527c5a0ed7"
+  },
+  "einheit": {
+   "id": 30,
+   "md5": "fd8066e1199ba4e89e7d1b3c647b6969",
+   "thema": "raum.schraegbilder",
+   "status": "freigegeben",
+   "version": 1,
+   "thema_id": 91
+  },
+  "trigger": "1f900da7cccc361d207f1dce89c849a0",
+  "funktionen": "ceaaac0d2307f55db27eae43967b3a8e"
+ },
+ "49": {
+  "format": "sachaufgaben13_bindung_v1",
+  "aufgabe": {
+   "n": 359,
+   "md5": "f48cffd08319999a99a0a0d9f7a24320"
+  },
+  "einheit": {
+   "id": 49,
+   "md5": "fe76de4aacb92d15c71960d49b0359b3",
+   "thema": "geometrie.winkel",
+   "status": "freigegeben",
+   "version": 1,
+   "thema_id": 43
+  },
+  "trigger": "1f900da7cccc361d207f1dce89c849a0",
+  "funktionen": "ceaaac0d2307f55db27eae43967b3a8e"
+ },
+ "50": {
+  "format": "sachaufgaben13_bindung_v1",
+  "aufgabe": {
+   "n": 405,
+   "md5": "f410d2c74f5156017122edb6df9333b8"
+  },
+  "einheit": {
+   "id": 50,
+   "md5": "d389978c421b14e80a9557a113da1676",
+   "thema": "groessen.einheiten",
+   "status": "freigegeben",
+   "version": 1,
+   "thema_id": 25
+  },
+  "trigger": "1f900da7cccc361d207f1dce89c849a0",
+  "funktionen": "ceaaac0d2307f55db27eae43967b3a8e"
+ },
+ "51": {
+  "format": "sachaufgaben13_bindung_v1",
+  "aufgabe": {
+   "n": 354,
+   "md5": "ea0f6f3be77d9c86984d3bb828898dd5"
+  },
+  "einheit": {
+   "id": 51,
+   "md5": "b5715be8f2e6d74ffdc8252706e67bca",
+   "thema": "messen.flaechen",
+   "status": "freigegeben",
+   "version": 1,
+   "thema_id": 50
+  },
+  "trigger": "1f900da7cccc361d207f1dce89c849a0",
+  "funktionen": "ceaaac0d2307f55db27eae43967b3a8e"
+ },
+ "54": {
+  "format": "sachaufgaben13_bindung_v1",
+  "aufgabe": {
+   "n": 348,
+   "md5": "bade857ab9c14cf9640bb5c029150055"
+  },
+  "einheit": {
+   "id": 54,
+   "md5": "867908f96071ef0444473edcc0a99dbd",
+   "thema": "abbildungen.kongruenz",
+   "status": "freigegeben",
+   "version": 1,
+   "thema_id": 46
+  },
+  "trigger": "1f900da7cccc361d207f1dce89c849a0",
+  "funktionen": "ceaaac0d2307f55db27eae43967b3a8e"
+ },
+ "58": {
+  "format": "sachaufgaben13_bindung_v1",
+  "aufgabe": {
+   "n": 267,
+   "md5": "778ee8a8b538a3ab0d237fc0406684dc"
+  },
+  "einheit": {
+   "id": 58,
+   "md5": "e81f724a5e769d564d0d940e8ec3c5dd",
+   "thema": "geometrie.kreis",
+   "status": "freigegeben",
+   "version": 1,
+   "thema_id": 45
+  },
+  "trigger": "1f900da7cccc361d207f1dce89c849a0",
+  "funktionen": "ceaaac0d2307f55db27eae43967b3a8e"
+ },
+ "68": {
+  "format": "sachaufgaben13_bindung_v1",
+  "aufgabe": {
+   "n": 267,
+   "md5": "d52c45a2fd2fb3ba02ee19db30fa8d8b"
+  },
+  "einheit": {
+   "id": 68,
+   "md5": "060f8e22a6ded389056a4e64310c4944",
+   "thema": "abbildungen.determinanten2",
+   "status": "freigegeben",
+   "version": 1,
+   "thema_id": 74
+  },
+  "trigger": "1f900da7cccc361d207f1dce89c849a0",
+  "funktionen": "ceaaac0d2307f55db27eae43967b3a8e"
+ }
+}

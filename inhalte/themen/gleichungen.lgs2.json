@@ -9932,6 +9932,46 @@
    },
    "c": "((2) - (1)) / ((-2) - (2))",
    "w": "−2x + 1 = 2x + 2 ⇔ −4x = 1 ⇔ x = −0,25."
+  },
+  {
+   "l": "loesung_parameter",
+   "t": "loesung_parameter",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "zahl",
+   "f": {
+    "text": "Ein Elektriker verlangt 30 € für die Anfahrt und 40 € pro Stunde. Eine Elektrikerin verlangt nichts für die Anfahrt, aber k € pro Stunde. Für k = 50: Nach wie vielen Stunden kosten beide gleich viel?"
+   },
+   "o": {
+    "wert": 3,
+    "einheit": "Stunden"
+   },
+   "c": "30 / (50 - 40)",
+   "w": "40x + 30 = 50x ⇒ (50 − 40) · x = 30 ⇒ x = 30 : 10 = 3 Stunden. Probe: 40 · 3 + 30 = 150 und 50 · 3 = 150.",
+   "h": "Stelle für beide die Kosten nach x Stunden auf und setze sie gleich."
+  },
+  {
+   "l": "loesung_parameter",
+   "t": "loesung_parameter",
+   "p": "uebung",
+   "s": 3,
+   "g": "transfer",
+   "y": "auswahl",
+   "f": {
+    "text": "Zwei große Wasserbecken werden gleichzeitig gefüllt. In Becken A sind schon 20 Liter, pro Minute kommen 8 Liter dazu. Becken B ist leer, pro Minute kommen k Liter dazu. Für welche k ist nach einiger Zeit in beiden Becken genau gleich viel Wasser?"
+   },
+   "a": [
+    "für jedes k über 0",
+    "nur für k = 8",
+    "nur für k > 8",
+    "nur für k < 8"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "8x + 20 = k · x ⇒ (k − 8) · x = 20 ⇒ x = 20 : (k − 8). Für k = 8 steht da 0 · x = 20: keine Lösung. Für k < 8 wäre x negativ. Nur für k > 8 gibt es einen Zeitpunkt x > 0.",
+   "h": "Stelle die Gleichung für die Zeit x auf. Wann ist der Term vor x null, wann wird x negativ?"
   }
  ],
  "offen": [

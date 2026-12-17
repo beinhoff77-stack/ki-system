@@ -8460,6 +8460,42 @@
    },
    "w": "Aus y = q · x und x · y = k folgt q · x² = k: Für x > 0 gibt es nur ein x. Eine Zuordnung kann also nicht zugleich direkt und indirekt proportional sein, außer mit einem einzigen Paar.",
    "h": "Setze y = q · x in x · y = k ein."
+  },
+  {
+   "l": "dreisatz",
+   "t": "rechnen",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "zahl",
+   "f": {
+    "text": "Der Heuvorrat eines Reitstalls reicht für 12 Pferde genau 15 Tage. Jedes Pferd frisst täglich gleich viel. Wie viele Tage reicht derselbe Vorrat für 9 Pferde?"
+   },
+   "o": {
+    "wert": 20,
+    "einheit": "Tage"
+   },
+   "c": "12 * 15 / 9",
+   "w": "Ein Pferd: 15 · 12 = 180 Tage. 9 Pferde: 180 : 9 = 20 Tage.",
+   "h": "Über die Einheit: Wie lange reicht der Vorrat für ein Pferd allein?"
+  },
+  {
+   "l": "dreisatz",
+   "t": "rechnen",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "zahl",
+   "f": {
+    "text": "Für die Klassenfahrt wird ein Bus gemietet. Der Bus kostet immer gleich viel, egal wie viele mitfahren. Bei 24 Kindern zahlt jedes Kind 15 €. Wie viel zahlt jedes Kind, wenn 30 Kinder mitfahren?"
+   },
+   "o": {
+    "wert": 12,
+    "einheit": "€"
+   },
+   "c": "24 * 15 / 30",
+   "w": "Der Bus kostet 24 · 15 € = 360 €. Bei 30 Kindern: 360 € : 30 = 12 €.",
+   "h": "Wie viel kostet der Bus insgesamt?"
   }
  ],
  "offen": [

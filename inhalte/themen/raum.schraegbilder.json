@@ -9320,6 +9320,86 @@
      3
     ]
    }
+  },
+  {
+   "l": "lage",
+   "t": "lage",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "auswahl",
+   "f": {
+    "text": "Eine Turnhalle hat die Form eines Quaders. Ein Seil ist am Boden entlang der vorderen Wand gespannt (von links nach rechts). An der Decke hängt eine Leuchtröhre entlang der rechten Seitenwand (von vorne nach hinten). Wie liegen die Geraden von Seil und Leuchtröhre zueinander?"
+   },
+   "a": [
+    "parallel",
+    "schneiden sich",
+    "windschief",
+    "identisch"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Das Seil läuft quer, die Leuchtröhre nach hinten: nicht parallel. Das Seil liegt am Boden, die Leuchtröhre an der Decke: kein gemeinsamer Punkt. Also windschief.",
+   "h": "Haben die beiden dieselbe Richtung? Gibt es einen Punkt, der auf beiden liegt?"
+  },
+  {
+   "l": "lage",
+   "t": "lage",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "auswahl",
+   "f": {
+    "text": "Ein Bücherregal hat die Form eines Quaders. Betrachte die vordere Kante des obersten Bretts und die hintere Kante des untersten Bretts. Beide Kanten laufen von links nach rechts. Wie liegen die Geraden durch diese Kanten zueinander?"
+   },
+   "a": [
+    "windschief",
+    "schneiden sich",
+    "identisch",
+    "parallel"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Beide Kanten laufen von links nach rechts: gleiche Richtung. Sie liegen an verschiedenen Stellen (oben vorne und unten hinten) und haben keinen gemeinsamen Punkt. Also parallel.",
+   "h": "Haben die beiden dieselbe Richtung? Gibt es einen Punkt, der auf beiden liegt?"
+  },
+  {
+   "l": "pyramide",
+   "t": "pyramide",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "zahl",
+   "f": {
+    "text": "Ein Zelt hat die Form einer Pyramide mit einem sechseckigen Boden. An jeder Kante des Zeltes verläuft eine Stange – auch am Boden. Wie viele Stangen hat das Zelt?"
+   },
+   "o": {
+    "wert": 12,
+    "einheit": "Stangen"
+   },
+   "c": "2 * 6",
+   "w": "Sechseck-Pyramide: 6 Kanten am Boden und 6 Seitenkanten zur Spitze, zusammen 2 · 6 = 12 Stangen.",
+   "h": "Zähle die Kanten am Boden und die Kanten zur Spitze getrennt."
+  },
+  {
+   "l": "pyramide",
+   "t": "pyramide",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "zahl",
+   "f": {
+    "text": "Ein Lampenschirm hat die Form einer Pyramide mit achteckiger Grundfläche. Jede Fläche wird einzeln aus Papier ausgeschnitten, auch die Grundfläche. Wie viele Papierteile sind das?"
+   },
+   "o": {
+    "wert": 9,
+    "einheit": "Papierteile"
+   },
+   "c": "8 + 1",
+   "w": "Achteck-Pyramide: 8 Dreiecke als Seitenflächen und 1 Grundfläche, zusammen 8 + 1 = 9 Papierteile.",
+   "h": "Wie viele Dreiecke treffen sich an der Spitze? Vergiss die Grundfläche nicht."
   }
  ],
  "offen": [

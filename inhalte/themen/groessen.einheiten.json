@@ -7008,6 +7008,56 @@
     "text": "Stimmt das? „8,90 € = 8 € 90 ct“"
    },
    "w": "Ja, zwei Stellen nach dem Komma sind Cent."
+  },
+  {
+   "l": "zeit",
+   "t": "zeit",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "luecken",
+   "f": {
+    "text": "Ein Regionalzug fährt um 9:47 Uhr ab und kommt um 12:05 Uhr an. Wie lange dauert die Fahrt?",
+    "schablone": "□ h □ min",
+    "hinweis": "Erst die Stunden, dann die Minuten."
+   },
+   "o": {
+    "werte": [
+     2,
+     18
+    ]
+   },
+   "c": [
+    "(12 * 60 + 5 - (9 * 60 + 47)) // 60",
+    "(12 * 60 + 5 - (9 * 60 + 47)) % 60"
+   ],
+   "w": "Bis 10:00 Uhr sind es 13 min. Von 10:00 Uhr bis 12:00 Uhr: 2 h. Bis 12:05 Uhr: 5 min. Zusammen 2 h 18 min.",
+   "h": "Rechne zuerst bis zur nächsten vollen Stunde."
+  },
+  {
+   "l": "zeit",
+   "t": "zeit",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "luecken",
+   "f": {
+    "text": "Ein Fußballspiel beginnt um 15:30 Uhr. Es dauert zweimal 45 Minuten, dazwischen sind 15 Minuten Pause. Wann ist das Spiel zu Ende?",
+    "schablone": "□:□ Uhr",
+    "hinweis": "Stunde ins erste Feld, Minuten ins zweite."
+   },
+   "o": {
+    "werte": [
+     17,
+     15
+    ]
+   },
+   "c": [
+    "(15 * 60 + 30 + 2 * 45 + 15) // 60",
+    "(15 * 60 + 30 + 2 * 45 + 15) % 60"
+   ],
+   "w": "2 · 45 min + 15 min = 105 min = 1 h 45 min. 15:30 Uhr + 1 h = 16:30 Uhr, + 45 min = 17:15 Uhr.",
+   "h": "Wie viele Minuten vergehen insgesamt? Über 60 min gibt es eine Stunde mehr."
   }
  ],
  "offen": [

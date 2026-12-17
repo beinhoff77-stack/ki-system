@@ -74,7 +74,7 @@ TRGQ = """select md5(string_agg(c.relname || '.' || t.tgname || '.' || t.tgenabl
 
 
 def vorlage():
-    sql = Path('/tmp/h3_t3_nachbau' + SUF + '.sql'); sys.argv = [sys.argv[0]] + KEYS
+    sql = Path('/tmp/h3_t3_nachbau' + SUF + '.sql')
     import io, contextlib
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):

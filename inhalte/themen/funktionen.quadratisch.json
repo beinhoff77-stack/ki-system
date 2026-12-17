@@ -22,6 +22,7 @@
     "lernziele": [
      "scheitel",
      "parameter",
+     "strecken",
      "spiegeln",
      "umformen"
     ]
@@ -224,6 +225,119 @@
      ],
      "punkte": []
     }
+   },
+   {
+    "lernziel": "strecken",
+    "titel": "Der Streckfaktor a",
+    "regel": "Für eine Parabel y = a · x² gilt a ≠ 0. Aus einem Punkt mit x ≠ 0 erhältst du a = y : x². Je größer |a|, desto ⟦enger⟧ ist die Parabel; ein negatives a öffnet sie nach unten.",
+    "bild": {
+     "typ": "koordinaten",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -9,
+      9
+     ],
+     "graphen": [
+      {
+       "art": "poly",
+       "k": [
+        0,
+        0,
+        1
+       ],
+       "name": "y = x²"
+      },
+      {
+       "art": "poly",
+       "k": [
+        0,
+        0,
+        2
+       ],
+       "name": "y = 2x²"
+      },
+      {
+       "art": "poly",
+       "k": [
+        0,
+        0,
+        -0.5
+       ],
+       "name": "y = −0,5x²"
+      }
+     ]
+    },
+    "schritte": [
+     {
+      "text": "Gegeben: Die Parabel y = a · x² geht durch P(2 | 6). Setze P ein: 6 = a · 2² = a · 4.",
+      "bild": {
+       "punkte": [
+        {
+         "x": 2,
+         "y": 6,
+         "name": "P(2 | 6)"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Teile durch x²: a = 6 : 4 = ⟦1,5⟧. Wegen 1,5 > 1 ist die Parabel enger als y = x².",
+      "bild": {
+       "graphen": [
+        {
+         "art": "poly",
+         "k": [
+          0,
+          0,
+          1
+         ],
+         "name": "y = x²"
+        },
+        {
+         "art": "poly",
+         "k": [
+          0,
+          0,
+          1.5
+         ],
+         "name": "y = 1,5x²"
+        }
+       ],
+       "punkte": [
+        {
+         "x": 2,
+         "y": 6,
+         "name": "P(2 | 6)"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Umgekehrt: Für y = 1,5x² an der Stelle x = −2 quadrierst du zuerst: (−2)² = 4. Dann mal 1,5: y = ⟦6⟧."
+     },
+     {
+      "text": "Zwei Parabeln vergleichst du über den Betrag von a: Bei y = −4x² und y = 3x² ist |−4| = 4 größer als 3. Also ist y = −4x² die engere (und nach unten geöffnet)."
+     }
+    ],
+    "fehler": "y = 2x² für x = −2 nicht als (2 · (−2))² = 16 rechnen. Erst ⟦quadrieren⟧: (−2)² = 4, dann mal 2: y = 8.",
+    "einstieg": "Zwei Scheinwerfer-Spiegel haben beide die Form y = a · x², aber der eine ist viel enger gebogen. Die Zahl a, der ⟦Streckfaktor⟧, legt fest, wie eng oder weit die Parabel ist. Du lernst, a aus einem Punkt zu berechnen.",
+    "woerter": [
+     [
+      "Streckfaktor",
+      "die Zahl a in y = a · x²; sie bestimmt, wie eng oder weit die Parabel ist"
+     ],
+     [
+      "enger und weiter",
+      "enger: |a| > 1, die y-Werte wachsen schneller; weiter: |a| < 1"
+     ],
+     [
+      "Betrag",
+      "der Abstand zur 0 ohne Vorzeichen: |−4| = 4"
+     ]
+    ]
    },
    {
     "lernziel": "spiegeln",
@@ -928,12 +1042,20 @@
     "lernziele": [
      "spiegeln"
     ]
+   },
+   {
+    "k": "strecken",
+    "text": "Streckfaktor a bestimmen und vergleichen",
+    "lernziele": [
+     "strecken"
+    ]
    }
   ],
   "bewertung": {
    "lernziele_pflicht": [
     "scheitel",
     "parameter",
+    "strecken",
     "umformen",
     "nullstellen",
     "punkte",
@@ -3058,6 +3180,618 @@
    "h": "Setze (0 | 0) ein und überlege, welche Paare passen.",
    "l": "parameter",
    "t": "parameter",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Berechne den y-Wert von y = 0,25x² an der Stelle x = −2."
+   },
+   "o": {
+    "wert": 1
+   },
+   "c": "(1/4) * (-2) ** 2",
+   "w": "y = 0,25 · (−2)² = 0,25 · 4 = 1.",
+   "h": "Erst quadrieren, dann mit a multiplizieren.",
+   "g": "direkt"
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 1,
+   "y": "zahl",
+   "f": {
+    "text": "Berechne den y-Wert von y = 0,25x² an der Stelle x = 1."
+   },
+   "o": {
+    "wert": 0.25
+   },
+   "c": "(1/4) * (1) ** 2",
+   "w": "y = 0,25 · 1² = 0,25 · 1 = 0,25.",
+   "h": "Erst quadrieren, dann mit a multiplizieren.",
+   "g": "direkt"
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "Wie sieht die Parabel y = −0,25x² im Vergleich zur Normalparabel aus?"
+   },
+   "a": [
+    "gestaucht",
+    "gestreckt",
+    "nach unten geöffnet, gestaucht",
+    "nach unten geöffnet, gestreckt"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "a = −0,25: a < 0 heißt nach unten geöffnet; |a| < 1: gestaucht.",
+   "h": "Schau auf das Vorzeichen und auf den Betrag von a.",
+   "g": "erkennen"
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Parabel y = a · x² geht durch P(−4 | −16). Berechne a."
+   },
+   "o": {
+    "wert": -1
+   },
+   "c": "-16 / (-4) ** 2",
+   "w": "−16 = a · (−4)² = a · 16 ⇒ a = −16 : 16 = −1.",
+   "h": "Setze P ein und teile durch x².",
+   "g": "umkehr"
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 1,
+   "y": "auswahl",
+   "f": {
+    "text": "Wie sieht die Parabel y = 1,5x² im Vergleich zur Normalparabel aus?"
+   },
+   "a": [
+    "nach unten geöffnet, gestreckt",
+    "gestreckt",
+    "nach unten geöffnet, weder gestreckt noch gestaucht",
+    "nach unten geöffnet, gestaucht"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "a = 1,5: |a| > 1: gestreckt.",
+   "h": "Schau auf das Vorzeichen und auf den Betrag von a.",
+   "g": "erkennen"
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Parabel y = a · x² geht durch P(2 | −12). Berechne a."
+   },
+   "o": {
+    "wert": -3
+   },
+   "c": "-12 / (2) ** 2",
+   "w": "−12 = a · 2² = a · 4 ⇒ a = −12 : 4 = −3.",
+   "h": "Setze P ein und teile durch x².",
+   "g": "umkehr"
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Die gezeichnete Parabel hat die Form y = a · x². Lies einen Punkt mit ganzen Koordinaten ab und bestimme a. Gib a als Bruch an.",
+    "schablone": "□/□",
+    "hinweis": "Zähler und Nenner (gekürzt); Minus in den Zähler; ganze Zahl mit Nenner 1.",
+    "grafik": {
+     "typ": "koordinaten",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -1,
+      9
+     ],
+     "graphen": [
+      {
+       "art": "poly",
+       "k": [
+        0.0,
+        0.0,
+        0.25
+       ],
+       "name": ""
+      }
+     ]
+    }
+   },
+   "o": {
+    "werte": [
+     1,
+     4
+    ]
+   },
+   "w": "Zum Beispiel P(−2 | 1): a = 1 : 4 = 1/4.",
+   "h": "Suche einen Punkt auf einem Kästchenkreuz und teile y durch x².",
+   "c": [
+    "1",
+    "4"
+   ],
+   "g": "darstellung"
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Parabel ist enger: y = −x² oder y = 0,5x²?"
+   },
+   "a": [
+    "Das hängt vom Vorzeichen ab.",
+    "y = 0,5x²",
+    "Beide sind gleich weit.",
+    "y = −x²"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Entscheidend ist der Betrag: |−1| = 1, |0,5| = 0,5. Größerer Betrag heißt enger.",
+   "h": "Vergleiche die Beträge von a.",
+   "g": "begruenden"
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Die gezeichnete Parabel hat die Form y = a · x². Lies einen Punkt mit ganzen Koordinaten ab und bestimme a. Gib a als Bruch an.",
+    "schablone": "□/□",
+    "hinweis": "Zähler und Nenner (gekürzt); Minus in den Zähler; ganze Zahl mit Nenner 1.",
+    "grafik": {
+     "typ": "koordinaten",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -1,
+      9
+     ],
+     "graphen": [
+      {
+       "art": "poly",
+       "k": [
+        0.0,
+        0.0,
+        0.5
+       ],
+       "name": ""
+      }
+     ]
+    }
+   },
+   "o": {
+    "werte": [
+     1,
+     2
+    ]
+   },
+   "w": "Zum Beispiel P(2 | 2): a = 2 : 4 = 1/2.",
+   "h": "Suche einen Punkt auf einem Kästchenkreuz und teile y durch x².",
+   "c": [
+    "1",
+    "2"
+   ],
+   "g": "darstellung"
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 3,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Parabel ist enger: y = 1,5x² oder y = 2x²?"
+   },
+   "a": [
+    "y = 2x²",
+    "Beide sind gleich weit.",
+    "y = 1,5x²",
+    "Das hängt vom Vorzeichen ab."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Entscheidend ist der Betrag: |1,5| = 1,5, |2| = 2. Größerer Betrag heißt enger.",
+   "h": "Vergleiche die Beträge von a.",
+   "g": "begruenden"
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "test",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Parabel y = a · x² geht durch P(4 | −8). Berechne a."
+   },
+   "o": {
+    "wert": -0.5
+   },
+   "c": "-8 / (4) ** 2",
+   "w": "−8 = a · 4² = a · 16 ⇒ a = −8 : 16 = −0,5."
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "korrektur",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Wie sieht die Parabel y = −2x² im Vergleich zur Normalparabel aus?"
+   },
+   "a": [
+    "gestaucht",
+    "nach unten geöffnet, weder gestreckt noch gestaucht",
+    "nach unten geöffnet, gestreckt",
+    "nach unten geöffnet, gestaucht"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "a = −2: a < 0 heißt nach unten geöffnet; |a| > 1: gestreckt."
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Parabel y = a · x² geht durch P(−1 | −0,5). Berechne a."
+   },
+   "o": {
+    "wert": -0.5
+   },
+   "c": "(-1/2) / (-1) ** 2",
+   "w": "−0,5 = a · (−1)² = a · 1 ⇒ a = −0,5 : 1 = −0,5."
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "korrektur",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Wie sieht die Parabel y = 2x² im Vergleich zur Normalparabel aus?"
+   },
+   "a": [
+    "gestreckt",
+    "nach unten geöffnet, gestaucht",
+    "gestaucht",
+    "nach unten geöffnet, gestreckt"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "a = 2: |a| > 1: gestreckt."
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Parabel y = a · x² geht durch P(−4 | −4). Berechne a."
+   },
+   "o": {
+    "wert": -0.25
+   },
+   "c": "-4 / (-4) ** 2",
+   "w": "−4 = a · (−4)² = a · 16 ⇒ a = −4 : 16 = −0,25."
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Wie sieht die Parabel y = −x² im Vergleich zur Normalparabel aus?"
+   },
+   "a": [
+    "gestaucht",
+    "nach unten geöffnet, gestaucht",
+    "gestreckt",
+    "nach unten geöffnet, weder gestreckt noch gestaucht"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "a = −1: a < 0 heißt nach unten geöffnet; |a| = 1: gleiche Form."
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Parabel y = a · x² geht durch P(3 | 13,5). Berechne a."
+   },
+   "o": {
+    "wert": 1.5
+   },
+   "c": "(27/2) / (3) ** 2",
+   "w": "13,5 = a · 3² = a · 9 ⇒ a = 13,5 : 9 = 1,5."
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Parabel y = a · x² geht durch P(−1 | 1,5). Berechne a."
+   },
+   "o": {
+    "wert": 1.5
+   },
+   "c": "(3/2) / (-1) ** 2",
+   "w": "1,5 = a · (−1)² = a · 1 ⇒ a = 1,5 : 1 = 1,5."
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Parabel y = a · x² geht durch P(2 | −2). Berechne a."
+   },
+   "o": {
+    "wert": -0.5
+   },
+   "c": "-2 / (2) ** 2",
+   "w": "−2 = a · 2² = a · 4 ⇒ a = −2 : 4 = −0,5."
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Wie sieht die Parabel y = −3x² im Vergleich zur Normalparabel aus?"
+   },
+   "a": [
+    "nach unten geöffnet, gestaucht",
+    "nach unten geöffnet, gestreckt",
+    "gestaucht",
+    "nach unten geöffnet, weder gestreckt noch gestaucht"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "a = −3: a < 0 heißt nach unten geöffnet; |a| > 1: gestreckt."
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Brückenbogen hat die Form y = a · x² mit dem Scheitel oben im Ursprung. Er ist 20 m breit und 5 m hoch. Berechne a."
+   },
+   "o": {
+    "wert": -0.05
+   },
+   "c": "-5/10**2",
+   "w": "Die Enden liegen bei (10 | −5) und (−10 | −5). −5 = a · 100 ⇒ a = −0,05.",
+   "h": "Zeichne eine Skizze: Wo liegen die Enden des Bogens?",
+   "g": "einkleidung"
+  },
+  {
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Parabel y = a · x² geht durch P(2 | 3). Welchen y-Wert hat sie an der Stelle x = −4?"
+   },
+   "o": {
+    "wert": 12
+   },
+   "c": "3/2**2*(-4)**2",
+   "w": "a = 3 : 4 = 0,75. Bei x = −4: 0,75 · 16 = 12.",
+   "h": "Bestimme zuerst a.",
+   "g": "mehrschritt"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Jemand sagt: „y = 0,5x² ist enger als die Normalparabel, weil 0,5 kleiner als 1 ist.“ Was stimmt?"
+   },
+   "a": [
+    "Falsch: Bei 0,5 werden alle y-Werte halbiert, die Parabel ist weiter (gestaucht).",
+    "Richtig.",
+    "Falsch: Sie ist genauso weit.",
+    "Falsch: Sie ist nach unten geöffnet."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Bei x = 2: Normalparabel 4, y = 0,5x² nur 2. Die Parabel steigt langsamer, sie ist weiter.",
+   "h": "Vergleiche die y-Werte bei x = 2.",
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 3,
+   "g": "fehler"
+  },
+  {
+   "y": "auswahl",
+   "f": {
+    "text": "Für welche a ist y = a · x² nach unten geöffnet und weiter als die Normalparabel?"
+   },
+   "a": [
+    "für 0 < a < 1",
+    "für a < −1",
+    "für −1 < a < 0",
+    "für a > 1"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Nach unten geöffnet: a < 0. Weiter (gestaucht): Betrag von a kleiner als 1. Zusammen −1 < a < 0.",
+   "h": "Zwei Bedingungen: Vorzeichen und Betrag.",
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 3,
+   "g": "parameter"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Eine Satellitenschüssel hat im Querschnitt die Form y = a · x² (in cm, tiefster Punkt im Ursprung). Sie ist 60 cm breit und 9 cm tief. Berechne a."
+   },
+   "o": {
+    "wert": 0.01
+   },
+   "c": "9 / 900",
+   "w": "Der Rand liegt bei x = 30 und y = 9: 9 = a · 900 ⇒ a = 0,01.",
+   "h": "Wo liegt der Rand der Schüssel im Koordinatensystem?",
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 3,
+   "g": "transfer"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Die Parabel y = 2x² und die Gerade y = 8 schneiden sich zweimal. Wie weit liegen die Schnittpunkte auseinander?"
+   },
+   "o": {
+    "wert": 4
+   },
+   "c": "2 - (-2)",
+   "w": "2x² = 8 ⇒ x² = 4 ⇒ x = ±2. Abstand 2 − (−2) = 4.",
+   "h": "Setze 2x² = 8.",
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 3,
+   "g": "verknuepfen"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Die Parabel y = a · x² geht durch Q(−1 | 0,5). Welchen y-Wert hat sie bei x = 3?"
+   },
+   "o": {
+    "wert": 4.5
+   },
+   "c": "0.5 * 9",
+   "w": "Aus 0,5 = a · 1 folgt a = 0,5. Bei x = 3: 0,5 · 9 = 4,5.",
+   "h": "Bestimme zuerst a.",
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 3,
+   "g": "rueckwaerts"
+  },
+  {
+   "y": "luecken",
+   "f": {
+    "text": "Die Parabel y = a · x² geht durch P(4 | −8). a) Gib a als Bruch an (Zähler über Nenner, Vorzeichen in den Zähler). b) Ist sie nach oben (1) oder nach unten (2) geöffnet? c) Welchen y-Wert hat sie bei x = −2?",
+    "schablone": "a) □/□; b) □; c) □",
+    "hinweis": "Je Lücke eine ganze Zahl."
+   },
+   "o": {
+    "werte": [
+     -1,
+     2,
+     2,
+     -2
+    ]
+   },
+   "c": [
+    "-1",
+    "2",
+    "2",
+    "-1 / 2 * 4"
+   ],
+   "w": "a) −8 = a · 16 ⇒ a = −1/2. b) a < 0: nach unten. c) −½ · 4 = −2.",
+   "h": "Setze P ein.",
+   "l": "strecken",
+   "t": "strecken",
+   "p": "uebung",
+   "s": 3,
+   "g": "pruefung"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Die Gerade y = 16 schneidet die Parabeln y = x² und y = 4x². Um wie viel ist die Sehne (Strecke zwischen den Schnittpunkten) auf y = x² länger als auf y = 4x²?"
+   },
+   "o": {
+    "wert": 4
+   },
+   "c": "8 - 4",
+   "w": "x² = 16 ⇒ x = ±4, Sehne 8. 4x² = 16 ⇒ x = ±2, Sehne 4. Unterschied 4. Der Faktor 4 macht die Parabel in x-Richtung halb so breit.",
+   "h": "Berechne beide Sehnen.",
+   "l": "strecken",
+   "t": "strecken",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel"
+  },
+  {
+   "y": "zahl",
+   "f": {
+    "text": "Für welches a schneidet die Parabel y = a · x² die Gerade y = 2x außer im Ursprung genau bei x = 4?"
+   },
+   "o": {
+    "wert": 0.5
+   },
+   "c": "8 / 16",
+   "w": "Bei x = 4 hat die Gerade y = 8. Also a · 16 = 8 ⇒ a = 0,5. Probe: 0,5x² = 2x ⇒ x(0,5x − 2) = 0 ⇒ x = 0 oder x = 4.",
+   "h": "Welchen y-Wert hat die Gerade bei x = 4?",
+   "l": "strecken",
+   "t": "strecken",
    "p": "bonus",
    "s": 3,
    "g": "knobel"

@@ -10049,8 +10049,20 @@ test('App-20 Schritt 2 (Rückverweise 2): veraltete Reisekarte – der Link öff
 // Rückverweise über alte und neue Stände von Datenbank und Datei. Nachgestellt nach den echten Feldern (Abfrage der Datenbank, nur lesend, 17.12.):
 // Thema 26 ist geteilt – Thema 26 = Teil 1 (teil_stamm 26, Einheit 67: einheit … aenderung), Thema 276 = Teil 2 (teil_stamm 26, Einheit 304: erkennen … faktor);
 // Thema 35 ist ungeteilt (Einheit 19). Geplant: Einheit 67 neue Etappe „einheitsrate“ auf Platz 5, Einheit 19 neue Etappe „strecken“ auf Platz 3.
-// „Datei alt“ ist die echte daten/regelbezug.json; „Datei neu“ entsteht nur hier im Test (neue Etappe eingetragen, Nummern dahinter verschoben).
-const RV_ECHT = JSON.parse(fs.readFileSync(path.join(root, 'daten/regelbezug.json'), 'utf8'));
+// Seit dem Nachziehen der Datei (Zweig helfer-regeln26) kennt die echte daten/regelbezug.json beide neuen Etappen. „Datei alt“ ist deshalb der Stand davor,
+// hier aus der echten Datei zurückgerechnet (neue Etappe heraus, Nummern dahinter zurück) und vom Test ausgeliefert; „Datei neu“ entsteht wie bisher nur
+// hier im Test (Probe-Etappe eingetragen, Nummern dahinter verschoben).
+const RV_DATEI = JSON.parse(fs.readFileSync(path.join(root, 'daten/regelbezug.json'), 'utf8'));
+const RV_NEU_IN_DATEI = [[26, 'einheitsrate', 10], [35, 'strecken', 3]]; // Thema, Lernziel, Nummer im Grundthema (Datei zählt über alle Teile des Themas)
+function rvDateiAlt(B0) {
+  const B = structuredClone(B0);
+  for (const [thema, lz, nrSoll] of RV_NEU_IN_DATEI) { const k = B.karten[thema]?.[lz]; assert.ok(k, `daten/regelbezug.json: Etappe ${lz} (Thema ${thema}) fehlt`);
+    const i = B.etappen[k].findIndex((x) => x[0] === thema && x[2] === lz); assert.equal(B.etappen[k][i][1], nrSoll, `daten/regelbezug.json: Nummer von ${lz}`);
+    B.etappen[k].splice(i, 1); delete B.karten[thema][lz];
+    for (const x of Object.values(B.etappen).flat()) if (x[0] === thema && x[1] > nrSoll) x[1]--; }
+  return B;
+}
+const RV_ECHT = rvDateiAlt(RV_DATEI);
 const RV = {
   67: { einheit: 67, thema: 26, klasse: 5, kennung: 'rr.verhaeltnis', alt: ['einheit', 'dreisatz', 'geschickt', 'verhaeltnis', 'sach', 'aenderung'], neuLz: 'einheitsrate', neuTitel: 'Probe-Etappe Einheitsrate', platz: 5,
     erste: 'dreisatz', letzte: 'aenderung', teil: { nr: 1, von: 2, stamm: 26 }, anderer: { einheit: 304, thema: 276, teil: { nr: 2, von: 2, stamm: 26 }, liste: ['erkennen', 'vervielfachen', 'pruefen', 'graph', 'faktor'] } },
@@ -10082,7 +10094,7 @@ async function rvSetup(t, { klasse, datei = null }) {
   };
   const r = await setup(t, { gestaltung: 'tag', rolle: 'kind', anpassen });
   await r.page.route('**/functions/v1/lernen-api/**', (x) => (db.offline ? x.abort('internetdisconnected') : x.fallback())); // offline: der Abruf kommt nicht an
-  if (datei) await r.page.route('**/daten/regelbezug.json*', (x) => x.fulfill({ contentType: 'application/json', body: JSON.stringify(datei) }));
+  await r.page.route('**/daten/regelbezug.json*', (x) => x.fulfill({ contentType: 'application/json', body: JSON.stringify(datei || RV_ECHT) })); // ohne Angabe: „Datei alt“
   return { ...r, db };
 }
 // Städte wie vom Server: Nummer = Platz in der Etappenliste, Name hier nach dem Lernziel (so zeigt die Überschrift, zu welchem Lernziel die Stadt gehört)

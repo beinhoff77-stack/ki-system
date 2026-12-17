@@ -362,6 +362,13 @@
    "begruendung": "Aus P(a | b) wird P′(b | a): x und y werden getauscht, das Spiegeln an y = x ist nur die Zeichnung dazu."
   }
  },
+ "funktionen.quadratisch": {
+  "strecken": {
+   "regel": "id.funktionen.gleichung_form",
+   "weitere": [],
+   "begruendung": "Der Streckfaktor a in y = a · x² verrät in der Gleichung, wie eng oder weit und in welche Richtung die Parabel geöffnet ist; a wird aus einem Punkt der Gleichung berechnet („Die Gleichung verrät die Form“)."
+  }
+ },
  "funktionen.umkehr": {
   "umkehrbar": {
    "regel": "id.funktionen.zuordnung",
@@ -531,6 +538,13 @@
     "id.verhaeltnisse.wert_fuer_eins"
    ],
    "begruendung": "Verhältnisgleichungen aufstellen und lösen: Das Kind bestimmt aus dem bekannten Paar den Wert für eins (Gramm Mehl je Pizza) und rechnet damit weiter, wie bei „Verhältnis (Dreisatz)“; der Fehler „addiert statt mit dem Faktor gerechnet“ ist dort als Fehlbild beschrieben."
+  },
+  "einheitsrate": {
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "weitere": [
+    "rr.verhaeltnis"
+   ],
+   "begruendung": "Preis oder Weg pro Einheit ausrechnen und Angebote vergleichen heißt „erst auf eins, dann auf viele“: Das Kind bestimmt den Wert für eins (Preis pro 100 g, km pro Stunde) und vergleicht oder rechnet damit weiter."
   }
  },
  "messen.flaechen": {

@@ -94,3 +94,6 @@ Die sechs Themen-Dateien sind nachgezogen (`--themen`, Stand NACH dem Einspielen
 - Nie gegen die echte Datenbank gelaufen (dort nur SELECT). thema, block, reise_land sind im Nachbau gekürzt; übrige Aufgaben und Kinderdaten synthetisch.
 - Städte aus der lokalen GeoNames-Kopie (Python-Paket geonamescache 3.0.2), nicht online gegengeprüft; keine der Nummern steht in schule.reise_stadt (SELECT 17.12.).
 - Überschneidungen der Entwurfs-Etappen mit vorhandenen Etappen (exp_log mit logfunktion; sachaufgabe Stufe 1 mit deuten) wurden nicht bereinigt.
+
+## Nachweise vom 17.12. abends (Gesamtmanifest)
+Siehe `h3-luecken-t3-manifest.md`: Nachrechnen 305 von 305 zweifach (`h3-luecken-t3-nachrechnen.json`), Unsichtbar-Nachweis und Wirkung von Paket S mit den echten Funktionstexten, Abruf-Weg für alle 36 Dateien, Soll-/Ist-Abgleich je Schritt, Bewertung der Überschneidungen. Die Paketdateien sind unverändert.

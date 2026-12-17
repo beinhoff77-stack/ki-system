@@ -1,0 +1,212 @@
+{
+ "_hinweis": "Zahlen-Zeile (ZAHLEN) des Laufs von tools/tests/h3_luecken_t3_wege_test.py am 17.12.2026 (233 OK, 0 Fehler); Nachbau mit echten Funktionstexten, erfundene Kinder. Wird vom Manifest-Erzeuger gelesen.",
+ "zahlen": {
+  "25": {
+   "flugtest_fragen_vorher": 8,
+   "flugtest_vorher_alles_richtig_einheit_abgeschlossen[gym_by]": true,
+   "testkonto_antwort_unsichtbar": "gewertet (Paket S bricht dann ab)",
+   "etappen": "8 -> 10",
+   "test_aufgaben_frei": "10",
+   "pflichtziele[gym_by]": "8 -> 10",
+   "neue_pflicht[gym_by]": [
+    "gerundet",
+    "klammer"
+   ],
+   "neue_kuer[gym_by]": [],
+   "fertig_thema_stand[gym_by]": "erledigt -> laeuft",
+   "fertig_ort_abgeschlossen[gym_by]": "True -> False",
+   "fertig_test_art[gym_by]": "None -> nachtrag",
+   "geaendert_cockpit_misch[gym_by]": [],
+   "bereit_wartet_auf[gym_by]": [
+    "gerundet",
+    "klammer"
+   ],
+   "flugtest_fragen_nachher[gym_by]": 10,
+   "flugtest_neue_fragen[gym_by]": 2,
+   "nachtrag_fragen[gym_by]": 2,
+   "wdh_nach_landung[gym_by]": {
+    "vorrat": true,
+    "aufgabe_ist_neu": true,
+    "mischkarten_mit_neuen": 1
+   }
+  },
+  "60": {
+   "flugtest_fragen_vorher": 7,
+   "flugtest_vorher_alles_richtig_einheit_abgeschlossen[gym_by]": true,
+   "testkonto_antwort_unsichtbar": "gewertet (Paket S bricht dann ab)",
+   "etappen": "7 -> 8",
+   "test_aufgaben_frei": "8",
+   "pflichtziele[gym_by]": "6 -> 7",
+   "neue_pflicht[gym_by]": [
+    "exp_log"
+   ],
+   "neue_kuer[gym_by]": [],
+   "fertig_thema_stand[gym_by]": "erledigt -> laeuft",
+   "fertig_ort_abgeschlossen[gym_by]": "True -> False",
+   "fertig_test_art[gym_by]": "None -> nachtrag",
+   "geaendert_cockpit_misch[gym_by]": [],
+   "bereit_wartet_auf[gym_by]": [
+    "exp_log"
+   ],
+   "flugtest_fragen_nachher[gym_by]": 8,
+   "flugtest_neue_fragen[gym_by]": 1,
+   "nachtrag_fragen[gym_by]": 1,
+   "wdh_nach_landung[gym_by]": {
+    "vorrat": true,
+    "aufgabe_ist_neu": true,
+    "mischkarten_mit_neuen": 1
+   }
+  },
+  "85": {
+   "flugtest_fragen_vorher": 8,
+   "flugtest_vorher_alles_richtig_einheit_abgeschlossen[gym_by]": true,
+   "testkonto_antwort_unsichtbar": "gewertet (Paket S bricht dann ab)",
+   "etappen": "8 -> 10",
+   "test_aufgaben_frei": "10",
+   "pflichtziele[gym_by]": "8 -> 8",
+   "neue_pflicht[gym_by]": [],
+   "neue_kuer[gym_by]": [
+    "explizit",
+    "erkennen"
+   ],
+   "fertig_thema_stand[gym_by]": "erledigt -> erledigt",
+   "fertig_ort_abgeschlossen[gym_by]": "True -> True",
+   "fertig_test_art[gym_by]": "None -> None",
+   "geaendert_cockpit_misch[gym_by]": [],
+   "bereit_wartet_auf[gym_by]": [
+    "erkennen",
+    "explizit"
+   ],
+   "flugtest_fragen_nachher[gym_by]": 10,
+   "flugtest_neue_fragen[gym_by]": 2,
+   "kuer_frage_falsch[gym_by]": {
+    "richtig": "8/10",
+    "einheit_abgeschlossen": true,
+    "zielstand_kuer": "erkennen:false:fehler,explizit:false:fehler",
+    "thema_stand": "erledigt"
+   },
+   "nachtrag_fragen[gym_by]": 0,
+   "wdh_nach_landung[gym_by]": {
+    "vorrat": true,
+    "aufgabe_ist_neu": true,
+    "mischkarten_mit_neuen": 1
+   }
+  },
+  "307": {
+   "flugtest_fragen_vorher": 5,
+   "flugtest_vorher_alles_richtig_einheit_abgeschlossen[gym_by]": false,
+   "flugtest_vorher_alles_richtig_einheit_abgeschlossen[rs_I]": true,
+   "testkonto_antwort_unsichtbar": "gewertet (Paket S bricht dann ab)",
+   "etappen": "5 -> 6",
+   "test_aufgaben_frei": "6",
+   "pflichtziele[gym_by]": "0 -> 0",
+   "neue_pflicht[gym_by]": [],
+   "neue_kuer[gym_by]": [
+    "verschiebung_eigenschaften"
+   ],
+   "fertig_thema_stand[gym_by]": "erledigt -> erledigt",
+   "fertig_ort_abgeschlossen[gym_by]": "False -> False",
+   "fertig_test_art[gym_by]": "None -> None",
+   "geaendert_cockpit_misch[gym_by]": [],
+   "bereit_wartet_auf[gym_by]": [
+    "verschiebung_eigenschaften"
+   ],
+   "flugtest_fragen_nachher[gym_by]": 6,
+   "flugtest_neue_fragen[gym_by]": 1,
+   "kuer_frage_falsch[gym_by]": {
+    "richtig": "5/6",
+    "einheit_abgeschlossen": false,
+    "zielstand_kuer": "verschiebung_eigenschaften:false:fehler",
+    "thema_stand": "erledigt"
+   },
+   "nachtrag_fragen[gym_by]": 0,
+   "wdh_nach_landung[gym_by]": {
+    "vorrat": true,
+    "aufgabe_ist_neu": true,
+    "mischkarten_mit_neuen": 1
+   },
+   "pflichtziele[rs_I]": "5 -> 6",
+   "neue_pflicht[rs_I]": [
+    "verschiebung_eigenschaften"
+   ],
+   "neue_kuer[rs_I]": [],
+   "fertig_thema_stand[rs_I]": "erledigt -> laeuft",
+   "fertig_ort_abgeschlossen[rs_I]": "True -> False",
+   "fertig_test_art[rs_I]": "None -> nachtrag",
+   "geaendert_cockpit_misch[rs_I]": [],
+   "bereit_wartet_auf[rs_I]": [
+    "verschiebung_eigenschaften"
+   ],
+   "flugtest_fragen_nachher[rs_I]": 6,
+   "flugtest_neue_fragen[rs_I]": 1,
+   "nachtrag_fragen[rs_I]": 1,
+   "wdh_nach_landung[rs_I]": {
+    "vorrat": true,
+    "aufgabe_ist_neu": true,
+    "mischkarten_mit_neuen": 1
+   }
+  },
+  "17": {
+   "flugtest_fragen_vorher": 11,
+   "flugtest_vorher_alles_richtig_einheit_abgeschlossen[gym_by]": true,
+   "testkonto_antwort_unsichtbar": "gewertet (Paket S bricht dann ab)",
+   "etappen": "11 -> 13",
+   "test_aufgaben_frei": "13",
+   "pflichtziele[gym_by]": "8 -> 10",
+   "neue_pflicht[gym_by]": [
+    "parallelenschar",
+    "sachaufgabe"
+   ],
+   "neue_kuer[gym_by]": [],
+   "fertig_thema_stand[gym_by]": "erledigt -> laeuft",
+   "fertig_ort_abgeschlossen[gym_by]": "True -> False",
+   "fertig_test_art[gym_by]": "None -> nachtrag",
+   "geaendert_cockpit_misch[gym_by]": [],
+   "bereit_wartet_auf[gym_by]": [
+    "parallelenschar",
+    "sachaufgabe"
+   ],
+   "flugtest_fragen_nachher[gym_by]": 13,
+   "flugtest_neue_fragen[gym_by]": 2,
+   "nachtrag_fragen[gym_by]": 2,
+   "wdh_nach_landung[gym_by]": {
+    "vorrat": true,
+    "aufgabe_ist_neu": true,
+    "mischkarten_mit_neuen": 1
+   }
+  },
+  "33": {
+   "flugtest_fragen_vorher": 11,
+   "flugtest_vorher_alles_richtig_einheit_abgeschlossen[gym_by]": true,
+   "testkonto_antwort_unsichtbar": "gewertet (Paket S bricht dann ab)",
+   "etappen": "11 -> 12",
+   "test_aufgaben_frei": "12",
+   "pflichtziele[gym_by]": "5 -> 5",
+   "neue_pflicht[gym_by]": [],
+   "neue_kuer[gym_by]": [
+    "bedingung_lesen"
+   ],
+   "fertig_thema_stand[gym_by]": "erledigt -> erledigt",
+   "fertig_ort_abgeschlossen[gym_by]": "True -> True",
+   "fertig_test_art[gym_by]": "None -> None",
+   "geaendert_cockpit_misch[gym_by]": [],
+   "bereit_wartet_auf[gym_by]": [
+    "bedingung_lesen"
+   ],
+   "flugtest_fragen_nachher[gym_by]": 12,
+   "flugtest_neue_fragen[gym_by]": 1,
+   "kuer_frage_falsch[gym_by]": {
+    "richtig": "11/12",
+    "einheit_abgeschlossen": true,
+    "zielstand_kuer": "bedingung_lesen:false:fehler",
+    "thema_stand": "erledigt"
+   },
+   "nachtrag_fragen[gym_by]": 0,
+   "wdh_nach_landung[gym_by]": {
+    "vorrat": true,
+    "aufgabe_ist_neu": true,
+    "mischkarten_mit_neuen": 1
+   }
+  }
+ }
+}

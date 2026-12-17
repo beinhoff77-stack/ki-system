@@ -143,7 +143,11 @@ async function lernLetzterVersuch(aktion, daten, tok0, bis) {
   if (lernGen(kind) !== g0 || lernSpeicherToken !== tok0) throw lernVeraltet();
   return lernKopie(w);
 }
-async function lernCall(aktion, daten = {}, { vorab = false, nochmal = 0, frischMs = null, tok0, bis } = {}) {
+// neuLesen (0.99.25, Rückverweis mit Lernziel): garantiert neue Lesung einer Lese-Aktion (nicht LERN_MERKEN) – weder eine laufende noch eine gerade
+// fertige Antwort aus dem Speicher wird übernommen. Der neue Abruf ERSETZT den Speicher-Eintrag: weitere Aufrufer teilen ab jetzt die neue Antwort; eine
+// noch laufende ältere Anfrage gehört nicht mehr zum Speicher und schreibt bei ihrer späten Ankunft nichts hinein (lernMerkeAuf prüft den Eintrag).
+// Alles Übrige bleibt der normale Leseweg: Sitzung/Zugang (tok0), Schreibgeneration (ueberholt), Wiederholungen, Gesamtfrist (bis), Netzfrist, Fehler.
+async function lernCall(aktion, daten = {}, { vorab = false, nochmal = 0, frischMs = null, neuLesen = false, tok0, bis } = {}) {
   lernSitzungPruefen(); if (bis === undefined) bis = Date.now() + LERN_WARTE_MS; // App-12: Gesamtfrist ab dem ersten Versuch
   // Urteil 1283/3: Die Sitzung des ursprünglichen Aufrufers gilt über alle Wiederholungen – wechselt sie, endet der Aufruf (nie eine Antwort der neuen Sitzung)
   if (tok0 === undefined) tok0 = lernSpeicherToken; else if (tok0 !== lernSpeicherToken) throw lernZugangWeg();
@@ -164,7 +168,7 @@ async function lernCall(aktion, daten = {}, { vorab = false, nochmal = 0, frisch
   const schreibt = !LERN_NUR_LESEN.test(aktion);
   if (!schreibt) {
     lernKindWechsel(daten);
-    let e = lernSpeicher.get(s);
+    let e = neuLesen ? null : lernSpeicher.get(s); // neuLesen: vorhandenen Eintrag (laufend oder fertig) nicht ansehen – unten entsteht ein neuer Abruf
     const kurz = LERN_KURZ.has(aktion);
     if (e && e.fertig && (ueberholt(e) || alt(e) || Date.now() - e.fertig > LERN_KURZ_MS)) { lernSpeicher.delete(s); e = null; } // abgelaufen
     if (e && e.art === 'vorab' && !vorab) { if (e.fertig) lernSpeicher.delete(s); else e.art = 'lauf'; } // Vorab: einmal abholen; läuft sie noch, teilen sich weitere Aufrufer die Antwort
@@ -172,7 +176,7 @@ async function lernCall(aktion, daten = {}, { vorab = false, nochmal = 0, frisch
     else if (vorab && e.art === 'lauf') e.art = 'vorab'; // läuft schon: Antwort für den nächsten Abruf liegen lassen
     const w = await e.p;
     if (ueberholt(e)) { if (lernSpeicher.get(s) === e) lernSpeicher.delete(s);
-      if (nochmal + 1 < LERN_VERSUCHE) return lernCall(aktion, daten, { vorab, nochmal: nochmal + 1, frischMs, tok0, bis }); return lernLetzterVersuch(aktion, daten, tok0, bis); }
+      if (nochmal + 1 < LERN_VERSUCHE) return lernCall(aktion, daten, { vorab, nochmal: nochmal + 1, frischMs, neuLesen, tok0, bis }); return lernLetzterVersuch(aktion, daten, tok0, bis); }
     return lernKopie(w);
   }
   const sz = `${lernSpeicherToken ?? ''}#${s}`; // Urteil 1220 B3: an den Zugang gebunden – ein anderer Zugang teilt nie die laufende Schreib-Antwort
@@ -1208,6 +1212,10 @@ const lernStadtName = (kindId, x) => { if (!x) return ''; const f = lernRkFlugVo
 const lernFlugOrtD = (d, e) => lernFlugOrt(d.kind.id, e, (d.merk || []).find((m) => Number(m.einheit_id) === Number(e?.id)) || null);
 const lernUebenZiel = (kindId, e, o = null) => { const nr = o ? o.nr : e?.etappeNr; return `#/lerneinheit/${kindId}-${e.id}-ueben${nr ? '-' + nr + '-start' : ''}`; }; // „-start“: neue Etappe beginnt mit ihrer Erklärung
 // Name einer Etappe (Nr. 1 …) bzw. des Flugs für Kinder: Stadt der Karte, sonst der alte Ortsname
+// Stadt einer Etappe in der Etappenseite: über das Lernziel (die Karte der Sitzung kann älter sein als die Etappenliste – ihre Nummern passen dann nicht mehr).
+// Kennt die Karte das Lernziel nicht, steht keine Stadt da (lieber keine als eine falsche); nur Einträge ganz ohne Lernziel (alter Server) gelten über die Nummer.
+const lernStadtZumLernziel = (flug, e) => { const st = flug?.staedte || [];
+  return (st.find((x) => x.lernziel && x.lernziel === e.lernziel) || st.find((x) => !x.lernziel && Number(x.nr) === Number(e.nr)))?.name || ''; };
 const lernEtappenStadt = (kindId, themaId, nr, alt = '') => { const f = lernRkFlugVon(kindId, themaId); return (f?.staedte || []).find((x) => Number(x.nr) === Number(nr))?.name || alt; };
 
 // WT (0.93.5): Antworten älterer Abrufe verwerfen. Jeder Abruf bekommt eine laufende Nummer je Kind; eine Antwort ersetzt die gemerkte Karte nur,
@@ -5015,7 +5023,10 @@ async function viewLernEinheit(arg) {
   if (!k || !eId) { route('lernen'); return; }
   lernJwLaden();
   loading();
-  const [daten, konto, uebers, , testBereit] = await Promise.all([lernCall('schule_einheit_lesen', { lernender_id: k, einheit_id: eId }),
+  // Rückverweis mit Lernziel (…-lz.<lernziel>): die Etappenliste NEU lesen (neuLesen) – weder eine vorab hinterlegte noch eine gerade laufende oder eben
+  // fertige Antwort gilt als aktueller Stand (frischMs reicht dafür nicht: laufende Antworten werden geteilt, fertige gelten erst nach mehr als frischMs als alt)
+  const mitLz = String(arg || '').split('-').slice(3).some((x) => x.startsWith('lz.'));
+  const [daten, konto, uebers, , testBereit] = await Promise.all([lernCall('schule_einheit_lesen', { lernender_id: k, einheit_id: eId }, mitLz ? { neuLesen: true } : {}),
     lernCall('schule_konto', { lernender_id: k }).catch(() => null), lernCall('schule_uebersicht').catch(() => null),
     lernReiseKarteAlt.has(k) ? null : lernReiseKarte(k).catch(() => null), lernTestBereitHolen(k, eId)]); // WK F3: Namen der Reisekarte (je Sitzung einmal)
   if (!live()) return;
@@ -5027,7 +5038,7 @@ async function viewLernEinheit(arg) {
   const ort = rkFlug ? { ...ort0, stadtAlt: ort0.stadt, stadt: rkFlug.land, land: rkFlug.land } : ort0;
   const titel = ort.stadt ? `${ort.stadt}: ${ort.ort_titel || ort.titel || ''}` : (daten.inhalt?.ziel || 'Lerneinheit').split(/[:;.]/)[0];
   $('#title').textContent = ort.stadt || titel; // kurz: Land bzw. Ort; das Thema steht als Überschrift darunter
-  const ctx = { kind: k, einheit: eId, live, daten, ort, titel, kindObj: kind, rkFlug, stadtVon: (e) => (rkFlug && e ? lernEtappenStadt(k, ort0.thema_id, e.nr, '') : '') || '', basis: `#/lerneinheit/${k}-${eId}`, leitung: !!uebers?.leitung, konto, u: uebers, regeln: konto?.regeln || null, mischGezeigt: new Set(), mischNachgeladen: false };
+  const ctx = { kind: k, einheit: eId, live, daten, ort, titel, kindObj: kind, rkFlug, stadtVon: (e) => (rkFlug && e ? lernStadtZumLernziel(rkFlug, e) : '') || '', basis: `#/lerneinheit/${k}-${eId}`, leitung: !!uebers?.leitung, konto, u: uebers, regeln: konto?.regeln || null, mischGezeigt: new Set(), mischNachgeladen: false };
   lernHeuteSetzen(k, daten.heute_selbst, daten.heute_tag, daten.heute_bis); // H6: Tag (und Tagesende) vom Server
   const etappen = lernEtappen(daten);
   lernTitel = new Map(etappen.filter((e) => daten.inhalt?.etappen?.length).map((e) => [e.lernziel, e.titel]));
@@ -5043,7 +5054,12 @@ async function viewLernEinheit(arg) {
   const rest = String(arg).split('-').slice(3);
   const n = Number(teil);
   if (n && etappen[n - 1]) { lernThemaSeite(ctx, etappen, 'ueben', n); return; }
-  lernThemaSeite(ctx, etappen, ['ueben', 'fehler'].includes(teil) ? teil : 'erklaeren', Number(rest[0]) || 0, { einsteigen: rest[1] === 'start' });
+  // Rückverweis aus dem Regel-Universum (…-erklaeren-<nr>-lz.<lernziel>): es gilt das Lernziel, nicht die Nummer (sie kann aus einer älteren Karte stammen).
+  // Steht das Lernziel jetzt an anderer Stelle, öffnet sich diese Etappe; gibt es das Lernziel in der Einheit nicht, die Übersicht – nie eine andere Etappe.
+  // Die Adresse der Erklärung behält das Lernziel (lernThemaSeite: erklAdresse) – Neuladen, Zurück und Vorwärts lösen wieder über das Lernziel auf.
+  const lzSoll = (rest.find((x) => x.startsWith('lz.')) || '').slice(3);
+  const nrZiel = lzSoll ? etappen.findIndex((e) => e.lernziel === lzSoll) + 1 : Number(rest[0]) || 0;
+  lernThemaSeite(ctx, etappen, ['ueben', 'fehler'].includes(teil) ? teil : 'erklaeren', nrZiel, { einsteigen: rest[1] === 'start', mitLz: !!lzSoll });
 }
 
 // ---------- Thema: Erklären | Üben | Typische Fehler (Aufbau wie das Mathe-Lernblatt) ----------
@@ -5502,7 +5518,7 @@ function lernTestTeil(ctx, etappen, hier = null) {
 const lernRuBezug = (ctx, e, zurueck) => { if (typeof ruErklLink !== 'function' || !e?.lernziel) return null;
   const th = Number(ctx.ort?.thema_id) || lernEinheitThema.get(Number(ctx.einheit)) || null;
   return ruErklLink({ themen: [th, Number(ctx.rkFlug?.teil_stamm) || null], lernziel: e.lernziel, kind: ctx.kindObj, zurueck }); };
-function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {}) {
+function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false, mitLz = false } = {}) {
   const { daten, kindObj: kind } = ctx;
   const neu = lernNeu(kind); const ortCode = String(ctx.ort.stadt || 'Thema').toUpperCase();
   // Tabs schreiben die Adresse per replaceState um; die Ansicht bleibt gültig, bis neu gerendert wird.
@@ -5533,10 +5549,13 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
       tabs[k] = el('button', { type: 'button', role: 'tab', onclick: () => zeige(k), onkeydown: (ev) => { const r = ['erklaeren', 'ueben', 'fehler']; const d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0; if (d) { const z = r[(r.indexOf(k) + d + 3) % 3]; zeige(z); tabs[z].focus(); } } }, t, n ? el('small', {}, ' ' + n) : null);
       return tabs[k];
     }));
+  // Eine Adressbildung für den Erklären-Reiter (zeige und adresse): Übersicht ohne Etappe; Etappe mit Nummer – und, wenn die Ansicht über einen
+  // Rückverweis mit Lernziel geöffnet wurde (mitLz), mit dem Lernziel der gerade offenen Etappe. Adressen ohne Lernziel bleiben wie bisher.
+  const erklAdresse = (e) => `${ctx.basis}-erklaeren${e ? `-${e.nr}${mitLz ? '-lz.' + e.lernziel : ''}` : ''}`;
   const zeige = (k, opts = {}) => {
     for (const x of Object.keys(tabs)) { tabs[x].setAttribute('aria-selected', String(x === k)); panels[x].hidden = x !== k; }
     if (k === 'ueben') uebenOeffnen(opts.karte);
-    try { history.replaceState(null, '', `${ctx.basis}-${k}${k === 'ueben' && aktKarte ? '-' + aktKarte.nr : k === 'erklaeren' && offeneKarte ? '-' + offeneKarte.nr : ''}`); } catch { /* egal */ }
+    try { history.replaceState(null, '', k === 'erklaeren' ? erklAdresse(offeneKarte) : `${ctx.basis}-${k}${k === 'ueben' && aktKarte ? '-' + aktKarte.nr : ''}`); } catch { /* egal */ }
     if (opts.scrollZu) opts.scrollZu.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
   };
 
@@ -5544,7 +5563,7 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
   const bereiche = lernBereiche(etappen);
   let offeneKarte = start === 'erklaeren' && karteNr ? etappen[karteNr - 1] || null : null;
   const kurzOben = lernKurzOben(kind);
-  const adresse = (e, push) => { try { history[push ? 'pushState' : 'replaceState'](null, '', `${ctx.basis}-erklaeren${e ? '-' + e.nr : ''}`); } catch { /* egal */ } };
+  const adresse = (e, push) => { try { history[push ? 'pushState' : 'replaceState'](null, '', erklAdresse(e)); } catch { /* egal */ } };
   const zeichneErklaeren = () => {
     const e = offeneKarte;
     if (!e) {

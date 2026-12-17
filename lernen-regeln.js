@@ -962,8 +962,8 @@ function ruZeigen(h) {
 //   (kein Wechsel der Adresse) – „‹ Zurück“, die Zurück-Taste oder Escape schließen es; Erklärung bzw. Aufgabe samt Eingabe bleiben, wie sie waren.
 //   Etappen ohne Regel (auch „keine Regel“ der Redaktion) bekommen keinen Link.
 // Schritt 2: auf dem Blatt einer Rechenregel oder Idee (Kinderansicht) „Kommt bei dir vor in“: Etappen mit dieser Hauptregel in der Klasse des Kindes ± 1,
-//   Stand aus der schon geladenen Reisekarte (staedte[].stand) – ist sie in dieser Sitzung nicht geladen, steht die Liste ohne Stand da. Antippen
-//   öffnet die Erklärung der Etappe, wenn der Flug zu den Flügen des Kindes gehört (sonst ohne Link). Bis 6 Einträge, der Rest aufklappbar.
+//   nur Etappen, die in der schon geladenen Reisekarte stehen (staedte[] eines Flugs, mit Stand) – ist sie in dieser Sitzung nicht geladen, entfällt der
+//   Abschnitt. Antippen öffnet die Erklärung der Etappe, wenn der Flug zu den Flügen des Kindes gehört (sonst ohne Link). Bis 6 Einträge, der Rest aufklappbar.
 let ruBezug = null, ruBezugP = null;
 const ruBezugUrl = () => (typeof LERN_SEITE !== 'undefined' && LERN_SEITE ? '../' : '') + 'daten/regelbezug.json?v=' + APP_VERSION;
 function ruBezugHolen() {
@@ -1023,18 +1023,23 @@ function ruVorkommen(B, kennung, d) {
   const sa = kind.schulart || 'gym_by';
   const kl0 = Number(kind.stufen?.[sa]) || (sa === 'ib_myp' ? Number(kind.klasse) - 5 : Number(kind.klasse)) || null;
   const karte = typeof lernReiseKarteAlt !== 'undefined' ? lernReiseKarteAlt.get(Number(kind.id)) : null;
+  if (!karte) return null; // ohne geladene Reisekarte kein Abschnitt (keine Etappe ist als sichtbar belegt; keine zusätzliche Serverabfrage)
   const fluege = karte ? (karte.kontinente || []).flatMap((ko) => ko.fluege || []) : [];
   const zeilen = (B.etappen[kennung] || []).map(([t, nr, lz, titel]) => {
     const th = B.themen[t] || {}; const kl = Number(th.kl?.[sa]) || null;
     const fs = fluege.filter((f) => Number(f.thema_id) === t || Number(f.teil_stamm) === t);
     const hit = fs.map((f) => ({ f, c: (f.staedte || []).find((c) => c.lernziel === lz) })).find((x) => x.c) || null;
-    const themaE = hit ? Number(hit.f.thema_id) : t; const nrE = hit ? Number(hit.c.nr) : (fs.length > 1 ? null : nr);
+    // Rückverweise: Eine Zeile gibt es nur für eine Etappe, die in der Etappenliste eines Flugs der geladenen Karte steht (Lernziel → aktuelle Nummer und
+    // Titel der Karte). Fehlt der Flug auf der Karte oder das Lernziel in seiner Liste, entfällt die Zeile (kein Titel nur aus der Datei); die feste Nummer
+    // der Datei wird nie verwendet. Der Link trägt das Lernziel („-lz.<lernziel>“); die Etappenseite löst es gegen die aktuelle Liste auf und behält es in der Adresse.
+    if (!hit) return null;
+    const themaE = hit ? Number(hit.f.thema_id) : t; const nrE = hit ? Number(hit.c.nr) || null : null;
     const e = (d.mit || []).find((x) => Number(x.thema_id) === themaE) || null;
     let stand = null;
     if (karte && hit) stand = ['gelandet', 'sicher'].includes(hit.c.stand) ? 'sitzt' : ['begonnen', 'wieder_offen'].includes(hit.c.stand) ? 'offen'
       : e && (e.gruppe === 'jetzt' || e.fertig > 0 || e.laeuft) ? 'offen' : 'noch nicht dran';
-    return { t, lz, titel, kl, ort: hit?.c?.name || th.ort || '', flug: th.titel || '', stand, href: e && nrE ? `#/lerneinheit/${kind.id}-${e.id}-erklaeren-${nrE}` : null };
-  }).filter((z) => !kl0 || (z.kl && Math.abs(z.kl - kl0) <= 1))
+    return { t, lz, titel: hit.c.titel || titel, kl, ort: hit?.c?.name || th.ort || '', flug: th.titel || '', stand, href: e && nrE ? `#/lerneinheit/${kind.id}-${e.id}-erklaeren-${nrE}-lz.${lz}` : null };
+  }).filter((z) => z && (!kl0 || (z.kl && Math.abs(z.kl - kl0) <= 1)))
     .sort((a, b) => Math.abs(a.kl - kl0) - Math.abs(b.kl - kl0) || a.kl - b.kl);
   if (!zeilen.length) return null;
   const KLASSE = (k) => (sa === 'ib_myp' ? 'MYP-Jahr ' + k : 'Klasse ' + k);

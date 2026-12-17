@@ -3,6 +3,7 @@
 -- Aufruf: eine frische Transaktion, ohne eigene Schreibvorgaenge davor; Pakettext in einem execute innerhalb eines do-Blocks.
 -- Ruecknahme und Ruecknahme-Probe sind byte-gleich bis auf die Zeile v_probe. Stellt den alten Funktionstext md5-gleich wieder her; schon im alten Zustand = nichts zu tun.
 -- Bindung: md5 des Funktionstexts (pg_get_functiondef) vor dem Lauf = 2ae0d814a2afc3cb700610bc55b11745; danach = 50cd286313bee9902a2a8437bee97dce; alles andere = Abbruch ohne Aenderung.
+-- Schutz gegen Parallellauf: pg_advisory_xact_lock(hashtext('luecke_wertung_paket')) (normale Rolle genuegt, kein Superuser, keine Zeilensperre auf Systemkatalogen); Bindung an den Funktionstext (md5) vor und nach dem Ersetzen in derselben Transaktion.
 do $lw$
 declare
   v_probe boolean := true;
@@ -31,10 +32,10 @@ begin
   if pg_current_xact_id_if_assigned() is not null then
     raise exception 'LW ABBRUCH, nichts geaendert: Die Transaktion hat schon eine Transaktions-ID (frueher geschrieben oder verkettete Pakete). Paket allein in frischer Transaktion ausfuehren.'; end if;
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
+  perform pg_advisory_xact_lock(hashtext('luecke_wertung_paket'));   -- zwei Laeufe dieses Pakets nie gleichzeitig (wartet hoechstens lock_timeout); braucht keine Rechte auf Systemkataloge, vergibt keine Transaktions-ID
   v_xid := pg_current_xact_id()::xid;
   v_oid := to_regprocedure('schule.uebung_pruefen_intern(bigint, jsonb)');
   if v_oid is null then raise exception 'LW ABBRUCH, nichts geaendert: Funktion nicht gefunden'; end if;
-  perform 1 from pg_proc where oid = v_oid for no key update;
   v_def := pg_get_functiondef(v_oid); v_md5 := md5(v_def);
   if v_md5 = '50cd286313bee9902a2a8437bee97dce' then null;   -- schon im Zielzustand: nichts schreiben
   elsif v_md5 = '2ae0d814a2afc3cb700610bc55b11745' then

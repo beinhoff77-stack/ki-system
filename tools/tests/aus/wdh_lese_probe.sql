@@ -3,6 +3,7 @@
 -- Aufruf: eine frische Transaktion, ohne eigene Schreibvorgaenge davor; Pakettext in einem execute innerhalb eines do-Blocks.
 -- Probe und Einspielen sind byte-gleich bis auf die Zeile v_probe. Zweiter Lauf: schon im Zielzustand (md5) = nichts schreiben.
 -- Bindung: md5 des Funktionstexts (pg_get_functiondef) vor dem Lauf = 6f05ce96588bc75d510da94275a4df8b; danach = 2c3d5198dfbd724c06d0349a22a01689; alles andere = Abbruch ohne Aenderung.
+-- Schutz gegen Parallellauf: pg_advisory_xact_lock(hashtext('wdh_lese_paket')) (normale Rolle genuegt, kein Superuser, keine Zeilensperre auf Systemkatalogen); Bindung an den Funktionstext (md5) vor und nach dem Ersetzen in derselben Transaktion.
 do $wl$
 declare
   v_probe boolean := true;
@@ -19,10 +20,10 @@ begin
   if pg_current_xact_id_if_assigned() is not null then
     raise exception 'WL ABBRUCH, nichts geaendert: Die Transaktion hat schon eine Transaktions-ID (frueher geschrieben oder verkettete Pakete). Paket allein in frischer Transaktion ausfuehren.'; end if;
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
+  perform pg_advisory_xact_lock(hashtext('wdh_lese_paket'));   -- zwei Laeufe dieses Pakets nie gleichzeitig (wartet hoechstens lock_timeout); braucht keine Rechte auf Systemkataloge, vergibt keine Transaktions-ID
   v_xid := pg_current_xact_id()::xid;
   v_oid := to_regprocedure('schule.wdh_aufgabe_waehlen(bigint, bigint, text, boolean)');
   if v_oid is null then raise exception 'WL ABBRUCH, nichts geaendert: Funktion nicht gefunden'; end if;
-  perform 1 from pg_proc where oid = v_oid for no key update;
   v_def := pg_get_functiondef(v_oid); v_md5 := md5(v_def);
   if v_md5 = '2c3d5198dfbd724c06d0349a22a01689' then null;   -- schon im Zielzustand: nichts schreiben
   elsif v_md5 = '6f05ce96588bc75d510da94275a4df8b' then

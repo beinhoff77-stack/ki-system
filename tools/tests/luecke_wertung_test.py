@@ -419,6 +419,75 @@ def zahl(pg, sql):
     return int(q1(pg, sql))
 
 
+
+# --- Nicht-Superuser-Lauf (Supabase: postgres ist KEIN Superuser, darf keine Zeilensperre auf Systemkataloge nehmen; Fund 17.12.2026: 42501 an pg_proc) ---
+ALT_PAKET_MD5 = {'luecke_wertung_probe.sql': '86c8ed669d64f057db6785c70cee51ef', 'luecke_wertung_einspielen.sql': '4c8f6d5b221444549344b7ca3432c187',
+                 'luecke_wertung_ruecknahme_probe.sql': '90bbd0caf30177dd69bb5cd899e5b5d0', 'luecke_wertung_ruecknahme.sql': 'e2875e7cbfa8ea9ef8ace4cdda7e3cab',
+                 'wdh_lese_probe.sql': '16b23ca35256e6bebe82e8fa9d98fb11', 'wdh_lese_einspielen.sql': 'b3e7716395d74417a3e11acec16daee0',
+                 'wdh_lese_ruecknahme_probe.sql': '5242aadfc8b98ff5ec222b702eb91042', 'wdh_lese_ruecknahme.sql': '61b583aa9a298d5c097f6ffb652c8c66'}   # md5 der Pakete vor der Aenderung (Commit 709982db)
+ROLLE = 'paket_besitzer'
+
+
+def alt_paket(name, text):
+    """Rekonstruiert das ALTE Paket (Zeilensperre auf pg_proc) aus dem neuen; md5-gleich zum frueher ausgelieferten Paket."""
+    t = re.sub(r'^-- Schutz gegen Parallellauf: .*\n', '', text, count=1, flags=re.M)
+    t, n = re.subn(r'^  perform pg_advisory_xact_lock\(.*\n', '', t, count=1, flags=re.M); assert n == 1
+    marker = "nichts geaendert: Funktion nicht gefunden'; end if;\n"
+    assert t.count(marker) == 1
+    t = t.replace(marker, marker + '  perform 1 from pg_proc where oid = v_oid for no key update;\n')
+    assert md5(t) == ALT_PAKET_MD5[name], (name, md5(t))
+    return t
+
+
+def rolle_einrichten(pg):
+    """Rolle ohne Superuser, Besitzer aller Objekte (wie postgres auf Supabase: Besitzer, aber kein Superuser)."""
+    pg.sql(f"create role {ROLLE} nosuperuser nocreaterole nocreatedb nologin noinherit;\n" + """do $o$ declare r record; begin
+  for r in select nspname from pg_namespace where nspname in ('schule', 'api', 'council') loop execute format('alter schema %I owner to paket_besitzer', r.nspname); end loop;
+  for r in select c.oid::regclass::text n, c.relkind k from pg_class c where c.relnamespace in (select oid from pg_namespace where nspname in ('schule', 'api', 'council')) and c.relkind in ('r', 'p', 'v', 'm', 'S') and not exists (select 1 from pg_depend d where d.objid = c.oid and d.deptype in ('a', 'i') and d.classid = 'pg_class'::regclass and c.relkind = 'S') loop
+    execute format('alter %s %s owner to paket_besitzer', case r.k when 'S' then 'sequence' when 'v' then 'view' when 'm' then 'materialized view' else 'table' end, r.n); end loop;
+  for r in select p.oid::regprocedure::text n, p.prokind k from pg_proc p where p.pronamespace in (select oid from pg_namespace where nspname in ('schule', 'api', 'council')) loop
+    execute format('alter %s %s owner to paket_besitzer', case r.k when 'p' then 'procedure' else 'function' end, r.n); end loop;
+  for r in select t.oid::regtype::text n from pg_type t where t.typnamespace in (select oid from pg_namespace where nspname in ('schule', 'api', 'council')) and t.typtype in ('e', 'd') loop
+    execute format('alter type %s owner to paket_besitzer', r.n); end loop;
+end $o$;""")
+    assert q1(pg, f"select rolsuper::text || rolcreaterole::text from pg_roles where rolname = '{ROLLE}';") == 'falsefalse'
+    assert q1(pg, f"select count(*) from pg_proc where pronamespace = 'schule'::regnamespace and proowner <> '{ROLLE}'::regrole;") == '0'
+
+
+def paket_rolle(pg, text, fehler=None, sqlstate=None):
+    """Paket wie psql_roh in EINEM execute innerhalb eines do-Blocks, aber als set role <nicht-Superuser>; mit \\set VERBOSITY verbose, damit der SQLSTATE sichtbar ist."""
+    f = Path(pg.dir) / 'r.sql'
+    f.write_text(f"\\set VERBOSITY verbose\nset role {ROLLE};\ndo $chk$ begin if current_user <> '{ROLLE}' or (select rolsuper from pg_roles where rolname = current_user) then raise exception 'Rolle nicht nicht-Superuser'; end if; end $chk$;\n"
+                 f"do $rbpaket$ begin execute $rbpaketinhalt${text}$rbpaketinhalt$; end $rbpaket$;\n", encoding='utf-8')
+    os.chmod(f, 0o644)
+    p = subprocess.run([f'{pg.bin}/psql', '-h', pg.dir, '-p', pg.port, '-U', 'postgres', '-X', '-q', '-v', 'ON_ERROR_STOP=1', '-1', '-f', str(f)], capture_output=True, text=True)
+    if fehler is None:
+        assert p.returncode == 0, p.stderr[-2000:]
+    else:
+        assert p.returncode != 0 and fehler in p.stderr and (sqlstate is None or f'ERROR:  {sqlstate}:' in p.stderr), (fehler, sqlstate, p.stderr[:900])
+    return p.stdout + p.stderr
+
+
+def sperre_pruefen(pg, schluessel, text, erwartet_alt_md5, fun):
+    """Zweiter Lauf desselben Pakets waehrend ein anderer die Paket-Sperre haelt: lock_timeout (55P03), nichts geaendert; danach laeuft das Paket."""
+    h = subprocess.Popen([f'{pg.bin}/psql', '-h', pg.dir, '-p', pg.port, '-U', 'postgres', '-X', '-q', '-At', '-c', f"select pg_advisory_lock(hashtext('{schluessel}')); select pg_sleep(30);"],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        import time
+        for _ in range(50):
+            if q1(pg, "select count(*) from pg_locks where locktype = 'advisory' and granted;") != '0': break
+            time.sleep(0.1)
+        else: raise AssertionError('Sperre nicht gehalten')
+        vor = fun()
+        paket_rolle(pg, text, 'lock timeout', '55P03')
+        assert fun() == vor
+    finally:
+        h.kill(); h.wait()
+        q1(pg, "select pg_terminate_backend(pid) from pg_locks where locktype = 'advisory' and granted and pid <> pg_backend_pid();")
+        for _ in range(50):
+            if q1(pg, "select count(*) from pg_locks where locktype = 'advisory' and granted and pid <> pg_backend_pid();") == '0': break
+            time.sleep(0.1)
+
 def teil2():
     b = T.pg_bin()
     if not b:
@@ -539,6 +608,23 @@ def teil2():
         assert eig() == eig0
         pg.paket(ps['luecke_wertung_ruecknahme.sql']); assert fun() == ALT_MD5     # zweiter Lauf: nichts zu tun
         pg.paket(ps['luecke_wertung_einspielen.sql']); assert fun() == NEU_MD5     # und wieder vor
+        # --- Nicht-Superuser (wie postgres auf Supabase): Besitzer der Objekte, aber kein Superuser ---
+        assert q1(pg, "select pg_advisory_xact_lock(hashtext('x')) is not null, pg_current_xact_id_if_assigned() is null;") == 't|t', 'advisory lock darf keine Transaktions-ID vergeben'
+        pg.paket(ps['luecke_wertung_ruecknahme.sql']); assert fun() == ALT_MD5
+        rolle_einrichten(pg)
+        for n in ('luecke_wertung_probe.sql', 'luecke_wertung_einspielen.sql'):      # Reproduktion: das ALTE Paket scheitert mit genau dem Fehler der echten Datenbank
+            _e = paket_rolle(pg, alt_paket(n, ps[n]), 'permission denied for table pg_proc', '42501'); assert fun() == ALT_MD5
+            print('  altes Paket', n, 'als', ROLLE, '->', next(l for l in _e.splitlines() if 'ERROR' in l)[-120:])
+        paket_rolle(pg, ps['luecke_wertung_probe.sql'], 'PROBELAUF bestanden (LW Einspielen)'); assert fun() == ALT_MD5
+        sperre_pruefen(pg, 'luecke_wertung_paket', ps['luecke_wertung_einspielen.sql'], ALT_MD5, fun)
+        paket_rolle(pg, ps['luecke_wertung_einspielen.sql']); assert fun() == NEU_MD5
+        paket_rolle(pg, ps['luecke_wertung_einspielen.sql']); assert fun() == NEU_MD5          # zweiter Lauf: nichts zu tun
+        paket_rolle(pg, ps['luecke_wertung_ruecknahme_probe.sql'], 'PROBELAUF bestanden (LW Ruecknahme)'); assert fun() == NEU_MD5
+        paket_rolle(pg, ps['luecke_wertung_ruecknahme.sql']); assert fun() == ALT_MD5 and q1(pg, "select pg_get_functiondef('schule.uebung_pruefen_intern(bigint,jsonb)'::regprocedure) = $x$" + L.echt() + "$x$;") == 't'
+        paket_rolle(pg, ps['luecke_wertung_ruecknahme.sql']); assert fun() == ALT_MD5
+        paket_rolle(pg, ps['luecke_wertung_einspielen.sql']); assert fun() == NEU_MD5
+        assert eig().replace(ROLLE, 'postgres') == eig0, 'Eigenschaften der Funktion (ausser Besitzer) veraendert'
+        print('Nicht-Superuser-Rolle (Besitzer der Objekte): ALTES Paket scheitert mit ERROR 42501 permission denied for table pg_proc; NEUES: Probe, Einspielen, zweiter Lauf, Ruecknahme-Probe, Ruecknahme, Sperre gegen Parallellauf (lock timeout 55P03): ok')
         print('Pakete: Probe, Einspielen, zweiter Lauf, Ruecknahme-Probe, Ruecknahme (md5-gleich), Abbruch bei abweichendem Funktionstext und bei vergebener Transaktions-ID: ok')
         print('Abschluss-Laeufe S1-S10 (Landung, 2. Anlauf, Nachbessern, Wiederholung, Mischkarte, Expedition bis Abschluss mit einmaliger Belohnung, Bestandsschutz, Testsitzungs-Expedition gesperrt, Doppelaufrufe): ok')
         print(f'Zustandsmatrix 13 Entwurfs-Expeditionen x 5 Teile (nachher): { {k: v for k, v in nach_z.items()} }; Einheiten 19/67: {nach_n} Aufrufe (alle versteckten x K5/K8 x kind/leiter), nachher alle abgelehnt')

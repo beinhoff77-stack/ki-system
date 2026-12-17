@@ -39,9 +39,9 @@ MD5_WL = {
     'schule.wdh_aufgabe_da(bigint,bigint,text)': 'b4d043f1a10a4f668c9cb1e4cbbada71', 'schule.wdh_fehler(schule.karte_stand)': '35fcd4670be0c02414ac46a20e5b4ea4',
     'schule.wdh_runde_holen(bigint,date)': 'c95e14d2c5aa8b73c14cb50762bfd1d8', 'schule.wdh_runde_holen_np0(bigint,date)': '51ae7db22f27758bf798ca7932399391',
     'schule.wdh_runde_sperre(bigint)': 'fb05167acb951a0c2f4aec516fe8f93f', 'schule.wiederholung_intern(bigint,jsonb,boolean,date)': 'fc85894951a5ab5a2b0352f8793c56f1'}
-# freigegebene Pakete der Wertungssperre (Pruefer 1965/1969): duerfen sich nicht aendern
-FREIGEGEBEN = {'luecke_wertung_probe.sql': '86c8ed669d64f057db6785c70cee51ef', 'luecke_wertung_einspielen.sql': '4c8f6d5b221444549344b7ca3432c187',
-               'luecke_wertung_ruecknahme_probe.sql': '90bbd0caf30177dd69bb5cd899e5b5d0', 'luecke_wertung_ruecknahme.sql': 'e2875e7cbfa8ea9ef8ace4cdda7e3cab'}
+# Pakete der Wertungssperre (Pruefer 1965/1969 freigegeben; 17.12.2026 nur der Rahmen geaendert: Parallellauf-Sperre pg_advisory_xact_lock statt Zeilensperre auf pg_proc, Funktionstexte unveraendert): duerfen sich nicht mehr aendern
+FREIGEGEBEN = {'luecke_wertung_probe.sql': '34686bf658ccec3ed8ff667aeca1a314', 'luecke_wertung_einspielen.sql': '54039e3b10845dd6f1db78138d675d5b',
+               'luecke_wertung_ruecknahme_probe.sql': '273bda5d493d61a682a72ad8dfa93c62', 'luecke_wertung_ruecknahme.sql': '6f45fc586e281a446ceb4affa99cb358'}
 ALT_MD5 = '6f05ce96588bc75d510da94275a4df8b'
 NEU_MD5 = WL.md5(WL.texte()[1])
 SIG_WL = 'schule.wdh_aufgabe_waehlen(bigint,bigint,text,boolean)'
@@ -314,6 +314,32 @@ def teil2():
         assert q(pg, 'select t.zaehl()::text;') == tab0, 'Tabellen nach allen Paketen veraendert'
         assert q(pg, f"select md5(coalesce(string_agg(p.oid::regprocedure::text || ':' || md5(pg_get_functiondef(p.oid)), '|' order by p.oid::regprocedure::text), '')) from pg_proc p where p.pronamespace = 'schule'::regnamespace and p.prokind = 'f' and p.oid <> '{SIG_WL}'::regprocedure and p.oid <> '{SIG_LW}'::regprocedure;") == fremd0
         assert set(gesehen) == {'LW alt / WL alt', 'LW alt / WL neu', 'LW neu / WL neu', 'LW neu / WL alt'}, gesehen
+        # ---- Nicht-Superuser (wie postgres auf Supabase): Besitzer der Objekte, kein Superuser; beide Pakete, beide Reihenfolgen ----
+        W.rolle_einrichten(pg)
+        pr = lambda t, *a: W.paket_rolle(pg, t, *a)
+        for n in ('wdh_lese_probe.sql', 'wdh_lese_einspielen.sql'):      # Reproduktion: das ALTE Paket scheitert mit genau dem Fehler der echten Datenbank
+            e_ = pr(W.alt_paket(n, ps[n]), 'permission denied for table pg_proc', '42501'); assert state(pg) == (W.ALT_MD5, ALT_MD5)
+            print('  altes Paket', n, 'als', W.ROLLE, '->', next(l for l in e_.splitlines() if 'ERROR' in l)[-120:])
+        pr(ps['wdh_lese_probe.sql'], 'PROBELAUF bestanden (WL Einspielen)'); pr(lwp['luecke_wertung_probe.sql'], 'PROBELAUF bestanden (LW Einspielen)'); assert state(pg) == (W.ALT_MD5, ALT_MD5)
+        W.sperre_pruefen(pg, 'wdh_lese_paket', ps['wdh_lese_einspielen.sql'], ALT_MD5, lambda: state(pg))
+        # Reihenfolge A
+        pr(ps['wdh_lese_einspielen.sql']); assert state(pg) == (W.ALT_MD5, NEU_MD5)
+        pr(ps['wdh_lese_einspielen.sql']); assert state(pg) == (W.ALT_MD5, NEU_MD5)                  # zweiter Lauf
+        pr(ps['wdh_lese_ruecknahme_probe.sql'], 'PROBELAUF bestanden (WL Ruecknahme)'); assert state(pg) == (W.ALT_MD5, NEU_MD5)
+        pr(lwp['luecke_wertung_einspielen.sql']); assert state(pg) == (W.NEU_MD5, NEU_MD5)
+        pr(lwp['luecke_wertung_einspielen.sql']); assert state(pg) == (W.NEU_MD5, NEU_MD5)           # zweiter Lauf
+        pr(lwp['luecke_wertung_ruecknahme_probe.sql'], 'PROBELAUF bestanden (LW Ruecknahme)'); assert state(pg) == (W.NEU_MD5, NEU_MD5)
+        pr(lwp['luecke_wertung_ruecknahme.sql']); assert state(pg) == (W.ALT_MD5, NEU_MD5)
+        pr(ps['wdh_lese_ruecknahme.sql']); assert state(pg) == (W.ALT_MD5, ALT_MD5)
+        pr(ps['wdh_lese_ruecknahme.sql']); pr(lwp['luecke_wertung_ruecknahme.sql']); assert state(pg) == (W.ALT_MD5, ALT_MD5)   # zweiter Lauf der Ruecknahmen
+        # Reihenfolge B
+        pr(lwp['luecke_wertung_einspielen.sql']); assert state(pg) == (W.NEU_MD5, ALT_MD5)
+        pr(ps['wdh_lese_einspielen.sql']); assert state(pg) == (W.NEU_MD5, NEU_MD5)
+        pr(ps['wdh_lese_ruecknahme.sql']); assert state(pg) == (W.NEU_MD5, ALT_MD5)
+        pr(lwp['luecke_wertung_ruecknahme.sql']); assert state(pg) == (W.ALT_MD5, ALT_MD5)
+        assert q(pg, f"select pg_get_functiondef('{SIG_WL}'::regprocedure) = $x${WL.echt()}$x$;") == 't' and q(pg, f"select pg_get_functiondef('{SIG_LW}'::regprocedure) = $x${W.L.echt()}$x$;") == 't'
+        assert q(pg, 'select t.zaehl()::text;') == tab0, 'Tabellen nach den Nicht-Superuser-Laeufen veraendert'
+        print('Nicht-Superuser-Rolle (Besitzer der Objekte): ALTES Paket scheitert mit ERROR 42501 permission denied for table pg_proc; NEUE Pakete: Probe, Einspielen, zweiter Lauf, Ruecknahme-Probe, Ruecknahme in Reihenfolge A und B, Sperre gegen Parallellauf (lock timeout 55P03): ok')
         # ---- Abschluss-Lauf (committed) im Zielzustand beider Pakete: Schleife nicht moeglich ----
         pg.paket(lwp['luecke_wertung_einspielen.sql']); pg.paket(ps['wdh_lese_einspielen.sql']); assert state(pg) == (W.NEU_MD5, NEU_MD5)
         pg.sql("select t.basis(201);")

@@ -6,7 +6,7 @@ declare
   v_probe boolean := false;
   v_t constant text := 'H3-T3E17-U ABBRUCH, unverändert:';
   v_d constant jsonb := $h3j${}$h3j$::jsonb;
-  v_hz constant jsonb := '[[0,""],[71,"24081be1ac306a8de6b898916fff1b62"],[71,"759724beaa66ac1d212c21a0c1b07509"]]'::jsonb;
+  v_hz constant jsonb := '[[0,""],[71,"36362c29b773ced4ed403050b0bcf2de"],[71,"b7be90e2945d0d06d9d15d2bd7225bec"]]'::jsonb;
   v_lz constant text[] := array['parallelenschar', 'sachaufgabe'];
   v_rg constant jsonb := '{"parallelenschar":"id.funktionen.gleichung_form","sachaufgabe":"id.funktionen.wachstum"}'::jsonb;
   v_m_alt constant text := '077014b1aaaf41bd138fb4764e69dbda'; v_m_neu constant text := '79a74292296b2c11e7fa881a29a47d8f';

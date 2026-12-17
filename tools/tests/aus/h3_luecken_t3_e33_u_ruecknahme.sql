@@ -6,7 +6,7 @@ declare
   v_probe boolean := false;
   v_t constant text := 'H3-T3E33-U ABBRUCH, unverändert:';
   v_d constant jsonb := $h3j${}$h3j$::jsonb;
-  v_hz constant jsonb := '[[0,""],[33,"60322956847270c56b2c420a1a81efb5"],[33,"9dd809c9d096cca411ecf114fde2a262"]]'::jsonb;
+  v_hz constant jsonb := '[[0,""],[33,"21a00420dcdb761d0bc0a625bf00782b"],[33,"54c2aa3faaa43da9741aac3234f839c0"]]'::jsonb;
   v_lz constant text[] := array['bedingung_lesen'];
   v_rg constant jsonb := '{"bedingung_lesen":"id.daten.anteil"}'::jsonb;
   v_m_alt constant text := 'db10dadce65464bce4fd15e0b0597f72'; v_m_neu constant text := '1c4645d16e421cce1f3c70f82948e6a2';

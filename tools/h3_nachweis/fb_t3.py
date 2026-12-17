@@ -145,7 +145,7 @@ SPEC['60'] = {'exp_log': {
     81: [Z(25, '125 / 5', '(n[2] + n[1]) / n[0]', DIV), Z(125, '123 + 2', 'n[2] + n[1]', POT)],
     82: [Z(64, '128 / 2', '(n[2] - n[1]) / n[0]', DIV), Z(128, '131 - 3', 'n[2] - n[1]', POT)],
     83: [Z(64, '128 / 2', '(n[2] + n[1]) / n[0]', DIV), Z(128, '125 + 3', 'n[2] + n[1]', POT)],
-    87: [L(1, 2, '2', 'n[0]', TAUSCH)], 90: [L(1, 2, '2', 'n[0]', TAUSCH)],
+    87: [L(1, 2, '2', 'n[0]', TAUSCH)],   # 90: nicht übernommen (Auflage 2243 A1)
     354: [Z(4, '4', 'log(n[0], n[1])', 'Kann es sein, dass du nur die Hochzahl von 16 bestimmt hast? Die Hochzahl ist x − 1, nicht x.'),
           Z(3, '4 - 1', 'log(n[0], n[1]) - 1', 'Kann es sein, dass du 1 abgezogen statt addiert hast? Prüfe, wie du x − 1 nach x auflöst.'),
           Z(8, '16 / 2', 'n[1] / n[0]', DIV)],

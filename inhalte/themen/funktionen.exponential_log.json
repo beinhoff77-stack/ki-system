@@ -7509,31 +7509,6 @@
   {
    "l": "exp_log",
    "t": "exp_log",
-   "p": "uebung",
-   "s": 2,
-   "y": "luecken",
-   "f": {
-    "text": "P(2 | 9) liegt auf dem Graphen von y = 3ˣ. Welcher Punkt liegt auf dem Graphen von y = log₃ x?",
-    "schablone": "P'(□ | □)",
-    "hinweis": "x-Koordinate, y-Koordinate"
-   },
-   "o": {
-    "werte": [
-     9,
-     2
-    ]
-   },
-   "w": "x und y tauschen: P'(9 | 2). Probe: log₃ 9 = 2 ✓.",
-   "h": "Umkehrfunktion: Koordinaten tauschen.",
-   "c": [
-    "9",
-    "2"
-   ],
-   "g": "darstellung"
-  },
-  {
-   "l": "exp_log",
-   "t": "exp_log",
    "p": "test",
    "s": 2,
    "y": "auswahl",

@@ -22,6 +22,7 @@ from pathlib import Path
 W = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(W / 'tools/tests')); sys.path.insert(0, str(W / 'tools')); sys.path.insert(0, str(W / 'tools/h3_nachweis'))
 import h3_luecken_t3_test as T  # noqa: E402
+N_NEU = sum(len(T.G.use(k)["rows"]) for k in T.G.FERTIG)   # Zahl der neuen Aufgaben aus dem Erzeuger (bis 18.12.: 305, seither 304)
 G, check, AUS = T.G, T.check, T.AUS
 PAUSE = "if exists (select 1 from schule.versuch where am > now() - interval '15 minutes') then raise exception 'RAHMEN: Lernpause nicht eingehalten'; end if;"
 
@@ -79,10 +80,10 @@ def main():
             nach = T.fp(db)
             rc, t = ruf(k, p, 'einspielen'); check(f'e{k} {p.upper()} Einspielen im Rahmen, zweiter Lauf: aendert nichts mehr', T.fp(db) == nach and 'RAHMEN' not in t, t)
         if p == 'u':
-            check('nach allen U: 305 neue Aufgaben, alle unsichtbar; Inhalt aller sechs Einheiten unveraendert',
-                  T.psql_ok(db, "select count(*) || ',' || count(*) filter (where freigegeben) from schule.aufgabe where reihenfolge < 800 and einheit_id in (25,60,85,307,17,33) and frage->>'text' not like 'synthetisch%'") == '305,0'
+            check(f'nach allen U: {N_NEU} neue Aufgaben, alle unsichtbar; Inhalt aller sechs Einheiten unveraendert',
+                  T.psql_ok(db, "select count(*) || ',' || count(*) filter (where freigegeben) from schule.aufgabe where reihenfolge < 800 and einheit_id in (25,60,85,307,17,33) and frage->>'text' not like 'synthetisch%'") == f'{N_NEU},0'
                   and all(T.psql_ok(db, f"select md5(inhalt::text) from schule.einheit where id = {k}") == G.DB[k]['md5_inhalt'] for k in keys))
-    check('nach allen S: 305 neue Aufgaben sichtbar', T.psql_ok(db, "select count(*) filter (where freigegeben) from schule.aufgabe where reihenfolge < 800 and einheit_id in (25,60,85,307,17,33) and frage->>'text' not like 'synthetisch%'") == '305')
+    check(f'nach allen S: {N_NEU} neue Aufgaben sichtbar', T.psql_ok(db, "select count(*) filter (where freigegeben) from schule.aufgabe where reihenfolge < 800 and einheit_id in (25,60,85,307,17,33) and frage->>'text' not like 'synthetisch%'") == str(N_NEU))
     for p in ('s', 'u'):
         for k in keys:
             rc, t = ruf(k, p, 'ruecknahme'); check(f'e{k} {p.upper()} Ruecknahme im Rahmen: laeuft durch (commit)', T.ok(rc, t) and 'RAHMEN' not in t, t)

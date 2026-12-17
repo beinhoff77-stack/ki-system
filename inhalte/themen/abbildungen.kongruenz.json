@@ -19300,7 +19300,7 @@
   {
    "y": "zahl",
    "f": {
-    "text": "Ein Fries entsteht, indem ein Dreieck mit 6 cm² Fläche fünfmal hintereinander um (4 | 0) cm verschoben wird. Die Dreiecke überlappen nicht. Welche Fläche bedecken alle Dreiecke zusammen?"
+    "text": "Für einen Fries wird ein Dreieck mit 6 cm² Flächeninhalt fünfmal hintereinander um (4 | 0) cm verschoben; so entstehen fünf Bilder. Wie groß ist die Summe der Flächeninhalte des Originals und der fünf Bilder?"
    },
    "o": {
     "wert": 36,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""H3-Luecken Tranche 3/4: ZWEITER, unabhaengiger Nachweis fuer die Aufgaben, die nw_t3.py nicht zweifach bestaetigt (113 von 305).
+"""H3-Luecken Tranche 3/4: ZWEITER, unabhaengiger Nachweis fuer die Aufgaben, die nw_t3.py nicht zweifach bestaetigt (113 von 304; bis 18.12. 305, Platz 90 von exp_log nicht mehr übernommen).
 Rechner Z ("Gegenprobe"): je Aufgabe eine von Hand hingeschriebene Pruefung, die NICHT den Rechenweg der Entwurfs-Datei (Feld c) nachfaehrt, sondern die gespeicherte Loesung in die Bedingung der
 Aufgabe EINSETZT, durchzaehlt oder die Lage Schritt fuer Schritt nachstellt (exakte Brueche, keine Gleitkommazahlen). Jede Pruefung ist an den Wortlaut gebunden: Die genannten Textstellen muessen im
 Aufgabentext stehen, sonst gilt die Pruefung als nicht gefuehrt.
@@ -120,6 +120,20 @@ def a_bedingt_ab(t, opt):
     return o
 
 
+# Auflage 2243 A2: geglaetteter Wortlaut der Folgerung -> (Bedingung X, Gruppe G) von Hand zugeordnet: „Also sind p % aller X … G“ heisst P(G | X) = p
+FOLGERUNG = {'Also sind 60 % aller Helmträger Radfahrer.': ('Helm', 'Radfahrer'),
+             'Also sind 90 % aller, die täglich spazieren gehen, Hundebesitzer.': ('geht täglich spazieren', 'Hundebesitzer'),
+             'Also fahren 30 % aller, die zu spät kommen, mit dem Zug.': ('kommt zu spät', 'fährt Zug'),
+             'Also waren 70 % aller Flüge bei Schnee verspätet.': ('Schnee', 'verspätet'),
+             'Also haben 40 % aller, die mit dem Handy zahlen, eine Kundenkarte.': ('zahlt mit dem Handy', 'Kundenkarte'),
+             'Also sind 80 % aller, die täglich trainiert haben, Gewinner.': ('täglich trainiert', 'Gewinner')}
+
+
+def folgerung(t):
+    m = re.search(r'Jemand folgert: „(.+?)“ Stimmt das\?', t)
+    return m.group(1) if m else None
+
+
 def a_bedingt_tausch(t, opt):
     p = F(int(re.search(r'„(\d+) % der', t).group(1)), 100)
     # zwei Bevoelkerungen mit demselben P(X | G) = p, aber verschiedenem P(G | X): G hat 100 Personen, davon 100p mit X; ausserhalb von G haben einmal 0, einmal 200 Personen X (zusammen 400 Befragte)
@@ -133,7 +147,7 @@ def a_bedingt_tausch(t, opt):
         if s.startswith('Nein, gegeben ist P('):
             x, g = re.fullmatch(r'Nein, gegeben ist P\((.+) \| (.+)\), gefragt wäre P\((.+) \| (.+)\)\.', s).groups()[:2]
             x2, g2 = re.fullmatch(r'Nein, gegeben ist P\((.+) \| (.+)\), gefragt wäre P\((.+) \| (.+)\)\.', s).groups()[2:]
-            o.append(len(umkehr) > 1 and (x, g) == (g2, x2) and f'aller mit „{x}“ zur Gruppe „{g}“' in t)          # Schluss nicht zwingend (zwei verschiedene Werte moeglich) und die Bedingungen sind wie zitiert vertauscht
+            o.append(len(umkehr) > 1 and (x, g) == (g2, x2) and (f'aller mit „{x}“ zur Gruppe „{g}“' in t or FOLGERUNG.get(folgerung(t)) == (x, g)))          # Schluss nicht zwingend (zwei verschiedene Werte moeglich) und die Bedingungen sind wie zitiert vertauscht
         elif s.startswith('Ja, das ist dieselbe Aussage'): o.append(umkehr == {p})
         elif s.startswith('Ja, wenn mehr als'): o.append(umkehr == {p})          # in beiden Beispielen sind 100 bzw. 300 Personen befragt, also mehr als genannt; trotzdem gilt der Schluss nicht
         elif s.startswith('Nein, es müssten dann 100 % sein'): o.append(umkehr == {F(1)})
@@ -289,7 +303,7 @@ Z = {
  ('307', 'verschiebung_eigenschaften', 365): (['A(1 | 1), B(4 | 2), v = (1 | 3)'], lambda L: (lambda q: [q[0][0] - 1, q[0][1] - 1, q[1][0] - 4, q[1][1] - 2] == L)(versch([(1, 1), (4, 2)], (1, 3))), 'Bildpunkte berechnet, Verbindungsvektoren gebildet'),
  ('307', 'verschiebung_eigenschaften', 366): (['A(0 | 0), B(3 | 1) und C(1 | 4)', 'dass A auf B fällt'], lambda L: versch([(0, 0)], (L[0] - 1, L[1] - 4)) == [(3, 1)], 'Gegenprobe: der Vektor von C nach C′ bringt A genau auf B'),
  ('307', 'verschiebung_eigenschaften', 401): (['Stempel mit 3 cm Seitenlänge', 'um (4 | 0) cm verschoben'], lambda L: versch([(0, 0)], (4, 0))[0][0] - 3 == L, 'rechte Kante des ersten Abdrucks (x = 3) gegen linke Kante des zweiten (x = 4)'),
- ('307', 'verschiebung_eigenschaften', 403): (['Dreieck mit 6 cm² Fläche fünfmal hintereinander', 'überlappen nicht'], lambda L: sum(flaeche(versch([(0, 0), (4, 0), (0, 3)], (4 * k, 0))) for k in range(0, 6)) == L, 'Original und fünf Bilder (Dreieck mit 6 cm²) einzeln gemessen und addiert'),
+ ('307', 'verschiebung_eigenschaften', 403): (['Dreieck mit 6 cm² Flächeninhalt fünfmal hintereinander', 'Summe der Flächeninhalte des Originals und der fünf Bilder'], lambda L: sum(flaeche(versch([(0, 0), (4, 0), (0, 3)], (4 * k, 0))) for k in range(0, 6)) == L, 'Original und fünf Bilder (Dreieck mit 6 cm²) einzeln gemessen und addiert'),
  ('307', 'verschiebung_eigenschaften', 404): (['C(1 | 3)', 'v = (k | 2)', "C' auf der y-Achse"], lambda L: versch([(1, 3)], (L, 2))[0][0] == 0, 'Einsetzen: x-Koordinate von C′ ist 0'),
  ('307', 'verschiebung_eigenschaften', 405): (['A(0 | 0), B(4 | 0), C(4 | 2), D(0 | 2)', 'v = (−1 | 3)'], lambda L: (lambda q: q[2] == (L[0], L[1]) and flaeche(q) == L[2] and d2(q[0], q[1]) == L[3] ** 2)(versch([(0, 0), (4, 0), (4, 2), (0, 2)], (-1, 3))), 'Bildrechteck berechnet; Fläche und Seitenlänge am BILD gemessen'),
  ('307', 'verschiebung_eigenschaften', 406): (['A(0 | 0), B(4 | 0), C(4 | 2), D(0 | 2)', 'v = (2 | 1)', 'Überlappung'], _ueberlapp, 'gemeinsame Einheitsquadrate von Rechteck und Bild gezählt'),
@@ -418,7 +432,7 @@ def mutation():
 
 
 def datei(aus, summe):
-    kopf = {'_hinweis': 'Nachrechnen der 305 Aufgaben der Tranche 3/4 (erzeugt von tools/h3_nachweis/nw2_t3.py --schreiben). nachweise: C = Rechnung der Entwurfs-Datei mit eigenem Auswerter, T = Zahlen aus dem Aufgabentext, '
+    kopf = {'_hinweis': 'Nachrechnen der ' + str(summe['n']) + ' Aufgaben der Tranche 3/4 (erzeugt von tools/h3_nachweis/nw2_t3.py --schreiben). nachweise: C = Rechnung der Entwurfs-Datei mit eigenem Auswerter, T = Zahlen aus dem Aufgabentext, '
             'A / A-alle = Auswahl-Übung über die Fehlbilder (Lösung nicht unter den begründet-falschen Optionen / alle anderen Optionen einzeln begründet), Z = Gegenprobe durch Einsetzen, Durchzählen oder Nachstellen, '
             'Z-Lösung / Z-alle-anderen = Auswahl: gespeicherte Lösung rechnerisch bestätigt / jede andere Option rechnerisch widerlegt. text_md5 = erste 12 Stellen von md5 des Aufgabentexts.',
             'summe': summe, 'aufgaben': aus}

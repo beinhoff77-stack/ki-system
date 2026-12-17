@@ -15223,7 +15223,7 @@
    "s": 2,
    "y": "auswahl",
    "f": {
-    "text": "„Von den verspäteten Flügen fanden 70 % bei Schnee statt.“ Jemand folgert: „Also gehören 70 % aller mit „Schnee“ zur Gruppe „verspätet“.“ Stimmt das?"
+    "text": "„Von den verspäteten Flügen fanden 70 % bei Schnee statt.“ Jemand folgert: „Also waren 70 % aller Flüge bei Schnee verspätet.“ Stimmt das?"
    },
    "a": [
     "Ja, wenn mehr als 70 Personen befragt wurden.",
@@ -15399,7 +15399,7 @@
    "s": 2,
    "y": "auswahl",
    "f": {
-    "text": "„Unter den Kunden mit Kundenkarte zahlen 40 % mit dem Handy.“ Jemand folgert: „Also gehören 40 % aller mit „zahlt mit dem Handy“ zur Gruppe „Kundenkarte“.“ Stimmt das?"
+    "text": "„Unter den Kunden mit Kundenkarte zahlen 40 % mit dem Handy.“ Jemand folgert: „Also haben 40 % aller, die mit dem Handy zahlen, eine Kundenkarte.“ Stimmt das?"
    },
    "a": [
     "Nein, es müssten dann 100 % sein.",
@@ -15443,7 +15443,7 @@
    "s": 2,
    "y": "auswahl",
    "f": {
-    "text": "„Von den Gewinnern des Turniers haben 80 % täglich trainiert.“ Jemand folgert: „Also gehören 80 % aller mit „täglich trainiert“ zur Gruppe „Gewinner“.“ Stimmt das?"
+    "text": "„Von den Gewinnern des Turniers haben 80 % täglich trainiert.“ Jemand folgert: „Also sind 80 % aller, die täglich trainiert haben, Gewinner.“ Stimmt das?"
    },
    "a": [
     "Nein, gegeben ist P(täglich trainiert | Gewinner), gefragt wäre P(Gewinner | täglich trainiert).",
@@ -15743,7 +15743,7 @@
    "s": 2,
    "y": "auswahl",
    "f": {
-    "text": "„60 % der Radfahrer tragen einen Helm.“ Jemand folgert: „Also gehören 60 % aller mit „Helm“ zur Gruppe „Radfahrer“.“ Stimmt das?"
+    "text": "„60 % der Radfahrer tragen einen Helm.“ Jemand folgert: „Also sind 60 % aller Helmträger Radfahrer.“ Stimmt das?"
    },
    "a": [
     "Ja, wenn mehr als 60 Personen befragt wurden.",
@@ -15763,7 +15763,7 @@
    "s": 2,
    "y": "auswahl",
    "f": {
-    "text": "„90 % der Hundebesitzer gehen täglich spazieren.“ Jemand folgert: „Also gehören 90 % aller mit „geht täglich spazieren“ zur Gruppe „Hundebesitzer“.“ Stimmt das?"
+    "text": "„90 % der Hundebesitzer gehen täglich spazieren.“ Jemand folgert: „Also sind 90 % aller, die täglich spazieren gehen, Hundebesitzer.“ Stimmt das?"
    },
    "a": [
     "Nein, gegeben ist P(geht täglich spazieren | Hundebesitzer), gefragt wäre P(Hundebesitzer | geht täglich spazieren).",
@@ -15783,7 +15783,7 @@
    "s": 2,
    "y": "auswahl",
    "f": {
-    "text": "„30 % der Pendler, die mit dem Zug fahren, kommen zu spät.“ Jemand folgert: „Also gehören 30 % aller mit „kommt zu spät“ zur Gruppe „fährt Zug“.“ Stimmt das?"
+    "text": "„30 % der Pendler, die mit dem Zug fahren, kommen zu spät.“ Jemand folgert: „Also fahren 30 % aller, die zu spät kommen, mit dem Zug.“ Stimmt das?"
    },
    "a": [
     "Nein, es müssten dann 100 % sein.",

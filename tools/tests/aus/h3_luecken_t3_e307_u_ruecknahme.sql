@@ -6,7 +6,7 @@ declare
   v_probe boolean := false;
   v_t constant text := 'H3-T3E307-U ABBRUCH, unverändert:';
   v_d constant jsonb := $h3j${}$h3j$::jsonb;
-  v_hz constant jsonb := '[[0,""],[35,"8cd3492a3d7fd2c6cf9b876d3663a422"],[35,"a8c6f576d8f406fe84a7f2a029d27f46"]]'::jsonb;
+  v_hz constant jsonb := '[[0,""],[35,"7b29a3d96bcd10c2aa1433dfd2803675"],[35,"76a66a6dcf9aa8e6bf1fdea65d61f32a"]]'::jsonb;
   v_lz constant text[] := array['verschiebung_eigenschaften'];
   v_rg constant jsonb := '{"verschiebung_eigenschaften":"id.geometrie.deckungsgleich"}'::jsonb;
   v_m_alt constant text := 'd7a0de6a8d8f6a375395d4da0c837b77'; v_m_neu constant text := '701b468d8d3ff489a2a0070c6fcb6006';

@@ -1,8 +1,8 @@
 {
 "_hinweis": "Nachrechnen der 305 Aufgaben der Tranche 3/4 (erzeugt von tools/h3_nachweis/nw2_t3.py --schreiben). nachweise: C = Rechnung der Entwurfs-Datei mit eigenem Auswerter, T = Zahlen aus dem Aufgabentext, A / A-alle = Auswahl-Übung über die Fehlbilder (Lösung nicht unter den begründet-falschen Optionen / alle anderen Optionen einzeln begründet), Z = Gegenprobe durch Einsetzen, Durchzählen oder Nachstellen, Z-Lösung / Z-alle-anderen = Auswahl: gespeicherte Lösung rechnerisch bestätigt / jede andere Option rechnerisch widerlegt. text_md5 = erste 12 Stellen von md5 des Aufgabentexts.",
 "summe": {
-"n": 305,
-"zwei": 305,
+"n": 304,
+"zwei": 304,
 "eins": 0,
 "ohne": 0,
 "z_genutzt": 113
@@ -1386,25 +1386,6 @@ false
 "nachweise": [
 "A",
 "A-alle"
-]
-},
-{
-"einheit": 60,
-"etappe": "exp_log",
-"platz": 90,
-"pool": "uebung",
-"stufe": 2,
-"antworttyp": "luecken",
-"text_md5": "e7318ac7e65a",
-"loesung": {
-"werte": [
-9,
-2
-]
-},
-"nachweise": [
-"C",
-"T"
 ]
 },
 {
@@ -3522,7 +3503,7 @@ true
 "pool": "uebung",
 "stufe": 3,
 "antworttyp": "zahl",
-"text_md5": "b62724481037",
+"text_md5": "4cbe0698b740",
 "loesung": {
 "wert": 36,
 "einheit": "cm²"
@@ -4373,7 +4354,7 @@ true
 "pool": "uebung",
 "stufe": 3,
 "antworttyp": "zahl",
-"text_md5": "4b78fd7727e7",
+"text_md5": "e92cdb59f763",
 "loesung": {
 "wert": 4,
 "einheit": "km"
@@ -4391,7 +4372,7 @@ true
 "pool": "uebung",
 "stufe": 3,
 "antworttyp": "zahl",
-"text_md5": "ece1dc43e55a",
+"text_md5": "b9f1957aad6a",
 "loesung": {
 "wert": 4,
 "einheit": "Stunden"
@@ -4835,7 +4816,7 @@ false
 "pool": "uebung",
 "stufe": 2,
 "antworttyp": "auswahl",
-"text_md5": "4b8dba2116cb",
+"text_md5": "a43061546423",
 "loesung": {
 "index": 3
 },
@@ -4963,7 +4944,7 @@ false
 "pool": "uebung",
 "stufe": 2,
 "antworttyp": "auswahl",
-"text_md5": "3855600b7f1d",
+"text_md5": "1f7958982b09",
 "loesung": {
 "index": 3
 },
@@ -4995,7 +4976,7 @@ false
 "pool": "uebung",
 "stufe": 2,
 "antworttyp": "auswahl",
-"text_md5": "d7321a188462",
+"text_md5": "9ddedee49969",
 "loesung": {
 "index": 0
 },
@@ -5283,7 +5264,7 @@ true
 "pool": "sicherung",
 "stufe": 2,
 "antworttyp": "auswahl",
-"text_md5": "13086debee2a",
+"text_md5": "da54a7cbabff",
 "loesung": {
 "index": 1
 },
@@ -5307,7 +5288,7 @@ false
 "pool": "sicherung",
 "stufe": 2,
 "antworttyp": "auswahl",
-"text_md5": "31d06f0fdafc",
+"text_md5": "04e8ed3c96c2",
 "loesung": {
 "index": 0
 },
@@ -5331,7 +5312,7 @@ false
 "pool": "sicherung",
 "stufe": 2,
 "antworttyp": "auswahl",
-"text_md5": "89b12dfb5d1a",
+"text_md5": "b7420fd811d3",
 "loesung": {
 "index": 2
 },

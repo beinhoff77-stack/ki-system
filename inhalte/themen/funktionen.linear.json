@@ -12330,7 +12330,7 @@
    "s": 3,
    "y": "zahl",
    "f": {
-    "text": "Ein Taxi kostet 3 € Grundgebühr plus m € pro Kilometer. Bei Tarif A ist m = 2,10 €. Tarif B kostet 7 € Grundgebühr und nur 1,10 € pro Kilometer. Bei welcher Menge kosten beide gleich viel?"
+    "text": "Ein Taxi kostet 3 € Grundgebühr plus m € pro Kilometer. Bei Tarif A ist m = 2,10 €. Tarif B kostet 7 € Grundgebühr und nur 1,10 € pro Kilometer. Bei wie vielen Kilometern kosten beide Tarife gleich viel?"
    },
    "o": {
     "wert": 4,
@@ -12348,7 +12348,7 @@
    "s": 3,
    "y": "zahl",
    "f": {
-    "text": "Ein Fahrradverleih nimmt 3 € Grundgebühr plus m € pro Stunde. Bei Tarif A ist m = 4 €. Tarif B kostet 5 € Grundgebühr und nur 3,50 € pro Stunde. Bei welcher Menge kosten beide gleich viel?"
+    "text": "Ein Fahrradverleih nimmt 3 € Grundgebühr plus m € pro Stunde. Bei Tarif A ist m = 4 €. Tarif B kostet 5 € Grundgebühr und nur 3,50 € pro Stunde. Bei wie vielen Stunden Leihdauer kosten beide Tarife gleich viel?"
    },
    "o": {
     "wert": 4,

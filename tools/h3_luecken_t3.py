@@ -38,9 +38,11 @@ PF = '{bewertung,lernziele_pflicht}'; KUER = '{bewertung,lernziele_vertiefung}'
 def SA(g): return '{bewertung,pflicht_je_schulart,%s}' % g
 
 
-def ET(lz, quelle, draft, eid_src, nach, listen, kann, stadt, regel, weitere, begruendung, ns=(), titel=None, karte=None):
-    """eine neue Etappe: Zielschlüssel lz, Quelle (Schlüssel im Entwurf), Entwurfs-Thema, Entwurfs-Einheit, nach = Etappe davor (None = Platz 1), listen = Pfade der Pflicht-/Kür-Listen"""
-    return dict(lz=lz, quelle=quelle, draft=draft, eid_src=eid_src, nach=nach, listen=list(listen), kann=kann, stadt=stadt, regel=regel, weitere=list(weitere), begruendung=begruendung, ns=list(ns), titel=titel, karte=karte)
+def ET(lz, quelle, draft, eid_src, nach, listen, kann, stadt, regel, weitere, begruendung, ns=(), titel=None, karte=None, weg=(), wort=None):
+    """eine neue Etappe: Zielschlüssel lz, Quelle (Schlüssel im Entwurf), Entwurfs-Thema, Entwurfs-Einheit, nach = Etappe davor (None = Platz 1), listen = Pfade der Pflicht-/Kür-Listen,
+    weg = Plätze der Entwurfs-Etappe, die NICHT übernommen werden, wort = {Platz: [(alt, neu), ...]} Wortlaut-Ersetzungen (Auflagen 2243; jede Ersetzung muss genau einmal greifen)"""
+    return dict(lz=lz, quelle=quelle, draft=draft, eid_src=eid_src, nach=nach, listen=list(listen), kann=kann, stadt=stadt, regel=regel, weitere=list(weitere), begruendung=begruendung, ns=list(ns), titel=titel, karte=karte,
+                weg=list(weg), wort=dict(wort or {}))
 
 
 def ST(name, breite, laenge, gid, gname, kuer=None): return dict(name=name, breite=breite, laenge=laenge, geonames_id=gid, geonames_name=gname, kuer_vorschlag=kuer)
@@ -75,7 +77,8 @@ CFG = {
     ET('exp_log', 'exp_log', 'funktionen.umkehr', 77, 'logfunktion', [PF], 'die Umkehrfunktion von bˣ mit dem Logarithmus angeben und Werte wie f⁻¹(68) für f(x) = 2ˣ + 4 berechnen',
        ST('Al-Ain', 24.19167, 55.76056, 292913, 'Al Ain City'), 'id.zahlen.hoch_zurueck', ['id.funktionen.zuordnung'],
        'Der Logarithmus ist die Umkehrung von bˣ und fragt „b hoch wie viel?“; die Umkehrfunktion liest die Zuordnung rückwärts (wie logfunktion).', titel='Umkehrfunktion von bˣ: der Logarithmus',
-       ns=[(85, 'Eine Probe genügt (5 hoch 2 ist 25); ein Schritt.'), (356, 'Eine Einsicht ohne Rechnung (2ˣ ist nie negativ); ein Schritt.')])]),
+       ns=[(85, 'Eine Probe genügt (5 hoch 2 ist 25); ein Schritt.'), (356, 'Eine Einsicht ohne Rechnung (2ˣ ist nie negativ); ein Schritt.')],
+       weg=[90])]),   # Auflage 2243 A1: Platz 90 (P(2 | 9) auf 3ˣ) hat dieselben Zahlen wie die freigegebene Flugtest-Aufgabe 10069 von logfunktion
  '85': dict(land=49, etappen=[
     ET('explizit', 'explizit', 'funktionen.folgen', 84, None, [KUER], 'mit einer Formel wie aₙ = 3n − 2 jedes Glied einer Folge direkt berechnen und prüfen, ob eine Zahl in der Folge vorkommt',
        ST('Sumgait', 40.58972, 49.66861, 584923, 'Sumgayit'), 'id.funktionen.wachstum', [], 'Wie die übrigen Folgen-Karten des Themas: Die Formel aₙ = d · n + c beschreibt gleichen Zuwachs je Platz.'),
@@ -87,7 +90,9 @@ CFG = {
        'begründen, dass beim Verschieben Längen, Winkel und Flächen gleich bleiben und jede Strecke parallel zu ihrer Bildstrecke ist',
        ST('Tébessa', 35.40417, 8.12417, 2477461, 'Tébessa', ['gym_by']), 'id.geometrie.deckungsgleich', [],
        'Die Verschiebung ist eine Deckungsabbildung: Bild und Original sind deckungsgleich, nur die Lage ändert sich (wie die übrigen Verschiebungs-Karten des Themas).',
-       ns=[(364, 'Die gegebene Länge wird übernommen (alle Punkte wandern gleich weit); ein Schritt.'), (402, 'Eine Einsicht ohne Rechnung (Längen bleiben gleich); ein Schritt.')])]),
+       ns=[(364, 'Die gegebene Länge wird übernommen (alle Punkte wandern gleich weit); ein Schritt.'), (402, 'Eine Einsicht ohne Rechnung (Längen bleiben gleich); ein Schritt.')],
+       wort={403: [('Ein Fries entsteht, indem ein Dreieck mit 6 cm² Fläche fünfmal hintereinander um (4 | 0) cm verschoben wird. Die Dreiecke überlappen nicht. Welche Fläche bedecken alle Dreiecke zusammen?',
+                    'Für einen Fries wird ein Dreieck mit 6 cm² Flächeninhalt fünfmal hintereinander um (4 | 0) cm verschoben; so entstehen fünf Bilder. Wie groß ist die Summe der Flächeninhalte des Originals und der fünf Bilder?')]})]),   # Auflage 2243 A2
  '17': dict(land=42, etappen=[
     ET('parallelenschar', 'parallelenschar', 'funktionen.scharen', 71, 'einsetzen', [PF], 'bei einer Schar paralleler Geraden y = m · x + t das t für die Gerade durch einen Punkt berechnen',
        ST('Aksaray', 38.37255, 34.02537, 324496, 'Aksaray'), 'id.funktionen.gleichung_form', [],
@@ -96,12 +101,21 @@ CFG = {
     ET('sachaufgabe', 'sachaufgabe', 'funktionen.scharen', 71, 'bueschel', [PF], 'bei Tarifen mit Grundgebühr aus einer Angabe den Preis pro Einheit oder die Grundgebühr berechnen und zwei Tarife vergleichen',
        ST('Çankırı', 40.59995, 33.6153, 749748, 'Çankırı'), 'id.funktionen.wachstum', ['id.algebra.gleichung_loesen'],
        'Ein Tarif mit Grundgebühr wächst je Einheit um gleich viel (wie deuten); der fehlende Parameter wird aus einer Bedingung durch Lösen einer Gleichung bestimmt.',
-       ns=[(393, 'Eine Einsicht mit einer Rechnung (Grundgebühr nur einmal); ein Schritt.')])]),
+       ns=[(393, 'Eine Einsicht mit einer Rechnung (Grundgebühr nur einmal); ein Schritt.')],
+       wort={104: [('Bei welcher Menge kosten beide gleich viel?', 'Bei wie vielen Kilometern kosten beide Tarife gleich viel?')],
+             105: [('Bei welcher Menge kosten beide gleich viel?', 'Bei wie vielen Stunden Leihdauer kosten beide Tarife gleich viel?')]})]),   # Auflage 2243 A2
  '33': dict(land=85, etappen=[
     ET('bedingung_lesen', 'verstehen', 'stochastik.bedingt', 82, 'bedingt', [KUER], 'an einer Aussage wie „70 % der Hundebesitzer gehen spazieren“ erkennen, welche Gruppe die Bedingung ist, und P(A | B) nicht mit P(B | A) verwechseln',
        ST('Mount Isa', -20.72523, 139.49727, 2065594, 'Mount Isa'), 'id.daten.anteil', [],
        'Eine bedingte Wahrscheinlichkeit ist ein Anteil innerhalb einer Gruppe; entscheidend ist, durch welche Gruppe geteilt wird (wie bedingt).',
-       ns=[(485, 'Die passende Division auswählen; ein Schritt wie in Stufe 2.'), (488, 'Die passende Division auswählen; ein Schritt wie in Stufe 2.')])]),
+       ns=[(485, 'Die passende Division auswählen; ein Schritt wie in Stufe 2.'), (488, 'Die passende Division auswählen; ein Schritt wie in Stufe 2.')],
+       wort={500: [('„Also gehören 60 % aller mit „Helm“ zur Gruppe „Radfahrer“.“', '„Also sind 60 % aller Helmträger Radfahrer.“')],
+             501: [('„Also gehören 90 % aller mit „geht täglich spazieren“ zur Gruppe „Hundebesitzer“.“', '„Also sind 90 % aller, die täglich spazieren gehen, Hundebesitzer.“')],
+             502: [('„Also gehören 30 % aller mit „kommt zu spät“ zur Gruppe „fährt Zug“.“', '„Also fahren 30 % aller, die zu spät kommen, mit dem Zug.“')],
+             # gleiche Satzform in drei Übungen derselben Etappe, mit geglättet:
+             107: [('„Also gehören 70 % aller mit „Schnee“ zur Gruppe „verspätet“.“', '„Also waren 70 % aller Flüge bei Schnee verspätet.“')],
+             481: [('„Also gehören 40 % aller mit „zahlt mit dem Handy“ zur Gruppe „Kundenkarte“.“', '„Also haben 40 % aller, die mit dem Handy zahlen, eine Kundenkarte.“')],
+             483: [('„Also gehören 80 % aller mit „täglich trainiert“ zur Gruppe „Gewinner“.“', '„Also sind 80 % aller, die täglich trainiert haben, Gewinner.“')]})]),   # Auflage 2243 A2
 }
 FERTIG = ['25', '60', '85', '307', '17', '33']
 P = {}   # aktive Einheit (von use() gesetzt)
@@ -115,6 +129,16 @@ def lade_entwurf(e):
     out = [(int(frei[key(a)]), copy.deepcopy(a)) for a in d['aufgaben'] if a['l'] == e['quelle'] and key(a) in frei]
     assert len(out) == len(frei) and len({p for p, _ in out}) == len(out), (e['lz'], len(out), len(frei))
     out.sort(key=lambda x: x[0])
+    pl = {p for p, _ in out}
+    assert set(e['weg']) <= pl and set(e['wort']) <= pl and not set(e['weg']) & set(e['wort']), (e['lz'], 'weg/wort: Platz nicht in der Etappe')
+    out = [(p, a) for p, a in out if p not in e['weg']]   # Auflage 2243 A1: nicht übernommen
+    for i, (p, a) in enumerate(out):
+        if p in e['wort']:
+            t = json.dumps(a, ensure_ascii=False)
+            for alt, neu in e['wort'][p]:
+                assert t.count(json.dumps(alt, ensure_ascii=False)[1:-1]) == 1, (e['lz'], p, alt)
+                t = t.replace(json.dumps(alt, ensure_ascii=False)[1:-1], json.dumps(neu, ensure_ascii=False)[1:-1])
+            out[i] = (p, json.loads(t))
     return out, d
 
 

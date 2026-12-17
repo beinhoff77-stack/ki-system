@@ -1219,15 +1219,6 @@
   },
   {
    "etappe": "exp_log",
-   "platz": 90,
-   "nr": 1,
-   "art": "luecke",
-   "luecke": 1,
-   "wert": "2",
-   "beschreibung": "Kann es sein, dass du die Koordinaten nicht getauscht hast? Bei der Umkehrfunktion tauschen x und y die Plätze."
-  },
-  {
-   "etappe": "exp_log",
    "platz": 354,
    "nr": 1,
    "art": "zahl",

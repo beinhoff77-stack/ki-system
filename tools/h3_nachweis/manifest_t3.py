@@ -146,7 +146,7 @@ def bauen():
     w('Schritte (jede Einheit ist unabhängig; Reihenfolge der Einheiten beliebig, im Test 25, 60, 85, 307, 17, 33):')
     w('1. Sicherung: `h3_luecken_t3_sicherung_abfragen.sql` (Ergebnis privat ablegen, nicht ins Repository). Abgleich: alle sechs Zeilen = SOLL „vor“.')
     w('2. Je Einheit: U Probe → U Einspielen → Abgleich (diese Einheit = SOLL „nach U“, alle anderen unverändert).')
-    w('3. Kontrolle nach allen U: 305 neue Aufgaben, 0 sichtbar; Inhalt-md5 aller sechs Einheiten wie vorher; App-Stichprobe (nichts Neues sichtbar).')
+    w(f"3. Kontrolle nach allen U: {summe['aufgaben']} neue Aufgaben, 0 sichtbar; Inhalt-md5 aller sechs Einheiten wie vorher; App-Stichprobe (nichts Neues sichtbar).")
     w('4. Später, wieder mit Lernpause: Sicherung erneut. Abgleich: versuche_neu, staende_neu, laufende_tests = 0 (sonst bricht Paket S ab).')
     w('5. Je Einheit: S Probe → S Einspielen → Abgleich (diese Einheit = SOLL „nach S“).')
     w('6. Rücknahme, falls nötig: je Einheit S-Rücknahme, dann U-Rücknahme (bricht ab, sobald ein Kind die neue Etappe berührt hat; unberührte offene Zielstände werden mit entfernt).')

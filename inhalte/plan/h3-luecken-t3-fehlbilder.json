@@ -943,7 +943,7 @@
    "art": "index",
    "luecke": null,
    "wert": "1",
-   "beschreibung": "Prüfe, wie viele Dezimalen gefragt sind: Eine Dezimale heißt eine Stelle nach dem Komma."
+   "beschreibung": "Kann es sein, dass du auf Ganze gerundet hast? Eine Dezimale heißt eine Stelle nach dem Komma."
   },
   {
    "etappe": "gerundet",
@@ -1404,7 +1404,7 @@
    "art": "index",
    "luecke": null,
    "wert": "1",
-   "beschreibung": "Prüfe: Auch für andere negative Zahlen gibt es keinen Wert. Woran liegt das?"
+   "beschreibung": "Prüfe: −4 : 2 = −2 geht. Woran liegt es wirklich?"
   },
   {
    "etappe": "exp_log",
@@ -2063,7 +2063,7 @@
    "art": "zahl",
    "luecke": null,
    "wert": "-36",
-   "beschreibung": "Kann es sein, dass du die letzte Differenz noch einmal benutzt hast? Prüfe, ob die Differenzen wirklich gleich sind."
+   "beschreibung": "Kann es sein, dass du den Abstand der letzten beiden Glieder angegeben hast? Gesucht ist das nächste Glied – prüfe die Quotienten."
   },
   {
    "etappe": "erkennen",
@@ -2578,7 +2578,7 @@
    "art": "index",
    "luecke": null,
    "wert": "0",
-   "beschreibung": "Prüfe am Bild: Laufen A, B, C nach dem Verschieben noch in derselben Drehrichtung? Gesucht ist die FALSCHE Aussage."
+   "beschreibung": "Prüfe mit einer Skizze: Verschiebe ein Dreieck ABC. Laufen A′, B′, C′ noch in derselben Drehrichtung? Gesucht ist die FALSCHE Aussage."
   },
   {
    "etappe": "verschiebung_eigenschaften",
@@ -2587,7 +2587,7 @@
    "art": "index",
    "luecke": null,
    "wert": "1",
-   "beschreibung": "Prüfe am Bild: Sind Strecke und Bildstrecke parallel? Gesucht ist die FALSCHE Aussage."
+   "beschreibung": "Prüfe mit einer Skizze: Sind Strecke und Bildstrecke parallel? Gesucht ist die FALSCHE Aussage."
   },
   {
    "etappe": "verschiebung_eigenschaften",
@@ -2605,7 +2605,7 @@
    "art": "index",
    "luecke": null,
    "wert": "1",
-   "beschreibung": "Prüfe am Bild: Laufen A, B, C nach dem Verschieben noch in derselben Drehrichtung? Gesucht ist die FALSCHE Aussage."
+   "beschreibung": "Prüfe mit einer Skizze: Verschiebe ein Dreieck ABC. Laufen A′, B′, C′ noch in derselben Drehrichtung? Gesucht ist die FALSCHE Aussage."
   },
   {
    "etappe": "verschiebung_eigenschaften",
@@ -2641,7 +2641,7 @@
    "art": "index",
    "luecke": null,
    "wert": "2",
-   "beschreibung": "Kann es sein, dass du an eine Spiegelung gedacht hast? Prüfe am Bild die Drehrichtung von A, B, C."
+   "beschreibung": "Kann es sein, dass du an eine Spiegelung gedacht hast? Prüfe mit einer Skizze die Drehrichtung von A′, B′, C′."
   },
   {
    "etappe": "verschiebung_eigenschaften",
@@ -2659,7 +2659,7 @@
    "art": "index",
    "luecke": null,
    "wert": "0",
-   "beschreibung": "Kann es sein, dass du an eine Spiegelung gedacht hast? Prüfe am Bild die Drehrichtung von A, B, C."
+   "beschreibung": "Kann es sein, dass du an eine Spiegelung gedacht hast? Prüfe mit einer Skizze die Drehrichtung von A′, B′, C′."
   },
   {
    "etappe": "verschiebung_eigenschaften",
@@ -2794,7 +2794,7 @@
    "art": "zahl",
    "luecke": null,
    "wert": "42",
-   "beschreibung": "Kann es sein, dass du eine Zahl des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?"
+   "beschreibung": "Kann es sein, dass du die Zahlen des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?"
   },
   {
    "etappe": "verschiebung_eigenschaften",
@@ -2812,7 +2812,7 @@
    "art": "zahl",
    "luecke": null,
    "wert": "13",
-   "beschreibung": "Kann es sein, dass du eine Zahl des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?"
+   "beschreibung": "Kann es sein, dass du die Zahlen des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?"
   },
   {
    "etappe": "verschiebung_eigenschaften",
@@ -4562,7 +4562,7 @@
    "art": "index",
    "luecke": null,
    "wert": "0",
-   "beschreibung": "Prüfe: Die Zahl der Befragten ändert nicht, von welcher Gruppe die Prozentangabe spricht."
+   "beschreibung": "Prüfe: Die Zahl der gezählten Flüge ändert nicht, von welcher Gruppe die Prozentangabe spricht."
   },
   {
    "etappe": "bedingung_lesen",
@@ -4652,7 +4652,7 @@
    "art": "index",
    "luecke": null,
    "wert": "1",
-   "beschreibung": "Kann es sein, dass du durch alle Personen geteilt hast? Geteilt wird durch die Gruppe hinter dem Strich."
+   "beschreibung": "Kann es sein, dass du die Anzahlen von A und B addiert hast? Geteilt wird nur durch die Gruppe hinter dem Strich."
   },
   {
    "etappe": "bedingung_lesen",
@@ -4679,7 +4679,7 @@
    "art": "index",
    "luecke": null,
    "wert": "3",
-   "beschreibung": "Kann es sein, dass du durch alle Personen geteilt hast? Geteilt wird durch die Gruppe hinter dem Strich."
+   "beschreibung": "Kann es sein, dass du die Anzahlen von A und B addiert hast? Geteilt wird nur durch die Gruppe hinter dem Strich."
   },
   {
    "etappe": "bedingung_lesen",

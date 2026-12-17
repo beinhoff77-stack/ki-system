@@ -6,11 +6,11 @@ declare
   v_probe boolean := false;
   v_t constant text := 'H3-T3E307-U ABBRUCH, unverändert:';
   v_d constant jsonb := $h3j${}$h3j$::jsonb;
-  v_hz constant jsonb := '[[0,""],[35,"7b29a3d96bcd10c2aa1433dfd2803675"],[35,"76a66a6dcf9aa8e6bf1fdea65d61f32a"]]'::jsonb;
+  v_hz constant jsonb := '[[0,""],[35,"f4e862f169f97b9c54263690609ee545"],[35,"191393c77a8e9a15fd3eb7e1229e3ccf"]]'::jsonb;
   v_lz constant text[] := array['verschiebung_eigenschaften'];
   v_rg constant jsonb := '{"verschiebung_eigenschaften":"id.geometrie.deckungsgleich"}'::jsonb;
-  v_m_alt constant text := 'd7a0de6a8d8f6a375395d4da0c837b77'; v_m_neu constant text := '701b468d8d3ff489a2a0070c6fcb6006';
-  v_n_auf constant int := 35; v_n_fb constant int := 68; v_fbh constant text := '2dff9a1dac2d34d70e730cb1077d9a7c';
+  v_m_alt constant text := 'd7a0de6a8d8f6a375395d4da0c837b77'; v_m_neu constant text := '85b260a814ff64d8d6866e770df03722';
+  v_n_auf constant int := 35; v_n_fb constant int := 68; v_fbh constant text := 'f49a475aec79a0b3ae60d78edb9b76a1';
   v_tabs constant text[] := array['aufgabe','aufgabe_fehlbild','aufgabe_regel','aufgabe_vtest','aufgabe_nicht_schwer','einheit','thema','etappe_text','reise_stadt','reise_land','zuordnung','voraussetzung','block','block_thema','karte_stand','lernziel_stand','versuch','misch_ausgabe','sterne','route','testsitzung','rueckmeldung','wiederholung','lernender','regel','abgelegt','besprochen','flug_erstabschluss','wdh_runde','wdh_runde_etappe','wdh_staffel_sicherung','cockpit_besprechung_etappe','cockpit_np_erstwert','cockpit_np_ausgabe'];
   v_f text[] := '{}'; v_xid xid; v_e bigint[]; v_row schule.einheit; v_vor jsonb; v_nach jsonb; v_fp_vor text[]; v_fp_nach text[]; v_n int; v_i int; v_j int; v_h text; v_ids bigint[]; v_net int;
   v_audit jsonb := '{}'; r record; tab text; cnt bigint; v_z text; v_bericht jsonb; v_ist_h text; v_a schule.aufgabe; v_g schule.aufgabe_fehlbild; v_b jsonb; v_nrg int; v_nrx int; v_nfb int; v_land bigint[]; v_nst bigint[]; v_nls int; v_x2 jsonb; v_sh text;

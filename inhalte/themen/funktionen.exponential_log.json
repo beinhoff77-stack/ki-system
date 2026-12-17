@@ -907,7 +907,7 @@
    {
     "lernziel": "exp_log",
     "titel": "Umkehrfunktion von bˣ: der Logarithmus",
-    "regel": "Der ⟦Logarithmus⟧ ist die Umkehrung von bˣ. log_b x fragt: b hoch wie viel ergibt x?",
+    "regel": "Der ⟦Logarithmus⟧ ist die Umkehrung von bˣ. Der Logarithmus zur Basis b von x fragt: b hoch wie viel ergibt x?",
     "schritte": [
      {
       "text": "f(x) = 2ˣ: Nach 5 Stunden sind es 2⁵ = 32.",
@@ -944,6 +944,9 @@
      },
      {
       "text": "Für die Basis 10 schreibt man lg: lg 100 = 2."
+     },
+     {
+      "text": "f(x) = 2ˣ + 4, gesucht f⁻¹(68): erst 4 abziehen, 2ˣ = 64, dann log₂ 64 = ⟦6⟧."
      }
     ],
     "fehler": "log₂ 32 = 16 ist falsch. Der Logarithmus ist ⟦nicht 32 : 2⟧, sondern die Hochzahl: 2 hoch 5 ist 32.",
@@ -7711,7 +7714,7 @@
    },
    "a": [
     "Weil man durch 0 teilen müsste.",
-    "Weil −4 keine Zweierpotenz ist, aber 4 schon.",
+    "Weil man −4 nicht durch 2 teilen kann.",
     "Doch: f⁻¹(−4) = −2.",
     "Weil 2ˣ nie negativ wird."
    ],
@@ -7743,7 +7746,7 @@
   {
    "y": "zahl",
    "f": {
-    "text": "Für welche Basis b geht der Graph von y = log_b x durch den Punkt (49 | 2)?"
+    "text": "Für welche Basis b geht der Graph des Logarithmus zur Basis b durch (49 | 2)?"
    },
    "o": {
     "wert": 7

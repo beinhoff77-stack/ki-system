@@ -6,11 +6,11 @@ declare
   v_probe boolean := false;
   v_t constant text := 'H3-T3E25-U ABBRUCH, unverändert:';
   v_d constant jsonb := $h3j${}$h3j$::jsonb;
-  v_hz constant jsonb := '[[0,""],[63,"1b803ce74cfb9ef53b7da55e491551e9"],[63,"c43ee04d374e53981c38e415a12b4536"]]'::jsonb;
+  v_hz constant jsonb := '[[0,""],[63,"96266e2fc4c89cd078fb145ce6f9c2f8"],[63,"d2e5d89f35f310fac18a13a30005821d"]]'::jsonb;
   v_lz constant text[] := array['gerundet', 'klammer'];
   v_rg constant jsonb := '{"gerundet":"id.algebra.gleichung_loesen","klammer":"id.algebra.gleichung_loesen"}'::jsonb;
-  v_m_alt constant text := 'd8678d8dee436d4c0bbc968d090ee1bf'; v_m_neu constant text := '11a614e31f341a9ae07d19f462f79c69';
-  v_n_auf constant int := 63; v_n_fb constant int := 114; v_fbh constant text := '0795bdfb2a0f7cf123af84badc1d4bc5';
+  v_m_alt constant text := 'd8678d8dee436d4c0bbc968d090ee1bf'; v_m_neu constant text := 'e24c9aba05cf3e6de7e9343aef71cfde';
+  v_n_auf constant int := 63; v_n_fb constant int := 114; v_fbh constant text := 'ccd843bcec0589c04e6a5813b13029e3';
   v_tabs constant text[] := array['aufgabe','aufgabe_fehlbild','aufgabe_regel','aufgabe_vtest','aufgabe_nicht_schwer','einheit','thema','etappe_text','reise_stadt','reise_land','zuordnung','voraussetzung','block','block_thema','karte_stand','lernziel_stand','versuch','misch_ausgabe','sterne','route','testsitzung','rueckmeldung','wiederholung','lernender','regel','abgelegt','besprochen','flug_erstabschluss','wdh_runde','wdh_runde_etappe','wdh_staffel_sicherung','cockpit_besprechung_etappe','cockpit_np_erstwert','cockpit_np_ausgabe'];
   v_f text[] := '{}'; v_xid xid; v_e bigint[]; v_row schule.einheit; v_vor jsonb; v_nach jsonb; v_fp_vor text[]; v_fp_nach text[]; v_n int; v_i int; v_j int; v_h text; v_ids bigint[]; v_net int;
   v_audit jsonb := '{}'; r record; tab text; cnt bigint; v_z text; v_bericht jsonb; v_ist_h text; v_a schule.aufgabe; v_g schule.aufgabe_fehlbild; v_b jsonb; v_nrg int; v_nrx int; v_nfb int; v_land bigint[]; v_nst bigint[]; v_nls int; v_x2 jsonb; v_sh text;

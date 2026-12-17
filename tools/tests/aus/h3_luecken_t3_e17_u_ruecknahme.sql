@@ -6,10 +6,10 @@ declare
   v_probe boolean := false;
   v_t constant text := 'H3-T3E17-U ABBRUCH, unverändert:';
   v_d constant jsonb := $h3j${}$h3j$::jsonb;
-  v_hz constant jsonb := '[[0,""],[71,"36362c29b773ced4ed403050b0bcf2de"],[71,"b7be90e2945d0d06d9d15d2bd7225bec"]]'::jsonb;
+  v_hz constant jsonb := '[[0,""],[71,"2ca93b08e0e9511d7e1cfb8efeaeec64"],[71,"3bf5d3e2782bbe77c7bb1099d4649ab3"]]'::jsonb;
   v_lz constant text[] := array['parallelenschar', 'sachaufgabe'];
   v_rg constant jsonb := '{"parallelenschar":"id.funktionen.gleichung_form","sachaufgabe":"id.funktionen.wachstum"}'::jsonb;
-  v_m_alt constant text := '077014b1aaaf41bd138fb4764e69dbda'; v_m_neu constant text := '79a74292296b2c11e7fa881a29a47d8f';
+  v_m_alt constant text := '077014b1aaaf41bd138fb4764e69dbda'; v_m_neu constant text := 'e59c272afe86b17f2b4a13572aa0813e';
   v_n_auf constant int := 71; v_n_fb constant int := 140; v_fbh constant text := 'b7a1937baf8e29a161e70e642ac335c0';
   v_tabs constant text[] := array['aufgabe','aufgabe_fehlbild','aufgabe_regel','aufgabe_vtest','aufgabe_nicht_schwer','einheit','thema','etappe_text','reise_stadt','reise_land','zuordnung','voraussetzung','block','block_thema','karte_stand','lernziel_stand','versuch','misch_ausgabe','sterne','route','testsitzung','rueckmeldung','wiederholung','lernender','regel','abgelegt','besprochen','flug_erstabschluss','wdh_runde','wdh_runde_etappe','wdh_staffel_sicherung','cockpit_besprechung_etappe','cockpit_np_erstwert','cockpit_np_ausgabe'];
   v_f text[] := '{}'; v_xid xid; v_e bigint[]; v_row schule.einheit; v_vor jsonb; v_nach jsonb; v_fp_vor text[]; v_fp_nach text[]; v_n int; v_i int; v_j int; v_h text; v_ids bigint[]; v_net int;

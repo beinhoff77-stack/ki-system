@@ -75,7 +75,7 @@ FAM = [
  (r'Die Seite \[\w+\] ist ' + Z + r' (?:mm|cm) lang\. Wie lang ist', lambda a: z(a)),
  (r'Der Winkel α misst (\d+)°\. Wie groß ist α', lambda a: z(a)),
  (r'Ein Viereck mit (\d+) cm² Fläche wird mit', lambda a: z(a)),
- (r"A\(" + Z + r" \| " + Z + r"\), B\(" + Z + r" \| " + Z + r"\), v = \(.*?\)\. Berechne Vektor A'B'\.", lambda a, b, c, d: [z(c) - z(a), z(d) - z(b)]),
+ (r"A\(" + Z + r" \| " + Z + r"\), B\(" + Z + r" \| " + Z + r"\), v = \(.*?\)\. Berechne Vektor A[′']B[′']\.", lambda a, b, c, d: [z(c) - z(a), z(d) - z(b)]),
  (r'Welche Gerade der Schar y = (−?[\d,]*)x \+ t geht durch P\(' + Z + r' \| ' + Z + r'\)\? Berechne t\.', lambda m, a, b: z(b) - koef(m) * z(a)),
  (r'Die Schar lautet y = (−?[\d,]+)x \+ t\. Bestimme t so, dass die Gerade durch P\(' + Z + r' \| ' + Z + r'\) verläuft\.', lambda m, a, b: z(b) - koef(m) * z(a)),
  (r'parallel zu y = (−?[\d,]*)x [−+] \d+ ist und durch P\(' + Z + r' \| ' + Z + r'\) geht', lambda m, a, b: [koef(m), z(b) - koef(m) * z(a)]),

@@ -38,11 +38,12 @@ PF = '{bewertung,lernziele_pflicht}'; KUER = '{bewertung,lernziele_vertiefung}'
 def SA(g): return '{bewertung,pflicht_je_schulart,%s}' % g
 
 
-def ET(lz, quelle, draft, eid_src, nach, listen, kann, stadt, regel, weitere, begruendung, ns=(), titel=None, karte=None, weg=(), wort=None):
+def ET(lz, quelle, draft, eid_src, nach, listen, kann, stadt, regel, weitere, begruendung, ns=(), titel=None, karte=None, weg=(), wort=None, alle=None):
     """eine neue Etappe: Zielschlüssel lz, Quelle (Schlüssel im Entwurf), Entwurfs-Thema, Entwurfs-Einheit, nach = Etappe davor (None = Platz 1), listen = Pfade der Pflicht-/Kür-Listen,
-    weg = Plätze der Entwurfs-Etappe, die NICHT übernommen werden, wort = {Platz: [(alt, neu), ...]} Wortlaut-Ersetzungen (Auflagen 2243; jede Ersetzung muss genau einmal greifen)"""
+    weg = Plätze der Entwurfs-Etappe, die NICHT übernommen werden, wort = {Platz: [(alt, neu) oder Funktion(Aufgabe) -> Aufgabe, ...]} Wortlaut-Ersetzungen (Auflagen 2243, Durchsicht 132f6ef6;
+    jede Ersetzung muss genau einmal greifen), alle = Funktion(Aufgabe) -> Aufgabe für jede Aufgabe der Etappe (z. B. einheitliche Schreibweise)"""
     return dict(lz=lz, quelle=quelle, draft=draft, eid_src=eid_src, nach=nach, listen=list(listen), kann=kann, stadt=stadt, regel=regel, weitere=list(weitere), begruendung=begruendung, ns=list(ns), titel=titel, karte=karte,
-                weg=list(weg), wort=dict(wort or {}))
+                weg=list(weg), wort=dict(wort or {}), alle=alle)
 
 
 def ST(name, breite, laenge, gid, gname, kuer=None): return dict(name=name, breite=breite, laenge=laenge, geonames_id=gid, geonames_name=gname, kuer_vorschlag=kuer)
@@ -63,27 +64,87 @@ def k_ersetze(*paare):
     return f
 
 
+def k_kette(*fs):
+    def f(et):
+        for g in fs: et = g(et)
+        return et
+    return f
+
+
+def k_schritt(text):
+    def f(et):
+        et['schritte'].append({'text': text}); return et
+    return f
+
+
+def k_woerter(*paare):
+    def f(et):
+        et['woerter'].extend([list(x) for x in paare]); return et
+    return f
+
+
+def k_bild(**kw):
+    def f(et):
+        et['bild'].update(kw); return et
+    return f
+
+
+def a_tol(t):   # Toleranz der Bewertung (antwort_bewerten wertet |Antwort − Lösung| <= Toleranz als richtig, also einschließlich)
+    def f(a):
+        assert 'toleranz' in a['o']; a['o']['toleranz'] = t; return a
+    return f
+
+
+def a_grafik(**kw):
+    def f(a):
+        a['f']['grafik'].update(kw); return a
+    return f
+
+
+def a_strich(a):   # Durchsicht St1: Bildpunkte einheitlich mit ′ statt Apostroph
+    import re
+    return json.loads(re.sub(r"(?<=[A-Z])'", '′', json.dumps(a, ensure_ascii=False)))
+
+
+TOL1 = a_tol(0.05); TOL2 = a_tol(0.005)   # Durchsicht St10: „auf eine Dezimale“ / „auf zwei Dezimalen“ – nur die Lösung selbst gilt, nicht ±1 in der letzten Stelle
+
 CFG = {
  '25': dict(land=34, etappen=[
     ET('gerundet', 'gerundet', 'gleichungen.reinquadratisch', 74, 'reinquadratisch', [PF], 'eine Gleichung wie x² = 7 lösen, wenn die Wurzel nicht aufgeht, und beide Lösungen gerundet angeben',
        ST('Bucheon', 37.49889, 126.78306, 1838716, 'Bucheon-si'), 'id.algebra.gleichung_loesen', ['id.zahlen.hoch_zurueck'],
        'Wie reinquadratisch: x² allein stellen und die Wurzel ziehen (Gegenrechnung zum Quadrieren); neu ist nur, dass die Wurzel gerundet angegeben wird.',
-       ns=[(349, 'Eine Einsicht ohne Rechnung (gerundeter Wert gibt im Quadrat nur ungefähr 50); ein Schritt.'), (394, 'Eine Einsicht mit einer Probe-Rechnung (1,41 ist gerundet); ein Schritt.')]),
+       ns=[(349, 'Eine Einsicht ohne Rechnung (gerundeter Wert gibt im Quadrat nur ungefähr 50); ein Schritt.'), (394, 'Eine Einsicht mit einer Probe-Rechnung (1,41 ist gerundet); ein Schritt.')],
+       karte=k_ersetze(('Ist a keine Quadratzahl, gibt es nur gerundete Werte. Exakt schreibst du ⟦±√a⟧.',
+                        'Ist bei x² = a die Zahl a keine Quadratzahl, gibst du die Lösungen als Dezimalzahl gerundet an. Exakt schreibst du ⟦±√a⟧.')),   # Durchsicht S2
+       wort={55: [TOL1], 56: [TOL1], 61: [TOL2], 62: [TOL2], 63: [TOL2], 64: [TOL2], 68: [TOL2], 104: [TOL2], 210: [TOL2], 211: [TOL2], 212: [TOL2], 319: [TOL2], 320: [TOL2], 321: [TOL2], 322: [TOL2], 323: [TOL2], 324: [TOL2], 347: [TOL2], 348: [TOL2],
+             67: [TOL2, ('≈ 9,1.', '≈ 9,10.')],   # St6
+             395: [('(5,92 als 592)', '(z. B. 3,47 als 347)')]}),   # Durchsicht M1, St6, St10
     ET('klammer', 'klammer', 'gleichungen.reinquadratisch', 74, 'gerundet', [PF], 'eine Gleichung wie (x − 3)² = 16 durch Wurzelziehen lösen und beide Lösungen angeben',
        ST('Goyang', 37.65639, 126.835, 1842485, 'Goyang-si'), 'id.algebra.gleichung_loesen', ['id.zahlen.hoch_zurueck'],
-       'Die Klammer wird wie eine Unbekannte behandelt: Wurzel ziehen (Gegenrechnung zum Quadrieren), dann nach x auflösen.', karte=k_klammer)]),
+       'Die Klammer wird wie eine Unbekannte behandelt: Wurzel ziehen (Gegenrechnung zum Quadrieren), dann nach x auflösen.',
+       karte=k_kette(k_klammer, k_ersetze(('Bei (x − p)² = q direkt die Wurzel ziehen. Dann ist ⟦x = p − √q oder x = p + √q⟧.',
+                                           'Bei (x − p)² = q mit q ≥ 0 direkt die Wurzel ziehen: ⟦x = p − √q oder x = p + √q⟧. Ist q negativ, gibt es keine Lösung.'))),   # Durchsicht S1
+       wort={401: [('t − 1 = 2 (die Zeit nach dem Wurf) ⇒ t = 3 s. Die Lösung t = −1 passt nicht.',
+                    't − 1 = 2 oder t − 1 = −2 ⇒ t = 3 oder t = −1. Nur t = 3 s passt, t = −1 läge vor dem Wurf.')]})]),   # Durchsicht S3
 
  '60': dict(land=46, etappen=[
     ET('exp_log', 'exp_log', 'funktionen.umkehr', 77, 'logfunktion', [PF], 'die Umkehrfunktion von bˣ mit dem Logarithmus angeben und Werte wie f⁻¹(68) für f(x) = 2ˣ + 4 berechnen',
        ST('Al-Ain', 24.19167, 55.76056, 292913, 'Al Ain City'), 'id.zahlen.hoch_zurueck', ['id.funktionen.zuordnung'],
        'Der Logarithmus ist die Umkehrung von bˣ und fragt „b hoch wie viel?“; die Umkehrfunktion liest die Zuordnung rückwärts (wie logfunktion).', titel='Umkehrfunktion von bˣ: der Logarithmus',
        ns=[(85, 'Eine Probe genügt (5 hoch 2 ist 25); ein Schritt.'), (356, 'Eine Einsicht ohne Rechnung (2ˣ ist nie negativ); ein Schritt.')],
-       weg=[90])]),   # Auflage 2243 A1: Platz 90 (P(2 | 9) auf 3ˣ) hat dieselben Zahlen wie die freigegebene Flugtest-Aufgabe 10069 von logfunktion
+       weg=[90],
+       karte=k_kette(k_ersetze(('log_b x fragt: b hoch wie viel ergibt x?', 'Der Logarithmus zur Basis b von x fragt: b hoch wie viel ergibt x?')),   # Durchsicht S5
+                     k_schritt('f(x) = 2ˣ + 4, gesucht f⁻¹(68): erst 4 abziehen, 2ˣ = 64, dann log₂ 64 = ⟦6⟧.')),   # Durchsicht S4
+       wort={390: [('geht der Graph von y = log_b x durch den Punkt (49 | 2)?', 'geht der Graph des Logarithmus zur Basis b durch (49 | 2)?')],   # Durchsicht S5
+             356: [('Weil −4 keine Zweierpotenz ist, aber 4 schon.', 'Weil man −4 nicht durch 2 teilen kann.')]})]),   # Durchsicht S6   # Auflage 2243 A1: Platz 90 (P(2 | 9) auf 3ˣ) hat dieselben Zahlen wie die freigegebene Flugtest-Aufgabe 10069 von logfunktion
  '85': dict(land=49, etappen=[
     ET('explizit', 'explizit', 'funktionen.folgen', 84, None, [KUER], 'mit einer Formel wie aₙ = 3n − 2 jedes Glied einer Folge direkt berechnen und prüfen, ob eine Zahl in der Folge vorkommt',
-       ST('Sumgait', 40.58972, 49.66861, 584923, 'Sumgayit'), 'id.funktionen.wachstum', [], 'Wie die übrigen Folgen-Karten des Themas: Die Formel aₙ = d · n + c beschreibt gleichen Zuwachs je Platz.'),
+       ST('Sumgait', 40.58972, 49.66861, 584923, 'Sumgayit'), 'id.funktionen.wachstum', [], 'Wie die übrigen Folgen-Karten des Themas: Die Formel aₙ = d · n + c beschreibt gleichen Zuwachs je Platz.',
+       karte=k_schritt('Kommt 40 vor? 3n − 2 = 40 ⇒ n = 14. n ist eine natürliche Zahl, also ist 40 = a₁₄.')),   # Durchsicht S7
     ET('erkennen', 'erkennen', 'funktionen.folgen', 84, 'geometrisch', [KUER], 'an Differenzen und Quotienten erkennen, ob eine Folge arithmetisch oder geometrisch ist, und sie fortsetzen',
-       ST('Göyçay', 40.65055, 47.74219, 586427, 'Göyçay'), 'id.funktionen.wachstum', [], 'Gleiche Differenz gegen gleichen Quotienten ist wörtlich die Regel „plus gleich viel oder mal gleich viel“.')]),
+       ST('Göyçay', 40.65055, 47.74219, 586427, 'Göyçay'), 'id.funktionen.wachstum', [], 'Gleiche Differenz gegen gleichen Quotienten ist wörtlich die Regel „plus gleich viel oder mal gleich viel“.',
+       karte=k_ersetze(('Ergebnis von „Nachbar minus Glied“', 'Ergebnis von „nächstes Glied minus Glied davor“'), ('Ergebnis von „Nachbar geteilt durch Glied“', 'Ergebnis von „nächstes Glied geteilt durch Glied davor“')),   # Durchsicht St4
+       wort={438: [('Quotienten: 16/19; 0,8125; 10/13.', 'Quotienten: 16/19; 13/16; 10/13.')]})]),   # Durchsicht St9
 
  '307': dict(land=55, etappen=[
     ET('verschiebung_eigenschaften', 'eigenschaften', 'abbildungen.vektoren', 69, 'mittelpunkt', [SA('rs_I'), SA('rs_II_III'), SA('myp_extended'), SA('myp_standard'), KUER],
@@ -91,18 +152,27 @@ CFG = {
        ST('Tébessa', 35.40417, 8.12417, 2477461, 'Tébessa', ['gym_by']), 'id.geometrie.deckungsgleich', [],
        'Die Verschiebung ist eine Deckungsabbildung: Bild und Original sind deckungsgleich, nur die Lage ändert sich (wie die übrigen Verschiebungs-Karten des Themas).',
        ns=[(364, 'Die gegebene Länge wird übernommen (alle Punkte wandern gleich weit); ein Schritt.'), (402, 'Eine Einsicht ohne Rechnung (Längen bleiben gleich); ein Schritt.')],
-       wort={403: [('Ein Fries entsteht, indem ein Dreieck mit 6 cm² Fläche fünfmal hintereinander um (4 | 0) cm verschoben wird. Die Dreiecke überlappen nicht. Welche Fläche bedecken alle Dreiecke zusammen?',
+       karte=k_woerter(('Umlaufsinn', 'Reihenfolge A → B → C im oder gegen den Uhrzeigersinn'), ('Urbild', 'die Figur vor dem Verschieben (Original)'),
+                       ('winkeltreu, flächentreu', 'Winkel bzw. Fläche bleiben gleich')),   # Durchsicht S9
+       alle=a_strich,   # Durchsicht St1 (A' -> A′)
+       wort={405: [('A = □ FE; A′B′ = □', 'Fläche = □ FE; A′B′ = □ LE')],   # Durchsicht S11
+             403: [('Ein Fries entsteht, indem ein Dreieck mit 6 cm² Fläche fünfmal hintereinander um (4 | 0) cm verschoben wird. Die Dreiecke überlappen nicht. Welche Fläche bedecken alle Dreiecke zusammen?',
                     'Für einen Fries wird ein Dreieck mit 6 cm² Flächeninhalt fünfmal hintereinander um (4 | 0) cm verschoben; so entstehen fünf Bilder. Wie groß ist die Summe der Flächeninhalte des Originals und der fünf Bilder?')]})]),   # Auflage 2243 A2
  '17': dict(land=42, etappen=[
     ET('parallelenschar', 'parallelenschar', 'funktionen.scharen', 71, 'einsetzen', [PF], 'bei einer Schar paralleler Geraden y = m · x + t das t für die Gerade durch einen Punkt berechnen',
        ST('Aksaray', 38.37255, 34.02537, 324496, 'Aksaray'), 'id.funktionen.gleichung_form', [],
        'In y = m · x + t legt der Parameter t die Lage fest, die Steigung bleibt gleich: Die Gleichung verrät die Form (wie einsetzen, wirkung, bueschel).',
-       ns=[(347, 'Den y-Achsenabschnitt um 3 verkleinern genügt; ein Schritt.'), (369, 'Eine Einsicht ohne Rechnung (gleiche Steigung heißt parallel); ein Schritt.')]),
+       ns=[(347, 'Den y-Achsenabschnitt um 3 verkleinern genügt; ein Schritt.'), (369, 'Eine Einsicht ohne Rechnung (gleiche Steigung heißt parallel); ein Schritt.')],
+       wort={x: [a_grafik(schritt_y=1)] for x in (25, 27, 102, 204, 205, 308, 311, 312)}),   # Durchsicht S13
     ET('sachaufgabe', 'sachaufgabe', 'funktionen.scharen', 71, 'bueschel', [PF], 'bei Tarifen mit Grundgebühr aus einer Angabe den Preis pro Einheit oder die Grundgebühr berechnen und zwei Tarife vergleichen',
        ST('Çankırı', 40.59995, 33.6153, 749748, 'Çankırı'), 'id.funktionen.wachstum', ['id.algebra.gleichung_loesen'],
        'Ein Tarif mit Grundgebühr wächst je Einheit um gleich viel (wie deuten); der fehlende Parameter wird aus einer Bedingung durch Lösen einer Gleichung bestimmt.',
        ns=[(393, 'Eine Einsicht mit einer Rechnung (Grundgebühr nur einmal); ein Schritt.')],
-       wort={104: [('Bei welcher Menge kosten beide gleich viel?', 'Bei wie vielen Kilometern kosten beide Tarife gleich viel?')],
+       karte=k_kette(k_bild(streckung=1),   # Durchsicht M2
+                     k_ersetze(('Bedingung in den Tarif einsetzen und nach dem Parameter auflösen. Die ⟦Grundgebühr⟧ zuerst abziehen.',
+                                'Bedingung in den Tarif einsetzen und nach dem gesuchten Parameter auflösen. Ist der Preis pro Einheit gesucht, ziehst du zuerst die ⟦Grundgebühr⟧ ab.'))),   # Durchsicht S12
+       wort={97: [('m = 0,35 €.', 'm = 0,35 € pro kWh.')], 217: [('m = 0,35 €.', 'm = 0,35 € pro kWh.')],   # Durchsicht St8
+             104: [('Bei welcher Menge kosten beide gleich viel?', 'Bei wie vielen Kilometern kosten beide Tarife gleich viel?')],
              105: [('Bei welcher Menge kosten beide gleich viel?', 'Bei wie vielen Stunden Leihdauer kosten beide Tarife gleich viel?')]})]),   # Auflage 2243 A2
  '33': dict(land=85, etappen=[
     ET('bedingung_lesen', 'verstehen', 'stochastik.bedingt', 82, 'bedingt', [KUER], 'an einer Aussage wie „70 % der Hundebesitzer gehen spazieren“ erkennen, welche Gruppe die Bedingung ist, und P(A | B) nicht mit P(B | A) verwechseln',
@@ -113,7 +183,8 @@ CFG = {
              501: [('„Also gehören 90 % aller mit „geht täglich spazieren“ zur Gruppe „Hundebesitzer“.“', '„Also sind 90 % aller, die täglich spazieren gehen, Hundebesitzer.“')],
              502: [('„Also gehören 30 % aller mit „kommt zu spät“ zur Gruppe „fährt Zug“.“', '„Also fahren 30 % aller, die zu spät kommen, mit dem Zug.“')],
              # gleiche Satzform in drei Übungen derselben Etappe, mit geglättet:
-             107: [('„Also gehören 70 % aller mit „Schnee“ zur Gruppe „verspätet“.“', '„Also waren 70 % aller Flüge bei Schnee verspätet.“')],
+             107: [('„Also gehören 70 % aller mit „Schnee“ zur Gruppe „verspätet“.“', '„Also waren 70 % aller Flüge bei Schnee verspätet.“'),
+                   ('Ja, wenn mehr als 70 Personen befragt wurden.', 'Ja, wenn mehr als 70 Flüge gezählt wurden.')],   # Durchsicht S15
              481: [('„Also gehören 40 % aller mit „zahlt mit dem Handy“ zur Gruppe „Kundenkarte“.“', '„Also haben 40 % aller, die mit dem Handy zahlen, eine Kundenkarte.“')],
              483: [('„Also gehören 80 % aller mit „täglich trainiert“ zur Gruppe „Gewinner“.“', '„Also sind 80 % aller, die täglich trainiert haben, Gewinner.“')]})]),   # Auflage 2243 A2
 }
@@ -133,12 +204,13 @@ def lade_entwurf(e):
     assert set(e['weg']) <= pl and set(e['wort']) <= pl and not set(e['weg']) & set(e['wort']), (e['lz'], 'weg/wort: Platz nicht in der Etappe')
     out = [(p, a) for p, a in out if p not in e['weg']]   # Auflage 2243 A1: nicht übernommen
     for i, (p, a) in enumerate(out):
-        if p in e['wort']:
-            t = json.dumps(a, ensure_ascii=False)
-            for alt, neu in e['wort'][p]:
-                assert t.count(json.dumps(alt, ensure_ascii=False)[1:-1]) == 1, (e['lz'], p, alt)
-                t = t.replace(json.dumps(alt, ensure_ascii=False)[1:-1], json.dumps(neu, ensure_ascii=False)[1:-1])
-            out[i] = (p, json.loads(t))
+        if e['alle']: a = e['alle'](copy.deepcopy(a))
+        for x in e['wort'].get(p, []):
+            if callable(x): a = x(copy.deepcopy(a)); continue
+            alt, neu = x; t = json.dumps(a, ensure_ascii=False)
+            assert t.count(json.dumps(alt, ensure_ascii=False)[1:-1]) == 1, (e['lz'], p, alt)
+            a = json.loads(t.replace(json.dumps(alt, ensure_ascii=False)[1:-1], json.dumps(neu, ensure_ascii=False)[1:-1]))
+        out[i] = (p, a)
     return out, d
 
 

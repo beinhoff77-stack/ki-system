@@ -2753,6 +2753,18 @@
      [
       "längentreu",
       "jede Strecke ist im Bild genauso lang wie vorher"
+     ],
+     [
+      "Umlaufsinn",
+      "Reihenfolge A → B → C im oder gegen den Uhrzeigersinn"
+     ],
+     [
+      "Urbild",
+      "die Figur vor dem Verschieben (Original)"
+     ],
+     [
+      "winkeltreu, flächentreu",
+      "Winkel bzw. Fläche bleiben gleich"
      ]
     ],
     "bild": {
@@ -18684,14 +18696,14 @@
    "s": 1,
    "y": "zahl",
    "f": {
-    "text": "Ein Dreieck ABC wird mit v = (5 | 2) verschoben. Die Seite [AC] ist 8,5 mm lang. Wie lang ist A'C'?"
+    "text": "Ein Dreieck ABC wird mit v = (5 | 2) verschoben. Die Seite [AC] ist 8,5 mm lang. Wie lang ist A′C′?"
    },
    "o": {
     "wert": 8.5,
     "einheit": "mm"
    },
    "c": "(17/2)",
-   "w": "Die Verschiebung ist längentreu: A'C' = 8,5 mm.",
+   "w": "Die Verschiebung ist längentreu: A′C′ = 8,5 mm.",
    "h": "Ändert eine Verschiebung Längen?",
    "g": "direkt"
   },
@@ -18720,14 +18732,14 @@
    "s": 1,
    "y": "zahl",
    "f": {
-    "text": "Ein Dreieck ABC wird mit v = (−5 | −2) verschoben. Die Seite [AC] ist 6 mm lang. Wie lang ist A'C'?"
+    "text": "Ein Dreieck ABC wird mit v = (−5 | −2) verschoben. Die Seite [AC] ist 6 mm lang. Wie lang ist A′C′?"
    },
    "o": {
     "wert": 6,
     "einheit": "mm"
    },
    "c": "6",
-   "w": "Die Verschiebung ist längentreu: A'C' = 6 mm.",
+   "w": "Die Verschiebung ist längentreu: A′C′ = 6 mm.",
    "h": "Ändert eine Verschiebung Längen?",
    "g": "direkt"
   },
@@ -18738,14 +18750,14 @@
    "s": 1,
    "y": "zahl",
    "f": {
-    "text": "Ein Dreieck ABC wird mit v = (4 | 5) verschoben. Die Seite [BC] ist 11 cm lang. Wie lang ist B'C'?"
+    "text": "Ein Dreieck ABC wird mit v = (4 | 5) verschoben. Die Seite [BC] ist 11 cm lang. Wie lang ist B′C′?"
    },
    "o": {
     "wert": 11,
     "einheit": "cm"
    },
    "c": "11",
-   "w": "Die Verschiebung ist längentreu: B'C' = 11 cm.",
+   "w": "Die Verschiebung ist längentreu: B′C′ = 11 cm.",
    "h": "Ändert eine Verschiebung Längen?",
    "g": "direkt"
   },
@@ -18862,8 +18874,8 @@
    "s": 2,
    "y": "luecken",
    "f": {
-    "text": "Zeige mit Vektoren, dass A'B' parallel und gleich lang wie AB ist: A(2 | 0), B(4 | −5), v = (−3 | −5). Berechne Vektor A'B'.",
-    "schablone": "Vektor A'B' = (□ | □)",
+    "text": "Zeige mit Vektoren, dass A′B′ parallel und gleich lang wie AB ist: A(2 | 0), B(4 | −5), v = (−3 | −5). Berechne Vektor A′B′.",
+    "schablone": "Vektor A′B′ = (□ | □)",
     "hinweis": "x-Koordinate, y-Koordinate"
    },
    "o": {
@@ -18872,8 +18884,8 @@
      -5
     ]
    },
-   "w": "A'(−1 | −5), B'(1 | −10). Vektor A'B' = (2 | −5) = Vektor AB. Gleicher Vektor heißt: parallel und gleich lang.",
-   "h": "Berechne erst A' und B', dann den Vektor zwischen ihnen.",
+   "w": "A′(−1 | −5), B′(1 | −10). Vektor A′B′ = (2 | −5) = Vektor AB. Gleicher Vektor heißt: parallel und gleich lang.",
+   "h": "Berechne erst A′ und B′, dann den Vektor zwischen ihnen.",
    "c": [
     "(1) - (-1)",
     "(-10) - (-5)"
@@ -18887,8 +18899,8 @@
    "s": 2,
    "y": "luecken",
    "f": {
-    "text": "Zeige mit Vektoren, dass A'B' parallel und gleich lang wie AB ist: A(3 | 2), B(−1 | 3), v = (−5 | −5). Berechne Vektor A'B'.",
-    "schablone": "Vektor A'B' = (□ | □)",
+    "text": "Zeige mit Vektoren, dass A′B′ parallel und gleich lang wie AB ist: A(3 | 2), B(−1 | 3), v = (−5 | −5). Berechne Vektor A′B′.",
+    "schablone": "Vektor A′B′ = (□ | □)",
     "hinweis": "x-Koordinate, y-Koordinate"
    },
    "o": {
@@ -18897,8 +18909,8 @@
      1
     ]
    },
-   "w": "A'(−2 | −3), B'(−6 | −2). Vektor A'B' = (−4 | 1) = Vektor AB. Gleicher Vektor heißt: parallel und gleich lang.",
-   "h": "Berechne erst A' und B', dann den Vektor zwischen ihnen.",
+   "w": "A′(−2 | −3), B′(−6 | −2). Vektor A′B′ = (−4 | 1) = Vektor AB. Gleicher Vektor heißt: parallel und gleich lang.",
+   "h": "Berechne erst A′ und B′, dann den Vektor zwischen ihnen.",
    "c": [
     "(-6) - (-2)",
     "(-2) - (-3)"
@@ -18912,18 +18924,18 @@
    "s": 3,
    "y": "auswahl",
    "f": {
-    "text": "Bei einer Verschiebung wird P(5 | −4) auf P'(2 | 1) abgebildet. Kann X(−5 | −2) dabei auf Y(−8 | 0) abgebildet werden?"
+    "text": "Bei einer Verschiebung wird P(5 | −4) auf P′(2 | 1) abgebildet. Kann X(−5 | −2) dabei auf Y(−8 | 0) abgebildet werden?"
    },
    "a": [
     "Nein, X bleibt bei einer Verschiebung liegen.",
-    "Nein, X wird auf X'(−8 | 3) abgebildet.",
+    "Nein, X wird auf X′(−8 | 3) abgebildet.",
     "Ja, weil Y genauso weit vom Ursprung entfernt ist.",
     "Ja, jeder Punkt kann beliebig verschoben werden."
    ],
    "o": {
     "index": 1
    },
-   "w": "Alle Punkte werden mit demselben Vektor v = (−3 | 5) verschoben, also X' = (−8 | 3) ≠ Y.",
+   "w": "Alle Punkte werden mit demselben Vektor v = (−3 | 5) verschoben, also X′ = (−8 | 3) ≠ Y.",
    "h": "Bei einer Verschiebung bekommen alle Punkte denselben Vektor.",
    "g": "begruenden"
   },
@@ -19152,7 +19164,7 @@
    "s": 2,
    "y": "zahl",
    "f": {
-    "text": "Das Dreieck ABC mit A(0 | 0), B(4 | 0) und C(0 | 3) wird mit v = (2 | 5) verschoben. Wie groß ist die Fläche des Bilddreiecks A'B'C' in FE?"
+    "text": "Das Dreieck ABC mit A(0 | 0), B(4 | 0) und C(0 | 3) wird mit v = (2 | 5) verschoben. Wie groß ist die Fläche des Bilddreiecks A′B′C′ in FE?"
    },
    "o": {
     "wert": 6,
@@ -19336,7 +19348,7 @@
    "y": "luecken",
    "f": {
     "text": "Das Rechteck A(0 | 0), B(4 | 0), C(4 | 2), D(0 | 2) wird mit v = (−1 | 3) verschoben. a) Berechne C′. b) Wie groß ist A′B′C′D′ in FE? c) Wie lang ist A′B′?",
-    "schablone": "C′(□ | □); A = □ FE; A′B′ = □",
+    "schablone": "C′(□ | □); Fläche = □ FE; A′B′ = □ LE",
     "hinweis": "Je Lücke eine ganze Zahl."
    },
    "o": {

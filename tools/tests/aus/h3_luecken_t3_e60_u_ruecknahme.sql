@@ -6,11 +6,11 @@ declare
   v_probe boolean := false;
   v_t constant text := 'H3-T3E60-U ABBRUCH, unverändert:';
   v_d constant jsonb := $h3j${}$h3j$::jsonb;
-  v_hz constant jsonb := '[[0,""],[35,"5fc860ac3efc212ead380729bd16b601"],[35,"fcc31ca260d37f0d33731d5f67581741"]]'::jsonb;
+  v_hz constant jsonb := '[[0,""],[35,"01a387c2998ff86eca2bb92da1ba060e"],[35,"eb34fade9c9a7a1ad7f4c7fb0e4e47e0"]]'::jsonb;
   v_lz constant text[] := array['exp_log'];
   v_rg constant jsonb := '{"exp_log":"id.zahlen.hoch_zurueck"}'::jsonb;
-  v_m_alt constant text := 'ae5c24d653d924acb093afa742c2466c'; v_m_neu constant text := '22cd9ed70b36721dc7db44df76ea644f';
-  v_n_auf constant int := 35; v_n_fb constant int := 53; v_fbh constant text := '3a2c4279da2887ff50a9bea3ce75fd01';
+  v_m_alt constant text := 'ae5c24d653d924acb093afa742c2466c'; v_m_neu constant text := 'a49c85ff8d199c2e48e86489140b6090';
+  v_n_auf constant int := 35; v_n_fb constant int := 53; v_fbh constant text := 'a8ccda8cff952f0630173369eb9a4f80';
   v_tabs constant text[] := array['aufgabe','aufgabe_fehlbild','aufgabe_regel','aufgabe_vtest','aufgabe_nicht_schwer','einheit','thema','etappe_text','reise_stadt','reise_land','zuordnung','voraussetzung','block','block_thema','karte_stand','lernziel_stand','versuch','misch_ausgabe','sterne','route','testsitzung','rueckmeldung','wiederholung','lernender','regel','abgelegt','besprochen','flug_erstabschluss','wdh_runde','wdh_runde_etappe','wdh_staffel_sicherung','cockpit_besprechung_etappe','cockpit_np_erstwert','cockpit_np_ausgabe'];
   v_f text[] := '{}'; v_xid xid; v_e bigint[]; v_row schule.einheit; v_vor jsonb; v_nach jsonb; v_fp_vor text[]; v_fp_nach text[]; v_n int; v_i int; v_j int; v_h text; v_ids bigint[]; v_net int;
   v_audit jsonb := '{}'; r record; tab text; cnt bigint; v_z text; v_bericht jsonb; v_ist_h text; v_a schule.aufgabe; v_g schule.aufgabe_fehlbild; v_b jsonb; v_nrg int; v_nrx int; v_nfb int; v_land bigint[]; v_nst bigint[]; v_nls int; v_x2 jsonb; v_sh text;

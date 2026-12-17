@@ -1270,7 +1270,7 @@
    {
     "lernziel": "sachaufgabe",
     "titel": "Parameter in Sachaufgaben",
-    "regel": "Bedingung in den Tarif einsetzen und nach dem Parameter auflösen. Die ⟦Grundgebühr⟧ zuerst abziehen.",
+    "regel": "Bedingung in den Tarif einsetzen und nach dem gesuchten Parameter auflösen. Ist der Preis pro Einheit gesucht, ziehst du zuerst die ⟦Grundgebühr⟧ ab.",
     "schritte": [
      {
       "text": "Der Tarif ist y = m · x + 4, gesucht ist m."
@@ -1341,7 +1341,8 @@
      "schritt_x": 2,
      "schritt_y": 5,
      "name_x": "km",
-     "name_y": "€"
+     "name_y": "€",
+     "streckung": 1
     },
     "fehler_bild": {
      "graphen": [
@@ -11462,7 +11463,8 @@
        "t": -4.0,
        "name": ""
       }
-     ]
+     ],
+     "schritt_y": 1
     }
    },
    "o": {
@@ -11515,7 +11517,8 @@
        "t": -3.0,
        "name": ""
       }
-     ]
+     ],
+     "schritt_y": 1
     }
    },
    "o": {
@@ -11662,7 +11665,8 @@
        "t": 1.0,
        "name": ""
       }
-     ]
+     ],
+     "schritt_y": 1
     }
    },
    "o": {
@@ -11696,7 +11700,8 @@
        "t": 3.0,
        "name": ""
       }
-     ]
+     ],
+     "schritt_y": 1
     }
    },
    "o": {
@@ -11730,7 +11735,8 @@
        "t": 3.0,
        "name": ""
       }
-     ]
+     ],
+     "schritt_y": 1
     }
    },
    "o": {
@@ -11794,7 +11800,8 @@
        "t": -3.0,
        "name": ""
       }
-     ]
+     ],
+     "schritt_y": 1
     }
    },
    "o": {
@@ -11858,7 +11865,8 @@
        "t": 1.0,
        "name": ""
       }
-     ]
+     ],
+     "schritt_y": 1
     }
    },
    "o": {
@@ -11892,7 +11900,8 @@
        "t": -4.0,
        "name": ""
       }
-     ]
+     ],
+     "schritt_y": 1
     }
    },
    "o": {
@@ -12225,7 +12234,7 @@
     "einheit": "€"
    },
    "c": "((129/2) - 12) / 150",
-   "w": "64,50 = m · 150 + 12 ⇔ m · 150 = 52,50 ⇔ m = 0,35 €.",
+   "w": "64,50 = m · 150 + 12 ⇔ m · 150 = 52,50 ⇔ m = 0,35 € pro kWh.",
    "h": "Grundgebühr abziehen, dann durch die Menge teilen.",
    "g": "umkehr"
   },
@@ -12427,7 +12436,7 @@
     "einheit": "€"
    },
    "c": "((135/2) - 15) / 150",
-   "w": "67,50 = m · 150 + 15 ⇔ m · 150 = 52,50 ⇔ m = 0,35 €."
+   "w": "67,50 = m · 150 + 15 ⇔ m · 150 = 52,50 ⇔ m = 0,35 € pro kWh."
   },
   {
    "l": "sachaufgabe",

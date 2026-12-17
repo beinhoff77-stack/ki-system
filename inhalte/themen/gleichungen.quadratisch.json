@@ -255,7 +255,7 @@
    {
     "lernziel": "gerundet",
     "titel": "Lösungen runden",
-    "regel": "Ist a keine Quadratzahl, gibt es nur gerundete Werte. Exakt schreibst du ⟦±√a⟧.",
+    "regel": "Ist bei x² = a die Zahl a keine Quadratzahl, gibst du die Lösungen als Dezimalzahl gerundet an. Exakt schreibst du ⟦±√a⟧.",
     "schritte": [
      {
       "text": "x² = 30, also x = ±√30, eine irrationale Zahl."
@@ -312,7 +312,7 @@
    {
     "lernziel": "klammer",
     "titel": "Quadrat einer Klammer: (x − p)² = q",
-    "regel": "Bei (x − p)² = q direkt die Wurzel ziehen. Dann ist ⟦x = p − √q oder x = p + √q⟧.",
+    "regel": "Bei (x − p)² = q mit q ≥ 0 direkt die Wurzel ziehen: ⟦x = p − √q oder x = p + √q⟧. Ist q negativ, gibt es keine Lösung.",
     "schritte": [
      {
       "text": "Gegeben: (x − 3)² = 16. Das Quadrat der Klammer ist 16, also ist die Klammer 4 oder −4."
@@ -8268,7 +8268,7 @@
    },
    "o": {
     "wert": 9.7,
-    "toleranz": 0.1
+    "toleranz": 0.05
    },
    "c": "round(9.695359714833, 1)",
    "w": "x = ±√94; √94 = 9,6954… ≈ 9,7.",
@@ -8286,7 +8286,7 @@
    },
    "o": {
     "wert": 5.8,
-    "toleranz": 0.1
+    "toleranz": 0.05
    },
    "c": "round(5.830951894845, 1)",
    "w": "x = ±√34; √34 = 5,831… ≈ 5,8.",
@@ -8304,7 +8304,7 @@
    },
    "o": {
     "wert": -11.36,
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "-round(11.357816691601, 2)",
    "w": "x = ±√129 ≈ ±11,36. Negative Lösung: −11,36.",
@@ -8322,7 +8322,7 @@
    },
    "o": {
     "wert": -15.26,
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "-round(15.264337522474, 2)",
    "w": "x = ±√233 ≈ ±15,26. Negative Lösung: −15,26.",
@@ -8340,7 +8340,7 @@
    },
    "o": {
     "wert": 16.67,
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "round(16.673332000533, 2)",
    "w": "4x² = 1 112 ⇔ x² = 278 ⇔ x = ±√278 ≈ ±16,67.",
@@ -8358,7 +8358,7 @@
    },
    "o": {
     "wert": 16.22,
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "round(16.217274740227, 2)",
    "w": "5x² = 1 315 ⇔ x² = 263 ⇔ x = ±√263 ≈ ±16,22.",
@@ -8376,10 +8376,10 @@
    },
    "o": {
     "wert": 9.1,
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "round(-1 + 10.099504938362, 2)",
-   "w": "x + 1 = ±√102 ⇒ x = −1 ± √102. Größere Lösung: −1 + 10,0995… ≈ 9,1.",
+   "w": "x + 1 = ±√102 ⇒ x = −1 ± √102. Größere Lösung: −1 + 10,0995… ≈ 9,10.",
    "h": "Wurzel ziehen, dann die Zahl aus der Klammer auf die andere Seite bringen.",
    "g": "verknuepfen"
   },
@@ -8394,7 +8394,7 @@
    },
    "o": {
     "wert": 14.11,
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "round(-4 + 18.110770276275, 2)",
    "w": "x + 4 = ±√328 ⇒ x = −4 ± √328. Größere Lösung: −4 + 18,1108… ≈ 14,11.",
@@ -8456,7 +8456,7 @@
    },
    "o": {
     "wert": -14.39,
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "-round(14.387494569938, 2)",
    "w": "x = ±√207 ≈ ±14,39. Negative Lösung: −14,39."
@@ -8472,7 +8472,7 @@
    },
    "o": {
     "wert": 11.09,
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "round(11.090536506409, 2)",
    "w": "6x² = 738 ⇔ x² = 123 ⇔ x = ±√123 ≈ ±11,09."
@@ -8488,7 +8488,7 @@
    },
    "o": {
     "wert": 15.62,
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "round(15.620499351813, 2)",
    "w": "4x² = 976 ⇔ x² = 244 ⇔ x = ±√244 ≈ ±15,62."
@@ -8504,7 +8504,7 @@
    },
    "o": {
     "wert": 19.82,
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "round(19.824227601599, 2)",
    "w": "4x² = 1 572 ⇔ x² = 393 ⇔ x = ±√393 ≈ ±19,82."
@@ -8520,7 +8520,7 @@
    },
    "o": {
     "wert": 16.88,
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "round(16.881943016134, 2)",
    "w": "2x² = 570 ⇔ x² = 285 ⇔ x = ±√285 ≈ ±16,88."
@@ -8536,7 +8536,7 @@
    },
    "o": {
     "wert": 12.53,
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "round(12.529964086142, 2)",
    "w": "6x² = 942 ⇔ x² = 157 ⇔ x = ±√157 ≈ ±12,53."
@@ -8552,7 +8552,7 @@
    },
    "o": {
     "wert": -5.29,
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "-round(5.291502622129, 2)",
    "w": "x = ±√28 ≈ ±5,29. Negative Lösung: −5,29."
@@ -8568,7 +8568,7 @@
    },
    "o": {
     "wert": -19.97,
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "-round(19.974984355438, 2)",
    "w": "x = ±√399 ≈ ±19,97. Negative Lösung: −19,97."
@@ -8584,7 +8584,7 @@
    },
    "o": {
     "wert": 4.69,
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "round(4.690415759823, 2)",
    "w": "5x² = 110 ⇔ x² = 22 ⇔ x = ±√22 ≈ ±4,69."
@@ -8600,7 +8600,7 @@
    },
    "o": {
     "wert": 13.15,
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "round(13.152946437966, 2)",
    "w": "6x² = 1 038 ⇔ x² = 173 ⇔ x = ±√173 ≈ ±13,15."
@@ -8617,7 +8617,7 @@
    "o": {
     "wert": 9.49,
     "einheit": "cm",
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "round(9.486832980505, 2)",
    "w": "Fläche 6 · 15 = 90 cm². a² = 90 ⇒ a = √90 ≈ 9,49 cm.",
@@ -8636,7 +8636,7 @@
    "o": {
     "wert": 5.64,
     "einheit": "cm",
-    "toleranz": 0.01
+    "toleranz": 0.005
    },
    "c": "round(5.641895835478, 2)",
    "w": "π · r² = 100 ⇒ r² = 100 : π ≈ 31,83 ⇒ r ≈ 5,64 cm.",
@@ -8773,7 +8773,7 @@
   {
    "y": "luecken",
    "f": {
-    "text": "Löse 3x² − 5 = 100. a) Gib x² an. b) Gib die positive Lösung auf zwei Dezimalen gerundet in Hundertsteln an (5,92 als 592).",
+    "text": "Löse 3x² − 5 = 100. a) Gib x² an. b) Gib die positive Lösung auf zwei Dezimalen gerundet in Hundertsteln an (z. B. 3,47 als 347).",
     "schablone": "a) x² = □; b) □",
     "hinweis": "Je Lücke eine ganze Zahl."
    },
@@ -9430,7 +9430,7 @@
     "einheit": "s"
    },
    "c": "1 + 2",
-   "w": "20 − 5(t − 1)² = 0 ⇒ (t − 1)² = 4 ⇒ t − 1 = 2 (die Zeit nach dem Wurf) ⇒ t = 3 s. Die Lösung t = −1 passt nicht.",
+   "w": "20 − 5(t − 1)² = 0 ⇒ (t − 1)² = 4 ⇒ t − 1 = 2 oder t − 1 = −2 ⇒ t = 3 oder t = −1. Nur t = 3 s passt, t = −1 läge vor dem Wurf.",
    "h": "Setze h = 0.",
    "l": "klammer",
    "t": "klammer",

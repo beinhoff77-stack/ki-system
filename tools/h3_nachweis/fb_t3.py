@@ -113,7 +113,7 @@ SPEC = {'25': {
           I(3, 'Weil die richtige Lösung 25 ist.', 'Kann es sein, dass du 50 halbiert hast? Prüfe 25 · 25.')],
     392: [I(2, 'Richtig.', 'Prüfe die zweite Dezimale von 4,358: Ab welcher Ziffer wird aufgerundet?'),
           I(3, 'Falsch: 4,35.', 'Prüfe, wie viele Dezimalen gefragt sind.'),
-          I(1, 'Falsch: 4,0.', 'Prüfe, wie viele Dezimalen gefragt sind: Eine Dezimale heißt eine Stelle nach dem Komma.')],
+          I(1, 'Falsch: 4,0.', 'Kann es sein, dass du auf Ganze gerundet hast? Eine Dezimale heißt eine Stelle nach dem Komma.')],
     393: [I(0, 'nur c = 50', 'Prüfe auch c = 51: Was ergibt die Wurzel, auf eine Dezimale gerundet?'),
           I(2, 'c = 49 bis c = 51', 'Prüfe c = 49: Die Wurzel ist genau 7. Wird daraus gerundet 7,1?'),
           I(1, 'nur c = 51', 'Prüfe auch c = 50: Was ergibt die Wurzel, auf eine Dezimale gerundet?')],
@@ -158,7 +158,7 @@ SPEC['60'] = {'exp_log': {
     88: [I(1, 'f⁻¹(x) = log₅ (x + 3)', UVZ), I(2, 'f⁻¹(x) = log₅ x − 3', UREIHE), I(0, 'f⁻¹(x) = log₅ x + 3', 'Prüfe mit einem Wertepaar: f(1) = 8. Liefert deine Funktion aus 8 wieder 1?')],
     89: [I(2, 'f⁻¹(x) = lg (x + 3)', UVZ), I(0, 'f⁻¹(x) = lg x − 3', UREIHE), I(3, 'f⁻¹(x) = lg x + 3', 'Prüfe mit einem Wertepaar: f(1) = 13. Liefert deine Funktion aus 13 wieder 1?')],
     356: [I(2, 'Doch: f⁻¹(−4) = −2.', 'Prüfe mit der Probe: 2 hoch −2 ist ein Viertel, nicht −4.'),
-          I(1, 'Weil −4 keine Zweierpotenz ist, aber 4 schon.', 'Prüfe: Auch für andere negative Zahlen gibt es keinen Wert. Woran liegt das?'),
+          I(1, 'Weil man −4 nicht durch 2 teilen kann.', 'Prüfe: −4 : 2 = −2 geht. Woran liegt es wirklich?'),
           I(0, 'Weil man durch 0 teilen müsste.', 'Prüfe: Kommt in 2ˣ eine Division durch 0 vor?')],
     390: [Z(24.5, '49 / 2', 'n[0] / n[1]', 'Kann es sein, dass du 49 durch 2 geteilt hast? Gesucht ist die Basis b mit b hoch 2 gleich 49.'),
           Z(2401, '49 * 49', 'n[0] ** n[1]', 'Kann es sein, dass du 49 quadriert hast? Gesucht ist die Basis b mit b hoch 2 gleich 49.')],
@@ -224,7 +224,7 @@ SPEC['85'] = {
     468: [L(1, 4, '4', 'n[1]', 'Kann es sein, dass du das erste Glied vor n geschrieben hast? Vor n steht der Zuwachs von Bild zu Bild.'),
           L(2, 4, '4', 'n[1]', 'Kann es sein, dass du das erste Glied als zweite Zahl genommen hast? Prüfe deine Formel mit n = 1.')]},
  'erkennen': {
-    79: [Z(-48, '-24 * 2', '-n[3] * 2', 'Kann es sein, dass du das Vorzeichen nicht gewechselt hast? Prüfe, wie die Vorzeichen abwechseln.'), Z(-36, '-24 - 12', '-n[3] - n[2]', LDIFF)],
+    79: [Z(-48, '-24 * 2', '-n[3] * 2', 'Kann es sein, dass du das Vorzeichen nicht gewechselt hast? Prüfe, wie die Vorzeichen abwechseln.'), Z(-36, '-24 - 12', '-n[3] - n[2]', 'Kann es sein, dass du den Abstand der letzten beiden Glieder angegeben hast? Gesucht ist das nächste Glied – prüfe die Quotienten.')],
     437: [Z(2, '4 / 2', 'n[3] / 2', 'Kann es sein, dass du das letzte Glied halbiert hast? Prüfe die Differenzen aller Nachbarn.'),
           Z(8, '4 + 4', 'n[3] + (n[2] - n[3])', 'Kann es sein, dass du 4 addiert statt abgezogen hast? Die Folge fällt.')],
     438: [I(2, 'geometrisch', 'Prüfe die Quotienten: Ist 16 : 19 gleich 13 : 16?'), I(0, 'weder noch', 'Prüfe die Differenzen der Nachbarn: 16 − 19, 13 − 16, 10 − 13.')],
@@ -255,8 +255,9 @@ SPEC['85'] = {
     455: [L(1, 7, '14 / 2', '(-n[0] + n[1]) / 2', MITTE), L(1, 6, '18 / 3', '(n[1] + n[0]) / 3', 'Kann es sein, dass du den Abstand d eingetragen hast? Gesucht ist das Glied: −2 plus d.')]}}
 
 VADD = 'Kann es sein, dass du eine Zahl des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?'
+VADD2 = 'Kann es sein, dass du die Zahlen des Vektors dazugerechnet hast? Prüfe: Was ändert eine Verschiebung an der Figur?'   # Durchsicht St2
 FALSCH = ' Gesucht ist die FALSCHE Aussage.'
-SPIEG = 'Kann es sein, dass du an eine Spiegelung gedacht hast? Prüfe am Bild die Drehrichtung von A, B, C.'
+SPIEG = 'Kann es sein, dass du an eine Spiegelung gedacht hast? Prüfe mit einer Skizze die Drehrichtung von A′, B′, C′.'   # Durchsicht S10: die Aufgaben haben kein Bild
 WEIT = 'Prüfe: Jeder Punkt wandert um denselben Vektor, egal wo er liegt.'
 BILDP = "Kann es sein, dass du einen Bildpunkt statt des Vektors angegeben hast? Der Vektor ist Spitze minus Fuß."
 VTAU = "Kann es sein, dass du Fuß minus Spitze gerechnet hast? Der Vektor zeigt von A' nach B': Spitze minus Fuß."
@@ -267,10 +268,10 @@ SPEC['307'] = {'verschiebung_eigenschaften': {
     93: [Z(1, '6 - 5', 'n[2] - n[0]', VADD), Z(4, '6 - 2', 'n[2] - n[1]', VADD)],
     94: [Z(15, '11 + 4', 'n[2] + n[0]', VADD), Z(16, '11 + 5', 'n[2] + n[1]', VADD)],
     95: [Z(53, '51 + 2', 'n[2] + n[0]', VADD), Z(54, '51 + 3', 'n[2] + n[1]', VADD)],
-    97: [I(0, 'Der Umlaufsinn bleibt gleich.', 'Prüfe am Bild: Laufen A, B, C nach dem Verschieben noch in derselben Drehrichtung?' + FALSCH),
-         I(1, 'Jede Strecke ist parallel zu ihrer Bildstrecke.', 'Prüfe am Bild: Sind Strecke und Bildstrecke parallel?' + FALSCH),
+    97: [I(0, 'Der Umlaufsinn bleibt gleich.', 'Prüfe mit einer Skizze: Verschiebe ein Dreieck ABC. Laufen A′, B′, C′ noch in derselben Drehrichtung?' + FALSCH),
+         I(1, 'Jede Strecke ist parallel zu ihrer Bildstrecke.', 'Prüfe mit einer Skizze: Sind Strecke und Bildstrecke parallel?' + FALSCH),
          I(3, 'Längen und Winkel bleiben erhalten.', 'Prüfe: Verschieben ändert nur die Lage.' + FALSCH)],
-    98: [I(1, 'Der Umlaufsinn bleibt gleich.', 'Prüfe am Bild: Laufen A, B, C nach dem Verschieben noch in derselben Drehrichtung?' + FALSCH),
+    98: [I(1, 'Der Umlaufsinn bleibt gleich.', 'Prüfe mit einer Skizze: Verschiebe ein Dreieck ABC. Laufen A′, B′, C′ noch in derselben Drehrichtung?' + FALSCH),
          I(2, 'Bild und Urbild sind deckungsgleich.', 'Prüfe: Verschieben ändert Form und Größe nicht.' + FALSCH),
          I(3, 'Die Verbindungsstrecken von Punkt und Bildpunkt sind alle gleich lang und parallel.', 'Prüfe: Jeder Punkt wandert um denselben Vektor.' + FALSCH)],
     99: [I(1, 'Punkte, die weiter weg vom Ursprung liegen, werden weiter verschoben.', WEIT), I(2, 'Der Umlaufsinn kehrt sich um.', SPIEG),
@@ -281,9 +282,9 @@ SPEC['307'] = {'verschiebung_eigenschaften': {
     104: [L(1, -2, '3 - 5', 'n[0] - n[4]', BILDP), L(1, 4, '3 + 1', 'n[0] + n[2]', VTAU), L(1, 2, '3 - 1', 'n[0] - n[2]', VMIN), L(2, -1, '2 - 3', 'n[1] - n[3]', VTAU), L(2, -2, '3 - 5', 'n[3] - n[5]', BILDP)],
     108: [Z(0, '34 - 34', 'n[0] - n[0]', 'Kann es sein, dass du an den Weg gedacht hast, der sich aufhebt? Gefragt ist der Umfang des Dreiecks.'),
           Z(68, '34 * 2', 'n[0] * 2', 'Kann es sein, dass du den Umfang verdoppelt hast? Prüfe: Ändert eine Verschiebung die Seitenlängen?'),
-          Z(42, '34 + 6 + 2', 'n[0] + n[1] + n[2]', VADD)],
+          Z(42, '34 + 6 + 2', 'n[0] + n[1] + n[2]', VADD2)],
     362: [Z(12, '4 * 3', 'n[2] * n[5]', 'Kann es sein, dass du die Hälfte vergessen hast? Die Fläche eines Dreiecks ist ein halb mal Grundseite mal Höhe.'),
-          Z(13, '6 + 2 + 5', 'n[2] * n[5] / 2 + n[6] + n[7]', VADD)],
+          Z(13, '6 + 2 + 5', 'n[2] * n[5] / 2 + n[6] + n[7]', VADD2)],
     366: [L(1, 3, '3', 'n[2]', 'Kann es sein, dass du den Vektor selbst eingetragen hast? Addiere den Vektor zu den Koordinaten von C.'),
           L(1, 1, '1', 'n[4]', 'Kann es sein, dass du C nicht verschoben hast? Jeder Punkt wandert um denselben Vektor wie A.'),
           L(1, -2, '1 - 3', 'n[4] - n[2]', 'Kann es sein, dass du den Vektor abgezogen hast? A wandert zu B, also wird der Vektor addiert.'),
@@ -429,7 +430,7 @@ BZAHL = 'Prüfe: Die Zahl der Befragten ändert nicht, von welcher Gruppe die Pr
 B100 = 'Prüfe: Über die andere Gruppe sagt der Satz gar nichts, auch nicht 100 %.'
 BNENN = 'Kann es sein, dass du die Nenner vertauscht hast? Geteilt wird durch die Gruppe hinter dem Strich.'
 BZAEH = 'Prüfe: Der Zähler ist gleich. Durch welche Gruppe wird jeweils geteilt?'
-BALLE = 'Kann es sein, dass du durch alle Personen geteilt hast? Geteilt wird durch die Gruppe hinter dem Strich.'
+BALLE = 'Kann es sein, dass du die Anzahlen von A und B addiert hast? Geteilt wird nur durch die Gruppe hinter dem Strich.'   # Durchsicht S14
 BFUSS = 'Kann es sein, dass du durch die Fußballkinder geteilt hast? Die Gruppe in der Frage sind die Mädchen.'
 BZM = 'Prüfe den Zähler: Gezählt werden nur die Mädchen, die Fußball spielen.'
 BKEHR = 'Kann es sein, dass du Zähler und Nenner vertauscht hast? Geteilt wird der Teil durch die ganze Gruppe.'
@@ -446,7 +447,7 @@ SPEC['33'] = {'bedingung_lesen': {
     531: [Z(140, '140', 'n[1]', 'Kann es sein, dass du die Anzahl angegeben hast? Gesucht ist der Anteil: Anzahl geteilt durch die Größe der Gruppe.'),
           Z(70, '140 / 200 * 100', 'n[1] / n[0] * 100', 'Kann es sein, dass du Prozent angegeben hast? Als Wahrscheinlichkeit schreibt man den Anteil als Dezimalzahl.'),
           Z(0.3, '60 / 200', '(n[0] - n[1]) / n[0]', 'Kann es sein, dass du die gezählt hast, die nicht spazieren gehen? Gefragt ist der Anteil der Spaziergänger.')],
-    107: [I(2, 'Ja, das ist dieselbe Aussage.', BSELB), I(0, 'Ja, wenn mehr als 70 Personen befragt wurden.', BZAHL), I(1, 'Nein, es müssten dann 100 % sein.', B100)],
+    107: [I(2, 'Ja, das ist dieselbe Aussage.', BSELB), I(0, 'Ja, wenn mehr als 70 Flüge gezählt wurden.', 'Prüfe: Die Zahl der gezählten Flüge ändert nicht, von welcher Gruppe die Prozentangabe spricht.'), I(1, 'Nein, es müssten dann 100 % sein.', B100)],
     481: [I(2, 'Ja, das ist dieselbe Aussage.', BSELB), I(1, 'Ja, wenn mehr als 40 Personen befragt wurden.', BZAHL), I(0, 'Nein, es müssten dann 100 % sein.', B100)],
     483: [I(1, 'Ja, das ist dieselbe Aussage.', BSELB), I(2, 'Ja, wenn mehr als 80 Personen befragt wurden.', BZAHL), I(3, 'Nein, es müssten dann 100 % sein.', B100)],
     480: [I(3, 'Nein: P(A | B) = 6/46, P(B | A) = 6/39.', BNENN), I(0, 'Ja, es geht beide Male um dieselben 6 Personen.', BZAEH), I(1, 'Ja, beide sind 6/85.', BALLE)],

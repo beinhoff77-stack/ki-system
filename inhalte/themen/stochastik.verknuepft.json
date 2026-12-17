@@ -15226,7 +15226,7 @@
     "text": "„Von den verspäteten Flügen fanden 70 % bei Schnee statt.“ Jemand folgert: „Also waren 70 % aller Flüge bei Schnee verspätet.“ Stimmt das?"
    },
    "a": [
-    "Ja, wenn mehr als 70 Personen befragt wurden.",
+    "Ja, wenn mehr als 70 Flüge gezählt wurden.",
     "Nein, es müssten dann 100 % sein.",
     "Ja, das ist dieselbe Aussage.",
     "Nein, gegeben ist P(Schnee | verspätet), gefragt wäre P(verspätet | Schnee)."

@@ -82,6 +82,9 @@
        ],
        "zahlen": true
       }
+     },
+     {
+      "text": "Kommt 40 vor? 3n − 2 = 40 ⇒ n = 14. n ist eine natürliche Zahl, also ist 40 = a₁₄."
      }
     ],
     "bild": {
@@ -452,11 +455,11 @@
     "woerter": [
      [
       "Differenz",
-      "Ergebnis von „Nachbar minus Glied“"
+      "Ergebnis von „nächstes Glied minus Glied davor“"
      ],
      [
       "Quotient",
-      "Ergebnis von „Nachbar geteilt durch Glied“"
+      "Ergebnis von „nächstes Glied geteilt durch Glied davor“"
      ]
     ],
     "bild": {
@@ -6799,7 +6802,7 @@
    "o": {
     "index": 1
    },
-   "w": "Differenzen: −3; −3; −3. Quotienten: 16/19; 0,8125; 10/13. Die Folge ist arithmetisch (d = −3).",
+   "w": "Differenzen: −3; −3; −3. Quotienten: 16/19; 13/16; 10/13. Die Folge ist arithmetisch (d = −3).",
    "h": "Prüfe die Differenzen und die Quotienten aufeinanderfolgender Glieder.",
    "g": "erkennen"
   },

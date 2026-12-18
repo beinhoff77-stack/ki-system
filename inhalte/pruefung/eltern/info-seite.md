@@ -170,7 +170,7 @@ Das Kind sieht das Datum auf seiner Karte und unter „Mein Weg“.
 - darunter mindestens 2 verschiedene Arten von Bordkarten und eine schwere, falls es eine gibt,
 - die letzten 3 Bordkarten in Folge richtig.
 
-Ist die Regel „Sachaufgabe zum Landen verlangen“ eingeschaltet, gehört bei einer neuen Etappe auch eine selbst gelöste Sachaufgabe dazu, falls es eine gibt. Sie kommt, sobald höchstens 2 eigene Lösungen fehlen; nach einem Fehler kommt sie wieder. Diese Regel lässt sich nicht auf der Einstellungsseite umschalten.
+Ist die Regel „Sachaufgabe zum Landen verlangen“ eingeschaltet, gehört bei einer neuen Etappe auch eine selbst gelöste Sachaufgabe dazu, falls es eine gibt. Sie kommt, sobald höchstens 2 eigene Lösungen fehlen; nach einem Fehler kommt sie wieder. Ist beim Üben eine Stufe fest gewählt und liegt dort keine Sachaufgabe, erscheint der Knopf „zur Sachaufgabe“. Diese Regel lässt sich nicht auf der Einstellungsseite umschalten.
 
 Es gibt keine Minuspunkte. Ein Fehler setzt nur „in Folge“ auf null.
 

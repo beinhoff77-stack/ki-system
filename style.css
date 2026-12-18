@@ -3435,7 +3435,7 @@ body.lern-seite { padding-bottom: 32px; }
 .lr-punkte.gross i { width: 16px; height: 16px; border-width: 3px; }
 .lr-lk-punkte { display: flex; align-items: center; gap: 10px; }
 .lr-lk-punkte small { color: var(--lr-leise); font-weight: 700; }
-.lr-lk-punkte:has(.lr-zur-schweren) { flex-wrap: wrap; }
+.lr-lk-punkte:has(.lr-zur-schweren, .lr-zur-sachaufgabe) { flex-wrap: wrap; }
 .lr-lk-punkte .lr-zur-schweren { flex: 1 0 100%; min-height: 44px; font-size: 15px; } /* 1411 C2: eigener Platz unter der Zeile */
 .lr-bereich { display: flex; flex-direction: column; gap: 8px; }
 .lr-lks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }

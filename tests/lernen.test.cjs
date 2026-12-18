@@ -6620,13 +6620,95 @@ test('Sachaufgabe früh: Etappe ohne zählende Sachaufgabe – kein Hinweis, die
   assert.doesNotMatch(await s2.page.locator('.lr-checkliste').innerText(), /Sachaufgabe/);
 });
 
+// Sachaufgabe früh mit festem Stufenfilter (Gegenstück zu „zur schweren Bordkarte“): 771 = Sachaufgabe nur auf Stufe 3
+for (const [id, stufe] of [[771, 3], [772, 3]])
+  AUFG[id] = FT[id] = { id, lernziel: 'stellenwert', stufe, typ: 'einkleidung', antworttyp: 'zahl', frage: { text: `Bordkarte ${id}: Wie viel ist ${id} − ${id - 7}?` }, loesung: { wert: 7 } };
+const sfFilter = (page, name) => page.locator('.lr-chips-klein').getByRole('button', { name, exact: true });
+
+test('Sachaufgabe früh mit Filter „leicht“: Sachaufgabe nur auf Stufe 3 – Hinweis und Knopf „zur Sachaufgabe“ erscheinen, der Knopf stellt auf „alle“ und legt sie vor; ohne Knopf ginge es endlos', async (t) => {
+  const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: sfServer({ regel: 'an', ids: [701, 702, 703, 704, 771], ziel: 4, folgeZiel: 2 }) });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/BORDKARTE 1 · ROM/).waitFor();
+  await sfFilter(page, 'leicht').click(); await page.getByText(/BORDKARTE 1 · ROM/).waitFor();
+  assert.deepEqual(await sfLauf(page, 2), [false, false], 'noch mehr als 2 fehlen: weder Hinweis noch Knopf');
+  await page.getByText(/BORDKARTE 3 · ROM/).waitFor();
+  assert.equal(await sfHinweis(page), true, 'Hinweis steht auch mit Filter');
+  await page.locator('.lr-zur-sachaufgabe').waitFor(); assert.equal((await page.locator('.lr-zur-sachaufgabe').innerText()).replace(/\s+/g, ' ').trim(), 'zur Sachaufgabe ›');
+  assert.equal(await sfFilter(page, 'leicht').getAttribute('aria-pressed'), 'true');
+  await page.locator('.lr-zur-sachaufgabe').click();
+  assert.equal(await sfFilter(page, 'alle').getAttribute('aria-pressed'), 'true', 'Filter steht auf „alle“');
+  assert.equal(await page.locator('.lr-zur-sachaufgabe').count(), 0, 'Knopf ist weg');
+  await page.getByText(/BORDKARTE 3 · ROM/).waitFor(); await ftBeantworte(page, 3, true); // die Sachaufgabe (Stufe 3) wird vorgelegt und zählt
+  assert.deepEqual(ftGezeigt(calls), [701, 702, 771]);
+  await page.getByText(/BORDKARTE 4 · ROM/).waitFor(); assert.equal(await sfHinweis(page), false, 'Sachaufgabe gezählt: Hinweis weg');
+  await sfLande(page, 4);
+});
+
+test('Sachaufgabe früh mit Filter „leicht“: liegt die Sachaufgabe im Filter, wird sie dort gezogen – kein Knopf nötig', async (t) => {
+  const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: sfServer({ regel: 'an', ids: [701, 702, 703, 704, 763, 771], ziel: 4, folgeZiel: 2 }) });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/BORDKARTE 1 · ROM/).waitFor();
+  await sfFilter(page, 'leicht').click(); await page.getByText(/BORDKARTE 1 · ROM/).waitFor();
+  assert.deepEqual(await sfLauf(page, 2), [false, false]);
+  await page.getByText(/BORDKARTE 3 · ROM/).waitFor();
+  assert.equal(await sfHinweis(page), true); assert.equal(await page.locator('.lr-zur-sachaufgabe').count(), 0, 'im Filter liegt eine: kein Knopf');
+  await ftBeantworte(page, 3, true);
+  assert.deepEqual(ftGezeigt(calls), [701, 702, 763], 'die 3. Bordkarte ist die Sachaufgabe aus dem Filter (ohne Vorziehen wäre es 703); 771 (Stufe 3) wird nicht gezogen');
+  assert.equal(await sfFilter(page, 'leicht').getAttribute('aria-pressed'), 'true', 'Filter bleibt');
+  await page.getByText(/BORDKARTE 4 · ROM/).waitFor(); assert.equal(await sfHinweis(page), false);
+  await sfLande(page, 4);
+});
+
+test('Sachaufgabe früh mit Filter: Fehler bei der einzigen Sachaufgabe im Filter – zuerst eine andere Bordkarte, danach ist sie wieder erreichbar', async (t) => {
+  const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: sfServer({ regel: 'an', ids: [701, 702, 703, 704, 763, 771], ziel: 4, folgeZiel: 2 }) });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/BORDKARTE 1 · ROM/).waitFor();
+  await sfFilter(page, 'leicht').click(); await page.getByText(/BORDKARTE 1 · ROM/).waitFor();
+  await sfLauf(page, 2);
+  await ftBeantworte(page, 3, false); // Sachaufgabe 763 in beiden Anläufen falsch
+  await page.getByText(/BORDKARTE 4 · ROM/).waitFor(); assert.equal(await sfHinweis(page), true, 'Hinweis bleibt');
+  await ftBeantworte(page, 4, true);
+  await page.getByText(/BORDKARTE 5 · ROM/).waitFor(); assert.equal(await sfHinweis(page), true);
+  await sfLande(page, 5);
+  const ids = ftGezeigt(calls).filter((x, i, l) => l[i - 1] !== x);
+  assert.deepEqual([ids[2], ids[3] !== 763, ids[4]], [763, true, 763], String(ids));
+});
+
+test('Sachaufgabe früh mit Filter: Lösung mit Tipp zählt nicht – Hinweis bleibt, die Sachaufgabe kommt später wieder', async (t) => {
+  const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: sfServer({ regel: 'an', ids: [701, 702, 703, 704, 763, 771], ziel: 4, folgeZiel: 2 }) });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/BORDKARTE 1 · ROM/).waitFor();
+  await sfFilter(page, 'leicht').click(); await page.getByText(/BORDKARTE 1 · ROM/).waitFor();
+  await sfLauf(page, 2);
+  await page.getByText(/BORDKARTE 3 · ROM/).waitFor();
+  await page.getByRole('button', { name: 'Tipp', exact: true }).click(); await tippe(page, ['7']); await page.locator('.lr-rueck-ok').waitFor();
+  await page.getByRole('button', { name: 'Neue Bordkarte ›' }).click();
+  await page.getByText(/BORDKARTE 4 · ROM/).waitFor();
+  assert.equal(await sfHinweis(page), true, 'mit Tipp gelöst zählt nicht: Hinweis bleibt');
+  await ftBeantworte(page, 4, true);
+  await page.getByText(/BORDKARTE 5 · ROM/).waitFor(); assert.equal(await sfHinweis(page), true);
+  await sfLande(page, 5); // die Sachaufgabe kommt noch einmal, zählt jetzt (4 eigene Lösungen) und die Etappe landet
+  assert.deepEqual(ftGezeigt(calls), [701, 702, 763, 703, 763]);
+});
+
+test('Sachaufgabe früh mit Filter: Regel aus (anwenden_noetig = false) – kein Hinweis, kein Knopf, der Filter wirkt wie bisher', async (t) => {
+  const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: sfServer({ regel: 'aus', ids: [701, 702, 703, 704, 763, 771], ziel: 6, folgeZiel: 3 }) });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/BORDKARTE 1 · ROM/).waitFor();
+  await sfFilter(page, 'leicht').click(); await page.getByText(/BORDKARTE 1 · ROM/).waitFor();
+  assert.deepEqual(await sfLauf(page, 4), [false, false, false, false]);
+  assert.equal(await page.locator('.lr-zur-sachaufgabe').count(), 0);
+  assert.deepEqual(ftGezeigt(calls), [701, 702, 703, 704], 'wie ohne die Regel: Reihenfolge im Filter, die Sachaufgabe 763 wird nicht vorgezogen');
+  const s2 = await setup(t, { gestaltung: 'nacht', anpassen: sfServer({ regel: 'aus', ids: [701, 702, 703, 704, 771], ziel: 4, folgeZiel: 2 }) });
+  await s2.page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await s2.page.getByText(/BORDKARTE 1 · ROM/).waitFor();
+  await sfFilter(s2.page, 'leicht').click(); await s2.page.getByText(/BORDKARTE 1 · ROM/).waitFor();
+  await sfLauf(s2.page, 3);
+  await s2.page.getByText(/BORDKARTE 4 · ROM/).waitFor();
+  assert.equal(await s2.page.locator('.lr-zur-sachaufgabe').count(), 0); assert.doesNotMatch(await s2.page.locator('.lr-checkliste').innerText(), /Sachaufgabe/);
+});
+
 test('Sachaufgabe früh: Info-Seite „Wie dein Kind lernt“ nennt die Sachaufgabe nur als Folge der Regel „Sachaufgabe zum Landen verlangen“ und sagt, dass sie nicht auf der Einstellungsseite umschaltbar ist', async (t) => {
   const { page } = await setup(t, { lernSeite: true, rolle: 'lehrer' });
   await page.addInitScript(() => localStorage.setItem('lern_token', 't'.repeat(64)));
   await page.goto(origin + '/lernen/#/info'); await page.getByRole('heading', { name: 'Erste Schritte' }).waitFor();
   await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
   const text = (await page.locator('#main').innerText()).replace(/\s+/g, ' ');
-  const satz = 'Ist die Regel „Sachaufgabe zum Landen verlangen“ eingeschaltet, gehört bei einer neuen Etappe auch eine selbst gelöste Sachaufgabe dazu, falls es eine gibt. Sie kommt, sobald höchstens 2 eigene Lösungen fehlen; nach einem Fehler kommt sie wieder. Diese Regel lässt sich nicht auf der Einstellungsseite umschalten.';
+  const satz = 'Ist die Regel „Sachaufgabe zum Landen verlangen“ eingeschaltet, gehört bei einer neuen Etappe auch eine selbst gelöste Sachaufgabe dazu, falls es eine gibt. Sie kommt, sobald höchstens 2 eigene Lösungen fehlen; nach einem Fehler kommt sie wieder. Ist beim Üben eine Stufe fest gewählt und liegt dort keine Sachaufgabe, erscheint der Knopf „zur Sachaufgabe“. Diese Regel lässt sich nicht auf der Einstellungsseite umschalten.';
   assert.ok(text.includes('die letzten 3 Bordkarten in Folge richtig. ' + satz + ' Es gibt keine Minuspunkte.'), 'Satz steht im Abschnitt Landung zwischen Liste und „keine Minuspunkte“');
   assert.equal(text.split('Sachaufgabe zum Landen verlangen').length, 2, 'genau einmal');
 });

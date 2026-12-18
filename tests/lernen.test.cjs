@@ -6620,13 +6620,13 @@ test('Sachaufgabe früh: Etappe ohne zählende Sachaufgabe – kein Hinweis, die
   assert.doesNotMatch(await s2.page.locator('.lr-checkliste').innerText(), /Sachaufgabe/);
 });
 
-test('Sachaufgabe früh: Info-Seite „Wie dein Kind lernt“ nennt die Sachaufgabe nur als Folge der Einstellung „Sachaufgabe zum Landen verlangen“', async (t) => {
+test('Sachaufgabe früh: Info-Seite „Wie dein Kind lernt“ nennt die Sachaufgabe nur als Folge der Regel „Sachaufgabe zum Landen verlangen“ und sagt, dass sie nicht auf der Einstellungsseite umschaltbar ist', async (t) => {
   const { page } = await setup(t, { lernSeite: true, rolle: 'lehrer' });
   await page.addInitScript(() => localStorage.setItem('lern_token', 't'.repeat(64)));
   await page.goto(origin + '/lernen/#/info'); await page.getByRole('heading', { name: 'Erste Schritte' }).waitFor();
   await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
   const text = (await page.locator('#main').innerText()).replace(/\s+/g, ' ');
-  const satz = 'Ist in den Einstellungen „Sachaufgabe zum Landen verlangen“ eingeschaltet, gehört bei einer neuen Etappe auch eine selbst gelöste Sachaufgabe dazu, falls es eine gibt. Sie kommt, sobald höchstens 2 eigene Lösungen fehlen; nach einem Fehler kommt sie wieder.';
+  const satz = 'Ist die Regel „Sachaufgabe zum Landen verlangen“ eingeschaltet, gehört bei einer neuen Etappe auch eine selbst gelöste Sachaufgabe dazu, falls es eine gibt. Sie kommt, sobald höchstens 2 eigene Lösungen fehlen; nach einem Fehler kommt sie wieder. Diese Regel lässt sich nicht auf der Einstellungsseite umschalten.';
   assert.ok(text.includes('die letzten 3 Bordkarten in Folge richtig. ' + satz + ' Es gibt keine Minuspunkte.'), 'Satz steht im Abschnitt Landung zwischen Liste und „keine Minuspunkte“');
   assert.equal(text.split('Sachaufgabe zum Landen verlangen').length, 2, 'genau einmal');
 });

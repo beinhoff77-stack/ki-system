@@ -633,16 +633,22 @@ const lernIstAnwenden = (x) => LERN_ANWENDEN.has(x.typ) && x.zaehlt !== 'nein';
 // Regel 6: Alles für die Landung ist beisammen – nur die Sachaufgabe fehlt noch (Felder anwenden_noetig/anwenden_ok vom Server; fehlen sie, nie)
 const lernAnwendenFehlt = (e) => !!(e.neueRegel && e.anwendenNoetig && !e.anwendenOk && !e.sitzt && e.eigene >= (e.ziel || 6)
   && (e.typenNoetig || 0) <= (e.typenAnzahl || 0) && (!e.schwerNoetig || e.schwerOk) && (e.folge || 0) >= (e.folgeZiel || 3));
+// Sachaufgabe früh: Der Server meldet „nötig und noch nicht erfüllt“ und es fehlen höchstens 2 eigene Lösungen bis zum Ziel – ab dann zieht die Auswahl eine
+// noch nicht gezählte Sachaufgabe und die Checkliste zeigt den Hinweis (schließt den Fall „nur sie fehlt noch“ ein). So kostet ein Fehler in der Sachaufgabe
+// nicht erst ganz am Ende Zusatzaufgaben. Regel am Server aus oder Etappe ohne Sachaufgabe: anwenden_noetig = false → nie, alles wie bisher.
+const lernAnwendenDran = (e) => !!(e.neueRegel && e.anwendenNoetig && !e.anwendenOk && !e.sitzt && (e.eigene || 0) >= (e.ziel || 6) - 2);
+// Sachaufgabe früh + Stufen-Filter: gibt es in diesem Vorrat eine Sachaufgabe, die die Pflicht noch voranbringt (ungelöst oder noch nicht gezählt, z. B. nach Lösung mit Tipp)?
+const lernAnwendenImVorrat = (pool, e) => (pool || []).some((x) => lernIstAnwenden(x) && (!x.geloest || !e.gezaehlt || !e.gezaehlt.has(Number(x.id))));
 // Ist der nächste Platz der Lernkarte ein Form-Platz? platz = bearbeitungen (Server) + in dieser Sitzung abgeschlossene + 1; jede = form_jede (Vorgabe 3; fehlt = kein Takt)
 const lernFormPlatz = (platz, jede) => Number(jede) > 0 && Number(platz) > 0 && Number(platz) % Number(jede) === 0;
 // Regel 4, zentral (Werkstatt 1039/1040): die zwei Verbote gelten für JEDE Kandidatenliste der Auswahl (Schwer-Vorrang, Lückenweg, Sachaufgabe, Form-Platz, Rückfälle):
 // nie zwei Gerüste (lueckenweg) hintereinander; kein Fehler-Detektiv direkt nach einem eigenen Fehler.
 const lernTaktErlaubt = (letzte, takt = {}) => (x) => !(letzte?.form === 'lueckenweg' && x.form === 'lueckenweg') && !(takt.letzteFalsch && x.form === 'fehler_detektiv');
 // takt: { platz, formJede, nachFehler (gerade 2 Fehler in Folge), letzteFalsch }. Gibt zurück, warum gewählt wurde (für Tests): schwer, lueckenweg, anwenden, form, normal, notfall.
-// Ohne Bordkarte mit `form` und ohne fehlende Sachaufgabe (alter Server) läuft genau die bisherige Auswahl.
+// Ohne Bordkarte mit `form` und ohne fällige Sachaufgabe (alter Server oder Regel aus) läuft genau die bisherige Auswahl.
 // „notfall“: es gibt keine erlaubte Bordkarte (außer höchstens der eben gelösten letzten) – dann kommt die gesperrte, sonst stünde gar keine neue Bordkarte da.
 function lernWaehleBordkarte(warte, e, letzte, gesehenTyp = new Set(), takt = {}) {
-  const anwFehlt = lernAnwendenFehlt(e);
+  const anwFehlt = lernAnwendenDran(e);
   if (!warte.some((x) => x.form) && !anwFehlt) { lernWaehleKern(warte, e, letzte, gesehenTyp); return 'normal'; }
   const erlaubt = lernTaktErlaubt(letzte, takt);
   const und = (a, b) => (x) => a(x) && b(x);
@@ -654,7 +660,8 @@ function lernWaehleBordkarte(warte, e, letzte, gesehenTyp = new Set(), takt = {}
     const lw = (x) => x.form === 'lueckenweg' && !x.geloest && x !== letzte;
     if (gibt(lw) && k(lw, 'rest')) return 'lueckenweg';
   }
-  // Regel 6: nur noch die Sachaufgabe fehlt – eine ungelöste, zählende Sachaufgabe (sonst eine noch nicht gezählte)
+  // Regel 6: die Sachaufgabe fehlt und ist dran (höchstens 2 eigene Lösungen fehlen) – eine ungelöste, zählende Sachaufgabe (sonst eine noch nicht gezählte);
+  // nie dieselbe zweimal direkt hintereinander (x !== letzte); Stufe: zuerst die Soll-Stufe, dann die nächstliegende (Reihenfolge in lernWaehleKern)
   if (anwFehlt) {
     const neuZ = (x) => !e.gezaehlt || !e.gezaehlt.has(Number(x.id));
     for (const v of [(x) => lernIstAnwenden(x) && !x.geloest && x !== letzte, (x) => lernIstAnwenden(x) && neuZ(x) && x !== letzte])
@@ -4973,7 +4980,7 @@ function lernCheckliste(e) {
     [`Eigene Lösungen ${Math.min(e.eigene, z)}/${z}`, e.eigene >= z],
     e.typenNoetig > 1 ? [`${e.typenNoetig} Aufgabentypen`, e.typenAnzahl >= e.typenNoetig, `${Math.min(e.typenAnzahl, e.typenNoetig)}/${e.typenNoetig}`] : null,
     e.schwerNoetig ? [lernSchwerWartet(e) ? 'schwere – gerade keine neue Bordkarte dafür da' : 'schwere', e.schwerOk] : null,
-    lernAnwendenFehlt(e) ? ['Eine Sachaufgabe fehlt noch', false] : null, // Form-Takt Regel 6: erst, wenn sonst alles beisammen ist
+    lernAnwendenDran(e) ? ['Eine Sachaufgabe fehlt noch', false] : null, // Form-Takt Regel 6: ab demselben Zeitpunkt, ab dem die Auswahl sie zieht (höchstens 2 eigene Lösungen fehlen)
     [`${e.folgeZiel} in Folge`, e.folge >= e.folgeZiel, `${Math.min(e.folge, e.folgeZiel)}/${e.folgeZiel}`],
   ].filter(Boolean);
   return el('ul', { class: 'lr-checkliste', 'aria-label': 'Bis „gelandet“' }, ...teile.map(([t, ok, stand]) =>
@@ -5631,9 +5638,12 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false, mitL
     // klarer für das Kind als ein Versprechen, das in dieser Ansicht nie kommt, oder ein stilles Verschwinden des Hinweises
     const zurSchweren = () => (!e.sitzt && !e.fertig && stufe && (e.neueRegel ? e.eigene : e.serie) >= e.ziel && lernSchwerVersprechen(e) && !lernSchwerVersprechen(e, e.aufgaben.filter((a) => a.stufe === stufe))
       ? el('button', { type: 'button', class: 'lr-knopf-zweit lr-zur-schweren', onclick: () => { stufe = 0; zeichneUeben(); } }, 'zur schweren Bordkarte\u00a0›') : null);
+    // Sachaufgabe früh (Gegenstück zu zurSchweren): ist sie dran, liegt aber im aktiven Stufen-Filter keine, ein Knopf zur Sachaufgabe (Filter „alle“) – sonst käme sie mit festem Filter nie
+    const zurSachaufgabe = () => (!e.sitzt && !e.fertig && stufe && lernAnwendenDran(e) && !lernAnwendenImVorrat(e.aufgaben.filter((a) => a.stufe === stufe), e) && lernAnwendenImVorrat(e.aufgaben, e)
+      ? el('button', { type: 'button', class: 'lr-knopf-zweit lr-zur-schweren lr-zur-sachaufgabe', onclick: () => { stufe = 0; zeichneUeben(); } }, 'zur Sachaufgabe\u00a0›') : null);
     const zeichnePunkte = () => nb ? lernErsetze(punkte, nbLeiste) : e.neueRegel
       // W176: Checkliste statt Punkten; daneben der Zähler „heute selbst gelöst“
-      ? lernErsetze(punkte, e.sitzt || e.fertig ? el('small', {}, e.faellig ? 'Gelandet – heute wiederholen: 1 Bordkarte, dann bist du hier fertig' : e.sicher ? 'Sicher! Du kannst trotzdem weiterüben.' : 'Gelandet! Du kannst trotzdem weiterüben.') : lernCheckliste(e), e.sitzt || e.fertig ? null : zurSchweren(),
+      ? lernErsetze(punkte, e.sitzt || e.fertig ? el('small', {}, e.faellig ? 'Gelandet – heute wiederholen: 1 Bordkarte, dann bist du hier fertig' : e.sicher ? 'Sicher! Du kannst trotzdem weiterüben.' : 'Gelandet! Du kannst trotzdem weiterüben.') : lernCheckliste(e), e.sitzt || e.fertig ? null : zurSchweren(), e.sitzt || e.fertig ? null : zurSachaufgabe(),
         el('small', { class: 'lr-heute' }, `heute ${lernHeute(ctx.kind)} ${lernHeute(ctx.kind) === 1 ? 'Aufgabe' : 'Aufgaben'} selbst gelöst`))
       : lernErsetze(punkte, lernPunkte(e, { gross: true }),
         el('small', {}, e.sitzt || e.fertig ? (e.faellig ? 'Sitzt – heute wiederholen: 1 Bordkarte, dann bist du hier fertig' : 'Sitzt! Du kannst trotzdem weiterüben.') : e.serie >= e.ziel && lernSchwerVersprechen(e) ? 'Fast geschafft: noch eine schwere Bordkarte richtig' : `${Math.min(e.serie, e.ziel)} von ${e.ziel} richtig`), zurSchweren());
@@ -5691,7 +5701,8 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false, mitL
     // Form-Takt: Platz = bearbeitungen (Server) + in dieser Sitzung abgeschlossene Bearbeitungen dieser Lernkarte + 1 (Mischkarten zählen nicht; zwei Anläufe = eine)
     let nachFehler = false; // Regel 4: gerade zwei Fehler in Folge – die nächste Auswahl darf einmal einen Lückenweg nehmen
     const takt = () => ({ formJede: Number(ctx.daten.form_jede || 0), platz: Number(e.bearbeitungen || 0) + (e.taktSitzung || 0) + 1, nachFehler, letzteFalsch: fehlFolge > 0 });
-    const waehleStufe = () => { if (!stufe && !e.sitzt && !e.fertig) lernWaehleBordkarte(warte, e, letzte, gesehenTyp, takt()); };
+    // Mit festem Filter nur, wenn die Sachaufgabe dran ist und im Filter eine liegt: dann zieht die Auswahl sie aus dem Filter-Vorrat (warte ist schon gefiltert); sonst wie bisher
+    const waehleStufe = () => { if (!e.sitzt && !e.fertig && (!stufe || (lernAnwendenDran(e) && lernAnwendenImVorrat(warte, e)))) lernWaehleBordkarte(warte, e, letzte, gesehenTyp, takt()); };
     // W176 Teil 3: Mischkarten – jede n-te Bordkarte stammt aus einer anderen, schon gelandeten Etappe (Server: schule_einheit_lesen.mischkarten, misch_jede, misch_ab)
     // 0.86.2 (Fehler Mischkarten 22.11.): Eine gezeigte Mischkarte ist für die ganze Sitzung des Flugs verbraucht (ctx.mischGezeigt), nicht je Etappe neu.
     // Ist die Liste leer, holt die App sie einmal neu vom Server (im Hintergrund); danach geht es ohne Mischkarte weiter.
@@ -7059,6 +7070,7 @@ const LERN_INFO_ABSCHNITTE = [
       '6 eigene Lösungen (richtig im ersten Versuch, ohne Tipp; bei Etappen mit wenigen Bordkarten weniger, mindestens 2),',
       'darunter mindestens 2 verschiedene Arten von Bordkarten und eine schwere, falls es eine gibt,',
       'die letzten 3 Bordkarten in Folge richtig.']],
+    ['p', 'Ist die Regel „Sachaufgabe zum Landen verlangen“ eingeschaltet, gehört bei einer neuen Etappe auch eine selbst gelöste Sachaufgabe dazu, falls es eine gibt. Sie kommt, sobald höchstens 2 eigene Lösungen fehlen; nach einem Fehler kommt sie wieder. Ist beim Üben eine Stufe fest gewählt und liegt dort keine Sachaufgabe, erscheint der Knopf „zur Sachaufgabe“. Diese Regel lässt sich nicht auf der Einstellungsseite umschalten.'],
     ['p', 'Es gibt keine Minuspunkte. Ein Fehler setzt nur „in Folge“ auf null.'],
     ['p', 'Zum Abschluss zeigt die App eine von drei Landungen: **Direktflug** (alles im ersten Versuch richtig), **Saubere Landung** (höchstens 2 endgültige Fehler) oder **Sturmflug gemeistert** (alles darüber).'],
     ['p', '**Wiederholung.** Eine gelandete Etappe kommt nach 1, 3, 7, 14 und 30 Lerntagen wieder, jedes Mal mit einer Bordkarte. Ein Lerntag ist ein Tag, an dem das Kind Mathe übt. Die Runde am Anfang eines Lerntags heißt **Check-in**: Das Kind sieht, wie weit es ist („3 von 9“), nie die Zahl aller Fälligen. Ein Fehler: Die Etappe kommt am nächsten Lerntag wieder. Mehrere Fehler hintereinander (wie viele, steht in den Einstellungen unter „Fehler in Folge, bis eine Etappe wieder offen wird“, Standard zwei): Die Etappe ist wieder offen. Eigene Lösungen bleiben, es braucht wieder 3 richtige in Folge.'],

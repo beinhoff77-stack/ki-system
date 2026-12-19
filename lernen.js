@@ -7070,13 +7070,14 @@ const LERN_INFO_ABSCHNITTE = [
       '6 eigene Lösungen (richtig im ersten Versuch, ohne Tipp; bei Etappen mit wenigen Bordkarten weniger, mindestens 2),',
       'darunter mindestens 2 verschiedene Arten von Bordkarten und eine schwere, falls es eine gibt,',
       'die letzten 3 Bordkarten in Folge richtig.']],
-    ['p', 'Ist die Regel „Sachaufgabe zum Landen verlangen“ eingeschaltet, gehört bei einer neuen Etappe auch eine selbst gelöste Sachaufgabe dazu, falls es eine gibt. Sie kommt, sobald höchstens 2 eigene Lösungen fehlen; nach einem Fehler kommt sie wieder. Ist beim Üben eine Stufe fest gewählt und liegt dort keine Sachaufgabe, erscheint der Knopf „zur Sachaufgabe“. Diese Regel lässt sich nicht auf der Einstellungsseite umschalten.'],
+    ['p', 'Die Regel „Sachaufgabe zum Landen verlangen“ ist eingeschaltet: Bei einer neuen Etappe gehört auch eine selbst gelöste Sachaufgabe zur Landung, falls es eine gibt. Sobald höchstens 2 eigene Lösungen fehlen, wird sie bevorzugt gezogen. Sie kann aber hinter einer fälligen schweren Bordkarte oder einer Mischkarte kommen. Nach einem Fehler kommt sie wieder. Ist beim Üben eine Stufe fest gewählt und liegt dort keine Sachaufgabe, erscheint der Knopf „zur Sachaufgabe“. Diese Regel lässt sich nicht auf der Einstellungsseite umschalten.'],
     ['p', 'Es gibt keine Minuspunkte. Ein Fehler setzt nur „in Folge“ auf null.'],
     ['p', 'Zum Abschluss zeigt die App eine von drei Landungen: **Direktflug** (alles im ersten Versuch richtig), **Saubere Landung** (höchstens 2 endgültige Fehler) oder **Sturmflug gemeistert** (alles darüber).'],
     ['p', '**Wiederholung.** Eine gelandete Etappe kommt nach 1, 3, 7, 14 und 30 Lerntagen wieder, jedes Mal mit einer Bordkarte. Ein Lerntag ist ein Tag, an dem das Kind Mathe übt. Die Runde am Anfang eines Lerntags heißt **Check-in**: Das Kind sieht, wie weit es ist („3 von 9“), nie die Zahl aller Fälligen. Ein Fehler: Die Etappe kommt am nächsten Lerntag wieder. Mehrere Fehler hintereinander (wie viele, steht in den Einstellungen unter „Fehler in Folge, bis eine Etappe wieder offen wird“, Standard zwei): Die Etappe ist wieder offen. Eigene Lösungen bleiben, es braucht wieder 3 richtige in Folge.'],
+    ['p', '**Erlass.** Wer die erste Wiederholung (A) besteht, muss nicht alle fünf machen. Wie viele entfallen, hängt von der Art der Landung ab: Steht „Erlass nach direkter Landung“ (ohne Fehler) zum Beispiel auf 1, entfällt B und als Nächstes kommt C; bei 2 entfallen B und C. „Erlass nach sauberer Landung“ wirkt genauso; bei 0 entfällt nichts. Erst mit der bestandenen ersten Wiederholung werden die späteren erlassen; im Überblick stehen sie als „–“. Wie viele es sind, stellst du unter Einstellungen → Wiederholung ein: „Erlass nach direkter Landung“ und „Erlass nach sauberer Landung“, je 0 bis 2 (0 = keine erlassen). Der Erlass gilt nur bei einer eigenen Landung (nicht bei gesetzten oder wieder gelandeten Etappen), und je Landung entfallen höchstens 2 Wiederholungen. Eine falsche oder mit Tipp gelöste erste Wiederholung verbraucht den Erlass für diese Etappe. Für erlassene Wiederholungen gibt es trotzdem die Wiederholungs-Sterne.'],
     ['p', '**Flug-Test.** Ist die letzte Pflicht-Etappe eines Flugs gelandet, kommt der Flug-Test: eine Bordkarte je Etappe, ohne Tipps. Bei Fehlern gibt es zwei Wege: „Erst üben“ oder „Gleich verbessern“. Alles richtig: Flug geschafft.'],
     ['p', '**Mischkarten.** Sind im Flug mindestens 3 Etappen gelandet, kommt beim Üben jede 4. Bordkarte (bis Klasse 6 jede 6.) aus einer anderen, schon gelandeten Etappe. Sie ist gekennzeichnet.'],
-    ['p', '**Expeditionen.** Größere Aufgaben aus 3 bis 5 Teilen, die Stoff mehrerer Etappen verbinden. Sie sind eine Zugabe: Sie sperren nichts und zählen nicht für die Landung.'],
+    ['p', '**Expeditionen.** Größere Aufgaben aus 3 bis 5 Teilen, die Stoff mehrerer Etappen verbinden. Sie sind eine Zugabe: Sie sperren nichts und zählen nicht für die Landung. Neue Expeditionen kommen gestaffelt: Zwischen zwei neuen Expeditionen liegen mindestens 15 Lerntage (Standard; einstellbar von 0 bis 40, 0 = keine Staffelung). Weitere, die schon bereit sind, warten als „bald“.'],
     ['p', '**Knobel-Bordkarten.** Freiwillige Zusatzaufgaben nach einer Landung. Ein Versuch, falsch kostet nichts.']]],
   ['stufen', 'Stufen', false, [
     ['p', 'Hier gibt es zwei verschiedene Dinge, die beide „Stufe“ heißen:'],
@@ -7094,7 +7095,7 @@ const LERN_INFO_ABSCHNITTE = [
   ['verwalten', 'Verwalten', false, [
     ['p', '**Zugänge.** Ein Lern-Code öffnet nur den Bereich Lernen. Du legst Codes an (für Lehrer, Eltern oder ein Kind) und sperrst sie jederzeit. Ein Kind-Code öffnet nur die eigene Lernreise. Gib Code und Link getrennt weiter.'],
     ['p', '**Fahrplan.** Siehe [Die Seite deines Kindes](#info-kindseite).'],
-    ['p', '**Einstellungen.** Auf der Startseite unter „Verwalten“ (nur mit Eltern- oder Lehrer-Zugang): Werte für alle Kinder. Du kannst jetzt den Zeitraum und die Fehlergrenze von „Was wackelt“ und die Sterne ändern; die übrigen Werte siehst du, sie sind gesperrt, bis die nächste Stufe kommt. Jeder Wert zeigt seinen Standard. Eine Änderung gilt sofort für alle Kinder und wird im Verlauf der Seite protokolliert.'],
+    ['p', '**Einstellungen.** Auf der Startseite unter „Verwalten“ (nur mit Eltern- oder Lehrer-Zugang): Werte für alle Kinder. Du kannst jetzt die Werte zu „Besprechen“ (Zeitraum, Fehlergrenze, Nachprüfung), den Abstand der Expeditionen, die Sterne und die Wiederholungsregeln (Erlass, Fehler in Folge, Rückfall, Fragen mitzählen) ändern; die übrigen Werte siehst du, sie sind gesperrt, bis die nächste Stufe kommt. Werte, die nur an oder aus sein können, haben ein Kästchen. Steht ein Sterne-Wert auf 0, weist die Seite darauf hin. Jeder Wert zeigt seinen Standard. Eine Änderung gilt sofort für alle Kinder und wird im Verlauf der Seite protokolliert.'],
     ['p', '**Ändern lassen.** An jeder Stelle gibt es „✎ Ändern lassen“. Art wählen, einen Satz schreiben, absenden. Status unter „Meine Aufträge“. Gute Aufträge nennen ein Beispiel („Bordkarte 7: Lösung muss −56 sein“).']]],
   ['begriffe', 'Begriffe A–Z', false, [
     ['ul', [
@@ -10284,8 +10285,10 @@ function lernEinstSeite(k0, live, gen0 = 0) {
   const blk0 = (b) => (typeof b === 'string' && b ? b : Array.isArray(b) && b.length === 1 && typeof b[0] === 'string' && b[0] ? b[0] : null); // Block nur als Text; alles andere = ohne Block
   const regeln = k0.regeln.filter((r) => r && typeof r.schluessel === 'string').map((r) => ({ ...r, block: blk0(r.block) })); const BY = new Map(regeln.map((r) => [r.schluessel, r]));
   const gruppenIds = [...Object.keys(K.gruppen)]; for (const r of regeln) if (!gruppenIds.includes(r.gruppe)) gruppenIds.push(r.gruppe);
-  const unlesbar = (r) => r.typ === 'zahl' && r.wert_vorhanden !== false && !num(r.wert); // gespeicherter Wert mit unerwarteter Form: nie still durch den Standard verdecken
-  const bedienbar = (r) => r.einstellbar === 'ja' && r.schreibbar === true && r.typ === 'zahl' && !unlesbar(r) && num(r.min) && num(r.max) && num(r.schritt) && r.schritt > 0;
+  const zahlTyp = (r) => r.typ === 'zahl' || (r.typ === 'schalter' && (r.json_typ || 'zahl') === 'zahl'); // Schalter mit 0/1 werden wie Zahlen gelesen und gesendet (JSON-Boolean-Schalter bleiben gesperrt)
+  const istSchalter = (r) => zahlTyp(r) && r.min === 0 && r.max === 1 && r.schritt === 1; // Darstellung als An/Aus-Kästchen; gesendet wird weiter 0 oder 1
+  const unlesbar = (r) => zahlTyp(r) && r.wert_vorhanden !== false && !num(r.wert); // gespeicherter Wert mit unerwarteter Form: nie still durch den Standard verdecken
+  const bedienbar = (r) => r.einstellbar === 'ja' && r.schreibbar === true && zahlTyp(r) && !unlesbar(r) && num(r.min) && num(r.max) && num(r.schritt) && r.schritt > 0;
   const start = (r) => (r.wert_vorhanden === false ? null : r.wert); // fehlende Regelzeile = KEIN Wert (weder Standard noch Rückfall)
   const S = lernEiSitzung(); const saved = S.saved, draft = S.draft; // EINE Quelle je Wert: draft[schluessel] (Sitzungsspeicher); alles andere liest daraus
   const setzeSaved = (r, w, vorh, rev) => { saved[r.schluessel] = { wert: w, vorhanden: vorh, revision: rev, gen: ++S.gen }; };
@@ -10338,8 +10341,9 @@ function lernEinstSeite(k0, live, gen0 = 0) {
   const beschaeftigt = (r) => bedienbar(r) && (dirty(r) || BUSY.includes(unit(r).st));
   const aenderlich = (r) => fehlt(r) || !gleich(saved[r.schluessel].wert, r.standard);
   const einheit = (r) => (r.einheit ? (r.einheit.startsWith('.') ? r.einheit : ' ' + r.einheit) : '');
-  const fmt = (r, v) => (v === null || v === undefined ? 'kein Wert' : num(v) ? `${v}${einheit(r)}` : typeof v === 'boolean' ? (v ? 'an' : 'aus') : typeof v === 'string' ? v : JSON.stringify(v));
+  const fmt = (r, v) => (v === null || v === undefined ? 'kein Wert' : (r.typ === 'schalter' || istSchalter(r)) && (v === 0 || v === 1) ? (v ? 'an' : 'aus') : num(v) ? `${v}${einheit(r)}` : typeof v === 'boolean' ? (v ? 'an' : 'aus') : typeof v === 'string' ? v : JSON.stringify(v));
   const norm = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const stufeText = (st) => { const t = K.stufen[st]; return Number(st) === 1 && t && !/wiederhol/i.test(t) ? `${t}, Wiederholungsregeln (Erlass, Fehler in Folge, Rückfall, Fragen zählen) und Abstand der Expeditionen` : t; }; // der Server-Text für Stufe 1 nennt die Wiederholungsregeln und den Expeditions-Abstand nicht
   const sperrText = (r) => (unlesbar(r) && r.einstellbar === 'ja' && r.schreibbar === true ? 'Gesperrt: Der gespeicherte Wert hat eine unerwartete Form (unlesbarer Wert) und wird hier nicht überschrieben.' : r.einstellbar !== 'ja' ? 'Gesperrt: wird nicht über diese Seite geändert.' : r.schreibbar !== true ? (num(Number(r.stufe)) && r.stufe && !K.frei.includes(Number(r.stufe)) ? `Gesperrt: kommt mit Stufe ${r.stufe}.` : 'Gesperrt.') : 'Dieser Werttyp ist in dieser App-Version nicht bedienbar.');
   const pruefe = (r) => { const v = draft[r.schluessel]; if (v === null && fehlt(r)) return '';
     if (!num(v)) return 'Bitte eine Zahl eingeben.'; if (!Number.isInteger(v)) return 'Bitte eine ganze Zahl eingeben.';
@@ -10373,7 +10377,12 @@ function lernEinstSeite(k0, live, gen0 = 0) {
   // Plus/Minus rechnen IMMER aus dem aktuellen Entwurf (draft) zum Zeitpunkt des Klicks – nie aus einer beim Zeichnen gemerkten Kopie.
   const knopfStand = (r, u) => { const v = draft[r.schluessel], ok = num(v) || (leer(r) && num(r.standard)), g = gesp(u); return { minus: g || !ok || (num(v) && v <= r.min), plus: g || !ok || (num(v) && v >= r.max) }; };
   const schritt = (r, d) => { const v = draft[r.schluessel]; if (leer(r)) return r.standard; if (!num(v)) return null; return Math.min(r.max, Math.max(r.min, Math.round(v) + d)); };
-  const kontrolle = (r, u) => { const key = r.schluessel, v = draft[key], ln = leer(r), gesperrt = gesp(u), ks = knopfStand(r, u); // in gesperrten Zuständen wird die Eingabe gesperrt: eine alte Nutzlast wird nie gesendet, während die Anzeige etwas anderes zeigt
+  const kontrolle = (r, u) => { const key = r.schluessel, v = draft[key], ln = leer(r), gesperrt = gesp(u), ks = knopfStand(r, u);
+    if (istSchalter(r)) { // An/Aus-Kästchen statt Zahlfeld: gesendet wird weiter 0 oder 1 (gleicher Weg über setze/senden)
+      const kb = el('input', { type: 'checkbox', 'data-ei': key + ':schalter', 'aria-label': r.titel, checked: v === 1, disabled: gesperrt || (!num(v) && !ln),
+        onchange: (ev) => { if (gesp(u)) { ev.target.checked = draft[key] === 1; return; } setze(key, ev.target.checked ? 1 : 0, [key + ':schalter']); } });
+      if (ln) kb.indeterminate = true;
+      return el('label', { class: 'ei-sw', role: 'group', 'aria-label': r.titel }, kb, el('span', { class: 'ei-sw-t' }, ln ? 'kein Wert' : v === 1 ? 'an' : v === 0 ? 'aus' : '?')); } // in gesperrten Zuständen wird die Eingabe gesperrt: eine alte Nutzlast wird nie gesendet, während die Anzeige etwas anderes zeigt
     const minus = el('button', { type: 'button', 'data-ei': key + ':minus', 'aria-label': `${r.titel}: weniger`, disabled: ks.minus, onclick: () => { const w = schritt(r, -r.schritt); if (w !== null) setze(key, w, [key + ':minus', key + ':plus']); } }, '−');
     const plus = el('button', { type: 'button', 'data-ei': key + ':plus', 'aria-label': `${r.titel}: mehr`, disabled: ks.plus, onclick: () => { const w = schritt(r, r.schritt); if (w !== null) setze(key, w, [key + ':plus', key + ':minus']); } }, '+');
     const eingabe = el('input', { type: 'number', inputmode: 'numeric', 'data-ei': key + ':eingabe', 'aria-label': r.titel, min: r.min, max: r.max, step: r.schritt, value: num(v) ? String(v) : '', placeholder: ln ? 'kein Wert' : '', disabled: gesperrt,
@@ -10389,8 +10398,9 @@ function lernEinstSeite(k0, live, gen0 = 0) {
       : fehlt(r) ? el('span', {}, ' · wird als fester Wert gespeichert, sobald du speicherst')
       : abw ? stdKnopf('Zurücksetzen') : el('span', {}, ' · steht auf Standard')));
     const z = zuletzt(key); if (z) n.push(el('p', {}, `Zuletzt geändert: ${wann(z.am)} (${wer(z)}).`));
-    if (!lock) n.push(el('p', {}, `Erlaubt: ${r.min} bis ${r.max}${einheit(r)}${r.schritt > 1 ? `, in Schritten von ${r.schritt}` : ''}.`));
-    else { if (r.stufe && K.stufen[r.stufe]) n.push(el('p', {}, `Stufe ${r.stufe}: ${K.stufen[r.stufe]}.`)); for (const f of [r.stufe_grund, r.begruendung]) if (f) n.push(el('p', {}, f)); }
+    if (!lock && istSchalter(r)) n.push(el('p', {}, 'Erlaubt: an oder aus.'));
+    else if (!lock) n.push(el('p', {}, `Erlaubt: ${r.min} bis ${r.max}${einheit(r)}${r.schritt > 1 ? `, in Schritten von ${r.schritt}` : ''}.`));
+    else { if (r.stufe && K.stufen[r.stufe]) n.push(el('p', {}, `Stufe ${r.stufe}: ${stufeText(r.stufe)}.`)); for (const f of [r.stufe_grund, r.begruendung]) if (f) n.push(el('p', {}, f)); }
     if (fehlt(r)) n.push(el('p', {}, 'Kein Wert gespeichert – wirksam ist ein Rückfall im Programm (unbekannt). Der Standard gilt erst, wenn er als fester Wert gespeichert ist.'));
     n.push(el('p', {}, `Wirkt ab: ${r.wirkung_ab || 'sofort'}${r.wirkung_hinweis ? '. ' + r.wirkung_hinweis : ''}`));
     if (r.risiko && r.risiko !== 'niedrig') n.push(el('p', { class: r.risiko === 'hoch' ? 'ei-warn' : '' }, `Risiko ${r.risiko}${r.risiko_grund ? ': ' + r.risiko_grund : ''}${r.risiko === 'hoch' ? '. Vor dem Speichern kommt eine Rückfrage.' : '.'}`));
@@ -10400,6 +10410,7 @@ function lernEinstSeite(k0, live, gen0 = 0) {
     const fe = dirty(r) || !num(draft[key]) ? pruefe(r) : ''; if (fe && u.st !== 'speichert') n.push(el('p', { class: 'ei-fehler', role: 'alert' }, fe));
     if (u.fehler[key]) n.push(el('p', { class: 'ei-fehler', role: 'alert' }, 'Nicht gespeichert: ' + u.fehler[key]));
     if (leer(r) && u.keys.length > 1 && u.keys.some((x) => dirty(BY.get(x)))) n.push(el('p', { class: 'ei-fehler', role: 'alert' }, 'Dieser Wert gehört zum Block und hat noch keinen gespeicherten Wert: bitte auch ihn festlegen.'));
+    if (r.gruppe === 'sterne' && draft[key] === 0) n.push(el('p', { class: 'ei-hinweis', role: 'status', 'data-ei': key + ':null-hinweis' }, 'Bei 0 gibt es dafür keine Sterne. Achtung: Das kann den einmaligen Bezug verbrauchen (je Aufgabe gibt es die Sterne nur einmal). Bereits gebuchte Sterne bleiben.'));
     const v = u.veraltet[key]; if (v) n.push(el('p', { class: 'ei-veraltet', role: 'alert' }, el('b', {}, 'Der Wert wurde inzwischen geändert. '), `Jetzt gespeichert: ${fmt(r, v.wert)} (Revision ${v.revision}). Dein Wert: ${fmt(r, draft[key])}.`));
     return n; };
   const aktNodes = (u) => { const rs = u.keys.map((x) => BY.get(x)); const n = rs.filter(dirty).length, fe = rs.find((r) => dirty(r) && pruefe(r) || !num(draft[r.schluessel])); const blk = u.keys.length > 1; const out = [];

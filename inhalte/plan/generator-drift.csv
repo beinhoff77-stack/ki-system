@@ -1,0 +1,98 @@
+thema_id;schluessel;etappen_datei;aufgaben_datei;aufgaben_db_familie;aufgaben_db_frei;aufgaben_db_gesperrt;aufgaben_nur_db;lernziel_gruppen_gleich;lernziel_gruppen_abweichend;lernziel_gruppen_nur_db;etappen_gleich;etappen_geaendert_anzahl;etappen_geaendert;etappen_nur_datei_in_teileinheit;etappen_nur_db;abschnitte_gleich
+1;gleichungen.einfach;5;184;307;211;96;123;0;5;umkehr_mal(40/0) umkehr_plus(37/0);4;1;probe;0;;ja
+2;gleichungen.linear;6;243;302;285;17;59;0;6;;6;0;;0;;ja
+3;gleichungen.ungleichungen;7;317;392;328;64;75;0;7;;6;1;umdrehen;0;;ja
+4;gleichungen.formeln;5;211;296;256;40;85;0;5;;3;2;geometrie ein_schritt;0;;ja
+5;gleichungen.bruch;7;325;420;311;109;95;0;7;;7;0;;0;;ja
+6;gleichungen.lgs2;9;404;498;422;76;94;0;9;;8;1;grafisch;0;;ja
+7;gleichungen.lgs3;6;259;261;238;23;2;5;1;;6;0;;0;;ja
+8;gleichungen.quadratisch;8;325;431;392;39;106;0;8;gerundet(31/31) klammer(32/32);8;0;;0;gerundet@8 klammer@8;nein
+9;gleichungen.potenz;6;252;256;222;34;4;2;4;;6;0;;0;;ja
+10;gleichungen.exponential;6;263;270;211;59;7;3;3;;6;0;;0;;ja
+11;gleichungen.polynom;5;211;218;162;56;7;2;3;;5;0;;0;;ja
+12;gleichungen.reinquadratisch;6;239;244;198;46;5;3;3;;6;0;;0;;ja
+13;gleichungen.wurzel;6;227;257;223;34;30;0;6;;6;0;;0;;ja
+14;gleichungen.trig;6;250;263;210;53;13;1;5;;6;0;;0;;ja
+15;zahlen.natuerlich;13;472;841;526;315;369;0;13;;13;0;;0;;ja
+16;zahlen.ganz;11;465;588;530;58;123;0;11;;9;2;zahlengerade subtrahieren;0;;ja
+17;zahlen.teilbarkeit;7;239;478;284;194;239;0;7;ggt(47/0) kgv(47/0);7;0;;0;;ja
+18;zahlen.rechengesetze;14;548;703;624;79;155;0;14;zahlenfolge(30/30);13;1;termaufbau;0;zahlenfolge@18;nein
+19;zahlen.potenzen_zehner;7;274;299;285;14;25;0;7;;7;0;;0;;ja
+20;zahlen.reell;8;315;355;290;65;40;0;8;;7;1;teilweise;0;;nein
+21;bruch.brueche;14;546;699;632;67;153;0;14;aufteilen(34/34);14;0;;0;aufteilen@21;nein
+22;bruch.dezimal;8;332;426;367;59;94;0;8;;8;0;;0;;ja
+23;bruch.rechnen;12;498;545;458;87;47;0;12;;12;0;;0;;ja
+24;bruch.prozent;6;249;333;270;63;84;0;6;zinsen(42/0);6;0;;0;;ja
+25;groessen.einheiten;8;321;396;370;26;75;0;8;;6;2;massstab masse;0;;ja
+26;groessen.proportional;8;303;542;515;27;239;0;8;einheitsrate(37/37) faktor(35/35) graph(35/35) verhaeltnis(35/35);5;0;;3;graph@276 faktor@276 verhaeltnis@26 einheitsrate@26;nein
+27;groessen.verhaeltnisse;6;230;236;205;31;6;2;4;;6;0;;0;;ja
+28;terme.aufstellen;6;216;281;272;9;65;0;6;;5;1;struktur;0;;ja
+29;terme.umformen;9;295;680;386;294;385;0;9;anwenden(42/0) geteilt_gleiche_basis(44/0) gleicher_exponent(42/0) mal_gleiche_basis(42/0);5;0;;4;;nein
+30;terme.potenzgesetze;3;114;328;123;205;214;0;3;anwenden(41/0) geteilt_gleiche_basis(43/0) gleicher_exponent(42/0) mal_gleiche_basis(42/0);2;1;potenz_begriff;0;;ja
+31;terme.bruchterme;7;330;434;316;118;104;0;7;;7;0;;0;;ja
+32;funktionen.grundbegriffe;9;393;489;432;57;96;0;9;;9;0;;0;;ja
+33;funktionen.linear;11;445;656;611;45;211;0;11;parallelenschar(33/33) sachaufgabe(38/38);11;0;;0;parallelenschar@33 sachaufgabe@33;nein
+34;funktionen.gebrochen;5;239;341;232;109;102;0;5;indirekt(35/0) indirekt_sach(32/0);1;4;asymptoten parameter beurteilen achsenpunkte;0;;ja
+35;funktionen.quadratisch;9;340;443;394;49;103;0;9;strecken(30/30);9;0;;0;strecken@35;nein
+36;funktionen.potenz;10;375;386;361;25;11;8;2;;10;0;;0;;ja
+37;funktionen.exponential_log;7;280;362;275;87;82;4;3;exp_log(35/35) zeitpunkt(44/0);7;0;;0;exp_log@37;nein
+38;funktionen.trig;8;371;374;293;81;3;6;2;;7;1;bogenmass;0;;ja
+39;funktionen.ganzrational;7;298;304;219;85;6;4;3;;7;0;;0;;ja
+40;funktionen.transformation;6;222;229;204;25;7;2;4;;6;0;;0;;ja
+41;funktionen.folgen;5;182;305;171;134;123;0;5;;5;0;;0;;ja
+42;geometrie.grundbegriffe;7;279;355;318;37;76;0;7;;7;0;;0;;ja
+43;geometrie.winkel;7;279;357;313;44;78;0;7;;3;4;drehungen uhr um_punkt kreuzung;0;;ja
+44;geometrie.konstruktion;7;244;438;341;97;194;0;7;parallelen(34/0) seite_winkel(30/30) winkelsumme(34/0);5;0;;2;seite_winkel@44;nein
+45;geometrie.kreis;6;216;268;236;32;52;0;6;;6;0;;0;;ja
+46;abbildungen.kongruenz;12;405;686;565;121;281;0;12;mittelpunkt(30/30) parkett(37/0) verketten(31/30) verschiebung_eigenschaften(35/35);6;0;;6;verketten@279 mittelpunkt@279 verschiebung_eigenschaften@279;nein
+47;abbildungen.aehnlichkeit;9;327;361;302;59;34;0;9;;9;0;;0;;nein
+48;abbildungen.vektoren;6;235;239;188;51;4;4;2;;6;0;;0;;ja
+49;abbildungen.matrizen;7;263;269;226;43;6;4;3;;7;0;;0;;ja
+50;messen.flaechen;7;283;354;329;25;71;0;7;;6;1;einheiten;0;;ja
+51;messen.kreisberechnung;6;252;375;275;100;123;0;6;zylinder(38/0);3;3;flaeche sektor zusammengesetzt;0;;ja
+52;messen.koerper_darstellung;6;268;343;282;61;75;0;6;;5;1;netz;0;;ja
+53;messen.koerper_berechnung;5;198;305;225;80;107;0;5;volumen(39/0);3;2;zusammengesetzt oberflaeche;0;;ja
+54;trigo.pythagoras;6;253;285;226;59;32;0;6;;6;0;;0;;ja
+55;trigo.rechtwinklig;7;287;324;291;33;37;0;7;;6;1;seite;0;;ja
+56;trigo.allgemein;9;356;360;298;62;4;5;4;;9;0;;0;;ja
+57;daten.darstellen;6;245;307;286;21;62;0;6;;6;0;;0;;ja
+58;daten.kennwerte;3;123;271;128;143;148;0;3;median(41/0) modal_spannweite(41/0) verstehen(42/0);3;0;;0;;ja
+59;daten.zweidimensional;5;184;327;168;159;143;0;5;;5;0;;0;;ja
+60;stochastik.kombinatorik;7;270;346;320;26;76;0;7;;3;4;systematisch grenzen bedingungen baumdiagramm;0;;ja
+61;stochastik.grundbegriffe;7;271;338;295;43;67;0;7;;2;1;begriffe;4;;nein
+62;stochastik.mehrstufig;9;363;378;296;82;15;4;5;;9;0;;0;;ja
+63;stochastik.verknuepft;11;426;512;490;22;86;0;11;bedingung_lesen(33/33);11;0;;0;bedingung_lesen@63;nein
+64;stochastik.simulation;6;226;256;206;50;30;0;6;;6;0;;0;;ja
+65;sonder.graphentheorie;5;181;297;157;140;116;0;5;;5;0;;0;;ja
+66;sonder.optimierung;5;183;300;176;124;117;0;5;;5;0;;0;;ja
+67;zahlen.potenzen_basis;7;269;334;316;18;65;0;7;;6;1;schreibweise;0;;ja
+68;zahlen.wurzeln_basis;6;264;305;236;69;41;0;6;;6;0;;0;;ja
+69;zahlen.intervalle;4;185;217;170;47;32;0;4;;4;0;;0;;ja
+70;zahlen.schranken;5;180;338;168;170;158;0;5;;4;1;produkt;0;;ja
+71;finanzen.zinsen;8;281;434;283;151;153;0;8;;8;0;;0;;ja
+72;finanzen.zinseszins;5;189;293;151;142;104;0;5;;5;0;;0;;ja
+73;geometrie.ortslinien;6;236;318;236;82;82;0;6;;6;0;;0;;ja
+74;abbildungen.determinanten2;6;240;269;205;64;29;0;6;;6;0;;0;;ja
+75;funktionen.betrag;5;174;304;165;139;130;0;5;;5;0;;0;;ja
+76;funktionen.reihen;8;287;469;339;130;182;3;5;erkennen(31/31) explizit(36/36);8;0;;0;explizit@76 erkennen@76;nein
+77;funktionen.umkehr;6;227;233;202;31;6;2;4;;6;0;;0;;ja
+78;funktionen.scharen;6;224;229;208;21;5;3;3;;6;0;;0;;ja
+79;daten.standardabweichung;5;181;309;171;138;128;0;5;;5;0;;0;;ja
+80;daten.normalverteilung;5;178;308;171;137;130;0;5;;5;0;;0;;ja
+81;daten.stichproben;5;188;227;193;34;39;0;5;;5;0;;0;;ja
+82;stochastik.bedingt;6;214;368;197;171;154;0;6;;6;0;;0;;ja
+83;mengen.grundbegriffe;5;194;198;187;11;4;3;2;;5;0;;0;;ja
+84;sonder.logik;5;174;300;169;131;126;0;5;;5;0;;0;;ja
+91;raum.schraegbilder;8;272;362;292;70;90;0;8;laengen(37/0);4;0;;4;;nein
+92;raum.pyramide_kegel_kugel;7;293;360;248;112;67;0;7;;5;2;kugel kegel_mantel;0;;ja
+93;groessen.indirekt;7;309;344;309;35;35;0;7;;4;3;unterscheiden graph produkt;0;;ja
+94;bruch.prozent_grundwert;8;289;364;339;25;75;0;8;;8;0;;0;;ja
+95;daten.boxplot;6;258;282;273;9;24;0;6;;6;0;;0;;ja
+96;zahlen.rationale_exponenten;6;261;265;224;41;4;3;3;;5;1;nte_wurzel;0;;ja
+97;terme.quadratische_extreme;5;196;227;195;32;31;0;5;;5;0;;0;;ja
+98;geometrie.winkelsaetze;9;315;372;367;5;57;0;9;;9;0;;0;;ja
+99;messen.flaechen_vielecke;8;237;318;314;4;81;0;8;herleiten(30/30);8;0;;0;herleiten@99;nein
+100;messen.volumen;7;222;287;283;4;65;0;7;;7;0;;0;;ja
+101;messen.prisma_zylinder;8;299;351;346;5;52;0;8;;5;2;prisma_volumen zylinder_volumen;1;;nein
+102;terme.potenzgesetze_natuerlich;5;226;259;249;10;33;0;5;;5;0;;0;;ja
+103;terme.potenzgesetze_ganzzahlig;5;177;230;229;1;53;0;5;;5;0;;0;;ja

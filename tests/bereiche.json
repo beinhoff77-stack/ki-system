@@ -340,7 +340,10 @@
     "LA-6: ⚙ Einstellen – Blatt aus der Zeile und vom Kopf; Schule, Stand messen gegen …, Notizen, Vorlage; Esc schließt",
     "I-10: ⚙ Einstellen – Reisetage eintragen, ändern, löschen; vergangene bleiben sichtbar",
     "0.99.8 Einstellungsseite abgeschaltet (Code mit im Test auf false gestelltem Schalter LERN_EINSTELLUNGEN_AN; ausgeliefert ist er seit 0.99.14 true): kein Einstieg unter „Verwalten“, #/lerneinst führt zur Startseite, kein Einstellungs-Request, kein Wächter",
-    "0.99.14 Einstellungen freigegeben: Eltern und Lehrer sehen den Einstieg ohne Probe-Merkmal; ?probe=aus kann die Seite nicht abschalten (Schalter true); Absatz in der Info-Seite gleich in Quelle und Seite"
+    "0.99.14 Einstellungen freigegeben: Eltern und Lehrer sehen den Einstieg ohne Probe-Merkmal; ?probe=aus kann die Seite nicht abschalten (Schalter true); Absatz in der Info-Seite gleich in Quelle und Seite",
+    "Einstellungen Schalter: Werte mit 0/1 stehen als An/Aus-Kästchen (kein Zahlfeld, kein Plus/Minus); Antippen und Speichern sendet weiter 0 oder 1; der gesperrte Schalter bleibt gesperrt und zeigt „an“",
+    "Einstellungen Sterne auf 0: Hinweis erscheint bei 0 (auch beim Tippen) und verschwindet darüber; Werte außerhalb von Sterne zeigen ihn nie",
+    "Einstellungen Stufe 1: der Server-Text nennt die Wiederholungsregeln nicht – die Seite ergänzt sie (Stufe 2 bleibt unverändert; nennt der Server-Text sie schon, wird nichts doppelt)"
    ]
   },
   "regeln-info": {
@@ -365,6 +368,7 @@
     "LW-3: Info-Seite nennt Arbeitsliste, Überblick-Karten und Kinder-Umschalter",
     "LW-3b: Info-Seite – „Lehrplan von:“ statt „Einordnen“",
     "Sachaufgabe früh: Info-Seite „Wie dein Kind lernt“ nennt die Sachaufgabe nur als Folge der Regel „Sachaufgabe zum Landen verlangen“ und sagt, dass sie nicht auf der Einstellungsseite umschaltbar ist",
+    "Info-Seite Nacharbeit 19.12.: Erlass, Sachaufgabe (bevorzugt, kann hinter schwerer Bordkarte/Mischkarte kommen), Expeditions-Staffelung, Einstellungen – Wortlaut gleich in Quelle und Seite",
     "RU „Ändern lassen“: Erwachsene an jedem Feld (Idee, Einzelregel, Suche), Formular unter dem Feld, Bestätigung; das Kind sieht keinen Knopf",
     "RU Tafeln: Einstieg im Universum, alle Tafeln erreichbar (Kind und Erwachsene), Matrix klappt auf, Suche springt an die Stelle, kein Querscrollen (390 und 1280 px)",
     "RU Tafel „Zeichen und Wörter“: Schaubild „Wie die Teile heißen“ bei 360 px hell und dunkel – kein waagrechtes Überlaufen, kein abgeschnittenes Fachwort",

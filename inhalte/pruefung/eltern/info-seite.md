@@ -170,7 +170,7 @@ Das Kind sieht das Datum auf seiner Karte und unter „Mein Weg“.
 - darunter mindestens 2 verschiedene Arten von Bordkarten und eine schwere, falls es eine gibt,
 - die letzten 3 Bordkarten in Folge richtig.
 
-Ist die Regel „Sachaufgabe zum Landen verlangen“ eingeschaltet, gehört bei einer neuen Etappe auch eine selbst gelöste Sachaufgabe dazu, falls es eine gibt. Sie kommt, sobald höchstens 2 eigene Lösungen fehlen; nach einem Fehler kommt sie wieder. Ist beim Üben eine Stufe fest gewählt und liegt dort keine Sachaufgabe, erscheint der Knopf „zur Sachaufgabe“. Diese Regel lässt sich nicht auf der Einstellungsseite umschalten.
+Die Regel „Sachaufgabe zum Landen verlangen“ ist eingeschaltet: Bei einer neuen Etappe gehört auch eine selbst gelöste Sachaufgabe zur Landung, falls es eine gibt. Sobald höchstens 2 eigene Lösungen fehlen, wird sie bevorzugt gezogen. Sie kann aber hinter einer fälligen schweren Bordkarte oder einer Mischkarte kommen. Nach einem Fehler kommt sie wieder. Ist beim Üben eine Stufe fest gewählt und liegt dort keine Sachaufgabe, erscheint der Knopf „zur Sachaufgabe“. Diese Regel lässt sich nicht auf der Einstellungsseite umschalten.
 
 Es gibt keine Minuspunkte. Ein Fehler setzt nur „in Folge“ auf null.
 
@@ -178,11 +178,13 @@ Zum Abschluss zeigt die App eine von drei Landungen: **Direktflug** (alles im er
 
 **Wiederholung.** Eine gelandete Etappe kommt nach 1, 3, 7, 14 und 30 Lerntagen wieder, jedes Mal mit einer Bordkarte. Ein Lerntag ist ein Tag, an dem das Kind Mathe übt. Die Runde am Anfang eines Lerntags heißt **Check-in**: Das Kind sieht, wie weit es ist („3 von 9“), nie die Zahl aller Fälligen. Ein Fehler: Die Etappe kommt am nächsten Lerntag wieder. Mehrere Fehler hintereinander (wie viele, steht in den Einstellungen unter „Fehler in Folge, bis eine Etappe wieder offen wird“, Standard zwei): Die Etappe ist wieder offen. Eigene Lösungen bleiben, es braucht wieder 3 richtige in Folge.
 
+**Erlass.** Wer die erste Wiederholung (A) besteht, muss nicht alle fünf machen. Nach einer direkten Landung (ohne Fehler) entfallen mit den Standardwerten B und C, als Nächstes kommt D. Nach einer sauberen Landung entfällt B, als Nächstes kommt C. Erst mit der bestandenen ersten Wiederholung werden die späteren erlassen; im Überblick stehen sie als „–“. Wie viele es sind, stellst du unter Einstellungen → Wiederholung ein: „Erlass nach direkter Landung“ und „Erlass nach sauberer Landung“, je 0 bis 2 (0 = keine erlassen). Der Erlass gilt nur bei einer eigenen Landung (nicht bei gesetzten oder wieder gelandeten Etappen), und je Landung entfallen höchstens 2 Wiederholungen. Eine falsche oder mit Tipp gelöste erste Wiederholung verbraucht den Erlass für diese Etappe. Für erlassene Wiederholungen gibt es trotzdem die Wiederholungs-Sterne.
+
 **Flug-Test.** Ist die letzte Pflicht-Etappe eines Flugs gelandet, kommt der Flug-Test: eine Bordkarte je Etappe, ohne Tipps. Bei Fehlern gibt es zwei Wege: „Erst üben“ oder „Gleich verbessern“. Alles richtig: Flug geschafft.
 
 **Mischkarten.** Sind im Flug mindestens 3 Etappen gelandet, kommt beim Üben jede 4. Bordkarte (bis Klasse 6 jede 6.) aus einer anderen, schon gelandeten Etappe. Sie ist gekennzeichnet.
 
-**Expeditionen.** Größere Aufgaben aus 3 bis 5 Teilen, die Stoff mehrerer Etappen verbinden. Sie sind eine Zugabe: Sie sperren nichts und zählen nicht für die Landung.
+**Expeditionen.** Größere Aufgaben aus 3 bis 5 Teilen, die Stoff mehrerer Etappen verbinden. Sie sind eine Zugabe: Sie sperren nichts und zählen nicht für die Landung. Neue Expeditionen kommen gestaffelt: Zwischen zwei neuen Expeditionen liegen mindestens 15 Lerntage (Standard; einstellbar von 0 bis 40, 0 = keine Staffelung). Weitere, die schon bereit sind, warten als „bald“.
 
 **Knobel-Bordkarten.** Freiwillige Zusatzaufgaben nach einer Landung. Ein Versuch, falsch kostet nichts.
 
@@ -220,7 +222,7 @@ Keine Zeitvorgaben, keine Uhr, keine Ranglisten.
 
 **Fahrplan.** Siehe „Die Seite deines Kindes“.
 
-**Einstellungen.** Auf der Startseite unter „Verwalten“ (nur mit Eltern- oder Lehrer-Zugang): Werte für alle Kinder. Du kannst jetzt den Zeitraum und die Fehlergrenze von „Was wackelt“ und die Sterne ändern; die übrigen Werte siehst du, sie sind gesperrt, bis die nächste Stufe kommt. Jeder Wert zeigt seinen Standard. Eine Änderung gilt sofort für alle Kinder und wird im Verlauf der Seite protokolliert.
+**Einstellungen.** Auf der Startseite unter „Verwalten“ (nur mit Eltern- oder Lehrer-Zugang): Werte für alle Kinder. Du kannst jetzt die Werte zu „Besprechen“ (Zeitraum, Fehlergrenze, Nachprüfung), den Abstand der Expeditionen, die Sterne und die Wiederholungsregeln (Erlass, Fehler in Folge, Rückfall, Fragen mitzählen) ändern; die übrigen Werte siehst du, sie sind gesperrt, bis die nächste Stufe kommt. Werte, die nur an oder aus sein können, haben ein Kästchen. Steht ein Sterne-Wert auf 0, weist die Seite darauf hin. Jeder Wert zeigt seinen Standard. Eine Änderung gilt sofort für alle Kinder und wird im Verlauf der Seite protokolliert.
 
 **Ändern lassen.** An jeder Stelle gibt es „✎ Ändern lassen“. Art wählen, einen Satz schreiben, absenden. Status unter „Meine Aufträge“. Gute Aufträge nennen ein Beispiel („Bordkarte 7: Lösung muss −56 sein“).
 

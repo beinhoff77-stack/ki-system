@@ -6708,7 +6708,7 @@ test('Sachaufgabe früh: Info-Seite „Wie dein Kind lernt“ nennt die Sachaufg
   await page.goto(origin + '/lernen/#/info'); await page.getByRole('heading', { name: 'Erste Schritte' }).waitFor();
   await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
   const text = (await page.locator('#main').innerText()).replace(/\s+/g, ' ');
-  const satz = 'Ist die Regel „Sachaufgabe zum Landen verlangen“ eingeschaltet, gehört bei einer neuen Etappe auch eine selbst gelöste Sachaufgabe dazu, falls es eine gibt. Sie kommt, sobald höchstens 2 eigene Lösungen fehlen; nach einem Fehler kommt sie wieder. Ist beim Üben eine Stufe fest gewählt und liegt dort keine Sachaufgabe, erscheint der Knopf „zur Sachaufgabe“. Diese Regel lässt sich nicht auf der Einstellungsseite umschalten.';
+  const satz = 'Die Regel „Sachaufgabe zum Landen verlangen“ ist eingeschaltet: Bei einer neuen Etappe gehört auch eine selbst gelöste Sachaufgabe zur Landung, falls es eine gibt. Sobald höchstens 2 eigene Lösungen fehlen, wird sie bevorzugt gezogen. Sie kann aber hinter einer fälligen schweren Bordkarte oder einer Mischkarte kommen. Nach einem Fehler kommt sie wieder. Ist beim Üben eine Stufe fest gewählt und liegt dort keine Sachaufgabe, erscheint der Knopf „zur Sachaufgabe“. Diese Regel lässt sich nicht auf der Einstellungsseite umschalten.';
   assert.ok(text.includes('die letzten 3 Bordkarten in Folge richtig. ' + satz + ' Es gibt keine Minuspunkte.'), 'Satz steht im Abschnitt Landung zwischen Liste und „keine Minuspunkte“');
   assert.equal(text.split('Sachaufgabe zum Landen verlangen').length, 2, 'genau einmal');
 });
@@ -12966,7 +12966,7 @@ test('1410-3 positiv: sicherer Anker, letzter Lerntag vor 4 Tagen → „zuletzt
 
 // ---------- 0.99.8: Einstellungsseite des Lehrers (EINST-S1) – Server nachgebaut nach inhalte/plan/einst-s1-schnittstelle.md ----------
 const EI_FOTOS = '/home/claude/arbeit/0998-fotos';
-function eiServer({ blockSchreibbar = false, hoch = null, nichtBerechtigt = false, besetzt = 0, verliere = 0, hartMax = {}, ohneVerlauf = false, ohneZeile = [], extra = false, kurzAntwort = 0, kurzOhne = false, verschachtelt = false } = {}) {
+function eiServer({ blockSchreibbar = false, hoch = null, nichtBerechtigt = false, besetzt = 0, verliere = 0, hartMax = {}, ohneVerlauf = false, ohneZeile = [], extra = false, kurzAntwort = 0, kurzOhne = false, verschachtelt = false, schalter = false } = {}) {
   const num = (key, gruppe, titel, min, max, schritt, std, extra = {}) => ({ schluessel: key, gruppe, untergruppe: extra.untergruppe ?? null, einstellbar: 'ja', stufe: 1, block: null, typ: 'zahl', json_typ: null, min, max, schritt, standard: std, aus_wert: null, hat_aus: false,
     risiko: 'niedrig', wirkung_ab: 'sofort', abhaengigkeit: [], schreibbar: true, titel, erklaerung: `Erklärung zu ${titel}.`, einheit: extra.einheit ?? 'Sterne', wirkung_hinweis: extra.wh ?? '', risiko_grund: 'ändert nur die Anzeige', ...extra });
   const regeln = [num('cockpit_fehler', 'besprechen', 'Zu besprechen ab … Fehlern', 1, 10, 1, 2, { einheit: 'Fehler', wh: 'Das Cockpit rechnet bei jedem Öffnen neu.' }), num('cockpit_lerntage', 'besprechen', 'Zeitraum des Cockpits: letzte … Lerntage', 3, 60, 1, 20, { einheit: 'Lerntage' }),
@@ -12979,8 +12979,11 @@ function eiServer({ blockSchreibbar = false, hoch = null, nichtBerechtigt = fals
   if (extra) regeln.push({ ...num('wdh_nur_selbst', 'wiederholung', 'Wiederholung nur selbst gelöst', 0, 1, 1, 0, { einheit: '' }), typ: 'schalter', json_typ: 'boolean' }, { ...num('json_null_regel', 'wiederholung', 'Regel mit JSON-null', 0, 1, 1, 0, { einheit: '' }), typ: 'json', json_typ: 'objekt' },
     num('kaputt_zahl', 'sterne', 'Zahl mit Objekt als Wert', 0, 50, 5, 10, { untergruppe: 'Ablegen' }), num('listen_block', 'sterne', 'Zahl mit Liste als Wert und Listen-Block', 0, 50, 5, 10, { untergruppe: 'Ablegen', block: ['blocktest'] }),
     num('listen_block_2', 'sterne', 'Zweite Zahl im Listen-Block', 0, 50, 5, 10, { untergruppe: 'Ablegen', block: ['blocktest'] }));
+  if (schalter) regeln.push(num('wdh_fragen_zaehlen', 'wiederholung', 'Fragen je Wiederholung mitzählen', 0, 1, 1, 1, { einheit: '', untergruppe: 'Wiederholungsstufen' }), { ...num('demo_schalter', 'wiederholung', 'Beispiel-Schalter', 0, 1, 1, 0, { einheit: '', untergruppe: 'Wiederholungsstufen' }), typ: 'schalter', json_typ: 'zahl' },
+    { ...num('anwenden_pflicht', 'wiederholung', 'Sachaufgabe zum Landen verlangen', 0, 1, 1, 0, { einheit: '', untergruppe: 'Wiederholungsstufen' }), typ: 'schalter', json_typ: 'zahl', schreibbar: false, stufe: 2 }); // zwei bedienbare Schalter (einer vom Typ zahl 0..1, einer vom Typ schalter) und ein gesperrter
   if (verschachtelt) regeln.splice(regeln.findIndex((r) => r.schluessel === 'sterne_test_richtig'), 0, num('sterne_etappe_abgelegt', 'sterne', 'Etappe abgelegt', 0, 250, 5, 20, { untergruppe: 'Ablegen' })); // Serverreihenfolge: Ablegen, Tests und Knobeln, Ablegen
   const st = { keine: new Set(ohneZeile), kurz: kurzAntwort, wert: Object.fromEntries(regeln.map((r) => [r.schluessel, r.standard])), rev: Object.fromEntries(regeln.map((r) => [r.schluessel, 0])), verlauf: [], anfragen: new Map(), calls: [], nr: 0, besetzt, verliere, zeit: 0 };
+  if (schalter) st.wert.anwenden_pflicht = 1;
   st.wert.cockpit_lerntage = 20; if (extra) { st.wert.wdh_nur_selbst = true; st.wert.json_null_regel = null; st.wert.kaputt_zahl = { a: 1 }; st.wert.listen_block = ['x']; }
   const am = () => `2026-12-05T09:${String(10 + st.zeit++).padStart(2, '0')}:00+01:00`;
   const lesen = () => ({ ok: true, stand: 'einst-s1', freigegeben_stufen: blockSchreibbar ? [1, 2] : [1], gruppen: { besprechen: 'Besprechen', wiederholung: 'Wiederholung', sterne: 'Sterne' },
@@ -14558,7 +14561,64 @@ test('0.99.14 Einstellungen freigegeben: Eltern und Lehrer sehen den Einstieg oh
     await page.goto(origin + '/lernen/?probe=aus#/lernen'); await page.locator('.lst-verw').getByRole('link', { name: 'Einstellungen' }).waitFor();
     await page.goto(origin + '/lernen/#/lerneinst'); await page.locator('.ei .ei-gruppe').first().waitFor(); assert.equal(eiCalls(srv, 'schule_einstellungen_lesen').length >= 1, true, `${rolle}: Seite lädt auch nach ?probe=aus`); await page.close(); }
   const md = fs.readFileSync(path.join(root, 'inhalte/pruefung/eltern/info-seite.md'), 'utf8'), js = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
-  for (const q of [md, js]) for (const satz of ['Du kannst jetzt den Zeitraum und die Fehlergrenze von „Was wackelt“ und die Sterne ändern', 'die übrigen Werte siehst du, sie sind gesperrt, bis die nächste Stufe kommt', 'Eine Änderung gilt sofort für alle Kinder und wird im Verlauf der Seite protokolliert']) assert.ok(q.includes(satz), satz);
+  for (const q of [md, js]) for (const satz of ['Du kannst jetzt die Werte zu „Besprechen“ (Zeitraum, Fehlergrenze, Nachprüfung), den Abstand der Expeditionen, die Sterne und die Wiederholungsregeln (Erlass, Fehler in Folge, Rückfall, Fragen mitzählen) ändern', 'die übrigen Werte siehst du, sie sind gesperrt, bis die nächste Stufe kommt', 'Eine Änderung gilt sofort für alle Kinder und wird im Verlauf der Seite protokolliert']) assert.ok(q.includes(satz), satz);
+});
+
+// ---------- Nacharbeit 19.12.2026: Schalter als Kästchen, Hinweis bei Sterne 0, Stufe-1-Text, Info-Seite (Erlass, Sachaufgabe, Expeditionen) ----------
+test('Einstellungen Schalter: Werte mit 0/1 stehen als An/Aus-Kästchen (kein Zahlfeld, kein Plus/Minus); Antippen und Speichern sendet weiter 0 oder 1; der gesperrte Schalter bleibt gesperrt und zeigt „an“', async (t) => {
+  const { page, srv } = await eiOeffnen(t, 390, 844, { schalter: true }); await eiGruppe(page, 'Wiederholung');
+  for (const k of ['wdh_fragen_zaehlen', 'demo_schalter']) {
+    assert.equal(await page.locator(`[data-ei="${k}:schalter"]`).count(), 1, k + ': Kästchen'); assert.equal(await page.locator(`[data-ei="${k}:eingabe"], [data-ei="${k}:plus"], [data-ei="${k}:minus"]`).count(), 0, k + ': kein Zahlfeld'); }
+  assert.equal(await page.locator('[data-ei="wdh_fragen_zaehlen:schalter"]').isChecked(), true); assert.equal(await page.locator('[data-ei="demo_schalter:schalter"]').isChecked(), false);
+  assert.equal((await page.locator('#ei-r-wdh_fragen_zaehlen .ei-sw-t').innerText()).trim(), 'an'); assert.equal((await page.locator('#ei-r-demo_schalter .ei-sw-t').innerText()).trim(), 'aus');
+  await page.locator('[data-ei="demo_schalter:schalter"]').check(); assert.equal((await page.locator('#ei-r-demo_schalter .ei-sw-t').innerText()).trim(), 'an');
+  await page.locator('[data-ei="wdh_fragen_zaehlen:schalter"]').uncheck();
+  await page.locator('#ei-r-demo_schalter').getByRole('button', { name: 'Speichern' }).dispatchEvent('click'); await page.waitForTimeout(500);
+  let c = eiCalls(srv); assert.equal(c.length, 1); assert.deepEqual(c[0].aenderungen.map((a) => [a.schluessel, a.wert, a.revision]), [['demo_schalter', 1, 0]], 'gesendet wird die Zahl 1');
+  await page.locator('#ei-r-wdh_fragen_zaehlen').getByRole('button', { name: 'Speichern' }).dispatchEvent('click'); await page.waitForTimeout(500);
+  c = eiCalls(srv); assert.equal(c.length, 2); assert.deepEqual(c[1].aenderungen.map((a) => [a.schluessel, a.wert, a.revision]), [['wdh_fragen_zaehlen', 0, 0]], 'gesendet wird die Zahl 0');
+  assert.equal((await page.locator('#ei-r-wdh_fragen_zaehlen .ei-sw-t').innerText()).trim(), 'aus');
+  // gesperrter Schalter: kein Kästchen, Wert „an“, bleibt gesperrt
+  const g = page.locator('#ei-r-anwenden_pflicht'); assert.equal(await g.locator('input').count(), 0, 'kein Eingabefeld'); assert.match(await g.locator('.ei-fest').innerText(), /^an$/); assert.match(await g.innerText(), /gesperrt/i);
+  assert.equal(eiCalls(srv).some((x) => x.aenderungen.some((a) => a.schluessel === 'anwenden_pflicht')), false);
+  await page.close();
+});
+
+test('Einstellungen Sterne auf 0: Hinweis erscheint bei 0 (auch beim Tippen) und verschwindet darüber; Werte außerhalb von Sterne zeigen ihn nie', async (t) => {
+  const { page } = await eiOeffnen(t, 390, 844, { schalter: true }); await eiGruppe(page, 'Sterne');
+  const hint = page.locator('#ei-r-sterne_uebung_mit_hilfe [data-ei$=":null-hinweis"]');
+  assert.equal(await hint.count(), 0, 'bei 5 kein Hinweis');
+  await page.getByRole('button', { name: 'Übung richtig mit Tipp: weniger' }).dispatchEvent('click'); await page.waitForTimeout(100);
+  assert.equal(await hint.count(), 1); assert.match(await hint.innerText(), /Bei 0 gibt es dafür keine Sterne.*einmaligen Bezug verbrauchen.*gebuchte Sterne bleiben/);
+  await page.getByRole('button', { name: 'Übung richtig mit Tipp: mehr' }).dispatchEvent('click'); await page.waitForTimeout(100); assert.equal(await hint.count(), 0);
+  await eiGruppe(page, 'Wiederholung'); assert.equal(await page.locator('[data-ei$=":null-hinweis"]').evaluateAll((l) => l.filter((x) => !x.closest('#ei-gb-sterne')).length), 0, 'nur in der Gruppe Sterne');
+  await page.close();
+});
+
+test('Einstellungen Stufe 1: der Server-Text nennt die Wiederholungsregeln nicht – die Seite ergänzt sie (Stufe 2 bleibt unverändert; nennt der Server-Text sie schon, wird nichts doppelt)', async (t) => {
+  const { page } = await eiOeffnen(t, 390, 844, { extra: true, blockSchreibbar: false }); await eiGruppe(page, 'Sterne');
+  await page.locator('[data-ei="kaputt_zahl:info"]').dispatchEvent('click'); await page.waitForTimeout(100);
+  const x = (await page.locator('#ei-e-kaputt_zahl').innerText()).replace(/\s+/g, ' ');
+  assert.ok(x.includes('Stufe 1: Anzeigegrenzen des Cockpits und alle Sterne-Tarife, Wiederholungsregeln (Erlass, Fehler in Folge, Rückfall, Fragen zählen) und Abstand der Expeditionen.'), x);
+  await eiGruppe(page, 'Wiederholung'); await page.locator('[data-ei="wdh_runde_max:info"]').dispatchEvent('click'); await page.waitForTimeout(100);
+  const y = (await page.locator('#ei-e-wdh_runde_max').innerText()).replace(/\s+/g, ' '); assert.ok(y.includes('Stufe 2: Üben, Wiederholung, Tests.'), y);
+  await page.close();
+});
+
+test('Info-Seite Nacharbeit 19.12.: Erlass, Sachaufgabe (bevorzugt, kann hinter schwerer Bordkarte/Mischkarte kommen), Expeditions-Staffelung, Einstellungen – Wortlaut gleich in Quelle und Seite', async (t) => {
+  const { page } = await setup(t, { lernSeite: true, rolle: 'lehrer' });
+  await page.addInitScript(() => localStorage.setItem('lern_token', 't'.repeat(64)));
+  await page.goto(origin + '/lernen/#/info'); await page.getByRole('heading', { name: 'Erste Schritte' }).waitFor();
+  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+  const text = (await page.locator('#main').innerText()).replace(/\s+/g, ' ');
+  const md = fs.readFileSync(path.join(root, 'inhalte/pruefung/eltern/info-seite.md'), 'utf8').replace(/\*\*/g, '').replace(/\s+/g, ' ');
+  const saetze = ['Erlass. Wer die erste Wiederholung (A) besteht, muss nicht alle fünf machen. Nach einer direkten Landung (ohne Fehler) entfallen mit den Standardwerten B und C, als Nächstes kommt D. Nach einer sauberen Landung entfällt B, als Nächstes kommt C.',
+    '„Erlass nach direkter Landung“ und „Erlass nach sauberer Landung“, je 0 bis 2 (0 = keine erlassen).', 'Eine falsche oder mit Tipp gelöste erste Wiederholung verbraucht den Erlass für diese Etappe.', 'Für erlassene Wiederholungen gibt es trotzdem die Wiederholungs-Sterne.',
+    'Die Regel „Sachaufgabe zum Landen verlangen“ ist eingeschaltet: Bei einer neuen Etappe gehört auch eine selbst gelöste Sachaufgabe zur Landung, falls es eine gibt. Sobald höchstens 2 eigene Lösungen fehlen, wird sie bevorzugt gezogen. Sie kann aber hinter einer fälligen schweren Bordkarte oder einer Mischkarte kommen. Nach einem Fehler kommt sie wieder.',
+    'Diese Regel lässt sich nicht auf der Einstellungsseite umschalten.', 'Zwischen zwei neuen Expeditionen liegen mindestens 15 Lerntage (Standard; einstellbar von 0 bis 40, 0 = keine Staffelung). Weitere, die schon bereit sind, warten als „bald“.',
+    'Du kannst jetzt die Werte zu „Besprechen“ (Zeitraum, Fehlergrenze, Nachprüfung), den Abstand der Expeditionen, die Sterne und die Wiederholungsregeln (Erlass, Fehler in Folge, Rückfall, Fragen mitzählen) ändern;', 'Werte, die nur an oder aus sein können, haben ein Kästchen. Steht ein Sterne-Wert auf 0, weist die Seite darauf hin.'];
+  for (const x of saetze) { assert.ok(text.includes(x), 'Seite: ' + x.slice(0, 50)); assert.ok(md.includes(x), 'Quelle: ' + x.slice(0, 50)); }
+  assert.equal(text.includes('Ist die Regel „Sachaufgabe zum Landen verlangen“ eingeschaltet'), false, 'alter Wortlaut weg'); assert.equal(text.split('Sachaufgabe zum Landen verlangen').length, 2, 'genau einmal');
 });
 
 // ---- 0.99.15 Nacharbeit nach Gegenpruefung 1489 ----
